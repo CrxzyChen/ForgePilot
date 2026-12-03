@@ -6,13 +6,21 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function indexReport(report: unknown, label: string) {
+function indexReport(report: unknown, label: 'before' | 'after') {
   assert(isRecord(report) && report.identity === 'r10-architecture/1', `${label}: expected r10-architecture/1`);
   assert(report.status === 'PASS' || report.status === 'FAIL', `${label}: invalid report status`);
   assert(Array.isArray(report.runs), `${label}: missing runs`);
+  if (report.status === 'PASS') {
+    assert(Array.isArray(report.changedInputs) && report.changedInputs.length === 0,
+      `${label}: PASS requires an empty changedInputs list`);
+    assert(Array.isArray(report.baselineCoverage) &&
+      report.baselineCoverage.every(item => isRecord(item) && item.status === 'PASS'),
+      `${label}: PASS requires successful baseline coverage`);
+  }
 
   const observations = new Map<string, Observation>();
   const counts = { passed: 0, failed: 0, ignored: 0 };
+  let cargoFailed = false;
   for (const [index, run] of report.runs.entries()) {
     const at = `${label}: runs[${index}]`;
     assert(isRecord(run), `${at}: expected a run`);
@@ -20,6 +28,12 @@ function indexReport(report: unknown, label: string) {
     assert(Array.isArray(command) && command.length >= 2 && command[0] === 'cargo' &&
       command.every(arg => typeof arg === 'string' && arg.length > 0), `${at}: invalid Cargo command`);
     assert(Array.isArray(cases) && Array.isArray(summaries), `${at}: missing cases or summaries`);
+    assert(run.exit === null || (typeof run.exit === 'number' && Number.isSafeInteger(run.exit)),
+      `${at}: invalid Cargo exit status`);
+    if (run.exit !== 0 || run.error) {
+      assert(report.status === 'FAIL', `${at}: PASS report contains an unsuccessful Cargo command`);
+      cargoFailed = true;
+    }
     const observed = { passed: 0, failed: 0, ignored: 0 };
     for (const item of cases) {
       assert(isRecord(item) && typeof item.name === 'string' && item.name.trim(), `${at}: missing case name`);
@@ -34,21 +48,26 @@ function indexReport(report: unknown, label: string) {
       if (existing) existing.count++;
       else observations.set(key, { command, name, status, count: 1 });
     }
-    for (const outcome of ['passed', 'failed', 'ignored'] as const) {
-      let declared = 0;
-      for (const summary of summaries) {
-        assert(isRecord(summary), `${at}: invalid libtest summary`);
+    const declared = { passed: 0, failed: 0, ignored: 0 };
+    const outcomes = ['passed', 'failed', 'ignored'] as const;
+    for (const summary of summaries) {
+      assert(isRecord(summary), `${at}: invalid libtest summary`);
+      assert(report.status === 'FAIL' || summary.filtered === 0, `${at}: PASS requires zero filtered tests`);
+      for (const outcome of outcomes) {
         const count = summary[outcome];
         assert(typeof count === 'number' && Number.isSafeInteger(count) && count >= 0,
           `${at}: invalid ${outcome} count`);
-        declared += count;
+        declared[outcome] += count;
       }
-      assert.equal(observed[outcome], declared, `${at}: ${outcome} count differs from libtest summaries`);
+    }
+    for (const outcome of outcomes) {
+      assert.equal(observed[outcome], declared[outcome], `${at}: ${outcome} count differs from libtest summaries`);
       counts[outcome] += observed[outcome];
     }
   }
   const total = counts.passed + counts.failed + counts.ignored;
-  assert(total > 0, `${label}: report contains no test cases`);
+  // A failed Cargo invocation can stop before libtest emits its first case.
+  assert(total > 0 || (label === 'after' && cargoFailed), `${label}: report contains no test cases`);
   assert(report.status === 'FAIL' || counts.failed === 0, `${label}: PASS report contains failed cases`);
   return { observations, summary: { status: report.status, total, ...counts } };
 }

@@ -11,25 +11,28 @@ function run(pkg: string, rows: [string, string][]) {
   const cases = rows.map(([name, status]) => ({ target: 'engine', name, status }));
   return {
     command: ['cargo', 'test', '-p', pkg],
+    exit: cases.some(item => item.status === 'FAILED') ? 101 : 0,
     cases,
     summaries: [{
       passed: cases.filter(item => item.status === 'ok').length,
       failed: cases.filter(item => item.status === 'FAILED').length,
       ignored: cases.filter(item => item.status.startsWith('ignored')).length,
+      filtered: 0,
     }],
   };
 }
 
 function report(...runs: ReturnType<typeof run>[]) {
   const failed = runs.some(item => item.summaries.some(summary => summary.failed));
-  return { identity: 'r10-architecture/1', status: failed ? 'FAIL' : 'PASS', runs };
+  return { identity: 'r10-architecture/1', status: failed ? 'FAIL' : 'PASS',
+    changedInputs: [], baselineCoverage: [{ status: 'PASS' }], runs };
 }
 
 void test('aligns Cargo commands across reordering and counts repeated observations', () => {
   const first = run('one', [['same', 'ok'], ['same', 'ok']]);
   const second = run('two', [['same', 'ignored, GPU']]);
   const extra = run('one', [['new', 'ok'], ['same', 'ok'], ['same', 'ok']]);
-  const emptyBuild = { command: ['cargo', 'build'], cases: [], summaries: [] };
+  const emptyBuild = { command: ['cargo', 'build'], exit: 0, cases: [], summaries: [] };
   const result = compareRustReports(report(first, second, emptyBuild), report(emptyBuild, second, extra));
   assert.equal(result.originalCasesPreserved, true);
   assert.deepEqual(result.missing, []);
@@ -90,4 +93,33 @@ void test('comparison CLI reports additions, failed candidates, losses and inval
   assert.equal(lost.status, 1);
   assert.equal(JSON.parse(lost.stdout).originalCasesPreserved, false);
   assert.equal(invoke({}).status, 2);
+});
+
+void test('rejects a PASS contradicted by the evidence in either report', () => {
+  const successful = run('one', [['case', 'ok']]);
+  const valid = report(successful);
+  const inconsistent = [
+    { ...valid, changedInputs: [['src/lib.rs', 'old-hash']] },
+    { ...valid, baselineCoverage: [{ status: 'FAIL' }] },
+    { ...valid, runs: [{ ...successful, exit: 101 }] },
+    { ...valid, runs: [{ ...successful, exit: null, error: 'timed out' }] },
+    { ...valid, runs: [{ ...successful, error: 'process error' }] },
+    { ...valid, runs: [{ ...successful, summaries: [{ ...successful.summaries[0]!, filtered: 1 }] }] },
+  ];
+  for (const invalid of inconsistent) {
+    assert.throws(() => compareRustReports(valid, invalid), /after: .*PASS/);
+    assert.throws(() => compareRustReports(invalid, valid), /before: .*PASS/);
+  }
+});
+
+void test('lists every missing observation when Cargo fails before running any test', () => {
+  const original = run('one', [['case', 'ok'], ['case', 'ok']]);
+  const valid = report(original);
+  const aborted = { ...valid, status: 'FAIL', runs: [{ ...original, cases: [], summaries: [], exit: 101 }] };
+  const result = compareRustReports(valid, aborted);
+  assert.deepEqual(result.after, { status: 'FAIL', total: 0, passed: 0, failed: 0, ignored: 0 });
+  assert.equal(result.originalCasesPreserved, false);
+  assert.deepEqual(result.missing, [{ command: original.command, name: 'case', status: 'ok', count: 2 }]);
+  assert.throws(() => compareRustReports(aborted, valid), /before: report contains no test cases/);
+  assert.throws(() => compareRustReports(valid, { ...aborted, runs: [] }), /after: report contains no test cases/);
 });
