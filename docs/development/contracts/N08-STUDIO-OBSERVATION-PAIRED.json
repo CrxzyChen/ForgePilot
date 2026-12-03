@@ -1,0 +1,7 @@
+{
+  "identity":"n08-studio-observation-paired/1",
+  "status":"FROZEN_BEFORE_CAPTURE",
+  "finding":"Current Studio explicitly enables observeSdkAccess and observeSdkSpatial, unlike the previous headless ownership pair. The preceding cross-workload native timing difference therefore does not isolate renderer contention or OS scheduling.",
+  "method":"Reuse exact paired current fixture and current Release executable on both sides. Three fresh pairs,66ticks, alternate order. One side omits SDK work observations; the other enables both ordinary Studio flags. Both collect commit timing and native64handler/frame trace. Compare complete authoritative receipt fields, presentation/audio/UI and saved physics; remove only the six explicit optional diagnostic fields when comparing receipts and assert presence/absence separately. No runtime product flag change. Preserve source-bound original900Tick ownership comparison.",
+  "interpretation":"This isolates optional observation delivery in a headless host. It does not qualify ordinary frame performance, CPU wait, input latency or a removal of Studio diagnostics. Costs remain wall time with bounded stderr overhead."
+}

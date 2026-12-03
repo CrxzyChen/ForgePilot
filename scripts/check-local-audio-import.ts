@@ -1,0 +1,82 @@
+/// <reference types="node" />
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
+import { prepareLocalAudioImport } from '../studio/workspace/local-audio-import.ts';
+
+const root = resolve('.');
+const output = join(root, 'artifacts', `local-audio-import-${Date.now()}`);
+const projectRoot = join(output, 'project');
+cpSync(join(root, 'fixtures/authoring/tank-arena'), projectRoot, {
+  recursive: true,
+  filter: source => !['.git', '.aigame', 'out', 'dist'].includes(source.split(/[\\/]/u).at(-1) ?? ''),
+});
+const kernelCliPath = join(root, 'target/debug/kernelctl.exe');
+const playerExecutablePath = join(root, 'target/debug/ai-game-player.exe');
+const registry = new StudioCommandRegistry({ projectRoot, kernelCliPath, playerExecutablePath });
+const changes = new StudioChangeSetService({ projectRoot, kernelCliPath, registry });
+const sha = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex');
+const sourcePath = '.aigame/local/asset-candidates/test/tone.wav';
+const generatorPath = 'scripts/local-test-generator.txt';
+const script = 'neutral fixture: PCM16 mono, 24kHz, 100ms 440Hz sine at 0.1 amplitude\n';
+const wav = Buffer.alloc(44 + 2400 * 2);
+wav.write('RIFF'); wav.writeUInt32LE(wav.length - 8, 4); wav.write('WAVEfmt ', 8);
+wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22);
+wav.writeUInt32LE(24000, 24); wav.writeUInt32LE(48000, 28);
+wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36);
+wav.writeUInt32LE(4800, 40);
+for (let n = 0; n < 2400; n++) wav.writeInt16LE(Math.round(3276 * Math.sin(n * 2 * Math.PI * 440 / 24000)), 44 + n * 2);
+mkdirSync(join(projectRoot, '.aigame/local/asset-candidates/test'), { recursive: true });
+writeFileSync(join(projectRoot, sourcePath), wav);
+writeFileSync(join(projectRoot, generatorPath), script);
+const input = { sourcePath, outputName: 'local-tone.wav', expectedSha256: sha(wav), generator: { path: generatorPath, sha256: sha(script) }, license: 'original-test-fixture', restrictions: ['test fixture only'] };
+const manifest = 'assets/asset-manifest.json';
+const before = readFileSync(join(projectRoot, manifest));
+const target = join(projectRoot, 'assets/imported/local-tone.wav');
+const change = await changes.propose({ summary: 'Import verified local audio through reviewed transaction', operations: [{ command: 'asset.local_audio.import', input }] });
+assert.equal(change.status, 'awaitingApproval');
+assert.equal(existsSync(target), false);
+assert.deepEqual(readFileSync(join(projectRoot, manifest)), before);
+assert.deepEqual(change.files.map(f => f.path).sort(), [manifest, 'assets/import-settings/local-tone.json', 'assets/imported/local-tone.wav', 'assets/provenance/local-tone.json']);
+// Tampering after proposal cannot silently change the approved binary.
+writeFileSync(join(projectRoot, sourcePath), Buffer.from('tampered'));
+assert.throws(() => changes.approve(change.id), /哈希|候选|preview|changed/iu);
+writeFileSync(join(projectRoot, sourcePath), wav);
+changes.approve(change.id);
+changes.apply(change.id);
+assert.deepEqual(readFileSync(target), wav);
+const provenance = JSON.parse(readFileSync(join(projectRoot, 'assets/provenance/local-tone.json'), 'utf8'));
+assert.equal(provenance.type, 'local-authored');
+assert.equal(provenance.source, 'project-generator-output');
+assert.deepEqual(provenance.generator, input.generator);
+assert.equal(provenance.media.durationMs, 100);
+assert.equal(provenance.media.sampleRateHz, 24000);
+assert.equal('providerId' in provenance, false);
+assert.equal('reviewDecisionId' in provenance, false);
+changes.rollback(change.id);
+assert.equal(existsSync(target), false);
+assert.deepEqual(readFileSync(join(projectRoot, manifest)), before);
+assert.equal(existsSync(join(projectRoot, 'assets/provenance/local-tone.json')), false);
+assert.equal(existsSync(join(projectRoot, 'assets/import-settings/local-tone.json')), false);
+const inspect = (overrides: Record<string, unknown>) => prepareLocalAudioImport(projectRoot, { ...input, ...overrides }, playerExecutablePath);
+assert.throws(() => inspect({ sourcePath: '../outside.wav' }));
+assert.throws(() => inspect({ sourcePath: sourcePath.replace('test/', 'test/../') }));
+assert.throws(() => inspect({ sourcePath: join(projectRoot, sourcePath) }));
+assert.throws(() => inspect({ expectedSha256: '0'.repeat(64) }));
+assert.throws(() => inspect({ generator: { ...input.generator, sha256: '0'.repeat(64) } }));
+assert.throws(() => inspect({ outputName: 'bad.ogg' }), /MIME|类型/iu);
+const invalid = Buffer.from('not a wave');
+writeFileSync(join(projectRoot, sourcePath), invalid);
+assert.throws(() => inspect({ expectedSha256: sha(invalid) }), /解码/iu);
+writeFileSync(join(projectRoot, sourcePath), wav);
+// Directory junctions do not require Windows symlink privilege.
+const outside = join(output, 'outside'); mkdirSync(outside); writeFileSync(join(outside, 'tone.wav'), wav);
+symlinkSync(outside, join(projectRoot, '.aigame/local/asset-candidates/link'), 'junction');
+assert.throws(() => inspect({ sourcePath: '.aigame/local/asset-candidates/link/tone.wav' }), /链接|联接/iu);
+const report = { status: 'PASS', scope: 'preview/approval/apply/rollback, decoded media, candidate/generator tamper, path escape/junction and format rejection', changeId: change.id, output };
+writeFileSync(join(output, 'result.json'), JSON.stringify(report, null, 2));
+registry.dispose();
+console.log(JSON.stringify(report));

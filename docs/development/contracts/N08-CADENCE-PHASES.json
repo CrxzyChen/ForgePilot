@@ -1,0 +1,29 @@
+{
+  "identity": "n08-cadence-phases/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-21T01:15:03.463734+00:00",
+  "basis": "artifacts/engine-product/N08/ordinary-frame-chain-final-verification.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\engine-math\\selected-animation-cadence.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\cadence-phases-before-us_ctmt8\\selected-animation-cadence.ts",
+      "sha256": "561b54219a44eb40ce4152896786389c97ea4b0e5db43f9cf94046ad22e7fad5"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\cadence-phases-before-us_ctmt8\\webgl3d-renderer.ts",
+      "sha256": "7bba0126570b53158cba861e4b60d152c46ba458f1835fd53d06b48df0de9528"
+    }
+  ],
+  "mechanism": "Opt-in actor-phase/1 presentation policy: deterministic semantic actor hash selects a phase within unchanged distance cadence1/2/4. First/revision/cadence change still refreshes immediately; first subsequent deadline may be earlier, never later than old cadence. Later intervals stay at most cadence. No simulation clock, LOD distance, quality, GPU validation, fence, task count or RAF policy changes.",
+  "lifetime": "Decisions including the bounded1..4 next interval remain transactional; failed begin/abort/clear/removal cannot publish or retain stale deadlines. No per-game branch or public protocol/SDK change. One scalar per bounded4096 cadence rows; no new history or GPU allocations. Generic default remains unchanged until ordinary acceptance.",
+  "checks": [
+    "Original cadence3cases retained for default plus new order-independence/cadence-age/near/revision/pause/input-settle/abort/removal/max-frame controls",
+    "Current Game/Scene stationary exact-pixel pointer/resize/device/idle lifecycle original2cases",
+    "Full ordinary A/B same1198objects4200draw600warm3600measure, exact per-actor sampledTick/cadence refresh-age checks and actual skin batch work; preserve original12negative/process checks",
+    "Adopt only successful callback rate gain>=5percent and no fresh-picture regression; then full120inputABBA bothB P95<=100ms and<=meanA+5ms; no favorable rerun"
+  ],
+  "quality": "Do not compare moving pictures against a synchronous-phase pixel oracle: sampled ticks deliberately differ by actor. Verify each refresh samples the current authoritativeTick, held samples remain exact and max frame age does not increase. Stationary and initial picture parity still required.",
+  "qualification": "NOT_RUN",
+  "ordinaryAdopted": false
+}

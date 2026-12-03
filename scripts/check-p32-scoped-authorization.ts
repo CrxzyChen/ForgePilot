@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 
 import { effectiveGenerationApproval } from '../studio/settings/generation-approval-policy.ts';
 
-const projectRoot = resolve('examples/tank-arena');
+const projectRoot = resolve('fixtures/authoring/tank-arena');
 const context = {
   projectRoot,
   threadId: 'thread-r5',
@@ -35,7 +35,7 @@ assert.deepEqual(effectiveGenerationApproval(values, context, now), {
   completionRunId: context.completionRunId,
 });
 for (const other of [
-  { ...context, projectRoot: resolve('examples/pong-2d') },
+  { ...context, projectRoot: resolve('fixtures/authoring/pong-2d') },
   { ...context, projectRoot: null },
   { ...context, threadId: 'another-thread' },
   { ...context, threadId: null },

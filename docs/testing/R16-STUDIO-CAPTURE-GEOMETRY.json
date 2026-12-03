@@ -1,0 +1,23 @@
+{
+  "identity": "r16-studio-capture-geometry/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/testing/R16-STUDIO-COMPACT-HEAP-STATE.json",
+  "failure": "artifacts/engine-functional/R16/studio-compact-heap-state-repetition-1/run-b6BeEp/result.json",
+  "build": "artifacts/engine-functional/R16/studio-heap-state-repetition-1/run-Dm3Bme/result.json",
+  "workload": "First three original UI200/audio32 cycles, 120 distinct dynamic captures each, live scale1->1.5,1.5->2,2->1, same compact observer and owned-window focus. No product changes.",
+  "sequence": [
+    "Original CDP clip",
+    "Original immediate Electron clip",
+    "Electron full immediate",
+    "Exactly two requestAnimationFrame callbacks",
+    "Electron clip after two RAF",
+    "Electron full after two RAF",
+    "CDP full last"
+  ],
+  "rules": [
+    "All six images and geometry/timing/nativeImage scales saved at each paused DPR. No retry until pixels match. Original exact equality remains a separate gate case; collect all scales before evaluating.",
+    "Extra full captures change workload; no memory qualification or improvement claim. No forced GC/cache clear.",
+    "Current build inputs and bundle hashes must match reuse receipt. Preserve earlier mismatch and partial control."
+  ],
+  "qualification": "NOT_RUN"
+}

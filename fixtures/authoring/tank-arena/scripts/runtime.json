@@ -1,0 +1,44 @@
+{
+  "version": "game-project/6",
+  "scene": "scenes/main.game.json",
+  "registry": "capabilities/components.json",
+  "builtin_components": [
+    "core:metadata",
+    "core:prefab-instance",
+    "core:transform2d",
+    "render:camera2d",
+    "render:shape2d"
+  ],
+  "modules": [
+    {
+      "id": "tank:behavior/player",
+      "source": "scripts/behaviors/player-tank.ts"
+    },
+    {
+      "id": "tank:behavior/player-shell",
+      "source": "scripts/behaviors/player-shell.ts"
+    },
+    {
+      "id": "tank:behavior/enemy",
+      "source": "scripts/behaviors/enemy-tank.ts"
+    },
+    {
+      "id": "tank:behavior/game-controller",
+      "source": "scripts/behaviors/game-controller.ts"
+    },
+    {
+      "id": "tank:behavior/explosion",
+      "source": "scripts/behaviors/explosion.ts"
+    }
+  ],
+  "systems": [],
+  "seed": 7,
+  "input_actions": {
+    "input:move-up": "number",
+    "input:move-down": "number",
+    "input:move-left": "number",
+    "input:move-right": "number",
+    "input:primary-action": "number"
+  },
+  "prefabs": []
+}

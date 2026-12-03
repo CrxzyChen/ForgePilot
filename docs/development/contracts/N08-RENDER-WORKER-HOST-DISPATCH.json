@@ -1,0 +1,18 @@
+{
+  "identity": "n08-render-worker-host-dispatch/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": {
+    "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\EngineViewport-before-worker-task-dispatch.tsx",
+    "sha256": "17f8427aaa0e9708fc75256b9586db0f64cb60a98c6afa654e050e9e5ac7c543"
+  },
+  "baseline": {
+    "candidate": 117.1213,
+    "control": 104.3431,
+    "repeat": 95.5662,
+    "retained": false
+  },
+  "change": "Worker host dispatch is a single owned coalescing task rather than waiting for host RAF before sending a private render request. Bitmap consumer retains sole RAF-only visible publication and matching overlay. Direct renderer keeps original RAF scheduling.",
+  "retention": "Original 120 samples, candidate/control/repeat both improve by at least 5ms; unchanged100ms budget. No retries of valid failures to select favorable results.",
+  "qualification": "NOT_RUN"
+}

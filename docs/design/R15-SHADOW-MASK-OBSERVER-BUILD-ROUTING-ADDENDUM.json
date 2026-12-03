@@ -1,0 +1,11 @@
+{
+  "identity": "r15-shadow-mask-observer-build-routing/1",
+  "parent": "r15-independent-shadow-mask-observation/1",
+  "frozen": true,
+  "baseline": "Diagnostic build first failed because copied root Cargo profile tail contained relative third-party patch paths. After routing those paths, Rust E0583 exposed #[path] module directory semantics for native_ui_bundle::state. Neither failure ran or accepted a mask comparison; production sources and manifests stayed unchanged.",
+  "routing": "Resolve original third-party patch paths absolutely, retain original dependency versions and optimization profile (rename only the generated package profile key). Route native_ui_bundle through one artifact source copy whose sole change is an absolute #[path] attribute on its unchanged mod state declaration; state still loads the original production file. Reverse all routing plus five original color/clear substitutions and require original source byte equality before the ten mask cases. Record the independent resolved diagnostic lock separately from the original root lock and initial copied lock.",
+  "scope": "DIAGNOSTIC_BUILD_ROUTING_ONLY",
+  "thresholds": "UNCHANGED_0.5_LINEAR_MASK_SHADOW_IOU_0.95",
+  "defaultBackend": "UNCHANGED",
+  "performance": "NOT_RUN"
+}

@@ -1,0 +1,46 @@
+{
+  "identity": "n08-contiguous-output-read-hint/1",
+  "status": "FROZEN_BEFORE_HINT_CHANGE",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\contiguous-output-before-read-hint-c7sfhqt4\\webgl-animation-skinner.ts",
+      "sha256": "4ada513a9a27267c5bf9a72d3d77dc428e200203920e227d2577e820fe4e6d87"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\contiguous-output-before-read-hint-c7sfhqt4\\selected-skin-output-pool.ts",
+      "sha256": "696c33b8b9e53f9406d1ce8e0206f569294f86667c4c4b174a29a96bffd0cb55"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-model-resource.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\contiguous-output-before-read-hint-c7sfhqt4\\selected-skin-model-resource.ts",
+      "sha256": "146b0525857b5b2d7d157755d06067504ddedfa7ade04b8f9c1c35fc459537aa"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-model-resource.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\contiguous-output-before-read-hint-c7sfhqt4\\webgl-model-resource.ts",
+      "sha256": "7e5a7709c41b5a05254b701b47069d1df583e1713aacc54c540f04ad07ca2b4e"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\contiguous-output-before-read-hint-c7sfhqt4\\webgl3d-renderer.ts",
+      "sha256": "4213fb4a2c07c9dd6000e2439404905f3eabed99fbd0368a154456fc430e65b7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\model-shadow-pass.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\contiguous-output-before-read-hint-c7sfhqt4\\model-shadow-pass.ts",
+      "sha256": "690c09d74aed182c5ab9dd46b74eed7e3e2d5cacc55ca26ae8b0b780f658ea5f"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animated-model-resource.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\contiguous-output-before-read-hint-c7sfhqt4\\webgl-animated-model-resource.ts",
+      "sha256": "f171d7fe60427b413ebbf998112717a26de77ebc46095cc191d5efa759b0b673"
+    }
+  ],
+  "contract": "docs/development/contracts/N08-CONTIGUOUS-CONTROLLER-OUTPUT.json",
+  "baselineInput": "artifacts/engine-product/N08/input-capture-page-prepared-0sV8EQ/capture-lQrK8q/result.json",
+  "baselineAnalysis": "artifacts/engine-product/N08/input-capture-page-prepared-0sV8EQ/capture-lQrK8q/input-gpu-timing-analysis.json",
+  "change": "Only newly allocated contiguous arena buffer usage DYNAMIC_COPY to DYNAMIC_READ. Every arena undergoes full CPU readback before publication; match that usage. No shader,draw count,read size,validation,ownership,normal composition orschedule change. GLusagehint is not a guarantee ofphysicalplacement orspeedup.",
+  "observed": "Current arena inputP95126.6198msFAIL,animationGPU6.643712ms,pairedreadback/validation9.1ms.185measuredqueries plus1pendingretired. Need sameactualGPU/range/window checks andfreshordinarycapture; preservebaseline."
+}

@@ -1,0 +1,74 @@
+{
+  "identity": "r18-integration-case-closure/1",
+  "plan": {
+    "path": "D:\\game-creator\\docs\\design\\ENGINE-FUNCTIONAL-PLAN.json",
+    "sha256": "e0c5b07fae2c5dbe08a896b5996303077847919bf235e5fc299e107152cac8bd"
+  },
+  "caseIds": [
+    "P91-01-C2",
+    "P91-01-C4",
+    "P92-01-C1"
+  ],
+  "references": {
+    "hosts": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-host-parity\\verified-bi1bariq\\record.json",
+      "sha256": "d2291ff4fc446a87adac7e7a9a7e9899f29e35701f43e401bb05063e0014fcd1"
+    },
+    "windows": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-standalone-player-window\\verified-nekvggom\\record.json",
+      "sha256": "c105b7f48646f7a973b961fb9e47e8340e8928c67253c3445933046e09fb788e"
+    },
+    "recovery": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-runtime-revision-integration\\verified-n8q4qrql\\record.json",
+      "sha256": "7f65dcaac3abb9d0d2968dd4c7ac88fef2f59c7001b3f2de36d3722333d8e6ea"
+    },
+    "authoringFailures": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-authoring-failure-baseline\\verified-9ypqa9yd\\record.json",
+      "sha256": "530969da4c80f670a146b019270d501fdd93b78770a81cca92816cccb8244d41"
+    },
+    "restore": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-restore-baseline\\verified-40y281bs\\record.json",
+      "sha256": "345ec8d0fc0c952b14219cb1f5c0c949c7a66eea9d21ec726026dc735c7d0556"
+    },
+    "deliveryClosure": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-delivery-case-closure\\run-k6gdjshi\\result.json",
+      "sha256": "5bfdfdf273291a7158f60bd55660e5c1cbbbe451cd419784093b3ba6dafaab1a"
+    },
+    "admission": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-01-current-admission\\run-w6YRwO\\result.json",
+      "sha256": "101af75ebfd37133713bf094ba7995182e33dee0193057b1ea387cdaca12d251"
+    }
+  },
+  "reviewedSourceChanges": [
+    {
+      "path": "studio/workspace/changesets/index.ts",
+      "before": "b08171f7c7bf9ed32be60eaa1b63141a9ffb8bbe4c67938c437d64af072b595a",
+      "current": "25669a73407f246c74bab7c46ea3e75414aaec518ffeb478a077ec63b96d43e6",
+      "snapshot": "artifacts/engine-functional/r18-rollback-proposal-audit/index-before.ts",
+      "kind": "inverse-rejection-audit",
+      "reason": "Only rejected inverse proposals acquire the missing fixed-code audit; prior successful apply/undo and runtime paths are unchanged. Current inverse conflict and audit controls are bound by deliveryClosure."
+    },
+    {
+      "path": "studio\\compiler\\native-controller-components.ts",
+      "before": "34aa14108ad2c6234f3c3e29dc94afcdb714d340f2a4ba78c5868d004bce9b7a",
+      "current": "e3851feea8cec82245faa70ceccb1de0a80c12870aec922b30650924558e7695",
+      "snapshot": "artifacts\\engine-functional\\R18\\controller-initial-parameters\\run-qKbegP\\compiler-before.ts",
+      "kind": "initial-controller-parameters",
+      "addedBlock": "  for(const field of parameters){\n          if(member.value[field.name]!==value.value[field.name])throw new ProjectError(\n            'NATIVE_CONTROLLER_COMPONENT_INVALID',\n            'Initial controller parameters differ from committed state. Use an SDK parameter write for live changes.',\n            {objectId:input.object,componentId:input.component,fieldPath:`/${field.name}`,\n              controllerComponentId:key.component,expected:value.value[field.name],actual:member.value[field.name]});\n        }\n      ",
+      "reason": "Only rejects mismatched initial controller parameters. Current admission re-executes the original full-scale C3 including all23 negatives; reused runtime fixture parameters agree with committed state."
+    },
+    {
+      "path": "scripts\\engine\\check-r18-preview-cancellation.mjs",
+      "snapshot": "artifacts\\engine-functional\\R18\\preview-cancellation\\run-EmU1rI\\actor-before.mjs",
+      "before": "5075d754ace3eccde7b4a682048d8c925710ff04bfbd4ee858f5a00e85f1d7f2",
+      "current": "d5a0a5d1f1f6428d192f99a3ec40195e199e6536c4d2a7ec3f80ccaec6910659",
+      "kind": "tracked-promise-void-annotations",
+      "reason": "Two explicit void annotations mark promises already retained in pending and awaited together; byte-identical after removing only these annotations."
+    }
+  ],
+  "retainedVerifierFailure": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-integration-case-closure\\run-djldh5pd\\result.json",
+    "sha256": "2dd4bdb7c94d7a5e8f93e36655ad03ad064d016fde57a3c06c41bf22b698071d",
+    "scope": "Verifier initially lacked the already-reviewed exact two void annotations; original queue raw and assertions unchanged."
+  }
+}

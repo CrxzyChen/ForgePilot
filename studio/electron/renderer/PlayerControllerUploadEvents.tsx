@@ -1,0 +1,21 @@
+import type { PlayerControllerUploadObservation } from '../../contracts/native-player-controller-uploads.ts';
+import type { ControllerUploadSourceTarget } from '../../contracts/native-player-controller-upload-source.ts';
+const labels={'controller-transform':'变换初始值','controller-skin-input':'蒙皮输入','controller-morph-deltas':'形变增量','controller-vertex-attributes':'顶点属性','controller-dispatch-parameters':'调度参数','controller-palette':'骨骼矩阵','controller-weights':'形变权重','controller-material-settings':'材质设置','controller-material-texture':'材质纹理'};
+const outcomes={PRESENTED_OR_OFFSCREEN_RENDERED:'本次渲染完成',DEFERRED:'本次渲染延后',FAILED:'本次渲染失败'};
+export function PlayerControllerUploadEvents({data,closed,busy,canLocate,onLocate}:{data:PlayerControllerUploadObservation;closed:boolean;busy:boolean;canLocate:boolean;onLocate:(target:ControllerUploadSourceTarget)=>void}){
+ const c=data.context;
+ const button=(target:ControllerUploadSourceTarget,label:string)=><button type="button" data-action="locate-controller-resource" data-resource-role={target.role} data-resource-path={'path' in target.resource?target.resource.path:undefined} data-resource-id={'id' in target.resource?target.resource.id:undefined} data-resource-hash={target.resource.contentSha256} disabled={busy||!canLocate} onClick={()=>onLocate(target)}>{label}</button>;
+ return <section data-player-controller-uploads data-controller-upload-format={data.format} className="player-diagnostic-resources" aria-label="控制器上传调用记录">
+  <strong>控制器上传 · {data.events.length} 次调用 · {data.events.reduce((n,e)=>n+e.payloadBytes,0)} 字节</strong>
+  <p>记录 CPU 缓冲写入与初始化{data.format==='native-player-controller-upload-events/2'?'及材质纹理写入':''}，不代表 GPU 传输完成或整帧耗时。{closed?'已退出会话的记录。':''}</p>
+  <p data-controller-upload-outcome>{outcomes[data.outcome]}{data.error?` · ${data.error}`:''}{data.errorTruncated?'（错误说明已截断）':''} · {data.complete?'本次记录完整':'本次记录不完整'} · 未记录 {data.droppedEvents} · 归因不完整 {data.unattributedEvents}</p>
+  <p>源快照 Tick {c.sourceTick??'未知'} · 设备代际 {c.deviceGeneration} · 渲染尝试 {c.renderAttempt}</p>
+  <details><summary>提交来源与计量范围</summary><dl><dt>执行会话</dt><dd>{c.sourceSession??'未知'}</dd><dt>执行代际</dt><dd>{c.sourceGeneration??'未知'}</dd><dt>执行修订</dt><dd>{c.revision??'未知'}</dd><dt>场景</dt><dd>{c.sceneId??'未知'}</dd></dl><p>实例和声明的资源依赖不是唯一绘制对象，也不证明哪次编辑触发上传。未计入 GPU 生成的几何、仅分配的缓冲、GPU 复制与回读{data.format==='native-player-controller-upload-events/1'?'、控制器材质':''}、精灵、静态网格、内部资源和 UI 上传。</p></details>
+  {c.resources?<div className="player-upload-dependencies player-controller-upload-context">{(['controller','base'] as const).map(role=><div key={role}>{button({format:'native-player-controller-upload-source-target/1',role,resource:{path:c.resources![role].path,contentSha256:c.resources![role].sha256}},role==='controller'?'查看控制器文件':'查看形变基准')}<code>{c.resources![role].path}</code><code>{c.resources![role].sha256}</code></div>)}</div>:<p>控制器来源元数据不可用；不推测文件路径。</p>}
+  {!canLocate&&<p>此视图暂不支持资源定位。</p>}
+  {!data.events.length?<p data-controller-upload-empty>本次渲染尝试没有记录到控制器上传。</p>:<div className="player-diagnostic-table"><table><thead><tr><th>实例 / 依赖</th><th>调用 / 内容</th><th>字节</th></tr></thead><tbody>{data.events.map((e,i)=><tr key={`${c.renderAttempt}:${i}`} data-controller-upload-event data-controller-category={e.category} data-instance-id={e.instanceId??undefined}>
+   <td><code>{e.instanceId??'共享初始数据 / 实例未知'}</code>{e.attribution==='PARTIAL_OR_UNAVAILABLE'&&<p>归因不完整</p>}{e.resources.map((r,index)=><div key={index}>{'resource' in r?<><code>{r.resource}</code><code>{r.skinId}</code><div className="player-upload-dependencies">{button({format:'native-player-controller-upload-source-target/1',role:'mesh',resource:{id:r.resource,contentSha256:r.contentSha256}},'查看模型依赖')}{button({format:'native-player-controller-upload-source-target/1',role:'animation',resource:{path:r.animationPath,contentSha256:r.animationSha256}},'查看动画文件')}</div><code>{r.animationPath}</code></>:<code>资源身份未知</code>}</div>)}</td>
+   <td>{e.operation==='texture-write'?'纹理写入':e.operation==='buffer-write'?'缓冲写入':'缓冲初始化'}<code>{labels[e.category]}</code>{'texture' in e&&<code data-controller-texture>{e.texture.width} × {e.texture.height} · mip {e.texture.mipLevel} · {e.texture.colorSpace==='srgb'?'sRGB':'线性'}</code>}</td><td>{e.payloadBytes}</td>
+  </tr>)}</tbody></table></div>}
+ </section>;
+}

@@ -1,0 +1,11 @@
+{
+  "identity": "n08-viewport-owned-resource-targets/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "before": "artifacts/engine-product/N08/viewport-owned-before-zta9v_4u/result.json",
+  "source": "studio/electron/renderer/viewport-resource-targets.ts",
+  "baseline": "artifacts/engine-product/N08/engine-profile-progress-jak8gdbh/result.json",
+  "finding": "Current full mixed renderer CPU sampling attributes5.93percent exclusive sample weight to frozenData. Viewport resource selection calls frozenData(drawables) on each replacement drawables array even when the existing private MessagePort receiver has already recursively frozen and registered that graph. This is redundant ownership verification, not a proven sole cause of overload.",
+  "change": "In viewport resource selection only, recognize isPrivateRuntimeRenderData(drawables) before the existing frozenData fallback. Reuse the existing read-only WeakSet proof from the installed private receiver; never register values in the selector. Keep catalog frozenData check, all target selection/serialization, residency key, invalidation, errors and mutable/editor fallback unchanged. No SDK, protocol, worker admission, public validation, shell style, scene load or scheduling threshold change.",
+  "validation": "Use actual MessageChannel structured-clone reception and current private payload ownership. Compare selected strings exactly to the immutable saved source. Instrument own-key traversal on fresh1024-entry private graphs to prove redundant recursive checks disappear. Test unregistered shallow-frozen/accessor/mutable/copy values and selection invalidation/error recovery. Run original resource single-pass and payload ownership assertions unchanged; full ordinary current-source mixed app remeasurement retains4200 callbacks and600warm/3600measured requirements,100ms overload protection and all failures.",
+  "limits": "No fixed window is complete until original capture actually passes. CPU sample weights are not exact durations. Continue preserving N08-01 memory failure and N06 user-deferred listening. No install or publication."
+}

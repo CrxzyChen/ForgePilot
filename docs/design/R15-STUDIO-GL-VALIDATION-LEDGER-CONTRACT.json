@@ -1,0 +1,21 @@
+{
+  "identity": "r15-studio-gl-validation-ledger/1",
+  "parent": "r15-studio-main-draw-state/1",
+  "task": "P82-01",
+  "frozen": true,
+  "remainingDecisions": [],
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "before": "artifacts/engine-functional/R15/studio-frame-after/run-DCoEyJ/result.json",
+  "observation": "Main state reuse passed original16 GPU branches but actual three frame budgets regressed to about50ms. Current implementation queries isTexture on every material slot and getError/isContextLost after every physical uniform; establish measured causal comparison, do not infer benefit from fewer writes.",
+  "selection": "Private context-local validation metadata; retain original main-state API, all original16 assertions and each original call's numeric validation. No public SDK, renderer state reuse across passes, or fabricated GPU capabilities.",
+  "ownership": "Weak metadata identifies only actual context-admitted texture lifetime and program/epoch/valid setter kind+array length. First texture admission calls actual isTexture; first uniform signature performs original GPU call, current-program check and actual error validation before admission. Pure lifetime checks precede all warm hits. Install context-local deleteTexture/deleteProgram/linkProgram notifications, chain existing host methods and preserve actual operation. Deletion marks unavailable; link changes epoch and checks real LINK_STATUS; failed deletion cannot be assumed recoverable. Unsupported raw method bypass is outside this engine-owned adapter contract.",
+  "bounds": "No GPU allocations, strong texture history, frame values or source data in the ledger. Weak keys follow actual handles; max64 legal array-length signatures per uniform. Pass state still64uniform/8units/16KiB. Deletion, program epoch/type/shape changes and unknown/context-foreign handles force original validation or explicit failure. Disabled main state installs no adapter and forwards original calls.",
+  "completion": "Do not remove main pass program/device/error checks before present or cadence commit. Unexpected warm driver errors fail the pass and clear knowledge; cache rows are private requested state, never proof of frame success. Shader-type/shape admission failure is immediate. Derived state admission is not authoritative world/solver/I/O rollback.",
+  "cases": [
+    "All original16 actual GPU main-state assertions unchanged; exact pixels, mutable callers, signedzero, deleted/foreign texture, invalid first and warm uniform type, pressure, failure and disabled path",
+    "Actual texture deletion notification, program deletion/relink and old-location rejection, host wrapper chaining, failed link/deletion conservatism, same-context and other-context admission",
+    "Cold actual checks and warm0 repeated texture/signature device queries, no GPU ownership or strong resource history, final pass error rejection; ordinary full two-host/cadence preserved",
+    "Keep actual v1 three frame regression, compare current same512/32x4 actual driver/query counters and uninstrumented120warm600x3 without changing16.7ms"
+  ],
+  "acceptance": "Internal validation ownership refinement; parent functional/performance acceptance unchanged"
+}

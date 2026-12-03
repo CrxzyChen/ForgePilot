@@ -1,0 +1,16 @@
+{
+  "identity": "ui-text-raster/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "task": "N08-01",
+  "failure": "artifacts/engine-product/N08/studio-startup-memory-matrix-1lcy3ujx/result.json",
+  "owners": "artifacts/engine-product/N08/studio-owner-failure-0an1vw9q/result.json",
+  "priorAllocatorEvidence": "artifacts/engine-product/N08/stable-shell-gpu-pairs-oalVXU/gpu-pairs-analysis.json",
+  "hypothesis": "Repeated small text-surface GPU raster resources can add allocation/reservation churn even when Stop releases the owned images. Use CPU raster for glyph generation and text-only staging, preserving current bitmap composition and atomic publication. This is an allocation-path hypothesis, not proof that it explains all private commit.",
+  "change": "Request willReadFrequently:true only for the glyph scratch OffscreenCanvas and HTML text-only leaf canvases. Image-bearing leaves retain their default context. The admitted descriptor keeps image identity/type fixed. Do not change alpha, smoothing, font geometry, DPI, dimensions, semantic DOM, double buffering, publication ordering, the 256 MiB paint/32 MiB glyph budgets or disposal.",
+  "scope": "Native game UI text staging in the Studio renderer; no global software-rendering flag and no change to viewport WebGL, game rendering, image resources or public SDK contracts. Installed Chromium source uses the hint for CPU raster preference; actual provider/storage behavior must be measured and may still involve mappable shared images.",
+  "correctness": "Freeze both prechange surface and glyph modules. Actual Electron compares complete pixels and geometry for text, focus, enable/visibility, empty/restore, clipping and DPI 1/1.5/2 against that two-module baseline. Preserve original staging-failure and 200-node/36-publication double-buffer assertions and run existing storage-capacity/resize checks. Verify image-bearing leaves retain the default context and original pixels. Reject visual or semantic regressions.",
+  "ordinary": "Only after correctness passes, build a fresh ordinary candidate and run the original native-bootstrap three lifetimes / 360 frames / audio32 / six static pixel pairs / forty original assertions / retirement. Observe actual text context attributes and active/closed allocator providers at the three DPI values; do not claim a requested hint proves GPU-memory removal. Retain CPU/raster timing limitations explicitly.",
+  "numeric": "Only an integrated, behaviorally verified changed candidate may enter one original full three-window matrix. Keep original work, 100ms overload/observation, 1228.8 MiB peak and 30.72 MiB growth budgets, no GC, purge, extra idle/warmup or favorable retries. CPU/GPU/full-frame qualification remains N08-02, not a claim from this finite memory workload.",
+  "references": ["https://raw.githubusercontent.com/chromium/chromium/152.0.7977.65/third_party/blink/renderer/core/html/canvas/html_canvas_element.cc", "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.65/third_party/blink/renderer/modules/canvas/canvas2d/canvas_rendering_context_2d.cc"],
+  "qualification": "NOT_RUN"
+}

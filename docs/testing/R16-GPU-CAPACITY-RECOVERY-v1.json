@@ -1,0 +1,19 @@
+{
+  "identity": "r16-gpu-capacity-recovery/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/testing/R16-PLAYER-GPU-CLOSE-PROFILE-v1.json",
+  "capacity": {
+    "selection": [1, 2048, 3600],
+    "entry": "Separate real-device probe compiling the exact current production window_gpu_profile.rs against the verified private Release dependency artifacts.",
+    "work": "Each fresh device submits capacity+1 real offscreen clear passes. The first capacity passes have timestamp pairs; the last deliberately exceeds capacity. Never call presented because these are offscreen passes.",
+    "assertions": "Readback returns exactly capacity raw pairs, finite positive period, ordered u64 decimal timestamps, exact unique observation IDs, no validation errors, one omitted submission and all presentSubmitted=false. Status remains INCOMPLETE, never MEASURED. Cover both query sets at capacity3600 and the2048 boundary. Retain the original1..3600 unit coverage separately.",
+    "deadline": "Production500ms readback deadline; observer duration is diagnostic and is not a frame-performance qualification."
+  },
+  "recovery": {
+    "entry": "One original20-action ordinary native Player input/pixel/audio journey on actual96DPI with --profile-frames3600 and the existing explicit development injection AIGAME_PLAYER_SMOKE_DEVICE_LOSS_AT_FRAME=60.",
+    "assertions": "Keep all original journey assertions. Exactly one lost generation must remain an INCOMPLETE segment with unavailable raw timestamps, while new-generation queries have real timestamps. Old/new explicit identities are unique and match exact CPU and present-submitted records. The whole GPU report must remain INCOMPLETE. Native UI/audio/worker/renderer retirement and original2000ms user-close bound remain required.",
+    "limits": "This is a deliberate recovery control, not an ordinary performance measurement or proof that lost-generation GPU timing is available."
+  },
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

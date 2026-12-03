@@ -1,0 +1,17 @@
+{
+  "version":"r10-ui-atomic-state-batch/1",
+  "scope":"Shared Rust UI state commit prerequisite for game-driven UI in Studio and Player",
+  "limits":{"patches":256,"documentNodes":4096,"totalTextUtf8Bytes":65536},
+  "assertions":[
+    "Validate every node and aggregate final text budget before committing source, presentation or interaction",
+    "Unknown/duplicate IDs, panel text and over-limit requests reject atomically",
+    "Parent/child patches resolve final inherited state independent of request order",
+    "Overlapping subtrees visit each affected node once; unrelated branches remain unvisited",
+    "Same-value updates do zero node work and no layout or source parse",
+    "Changing multiple texts may transfer the existing text budget without an intermediate oversize rejection",
+    "Focus and held input change only on successful commit; invalid batches preserve pending activation",
+    "Single-node API uses the same transaction and preserves prior behavior"
+  ],
+  "notCovered":["guest SDK admission","host publications","Player rendering","performance qualification"],
+  "qualification":"NOT_RUN"
+}

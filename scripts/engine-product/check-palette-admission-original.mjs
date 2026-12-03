@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine/check-r15-controller-palette.ts'),prior='artifacts/engine-functional/R15/controller-project-admission/run-H94lNr/result.json',fresh='artifacts/engine-functional/R15/controller-project-admission/run-O8E07l/result.json';
+let code=readFileSync(source,'utf8');assert.equal(code.split(prior).length,2);code=code.replace(prior,fresh);
+const before="],['scripts/engine/check-r15-controller-palette.ts',";assert.equal(code.split(before).length,2);
+code=code.replace(before,'],['+[import.meta.filename,fresh].map(p=>JSON.stringify(p)).join(',')+",'scripts/engine/check-r15-controller-palette.ts',");
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,prefix,_q,p)=>prefix+JSON.stringify(pathToFileURL(resolve(dirname(source),p)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/palette-admission-original-adapter-')),generated=join(out,'check.ts');writeFileSync(generated,code);
+writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),prior,fresh,freshSha256:hashFile(fresh),generated,generatedSha256:hashFile(generated),scope:'Only refresh prerequisite fixture identity; all original three cases and assertions unchanged'},null,2));
+await import(pathToFileURL(generated).href);

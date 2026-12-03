@@ -1,0 +1,7 @@
+{
+  "identity":"n08-owned-constraint-pose/1",
+  "status":"FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline":"artifacts/engine-product/N08/studio-engine-profile-prepared-hQyEJQ/capture-69xjHz/cold-native-analysis.json",
+  "change":"Internal PoseProgram constraint handoff consumes its already detached sampled pose map. Preserve source/hash/skeleton checks, retargeting, IK solve, errors, bone replacement and unrelated node entries. Reuse owned non-bone keys/poses rather than copying them into a second BTreeMap. Public borrowed apply retains copy isolation. No SDK/protocol, cache/retention budget, Tick/scheduler or rollback change.",
+  "acceptance":"Freeze old sources and binaries first. Compare every pose field by f64 bits across original borrowed behavior and owned path, including signed zero, non-bone nodes, receiver/source key collisions, varying targets/weights and original invalid-source/pose/IK errors. Prove retained node string allocation ownership, not just values. Run animation and relevant runtime tests, current Release Studio/Player builds and actual ordinary window. Preserve all failures and unmeasured qualification; local copy reduction is not a frame-rate pass."
+}

@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {spawn} from 'node:child_process';
+import {build} from 'esbuild';
+import electron from 'electron';
+const original=resolve(process.argv[2]),out=join(original,process.argv[3]??'fresh-process');assert.equal(JSON.parse(readFileSync(join(original,'electron-result.json'),'utf8')).status,'PASS');mkdirSync(out);
+await build({entryPoints:['scripts/check-n14-save-recovery-reopen-probe.ts'],outfile:join(out,'probe.cjs'),bundle:true,platform:'node',format:'cjs',external:['electron']});
+const child=spawn(electron as unknown as string,[join(out,'probe.cjs')],{windowsHide:true,env:{...process.env,AIGAME_STUDIO_ROOT:join(original,'app'),AIGAME_STUDIO_USER_DATA:join(original,'profile'),AIGAME_STUDIO_UI2_GATE_PROJECT:join(original,'project'),AIGAME_COMPUTE_SERVICE_DIRECTORY:join(original,'service'),N14_REOPEN_OUTPUT:out,N14_SAVE_MAIN:join(original,'app/dist/electron/main/main.js')},stdio:['ignore','pipe','pipe']});
+let log='';child.stdout.on('data',b=>log+=b);child.stderr.on('data',b=>log+=b);const timer=setTimeout(()=>child.kill(),90000);const exit=await new Promise(r=>child.once('close',r));clearTimeout(timer);writeFileSync(join(out,'electron.log'),log);assert.equal(exit,0,log.slice(-4000));assert.equal(JSON.parse(readFileSync(join(out,'result.json'),'utf8')).status,'PASS');console.log(JSON.stringify({status:'PASS',out,pid:child.pid}));

@@ -1,0 +1,77 @@
+{
+  "identity": "r18-workbench-visible-preview/1",
+  "status": "FROZEN_BEFORE_GUI_ACTORS",
+  "fixture": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\prepared-sdk-82_1vb1k\\fixture.json",
+  "fixtureSha256": "bf9516813d8b1b4fc3f2b610f328e07f03e246450ca1bbbcfb304d5c7a3f0109",
+  "preparedDelivery": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-ordinary-approval-isolation\\desktop-8nsikcb4\\prepared.json",
+    "sha256": "300f3a7460fbc30415e488ab5dd02910854205791119bbca5a7e0ca390df3aad"
+  },
+  "reuseActor": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\prepared-05ldo8vu\\check-r17-workbench-authoring-journey.mjs",
+    "sha256": "33c8dee8b1a2dad45625457bc4ea8b31eddbb7a3d1791331ae5c9904bc78c190"
+  },
+  "originalCriteria": [
+    "P91-01-C1",
+    "P91-01-C4",
+    "P92-01-C1",
+    "P92-01-C2",
+    "P92-01-C3",
+    "P92-01-C4"
+  ],
+  "scope": "Supplement the existing approval/build/portable journey with visible actual Game viewport. Reuse authored source unchanged. Observe two advancing rendered Ticks and a paused stable frame; no numeric, physical-input or physical-audio qualification.",
+  "scale": {
+    "id": "neutral-engine-profile-v1",
+    "presets": [
+      "2d",
+      "3d",
+      "mixed"
+    ],
+    "gameplayObjects": 1024,
+    "animatedActors": 32,
+    "materialsPerActor": 4,
+    "warmupFrames": 600,
+    "sampleFrames": 3600,
+    "repetitions": 3,
+    "longRunMinutes": 60,
+    "resolution": [
+      1280,
+      720
+    ],
+    "simulationHz": 60,
+    "seed": 1801
+  },
+  "changesPerJourney": 8,
+  "journeysPerPreset": 1,
+  "seed": 1801,
+  "replayTicks": 144,
+  "componentQueryPageSize": 256,
+  "observerTimeouts": {
+    "startupMs": 120000,
+    "uiStateMs": 60000,
+    "cdpMs": 20000,
+    "portableProcessMs": 60000
+  },
+  "buildDeadlineMs": 60000,
+  "stopCondition": "One visible rendered preview per preset and normal private application exit. Do not repeat approval or build.",
+  "noProductClientReplacement": true,
+  "formalAdmission": false,
+  "qualification": "NOT_RUN",
+  "priorProfile": {
+    "path": "docs\\testing\\R18-WORKBENCH-JOURNEY-BASELINE-v1.json",
+    "sha256": "b390b1ad372ef848d73b5c68f44f9f5887433e4e42838929ff701c94c0159232"
+  },
+  "preservedFailure": {
+    "path": "artifacts/engine-functional/R18/P91-01-workbench-journey-baseline/run-o1bOqC/result.json",
+    "sha256": "87750f77fd7838a8639554165b3b89fcbcebf5e302cdd57c70e1bf972002bd7d"
+  },
+  "changes": "3d/mixed slot6 edits ordinary SDK callback to write p_speed at Tick0, instead of authoring inconsistent initial controller state. Compile rejection verified separately. Other operations, scale, budgets, actor assertions and 2d preserved. Rebuilt current private Studio for compiler fix.",
+  "journey": {
+    "path": "artifacts/engine-functional/R18/P91-01-workbench-journey-baseline/run-XWbQPH/result.json",
+    "sha256": "1ede094ec34fa00bc86412f59d1747263b16498f56a70f04cebe3730fee8b475"
+  },
+  "observations": {
+    "path": "artifacts/engine-functional/r18-workbench-journey/run-hcrdXs/observations.json",
+    "sha256": "e08d656f59843d3ba72035789256086f1e74a837624dea0bebdffaf8cf4fd37e"
+  }
+}

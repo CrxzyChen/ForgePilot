@@ -1,0 +1,30 @@
+{
+  "identity": "n08-game-host-event-loop/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "date": "2026-10-22",
+  "baseline": "artifacts/engine-product/N08/host-services-verification-f7nxmdsi/render-owner-acceptance.json",
+  "sourceBaseline": "artifacts/engine-product/N08/game-host-event-loop-oyvp0mnx/baseline.json",
+  "measurement": {
+    "selection": "AI_GAME_PLAYER_EVENT_LOOP_PROFILE=1; absent or 0 disables collection and probe thread",
+    "callbacks": "Actual Winit callback wall spans, including early-return/error paths; nested stages retain parent identity and exclusive residual. Startup, measured runtime and post-loop teardown remain distinct.",
+    "stages": "UI viewport, state validation, layout, input/hit testing, immutable paint snapshot; commit identity/session validation, persistence admission, snapshot/controller installation; audio admission and render completion handling",
+    "latency": "Independent bounded 7ms probe records timer scheduling overshoot separately from send-to-handler latency. At most one outstanding probe, skipped sends and unhandled final probe explicit. Probe is never a gameplay clock or input substitute.",
+    "bounds": "262144 completed spans and 32768 dispatch samples; any truncation or stack imbalance invalidates diagnosis; no file IO or JSON encoding inside spans",
+    "scope": "Wall time includes OS preemption. Callback CPU occupancy and OS keyboard/photon latency are not inferred. Unattributed event-pump/driver/OS time remains explicit.",
+    "workloads": "Unchanged ordinary mixed fixture plus neutral retained UI/state workload; report actual layout, validation and state change coverage, not zero cost for unexercised branches"
+  },
+  "changeRules": [
+    "Measure before choosing work to move; do not move tiny validation merely to add threads",
+    "Background preparation takes detached versioned state, never live world or mutable interaction state; revalidate generation and ordered commit boundary before installation",
+    "Reliable actions, UI hit testing semantics, capacity, invalidation, cancellation, recovery and failed-session handling remain unchanged",
+    "No recurring whole-world copy, unbounded queues or synchronous background joins on the ordinary interaction path",
+    "Keep source-bound failures and original assertions; evaluate ordinary input, lifecycle, complete CPU/GPU, authoritative cadence and new-state submissions after changes"
+  ],
+  "qualification": {
+    "ordinary": "NOT_RUN",
+    "fullN08ProfileMatrix": "NOT_RUN",
+    "sixtyMinuteStability": "NOT_RUN",
+    "physicalInputToPhoton": "NOT_RUN",
+    "listening": "OWNER_DEFERRED"
+  }
+}

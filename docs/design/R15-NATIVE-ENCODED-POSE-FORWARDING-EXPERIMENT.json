@@ -1,0 +1,12 @@
+{
+  "identity": "r15-native-encoded-pose-forwarding-experiment/1",
+  "parent": "r15-render-animation/1",
+  "frozen": true,
+  "remainingDecisions": [],
+  "priorRejected": "artifacts/engine-functional/R15/native-pose-f64-prototype/run-z2ynmO/result.json",
+  "currentInputFailures": "artifacts/engine-functional/R15/controller-studio-input-pixel/run-VYbLgo/result.json",
+  "currentCyclesPassed": "artifacts/engine-functional/R15/studio-same-host-cycles/run-XnMzU3/result.json",
+  "justification": "The prior diagnostic reconstructed/validated a canonical full pose from binary numbers and showed no reliable full cost advantage. Current presentation admission validates every encoded lane and semantic field eagerly but allocates canonical poses/worlds only on access, and can forward a separately copied private encoded cache. Test this changed consumer workload before considering any native integration; do not revive the prior rejected eager path.",
+  "comparison": "Actual complete unchanged32actor parent epochs: current JSON.parse plus private owning pose admission, requested socket/deformation reads and full numeric forwarding versus strict canonical base64 parse plus current complete presentation encoded admission, same socket/deformation reads and independent complete numeric forwarding. Prepare transport strings outside interval. Alternate three route orders,120warm600measured each. Compare every forwarded bit and every lazily available semantic field against original outside timing; all fields remain available and validated, no field skipped in admission.",
+  "limits": "Offline Node consumer/forwarding only. Native encoding/serde, actual queue/pipe, lifecycle, SDK, ordinary host and CPU/input/RSS are NOT_RUN. No production format, native command, port, ownership registration, SDK or delivery change is authorized by this experiment alone. Buffer intrinsic experiment LuFyWC saves only microseconds; it is not integrated or treated as a fix for multi-millisecond input failures."
+}

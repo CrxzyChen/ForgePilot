@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aigame://schemas/game-sdk-description/2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaId",
+    "contract",
+    "engineVersion",
+    "backend",
+    "manifestVersion",
+    "state",
+    "sdkVersion",
+    "protocol",
+    "implementation",
+    "qualification",
+    "costBasis",
+    "limits",
+    "diagnostics",
+    "limitations",
+    "operations",
+    "evidence"
+  ],
+  "properties": {
+    "schemaId": {
+      "const": "aigame://schemas/game-sdk-description/2"
+    },
+    "contract": {
+      "const": "game-sdk-description/2"
+    },
+    "engineVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "backend": {
+      "enum": [
+        "game-runtime"
+      ]
+    },
+    "manifestVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "enum": [
+        "selection-checked",
+        "invalid-configuration"
+      ]
+    },
+    "sdkVersion": {
+      "enum": [
+        "game-sdk/2",
+        null
+      ]
+    },
+    "protocol": {
+      "enum": [
+        "native-session/6",
+        null
+      ]
+    },
+    "implementation": {
+      "const": "partial"
+    },
+    "qualification": {
+      "const": "NOT_EVALUATED"
+    },
+    "costBasis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "operations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "minManifest",
+          "cost",
+          "visibility",
+          "state",
+          "instrumentation"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minManifest": {
+            "enum": [
+              2,
+              4,
+              5,
+              6,
+              7,
+              10
+            ]
+          },
+          "requiredCapability": {
+            "enum": [
+              "native-scene-audio/1",
+              "native-scene-audio/2",
+              "native-scene-animation/1",
+              "native-scene-navigation/1",
+              "native-scene-physics/1",
+              "native-scene-physics/2",
+              "native-scene-physics/3",
+              "native-physics-prefabs/1",
+              "native-persistence-mailbox/1",
+              "native-persistence-mailbox/2",
+              "native-scene-composition/1",
+              "native-game-flow/1",
+              "native-game-flow/2",
+              "native-game-pause/1",
+              "native-object-behavior/1",
+              "native-object-behavior/2",
+              "native-scene-navigation/2",
+              "native-scene-audio/3",
+              "native-scene-audio/4",
+              "network-session/1",
+              "native-scene-physics/4",
+              "native-scene-navigation/3"
+            ]
+          },
+          "requiredPhysicsDimension": {
+            "enum": [
+              "3d",
+              "2d"
+            ]
+          },
+          "cost": {
+            "type": "string",
+            "minLength": 1
+          },
+          "visibility": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "available",
+              "requires-manifest-upgrade",
+              "requires-capability-selection"
+            ]
+          },
+          "instrumentation": {
+            "const": "NOT_IMPLEMENTED"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "requires-capability-selection"
+                }
+              },
+              "required": [
+                "state"
+              ]
+            },
+            "then": {
+              "required": [
+                "requiredCapability"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "executionRevision",
+        "checks"
+      ],
+      "properties": {
+        "status": {
+          "const": "NOT_BOUND"
+        },
+        "executionRevision": {
+          "type": "null"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "scenario",
+              "command"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scenario": {
+                "type": "string",
+                "minLength": 1
+              },
+              "command": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "selection-checked"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "backend": {
+            "const": "game-runtime"
+          },
+          "manifestVersion": {
+            "enum": [
+              "game-project/2",
+              "game-project/3",
+              "game-project/4",
+              "game-project/5",
+              "game-project/6",
+              "game-project/7",
+              "game-project/8",
+              "game-project/9",
+              "game-project/10"
+            ]
+          },
+          "sdkVersion": {
+            "const": "game-sdk/2"
+          },
+          "protocol": {
+            "const": "native-session/6"
+          },
+          "operations": {
+            "minItems": 1
+          },
+          "limits": {
+            "minProperties": 1
+          },
+          "diagnostics": {
+            "minItems": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "operations": {
+            "maxItems": 0
+          },
+          "limits": {
+            "maxProperties": 0
+          },
+          "diagnostics": {
+            "maxItems": 0
+          },
+          "sdkVersion": {
+            "type": "null"
+          },
+          "protocol": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "invalid-configuration"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "backend": {
+            "const": "game-runtime"
+          }
+        }
+      }
+    }
+  ]
+}

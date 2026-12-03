@@ -1,0 +1,41 @@
+{
+  "identity": "r15-selected-studio-frame-palette/3",
+  "parent": "r15-render-animation/1",
+  "task": "P82-01",
+  "frozen": true,
+  "remainingDecisions": [],
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "before": {
+    "ordinaryMeasurement": "artifacts/engine-functional/R15/studio-frame-after/run-KIH4Z5/result.json",
+    "measuredRevisionScope": "Before later counter-lifetime/opt-in observation edits; preserve exact receipt fingerprints and three26ms budget failures. Not current parent qualification.",
+    "stageDiagnostic": "artifacts/engine-functional/R15/studio-phase-diagnostic/run-S7zPN4/result.json",
+    "stageScope": "Actual512/32x4 walk ticks150..158,32 bounded observed draw invocations; animation binding CPU+GPU-wait aggregate P95 12.7ms, shadow driver submission2ms. Individual P95 values are not additive; no GPU timestamp attribution.",
+    "paletteCounters": "NOT_INSTRUMENTED_BEFORE"
+  },
+  "selection": "Private derived1.9 Studio frame preparation. No SDK or content/DTO change. Original legacy paths, sampler detached-copy behavior and all original tests remain.",
+  "admission": "Only a preview source actually returned through the admitted selected resource loader is branded in a private WeakSet. Cold loader freezes the derived source graph, preview version fields, part metadata and bone mapping. This does not freeze or mutate authoritative Game IR. Numeric vertex arrays remain protected by the existing private GPU-input copy. Unbranded sources cannot obtain selected frame palette reuse.",
+  "key": "Keep version2 exact validated source/skin/clip/effective-time index. On a time miss, sample using the unchanged original sampler, then compare every semantic node ID and all translation/rotation/scale components with Object.is against bounded detached pose rows for the same frozen source and skin. Exact numeric pose equality may reuse its already validated palette. No pose-string hashing, interpolation specialization, static-clip/game-name fast path, normalization, approximation or merged clocks. Different pose ordering conservatively misses; no sorted-ID assumption or dropped channel.",
+  "values": "Original sampler and palette validation remain on actual misses. Pose rows retain detached sampled poses and matrices; time index aliases the immutable private row without duplicating matrices. Returned matrices are detached. Failed sampling/preparation cannot establish a successful row or index. Disabling reuse always runs original sample+palette work.",
+  "budget": {
+    "timeIndexEntries": 256,
+    "poseRows": 256,
+    "retainedBytesEstimate": 8388608,
+    "pressure": "Use an existing exact live pose row if present without adding an index; otherwise compute original palette without retaining rows. Account detached pose vectors/IDs, matrix values/IDs, index keys and map/row overhead; do not claim OS heap measurement."
+  },
+  "observations": "Count original palette preparations, exact time hits and exact pose hits separately; report time-index entries, retained pose rows and combined retained estimate. These are not authoritative actor/controller work, GPU allocations or readbacks. No improvement inferred from counts alone.",
+  "validation": [
+    "Exact matrices against original sampled clip->palette at independently anchored/looped/clamped clocks; equal effective time in the same frozen source/skin reuses, different clip/time float64 bits/source/skin misses; returned Map/matrix mutation is isolated",
+    "Unadmitted source, bad animation/clip/anchor/precision and malformed cold source reject; pressure/disabled mode use original sample+palette preparation; new frame cannot inherit rows",
+    "Original actual1/2/4 cadence and full512/32x4 two-host pixels execute unchanged, private GPU output pressure/error/release proof remains",
+    "Opt-in phase diagnostic and uninstrumented120warm600 frames x3 retain original16.7ms frame budget and every failure; no controller3, complete journey, RSS/input/totalGPU acceptance from this slice",
+    "Independent idle phases with different times and exact equal sampled poses share matrices; moving/clamped/looped states stay exactly equal to original, signed-zero/different pose values conservatively miss. Preserve version1 string-key and version2 idle regression evidence."
+  ],
+  "acceptance": "Partial P82 preparation optimization. Existing unmet budgets remain failures; P82/R15/R18 are not accepted by a cache count or short diagnostic.",
+  "supersedes": {
+    "identity": "r15-selected-studio-frame-palette/2",
+    "baseline": "artifacts/engine-functional/R15/studio-playback-palette-before/run-WcAl8b/result.json",
+    "diagnostic": "artifacts/engine-functional/R15/studio-idle-phase-diagnostic/run-uKlwZq/result.json",
+    "ordinaryMeasurement": "artifacts/engine-functional/R15/studio-frame-after/run-PR66wd/result.json",
+    "observation": "Different independent idle clock times led to128 palette computations on refreshed frames despite identical sampled poses; short binding P9515.4ms and current three frame-budget failures are preserved."
+  }
+}

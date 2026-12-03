@@ -1,0 +1,15 @@
+{
+  "identity": "r18-publication-bridge-demand/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "finding": "The installed main publication callback sends every publication through workspaceRuntimeState even when ordinary Workbench consumes only the private MessagePort. That extra IPC has no subscriber in the default path.",
+  "requirements": [
+    "Only send ordinary IPC while at least one legacy preload subscriber exists; do not change the private port stream or its ACK/backpressure/layout rules.",
+    "Preload coalesces listener demand; subscriptions and cancellations serialize across pending acknowledgments. No per-Tick registration or retained publication queue.",
+    "Register before requesting a complete baseline; old raw publication and full-state interfaces remain supported, including simultaneous consumers and repeated cancellation.",
+    "Authenticate watch updates to the active main frame and renderer URL; reject malformed demand and clear ownership on navigation, renderer retirement and destruction.",
+    "No current renderer replacement or install. Freeze original callback work baseline before editing, verify both channel semantics and errors, run a current ordinary window and current legacy-subscription interaction.",
+    "Performance diagnostics do not close complete frame/input/memory/reference-hardware qualification."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

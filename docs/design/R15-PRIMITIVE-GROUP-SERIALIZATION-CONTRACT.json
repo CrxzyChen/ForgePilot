@@ -1,0 +1,13 @@
+{
+  "identity":"r15-primitive-group-serialization/1",
+  "parent":"r15-render-animation/1",
+  "task":"P83-02",
+  "frozen":true,
+  "statusAtFreeze":"NOT_IMPLEMENTED",
+  "remainingDecisions":[],
+  "baseline":"Current normal short yUHbvE total CPU P95 17.6ms,120warm132measured/one run, unqualified. CDP 3Sgrib:primitiveGroupKey150636us/shadow groupKey73408us across252frames, diagnostic only.",
+  "selection":"Avoid JSON replacer callbacks only when every original value is proven to be a plain scalar with no negative zero. Main fast path requires absent asset/texture and null or plain exact six-field untextured material binding; current material/matrix/scale admission stays intact. Shadow fast path covers its original flat scalar tuple. Everything else uses the exact original negative-zero replacer, including unsupported types, textures, extra fields, getters and toJSON. Original key bytes/group order/mirroring, render calls, geometry and input scope unchanged.",
+  "ownership":"No cache, retained rows or new GPU allocation. This is a serialization dispatch only. No admitted source or validation becomes optional.",
+  "acceptance":"Exact original stringify-with-negative-zero oracle over tens of thousands of deterministic valid, reordered, textured, extra-field, f64 signed-zero, nonfinite, missing, getter/toJSON and exceptional inputs. Original branch assertions, normal main/shadow reference pixels,1/2/4 cadence and actual context/lifecycle tests retained.",
+  "qualification":"NOT_RUN"
+}

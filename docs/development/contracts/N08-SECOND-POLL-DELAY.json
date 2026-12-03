@@ -1,0 +1,26 @@
+{
+  "identity": "n08-second-poll-delay/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": {
+    "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\second-poll-delay-before-0uupb5hm\\viewport-presentation-scheduler.ts",
+    "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+  },
+  "basis": "artifacts/engine-product/N08/input-capture-page-prepared-D6ITEQ/capture-iMx2k1/permission-poll-timers.json",
+  "change": "Second preparation delay4 to1ms; first0,max2 tasks,oneRAF,onependingtask and RAF-only publication unchanged.",
+  "hypothesis": "86.158 of104.358ms cache-permission-to-second-poll wait intersects requested timer delay. Permission is not GPU readiness; an earlier poll can fail and defer to RAF. Retain only after actual ordinary repeated comparison.",
+  "checks": [
+    "Original frozen7 scheduler/owner/early cases and candidate exact second-delay1 variants",
+    "Actual Game/Scene pixels input idle device retirement",
+    "candidate-control-candidate ordinary120inputs with diagnostics absent and5 corruption controls; bothcandidateP95 <=100ms and >=3ms better than adjacentcontrol, otherwise exactrestore"
+  ],
+  "invariants": [
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "stable visible UI presenter",
+    "RAF-only publication",
+    "max2 preparation attempts",
+    "original numeric/GPU validation and workload budgets"
+  ],
+  "qualification": "NOT_RUN"
+}

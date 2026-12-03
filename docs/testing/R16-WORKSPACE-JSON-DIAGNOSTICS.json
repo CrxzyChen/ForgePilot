@@ -1,0 +1,16 @@
+{
+  "identity": "r16-workspace-json-diagnostics/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "parent": "docs/architecture/0027-framework-owned-runtime-performance.md",
+  "baselineEvidence": "artifacts/engine-functional/R16/ui-audio-retainer-diagnostic/run-Ukm9rA/result.json",
+  "problem": "Actual StudioCommandRegistry.snapshot/file-tree reads and parses every JSON document on each refresh. Separate eight-cycle allocation profiling estimates1754MiB allocated along that unchanged path, amplified by valid and invalid exported packages in the neutral fixture.",
+  "proposedOwner": "One registry-owned JSON syntax diagnostic cache. Key by host-private path and full current byte hash. Keep only hash and syntax diagnostic, at most4096entries and524288UTF16path units; one64KiB streaming-hash scratch. Prune deleted paths after a successful inventory; clear on registry disposal. These are metadata/payload bounds, not a claim about exact V8 or OS RSS.",
+  "freshness": "Hash every current file byte on every lookup, including same-size/same-mtime edits. On a miss, read and parse actual bytes, cache the hash of exactly those parsed bytes. Never reuse status based on metadata alone. I/O failure is not cached as clean. Preserve existing file-tree diagnostic semantics and still return current size/git/AI fields.",
+  "cases": [
+    "Repeated actual registry snapshots preserve file rows while unchanged JSON no longer takes repeated whole-file UTF8 reads/parses; hashing I/O remains explicit",
+    "Same-size/same-mtime valid-to-invalid-to-valid edits update diagnosticCount1/0 on the next snapshot",
+    "Deletion, recreation and invalid JSON preserve current file enumeration and failure behavior",
+    "Standalone owner exercises small configured capacity, key budget, removal pruning and disposal; no exposed protocol handles or SDK cache bypass"
+  ],
+  "limits": "Freeze a source-snapshotted failure baseline before modifying production. Preserve the full UI200/audio32 lifecycle fixture and original editor checks. This does not cache scene compilation or reference outputs, skip filesystem validation, reduce project content, or establish the32MiB process-tree budget."
+}

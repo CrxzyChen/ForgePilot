@@ -1,0 +1,17 @@
+{
+  "version": "r10-physics-save-contact-graph/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "backend": "rapier/0.36.0",
+  "scope": "Contact/intersection graph adjacency, collider graph index coarena and persistent island contact-link tables; not manifold numeric/workspace or solver color/bucket admission",
+  "limits": {"nodesPerGraph":16384,"edgesPerGraph":262144},
+  "checks": [
+    "Every edge belongs exactly once to each endpoint adjacency list; next/previous links are bounded, reciprocal and acyclic",
+    "No self-pairs, duplicate unordered collider pairs or duplicate node identities; graph colliders are live or explicitly retired",
+    "Collider coarena generation/node mappings agree in both directions with each graph",
+    "Contact-pair collider IDs match edge endpoints; island link location tables are reciprocal and complete for touching live members",
+    "Island contact links agree with live collider parents and retain only valid prior-generation deleted body endpoints",
+    "Actual 2D/3D contact and sensor graphs, sleep/wake and deletion/reuse pass; resealed corrupt adjacency and cross-links reject",
+    "Validation does not mutate or rebuild solver graphs or admit external restoration"
+  ],
+  "qualification": "NOT_RUN; manifold/recycling/workspace semantics, solver buckets, broad-phase caches and host restore remain required"
+}

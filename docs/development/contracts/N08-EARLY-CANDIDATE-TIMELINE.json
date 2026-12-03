@@ -1,0 +1,12 @@
+{
+  "identity": "n08-early-candidate-timeline/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "parent": "docs/development/contracts/N08-EARLY-CANDIDATE.json",
+  "events": "Same bounded version2fence/RAF/preparation events and scalar scheduler counts as previous diagnostic. Classify each existing fence submission by its enclosing RAF or preparation callback; no additional GPU polls, queues or work.",
+  "measurement": "15seconds after cold readiness,16384rows/2MiB maximum,13PID birth identities and complete ledger. Include all preparation plus RAF CPU until an actual completed frame. Keep unfinished candidates and unattributed tail CPU explicit. Diagnostic capture PASS never implies runtime performance PASS; preserve overload and ordinary windows.",
+  "sources": [
+    "scripts/engine-product/prepare-early-candidate-timeline.mjs",
+    "scripts/engine-product/capture-early-candidate-timeline.mjs",
+    "scripts/engine-product/analyze-early-candidate-timeline.mjs"
+  ]
+}

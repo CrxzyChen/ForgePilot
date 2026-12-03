@@ -1,0 +1,11 @@
+{
+  "identity": "studio-card-clip-mechanism/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "task": "N08-01",
+  "experiment": "docs/development/contracts/N08-STUDIO-CARD-CLIP.json",
+  "method": "Use the installed Electron and actual Studio stylesheet with a neutral four-metric document. Compare existing radius and rectangular containment at DPI 1/1.5/2. Capture the actual document compositing layer with LayerTree.makeSnapshot and retain its snapshotCommandLog, then release each snapshot. Do not infer drawing behavior solely from style strings.",
+  "acceptance": "Each comparison preserves complete-window RGBA and geometry. The original must actually emit rounded clipping commands; the candidate must remove those while retaining text drawing and containment. Missing document layer, unsupported snapshot, missing command log or unexpectedly large data is an explicit failure. No instrumentation enters the product.",
+  "limits": "One document layer per observation, 2 MiB command-log limit, bounded 15 second debugger commands, no heap or memory qualification. Full ordinary-entry three-lifetime evidence is separately required; this neutral mechanism fixture does not replace it.",
+  "reference": "https://chromedevtools.github.io/devtools-protocol/tot/LayerTree/",
+  "qualification": "MECHANISM_ONLY"
+}

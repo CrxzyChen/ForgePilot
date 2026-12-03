@@ -1,0 +1,36 @@
+{
+  "identity": "r16-text-pixel-metrology/2",
+  "frozen": true,
+  "task": "P85-01",
+  "authority": "R16-MEASUREMENT-CONTRACT.json sampling.text compares each host against its explicit font metrics; existing 1logicalpx baseline/extent limits are unchanged.",
+  "priorDiagnostic": "artifacts/engine-functional/r16-text-em-metrics/window-ink-1k9yyt9b/result.json",
+  "priorDiagnosticPolicy": "Keep its4PASS/2FAIL and continuous-outline/exclusive-pixel-edge measurements byte-identical. It is not a direct baseline measurement. Never relabel that result.",
+  "correction": "A PNG ink bounding box describes integer pixel-cell edges. Compare it with a reference in the same representation: floor continuous minimum and ceil continuous maximum in physical pixels, then divide byDPI. Comparing its exclusive last-cell edge directly with a continuous contour extremum mixes representations. Do not fit translation, change alpha threshold, remove pixels or increase tolerance.",
+  "baseline": "Use independent Canvas fontBoundingBoxAscent for Studio and independent pinnedTTF hhea ascent/unitsPerEm for Player. Validate actual Player TextRun baseline/width/height against the pinnedTTF tables in a device-free probe of unchanged production modules. Do not infer an invisible baseline from screenshot ink edges.",
+  "font": {
+    "file": "third-party/ai-game-sans-sc/AIGameSansSC.ttf",
+    "sha256": "b8d7a285f42eaba2878dc9555a25b8fea229635824a002afd834f5ffc2baecb1",
+    "weight": 400
+  },
+  "playerMatrix": {
+    "dpi": [1, 1.5, 2],
+    "size": [12, 16, 24],
+    "align": ["left", "center", "right"],
+    "texts": [
+      "中文菜单",
+      "菜单项目 020",
+      "中文菜单 · 音频与滚动列表",
+      "第一行\r\n第二行"
+    ]
+  },
+  "nativeProbe": "Compile actual ui_glyph_cache_v2.rs and ui_text_run_v2.rs as an isolated CPU probe. Keep rootCargo.lock and ordinaryPlayer binary unchanged; every resolved external dependency must match a root lock package identity/checksum. Record all108raw runs and glyph bounds; compare with fontTools variable400hhea/hmtx/outline data, not copied product formulas.",
+  "pixelReferences": "Reuse exactly the six measured PNG bounds from priorDiagnostic. Studio independentCanvas metric samples are the current81combination em probe; Player metrics are the independently verified108native runs. Font outline/advances use fontTools at400. Same integer-cell representation for allsixcases.",
+  "limits": {
+    "baselineErrorLogicalPixels": 1,
+    "extentErrorLogicalPixels": 1,
+    "alphaMinimum": 32
+  },
+  "controls": "Before judging realcases, independently enumerate intersecting cells of fractional analytic rectangles at allthreeDPI and verify floor/ceil boxes, including integer boundaries. Both positive/negative3logicalpx translation corruptions must fail every window comparison. A normalized-height native source variant must fail the independent em metrics; it is diagnostic only and never replaces product code.",
+  "acceptance": "Actual108native metrics/geometry, calibrated pixel-cell conversion and six originalcomposed images meet unchangedlimits. Retain every failed method/probe, inspect images and record source/binary/lock bindings. No formalP85-01/R16promotion inferred from this scoped evidence.",
+  "scope": "Font size/placement metrology only. CPU probe is not a new runtime, GPU/window test or device qualification. No new memory measurement, font install, sourceSDK change, userclient restart or publication. Previous missing/failed UI-option/RSS/GPU/endpoint cases remain open."
+}

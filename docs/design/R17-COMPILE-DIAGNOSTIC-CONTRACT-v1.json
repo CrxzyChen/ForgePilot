@@ -1,0 +1,27 @@
+{
+  "identity": "r17-native-compile-diagnostics/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": ["P88-02-C1", "P88-02-C2"],
+  "scope": "Address actual TypeScript emission failures at existing command/error transport boundaries. Preserve emission/cache behavior and the legacy direct compiler error fields.",
+  "legacy": "NativeModuleCompiler.compile still throws a ProjectError-compatible error named ProjectError, code NATIVE_COMPILE_FAILED, message equal to the selected source path and details equal to the same ordered message-string array. Existing exact compiler/error/cache assertions remain unchanged.",
+  "transport": {
+    "code": "NATIVE_COMPILE_FAILED",
+    "message": "Unchanged selected source path",
+    "details": {
+      "version": "native-compile-diagnostics/1",
+      "path": "Selected project-relative source path at ordinary project entry points",
+      "diagnosticsStatus": "COMPLETE | OMITTED_OVER_BUDGET | OMITTED_INVALID",
+      "diagnostics": "Present only when COMPLETE: ordered error rows containing path, code TS<number>, message, severity error, source typescript, and location with AVAILABLE plus one-based UTF-16 line/column/endLine/endColumn or explicit UNAVAILABLE. No fabricated locations.",
+      "maxReturnedBytes": 1048576,
+      "oversizedPath": "If even the omission envelope cannot carry the path within the details budget, omit it with pathStatus OMITTED_OVER_BUDGET. Existing outer error/message admission remains authoritative."
+    },
+    "admission": "Exact compact UTF-8 JSON details <=1MiB, using the existing diagnostic budget. Admit each detached row before retaining/serializing it. On overflow omit the whole row set explicitly, never return a partial set marked complete. Existing full MCP envelope admission can independently omit details, since duplicated text/structured content counts toward its own bound."
+  },
+  "verification": [
+    "Three original source/5 presets through direct human build commandResult, source MCP and ordinary private Rust/Electron MCP. Two real malformed TypeScript expressions including CRLF, CJK and a surrogate pair before a same-line error. Compare exact installed-TypeScript codes, messages and UTF-16 spans; preserve complete wire replies.",
+    "Failures publish no build output or success report. Exact source restoration followed by normal source diagnostics proves recovery. Old prepared delivery and new delivery use the same actor and assertions.",
+    "Verify direct compiler legacy errors and successful emission/cache behavior with unchanged original tests. Add bounded-detail and explicit unavailable-location/oversized-path controls at the contract boundary; do not invent a new public capability or full-round pass."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

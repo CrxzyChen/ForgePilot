@@ -1,0 +1,102 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {createServer} from 'node:net';
+import {copyFileSync,existsSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
+import {dirname,join,relative,resolve} from 'node:path';
+import {gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import {StudioCommandRegistry} from '../../studio/workspace/studio-command-registry.ts';
+import {r17Operations,r17SourceFiles} from './r17-authoring-fixture-v5.ts';
+import {authoringRendererTiming} from './r17-authoring-renderer-timing.mjs';
+import {hashFile,readJson} from './evidence.ts';
+
+const observerPath='docs/testing/R17-WORKBENCH-AUTHORING-COST-OBSERVER-v1.json',observer=readJson(observerPath),profile=readJson(observer.profile),prepared=readJson(observer.prepared),fixture=readJson(profile.fixture);
+assert.equal(hashFile(observer.baseline.path),observer.baseline.sha256);
+const baseline=readJson(observer.baseline.path);assert.equal(baseline.status,'PASS');assert.equal(baseline.cases.length,3);assert.deepEqual(baseline.skips,[]);assert.deepEqual(baseline.failures,[]);
+const bindings={...prepared.sources,...prepared.copied,...prepared.hashes};
+for(const[p,h]of Object.entries(bindings))assert.equal(hashFile(p),h,p);
+const inputs=[process.argv[1],'scripts/engine/r17-authoring-cost-main.mjs','scripts/engine/r17-authoring-renderer-timing.mjs','scripts/engine/r17-authoring-fixture-v5.ts','scripts/engine/evidence.ts',observerPath,observer.profile,observer.prepared,profile.fixture,process.execPath,prepared.runtimeExecutable];
+for(const p of inputs)bindings[p]=hashFile(p);
+const base=resolve('artifacts/engine-functional/r17-workbench-authoring-cost'),out=mkdtempSync(join(base,'observer-pilot-'));
+const write=(p,v)=>writeFileSync(p,JSON.stringify(v,null,2)+'\n');
+const sources={};for(const p of inputs.filter(p=>/\.(?:json|mjs|ts)$/u.test(p))){const target=join(out,'sources',relative(process.cwd(),resolve(p)));mkdirSync(dirname(target),{recursive:true});copyFileSync(p,target);sources[p]={path:target,sha256:hashFile(target)};}
+const matrix={identity:observer.identity,status:'RUNNING',mode:'PILOT_ONLY',cells:[],bindings,sources,qualification:'NOT_RUN',formalAdmission:false};write(join(out,'result.json'),matrix);console.log(JSON.stringify({pilot:out}));
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+async function port(){const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const n=server.address().port;await new Promise(r=>server.close(r));return n;}
+async function connect(url){const socket=new WebSocket(url);await new Promise((r,j)=>{socket.addEventListener('open',r,{once:true});socket.addEventListener('error',j,{once:true});});let seq=0;const pending=new Map();socket.addEventListener('message',event=>{const v=JSON.parse(event.data),p=pending.get(v.id);if(p){pending.delete(v.id);clearTimeout(p.timer);if(v.error)p.reject(Error(JSON.stringify(v.error)));else p.resolve(v.result);}});return{call:(method,params={})=>new Promise((resolve,reject)=>{const id=++seq,timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout '+method));},(observer.limits.actionSeconds+10)*1000);pending.set(id,{resolve,reject,timer});socket.send(JSON.stringify({id,method,params}));}),close(){for(const p of pending.values()){clearTimeout(p.timer);p.reject(Error('CDP closed'));}pending.clear();socket.close();}};}
+for(const preset of observer.pilot.presets){
+ if(existsSync(join(out,'stop-request.json'))){matrix.status='INTERRUPTED';break;}
+ const folder=join(out,preset),root=join(folder,'project'),reference=join(folder,'reference'),seed=fixture.presets.find(p=>p.preset===preset);mkdirSync(folder);
+ for(const dest of[root,reference])for(const[p,h]of Object.entries(seed.sourceHashes)){const from=join(seed.root,p),to=join(dest,p);assert.equal(hashFile(from),h);mkdirSync(dirname(to),{recursive:true});copyFileSync(from,to);}
+ const files=dir=>Object.fromEntries(r17SourceFiles(dir).map(p=>[relative(dir,p).replaceAll('\\','/'),hashFile(p)]));
+ const initial=files(root),debugPort=await port(),jobPath=join(folder,'job.json');write(jobPath,{folder,root,appRoot:prepared.applicationRoot,observerContract:resolve(observerPath)});
+ const env={...process.env,NODE_OPTIONS:''};delete env.ELECTRON_RUN_AS_NODE;
+ const child=spawn(prepared.runtimeExecutable,[resolve('scripts/engine/r17-authoring-cost-main.mjs'),jobPath,'--remote-debugging-port='+debugPort],{windowsHide:true,env,stdio:['ignore','pipe','pipe']});
+ let exited=false,cdp,stdout='',stderr='',forcedCleanup=false;const closed=new Promise(r=>child.once('exit',(code,signal)=>{exited=true;r({code,signal});}));child.stdout.on('data',b=>{stdout+=b;});child.stderr.on('data',b=>{stderr+=b;});
+ const registry=new StudioCommandRegistry({projectRoot:reference,kernelCliPath:resolve('target/debug/kernelctl.exe'),worldRuntimePath:resolve('target/debug/game-runtime.exe'),playerExecutablePath:resolve('target/debug/ai-game-player.exe'),uiFontPath:resolve('third-party/ai-game-sans-sc/AIGameSansSC.ttf')});
+ const row={preset,status:'RUNNING',mainPid:child.pid,actions:[],transactions:[],undos:[],initial,qualification:'NOT_RUN',formalAdmission:false};
+ const flush=()=>write(join(folder,'result.json'),row);flush();const began=performance.now();
+ const journal=()=>existsSync(join(folder,'ipc.jsonl'))?readFileSync(join(folder,'ipc.jsonl'),'utf8').trim().split('\n').filter(Boolean).map(JSON.parse):[];
+ const value=end=>{const bytes=gunzipSync(readFileSync(end.blob));assert.equal(bytes.length,end.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),end.sha256);return JSON.parse(bytes);};
+ async function js(expression){const r=await cdp.call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;}
+ async function wait(expression){const end=Date.now()+90000;while(Date.now()<end){assert(!exited,'Private app exited');if(await js(expression))return;await delay(50);}throw Error('UI readiness timeout '+expression);}
+ async function clickText(selector,text){assert(await js(`(()=>{const e=[...document.querySelectorAll(${JSON.stringify(selector)})].find(e=>e.textContent.trim()===${JSON.stringify(text)});if(!e||e.disabled)return false;e.click();return true;})()`));}
+ async function action(spec,label){
+  assert(performance.now()-began<observer.limits.pilotCellSeconds*1000,'Pilot deadline');
+  const before=journal().length,entry={...label,spec,status:'STARTED'};row.actions.push(entry);flush();
+  entry.timing=await js(`(${authoringRendererTiming.toString()})(${JSON.stringify({...spec,timeoutMs:observer.limits.actionSeconds*1000})})`);
+  entry.ipc=journal().slice(before);assert(!existsSync(join(folder,'observer-error.json')),'IPC capture failed');
+  const t=entry.timing;assert.equal(t.error,'');assert.equal(t.visibility,'visible');assert(t.settledMs>=t.startedMs&&t.firstAnimationFrameMs>=t.settledMs&&t.secondAnimationFrameMs>=t.firstAnimationFrameMs);
+  if(spec.button)assert(t.buttonGeometry?.fullyVisible&&t.buttonGeometry.hit,'Action not visible');assert(t.resultGeometry?.fullyVisible&&t.resultGeometry.hit,'Result not visible: '+JSON.stringify(t.resultGeometry));
+  entry.status='PASS';flush();return entry;
+ }
+ function receipt(entry,channel,method){const starts=entry.ipc.filter(v=>v.kind==='start'&&v.channel===channel&&(method===undefined||v.args[0]===method));assert.equal(starts.length,1,channel+'/'+method);const end=entry.ipc.find(v=>v.kind==='end'&&v.id===starts[0].id);assert(end&&!end.threw);const reply=value(end);assert(reply.ok,JSON.stringify(reply));return reply.value;}
+ const confirm='.complete-change-review [data-review-action="confirm"]',approve='.complete-change-review [data-review-action="approve"]';
+ try{
+  let target;const deadline=Date.now()+120000;while(Date.now()<deadline&&!exited){try{target=(await(await fetch(`http://127.0.0.1:${debugPort}/json`)).json()).find(t=>t.type==='page'&&t.url.startsWith('file:'));if(target)break;}catch{}await delay(100);}assert(target,'Renderer unavailable '+stderr);cdp=await connect(target.webSocketDebuggerUrl);await wait(`!!document.querySelector('.main-menu')`);
+  row.viewport=await js('({width:innerWidth,height:innerHeight,devicePixelRatio})');assert.deepEqual([row.viewport.width,row.viewport.height],observer.contentSize);
+  row.geometryControls=await js(`(async()=>{
+   const host=document.createElement('div');host.id='r17-geometry-control';host.style.cssText='position:fixed;left:1000px;top:160px;width:100px;height:20px;overflow:hidden;z-index:99999;background:white';
+   const button=document.createElement('button');button.id='r17-geometry-button';button.style.cssText='display:block;box-sizing:border-box;width:90px;height:10px;padding:0;border:0;margin:0';host.append(button);document.body.append(host);
+   const measure=()=>(${authoringRendererTiming.toString()})({kind:'geometry-probe',selector:'#r17-geometry-button'});
+   try{const visible=await measure();button.style.height='30px';const clipped=await measure();button.style.cssText+=';position:fixed;left:1000px;top:220px';const escaped=await measure();host.style.transform='translateZ(0)';let rejected=false;try{await measure();}catch(e){rejected=String(e).includes('Unsupported fixed containing block');}return{visible,clipped,escaped,rejected};}finally{host.remove();}
+  })()`);
+  assert(row.geometryControls.visible.fullyVisible&&row.geometryControls.visible.hit);assert(!row.geometryControls.clipped.fullyVisible);assert(row.geometryControls.escaped.fullyVisible&&row.geometryControls.escaped.hit);assert(row.geometryControls.rejected);
+  assert(await js(`(()=>{const b=document.querySelector('.activity-bar button[aria-label="源代码管理"]');if(!b)return false;b.click();return true;})()`));
+  for(const cycle of observer.pilot.cycles)for(const[slot,op]of r17Operations(root,preset,cycle).entries()){
+   const label={cycle,slot},before=files(root);assert.deepEqual(before,files(reference));
+   const proposed=await action({kind:'propose',input:{summary:`Neutral ${preset} cycle ${cycle} operation ${slot+1}`,operations:[op]}},label),proposal=proposed.timing.reply.value;
+   assert.deepEqual(receipt(proposed,'studio:changeset:propose'),proposal);assert.equal(proposal.status,'awaitingApproval');assert.equal(proposal.reviewProtocol,'changeset-review/2');assert.deepEqual(files(root),before);
+   const card=`.changeset-card[data-change-id="${proposal.id}"]`;
+   await action({kind:'metadata',button:card+' [data-change-action="complete-review"]'},label);assert(await js(`document.querySelector(${JSON.stringify(approve)}).disabled`));assert.deepEqual(files(root),before);
+   await action({kind:'metadata-confirm',button:confirm},label);assert.deepEqual(files(root),before);
+   for(const file of proposal.files){
+    const loaded=await action({kind:'file',button:`.complete-review-body nav button[title=${JSON.stringify(file.path)}]`},{...label,path:file.path});const fileReceipt=receipt(loaded,'studio:changeset:review-action','readFile');assert.equal(fileReceipt.path,file.path);assert.deepEqual(files(root),before);
+    const confirmed=await action({kind:'file-confirm',button:confirm},{...label,path:file.path});receipt(confirmed,'studio:changeset:review-action','confirmFile');assert.deepEqual(files(root),before);
+   }
+   const applied=await action({kind:'approve',button:approve,card},label);receipt(applied,'studio:changeset:review-action','approve');receipt(applied,'studio:changeset:apply');
+   registry.execute(op.command,op.input);const after=files(root);assert.notDeepEqual(after,before);assert.deepEqual(after,files(reference));
+   const events=readFileSync(join(root,'.aigame/audit.jsonl'),'utf8').trim().split('\n').map(JSON.parse).filter(e=>e.changeId===proposal.id);
+   for(const kind of['changeset.propose','changeset.approve','changeset.apply'])assert.equal(events.filter(e=>e.action===kind&&e.status==='ok'&&e.proposalHash===proposal.proposalHash).length,1);assert.equal(events.find(e=>e.action==='changeset.apply').approvalAuthority.kind,'human');
+   row.transactions.push({...label,op,proposal,before,after,events});flush();
+  }
+  writeFileSync(join(folder,'forward.png'),Buffer.from((await cdp.call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
+  for(const transaction of row.transactions.toReversed()){
+   await clickText('.main-menu button','编辑');
+   const undone=await action({kind:'undo',button:'.main-menu-popup button',buttonText:'撤销语义事务'},{cycle:transaction.cycle,slot:transaction.slot});const reply=receipt(undone,'studio:workspace:execute','history.undo');assert.equal(reply.changed,true);assert.equal(undone.timing.consoleAfter.split('\n').at(-1),'[change] '+reply.message);
+   registry.execute('history.undo',{});assert.deepEqual(files(root),transaction.before);assert.deepEqual(files(root),files(reference));row.undos.push({cycle:transaction.cycle,slot:transaction.slot,restored:files(root)});flush();
+  }
+  assert.equal(row.transactions.length,24);assert.equal(row.undos.length,24);assert.deepEqual(files(root),initial);
+  writeFileSync(join(folder,'undo.png'),Buffer.from((await cdp.call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
+  row.status='PASS';
+ }catch(error){row.status='FAIL';row.error=String(error.stack??error);if(cdp)try{writeFileSync(join(folder,'failure.png'),Buffer.from((await cdp.call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));}catch{}}
+ finally{
+  registry.dispose();if(cdp&&!exited)try{row.projectClose=await js('window.aiGameStudio.projects.close()');assert(row.projectClose.ok);await js('void window.aiGameStudio.window.close();true');}catch(error){row.cleanupError=String(error);row.status='FAIL';}
+  const timer=setTimeout(()=>{forcedCleanup=true;child.kill();},15000);row.applicationExit=await Promise.race([closed,delay(20000).then(()=>({cleanupTimedOut:true}))]);clearTimeout(timer);cdp?.close();child.stdout.destroy();child.stderr.destroy();
+  row.forcedCleanup=forcedCleanup;row.elapsedMs=performance.now()-began;if(forcedCleanup||row.applicationExit.code!==0)row.status='FAIL';
+  writeFileSync(join(folder,'stdout.txt'),stdout);writeFileSync(join(folder,'stderr.txt'),stderr);flush();
+ }
+ matrix.cells.push({preset,status:row.status,result:join(folder,'result.json'),sha256:hashFile(join(folder,'result.json')),error:row.error});write(join(out,'result.json'),matrix);console.log(JSON.stringify({preset,status:row.status,transactions:row.transactions.length,undos:row.undos.length,error:row.error}));
+ if(row.status!=='PASS'){matrix.status='FAIL';break;}
+}
+if(matrix.status==='RUNNING')matrix.status='COLLECTED_PILOT_REQUIRES_REVIEW';matrix.changedInputs=Object.entries(bindings).filter(([p,h])=>hashFile(p)!==h).map(([p])=>p);if(matrix.changedInputs.length)matrix.status='FAIL';write(join(out,'result.json'),matrix);console.log(JSON.stringify({pilot:join(out,'result.json'),status:matrix.status}));process.exitCode=matrix.status==='COLLECTED_PILOT_REQUIRES_REVIEW'?0:1;

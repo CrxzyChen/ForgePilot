@@ -1,0 +1,23 @@
+{
+  "identity": "n08-worker-overload-analysis/1",
+  "status": "FROZEN_FAILED_CAPTURE_ANALYSIS_SCOPE",
+  "createdAt": "2026-10-20T13:07:23.252083+00:00",
+  "raw": "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-Wkm7to\\capture-EcVJjj\\result.json",
+  "hostAnalyzer": "D:\\game-creator\\artifacts\\engine-product\\N08\\host-receipt-analysis-4j0m9ws6\\analyze.py",
+  "hashes": {
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-Wkm7to\\capture-EcVJjj\\result.json": "25f2f89a7d43638af572f4f0b08813635120cce4366eb1f5273003405d7e1194",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-Wkm7to\\capture-EcVJjj\\ledger.json": "6b8af506c7eadbfdb46c5099d4506df1caf666243b1e81fb8d2e19a7d36fe503",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-Wkm7to\\capture-EcVJjj\\host-wait-phases.json": "275c77b64d035150978b3fe6ef4b331e5fb87654ea68508045aa155298879584",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-Wkm7to\\capture-EcVJjj\\worker-wait-2.json": "d7dc2bd12e2f8f87d55fe4d8c7f259a5468c3ec3965fdd89eb35a2b0bbc96eb3",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\host-receipt-analysis-4j0m9ws6\\analyze.py": "f38a81cd16de2d75ac2405772bcacea5dd2e9cdb5a503f686d8b6050bb6c94a4",
+    "D:\\game-creator\\scripts\\engine-product\\analyze-worker-reply-phases.py": "f54393ec4292ce4613ba289d9c06db6cd092edb363d3481c05762ff0a0e40aea"
+  },
+  "scope": "Original ordinary gate remains FAIL3476/4200 callbacks. No retry; complete4294commit ledger and bounded traces support exact3600Tick warm subsection plus final94Tick overload analysis. No partial trace accepted as full qualification.",
+  "overload": {
+    "version": "engine-host-schedule/1",
+    "initialDebtNs": 100074869,
+    "tick": 4294
+  },
+  "required": "One matching host overload event, all4293scheduled main permits and4294Worker requests complete, no overflow or missing native parse, source and request/Tick/session identities exact. Failed cleanup exit0 and separate birth-time retirement checked. No loosening original gate.",
+  "qualification": "NOT_RUN"
+}

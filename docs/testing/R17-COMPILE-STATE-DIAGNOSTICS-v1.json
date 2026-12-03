@@ -1,0 +1,13 @@
+{
+  "identity": "r17-compile-state-diagnostics/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "contract": "docs/design/R17-COMPILE-STATE-DIAGNOSTIC-CONTRACT-v1.json",
+  "sourceProfile": "docs/testing/R17-COMPILE-DIAGNOSTICS-v1.json",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "baselineDelivery": "artifacts/engine-functional/r17-mcp-output-native/prepared-HsJgWH/prepared.json",
+  "entries": ["human-service", "source-mcp", "packaged-mcp"],
+  "observerRequestTimeoutMs": 90000,
+  "observerWireBytesPerProcess": 16777216,
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

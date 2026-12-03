@@ -1,0 +1,41 @@
+{
+  "identity": "r17-capture-pair-interruption-reuse/1",
+  "status": "FROZEN_BEFORE_COMPLETED_PREFIX_VERIFICATION",
+  "authority": "Active Goal: reuse applicable evidence and do not repeat unchanged long measurements. This versions interruption handling, not sample requirements or acceptance thresholds.",
+  "originalProfile": "docs/testing/R17-WORKBENCH-CAPTURE-COST-PAIR-v3.json",
+  "originalMatrix": "artifacts/engine-functional/r17-workbench-capture-cost-pair-v3/matrix-sqAzHT/result.json",
+  "interruptionAudit": "artifacts/engine-functional/r17-workbench-capture-cost-pair-v3/interruption-audit-FIDlKZ/audit.json",
+  "environmentAfter": "artifacts/engine-functional/r17-workbench-capture-cost-pair-v3/interruption-audit-FIDlKZ/environment-after.json",
+  "originalVerifier": {
+    "path": "scripts/engine/verify-r17-workbench-capture-cost-pair-v3.py",
+    "sha256": "00986fccae2b35d9d85c0988d7d358b0531d58aa70fd418b433870b920e9a48d"
+  },
+  "originalActor": {
+    "path": "scripts/engine/measure-r17-workbench-capture-cost-pair-v3.mjs",
+    "sha256": "1cb290e8fbfce7e4c084bc803e63b418fb473cc8bcdba9e075d183c479fb4057"
+  },
+  "priorRecoveryPolicy": "The interruption audit originally proposed a fresh eighteen-session replacement. Retain that proposal as historical. This new method permits reuse only after independent verification of the complete, predetermined two-repetition prefix; the old interrupted matrix never becomes a completed matrix.",
+  "selection": {
+    "completedRepetitions": [1, 2],
+    "completedSessions": 12,
+    "remainingRepetitions": [3],
+    "remainingSessions": 6,
+    "rule": "Take every session from both fully completed repetitions in original order, independent of latency. Reject missing, extra, duplicated, reordered, failed, forcibly closed or modified sessions. Do not choose successful arms from an incomplete repetition.",
+    "interruptedSession": "3-2d-common",
+    "interruptedDisposition": "Preserve its 479 transactions, 472 undos and 3350 actions as interrupted evidence. None of its samples enters the complete-session distributions. A future remaining repetition starts every session from a fresh fixture, retaining the original common/full order."
+  },
+  "prefixVerification": {
+    "method": "Execute the exact original verifier cell-loop AST without rewriting any assertion, source oracle, receipt, undo, grouping or timing calculation. Original complete-batch status/count/finalization checks are not asserted for a partial batch; replace them with explicit interrupted-prefix/inventory checks and report PARTIAL only.",
+    "requiredForward": 10368,
+    "requiredUndo": 10368,
+    "requiredActions": 72576,
+    "requiredMeasuredGroups": 672,
+    "requiredSourcePairs": 6,
+    "inputRule": "All original 7715 bindings, source snapshots and the preserved artifact inventory must match. The original cell-loop independently checks actual normal child exits, complete replies, durable proposals, source semantics and restored files.",
+    "preservationRule": "Do not edit original evidence or fabricate the missing whole-driver exit. Preserve every slow sample, failure and reference exceedance. Prefix verification is not full collection verification or formal qualification."
+  },
+  "continuationAdmission": "Not implemented by this document. Before any new measurement, freeze and verify a continuation actor that preserves the original per-session business loop and all remaining six sessions, rechecks unchanged inputs/reference-machine identity, journals actual process ownership/exit, and keeps new evidence separate. Any input/environment drift blocks this reuse method. A combined report must identify the reboot and temporal gap and retain per-repetition distributions; no causal overhead subtraction, pooling or statistical equivalence claim.",
+  "unchangedRequirements": "18 complete fresh sessions, 8 warm + 100 measured cycles per slot/kind, three repetitions, original fixture scale and action kinds, exact source/undo equivalence, 1000ms reference, all original formal dependencies and 48 tasks/192 cases.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,28 @@
+{
+  "identity": "n08-worker-native-analysis/1",
+  "raw": "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-JMeFyT\\capture-31mO1x\\result.json",
+  "hostAnalyzer": "D:\\game-creator\\artifacts\\engine-product\\N08\\host-receipt-analysis-4j0m9ws6\\analyze.py",
+  "overload": {
+    "version": "engine-host-schedule/1",
+    "initialDebtNs": 102535661,
+    "tick": 5418
+  },
+  "frames": 3642,
+  "ticks": 5418,
+  "workerGcCapacity": 4096,
+  "nativeTicks": [
+    601,
+    664
+  ],
+  "qualification": "NOT_RUN",
+  "scope": "Frozen failed capture analysis; original full gate FAIL. Preserve exact source validator with only single matching overload and predeclared4096WorkerGC capacity. Native64 paired Tick/sequence/bytes; keep signed nested duration residual.",
+  "hashes": {
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-JMeFyT\\capture-31mO1x\\result.json": "534e6e380ffac257563c5d307b4d8fd3f292b1c752dc2c8f46c35d933810ed91",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-JMeFyT\\capture-31mO1x\\ledger.json": "eb5d019557e8464bfe1bb390ad2c4f2f43d9113000a6d8c2291db4e9b8e683d4",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-JMeFyT\\capture-31mO1x\\host-wait-phases.json": "fe3a582faa58e6dfcb822e84a27a06b13167302f58f5b87b1f410211b78ee547",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-JMeFyT\\capture-31mO1x\\worker-wait-2.json": "baacc9319537757fa4d415f8e0ec171a3ffab467edd1b671c3d5da745ff85ae8",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-JMeFyT\\capture-31mO1x\\worker-native-cost.json": "b7f1c25a59e39192a4b649b1befd1a6cadffc212d00525ca16db6cbdd97b6955",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\host-receipt-analysis-4j0m9ws6\\analyze.py": "f38a81cd16de2d75ac2405772bcacea5dd2e9cdb5a503f686d8b6050bb6c94a4",
+    "D:\\game-creator\\scripts\\engine-product\\analyze-worker-reply-phases.py": "f54393ec4292ce4613ba289d9c06db6cd092edb363d3481c05762ff0a0e40aea"
+  }
+}

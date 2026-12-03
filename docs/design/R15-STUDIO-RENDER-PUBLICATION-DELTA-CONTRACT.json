@@ -1,0 +1,12 @@
+{
+  "identity": "r15-studio-render-publication-delta/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "remainingDecisions": [],
+  "baseline": "Actual frzah4 diagnostic has 600 hot rows per stage: publication encode mean7.611ms/P9511.114ms, IPCsend mean3.616ms/P955.407ms. Normal encoder structuredClone(snapshot) replaces the whole payload whenever controller/attachment state changes, even when static resources and entries retain identity. Actual default5i3Kqt input/cold six numeric failures are preserved. Diagnostic wall times are not OSCPU or default qualification.",
+  "construction": "Extend the internal publication stream with runtime-publication/3 render kind delta for changed payload within the same session/revision/generation and increasing sequence. Use the existing NativeRenderEncoder diff and the existing validated NativeRenderDecoder apply semantics through a pure shared function; clone only detached status, header and changed entries/controller. Cold subscription, identity reset and resynchronization send a complete replace. Unchanged payload retains original reuse/version1/2 behavior; no Game SDK or IR changes.",
+  "ownership": "Each subscriber owns its encoder/base; emitted messages remain detached from authoritative/main state. Receiver reuses its own frozen baseline arrays and unchanged entries. No cross-subscriber mutable sharing. Validate delta baseSequence, snapshot/session/revision/generation/tick and controller pins before candidate commit. Invalid/replayed/dropped/wrong-base packets cannot mutate previous state and trigger the existing bounded refresh path. Preserve all original tests and assertions.",
+  "acceptance": "Actual admitted fullparent fixture comparing reconstructed output to independent structuredClone full snapshots across ticks, material change, reset, removal and identity changes; prove stable resources/static entries omitted on hot deltas, retained by receiver identity, and detached sender ownership. Negative base/identity/malformed-controller cases preserve prior state. Execute original publication/audio/refresh regressions, TS typecheck and real dependency guard. Then remeasure three default Studio fullsource720/120input windows with unchanged numeric budgets. Parent P83-02 remains unaccepted until all original qualification scopes pass.",
+  "qualification": "NOT_RUN"
+}

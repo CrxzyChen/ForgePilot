@@ -1,0 +1,177 @@
+{
+  "identity": "engine-contract-evolution/1",
+  "scope": "Explicit source-contract evolution under the owner-authorized functional rounds. R10 preservation baselines remain immutable. Each delta requires exact predecessor/current hashes, a frozen contract, and structural comparison; this register is not functionality acceptance.",
+  "entries": [
+    {
+      "path": "schemas/game-sdk-description.schema.json",
+      "round": "R14",
+      "contract": "docs/design/R14-PHYSICS-CONTENT-V2.json",
+      "beforeSha256": "e7ca84fb051266c660e271d67d447ed1d94dbee87d68b19219b4f6af4cfbdc52",
+      "afterSha256": "af1e4844b5ad6028ed189919f543dba04b1145e93529dbd94f695fdb032f268f",
+      "beforeSnapshot": "artifacts/engine-functional/r14-content-schema-before.json",
+      "kind": "ADD_SELECTED_CAPABILITY_ENUM",
+      "pointer": "/properties/operations/items/properties/requiredCapability/enum",
+      "added": [
+        "native-scene-physics/2"
+      ],
+      "qualification": "NOT_RUN"
+    },
+    {
+      "path": "studio/contracts/runtime-session-protocol.ts",
+      "round": "R15",
+      "contract": "docs/design/R15-POINT-LIGHT-PROJECTION-CONTRACT.json",
+      "beforeSha256": "a5e0db63c08e6ad0ea01d4283e231e2331b399a9514c415c200446b85cb4b6b5",
+      "afterSha256": "d9bc2876dd87a057dfe3e0a38f7d9ced8808f774998b425f4af14e447ac3c306",
+      "beforeSnapshot": "artifacts/engine-functional/r15-point-projection-before.ts",
+      "kind": "ADD_NATIVE_POINT_LIGHT_TYPE",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "path": "schemas/runtime-projection.schema.json",
+      "round": "R15",
+      "contract": "docs/design/R15-POINT-LIGHT-PROJECTION-CONTRACT.json",
+      "beforeSha256": "e7f02101ab45d0d48dd2c02a35ba23f333e27ccd019cffd2792d362477561d40",
+      "afterSha256": "6aeea0ff9b4a1899a4ee5422ce1d2eca3cb99f851db03b3d17771204943cb8d7",
+      "beforeSnapshot": "artifacts/engine-functional/r15-point-projection-before.json",
+      "kind": "ADD_NATIVE_POINT_LIGHT_PROJECTION",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "path": "studio/contracts/runtime-session-protocol.ts",
+      "round": "R15",
+      "contract": "docs/design/R15-SPRITE-PROJECTION-CONTRACT.json",
+      "beforeSha256": "d9bc2876dd87a057dfe3e0a38f7d9ced8808f774998b425f4af14e447ac3c306",
+      "afterSha256": "7410b4a8dc7a8977825924d860e73c405cabdd4743c516ebeefd5f59bf5e2a27",
+      "beforeSnapshot": "artifacts/engine-functional/r15-sprite-projection-before.ts",
+      "kind": "ADD_NATIVE_SPRITE_ATLAS_UNITS_TYPE",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "path": "schemas/runtime-projection.schema.json",
+      "round": "R15",
+      "contract": "docs/design/R15-SPRITE-PROJECTION-CONTRACT.json",
+      "beforeSha256": "6aeea0ff9b4a1899a4ee5422ce1d2eca3cb99f851db03b3d17771204943cb8d7",
+      "afterSha256": "7efa9a7b4620c94f619ca5c9feec09b37709f2273c6994f454271e6ee5d5ea30",
+      "beforeSnapshot": "artifacts/engine-functional/r15-sprite-projection-before.json",
+      "kind": "ADD_NATIVE_SPRITE_ATLAS_UNITS_SCHEMA",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "path": "studio/contracts/runtime-session-protocol.ts",
+      "round": "R15",
+      "contract": "docs/design/R15-MATERIAL-PROJECTION-CONTRACT.json",
+      "beforeSha256": "7410b4a8dc7a8977825924d860e73c405cabdd4743c516ebeefd5f59bf5e2a27",
+      "afterSha256": "e06ca44726e059518c177b02b997006159d6bba60c7fe35be111a00ec29a5f2c",
+      "beforeSnapshot": "artifacts/engine-functional/r15-material-projection-before.ts",
+      "kind": "ADD_NATIVE_MATERIAL_BINDING_TYPE",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "path": "schemas/runtime-projection.schema.json",
+      "round": "R15",
+      "contract": "docs/design/R15-MATERIAL-PROJECTION-CONTRACT.json",
+      "beforeSha256": "7efa9a7b4620c94f619ca5c9feec09b37709f2273c6994f454271e6ee5d5ea30",
+      "afterSha256": "32c222ff13eadd891dfa352224ec516d329e6e13b8dea1d96aa70d140acbd374",
+      "beforeSnapshot": "artifacts/engine-functional/r15-material-projection-before.json",
+      "kind": "ADD_NATIVE_MATERIAL_BINDING_SCHEMA",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "path": "studio/contracts/animation-bindings.ts",
+      "round": "R15",
+      "contract": "docs/design/R15-SELECTED-ANIMATION-BINDING-CONTRACT.json",
+      "beforeSha256": "2e36512cb96e5bbbbf26e66bcba9f94ada4635ee63f63039e9ede463f57e66cd",
+      "afterSha256": "bc07ed688802cbb7125755846d40b00f62af692f185d625e4e66fc78ade6d274",
+      "beforeSnapshot": "artifacts/engine-functional/r15-resident-binding-before.ts",
+      "kind": "ADD_SELECTED_ANIMATION_RESIDENT_BINDING_TYPE",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "path": "studio/contracts/runtime-session-protocol.ts",
+      "round": "R15",
+      "contract": "docs/design/R15-CONTROLLER-RENDER-WIRE-CONTRACT.json",
+      "beforeSha256": "e06ca44726e059518c177b02b997006159d6bba60c7fe35be111a00ec29a5f2c",
+      "afterSha256": "38add46ecac4e53ca6289640dae8da1bb5c52dddcbcfadaec524e9dc3529a7ee",
+      "beforeSnapshot": "artifacts/engine-functional/r15-controller-render-before.ts",
+      "kind": "ADD_NATIVE_CONTROLLER_RENDER_TYPE",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "path": "schemas/runtime-projection.schema.json",
+      "round": "R15",
+      "contract": "docs/design/R15-CONTROLLER-RENDER-WIRE-CONTRACT.json",
+      "beforeSha256": "32c222ff13eadd891dfa352224ec516d329e6e13b8dea1d96aa70d140acbd374",
+      "afterSha256": "d276c93fe3293eda63579b0dbfb7d5646f4a8c229e090be061f9a4db122e6eca",
+      "beforeSnapshot": "artifacts/engine-functional/r15-controller-render-before.json",
+      "kind": "ADD_NATIVE_CONTROLLER_RENDER_SCHEMA",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "path": "schemas/runtime-projection.schema.json",
+      "round": "R15",
+      "contract": "docs/design/R15-SELECTED-ANIMATION-CARRIER-SCHEMA-CONTRACT.json",
+      "beforeSha256": "d276c93fe3293eda63579b0dbfb7d5646f4a8c229e090be061f9a4db122e6eca",
+      "afterSha256": "62b3665153e3b44ee4579d907489f7b19be8da11bd821e15eaf8ad467a50e69e",
+      "beforeSnapshot": "artifacts/engine-functional/r15-selected-carrier-schema-before.json",
+      "kind": "ADD_SELECTED_ANIMATION_CARRIER_SCHEMA",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "path": "schemas/runtime-projection.schema.json",
+      "round": "R15",
+      "contract": "docs/design/R15-CONTROLLER-PARTITION-CONTRACT.json",
+      "beforeSha256": "62b3665153e3b44ee4579d907489f7b19be8da11bd821e15eaf8ad467a50e69e",
+      "afterSha256": "34431bc9364bdb0931184ca23c410ef221cd93f5e956e19ab88e13478942891a",
+      "beforeSnapshot": "artifacts/engine-functional/r15-controller-partition-schema-before.json",
+      "kind": "ADD_NATIVE_CONTROLLER_PARTITION_SCHEMA",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "path": "schemas/game-sdk-description.schema.json",
+      "round": "R15",
+      "contract": "docs/design/R15-INTEGRATION-CONTRACT.json",
+      "beforeSha256": "af1e4844b5ad6028ed189919f543dba04b1145e93529dbd94f695fdb032f268f",
+      "afterSha256": "c7d729e9c5045b3f0f834856e29389d127a350ae8eac8ea87b50c28a93dbace8",
+      "beforeSnapshot": "artifacts/engine-functional/r15-discovery-schema-before.json",
+      "kind": "ADD_PROJECT9_DISCOVERY_MANIFEST",
+      "pointer": "/allOf/0/then/properties/manifestVersion/enum",
+      "added": [
+        "game-project/9"
+      ],
+      "qualification": "NOT_RUN"
+    },
+    {
+      "path": "schemas/game-sdk-description.schema.json",
+      "round": "R16",
+      "contract": "docs/design/R16-GAME-UI-AUDIO-CONTRACT.json",
+      "deliveryContract": "docs/design/R16-DELIVERY-CONTRACT.json",
+      "beforeSha256": "c7d729e9c5045b3f0f834856e29389d127a350ae8eac8ea87b50c28a93dbace8",
+      "afterSha256": "8d5e3a6e17c706617b78668b666ef1073fee149a5de5bc248a749cb0ce3ebd9b",
+      "beforeSnapshot": "artifacts/engine-functional/r17-contract-portability-repair/preimplementation-h9i_hscs/reconstructed-project9-schema.json",
+      "beforeSnapshotProvenance": "Exact byte reconstruction verified against the preserved R15 afterSha256; not represented as an original capture.",
+      "kind": "ADD_PROJECT10_AUDIO2_DISCOVERY",
+      "manifestPointer": "/allOf/0/then/properties/manifestVersion/enum",
+      "capabilityPointer": "/properties/operations/items/properties/requiredCapability/enum",
+      "added": [
+        "game-project/10",
+        "native-scene-audio/2"
+      ],
+      "qualification": "NOT_RUN"
+    },
+    {
+      "path": "schemas/game-sdk-description.schema.json",
+      "round": "N11-08",
+      "contract": "docs/development/contracts/N11-08-SDK-DISCOVERY.json",
+      "beforeSha256": "8d5e3a6e17c706617b78668b666ef1073fee149a5de5bc248a749cb0ce3ebd9b",
+      "afterSha256": "ee44f85383eb018dc0b865e6b5858dad322bc7c6929c870459c075d0443b3f7b",
+      "beforeSnapshot": "artifacts/engine-product/N11/upper-sdk-schema-before.json",
+      "kind": "ADD_SCENE_BEHAVIOR_DISCOVERY",
+      "pointer": "/properties/operations/items/properties/requiredCapability/enum",
+      "added": [
+        "native-scene-composition/1",
+        "native-object-behavior/1"
+      ],
+      "qualification": "NOT_RUN"
+    }
+  ]
+}

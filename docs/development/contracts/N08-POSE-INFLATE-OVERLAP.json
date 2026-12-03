@@ -1,0 +1,31 @@
+{
+  "identity": "n08-pose-inflate-overlap/1",
+  "status": "FROZEN_BEFORE_CANDIDATE",
+  "createdAt": "2026-10-20T14:52:45.857436+00:00",
+  "basis": "artifacts/engine-product/N08/studio-engine-profile-prepared-9Mteic/capture-MfLtat/pose-boundary-analysis.json",
+  "scope": "Isolated TypeScript host candidate only; same current production native executable. Start one bounded async inflate immediately after complete advance receipt validation; overlap with original world/render projection. Consume only at the original pose decode point, retain all original admission/error priority and join inflation before failure retirement completes.",
+  "invariants": [
+    "No early success receipt or nextTick admission",
+    "No changed pose numbers, ordering, failed-session handling, native protocol, public SDK, authority or presentation cadence",
+    "One in-flight inflation per serialized session advance; no extra process or dedicated Worker",
+    "No early publication, no unsafe buffer alias, no validation deferred past completion",
+    "preserved canvas/desyncfalse/RAF/main fence/max2 preparation tasks unchanged"
+  ],
+  "acceptance": [
+    "1200 full runtime paired ticks with 600 warm and600 measured, original state/render/audio/UI/checkpoint equivalence and exact packed f64; alternating first order",
+    "original/async decoder valid and invalid equality incl late numeric, truncated/trailing compressed payload, wrong identity; source-mutation/forged/stale prepared token rejection or fallback",
+    "real failed-session poisoning and retirement, projection error priority, close/drain handling",
+    "Require positive paired mean improvement and both execution-order groups before ordinary trials; no time-only claim",
+    "ordinary control4200 then candidate4200 full original assertions; any candidate failure stops adoption, input NOT_RUN",
+    "input120 control/candidate P95 <= control+5ms and report100ms qualification separately; preserve all failures"
+  ],
+  "productionChanged": false,
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\runtime-host\\adapters\\native-animation-pose-transport.ts": "4f868b2a23179c7a865e6569b7eeed426ffe349c85b73ba5234b1f08e891f8ed",
+    "D:\\game-creator\\studio\\runtime-host\\adapters\\native-pose-layout-transport.ts": "b1255558ce4f8347f91b0ae536018a4a6f40fe5a9dfebaaba60dfd3d875ff844",
+    "D:\\game-creator\\studio\\runtime-host\\native-project-session.ts": "50df7389a749d66fb9b65bcece5bc7a7664cf6187883a6ccf4b007e11043e5b5",
+    "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts": "cfc12c8f1b9d6d612b07f8d6fe6f24ba4acaf30ca925b9436c8afff41c6550e0",
+    "D:\\game-creator\\studio\\runtime-host\\native-host-scheduler.ts": "bfac719fd33c065ab47ad25a9a7148430396cb35d07f317449e7261131ad476d"
+  }
+}

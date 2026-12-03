@@ -1,0 +1,137 @@
+{
+  "op": "open",
+  "audio": {
+    "version": "native-audio-controls/1",
+    "clips": [
+      {
+        "id": "clip:tone",
+        "sample_rate": 8000,
+        "frames": 1000
+      }
+    ],
+    "buses": [
+      "bus:master",
+      "bus:effects"
+    ],
+    "voices": [
+      {
+        "id": "voice:a",
+        "key": {
+          "object": "actor:a",
+          "component": "instance:audio"
+        }
+      }
+    ]
+  },
+  "input_actions": {},
+  "project_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "registry": {
+    "schemaVersion": "2.0.0-alpha.1",
+    "components": [
+      {
+        "type": "audio:voice",
+        "label": "Native audio voice",
+        "fields": [
+          {
+            "name": "schemaVersion",
+            "type": "string",
+            "default": "native-audio-voice/1"
+          },
+          {
+            "name": "voiceId",
+            "type": "string",
+            "default": "voice:a"
+          },
+          {
+            "name": "clipId",
+            "type": "string",
+            "default": "clip:tone"
+          },
+          {
+            "name": "busId",
+            "type": "string",
+            "default": "bus:master"
+          },
+          {
+            "name": "anchorTick",
+            "type": "number",
+            "default": 0
+          },
+          {
+            "name": "positionUnits",
+            "type": "number",
+            "default": 0
+          },
+          {
+            "name": "playSequence",
+            "type": "number",
+            "default": 0
+          },
+          {
+            "name": "playing",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "loop",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "volume",
+            "type": "number",
+            "default": 1
+          }
+        ]
+      }
+    ]
+  },
+  "objects": [
+    "actor:a"
+  ],
+  "components": [
+    [
+      {
+        "object": "actor:a",
+        "component": "instance:audio"
+      },
+      {
+        "component_type": "audio:voice",
+        "value": {
+          "schemaVersion": "native-audio-voice/1",
+          "voiceId": "voice:a",
+          "clipId": "clip:tone",
+          "busId": "bus:master",
+          "anchorTick": 0,
+          "positionUnits": 0,
+          "playSequence": 0,
+          "playing": false,
+          "loop": false,
+          "volume": 1
+        }
+      }
+    ]
+  ],
+  "modules": [
+    {
+      "id": "module:audio",
+      "source": "scripts/audio.ts",
+      "code": "exports.run={onFixedUpdate(){}};"
+    }
+  ],
+  "systems": [
+    {
+      "id": "system:audio",
+      "module": "module:audio",
+      "export": "run",
+      "writable": [
+        {
+          "object": "actor:a",
+          "component": "instance:audio"
+        }
+      ],
+      "object_namespace": null
+    }
+  ],
+  "seed": 7
+}

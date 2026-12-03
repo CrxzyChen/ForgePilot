@@ -1,0 +1,33 @@
+{
+  "identity": "r16-native-audio-io-input-observation/1",
+  "status": "FROZEN_BEFORE_OBSERVER_IMPLEMENTATION",
+  "implementation": "NOT_IMPLEMENTED",
+  "qualification": "NOT_RUN",
+  "failureBaseline": "artifacts/engine-functional/r16-native-audio-work/prepared-v2-qpkt6fa0/pair-v2-0gekdvek/audit-v2-43zreip9/result.json",
+  "parent": "docs/testing/R16-NATIVE-ORDINARY-AUDIO-WORK-OBSERVATION-V2.json",
+  "gap": "Actual ordinary work is measured, but no accepted gameplay input was temporally enclosed by an actual pending audio I/O span.",
+  "scope": "Isolated ordinary Release observation of actual inventory and read/decode calls plus addressed posted input. Root product, SDK, budgets and installed clients unchanged.",
+  "sources": {
+    "originalPlayerBuild": "artifacts/engine-functional/R16/release-player-build/run-tLtCKl/result.json",
+    "originalPackage": "artifacts/engine-functional/R16/public-audio-journey-source/run-Jb50Gr/result.json",
+    "originalPacketObserver": "artifacts/engine-functional/R16/wasapi-packet-observer/run-eWdzQ0/result.json",
+    "originalCaptureHelper": "scripts/engine/capture-r16-player-audio-journey.py",
+    "originalSignalChecker": "scripts/engine/analyze-r16-player-audio-journey.py",
+    "originalClockChecker": "scripts/engine/check-r16-player-audio-control-clocks.py"
+  },
+  "method": {
+    "io": "Optional bounded span directly around original selected backend inventory call and original read/decode closure. Include host/operation or immutable content hash/path identity; record same-host UTC begin/end and original success/error. Return original Result unchanged. No sleep, hold, extra device call, retry or fake backend. Original source snapshots and reverse transformations preserved.",
+    "fixture": "Original Project10/GameSDK2/Player15 fourclip32voice700Tick source, unchanged input action ui:activate bound to Enter and original frozen SDK audio journey. No compiler admission workaround or gameplay script mutation.",
+    "capture": "One new off/on pair of the new isolated binary, original15signal/9clock in each group. IO trace enabled in both groups, rich work counters off/on as before. Both follow the same input schedule: at warm Tick90,210,330 send one real inventory request and immediately post three Enter down/up pairs to the owned HWND at1ms intervals. Preserve all6key events per operation; do not repeat attempts/windows for green. Other original inventory probes and normal close unchanged.",
+    "ownership": "Only HWND of spawned ordinary process with matching PID and birth, exact title. Posted window messages only; no global focus, physical input, desktop action or OS setting. Valid ordinary trace forbids synthetic scheduling/debug/interactive modes.",
+    "proof": "Original key-received/input-decision/audit sequence/inputs-committed records. Require at least one accepted nonzero ui:activate input's complete UTC bracket enclosed within one same-host actual pending audio inventory span, and that accepted sequence reaches one authoritative committed tick. Report every input and operation; missing overlap remains FAIL, never widen a span to IPC queue or two separate calls. Normal device reply must succeed and existing source/clock checks remain unchanged.",
+    "limits": {"ioRecords": 128, "ioSerializedBytes": 65536},
+    "overflow": "Explicit FAIL; no successful truncation.",
+    "unmeasured": "Physical input, SDK readInput-to-visible response, callback CPU, P86 numeric performance and actual distinct devices remain outside this measurement. No input-overlap claim merely from source/thread structure.",
+    "controls": "Disabled observer does not read identity/clock/work; success/error Result and shared-object identity preserved; overflow explicitly rejects whole spans. Added synthetic controls only validate the observer, never substitute for actual I/O. Run original residency, native host and batch assertions on isolated sources."
+  },
+  "criteriaBudgetsWorkloadsOrSdkChanged": false,
+  "studioCandidateOwnerDecision": "Independent and pending; no adoption through this measurement.",
+  "installationPublicationOrR17Admission": false,
+  "formalProgress": "33/48;R16accepted3/6;P85-02ACTIVE;fourAudioPlanCasesNOT_RUN"
+}

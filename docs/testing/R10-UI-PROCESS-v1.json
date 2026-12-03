@@ -1,0 +1,7 @@
+{
+  "revision": "r10-ui-process/1",
+  "scope": "Real native UI process protocol over stdin/stdout; not Studio/Player rendering or guest SDK integration",
+  "protocol": "native-ui-session/1",
+  "cases": ["Open source and observe resolved semantic nodes", "Patch label then preserve state across resize", "Route down/up and activate one semantic button", "Stale revision/session rejects without changing state", "Close then old input rejects", "Unknown fields and oversized lines reject"],
+  "maxRequestBytes": 4194304
+}

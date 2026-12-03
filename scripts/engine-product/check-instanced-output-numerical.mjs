@@ -1,0 +1,20 @@
+/** Same strict GPU assertions, comparing the frozen original to static component access. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/check-joint-matrix-reuse-gpu.mjs');let code=readFileSync(source,'utf8');const edits=[];
+const replace=(before,after)=>{assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});};
+replace('N08-JOINT-MATRIX-REUSE.json','N08-INSTANCED-CONTROLLER-OUTPUT.json');
+replace("'joint-matrix-reuse-gpu'","'instanced-output-numerical-gpu'");
+replace('estimatedCandidateReads+=1+ids.slice(1).filter(n=>n!==ids[0]).length','estimatedCandidateReads+=8');
+replace('[import.meta.filename,contract,','[import.meta.filename,'+JSON.stringify(import.meta.filename)+',contract,');
+replace("try{for(let mode=0;mode<5;mode++){", "if(input)b.prepareInstancing();try{for(let mode=0;mode<5;mode++){");
+replace("const p=palette(mode);if(input){a.updateMorphOutput(p,[.375,-.5],a.buffer);b.updateMorphOutput(p,[.375,-.5],b.buffer);}else{a.update(p);b.update(p);}", "const p=palette(mode),weights=input?[[.375,-.5],[-.5,.75]]:[[0,0]];const arena=input?Current.submitUnpublishedInstancedBatch(weights.map(w=>({kernel:b,palette:p,weights:w}))):undefined;try{for(let instance=0;instance<weights.length;instance++){if(input)a.updateMorphOutput(p,weights[instance],a.buffer);else{a.update(p);b.update(p);}");
+replace("const x=a.read(),y=b.read(),xb=", "const x=a.read(),y=arena?new Float32Array(384*16):b.read();if(arena){gl.bindBuffer(gl.COPY_READ_BUFFER,arena.buffer);gl.getBufferSubData(gl.COPY_READ_BUFFER,arena.offsets[instance],y);gl.bindBuffer(gl.COPY_READ_BUFFER,null);}check(gl.getError()===gl.NO_ERROR,'Actual instanced GL error');const xb=");
+replace("}}finally{a.dispose();b.dispose();}", "}}finally{if(arena)gl.deleteBuffer(arena.buffer);}}}finally{a.dispose();b.dispose();}");
+replace("comparisons===90&&fields===552960", "comparisons===150&&fields===921600");
+replace("assert.equal(r.comparisons,90);assert.equal(r.fields,552960)", "assert.equal(r.comparisons,150);assert.equal(r.fields,921600)");
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,prefix,_q,p)=>prefix+JSON.stringify(pathToFileURL(resolve(dirname(source),p)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/instanced-output-numerical-adapter-')),generated=join(out,'check.mjs');writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),edits,generated,generatedSha256:hashFile(generated)},null,2));await import(pathToFileURL(generated).href);

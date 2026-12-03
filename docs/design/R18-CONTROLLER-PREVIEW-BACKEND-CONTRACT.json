@@ -1,0 +1,12 @@
+{
+  "identity": "r18-controller-preview-backend/1",
+  "status": "FROZEN_BEFORE_CORRECTION",
+  "baseline": "artifacts/engine-functional/r18-workbench-visible-preview/run-abZvBG/observations.json",
+  "directFailure": "artifacts/engine-functional/r18-workbench-visible-preview/run-abZvBG/mixed/direct-resource-diagnostic.json",
+  "problem": "Actual bundled Studio animation preview rejects a combined controller/UI2 project with NATIVE_UI_BACKEND_UNAVAILABLE. The trusted registry has an installed font path but does not send it to the animation resource worker. Source .ts execution finds a development font and masks the missing installed composition.",
+  "correction": "Propagate the existing host-owned UI font path through internal animation preview worker input to controller compiler admission, including alternate scene selection. The public renderer request cannot provide an executable or font path. Preserve existing validation, source hashes, worker ownership, cancellation and unavailable-backend rejection.",
+  "verification": "Exercise bundled animation resource preparation on the existing full-size authored 3D/mixed projects: explicit installed backend succeeds for four parts; absent font rejects; public host-path injection rejects. Then rerun only the failed visible Game viewport supplement using current private Studio. Preserve all prior failures and approval/build results with source applicability limits.",
+  "newSdkCapability": false,
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

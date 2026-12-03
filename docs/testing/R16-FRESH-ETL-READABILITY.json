@@ -1,0 +1,9 @@
+{
+  "identity": "r16-fresh-etl-readability/1",
+  "capture": "artifacts/engine-functional/r16-studio-wpr-window/export-retry-r5oqehkr/capture-request.json",
+  "baseline": "artifacts/engine-functional/r16-wpr-export-capture/run-22xixu7a/result.json",
+  "cases": ["captured-inputs", "independent-full-playback-counts", "sampled-process-role-and-lifecycle"],
+  "procedure": "Run unchanged native ProcessTrace/TDH process reader and installed tracerpt against the same finalized fresh ETL. Preserve both command/output ledgers. Compare every Process opcode/version group and whole-file event/buffer counts. Compare actual process records to warm/end PID-birth snapshots and report all lifecycle anomalies. Zero merged-file loss does not automatically establish per-session loss scope.",
+  "bounds": "Native own child240seconds,tracerpt own child120seconds. No recording or runtime change;only existing local ETL. Old captured failures remain unchanged.",
+  "limits": "Full-file readability and observed process evidence only. Kernel pointers are not birth times. No GPU/context/frame attribution or formal R16 promotion;597/600completeframe failure remains. Installed CLR/compiler reference closure is not exhaustively attested."
+}

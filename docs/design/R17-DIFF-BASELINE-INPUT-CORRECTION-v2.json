@@ -1,0 +1,12 @@
+{
+  "identity": "r17-changeset-diff-baseline-input/2",
+  "status": "FROZEN_BEFORE_CORRECTED_BASELINE_AND_PRODUCT_EDITS",
+  "parentContract": "docs/design/R17-CHANGESET-DIFF-CONTRACT-v1.json",
+  "priorChecker": "scripts/engine/check-r17-changeset-diff.ts",
+  "priorReceipt": "artifacts/engine-functional/R17/P88-01-changeset-diff/run-PYAwL9/result.json",
+  "priorFacts": "Three cases returned previews above 262144 bytes on both actual direct/shared entries. combined-before-and-after-exceed-preview instead failed WORKSPACE_ARGUMENT_INVALID because its write command omitted required baseHash. Preserve all four FAILs; do not use that invalid input as evidence of a missing output budget.",
+  "correction": "The v2 checker supplies the actual SHA-256 of the frozen before file for the existing write command. Preserve all four case identities, source scales, 262144-byte budget and rejection assertions. Other three payloads are unchanged. Product source has not changed between these two baseline actors.",
+  "checker": "scripts/engine/check-r17-changeset-diff-v2.ts",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

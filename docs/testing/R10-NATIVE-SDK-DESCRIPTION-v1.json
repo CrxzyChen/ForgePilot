@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P59-04",
+  "fixtureRevision": "native-sdk-description/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Describe every currently declared NativeContext operation, view read and module helper, with cost and visibility",
+    "Native /2-/5 selection controls object and prefab availability; invalid configuration and legacy never claim native operation availability",
+    "Cost descriptions are algorithmic contracts, not timings; performance remains NOT_EVALUATED and operation counters NOT_IMPLEMENTED unless explicitly supplied",
+    "Human registry command, direct MCP tool and capabilities.list share exactly the same description",
+    "Returned data is independent and discovery never edits project files",
+    "Output validates against a versioned schema and missing or invalid metadata fails tests",
+    "Standalone bundled description works without repository source documents",
+    "Optional persistence operations require explicit native-persistence-mailbox/1 selection, advertise O(Q) costs and incomplete Studio dispatch; null and unsupported capabilities reject selection",
+    "Installed TypeScript declarations require capability narrowing, accept semantic request IDs and typed outcomes, and reject filesystem-shaped slot arguments"
+  ],
+  "commands": ["node scripts/check-r10-native-sdk-description.ts"],
+  "report": "artifacts/r10-native-sdk-description-v1/run-*/result.json"
+}

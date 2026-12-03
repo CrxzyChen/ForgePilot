@@ -1,0 +1,21 @@
+{
+  "identity": "r16-two-device-studio-journey/1",
+  "status": "FROZEN_BEFORE_PREPARATION_AND_PHYSICAL_EXECUTION",
+  "case": "P85-02-C3",
+  "baseHelper": "artifacts/engine-functional/r16-scheduled-audio-cohort/product-adopted-1shhxl5r/actual-default-plnd9xir/cases.ts",
+  "baseHelperSha256": "79d2a4bb2ef6df46b127629eeb94ed43aa4decdd7ce1294f1e56b4f082939369",
+  "purpose": "Prepare actual Studio A-to-B-to-A collection before hardware arrives; a read-only inventory mode does not count as physical acceptance. Native ordinary-host switching and any required audible proof remain separate.",
+  "method": {
+    "fixture": "Original32voices/fourclips, current compiled neutral project and real WAV/PCM.",
+    "unchanged": "Retain original default32voices, pause, two same-device recoveries,96actual scheduled starts, current committed phase, shared four decodes, acknowledged close and complete owner retirement assertions.",
+    "added": "Before activation require at least two actual concrete available output endpoints. Freeze A=concrete default and B=first other semantic inventory ID; never use a default/communications alias as B or retry another candidate for green. After original96starts, update committed Tick137 and select B, then149 and select A. Each replacement starts32voices once at current phase, retires the prior context before creation, reuses the same1536000PCM and four decodes. Require different actual context endpoint keys and distinct nonempty browser device groups for A/B. Close retires all five contexts and160actual sources.",
+    "observation": "Actual node.start receiver/arguments are preserved. Extend only the declared bounded start observation from96 to160 for two additional32voice phases. Existing96count is asserted before those phases, not weakened. All160actualwhen values are finite future deadlines and each cohort shares one when.",
+    "prepareOnly": "Build the fixture and renderer without launching Electron or activating a device; report BUILT_NOT_EXECUTED.",
+    "inventoryOnly": "Use actual backend inventory on an isolated hidden Electron surface. Do not create/activate any AudioContext, load/decode PCM or change system settings. Report real availability and NOT_RUN physical journey.",
+    "failure": "Insufficient hardware is explicit DEVICE_TWO_REQUIRED before any selection/playback; no fabricated success, automatic recovery or installed endpoint. Unexpected failures stay recorded."
+  },
+  "publicSdkOrCriteriaChanged": false,
+  "wholeC3Acceptance": "NOT_RUN",
+  "qualification": "NOT_RUN",
+  "installationPublicationOrActiveClientRestart": false
+}

@@ -1,0 +1,31 @@
+{
+  "identity": "r18-current-combined-admission/1",
+  "reason": "The original23negative-selection/3full-scale-positive admissions predate the compiler initial-controller-parameter consistency repair; rerun exactly this affected original case, not unchanged journeys or whole contract.",
+  "originalActor": {
+    "path": "D:\\game-creator\\scripts\\engine\\check-r18-combined-contract.ts",
+    "sha256": "b06a995de9f0126774aacf88d5939b04d7263321461ac6a59f3cf1e15042de5e"
+  },
+  "originalCase": "P90-01-C3",
+  "originalCaseBodySha256": "7261970c66a2cefea2443912c67b5a2bbcd6fbe60d9e56e6ca242c2e1b418008",
+  "derivedActor": "D:\\game-creator\\scripts\\engine\\check-r18-current-combined-admission.ts",
+  "changes": [
+    "Remove unselected C1/C2/C4 case bodies and now-unused imports.",
+    "Use a new output/gate identity to preserve historical reports.",
+    "Original C3 body, assertions, fixtures and scale unchanged."
+  ],
+  "selectedChecks": {
+    "fullScalePositiveAdmissions": 3,
+    "templateInitializations": 3,
+    "totalNegatives": 23
+  },
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "compilerRebinding": {
+    "path": "studio/compiler/native-controller-components.ts",
+    "before": "34aa14108ad2c6234f3c3e29dc94afcdb714d340f2a4ba78c5868d004bce9b7a",
+    "current": "e3851feea8cec82245faa70ceccb1de0a80c12870aec922b30650924558e7695",
+    "beforeSnapshot": "artifacts/engine-functional/R18/controller-initial-parameters/run-qKbegP/compiler-before.ts",
+    "reason": "Only the host TypeScript initial-controller-parameter guard changed. Current compiler is executed by this selected original case. All other2004build source bindings,including Rust inputs,and native helper executable hashes must still match. No whole native-build or performance source readmission."
+  },
+  "preservedSetupFailure": "D:\\game-creator\\artifacts\\engine-functional\\r18-current-combined-admission\\run-bgc0BZ\\setup-failure.json"
+}

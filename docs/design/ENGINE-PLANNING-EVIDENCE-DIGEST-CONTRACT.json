@@ -1,0 +1,19 @@
+{
+  "identity": "engine-planning-evidence-digest/1",
+  "status": "FROZEN_BEFORE_CORRECTION",
+  "source": "scripts/check-engine-functional-planning.ts",
+  "baseline": "artifacts/engine-functional/planning-digest-before/v1/check-engine-functional-planning.ts",
+  "baselineSha256": "71bd637f38a516b71a5be09d0b848d1e04a6aeaf03c885c50b29d37cc3893f0a",
+  "failure": "artifacts/engine-functional/R11/P71-02/run-0ITKuR/result.json",
+  "diagnostic": "artifacts/engine-functional/planning-digest-before/v1/planning-process.json",
+  "diagnosticExit": 1,
+  "diagnosticError": null,
+  "scope": "Planning-only repeated byte digest work. No product, protocol, case identity, expected hash, negative assertion or reference performance budget change. Original30000ms closing subprocess timeout remains unchanged.",
+  "correction": "One invocation-local map from resolved absolute file path to SHA256. Repeated assertions compare against exactly the same measured bytes digest; no file content buffer retained. Rehash every unique observed file before success to reject changes during validation, including same-size/mtime-preserving edits. Baseline snapshot paths remain distinct sources. Nothing persists across invocations.",
+  "acceptance": [
+    "Same original plan/case/raw artifact/baseline/current-source assertions and four original negative mutations",
+    "Real files: relative/absolute alias reuse, distinct sources, changed bytes despite restored timestamps, deletion and independent new invocations",
+    "Actual current pending-closing check under original30s timeout, then strict final plan check after closing receipts replaced"
+  ],
+  "qualification": "NOT_RUN"
+}

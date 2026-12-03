@@ -1,0 +1,10 @@
+{
+  "identity": "r16-gpu-unclipped-capture-control/1",
+  "task": "P85-01-C4",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-wBBkEx/result.json",
+  "hypothesis": "Avoiding the CDP clip parameter may avoid temporary viewport changes and associated Surface churn while retaining composed row observations. Full-window PNG and crop introduce different allocation costs, so this is not presumed to improve RSS.",
+  "method": "Three original lifetimes,360 distinct per-frame captures,96voice pairs,all3zoom scales and in-lifetime transitions. Replace only per-frame clipped CDP capture with un-clipped surface PNG and installed sharp crop, no resizing. Preserve original independent Electron/CDP paused pair; add exact candidate bitmap equality and full-frame/clip bounds checks at each scale. Original code/assertions must reconstruct exactly by reversing recorded edits. Trace same actual GPU categories; retain resource/retirement and per-process boundaries. Bind installed sharp JS/native dependencies; default libvips cache settings remain unchanged.",
+  "predeclaredDecision": "Run short3cycle diagnostic only. Any pixel/geometry/workload failure rejects candidate. Successful equivalence and reduced Surface churn do not adopt observer or qualify memory; full-frame allocation/timing must be reviewed before any longer run.",
+  "limits": "Short trace not original30cycle memory qualification or equal tick/CPU/RSS pressure. No forced GC, artificial idle, trim, heap cap, runtime product change or budget amendment. Original84.30859375MiBFAIL remains.",
+  "qualification": "NOT_RUN"
+}

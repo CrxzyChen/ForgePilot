@@ -1,0 +1,34 @@
+{
+  "identity": "n08-ui-stable-presenter/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": {
+    "path": "D:\\game-creator\\studio\\electron\\renderer\\native-ui-surface-v2.ts",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ui-stable-presenter-before-zjjkxa1o\\native-ui-surface-v2.ts",
+    "sha256": "5a392797317435c231764ac5950e065b9fa5fdadab63aa25be2dd2ad0a3f9fbe"
+  },
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\native-ui-surface-v2.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ui-stable-presenter-before-zjjkxa1o\\native-ui-surface-v2.ts",
+      "sha256": "5a392797317435c231764ac5950e065b9fa5fdadab63aa25be2dd2ad0a3f9fbe"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/native-message-tasks-progress-sv7nrda5/result.json",
+  "change": "For repeated equal-pixel-size visible canvas leaves, retain one attached 2D presentation canvas; original live/staging Paint canvases remain authoritative previous/new pixel buffers offscreen. Prepare all nodes first, then copy complete new pixels with copy compositing. Commit original semantic DOM only after all copies succeed. A copying failure replaces every modified presentation canvas with its untouched old Paint canvas before throwing, preserving old markup/pixels and existing terminal view handling. Geometry/visibility/capacity transitions retain original canvas-swap path.",
+  "ownership": "At mostoneextra canvas perliveeligible node, charged against existing256MiB total. No increasedlimit; allocate only if peak includingbrowser default300x150canvasfits, otherwisefallback. All presenter leases retired ongeometryfallback/removal/reset/dispose orcopyfailure. No retained history beyondcurrent/staging pixelbuffers alreadyowned plusonevisiblecopy.",
+  "validation": [
+    "Frozen/current actualElectron exactcomposedPNG andcanvasbytes atDPR1/1.5/2, repeatedtext/color/clip/focus/visibility/order changes, failure atsecond preparation preservesoriginalassertions.",
+    "Injectcopy failure onsecondlivepresenter afterfirstcopy: exactoldmarkup/canvaspixels restored;validoldPaintbuffers survive;viewfailedhandling andallcanvasleases retire.",
+    "Count DOM insertion/removal in steady equalgeometry updates: old>0/new0; capacitygrowthbounded/zeroafterdispose, originalfallback underineligiblegeometry.",
+    "Currenttypes/lint,realnativeUIhost IPC lifecycle,ordinaryStudio trace andinputcandidate/control/candidate beforeadoption. Retain onlynativebrowserphase>=20%reduction andbothinputP95>=3msbettercontrol;otherwiseexactrestore."
+  ],
+  "invariants": [
+    "SynchronizedpreservedWebGL,RAF-onlygameframepublication,two0/4mschecks,quality/workloads/budgetsunchanged",
+    "OriginalUIupdateorder,fulladmission,detachedpreparationatomicity,errorpropagationandterminalfailedsession"
+  ],
+  "qualification": "NOT_RUN",
+  "testClarification": {
+    "reason": "At DPR2 fresh/pooled canvases serialize width/height attributes in different orders. Compare exact sorted attribute name/value sets and child order, with byte-identical canvas and composed PNG; original preparation failure raw-markup assertion remains unchanged.",
+    "observedFailure": "artifacts/engine-functional/N08/ui-stable-presenter/run-HBJJuA/result.json"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "identity": "r17-task-worker-cost/2",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases": ["P87-02-C3", "P89-02-C2"],
+  "selection": "Explicit private task-lifecycle-cost/2 selection, negotiated in service handshake. Default and task-lifecycle-cost/1 retain their prior behavior and DTOs. The production compute service admits v2 only for its changeset preview adapter; unsupported chains reject before dispatch.",
+  "shape": "The v2 envelope contains format, taskId, requestId, service (unchanged task-lifecycle-cost/1 snapshot) and worker (state plus nullable preview-worker-cost/1 snapshot). Both semantic identities must match their actual admitted request. Service and worker origins remain independent; never subtract or merge clocks.",
+  "workerStates": ["NOT_STARTED", "AVAILABLE", "NO_RESPONSE", "UNAVAILABLE", "INVALID"],
+  "lifetime": "Selected adapter passes the fixed preview-worker-cost/1 option to the real worker. Worker snapshot promise is observed alongside the existing result and close promises; the scheduler never waits unboundedly for diagnostics or releases a slot on diagnostic completion. Finalization retires callback references, incomplete/rejected observations stay explicit and late observations cannot mutate terminal snapshots. No result/error payload is retained by the collector.",
+  "failure": "Queued cancellation has no worker record. Cancellation/timeout/abnormal exit before a response remains NO_RESPONSE; absent adapter support is UNAVAILABLE, invalid internal observation is INVALID. These states do not fabricate phase success or change original business errors/resource-release semantics. Malformed, wrong-version or mismatched wire envelopes remain transport protocol errors before release is accepted.",
+  "bounds": {"returnedBytes": 4096, "workerBytes": 1024, "history": "One fixed record for each explicitly selected admitted task; no global history."},
+  "validation": ["Record missing v2 admission baseline before edits.", "Validate nested DTO identity, shape, bounds, service/worker clock separation, successful/failed/late/missing/invalid executor observations and queued/running cancellation without slot release changes.", "Exercise private wire negotiation and malformed/missing metadata rejection; keep original v1/default cases.", "Use real shared compute service and worker across three neutral presets for default/v1/v2 source and actual-runtime private delivery. Check complete proposal files, source invariance, business errors and cleanup.", "Run original lifecycle, process and task regressions plus targeted lint/type and actual dependency guards."],
+  "limits": ["Module timing excludes startup before the fixed preload; handler timing excludes later serialization and transport.", "No automatic public SDK/MCP/GUI activation, observer/memory/performance qualification or retrospective failure repair.", "R16 formal dependency and all original 48 tasks/192 cases remain unchanged."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -3,12 +3,12 @@ import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
-import { StudioAssetJobBroker } from '../studio/workspace/studio-asset-job-broker.ts';
+import { StudioAssetJobBroker } from '../studio/workspace/asset-jobs/index.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const fixture = mkdtempSync(join(tmpdir(), 'aigame-queued-prompt-'));
 const projectRoot = join(fixture, 'project');
-cpSync(join(root, 'examples/tank-arena'), projectRoot, {
+cpSync(join(root, 'fixtures/authoring/tank-arena'), projectRoot, {
   recursive: true,
   filter: (path) =>
     !['.git', '.aigame', 'out', 'dist'].includes(

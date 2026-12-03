@@ -1,0 +1,9 @@
+{
+  "identity": "r16-runtime-resource-paths-retry/1",
+  "status": "FROZEN_BEFORE_RECOVERY_BASELINE",
+  "parent": "docs/testing/R16-RUNTIME-RESOURCE-PATHS.json",
+  "reason": "Review identified a behavioral boundary omitted from the first focused probe: a failed assetPreview result leaves the path unresolved, and the original effect retries when the render snapshot changes. Resource-path memoization must preserve that recovery without re-enumerating the immutable resource list.",
+  "case": "After the original 600-update work case and existing change cases, publish one immutable resource whose first preview request returns ok:false. Make the same path available without changing resource identity, publish a new Tick snapshot, and require its preview to load. Run the frozen original and pre-recovery candidate before modifying the product.",
+  "target": "Cache unresolved preview paths by selected paths and completed previews. While unresolved paths remain, new render snapshots still trigger requests; with no unresolved paths, Tick updates must not rebuild a request batch or walk resource lists. Keep existing callbacks, model exclusions, audio-event changes and mutable-input invalidation.",
+  "limits": "Preserve all earlier focused and full Studio results as historical source-bound evidence. This addition does not weaken the 32MiB lifecycle budget or establish qualification."
+}

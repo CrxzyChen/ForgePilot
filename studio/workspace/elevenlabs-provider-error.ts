@@ -1,4 +1,4 @@
-import type { AssetJobFailure } from './studio-asset-job-broker.ts';
+import type { AssetJobFailure } from '../contracts/commands/asset-jobs.ts';
 
 // Provider text is untrusted and may echo credentials. Only these finite codes
 // can cross the broker boundary; messages, request IDs and unknown fields cannot.

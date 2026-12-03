@@ -1,0 +1,46 @@
+{
+  "identity": "r14-physics-content/2",
+  "frozen": true,
+  "qualification": "NOT_RUN",
+  "remainingDecisions": [],
+  "parent": "docs/design/R14-PHYSICS-NAVIGATION-CONTRACT.json",
+  "parentBaseline": "artifacts/engine-functional/R14/P78-02/run-65mU0k/result.json",
+  "scope": "P79 implementation extension. The original contract and immutable failure baseline retain their original /1 identity, fixture sizes, budgets and evidence. This extension does not accept P79 or change the sole Game SDK.",
+  "sdk": "game-sdk/2",
+  "selection": "native-scene-physics/2",
+  "compiledSource": "native-physics/4",
+  "layerRestitution": {
+    "required": true,
+    "minimum": 0,
+    "maximum": 1,
+    "finite": true,
+    "source": "Every selected collision layer declares restitution; the compiler assigns it to each body's existing private restitution field. Existing /1 content keeps coefficient zero and start/end events. No SDK fallback or second SDK."
+  },
+  "contacts": {
+    "changes": {
+      "topic": "core:physics-contact",
+      "payload": ["a", "b", "started", "sensor", "removed"]
+    },
+    "continued": {
+      "topic": "core:physics-contact-stay",
+      "payload": ["a", "b", "sensor"]
+    },
+    "order": "Sorted start/end events first, then sorted continued pairs. Semantic a<=b. No continued event for any pair changed in this Tick, including end/restart. Delivery uses the existing ordered next-Tick guest event queue.",
+    "source": "Read the committed resident narrow-phase contact and intersection graphs, retaining active solid contacts and true sensor intersections. No duplicate active-pair table, solver checkpoint or authoring-world snapshot.",
+    "cost": "O(P + H log H + E log E) graph traversal and deterministic detached pair ordering, where P is resident candidate pairs, H active pairs and E changed pairs. Resident candidate traversal can be quadratic in body count; no constant-cost claim. Work bounded by admitted bodies and emitted collection limits.",
+    "solverCollectionLimit": 4096,
+    "runtimeSharedEventsPerTick": 256,
+    "runtimeSharedChargedBytesPerTick": 1048576,
+    "failure": "Changed and continued collections combined may not exceed4096. All physics topics consume the existing shared256 events and1048576 charged bytes/Tick, including guest-generated events. No dropping or truncation. Post-solver overflow quarantines execution; component rollback is not solver rollback."
+  },
+  "restore": "Contact mode is derived from admitted source and participates in execution revision. Full solver save restores the resident narrow-phase graph; the next successful Tick generates continued contacts without synthetic starts. Source/mode mismatch rejects the save. No extra active-pair persistence table or external-I/O rollback.",
+  "admission": "Public selection/2 compiles to private source/4. Preparation returns the already validated source plus a private non-deserializable contact-mode value. Direct installation of unprepared component sources is rejected. Discovery reports the selected physics capability, but remains unqualified until actual runtime tests pass.",
+  "acceptance": [
+    "Both dimensions: stable solid and sensor start, continued, end and removal; sleeping contacts retained; no continued events after removal.",
+    "Full solver save/restore produces identical subsequent events and state under the same admitted source; a different mode/source cannot restore it.",
+    "2D scene-authored restitution produces actual bounce, with finite coefficient admission negatives and existing /1 zero coefficient preserved.",
+    "Combined collection and shared runtime event overflow fail explicitly, quarantine after solver work and never silently truncate.",
+    "Default /1 does not traverse or emit continued contacts; selected /2 performs no recurring checkpoint or full-world copy."
+  ],
+  "status": "FROZEN_NOT_IMPLEMENTED_NOT_ACCEPTED"
+}

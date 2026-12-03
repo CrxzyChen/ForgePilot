@@ -1,0 +1,41 @@
+{
+  "identity": "n08-pose-content-version/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT_AND_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pose-content-before-mk2lj6lu\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pose-content-before-mk2lj6lu\\EngineViewport.tsx",
+      "sha256": "6069c0786511489788cc120326c539669b0ae3288ea53ae4b6a2320bd99c0bc7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pose-content-before-mk2lj6lu\\webgl3d-renderer.ts",
+      "sha256": "3503fbb638b449b694c9c97a60ae1a4b484fbaa168bf4973bad4abc977e9da4c"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pose-content-before-mk2lj6lu\\webgl-animation-skinner.ts",
+      "sha256": "53207f84a1105e6f4cb9e72f170fdad4d4f6e71e007050fde2a15d471edf3e27"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/private-patch-progress-kynd12_s/result.json",
+  "observation": "Diagnostic4096row table at existing viewport-frame-source publish; compare actual content/next payload field identities and private/owned admission proofs. No actors getter or numeric materialization, no extra callbacks/polls/GPU queries.",
+  "candidate": "Only if actual ordinary publications establish stable content dependencies: retain React content version across admitted controller observation-only changes with identical catalog and all noncontroller payload fields. Every new frame and frame notification stays current. Generic mutable/frozen-accessor inputs retain original behavior; unknown fields, content and envelope changes invalidate.",
+  "invariants": [
+    "No render/admission/animation/input/GL/fence validation skipped. Private ownership proof is same-realm and never inferred from shape or frozen wrapper.",
+    "Draw/prepare read frameSource.getFrame each time; oldcontent is only a dependency version, not drawable/pose source. No stale camera/material/resource/visibility/picking.",
+    "Normal noflicker composition,READusage,2prechecks,load/quality/budgets unchanged. No new protocol or SDK."
+  ],
+  "validation": [
+    "Actual ordinary120input baseline identity table before implementation,zerooverflow/allframe events paired.",
+    "Originalframe-source tests and ownership/copy/admission negatives; changed content/envelope/catalog invalidate; every pose frame still delivered.",
+    "Actual Electron wholePNG/pointer/Scene/idle/resize/device/retirement and ordinary candidate/control input windows; inspect actualcasecoverage.",
+    "Types/targetedlint; evidence-bound decision before checklist update."
+  ],
+  "qualification": "NOT_RUN; instrumentation is diagnostic, not100ms or fullframe qualification"
+}

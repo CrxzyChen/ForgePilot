@@ -1,0 +1,50 @@
+{
+  "identity": "n08-run-loop-worker-pipes/2",
+  "status": "FROZEN_BEFORE_FIX",
+  "createdAt": "2026-10-20T19:39:17.017362+00:00",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\worker-native-pipe-process.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-worker-duplex-before-koj8fiid\\studio\\runtime-host\\worker-native-pipe-process.ts",
+      "sha256": "c5cfe845183d295094b9a6d56f6b375895b7bcd11afc44e213b4cf4e455f8c4f"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\spawn-native-worker-pipes.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-worker-duplex-before-koj8fiid\\studio\\runtime-host\\spawn-native-worker-pipes.ts",
+      "sha256": "51c8c23f3e37e6b445f5baa9746b0536f5258235d92f4d9bd19d037c4eda998a"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-session-host.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-worker-duplex-before-koj8fiid\\studio\\runtime-host\\native-session-host.ts",
+      "sha256": "0707683a8b153b54aa03f248ce1a6767abf98f0718a86d38867fe8fa680de1ee"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-session-worker.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-worker-duplex-before-koj8fiid\\studio\\workspace\\runtime-session-worker.ts",
+      "sha256": "fcb46f65df09f276f6fd6d490ef6c6c09c62c6927012b38a42363440e354766d"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-run-loop-delivery.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-worker-duplex-before-koj8fiid\\studio\\runtime-host\\native-run-loop-delivery.ts",
+      "sha256": "079a35e7e23b09729cb1888f193540c2cd082baa2760272f8ab9d6a59a768022"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-project-session.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-worker-duplex-before-koj8fiid\\studio\\runtime-host\\native-project-session.ts",
+      "sha256": "ce4bb04e2aa5fae59d29b015285918386e0a0672debf2abb4d43fad6effbcc01"
+    }
+  ],
+  "failure": {
+    "log": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-worker-smoke.log",
+    "sha256": "c5e2765bdf275441c01efe1f7734fd198f1c735eb6e7fc4a534ccb89dc1d3329",
+    "code": "NATIVE_HOST_TIMEOUT",
+    "scope": "Real mixed-project Session Worker open with original duplex standard-stream handle and native --run-loop. Both inspected test processes37584/9612 retired after timeout. No ordinary application changed."
+  },
+  "change": "Trusted native-worker-pipes/2 selects separate inherited stdin/stdout/stderr handles, so native reader and writer threads never serialize behind one synchronous pipe handle. Reuse existing bounded Worker transport/parent process ownership and cleanup. Default request/reply runtime keeps native-worker-pipes/1.",
+  "invariants": [
+    "Parent validates descriptor version against its trusted run-loop selection before opening any pipe.",
+    "Separate3-stream mode shares the existing startup budget, first-frame handoff, byte accounting and all-handle cleanup.",
+    "No public game handle/protocol changes; independent streams are an internal explicit transport version."
+  ],
+  "qualification": "NOT_RUN"
+}

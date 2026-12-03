@@ -613,6 +613,7 @@ for (const spec of projects) {
     directoryName: spec.directory,
     name: spec.name,
     preset: spec.preset,
+    runtimeSdk: 'game-sdk',
     initializeGit: false,
   });
   const registry = new StudioCommandRegistry({

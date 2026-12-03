@@ -1,0 +1,12 @@
+{
+  "identity":"r15-primitive-instance-cache/1","parent":"r15-render-animation/1","frozen":true,
+  "baseline":"artifacts/engine-functional/R15/primitive-cache-before/run-qgDtAT/result.json",
+  "observedBefore":{"sourceRectangles":64,"sourceMeshes":2,"actualSurfaceFrames":9,"unchangedExtraFrameAllocations":1,"unchangedExtraFrameUploads":1,"unchangedExtraFrameBytes":3328},
+  "ownership":"Each Player Renderer/device owns final rectangle instance buffers and their detached CPU output. Private sorted draw slots and screen/world group are never authoring or public protocol identities.",
+  "key":"Coordinate group and start slot of the contiguous run in the actual final ordered draw list. Complete52-byte output includes position,size,layer,color,basis. No source path or gameplay name fast path.",
+  "bounds":{"instances":65536,"recordBytes":52,"residentBuffers":"Charged to the existing combined GPU payload budget; all finite values and final bytes validated before cache publication."},
+  "hit":"Unchanged runs perform zero buffer allocation and zero output upload. Same-size changed runs update only contiguous changed record ranges; one changed rectangle uploads52 bytes. Stable CPU scan remains bounded and requires later full-frame qualification.",
+  "invalidation":"Run cardinality, coordinate group/order, geometry/material output, removed groups, explicit presentation release and new device generation. Empty runs release all buffers; camera uniform-only changes do not rewrite rectangle outputs.",
+  "failure":"Invalid values or budget reject without changing the rectangle cache. This is not authoritative world/solver/external-I/O rollback. Unimplemented shapes remain rejected by selected source/SDK/Player rules.",
+  "acceptance":"Fresh64 ordinary selected rectangles with two3D meshes, actual4/5-frame windows and exact immutable before pixels; unchanged extra frame zero allocations/uploads/bytes; real GPU partial update, group boundaries, invalidation, budget failure, release and new device. Full512/32 and600-frame qualification remain pending."
+}

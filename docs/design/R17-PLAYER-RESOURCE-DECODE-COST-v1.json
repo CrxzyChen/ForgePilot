@@ -1,0 +1,35 @@
+{
+  "identity": "r17-player-resource-decode-cost/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "selection": "Caller-owned synchronous Player observer with a bounded semantic resource reference. Existing audio/image/GLB stdin inspection accepts optional --observe-resource-decode-v1 JSON {id,path,sha256}. Validate reference and actual input hash before enabling. Existing flags/default replies/errors remain unchanged without selection. Observed failures preserve nonzero exit and original stderr while emitting explicit failed inspection plus cost data.",
+  "phases": {
+    "audio-decode": "Existing codec probe, full PCM conversion/validation and synchronous sample visitor. Visitor cost included; not codec-only CPU.",
+    "model-image-decode": "Existing model/UI image container/codec validation and full RGBA conversion; no process startup or IPC.",
+    "sprite-image-decode": "Existing native sprite image/SVG decode/rasterization and admission; no file read or GPU upload.",
+    "glb-decode": "Complete existing GLB geometry/material/embedded image decode. Inclusive elapsed; embedded model-image-decode rows have greater nestingDepth and must not be summed with parent.",
+    "obj-decode": "Complete existing OBJ parser and expanded vertex construction."
+  },
+  "bounds": {
+    "maxRecords": 256,
+    "maxReturnedBytes": 524288,
+    "scopeMetadataBytes": 8192,
+    "admission": "Bound escaped metadata before copying; reserve row bytes/count before callbacks, including nested callbacks. Saturated observers still run original decode; droppedRecords explicit. Default creates no observer and adds no observation timers (existing audio deadline timer unchanged)."
+  },
+  "output": "Stable semantic id/path/expected hash, actual inputBytes, phase, nestingDepth, elapsedMs, succeeded, panicked, bounded original error code or null. Successful outputPayloadBytes counts interleaved f32 / RGBA / native vertex payload plus embedded RGBA lengths, not allocations, retained capacities or GPU residency. elementCount is samples/pixels/vertices by phase. Failed or panicked output counts null; partial work unknown.",
+  "ownership": "Explicit synchronous scope on the executing thread, no process-global opt-in and no implicit propagation to background threads. Restore previous scope on return/error/unwind. Detached snapshots, no source/decoded payload retained. Scope addresses are metadata, not engine handles.",
+  "acceptance": [
+    "Same before/after actual stdin inspectors on PCM, PNG, UI PNG and full textured GLB plus three malformed input failures",
+    "Observed/default outputs and error identity match; original default decoder validation tests retained",
+    "Actual nested image/GLB rows, bounded count/bytes, nested reservation, panic cleanup, cross-thread isolation and detached snapshots",
+    "Original decoder tests and true TS/Cargo dependency guard",
+    "Build only current Player binary for private evidence; no installed client replacement"
+  ],
+  "limitations": [
+    "This stage is decoder internals and existing device-free inspection delivery, not automatic window/audio-worker observation selection.",
+    "Runtime read_costs resource-decode remains unavailable until a subsequent versioned host contract connects observations.",
+    "No decode CPU, observer overhead, memory, GPU or performance qualification; explicit device ignores remain unaccepted."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

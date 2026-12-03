@@ -1,0 +1,17 @@
+{
+  "acceptanceId":"P60-02",
+  "fixtureRevision":"static-mixed-budget/1",
+  "status":"FROZEN_EXPECTATIONS",
+  "command":"cargo test -p ai-game-player --bin ai-game-player static_resource --offline -- --include-ignored --nocapture",
+  "artifactEnvironment":"AIGAME_STATIC_RESOURCE_ARTIFACTS",
+  "limits":{"staticGpuPayloadBytes":402653184,"standaloneTextureSourceBytes":67108864,"standaloneTextureRgbaBytes":268435456},
+  "expectations":[
+    "Standalone textures and static meshes share aggregate GPU payload admission in either loading order",
+    "An 8x4 RGBA PNG or SVG fails a 127-byte budget and succeeds at 128 bytes; excessive device dimensions reject",
+    "Rejected resource is not published; cached successful resource remains; shared texture counts once",
+    "Release clears both caches and returns combined payload to zero",
+    "Existing content identity, mip estimates, warm static residency and version invalidation tests remain passing"
+  ],
+  "qualification":"NOT_RUN",
+  "limitations":"Static payload only; animation, render targets, driver allocations, SVG internal resources and total CPU memory are not covered. Decoder allocation limit is library best-effort; input event isolation and active cancellation remain pending."
+}

@@ -1,0 +1,15 @@
+.model-preview-settings-dialog {
+  width: min(720px, calc(100vw - 48px));
+}
+.model-preview-settings-dialog .model-preview-settings-source {
+  height: min(420px, 48vh);
+  min-height: 100px;
+  overflow: hidden;
+}
+.model-preview-settings-description {
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+}
+.model-preview-settings-description p {
+  margin: 0 0 6px;
+}

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { hashFile } from './evidence.ts';
+const mode=process.argv[2],methodPath=resolve(process.argv[3]);assert(['pilot','full'].includes(mode));
+const method=JSON.parse(readFileSync(methodPath,'utf8'));for(const[p,h]of Object.entries(method.bindings))assert.equal(hashFile(p),h,p);
+if(mode==='full')assert(process.argv[4],'Verified pilot required');
+const base=resolve('artifacts/engine-functional/r17-ordinary-approval-timing');mkdirSync(base,{recursive:true});
+const stem=mode+'-'+new Date().toISOString().replaceAll(/[:.]/g,'-');
+const command=[process.execPath,method.actor,mode,method.prepared.path,...(mode==='full'?[resolve(process.argv[4])]:[])];
+const child=spawn(command[0],command.slice(1),{windowsHide:true,stdio:['ignore','pipe','pipe']});
+const record={pid:child.pid,wrapperPid:process.pid,startedUtc:new Date().toISOString(),command,method:{path:methodPath,sha256:hashFile(methodPath)}};
+const path=join(base,stem+'-driver.json');writeFileSync(path,JSON.stringify(record,null,2)+'\n');console.log(JSON.stringify({driver:path,pid:child.pid}));
+for(const[k,s]of[['stdout',child.stdout],['stderr',child.stderr]])s.on('data',b=>{appendFileSync(join(base,stem+'-'+k+'.txt'),b);(k==='stdout'?process.stdout:process.stderr).write(b);});
+child.once('error',error=>{writeFileSync(join(base,stem+'-spawn-error.json'),JSON.stringify({error:String(error)}));process.exitCode=1;});
+child.once('close',(exitCode,signal)=>{const path=join(base,stem+'-exit.json');writeFileSync(path,JSON.stringify({...record,finishedUtc:new Date().toISOString(),exitCode,signal},null,2)+'\n');console.log(JSON.stringify({exit:path,exitCode,signal}));process.exitCode=exitCode===0?0:1;});

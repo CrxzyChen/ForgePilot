@@ -1,0 +1,18 @@
+{
+  "identity": "r17-controller-material-upload/2",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "scope": "Extend actual controller CPU upload observation to cold imported material texture mip calls and per-part material settings initialization. Preserve control1..11 and controller events/1 exactly. Host/MCP/Workbench delivery requires a separate explicit session version; never feed events/2 into existing events/1 validators.",
+  "selection": "Explicit native-player-control/12 inherits operations and selects native-player-controller-upload-events/2 for read-controller-uploads. Defaults off, existing one-request slot and 2s deadline, no observer-driven loads or forced updates.",
+  "capture": "Record adjacent to actual queue.write_texture and create_buffer_init. Textures record exact mip CPU bytes, width/height/mip and sRGB/linear interpretation, attributed to declared semantic controller model dependencies. Deduplicated image/sampler/color-space uploads counted once per actual call; do not invent unique material/channel or image IDs from private indices. Borrowed geometry, GPU compute output and allocated-only buffers are not uploads. Retain partial calls on later failure. Version1 receives neither new categories nor altered exclusion lists.",
+  "bounds": {"maxEvents":256,"maxReturnedBytes":524288,"maxReplyBytes":540672,"maxPendingRequests":1,"deadlineMs":2000},
+  "acceptance": [
+    "Freeze actual preimplementation control12 rejection, control11 live events/1 success, original tests and source/binary/fixture identities.",
+    "Version selection, stale owner/version, malformed requests, inherited operations, unavailable reader, reply bounds and normal witnessed close; retain original tests unchanged.",
+    "Actual GPU borrowed-geometry material calls: mip sizes and both color spaces, shared texture deduplication, 16-byte settings, semantic dependency only, no vertex duplication, observed/unobserved pixel and payload parity, changed content, failure before/after calls and device replacement. Explicit native tests and related static/controller tests; ignored cases remain unaccepted.",
+    "Ordinary SDK9 controller project and native control12 window through normal compiler, actual cold material settings and hot palette/weights with bounded explicit reads; normal witnessed teardown. Controlled textured GPU coverage must remain distinguishable from ordinary window fixture coverage.",
+    "Current dependency guard and Player regression case identity reconciliation. Retain raw evidence and negative controls. No complete CPU/GPU cost, observer-overhead, latency, memory or whole-round qualification claim."
+  ],
+  "dimensions": {"functionalSafety":"NOT_RUN","workloadCapacity":"BOUNDS_FROZEN_NOT_QUALIFIED","performanceQualification":"NOT_RUN","diagnostics":"FAILURE_BASELINE_PENDING"},
+  "formalAdmission": false
+}

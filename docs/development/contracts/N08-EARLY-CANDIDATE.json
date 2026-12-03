@@ -1,0 +1,9 @@
+{
+  "identity": "n08-early-candidate/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "before": "D:\\game-creator\\artifacts\\engine-product\\N08\\early-candidate-before-3qygz7h3\\result.json",
+  "finding": "Candidate construction currently starts only in RAF;49/49 first polls already run in preparation but48 remain pending. Combined CPU P9521.4ms and ordinary overload remain unqualified.",
+  "change": "Allow a bounded preparation task alongside an already requested RAF to start one absent warm controller candidate for the latest committed resource closure. Reuse the existing generator and draw-ready barrier. Existing candidates retain their original input and mounted owner. Only RAF checks replacement scope and paints/publishes. No preparation changes canvas geometry, starts on cold/lost context, changes hit regions or publishes Tick.",
+  "bounds": "At most one candidate/canvas, one RAF, one timer and two preparation callbacks per RAF interval including early starts. Eligibility requires a previous validated controller picture, same scope/source/geometry, live context and mounted owner. Unchanged completed input is not precomputed. Nonpreserved contexts re-present the previous owned linear frame. Full numeric/output validation,5000ms watchdog,resource cancellation,normal error UI and60Hz/100ms authoritative overload remain unchanged.",
+  "checks": "Keep original scheduler/owner/async20frame/pending/composed121-and135 assertions; add early-dispatch/cancellation/mount error retention assertions and prove ordinary early starts via bounded scalar timeline. Verify both context branches, resize/context recovery/retirement. Count all preparation CPU, keep every failed attempt; no timing or qualification claim from pure scheduling checks."
+}

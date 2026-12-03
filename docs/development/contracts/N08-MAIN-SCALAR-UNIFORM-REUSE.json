@@ -1,0 +1,56 @@
+{
+  "identity": "n08-main-scalar-uniform-reuse/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-b1CELI/capture-bzpjn0/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\main-scalar-before-a52hccb6\\webgl-animation-skinner.ts",
+      "sha256": "53207f84a1105e6f4cb9e72f170fdad4d4f6e71e007050fde2a15d471edf3e27"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\main-scalar-before-a52hccb6\\selected-skin-output-pool.ts",
+      "sha256": "1ffe07dfb8b4f48637e580a91a38fe3669085beb053a1eb6c37f69ce11c813f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-model-resource.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\main-scalar-before-a52hccb6\\selected-skin-model-resource.ts",
+      "sha256": "8bebe5b7ad62117a758eed6701a8945c856c612d74bd6d6b4f8414a87112b1c4"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-model-resource.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\main-scalar-before-a52hccb6\\webgl-model-resource.ts",
+      "sha256": "7e5a7709c41b5a05254b701b47069d1df583e1713aacc54c540f04ad07ca2b4e"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\main-scalar-before-a52hccb6\\webgl3d-renderer.ts",
+      "sha256": "4213fb4a2c07c9dd6000e2439404905f3eabed99fbd0368a154456fc430e65b7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\model-shadow-pass.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\main-scalar-before-a52hccb6\\model-shadow-pass.ts",
+      "sha256": "690c09d74aed182c5ab9dd46b74eed7e3e2d5cacc55ca26ae8b0b780f658ea5f"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animated-model-resource.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\main-scalar-before-a52hccb6\\webgl-animated-model-resource.ts",
+      "sha256": "7d7f14c16d2f68513f0d845e6f90974c42d5a05f87c2bf3b50b3661e67e8ff9b"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-main-draw-state.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\main-scalar-before-a52hccb6\\studio-main-draw-state.ts",
+      "sha256": "2fc8c8a20b4fddd06a20f859ca50fd258c1569e1c5f5bd88999bd977871edba0"
+    }
+  ],
+  "change": "StudioMainDrawState scalar i/f requests pass numbers directly. Only exact previously admitted same-kind/same-value scalar hits may reuse validation and avoid temporary one-element arrays; still call existing ledger admission to respect relink/deletion/context invalidation. Misses,disabled,null/foreign locations,invalid values,types and generic vectors retain original checks/submission and error order. Object.is preserves signed zero. No resource/row history or GPU/scheduling/pixel changes.",
+  "work": "Record scalarValueReuses only for actual guarded scalar hits; requested/physical/reused uniforms remain original semantics. Retain64rows/16KiB pass-local limits and all invalidation behavior.",
+  "validation": [
+    "original actual WebGL uniform/type/finite/signedzero/mutable/vector/texture/pressure/disabled/program/teardown tests",
+    "original ledger lifecycle/relink/deletion tests",
+    "frozen/current actual scalar mixed requests and exact pixels/errors/counters; isolated paired CPU benchmark not input qualification",
+    "wholewindow frozen/current PNG/Game/Scene/idle/device/retirement with ordinary integration",
+    "fresh ordinary120input collection and original100msbudget; keep failures and unchanged source scopes"
+  ]
+}

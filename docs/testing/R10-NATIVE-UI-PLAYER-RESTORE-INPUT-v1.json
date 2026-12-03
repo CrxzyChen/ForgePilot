@@ -1,0 +1,15 @@
+{
+  "version": "r10-native-ui-player-restore-input/1",
+  "rounds": 3,
+  "scope": "Dynamic UI after cross-scene disk restore; posted keyboard/pointer input and invalid-save admission",
+  "assertions": [
+    "After a loaded receipt, pause the isolated Player and verify the active secondary scene",
+    "Tab/Enter and a pointer click produce exactly two input:next activations, applied to the restored script",
+    "The prior scene KeyW action produces no additional authoritative input",
+    "Final Tick 120 GPU surface displays 第二场景 · 输入2 and the original slot bytes remain unchanged",
+    "Broken JSON and integrity-valid oversized UI checkpoint text are rejected without changing the live UI, session identity or pending UI journal",
+    "Replacing the invalid slot with valid bytes permits load and the next script UI update"
+  ],
+  "qualification": "NOT_RUN",
+  "notCovered": ["physical OS input latency", "corruption recovery via Player window controls", "full lifecycle and performance qualification"]
+}

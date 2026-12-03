@@ -1,0 +1,20 @@
+{
+  "identity": "r16-memory-reference-review/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Offline review of the existing three bounded active windows; no new runtime acquisition or numerical tolerance.",
+  "audit": "artifacts/engine-functional/r16-bounded-timeline/matrix-aszTsF/audit-a0m6324z/result.json",
+  "auditSha256": "3318231666a23d0c36a5fe8ce5395b0c72c3274789b864c472398ae6a7c8cb3c",
+  "amendment": "docs/testing/R16-MEMORY-ACCEPTANCE-AMENDMENT.json",
+  "baseline": "The selected immutable audit records collection and sampled peaks. It has no source-applicability-aware reference review or permission to derive a numerical growth allowance. New review implementation is NOT_IMPLEMENTED at freeze; this is not an executed failure of an original R16 case.",
+  "requirements": [
+    "Verify immutable selected audit, matrix, all 117 raw cycles, methods and original resource reports by their recorded hashes before review.",
+    "Re-run original resource/work assertions; independently recompute all aggregate and PID-plus-birth post-warmup slopes and first/last-three medians using actual cycle indices.",
+    "Preserve all nine warmup and thirty measured cycles per parent. Missing owner observations remain explicit; never fill them with zero or join different births.",
+    "Compare source inputs to their recorded hashes separately from immutable measurement integrity. Historical source drift prevents current qualification, not inspection of historical measurements.",
+    "Report recurrent positive aggregate trends and individual process series as observations only. No causal leak attribution, statistical confidence, or tolerance follows from their sign.",
+    "Even zero or negative slopes cannot automatically create a calibration, tolerance or PASS. Independent calibration rationale and subsequent qualification remain required."
+  ],
+  "preserves": "48 tasks/192 cases, formal 33/48, all previous failures, 32 MiB ALERT, peak budgets and the original calibration protocol. Second physical audio endpoint remains DEFERRED_NOT_RUN.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P61-01",
+  "revision": "native-physics-command-preflight/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "cargo test --locked -p ai-game-physics --lib",
+  "scope": "Read-only native command admission prerequisite for deferred guest motion; not a guest SDK or completed Tick transaction",
+  "requirements": [
+    "Both 2D and 3D expose validate_commands(&self, commands), using the same validation as apply; apply always revalidates rather than accepting a stale validation token.",
+    "Validation preserves solver state, Tick, work counters, query counters and checkpoint fingerprint for valid and rejected commands, including dependent Insert/Velocity/Remove sequences.",
+    "Preserve limits of 256 commands, body capacity, motion compatibility, finite vector bounds, semantic identity and ordered batch dependencies.",
+    "A valid prefix followed by an invalid command must not mutate on validation or apply. Unknown IDs, use after removal, fixed-body impulse and nonfinite values return the same errors through both entrypoints.",
+    "Validating then changing the world does not authorize a stale apply; removing a referenced body between validation and apply must cause apply to reject.",
+    "Validation does not capture or clone the full solver. Cost is O(C log(B+C)) with O(C) temporary touched-ID state, C <= 256; ordinary apply performs one validation pass."
+  ]
+}

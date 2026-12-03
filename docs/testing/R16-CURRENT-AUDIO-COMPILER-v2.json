@@ -1,0 +1,27 @@
+{
+  "identity": "r16-current-audio-compiler-admission/2",
+  "status": "FROZEN_BEFORE_CURRENT_CASES",
+  "mapsTo": ["P85-02-C1", "P85-02-C2", "P86-01-C1"],
+  "legacyReceipt": {
+    "path": "artifacts/engine-functional/R16/audio2-compiler/run-ciAjpr/result.json",
+    "sha256": "efeb734ffada86b3934a28b48a531b4a547487f285560d4f935acd1e90d5831e"
+  },
+  "scope": "Current source compiler audio-only admission and rejection; no actual playback, device, UI, Player binary or performance claim.",
+  "cases": [
+    {
+      "id": "current-project10-audio2-32-voices-4-clips",
+      "expected": "Fresh installed-SDK audio-only fixture admits native-audio-controls/2 with32 voices/four shared clips."
+    },
+    {
+      "id": "changed-audio-bytes-reject-before-admission",
+      "expected": "A changed WAV byte without sourceHash update rejects NATIVE_RESOURCE_HASH_MISMATCH; restoring exact bytes restores exact compiled audio."
+    },
+    {
+      "id": "unknown-audio-version-rejected-and-restored",
+      "expected": "Unknown selected audio version rejects NATIVE_AUDIO_INVALID; restoring the manifest admits the identical audio command."
+    }
+  ],
+  "legacyFailure": "Original unavailable-audio assertion remains FAIL; fresh current supported contract is checked separately, never by deleting or changing that assertion.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

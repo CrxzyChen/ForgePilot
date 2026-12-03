@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Production Player window controller driven without a Winit window, using real Worker and storage",
+  "expectations": [
+    "Committed SDK requests dispatch before the next Tick even while paused; saving does not advance the world or wall-clock frontier",
+    "Successful load publishes the replacement session and snapshot, cancels old queued input with an audit receipt, resamples physical scalar input and resets the scheduling frontier preserving pause",
+    "A persistence operation in flight does not add one to the input Tick annotation",
+    "Close drains an already committed save without relabelling it cancelled; repeated close after shutdown has a completed receipt",
+    "Cancellation before dispatch records a cancelled request and creates no file"
+  ],
+  "remaining": "Real window and OS input journey, bounded I/O completion and crash outcome lookup, installed SDK entry, Studio parity and full P60-03 qualification"
+}

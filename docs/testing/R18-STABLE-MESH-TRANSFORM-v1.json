@@ -1,0 +1,17 @@
+{
+  "identity": "r18-stable-mesh-transform/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Reuse the preceding admitted frozen worldMatrix and transform3d only when all 12 current native affine values are Object.is equal to that matrix. Operates inside the existing single-mesh dynamic path. Static render changes, full conversion, failed/cold states, cameras, lights and dual-space parts retain their existing path. No extra cache, protocol change, skipped Tick or scheduler change.",
+  "motivation": "Current full mixed720p host phase diagnostic: 366 measured commits, mean projection 2.569ms and publication 3.758ms. Animation clock changes can recreate identical 3D transform objects and force their downstream transport to revisit them. Phase timings alone do not quantify this sub-work; the frozen work baseline must establish actual duplicate transforms before editing.",
+  "phaseSource": "artifacts/engine-functional/r18-current-host-path/prepared-Fpb2D9/phases.json",
+  "acceptance": [
+    "144 actual native ticks at unchanged mixed scene scale: compare full payloads and errors with frozen current original converter at each update",
+    "Every dynamic single-mesh drawable with numerically identical transform retains both admitted matrix and transform references; original baseline must fail this work assertion",
+    "Exact changed affine values, signed zero, metadata, dual space, material/mesh changes, singular/nonfinite matrices and recovery preserve full original converter results",
+    "Current ordinary720p build smoke verifies integration, complete ledger and normal process retirement",
+    "Targeted type/lint checks; no full-frame/FPS qualification inferred from identity/work counts or short diagnostics"
+  ],
+  "runtimeBindingSha256": "fef3be4c3ee7a7c8b59b7acca5979ed6476345b7bcf294a649ef8ebf7af5eb61",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

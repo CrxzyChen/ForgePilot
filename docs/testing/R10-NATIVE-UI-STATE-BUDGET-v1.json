@@ -1,0 +1,18 @@
+{
+  "version": "r10-native-ui-state-budget/1",
+  "scope": "Native registry admission and component write validation prerequisite",
+  "registry": "native-registry/3",
+  "state": "native-ui-state/1",
+  "limits": {"documents":64,"nodesPerDocument":4096,"utf8BytesPerDocument":65536},
+  "policy": "Source reserves a maximum text byte allowance per binding. Static text plus all reservations must fit the existing document budget. A shared state key uses the smallest allowance of its bindings. Reservations are immutable runtime schema data, not guest fields.",
+  "assertions": [
+    "Older registry versions reject binding metadata and retain existing type behavior",
+    "Unknown fields, versions, semantic keys, duplicate document or node identities and aggregate over-budget sources reject",
+    "UI state descriptor and schemaVersion cannot be forged",
+    "UTF-8 limits apply at initial load, single writes, atomic batch writes and checkpoint restoration",
+    "Bindings cannot be redirected by guest component fields or type replacement",
+    "Failed writes and rollback preserve prior data; changed budgets change registry identity"
+  ],
+  "notCovered": ["UI document/source correspondence", "project loader", "Studio or Player UI consumption", "performance qualification"],
+  "qualification": "NOT_RUN"
+}

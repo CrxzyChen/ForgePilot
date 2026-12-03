@@ -1,0 +1,17 @@
+{
+  "identity": "r16-audio-pending-retirement/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "parent": "docs/design/R16-STUDIO-AUDIO-HOST-CONTRACT.json",
+  "scope": "Terminal Audio2 output ownership across pending resource load or PCM decode, including Studio lease replacement.",
+  "hypothesis": "dispose acknowledges device close while the output decode lane remains active; the renderer session then drops that owner and can construct a successor before the old asynchronous work settles.",
+  "requirements": [
+    "Silence and invalidate intent immediately, and initiate physical device retirement without waiting for resource work.",
+    "Successful terminal close acknowledges both physical device retirement and settlement of the output's existing load/hash/decode/validation lane.",
+    "Late success or rejection cannot populate cache, start voices, or report an obsolete resource failure.",
+    "The existing five-second controller deadline reports failure while pending work remains owned. Explicit retry succeeds only after retirement is acknowledged.",
+    "No successor audio owner is constructed while previous resource work is outstanding.",
+    "Failed device retirement remains retryable; preserve all original output/device/session assertions."
+  ],
+  "method": "Production output/controller/session with controlled deferred resource and device operations; real fixture metadata/hash/PCM conversion. Record baseline before changing production source. No physical endpoint, RSS or GPU qualification is inferred.",
+  "qualification": "NOT_RUN"
+}

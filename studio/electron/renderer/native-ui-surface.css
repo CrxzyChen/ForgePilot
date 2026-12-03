@@ -1,0 +1,33 @@
+/* Game-facing fallback styling; projects can override game-ui variables.
+   These are not Studio shell tokens or a game's final art direction. */
+.native-ui-surface {
+  position: relative;
+  overflow: hidden;
+  outline: none; /* Focus is painted on the native session's selected control. */
+}
+.native-ui-node {
+  position: absolute;
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: pre-wrap;
+  pointer-events: none;
+  color: var(--game-ui-text, #f0f4f7);
+  font: var(--game-ui-font, 24px/1.4 'Segoe UI', 'Microsoft YaHei', sans-serif);
+}
+.native-ui-panel {
+  background: var(--game-ui-panel, #17232c);
+}
+.native-ui-button {
+  background: var(--game-ui-button, #34495a);
+  border: 1px solid var(--game-ui-border, #89a3b5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.native-ui-button[aria-disabled='true'] {
+  opacity: 0.5;
+}
+.native-ui-button[data-ui-focused] {
+  outline: 2px solid var(--game-ui-focus, #f2d48b);
+  outline-offset: -3px;
+}

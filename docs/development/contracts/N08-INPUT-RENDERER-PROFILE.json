@@ -1,0 +1,8 @@
+{
+  "identity": "n08-input-renderer-profile/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "scope": "Collect a bounded renderer V8CPUprofile only over first20oforiginal120inputs after600warmup,using existing ordinary renderer CDP channel.1msrequestedinterval,<=40000samples,<=32MiB. Do not change workload or native/GPUadmission. Retain clocks/source maps/invaliddeltas, and do not treat profiled latency as performance qualification. Record currentWebGLcontextattributes and alreadycompiledfence/GPUtimers.",
+  "baseline": "artifacts/engine-product/N08/production-publication-progress-6j_7k__2/result.json",
+  "qualification": "NOT_RUN"
+}

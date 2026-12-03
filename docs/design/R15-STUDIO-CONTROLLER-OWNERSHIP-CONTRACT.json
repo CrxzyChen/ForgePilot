@@ -1,0 +1,10 @@
+{
+  "identity": "r15-studio-controller-ownership/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "remainingDecisions": [],
+  "baseline": "sz4BoM has three isolated default cold passes (4984/4800/4873ms) but three input failures (150.272/152.973/155.077ms P95). 0xzQ2Z diagnostic shows complete main controller decode mean1.218ms and publication encode mean4.355ms; these wall times are not exclusive OSCPU. The decoder copies and freezes a validated controller; the same realm viewport subsequently copies and validates it again.",
+  "construction": "Keep copyNativeControllerRender unchanged: validate every field and return a detached mutable copy. Add a private WeakSet of packets created only by a new owning admission function: validate/copy with the existing function, recursively freeze the entire detached packet, then mark it. Repeated owning admission of this exact marked packet returns it without another traversal/copy. Merely frozen, forged, structured-cloned or IPC received packets never inherit ownership and must be validated/copied. Native render patch decoder and viewport consume this internal immutable packet; session/revision/tick checks and whole request/resource/GPU transaction validation remain unchanged. No SDK, protocol, palette, cadence, frame or numeric algorithm change; no caching mutable caller objects without detachment.",
+  "acceptance": "Freeze original validator/decoder/viewport sources before edits and retain original controller-host copy/identity/negative/rollback assertions. Compare complete original and new admitted packets on real32-actor controller snapshots; verify every nested node is frozen, old mutable copy semantics remain intact, caller mutations cannot change owned packets, private ownership does not survive structured clone, and bad frozen/forged/NaN/pin/identity packets fail without replacing the old accepted payload. Add no fabricated support or relaxed parent budget. Current default complete-frame/input/cold and window qualification remains required."
+}

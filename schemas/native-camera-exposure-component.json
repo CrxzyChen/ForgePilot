@@ -1,0 +1,16 @@
+{
+  "type": "render:camera-exposure",
+  "label": "Camera auto exposure /1",
+  "fields": [
+    { "name": "version", "type": "string", "default": "native-camera-exposure/1", "constraints": { "enum": ["native-camera-exposure/1"] } },
+    { "name": "toneMapping", "type": "string", "default": "reinhard", "constraints": { "enum": ["linear", "reinhard"] } },
+    { "name": "minEV", "type": "number", "default": -4, "constraints": { "minimum": -8, "maximum": 8, "gpuFinite": true } },
+    { "name": "maxEV", "type": "number", "default": 4, "constraints": { "minimum": -8, "maximum": 8, "gpuFinite": true } },
+    { "name": "compensationEV", "type": "number", "default": 0, "constraints": { "minimum": -8, "maximum": 8, "gpuFinite": true } },
+    { "name": "keyValue", "type": "number", "default": 0.18, "constraints": { "minimum": 0.001, "maximum": 1, "gpuFinite": true } },
+    { "name": "brightenHalfLifeSeconds", "type": "number", "default": 0.8, "constraints": { "minimum": 0.01, "maximum": 10, "gpuFinite": true } },
+    { "name": "darkenHalfLifeSeconds", "type": "number", "default": 0.3, "constraints": { "minimum": 0.01, "maximum": 10, "gpuFinite": true } },
+    { "name": "lowPercentile", "type": "number", "default": 0.02, "constraints": { "minimum": 0, "maximum": 1, "gpuFinite": true } },
+    { "name": "highPercentile", "type": "number", "default": 0.98, "constraints": { "minimum": 0, "maximum": 1, "gpuFinite": true } }
+  ]
+}

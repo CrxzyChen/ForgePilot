@@ -1,0 +1,58 @@
+{
+  "identity": "n08-contiguous-controller-output/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/controller-gpu-stages-progress-yczdn095/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\contiguous-output-before-7o4nzaza\\webgl-animation-skinner.ts",
+      "sha256": "fee693d2ee054bff5e314b06c883168d3affe62b55c2d60d9d491750c348957d"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\contiguous-output-before-7o4nzaza\\selected-skin-output-pool.ts",
+      "sha256": "bc8c296445174d28adfd09c8ace56775d92f9d3dfda432b87ecf71b715265e0c"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-model-resource.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\contiguous-output-before-7o4nzaza\\selected-skin-model-resource.ts",
+      "sha256": "b9486bc601167371acf0dff22f6d60e11ff30f49aec9a1fc2f51a7283c2ad18e"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-model-resource.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\contiguous-output-before-7o4nzaza\\webgl-model-resource.ts",
+      "sha256": "c01dab96a78abb7ebe3e43e3f8bbf041e4e6e9b21ac639c3e0659a45202d6411"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\contiguous-output-before-7o4nzaza\\webgl3d-renderer.ts",
+      "sha256": "5aab5e2815816512abe208bbf7cde1422920a97986b2c24d9273e6978ea9e3cb"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\model-shadow-pass.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\contiguous-output-before-7o4nzaza\\model-shadow-pass.ts",
+      "sha256": "543cc85660268f7ba5c5a7e3643929485638aab88963478248a022260f473f0a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animated-model-resource.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\contiguous-output-before-7o4nzaza\\webgl-animated-model-resource.ts",
+      "sha256": "11dca52c4c1576a002f1736be667747a016da3f5428fc3bf9ca131ad76d8840f"
+    }
+  ],
+  "originalAsyncTest": {
+    "path": "D:\\game-creator\\scripts\\engine\\check-r15-controller-async-pool.ts",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\contiguous-output-before-7o4nzaza\\check-r15-controller-async-pool.ts",
+    "sha256": "9585fbc99f82fb9c51a020d0ca380474ec548d23620cbd16436af3b58ef615a4"
+  },
+  "change": "New private beginAsyncContiguousBatch used by ordinary selectedSkinModelsTransaction. All admitted controller outputs share one privately owned GPU buffer with disjoint64byte-aligned ranges. Transform feedback binds eachrange; fullchunkedreadback validates everyoutput before publication. No gather copies. Existing synchronous and individual asynchronous methods keep their contracts. Not a publicSDK/IR change andnot a fixture-specific branch.",
+  "ownership": "Per-row leases include immutable byteOffset,byteLength andbuffer. Mainposition/normal/tangent/outline andshadow bindings honoroffset; influence buffers remain separate. Arena retained andfullycharged while anyrowlive; only whollyunleased arena canrecycle, atmostone spare chargedatfullsize. Candidate failure/cancel nevermutates livearenas. Budgetincludeslivearena holes,spare,reused/newcandidate,kernels andCPU scratch. No fallbackafterarena admission failure.",
+  "limits": "Keep4096requests,256live/pendingrows,256MiBGPU,64MiBimmutableCPU,16MiBchunk+palette staging allowance,onecandidate,fullfinite/boundschecks,zero blockingwait andwholepublication. Largearena mayspanmultipleboundedreadchunks; no partialpublication. PreserveoriginalGPU shader/math and2prechecks/normalcomposition.",
+  "validation": [
+    "unchanged originalasyncpool10cases onindividualmethod",
+    "sameoriginalassertions derived forcontiguousmethod withonly explicit range-awareGPUreads;32actors/4parts,256outputmultichunk,lateinvalid,degenerate,stale,nullfence,driver/readfail,cancel/dispose",
+    "new heldoldrange/mixedcachednew/duplicate/partialrelease/fullmemoryaccounting/spare reuse/budget/context cases",
+    "frozenwholeproductionPNG/Game/Scene/idle/device recovery andordinary120input plusfulltrace;no budgetrelaxation"
+  ],
+  "measurementCaution": "Splitquerygather2.38/2.44msmedian is diagnostic andincludesboundary/scheduling overhead,not predicted savings. OrdinarybaselineP95106.8632msFAIL100ms.",
+  "reportingExtension": "Frozen before editing aggregate telemetry: propagate existing new pool arena counters through webGlAnimationWork so ordinary-entry checks can verify the chosen backend. Firstwindowfailed because this aggregate omitted new counters, despite copiedOutputBytes0; preserve failure."
+}

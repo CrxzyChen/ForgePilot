@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {mkdirSync,mkdtempSync,writeFileSync,readdirSync,readFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {build} from 'esbuild';
+import {readJson,runEngineGate} from './evidence.ts';
+import {walk} from '../r10/architecture-inventory.ts';
+const base=resolve('artifacts/engine-functional/r17-controller-material-workbench');mkdirSync(base,{recursive:true});const out=mkdtempSync(join(base,'gui-'));
+const sample=Object.keys(readJson('artifacts/engine-functional/R17/player-diagnostic-commands-v13/run-EtAgy8/result.json').artifactHashes).find(p=>p.endsWith('observations.json'));
+const gpu='artifacts/engine-functional/r17-controller-upload-events/gpu-60868/observations.json';
+const materialGpu='artifacts/engine-functional/r17-controller-material-upload/gpu-29720-1791902013622261700/observations.json';
+const baselinePanel=process.argv[2]?.startsWith('--')?undefined:process.argv[2];const bytePortBaseline=process.argv.includes('--byte-port-baseline');
+const inputs=[process.argv[1],sample,gpu,materialGpu,'docs/design/R17-CONTROLLER-MATERIAL-WORKBENCH-v2.json','scripts/engine/r17-controller-material-gui-controls-main.mjs',...walk('studio').filter(p=>/\.(ts|tsx|css|json)$/u.test(p))];
+if(baselinePanel)inputs.push(baselinePanel);
+const electron=createRequire(import.meta.url)('electron');inputs.push(electron);const artifacts=[];
+await runEngineGate('R17','r17-studio-ai-delivery/1','controller-material-gui-controls','BASELINE',[{id:'controlled-manual-static-upload-and-resource-verification',async run(){
+ for(const[entry,file,platform,format]of [['studio/electron/preload.ts','preload.cjs','node','cjs'],['scripts/engine/r17-controller-material-gui-controls-main.mjs','main/main.mjs','node','esm']])await build({entryPoints:[entry],outfile:join(out,file),bundle:true,platform,format,packages:'external',logLevel:'silent'});
+ await build({plugins:baselinePanel?[{name:'frozen-panel-baseline',setup(b){b.onLoad({filter:/PlayerDiagnosticPanel\.tsx$/},()=>({contents:readFileSync(baselinePanel,'utf8'),loader:'tsx',resolveDir:resolve('studio/electron/renderer')}));}}]:[],stdin:{contents:`import React from 'react';import{createRoot}from'react-dom/client';import{PlayerDiagnosticPanel}from'./studio/electron/renderer/PlayerDiagnosticPanel.tsx';import'./studio/electron/renderer/styles.css';const root=createRoot(document.getElementById('root'));window.opened=[];window.mount=(projectRoot,allowOpen=true)=>root.render(projectRoot===null?null:<PlayerDiagnosticPanel projectRoot={projectRoot} onOpenResource={path=>window.opened.push(path)} controllerUploadCache={window.controllerCache??=( {get:()=>window.retainedController??null,set:v=>window.retainedController=v} )} onOpenControllerUploadSource={allowOpen ? async(target,receipt,isCurrent)=>{if(window.holdNavigation)await new Promise(r=>window.releaseNavigation=r);if(isCurrent())window.opened.push(target);} : undefined}/>);`,resolveDir:process.cwd(),loader:'tsx'},outfile:join(out,'panel.js'),bundle:true,platform:'browser',format:'esm',jsx:'automatic',logLevel:'silent'});
+ writeFileSync(join(out,'index.html'),'<html><head><link rel="stylesheet" href="panel.css"></head><body><main id="root"></main><script type="module" src="panel.js"></script></body></html>');
+ writeFileSync(join(out,'config.json'),JSON.stringify({out,gpu:resolve(gpu),materialGpu:resolve(materialGpu),sample:resolve(sample),baselinePanel:baselinePanel?resolve(baselinePanel):null,bytePortBaseline}));
+ const env={...process.env,NODE_OPTIONS:''};delete env.ELECTRON_RUN_AS_NODE;
+ const child=spawn(electron,[join(out,'main/main.mjs'),join(out,'config.json')],{windowsHide:true,env,stdio:['ignore','pipe','pipe']});let stdout='',stderr='';child.stdout.on('data',b=>stdout=(stdout+b).slice(-262144));child.stderr.on('data',b=>stderr=(stderr+b).slice(-262144));const timer=setTimeout(()=>child.kill(),90000);const code=await new Promise(r=>child.once('close',r));clearTimeout(timer);
+ writeFileSync(join(out,'stdout.txt'),stdout);writeFileSync(join(out,'stderr.txt'),stderr);for(const name of readdirSync(out))if(/\.(png|json|txt)$/u.test(name))artifacts.push(join(out,name));
+ assert.equal(code,0,stderr+stdout);const report=readJson(join(out,'observations.json'));assert.equal(report.status,'PASS');return report;
+}}],inputs,()=>artifacts);

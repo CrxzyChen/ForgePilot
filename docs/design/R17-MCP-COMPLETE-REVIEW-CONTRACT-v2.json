@@ -1,0 +1,34 @@
+{
+  "identity": "r17-mcp-complete-review/2",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "authority": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "failureBaseline": "artifacts/engine-functional/R17/P88-01-review-envelope-v2/run-4EmskD/result.json",
+  "scope": "Integrate full text ChangeSet review over real MCP using review-delivery/2. Existing ordinary aggregate-diff admission remains unchanged in this increment; the two140000-byte-file baseline remains pending.",
+  "read": "change.read returns the original DTO when its complete envelope fits the256KiB normal-id budget and all existing file sides have inline text. Otherwise it opens a versioned changeset-review/2 manifest with exact proposal/base/snapshot identity, total bytes/pages and bounded page instructions. change.review_open may explicitly open the same protocol for any proposal.",
+  "evidence": "Snapshot contains the complete original ChangeSet DTO plus hash-verified full text for each non-null file side omitted from that DTO. Complete text is read once per omitted side through a trusted host-only service method; public read_file limits remain32768 UTF16 units. Invalid UTF8 or binary content rejects with existing structured binary-review error. This increment does not claim structured binary observation support.",
+  "tools": [
+    "change.review_open",
+    "change.review_page",
+    "change.review_complete",
+    "change.review_cancel"
+  ],
+  "delivery": "Page result includes exact JSON fragment, index/offset/total count and complete binding. Mark it delivered only after successful stdout write callback, with cancellation/expiry still valid. Failed serialization, oversized complete envelope, canceled request or failed output cannot complete the delivery ledger. At most8 page responses may be in flight; reject excess without queuing more page work.",
+  "completion": "Complete requires the exact snapshot hash and every distinct page delivered in the same MCP process/session. Receipt is one-shot,5-minute fixed-TTL, owner-bound and proposal/base-bound. Completion and page reads never approve or apply.",
+  "apply": "change.apply retains native Codex permission, domain validation, audit, transactions and addressed rollback. It accepts optional paired reviewReceipt/reviewSnapshotHash transport fields. For a proposal requiring full review, missing/incomplete/expired/wrong-owner/wrong-hash receipt rejects before domain approval or source writes. Already-applied/tested calls retain existing idempotence. A receipt is delivery evidence only, not independent mutation authority.",
+  "sourceConflict": "Paged evidence is immutable at the proposal revision. Existing authoritative source fingerprint and operation/file hash checks still run at apply; external edits cannot be overwritten by a review receipt. Existing stored snapshot reads can outlive source changes but cannot authorize a stale apply.",
+  "limits": "Reuse the frozen review-delivery/2 session/retention/TTL bounds and256KiB complete wire-byte limit. Host serialization and missing-file collection are bounded by existing source/selected/input budgets; actual peak RSS and event-loop/queue qualification remain separately measured work. Per-page read has no new file scan and no whole-document serialization.",
+  "requiredCases": [
+    "Actual MCP120000-byte proposal read via manifest/pages; incomplete/first-page/wrong-hash receipt rejected; all pages reconstruct the original DTO; complete/apply/addressed inverse restore exact original source.",
+    "Large omitted UTF8 before/after file contents are included and match hashes; binary is explicitly unavailable, not approved from hashes alone.",
+    "Missing proof, cross-process receipt, cancel, expired/stale binding and external source changes cannot mutate source.",
+    "Page output completion and cancellation affect delivered bitmap correctly; existing file pagination and original domain guards remain intact."
+  ],
+  "remaining": [
+    "Aggregate preview admission v2",
+    "Structured binary asset review integration",
+    "Bundled/source parity",
+    "Working-memory, cancellation load and full performance qualification"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

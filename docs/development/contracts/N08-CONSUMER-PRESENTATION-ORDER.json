@@ -1,0 +1,36 @@
+{
+  "identity": "n08-consumer-presentation-order/1",
+  "status": "IMPLEMENTING",
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\presentation-order-baseline-81_tjf4w",
+  "sourceHashes": {
+    "crates/player/src/native_player.rs": "1570dd54430eb0c145dce7929e5373f93c575a60d7e34a1dc11a081fbdac8f79",
+    "crates/player/src/native_shared_presentation.rs": "391f1c53397a3ff24d8e11eb1429ae70ab8202463fd41f25bf8a780c91016e46",
+    "crates/player/src/native_delivery_budget.rs": "086723092754922c34776114b98430aee6cf72dbf013cff3d14ea8af3a8e21a4",
+    "crates/player/src/native_mesh_parse_cache.rs": "bf0225d916ca4817f1fad40cb859ece4563ad2fd5466fc9552089531575d8c64",
+    "crates/player/src/native_player_snapshot_test.rs": "4084385fcf477f08f6e3d0ae4f1b1185455971a59df0632d6153256ca50823c9"
+  },
+  "measurement": "artifacts/engine-product/N08/tick-preparation-window-cgsp8gaf/result.json",
+  "beforeBuild": "artifacts/engine-product/N08/host-services-verification-r7oy2hiw/after/build-binding.json",
+  "change": "Capture scalar object order once in semantic-ID iteration order with detached Arc parts. Stable order sorting belongs to Packet expansion after independent host lock is released; no VM/world/metadata reference crosses the boundary. Full explicit snapshot oracle remains unchanged.",
+  "invariants": [
+    "same order comparison uses f64::total_cmp, including signed zero",
+    "equal-order tie retains original BTreeMap semantic-ID ordering",
+    "expanded cameras/drawables/lights/resources and bytes match original full snapshot",
+    "snapshot parts and order are owned for original committed Tick across subsequent ticks and mutations",
+    "render versions constructed after sorting, preserving bounded provenance admission order",
+    "queue accounts order vector capacity and conservative sorting peak workspace",
+    "mismatched order length is rejected before publication and by consumer",
+    "no new worker/queue, no authority or tick scheduling change",
+    "load/scene replacement/reset/close retain existing identity and failure handling"
+  ],
+  "validation": [
+    "original snapshot oracle and detached old-frame tests unchanged",
+    "new ties/negative order/signed zero/mismatched length checks",
+    "output capacity rejection includes order storage",
+    "ordinary diagnostic A/B same fixture and hardware",
+    "ordinary observer-off pose and material input",
+    "complete CPU/GPU frame plus committed cadence",
+    "pause/step/resume/restore/scene/close and actual device image checks"
+  ],
+  "decision": "Adopt only after lower snapshot/worker preparation and no input/frame/lifecycle budget regression; full N08-02/03 qualifications remain separate."
+}

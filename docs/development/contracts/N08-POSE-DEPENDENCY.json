@@ -1,0 +1,42 @@
+{
+  "identity": "n08-pose-dependency/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-21T02:09:11.156019+00:00",
+  "basis": "artifacts/engine-product/N08/pose-lead-final-verification.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\engine-math\\selected-animation-cadence.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pose-lead-before-f92a9ea7\\selected-animation-cadence.ts",
+      "sha256": "561b54219a44eb40ce4152896786389c97ea4b0e5db43f9cf94046ad22e7fad5"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-controller-model-resource.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pose-lead-before-f92a9ea7\\webgl-controller-model-resource.ts",
+      "sha256": "b6991cc172c7caf499f8e58f2ae3a69ac9258a8b70d999b14805f5e9c8f93ada"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pose-lead-before-f92a9ea7\\selected-skin-output-pool.ts",
+      "sha256": "44aa4507985f8d42dd5d1b70fb276d16105b7bd5f20d4df598f65bbfa3e6a541"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pose-lead-before-f92a9ea7\\webgl3d-renderer.ts",
+      "sha256": "7bba0126570b53158cba861e4b60d152c46ba458f1835fd53d06b48df0de9528"
+    }
+  ],
+  "mechanism": "Isolated derivative of immediate-after-main-fence pose lead. Remove only the future-pose global inputRevision equality gate. Keep whole-frame input cutover unchanged. A future pose may be consumed across unrelated global input commits only if the same owner, full presentation resource scope and cadence-owned token all pass actor-set/revision/distance/playing/monotone-clock/source-age checks; the entire actual GPU output is still validated before use.",
+  "quality": "The existing maximum source pose age remains cadence-1 (0/1/3 presented frames), sourceTick remains explicit and never claimed current when older. Actual binding/control/source/cadence changes reject the token and sample the new committed pose. Controller parameter/deformation changes remain under the same bounded pose sampling policy; adoption additionally requires an actual pose-affecting input response check. No old whole-frame snapshot is reused for newer input feedback.",
+  "lifetime": "Same single future candidate and original complete validation/budgets/failure retirement. Scope/resource/actor-control/distance/owner/device changes cancel. Global input revision alone does not invalidate immutable sampled pose output; it still replaces unpublished whole-frame feedback through the unchanged existing input path.",
+  "checks": [
+    "Reuse byte-identical current cadence/controller unit evidence; add actual consume-expression dependency negatives and verify whole-frame input-cutover source remains unchanged",
+    "Full candidate type check and current actualGame/Scene2cases",
+    "First fresh120inputABBA bothB P95<=100ms and<=meanA+5ms; stop on B absolute or collection failure, retain all failures; require actual changed-input pose reuse observed and max1candidate/0afterstop",
+    "If input passes, full4200 ordinary A/B >=5percent callbacks/no fresh regression, peractor source-age/actual submission ownership and original negative/process checks",
+    "Before adoption: actual pose-affecting input bounded response, dependency-cancellation and GPU failure/lifecycle checks; no inference from static feedback marker alone"
+  ],
+  "qualification": "NOT_RUN",
+  "ordinaryAdopted": false,
+  "priorContract": "D:\\game-creator\\docs\\development\\contracts\\N08-POSE-LEAD.json",
+  "priorContractSha256": "cb240812c5ce361583c14ae39bc0655115145e67c906680f13915e74ee81eb0d"
+}

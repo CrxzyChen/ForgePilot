@@ -20,6 +20,15 @@ discover/query → change.propose → validate → review Diff → approve → a
 
 ## Tool groups
 
+Exact AI rollback uses `change.read` → `change.propose_rollback` → review and
+configured approval → `change.apply` on the new inverse ChangeSet. Its target
+is an exact stable ChangeSet ID plus `expectedProposalHash`, not a history index.
+The same byte restoration checks serve the human rollback action; only the
+AI route adds a separately reviewed inverse transaction. Later edits to owned
+files reject rollback, while unrelated files remain untouched. The original
+record remains historical and the inverse operation records the target. Redo
+is another reviewed inverse, never reuse of an earlier approval.
+
 - Project: `project.get_info`, `project.list_files`, `project.read_file`,
   `project.search`, `project.references`, `project.validate`.
 - Source control and diagnostics: `source_control.diff`, `diagnostics.list`,
@@ -41,6 +50,19 @@ discover/query → change.propose → validate → review Diff → approve → a
   the reviewer; selection is recorded through Studio's configured review path.
 - Discovery: `capabilities.list` and `component.types` expose the same
   registries used to populate Studio controls.
+  Each project component includes `runtimeSupport` (`component-runtime-support/1`):
+  selected backend, manifest version, installed/selected support state and scope.
+  Authoring registration does not imply native engine behavior. Invalid native
+  configuration stays native and reports `invalid-configuration`; performance
+  qualification is not established by discovery.
+  Capability descriptors also expose `admission` (`capability-admission/1`).
+  `INCOMPLETE` includes missing contract fields; `READY` means declaration
+  completeness only. Neither value certifies execution or performance. A
+  `complete` implementation declaration with missing required metadata is rejected.
+  Admission also reports `references`: `NOT_CHECKED`, `RESOLVED`, or `UNRESOLVED`.
+  Complete declarations require a trusted reference catalog. Source/build catalog
+  resolution checks actual schema IDs, exported commands and test recipe names;
+  it does not establish packaged availability or successful test execution.
 
 `project.references` connects Scene objects, Component instances and types,
 behavior bindings, modules, Systems, Commands, Events, payload schemas, and

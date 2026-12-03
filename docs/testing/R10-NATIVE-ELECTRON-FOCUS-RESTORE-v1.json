@@ -1,0 +1,17 @@
+{
+  "acceptanceIds": ["P59-03", "P60-03"],
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "fixture": "native-render-2d at 1280x720, 80px actor, 40px per unit; persistence variant saves Tick 1 with actor at origin",
+  "expectations": [
+    "Chromium Right press moves the actor 40px and release preserves position; static and hidden drawables retain prior assertions",
+    "Holding Right then transferring DOM focus to a real button emits exactly one release and stops movement; late key-up after canvas refocus emits no duplicate",
+    "With explicit mailbox selection, holding Right across SDK load restores Tick 1 and origin, changes native session, preserves pause and resamples move=1",
+    "Next step moves 40px; Chromium key-up stops movement; the saved slot bytes remain unchanged"
+  ],
+  "commands": [
+    "node scripts/check-r10-native-render-electron.ts",
+    "node scripts/check-r10-native-render-electron.ts --persistence"
+  ],
+  "limitations": "Real Electron component with Chromium sendInputEvent and HTTP test bridge into production registry; not Windows OS input, full Workbench IPC, slow-load timing, full-queue release, window blur or unmount qualification"
+}

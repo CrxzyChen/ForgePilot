@@ -1,0 +1,35 @@
+{
+  "identity": "n08-hidden-runtime-details/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-19T18:51:08.984110+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\Workbench.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\hidden-runtime-details-before-gexmuxvo\\Workbench.tsx",
+      "sha256": "51799a9f35c6fa922c79dc33a23d17201b79922517a380f81a2bdad08625311a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\WorkbenchRuntimeView.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\hidden-runtime-details-before-gexmuxvo\\WorkbenchRuntimeView.tsx",
+      "sha256": "6e003ebe9e4eb790856a71e8b4edcc9bd00bab427b2ca8693edfadbb1f207af8"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/input-capture-page-prepared-OqyC0L/capture-6xjPYK/react-component-work-analysis.json",
+  "change": "Independent runtime details subscription. While preview expanded/hidden keep DOM/components mounted but freeze runtime presentation snapshot; latest snapshot on reveal. Native viewport/status bar input/RAF not affected. Local Player diagnostic state remains live.",
+  "acceptance": [
+    "Real React extracted actual game branch; hidden600publications preserve details DOM and0extraPanelbodyrenders, visible600update everyTick; latest tick immediately on reveal.",
+    "Panel internal refresh and project remount, source navigation/stale/errors/outerfilechanges preserve.",
+    "Current ordinary input adjacentcontrol then2candidate120inputs P95<=100ms and<=control+5ms; no physicalscanout claim.",
+    "Existing GameScene pixel/input/idle/device/fence retirement remains valid where source unchanged; actual ordinary window check shared DOM/nativesurface identity.",
+    "Rollback exact2sources on failed criteria; preserve failedtrials."
+  ],
+  "invariants": [
+    "fixedvisibleUI",
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "RAF-only",
+    "max2prep0/4ms",
+    "no viewport frame delay"
+  ],
+  "qualification": "NOT_RUN"
+}

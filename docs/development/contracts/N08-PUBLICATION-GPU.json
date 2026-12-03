@@ -1,0 +1,83 @@
+{
+  "identity": "n08-publication-gpu/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-ZkkxTf/capture-0VSf6R/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\publication-waits-before-mjq7sqqe\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\publication-waits-before-mjq7sqqe\\webgl3d-renderer.ts",
+      "sha256": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\publication-waits-before-mjq7sqqe\\controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\publication-waits-before-mjq7sqqe\\viewport-presentation-scheduler.ts",
+      "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\publication-waits-before-mjq7sqqe\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-store.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\publication-waits-before-mjq7sqqe\\workbench-runtime-store.ts",
+      "sha256": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\publication-waits-before-mjq7sqqe\\runtime-control-service.ts",
+      "sha256": "cfc12c8f1b9d6d612b07f8d6fe6f24ba4acaf30ca925b9436c8afff41c6550e0"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-current-presentation-queue.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\publication-waits-before-mjq7sqqe\\prepare-current-presentation-queue.mjs",
+      "sha256": "e462f71e72daed8d9720418721a8467d8f780216422cf1ae89bc0d77a45c5f64"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\input-host-stages.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\publication-waits-before-mjq7sqqe\\input-host-stages.mjs",
+      "sha256": "a05fafaa96f204de9a60766bcd93e9415f3e054009454407827aecee7b4b7db8"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-current-presentation-queue.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\publication-waits-before-mjq7sqqe\\capture-current-presentation-queue.mjs",
+      "sha256": "8e828c8e8cf095d7e4083a6c45d6008d1f0e0a16125b486811ac4b39816c2c57"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\analyze-current-presentation-queue.py",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\publication-waits-before-mjq7sqqe\\analyze-current-presentation-queue.py",
+      "sha256": "bc733fc4efb16a50343643882bb15325b00c6f81fb833b559238ea31509b9a9f"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\input-publication-waits.mjs",
+      "sha256": "4048270ee94fc4f7d76c2699c935c966066a8b5600d5766c529f879739e6d15d"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\input-publication-gpu.mjs",
+      "sha256": "fafc6437cc59ea99c6c6bad8abca7a43781e0636695b26d61c514a0510b78085"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-gpu-pass-observer.ts",
+      "sha256": "1db63629531933518828aa681005d35c9b3570d07c0f07335093dc1068c892f7"
+    }
+  ],
+  "method": "Same bounded input/host/renderer capture plus three non-overlapping opt-in EXT timer intervals: prepare-shadow, main, overlay-composite. Original query observer limits/disjoint/failure checks; actual query create/delete ownership tracked and disposed at trace end. Separate diagnostics, not ordinary performance qualification.",
+  "qualification": "NOT_RUN",
+  "failedSetupSources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\input-publication-gpu.mjs",
+      "sha256": "eb4d686ba9a8dfb7dce8bb8012a2ff6f6aaa8ae57a7c34c230efa750af471835",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-publication-gpu-before-escape.mjs"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+.native-ui-document-editor {
+  container-type: inline-size;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--line);
+}
+.native-ui-editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  font-size: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.native-ui-document-editor button,
+.native-ui-document-editor input,
+.native-ui-document-editor textarea,
+.native-ui-document-editor select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 4px 6px;
+  min-width: 0;
+}
+.native-ui-document-editor button {
+  cursor: pointer;
+}
+.native-ui-document-editor button:hover:not(:disabled),
+.native-ui-document-editor select:hover:not(:disabled) {
+  background: var(--surface-3);
+}
+.native-ui-document-editor button:active:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.native-ui-document-editor button:focus-visible,
+.native-ui-document-editor input:focus-visible,
+.native-ui-document-editor textarea:focus-visible,
+.native-ui-document-editor select:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+.native-ui-document-editor :disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.native-ui-editor-toolbar output {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.native-ui-editor-error {
+  margin: 5px 8px;
+  color: var(--danger);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.native-ui-editor-workarea {
+  display: grid;
+  grid-template-columns: 188px minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+}
+.native-ui-editor-inspector {
+  overflow: auto;
+  padding: 8px;
+  font-size: 10px;
+  border-right: 1px solid var(--line);
+}
+.native-ui-editor-inspector label {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+.native-ui-editor-inspector fieldset {
+  border: 0;
+  padding: 0;
+  margin: 10px 0;
+  min-width: 0;
+}
+.native-ui-editor-inspector select,
+.native-ui-editor-inspector textarea,
+.native-ui-editor-inspector input:not([type='checkbox']) {
+  width: 100%;
+  box-sizing: border-box;
+}
+.native-ui-editor-inspector textarea {
+  resize: vertical;
+  line-height: 1.5;
+  min-height: 54px;
+  max-height: 180px;
+}
+.native-ui-editor-inspector .native-ui-editor-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+.native-ui-editor-check input {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border-radius: 2px;
+  display: grid;
+  place-content: center;
+}
+.native-ui-editor-check input:checked {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.native-ui-editor-check input:checked::after {
+  content: '';
+  width: 6px;
+  height: 3px;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: translateY(-1px) rotate(-45deg);
+}
+.native-ui-editor-inspector p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 8px 0;
+}
+.native-ui-editor-components output {
+  display: block;
+  margin: 6px 0;
+  color: var(--muted);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.native-ui-editor-color-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 6px;
+}
+.native-ui-editor-color-row input[type='color'] {
+  width: 42px;
+  height: 26px;
+  padding: 2px;
+  cursor: pointer;
+}
+.native-ui-editor-padding {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 6px;
+}
+.native-ui-editor-toolbar .native-ui-editor-check {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.native-ui-editor-structure legend {
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.native-ui-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.native-ui-editor-delete:not(:disabled) {
+  color: var(--danger);
+}
+.native-ui-editor-stage {
+  position: relative;
+}
+.native-ui-editor-canvas [data-authoring-selected] {
+  outline: 1px dashed var(--accent);
+  outline-offset: -1px;
+}
+.native-ui-editor-drag {
+  position: absolute;
+  border: 1px dashed var(--accent);
+  box-sizing: border-box;
+  background: var(--accent-soft);
+  pointer-events: none;
+}
+.native-ui-editor-viewport {
+  overflow: auto;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg);
+}
+.native-ui-editor-canvas {
+  flex: none;
+  background: var(--bg);
+}
+.native-ui-editor-empty {
+  margin: 16px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.editor-with-conflict:has(> .native-ui-document-editor) {
+  grid-template-rows: minmax(150px, 70%) minmax(80px, 1fr);
+}
+.editor-with-conflict:has(> .native-ui-document-editor):has(
+    > .external-conflict-banner
+  ) {
+  grid-template-rows: auto minmax(150px, 70%) minmax(80px, 1fr);
+}
+.editor-with-conflict:has(> .native-ui-document-editor):has(
+    > .external-conflict-banner
+  )
+  > .source-editor {
+  grid-row: 3;
+}
+@container (max-width: 430px) {
+  .native-ui-editor-workarea {
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+}

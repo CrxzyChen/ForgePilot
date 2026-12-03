@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "id", "config", "agents"],
+  "properties": {
+    "obstacle_writers": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 256,
+        "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+      }
+    },
+    "version": {
+      "enum": ["native-navigation/1", "native-navigation/2"]
+    },
+    "id": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+    },
+    "geometry": {
+      "$ref": "#/$defs/geometry"
+    },
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "radius",
+        "height",
+        "cell_size",
+        "cell_height",
+        "climb",
+        "slope_degrees"
+      ],
+      "properties": {
+        "radius": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 100
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0.15,
+          "maximum": 1000
+        },
+        "cell_size": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10
+        },
+        "cell_height": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10
+        },
+        "climb": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "slope_degrees": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 85
+        }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "body",
+          "anchor_offset",
+          "speed",
+          "arrival_distance"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 256,
+            "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 256,
+            "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+          },
+          "anchor_offset": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            }
+          },
+          "speed": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 100
+          },
+          "arrival_distance": {
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "regions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "max_resident", "regions", "portals"],
+      "properties": {
+        "version": {
+          "const": "native-navigation-regions/1"
+        },
+        "max_resident": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "geometry"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 256,
+                "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+              },
+              "geometry": {
+                "$ref": "#/$defs/geometry"
+              }
+            }
+          }
+        },
+        "portals": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "regions", "position"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 256,
+                "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+              },
+              "regions": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "maxLength": 256,
+                  "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+                }
+              },
+              "position": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": -100000,
+                  "maximum": 100000
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vertices", "triangles"],
+      "properties": {
+        "vertices": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4096,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "minimum": -100000,
+              "maximum": 100000
+            }
+          }
+        },
+        "triangles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8192,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4095
+            }
+          }
+        },
+        "areas": {
+          "type": "array",
+          "maxItems": 8192,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 15
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "const": "native-navigation/1"
+          }
+        },
+        "required": ["version"]
+      },
+      "then": {
+        "required": ["geometry"],
+        "properties": {
+          "regions": false,
+          "geometry": {}
+        }
+      },
+      "else": {
+        "required": ["regions"],
+        "properties": {
+          "geometry": false,
+          "obstacle_writers": {
+            "maxItems": 0,
+            "type": "array"
+          },
+          "regions": {}
+        }
+      }
+    }
+  ]
+}

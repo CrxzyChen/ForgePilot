@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-prefab-hierarchy/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "native-project/5 compiles names, local flags, order and parent IDs into native-registry/2; earlier catalogs reject metadata",
+    "Catalog validation rejects missing parents, cycles, partial metadata and a non-root primary root",
+    "Instantiation remaps every parent to an instance ID and preserves independent source and instance data",
+    "Unsorted source objects are inserted parent-first without sorting or parsing source documents per Tick",
+    "Metadata and components become visible at the same callback boundary; a late collision or failed Tick leaves no partial instance",
+    "Each spawned object counts once toward the existing 256-operation callback budget",
+    "Deleting one instance root removes only its subtree; checkpoint restore preserves exact hierarchy and versions",
+    "Worlds without the object-state model reject metadata catalogs at instantiation rather than discarding metadata"
+  ],
+  "qualification": "NOT_RUN"
+}

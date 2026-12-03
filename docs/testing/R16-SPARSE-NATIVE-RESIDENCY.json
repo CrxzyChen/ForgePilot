@@ -1,0 +1,11 @@
+{
+  "identity": "r16-sparse-native-residency/1",
+  "task": "P85-01-C4",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-goD5MI/result.json",
+  "reason": "Current3/30 terminal heap snapshots show small object growth. Prior thirty-dump allocator tracing adds observer allocation and uses a pre-cache build. Inspect current committed/native allocator capacity with only two detailed dumps.",
+  "method": "Exact current source-bound build and all30cycles/3600distinct composed frames/960audio pairs/original first-warm RSS observations preserved. Request deterministic:false memory-infra dumps only aftercycle3 andcycle30; both close atDPR1. No HeapProfiler, snapshots, sampling profiler, explicitGC, caps, trimming, workload changes or product mutation.",
+  "analysis": "Verify hashes, exact probe reversal,30full cycles/all counters/63process observations/two successful dump requests with unambiguous trace associations. Compare per-process V8capacity/live bytes, Blinkcommitted/allocated/pooled bytes, mallocallocated/committed/unused capacity and GPUshared images, using matchingPID+birth. Preserve complete raw hierarchy and ownership metadata. Do not sum overlapping allocator categories or subtract diagnostic measurements from qualification.",
+  "decision": "This locates the layer of growth only. Stable or decreasing active allocation with rising capacity motivates allocation-pressure/allocator-retirement investigation, not a fabricated missing-dispose fix. Unknown native/driver pages remain unknown. No product change without a separate concrete mechanism.",
+  "limitations": "Two dumps and tracing still perturb memory. Different runs are not statistical controls. Original107.95703125MiB growth failure and32MiB budget unchanged; no acceptance claim.",
+  "qualification": "NOT_RUN"
+}

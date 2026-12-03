@@ -1,0 +1,50 @@
+{
+  "identity": "r12-borrowed-snapshot-fields/1",
+  "status": "FROZEN_BEFORE_CONSTRUCTION",
+  "failure": "artifacts/engine-functional/R12/P74-02/run-TGJtro/result.json",
+  "numericFailure": {
+    "observedP95Ms": 16.978952,
+    "budgetMs": 16.7
+  },
+  "diagnostic": "artifacts/engine-functional/r12-current-cpu-diagnostic/run-AKgbvK/result.json",
+  "finding": "Snapshot items/camera/lighting CPU mean7.1397ms of11.2855ms. Installed serde_json pointer decodes every token with two String::replace allocations; these source paths are fixed nonnumeric unescaped object fields.",
+  "baseline": {
+    "source": "crates/player/src/main.rs",
+    "sha256": "80e7efaf5231a310d237291b40e5399366b18ffd09abd6738930181aec965f9d",
+    "snapshot": "artifacts/engine-functional/r12-borrowed-snapshot-before/v1/main.rs"
+  },
+  "scope": {
+    "start": "snapshot_camera",
+    "end": "snapshot_render_items_inner",
+    "occurrences": 32,
+    "paths": [
+      "/payload/cameras",
+      "/transform2d/position",
+      "/transform3d/position",
+      "/transform3d/rotation",
+      "/payload/lights",
+      "/payload/drawables",
+      "/transform2d/scale",
+      "/transform2d/matrix",
+      "/payload/controller",
+      "/transform3d/scale",
+      "/asset/projectPath",
+      "/asset/derivedHash",
+      "/asset/sourceHash",
+      "/texture/projectPath",
+      "/texture/derivedHash",
+      "/texture/sourceHash",
+      "/animation/schemaVersion",
+      "/asset/id",
+      "/transform2d/rotation"
+    ]
+  },
+  "construction": "Only replace each fixed JSON pointer in the frozen source region with equivalent chained Value::get borrowed field lookup. Every token is nonnumeric and unescaped, so array/scalar parents return None identically. No data cache, no accepted schema change, no validation/output/order/lifetime/camera/tick changes.",
+  "acceptance": [
+    "Mechanical reverse byte equality with frozen original source region and exact transformed path inventory",
+    "Original versus new snapshot projection, camera and errors across valid mixed scenes, malformed types, null/missing/wrong intermediate parents and live field/resource revisions",
+    "Existing original Player regression and targeted GPU behavior remain unchanged",
+    "Normal Release R12 original 720frame/input and combined CPU+GPU16.7ms budget; diagnostic never qualifies performance"
+  ],
+  "qualification": "NOT_RUN"
+}

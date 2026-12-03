@@ -1,0 +1,31 @@
+{
+  "identity": "n08-frame-drain-window/1",
+  "status": "FROZEN_BEFORE_CONTROL_HOLD_CONTROL",
+  "createdAt": "2026-10-20T10:43:40.980206+00:00",
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\capture-frame-drain-window.mjs": "ef6246c93a4e6db6983a9aec558c05ee9e5c76eb8a7c450eb8fe314d2218e739",
+    "D:\\game-creator\\scripts\\engine-product\\frame-drain-browser-trace.mjs": "c2fe450143df9597f32b48f0acfcb0364b5592bc8b2c864922975bb5576be01e",
+    "D:\\game-creator\\scripts\\engine-product\\one-shot-frame-drain.mjs": "ac0ed09eaf8acf0aa230bd1051cbc7f032b16f4f7ea4e3682c3760bbf197e0c0",
+    "D:\\game-creator\\scripts\\engine-product\\check-one-shot-frame-drain.mjs": "2e5ead845352f377a1879747f58260e7cccb8be61799f59c8fbc2e25cf8891ed",
+    "D:\\game-creator\\scripts\\engine-product\\check-studio-engine-profile.mjs": "6503180f3dd2811dd14f97295fa41e389891de27d69c078e2ddc3c7b8b71e2d7",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\frame-drain-helper-check.json": "c73f7adc89f8830ca0808423724411409146092fdbbf181f130efd316f0f4bb8",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\scheduler-state-final-verification.json": "3d7c8813c3f68bda31fb8a7de4aa781fa84fa8f1ad6e46c01b02b02e4ff9c9c8",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-0ewUVG\\prepared.json": "b82c007a3136650705cf6f524e23366593c41b1df90886be3c9e66afa74c6dda",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\frame-drain-method-8u8gn25b\\method.json": "1a98a07b66220cb7c0501e6c6f7fe2eb8a476a5a829f41363a04e59a14602192"
+  },
+  "methodRecord": "D:\\game-creator\\artifacts\\engine-product\\N08\\frame-drain-method-8u8gn25b\\method.json",
+  "hypothesis": "Current IMMEDIATE selection is forced by undrawn prior active tree. A one-off50ms hold of application RAF callbacks after8completedGPUframes may let browser consume that tree without replacement, allowing a later main frame to reach the same refresh. If tree stays pending or immediately regresses, do not adopt periodic frame dropping.",
+  "order": [
+    "control-a",
+    "hold",
+    "control-b"
+  ],
+  "mode": "Diagnostic one-shot causal intervention only, never ordinary input/performance qualification.",
+  "method": "Identical current mixed build,600warm/3600measured/4200callbacks,32GPUframes/128queries,32MiB cap and explicit2us clock mapping. Install same RAF wrapper in all arms, activate once after8GPUcompletions. Controls restore immediately; hold defers application RAF callbacks foratleast50ms until next realRAF. Simulation, native IPC,validation,existingtasks and browsercompositor continue. No context/framebuffer/window/Chromium flags changed.",
+  "integrity": "Preserve timestamp semantics for delivered actualRAF callbacks; cancel remapped handles; retain all heldcallback counts/deferrals and exactduration; restore originalfunctions and zeroownedhandles. Six helpertests including cancellation/throw/ordering/threshold passed. Actualskip/longgap is a cost, never excluded to improve a performance claim.",
+  "decision": "First prove whether same-source/frame state becomes no pendingfirstdraw and mainframefeedback advances less. Preserve all boundary/missing/nonproduced/reusedframes. Compare afterintervention and laterstate recurrence, retain rawwindowcadence and actual355historicalreuse. No optimization adoption from this diagnostic. If negative, stop queue-drain approach and target applicationinput-to-submit bottlenecks.",
+  "invariants": "FixedTick/fullworkload/fullvalidation/mainfence/RAF-only publication/preserveDrawingBuffer=true/desynchronized=false/0and4ms max2prep unchanged. Userclient untouched, no install/publish.",
+  "qualification": "NOT_RUN",
+  "preflightBefore": "D:\\game-creator\\artifacts\\engine-product\\N08\\frame-drain-preflight-before-kbi1ge34",
+  "preflightCorrection": "Before any capture, fixed test-only const/unbound-method lint; helper algorithm unchanged and all6cases rerun PASS."
+}

@@ -1,0 +1,29 @@
+{
+  "identity": "render-resource-service-ownership/1",
+  "task": "N08-08",
+  "status": "FROZEN_NOT_RUN",
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-resource-services-baseline-esb6avg8\\baseline.json",
+  "slice": [
+    "Resource service owns the immutable controller asset closure and versioned CPU mesh conversion cache; it selects and validates existing ordinary cached/uncached item conversion. Preserve current limits, hashes, invalidation, failure and allocation reuse.",
+    "Render service owns the admitted controller DTO, current GPU presentation, device generation, frame cadence/poll state and retirement report. It prepares/polls/retires through existing actual renderer methods; no additional process/thread, JSON conversion, whole-world copy or Tick acknowledgement.",
+    "PlayerApp remains composition/input/scheduling owner. Existing commit validation/order and UI/audio/persistence remain at their current boundaries. Ordinary Player and Studio both use the shared services; lifecycle probes use identical service ownership.",
+    "Move preparation, device invalidation, deadline/expiry and close operations together with their state. Preserve report fields, exact errors,256MiB controller residency allowance and renderer/cache release ordering. IR remains authoritative; no live World/guest storage access or Game SDK handle.",
+    "This first slice does not finish N08-08: general renderer texture/static mesh/animation resource ownership and platform boundaries require subsequent extraction. Do not claim moving controller fields completes all render/resource services.",
+    "Targeted existing behavior/dependency checks, ordinary input/control lifecycle, exact images and actual device recreation, CPU/GPU/presentation and60Hz windows must cover the final N08-08 candidate; no historical pass inheritance."
+  ],
+  "generalResourceSlice": {
+    "status": "FROZEN_NOT_RUN",
+    "ownership": "DeviceResources owns versioned textures/static meshes, CPU animation caches, GPU animation prototypes, async decode lanes and capacity/eviction. CPU admitted controller closure survives replacement separately. UploadContext only borrows device/queue/layout and diagnostics; no World, scheduler or new thread.",
+    "invariants": [
+      "Preserve original identity/hash validation, live residency re-admission after decode, protected animation prototype eviction and complete static + derived allocation accounting.",
+      "Preserve scene-generation cancellation including identical keys, original cache weak retirement and device recreation.",
+      "Existing test identities/assertions and ignores remain; service paths replace internal field locations only.",
+      "UploadContext borrows derived allocation owners; residency totals are evaluated only at admission, preserving cache-hit work. No per-frame serialization or added Tick acknowledgement."
+    ],
+    "baseline": "artifacts/engine-product/N08/render-resource-services-baseline-esb6avg8/general-resources-sources.json",
+    "renderOwnership": "The concrete Renderer, frame preparation, visibility, uploads, GPU submission and resource retirement live in native_render_service. PlayerApp remains input/control/event-loop composition. Platform device construction remains in this module pending N08-09; this does not claim platform isolation."
+  },
+  "preservedFailures": [
+    "artifacts/engine-product/N08/immutable-mesh-checks-to0p6qjv/result.json: compilation identified three original test consumers of relocated fields; internal field references corrected without changing assertions."
+  ]
+}

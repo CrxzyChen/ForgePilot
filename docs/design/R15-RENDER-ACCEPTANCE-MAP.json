@@ -1,0 +1,44 @@
+{
+  "identity": "r15-render-acceptance-map/1",
+  "parent": "r15-render-animation/1",
+  "criteria": "docs/testing/ROUND-15-CRITERIA.md",
+  "task": "P82-01",
+  "scope": "Existing four rendering implementation cases; this map does not modify frozen targets or grant later animation/integration/round qualification.",
+  "proofs": {
+    "sprite-source-gpu": 1,
+    "selected-full-camera": 1,
+    "material-features": 5,
+    "material-image-delivery": 3,
+    "linear-frame-delivery": 2,
+    "render-policy": 3,
+    "material-delivery": 4,
+    "camera-delivery": 3,
+    "point-light-delivery": 4,
+    "sprite-delivery": 4,
+    "shape-admission": 4,
+    "studio-device-query-lifecycle": 1,
+    "studio-gpu-timer-default": 1,
+    "studio-sprite-frames": 1,
+    "player-sprite-frames": 1,
+    "studio-selected-full-cadence": 1,
+    "player-full-cadence": 3,
+    "studio-frame-after": 1,
+    "studio-gpu-pass-after": 1,
+    "selected-release-frames": 1
+  },
+  "cases": {
+    "P82-01-C1": "64-sprite source two-host GPU images/order/atlas; full512/32x4 ordinary SDK perspective/orthographic30/perspective with4 point lights; declared PBR/Toon/base/normal/MR/mask/mirror reference panels; current linear-depth/culling/shadow parity. Separate panels do not replace full topology.",
+    "P82-01-C2": "Original material/light/camera/sprite/shape admission negatives, detached malformed image references, unsupported transparency and budgets; post-commit mask failure remains terminal with no stale frame or fabricated success.",
+    "P82-01-C3": "Full SDK camera switch, local material/scalar/image invalidation and unchanged resources; actual Scene pointer/window resize/WebGL context loss/restoration, pending query disposal, pixel restoration and full teardown. Player component/device evidence is not physical hardware failure qualification.",
+    "P82-01-C4": "Fixed720p full512/32x4 default Studio CPU and separate main3D GPU120warm600frames x3; ordinary ReleasePlayer same topology CPU/mainGPU; separate static64 sprite Studio and Player x3 processing; hot static work and both hosts full32 actor distance/culling counters. All processing budgets checked numerically, not from receipt PASS alone."
+  },
+  "historicalFailure": {
+    "contract": "docs/design/R15-LINEAR-FRAME-DELIVERY-CONTRACT.json",
+    "preserve": "Original visibility runner's old gamma-space exact-image assertion and failures remain. New linear-frame oracle was frozen before that intentional correction; never relabel the old reference case PASS."
+  },
+  "laterGates": {
+    "P82-02": "Controller3 blend/layers/events/socket/root/IK/retarget/morph and its complete checkpoint journey remain unavailable until implemented and verified.",
+    "P83": "Default manual/AI/template integration, complete combined target journey, simulation/queue/RSS/input/cold/close and round qualification are separate criteria.",
+    "R18": "Total-frame GPU, stableFPS, physical input/hardware failure and long-run qualification remain unmeasured."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "identity": "r18-combined-portable-baseline/2",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "formalAdmission": false,
+  "qualification": "NOT_RUN",
+  "originalCriteria": [
+    "P90-02-C2",
+    "P91-01-C1",
+    "P92-01-C1"
+  ],
+  "scope": "Existing source-save/recompile and portable Player semantic baseline only. Not complete original criteria, GUI preview, full journey, performance, physical audio or render qualification. No engine implementation.",
+  "missingAssertion": "Full1024/32/4 combined source has only run in NativeProjectSession; existing small R17 Player evidence does not establish combined resource packaging or portable execution.",
+  "stopCondition": "One normal development build and144Tick standalone observation per preset, then exact selected component comparison to retained native baseline. No performance repetitions.",
+  "seed": 1801,
+  "ticks": 144,
+  "inputs": "input:neutral tick%5 everyTick includingTick0",
+  "seeds": [
+    {
+      "preset": "2d",
+      "gate": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-02-combined-baseline\\run-6LeqUL\\result.json",
+        "sha256": "c117b469f89bd90c9b1fabe82ea39166b3849591f4e74692004d03a2bf3bfe49"
+      },
+      "observations": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-baseline\\run-VWAiEJ\\2d-observations.json",
+        "sha256": "1e6d70159cdcaf16af28bfc07510e6e67939c3d53945a09450d1b85a423bedb9"
+      }
+    },
+    {
+      "preset": "3d",
+      "gate": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-02-combined-baseline\\run-PZgCch\\result.json",
+        "sha256": "5b47b319eea1f7158e5f9d041f47d7acd693bbe00152b1840109dc4471f9d95c"
+      },
+      "observations": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-baseline\\run-aTSFSC\\3d-observations.json",
+        "sha256": "db34f8c7be45a684dee637869e316050cc710f06bed4ca3edf077dcee9c8cad8"
+      }
+    },
+    {
+      "preset": "mixed",
+      "gate": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-02-combined-baseline\\run-PZgCch\\result.json",
+        "sha256": "5b47b319eea1f7158e5f9d041f47d7acd693bbe00152b1840109dc4471f9d95c"
+      },
+      "observations": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-baseline\\run-aTSFSC\\mixed-observations.json",
+        "sha256": "1cb99ade2498a70c015c955f5fc45ff3c03d1a80db838430000090b86e87346a"
+      }
+    }
+  ],
+  "nativeBuild": "artifacts/engine-functional/r17-current-native-build/prepared-lVEuxp/build.json",
+  "nativeBuildSha256": "807c10189c2d5db69004f242d5400fde4b26e7280241d65696a0c7457352c804",
+  "sourceIsolation": "Copy only hash-bound original source into owned run directory; build, copy portable output, make copied source unavailable for Player, restore in finally. Preserve original fixtures.",
+  "processLimits": {
+    "timeoutMs": 60000,
+    "stdoutBytes": 16777216
+  },
+  "scale": {
+    "gameplayObjects": 1024,
+    "animatedActors": 32,
+    "materialPartsPerActor": 4
+  },
+  "ownerBoundaries": "Component state parity only; private solver state, GPU and external audio output remain unqualified.",
+  "previousProfile": {
+    "path": "docs\\testing\\R18-COMBINED-PORTABLE-BASELINE-v1.json",
+    "sha256": "81c08ef1147fa5e7f282ead4f1c7666b2456bdff1cfc80ed69a058586ec44dd3"
+  },
+  "revisionReason": "Bind explicit-type2D checker receipt so executable admission remains current. All workload, scope, assertions and limits unchanged. This is short functional verification, not renewed performance sampling.",
+  "priorActor": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-portable-baseline\\current-prepared-rumk952j\\check-r18-combined-portable-baseline.ts",
+    "sha256": "7bbde0b5f7b0363431e541e928510e41d855d55d6b6753021c13ab38530ba775"
+  }
+}

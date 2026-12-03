@@ -1,0 +1,11 @@
+{
+  "identity": "n08-input-capture-page/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "baseline": "artifacts/engine-functional/N08/ordinary-input-entry/run-oQfGgU/result.json",
+  "observation": "Use installed Electron webContents.capturePage for a bounded1x1rectangle of the ordinary composited page. Return actualPNG via main inspector and independently decode RGB, including all command, capture, transfer and decode time in the same100ms upper-bound budget. This does not read WebGL/game state as a proxy for visibility.",
+  "isolation": "New diagnostic entry wrapper imports the unchanged current ordinary app. One request in flight, rectangle exactly1x1 inside the same current window, PNG<=64KiB; no production IPC exposure or new user functionality. Inspector localhost only, closed before normal stop.",
+  "reason": "Original CDP Page.captureScreenshot observerP50=96.01ms,P95=108.63ms by itself; commandP95=30.20ms. Previous120sample203.77ms upper-bound failure remains valid and retained. Compare an alternate real compositor readback, never subtract observer costs or infer physical latency.",
+  "invariants": "Identical fixture,seed,600warmup,120input,100msbudget,geometry,full-worldledger,audioandprocessretirement. Cold full CDP screenshot verifies the same real pixel; source-bound wrapper/preparedreceipt/collector and per-input PNG retained.",
+  "qualification": "NOT_RUN; narrow mixedDPI1semantic-to-composited-page upper bound only; fullpreset/DPI/repeats and physicalinput not established."
+}

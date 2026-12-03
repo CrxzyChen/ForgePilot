@@ -1,0 +1,12 @@
+{
+  "identity": "r18-draw-compositor-association/1",
+  "status": "FROZEN_BEFORE_CURRENT_TRACE",
+  "originalCases": ["P90-02-C4", "P91-02-C1", "P92-01-C4"],
+  "question": "Can actual current ordinary720p successful draw IDs be joined to Chromium compositor/presentation records through explicit trace identities rather than nearest timestamps or ordinal order?",
+  "protocol": "One fresh private current-source mixed Workbench candidate, original full fixture and Release runtime;8seconds continuous warmup followed by8seconds trace, then ordinary pause/stop/close and owned PID/birth retirement. Preserve actual1280x720 DPR1 geometry, serial authoritative ticks and independent native commit ledger. No repeated full qualification collection. If no exact trace bridge exists, record the exact missing link and do not manufacture association.",
+  "observation": "Private build-only draw observer marks successful draw IDs at original draw start and successful settlement using blink.user_timing. No product switch, SDK field or scheduling change. Include bounded Chromium cc/viz/gpu/benchmark/devtools frame categories. Drain ReturnAsStream with timeout,128MiB total bound and retained incomplete failure artifacts. Data loss rejects trace evidence.",
+  "analysis": "Use raw event indices and exact integer frame/flow/surface/display identifiers; preserve all events outside the selected bracket, no-update/dropped/unmatched/ambiguous events and every draw. Source inspection must support any proposed association; temporal overlap alone is not content identity. Distinguish draw callback, compositor pipeline, reported presentation, OS Present and physical visibility.",
+  "stopCondition": "One completed collection and evidence-based association verdict, including a failed or unavailable bridge. Do not automatically retry or run600/3600 qualification. Existing administrator GPU capture and second physical audio output stay deferred.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

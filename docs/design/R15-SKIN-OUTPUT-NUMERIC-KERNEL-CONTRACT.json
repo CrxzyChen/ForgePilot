@@ -1,0 +1,14 @@
+{
+  "identity": "r15-skin-output-numeric-kernel/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "statusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "scope": "Extract the existing full actual-GPU-output validation loop into a private, separately executable typed-array kernel. No SDK, content, shader, driver-readback, fence, batching, authoritative Tick or output-publication change.",
+  "numeric": "Retain every original field, sentinel, finite-value, unit normal/tangent/outline, orthogonality, handedness, position and Math.min/Math.max bound check, identical thresholds, errors and signed-zero behavior. All checks precede any publication. Do not replace readback with GPU summary or sampling. Remove only repeated temporary direction-offset arrays; iteration remains offsets4,8,12.",
+  "evidence": "Current ordinary retained-context short run-4kJ9Rh:252 actual frames,120 warm,132 measured,totalCPU P9525ms,completion19.8ms; not parent acceptance. Instrumented diagnostic KA0VXg:selected_output_acquire P959.4ms,readback2ms; includes submission and validation, not an exclusive kernel measurement.",
+  "acceptance": "Independent copied original inline-loop oracle compares valid outputs and bounds, every field poisoned by NaN/infinity, invalid sentinel/unit/orthogonality/handedness, zero and signed-zero positions, non-morph branches, and exact failure/bounds mutation ordering. Re-run original actualGPU async-pool all10 branches and9million field comparisons. Ordinary viewport/context, cull/reference and lifecycle assertions remain intact. Re-measure uninstrumented completeCPU; parent120warm600frame x3 and all unchanged performance budgets remain required.",
+  "ownership": "No retained arrays, globals or output handles; caller owns each bounded gather array and unpublished bounds. Extra retained-memory budget is zero. Failure stays inside the unpublished transaction and cleanup preserves the previous whole frame.",
+  "qualification": "NOT_IMPLEMENTED_NOT_RUN"
+}

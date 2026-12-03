@@ -1,0 +1,10 @@
+{
+  "identity": "r15-studio-tick-deadline/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "remainingDecisions": [],
+  "baseline": "f5z1x4 preserves120 actual inputs and600 hot stages: command-to-committed-publication mean55.98/P9574.31ms; host advance async mean25.52/P9531.56ms. Current continuous Studio uses a 16.67ms interval that discards every callback while an advance is busy, then waits for a later interval. Inline/async values are not exclusive CPU. Default c2MTsL input/cold still fails.",
+  "construction": "Replace only continuous Studio host interval admission with one completion-aware deadline timer. A dispatch sets its next deadline to dispatch-clock+1000/60; an overdue completed dispatch yields through a timer of at least1ms, then admits the next Tick. A quick dispatch waits until its deadline. At most one pending timer and one unresolved callback; no authoritative Tick skips, catch-up batch, spin, faster-than60Hz starts or synchronous input advancement. Stop/pause/failure or replacement invalidates earlier completion tokens. Manual bounded advances, input target/audit/capacity, restore and failed-session behavior remain unchanged.",
+  "acceptance": "Deterministic scheduler checks include quick/slow work, single-flight, clock boundaries, rejected callback, stop/restart while unresolved and stale callback/timer suppression. Preserve original input audit/capacity/publication/slow input and checkpoint/scene lifecycle identities/assertions; real type/dependency guards. Run ordinary isolated source720/fullparent input/default-frame qualification after integration; unchanged frozen numeric thresholds and no acceptance by unit receipt alone."
+}

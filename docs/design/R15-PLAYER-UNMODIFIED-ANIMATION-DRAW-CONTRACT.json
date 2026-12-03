@@ -1,0 +1,9 @@
+{
+  "identity": "r15-player-unmodified-animation-draw/1",
+  "frozen": true,
+  "task": "P83-02",
+  "basis": "Current original31 component commands pass structurally, but P82-01 zpV7DS retains3/4 failure because dW7RuI basic2 Player CPU P95 is16.9386/15.4439/15.3423ms versus frozen16.7. No convenient rerun or relaxed gate. Source animation_lod.prepare_draw unconditionally clones MeshDraw before testing missing animation/LOD, even when no mutation is required. Allocation/cost attribution to that clone remains NOT_MEASURED.",
+  "construction": "Internal helper returns Cow<MeshDraw>. If animation or LOD is absent, borrow the original immutable draw. If LOD is present, retain owned temporary mutation, all original policy/source/state validation and Tick sampling. This removes unnecessary copying but no validation, fields, source observation, work items, cadence, shader, or public SDK behavior. Do not bypass animation_draw.prepare_cached validation on the borrowed path.",
+  "proof": "Rust unit proof uses actual MeshDraw with a nested binding: no-animation and no-LOD return pointer-identical immutable borrows; input remains intact; explicit unsupported/malformed LOD still rejects before publication and cannot mutate input. Preserve original Rust test identities/assertions and112 explicit ignores. Original basic Player three120warm600frame measurement must pass current source, plus current original31, firstfive, full frozen parent and P83 closing. Previous input/cycle passing evidence becomes historical after Rust source changes.",
+  "limits": "Not an animation capability, not a new SDK or content version, not solver rollback, not a GPU or end-to-end performance pass. No thresholds/workload/cadence/capture/idle/GC changes and no game-specific fast path. Current source/binaries required before qualification."
+}

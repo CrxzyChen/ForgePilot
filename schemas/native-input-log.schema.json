@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aigame.local/schemas/native-input-log.schema.json",
+  "title": "Content-addressed native semantic input log v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "projectRevision", "recipe"],
+  "properties": {
+    "version": { "const": "native-input-log/1" },
+    "projectRevision": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "recipe": { "$ref": "https://aigame.local/schemas/native-project-replay.schema.json" }
+  }
+}

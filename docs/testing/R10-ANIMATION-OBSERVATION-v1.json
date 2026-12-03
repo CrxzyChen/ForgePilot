@@ -1,0 +1,8 @@
+{
+  "version": "r10-animation-observation/1",
+  "selection": "presentation-components/2",
+  "semantics": "Includes presentation-components/1 types plus animation:clock; /1 remains unchanged; no authoritative state filtering",
+  "assertions": ["old and new selection differ only by clock membership", "clock initialization and command deltas survive direct and Worker projection", "restore retains selected membership and marker", "unchanged clocks do not produce periodic component writes"],
+  "exclusions": ["pose/render binding", "GPU image evidence", "P61-03 qualification"],
+  "qualification": "NOT_RUN"
+}

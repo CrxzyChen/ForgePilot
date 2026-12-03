@@ -1,0 +1,20 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "fixtureRevision": "native-selected-initialization/1",
+  "fixture": {
+    "objects": 512,
+    "customComponents": 512,
+    "presentationComponents": 3
+  },
+  "expectations": [
+    "Full projection validates and creates 515 component records; presentation projection validates 515 but creates only 3",
+    "Presentation public cold load copies 3 values and ownership-transferred restore copies 0, retaining 3 transferred values",
+    "Unknown render types remain selected; no suppression of unsupported rendering diagnostics",
+    "Late duplicate, invalid semantic type, missing owner, nonfinite value and complete-world charge overflow reject before copying any values",
+    "Selected observations are equal to full observations and remain isolated; all object identities remain present"
+  ],
+  "command": "node scripts/check-r10-native-selected-initialization.ts",
+  "qualification": "NOT_RUN",
+  "scope": "Cold projection allocation work and validation; not memory budget qualification"
+}

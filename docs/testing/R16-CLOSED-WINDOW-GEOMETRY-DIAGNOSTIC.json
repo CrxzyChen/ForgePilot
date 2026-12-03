@@ -1,0 +1,10 @@
+{
+  "identity": "r16-closed-window-geometry-diagnostic/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "qualification": "NOT_RUN",
+  "source": "Same exact verified product build and UI200/audio32 fixture as run-vM9BYV. Six cycles120distinct composed frames each, actual Chromium DPR1/1.5/2 with in-session transition. Original immediately post-close process-tree sample and all old thresholds remain unchanged.",
+  "hypothesis": "The original harness changes outer content size to2000*d by1600*d and leaves it at liveTransitionDpi on close. First closed state is3000x2400 atDPR1.5; later states include4000x3200 atDPR2 and2000x1600 atDPR1. Compare identical closed geometry separately before attributing all RSS differences to session resources.",
+  "pairedProtocol": "After retaining original post-close tree, record actual zoom/content size/renderer viewport. Wait exactly two animation frames without geometry change and sample control tree. Then call same scale(1.5) helper (two animation frames) and sample normalized tree at actual3000x2400 content pixels andDPR1.5. Record request/completion monotonic timestamps, fixed parent birth, original/control/normalized sizes and every raw process observation. No GC,cache flush,delayed favorable sample selection or process restart. Subsequent cycles still execute their original live scales and frame counts.",
+  "nativeTrace": "Record one detailed nondeterministic Chromium memory dump after normalized sample in each cycle. Buckets overlap and are not physical RSS. Keep raw pre-normalization RSS; never replace it with normalized values in qualification.",
+  "inferenceLimits": "Fixed-order paired observations include elapsed time,reader overhead and compositor settling. No-op control helps distinguish stabilization but does not prove sole causation. Six diagnostic cycles do not alter original30cycles x3 or32MiB budget; product unchanged. Historical failures remain failures."
+}

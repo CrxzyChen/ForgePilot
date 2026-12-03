@@ -1,0 +1,28 @@
+{
+  "identity": "r16-p86-studio-counter-entry/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "sourceInput": "D:\\game-creator\\artifacts\\engine-functional\\r16-p86-studio-counter-entry\\prepared-DxhEOs\\current-source.json",
+  "runtimeBuild": "D:\\game-creator\\artifacts\\engine-functional\\r16-p86-studio-counter-entry\\prepared-DxhEOs\\native-runtime-source-applicability.json",
+  "configuration": "Ordinary product source currently fixes observeWork=false. Off build is unchanged. On is an isolated build-plugin specialization of exactly the existing NativeUiSessionOwnerV2 observeWork boolean and NativeUiViewSummaryV2 observeWork boolean. Same original build pipeline/native binaries/renderer; no installed/public switch claimed and no product file changes.",
+  "source": "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts",
+  "sourceSha256": "d6108c796146fa6ab09942d9190f5b6782de36b35fb21bdb5f843a93f6b70530",
+  "edits": [
+    {
+      "before": "      observeWork: false,",
+      "after": "      observeWork: true,"
+    },
+    {
+      "before": "images:source.images,observeWork:false});",
+      "after": "images:source.images,observeWork:true});"
+    }
+  ],
+  "matrix": "DPR1/1.5/2,one sequential off/on pair each,six independent ordinary Workbench parents. Exact original input-latency probe unchanged:120warmTicks,20pointer/Enter/Spaceactions plussetup,all200UIrows/32voices/fourWAVs,100msP95,originalclose/input/errorassertions. No assertion removed,performance budget relaxed or workloads suppressed. Build both variants fully before device work.",
+  "recording": "Wrapper around original entry logs detached work counters from actual outgoing native-ui-state publications and observeWork from summary replies. Same wrapper in both arms; every publication retained; original report and all PNGs unchanged.",
+  "comparison": "For each DPI compare exact decoded RGB baseline,initial/final panels,and every accepted/stableaction PNG. Compare inputkind/text/focus/viewport/nodes/errors,ordered consumed/activated decisions,andaudio lifetimes. Work null iff off; non-null counters iff on. Do not compare nondeterministicwallclockticks or rawtoken identity across independent parents.",
+  "limits": "Scoped counter-configuration equivalence only. Diagnostic on build is not a shipped runtime toggle. ChromiumDPR does not prove actual144DPI. No RSS,wholeframeGPU/acoustic endpoint or fullR16qualification; priorfailures remain.",
+  "inherits": "docs/testing/R16-STUDIO-UI-OBSERVATION-WINDOW.json",
+  "ownerDeferral": "docs/testing/R16-SECOND-OUTPUT-DEFERRAL.json",
+  "qualification": "NOT_RUN",
+  "formalCaseAdmission": false,
+  "currentSourceScope": "Original source producer prefix and ordinary compiler on current SDK/IR/font. Native runtime only excludes exactly two changed external TS producer files, while every Rust/Cargo/native artifact remains exact. Current entire Studio sources are built and bound anew before six real window journeys. No old full-parent PASS is inherited."
+}

@@ -1,0 +1,9 @@
+{
+  "identity": "r16-controlled-etl-integrity/2",
+  "parent": "docs/testing/R16-CONTROLLED-ETL-INTEGRITY.json",
+  "baseline": "artifacts/engine-functional/r16-controlled-etl-integrity/run-k8pt1omh/result.json",
+  "observed": "Actual902823936byte trace conversion reached70.53percent at its60second offline deadline;decoder was terminated and all partial output/failure retained. No recording or performance budget was involved.",
+  "change": "Preserve version1 contract/source/failure. Same full trace,all provider events and exact integrity assertions;use120second offline conversion bound only. Keep raw stdout/stderr,timeout and command timestamps. If the prepared fresh capture helper is actually live/ARMED with exact nonce/PID/birth,stop only this owned decoder before starting ordinary capture;keep the interrupted decode as NOT_RUN/FAIL. No simultaneous decode during the measured capture window.",
+  "checks": ["exact-request-and-named-recorder-sequence", "complete-neutral-samples-with-host-failures-preserved", "installed-tracerpt-readability-and-loss-report"],
+  "limits": "No WPR command,elevation,OS policy,installer,publication,workload/trace reduction or relaxation of frame/GPU/simulation/RSS budgets. Full loss/readability is unproven until actual decode completes. Existing failed host remainsFAIL even if ETL integrity later passes. Capture-watcher interruption behavior staysNOT_RUN unless actually triggered."
+}

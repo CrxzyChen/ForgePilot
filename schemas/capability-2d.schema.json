@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aigame://schemas/capability-2d/2.0.0-alpha.1",
+  "allOf": [
+    {
+      "$ref": "aigame://schemas/capability-descriptor/1"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "const": "2d"
+        },
+        "schemaId": {
+          "const": "aigame://schemas/capability-2d/2.0.0-alpha.1"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "capability": {
+                "const": "2d"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

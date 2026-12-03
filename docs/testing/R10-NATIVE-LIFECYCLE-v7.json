@@ -1,0 +1,38 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-lifecycle/7",
+  "status": "FROZEN_EXPECTATIONS",
+  "previousRevision": "R10-NATIVE-LIFECYCLE-v6.json",
+  "fixture": {
+    "objects": 512,
+    "active": 256,
+    "cycles": 100,
+    "repetitions": 3,
+    "settleSeconds": 5,
+    "steadyWindowSeconds": 60,
+    "sampleIntervalMs": 500,
+    "retention": "Closed session wrappers retained for each trial to detect payload retention; no forced GC",
+    "warmupSeconds": 10,
+    "build": "release",
+    "idleWorkerPolicy": "R10-NATIVE-WORKER-IDLE-v1.json: 30000ms idle timeout. Observe natural expiration and wait five seconds before each 60-second steady window. Record 500ms memory observations during expiration; no forced cache drain."
+  },
+  "budgets": {
+    "privatePeakMiB": 1024,
+    "privateSteadyMiB": 768,
+    "privateGrowthMiB": 16
+  },
+  "expectations": [
+    "Each cycle opens an observed /5 project with presentation-components/1, runs 8 ticks, checkpoints/restores and runs 8 more, then queries active and static custom components through bounded native observation and closes",
+    "Restore keeps authoritative state and changes session identity; final active updates=16",
+    "After close plus five seconds, session worker lease released, native child exited, parent requests empty, transport/observer disposed and presentation cleared; one bounded idle worker normally remains during short cycles. Timeout policy applies to all sessions, not just the final cycle.",
+    "Three independent Node trials each run100 cycles; all recorded native PIDs have exited",
+    "Windows parent and native child private memory sampled while resident; parent first/last60-second steady-window median growth <=16MiB; peak <=1024MiB and final steady <=768MiB",
+    "No GPU path is instantiated; GPU counters N/A for this headless world/session test; QuickJS process memory included in native private bytes, not separately claimed VM-heap qualification",
+    "Before BOTH baseline and final steady windows, observe natural idle expiration plus five-second settle. Every steady sample asserts idle=0 and retiring=0; native and parent peaks include all resident and expiration samples. Keep 100 closed wrappers. Explicit pool shutdown only after final measurement or on failure."
+  ],
+  "commands": ["node scripts/check-r10-native-idle-memory.ts"],
+  "report": "artifacts/r10-native-lifecycle-v7/run-*/result.json",
+  "qualification": "NOT_RUN",
+  "scope": "P59-02 host/world/observer lifecycle; not Player/GPU/resource/audio/UI lifecycle or30-minute P63 soak",
+  "change": "Production now retires unused compiler workers after 30 seconds; stable active leases and rapid reopen still reuse state. Measure both endpoints after that same policy, recording the retirement period. Preserve v6 failure, 512/256 scale, full checkpoint/query checks, 100x3 cycles, 10s warmup, 60s windows, retained wrappers and all numeric memory budgets. This is a new resource lifetime policy, not evidence that v6 resident-cache growth was fixed."
+}

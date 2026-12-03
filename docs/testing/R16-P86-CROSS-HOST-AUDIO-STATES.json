@@ -1,0 +1,19 @@
+{
+  "identity": "r16-p86-cross-host-audio-states/1",
+  "status": "FROZEN_BEFORE_NEW_ORACLE_EXECUTION",
+  "ownerDeferral": "docs/testing/R16-SECOND-OUTPUT-DEFERRAL.json",
+  "scope": "P86-01 supporting comparison of the same ordinary SDK program in actual recorded Studio and ordinary native Player. A new headless oracle is additional semantic reference only, not a replacement for either actual window/endpoint recording or full P86 acceptance.",
+  "sources": {
+    "fixture": "artifacts/engine-functional/R16/public-audio-journey-source/run-Jb50Gr/result.json",
+    "player": "artifacts/engine-functional/R16/release-player-build/run-tLtCKl/result.json",
+    "studioApplicability": "artifacts/engine-functional/r16-scheduled-audio-cohort/product-adopted-1shhxl5r/source-readmission-hix3ac2p/result.json",
+    "nativePair": "artifacts/engine-functional/r16-native-audio-work/prepared-v2-qpkt6fa0/pair-v2-0gekdvek/result.json",
+    "nativeAudit": "artifacts/engine-functional/r16-native-audio-work/prepared-v2-qpkt6fa0/pair-v2-0gekdvek/audit-v2-43zreip9/result.json"
+  },
+  "ticks": [1,481,511,541,661],
+  "parameters": {"voices":32,"clips":4,"actualJourneyCommittedTicks":700,"seed":1601},
+  "checks": "Use the original byte-exact package. Each new reference executes the ordinary installed SDK through current Release --observe-runtime to one fixed tick. Read the checkpoint's semantic component keys; match all32 voice clocks to actual Studio publications and actual Player voice-admitted records at the five original action ticks. Require identical execution revision, source/clip identities, single authoritative session per host and contiguous original1..700 ticks; actual host identities are separate, never normalized in raw files. Compare all700 recorded Studio off/on audio publications for observation neutrality by removing only concrete session identity, preserving payload/revision/tick/order. Native off/on admission vectors compare their32 semantic states, preserving raw artifacts. No amplitude-selected window, reduced workload or ignored case.",
+  "coverageLimits": ["This adds audio semantic cross-host proof, not whole UI/pixel/input integration acceptance.","Real two-device switching remains deferred/NOT_RUN; existing failure reports are retained.","Default/measured semantic equality does not establish callback CPU or complete instrumentation timing neutrality.","Headless UI checkpoint data is not proof of window rendering; existing UI host evidence requires separate assembly."],
+  "qualification": "NOT_RUN",
+  "formalProgress": "33/48;R16accepted3/6;P86-01workAuthorizedByOwnerDeferral"
+}

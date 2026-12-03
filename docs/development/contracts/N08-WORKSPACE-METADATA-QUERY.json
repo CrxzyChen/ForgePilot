@@ -1,0 +1,19 @@
+{
+  "identity": "n08-workspace-metadata-query/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "before": "artifacts/engine-product/N08/workspace-metadata-before-4bs6j4lo/result.json",
+  "finding": "Current query-only ordinary capture fails at Tick120 before another query; queries do not explain all overloads. Full owner snapshots still cost20-32ms after runtime initialization. Document synchronization only needs authoring metadata, while runtime already has its own ordered publication.",
+  "change": "Add typed workspace metadata query without runtime; share only in-flight metadata projection after existing asynchronous Git refresh, detach every caller. Full snapshot and querySnapshot continue returning detached runtime and retain public snapshot call identity. Route ordinary document synchronization polling and external refresh through metadata IPC; merge only matching-root metadata into latest workspace state while retaining its runtime reference.",
+  "invariants": [
+    "No completed-query cache; current files/Git/history/manifests on every completed refresh.",
+    "No live or shared metadata escapes; concurrent waiters independently detached.",
+    "Disposal and switched workspace reject delayed completions; renderer ignores mismatched roots and disposed document sessions.",
+    "Keep all bootstrap, command and explicit full snapshot consumers unchanged. Keep document generation/dirty-buffer/autosave semantics.",
+    "Do not change scheduler100ms protection, scene size, source ownership, runtime event ordering or acceptance budgets."
+  ],
+  "validation": [
+    "Current mixed native runtime: metadata contains no runtime and performs zero large runtime clones; metadata equals full snapshot minus runtime.",
+    "Concurrent mutation isolation, fresh completed queries, mixed full/metadata calls, disposal rejection; original history and document synchronization tests unchanged.",
+    "Typecheck/lint and current ordinary4200frame build/capture; record actual failure without performance qualification claim."
+  ]
+}

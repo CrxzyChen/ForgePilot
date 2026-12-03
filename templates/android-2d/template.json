@@ -1,0 +1,8 @@
+{
+  "id": "core:android-2d",
+  "version": "1.0.0",
+  "capabilities": ["android-arm64-build"],
+  "project": {"targets": ["aarch64-linux-android"]},
+  "replaces": ["scripts/runtime.json", "settings/project.json", "scenes/main.game.json"],
+  "agentsFragment": "AGENTS.fragment.md"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "render:mesh-lod",
+  "label": "Static Mesh Resource LOD",
+  "fields": [
+    {"name":"version","type":"string","default":"native-static-mesh-lod/1","constraints":{"enum":["native-static-mesh-lod/1"]}},
+    {"name":"farMesh","type":"resource","default":""},
+    {"name":"distance","type":"number","default":25,"constraints":{"minimum":0.1,"maximum":100000,"gpuFinite":true}}
+  ]
+}

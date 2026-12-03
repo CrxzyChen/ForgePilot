@@ -1,0 +1,10 @@
+{
+  "identity": "r16-full-state-queue-occupancy/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-OkYgcq/result.json",
+  "purpose": "Measure whether the complete mutable callback relay builds a native-message backlog during the ordinary mixed Workbench workload before proposing a backpressure change. No backlog or causal memory claim is assumed.",
+  "method": "Copy the verified current compiled preload and append one diagnostic MessageChannel wrapper; all original compiled preload bytes are an exact prefix. Preserve postMessage arguments, return values, exceptions and original handlers. Count only full-state-relay/1 state sends and ACKs. Retain scalar counters and a bounded257slot occupancy histogram, never payloads or ports. Expose a diagnostic snapshot read once after each original closed boundary. Run six complete original cycles with120distinct composed frames/32voices/live-DPI transitions each. Keep all original assertions and process observations, reconstruct records after process exit.",
+  "decision": "Report distribution and maximum, including transient high-water occupancy. Do not adopt backpressure solely from capacity256 or cumulative message counts. Low occupancy in six cycles is evidence against a large native backlog in this sampled workload, not proof about later cycles or exclusive allocator causation. No throughput loss, coalescing, dropped ticks, readonly callbacks or queue-limit change.",
+  "limits": "Instrumentation and sixcycle coverage are diagnostic only. No product/build/settings change, forced GC, cap, trim, baseline or budget change. The original30cycle RSS failure remains current; sixcycle RSS is not qualification. Do not rerun an unchanged full30 test on queue speculation.",
+  "qualification": "NOT_RUN"
+}

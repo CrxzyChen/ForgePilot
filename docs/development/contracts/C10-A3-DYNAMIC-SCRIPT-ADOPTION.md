@@ -1,0 +1,7 @@
+# C10-A3 · 动态曝光作者脚本的迁移边界
+
+2026-11-06，修改前。`beach-fixed-candidate-01` 实际native verify在battle系统报告SDK_COMPONENT_MISSING，失败保留。候选移除了手动camera-imaging，但原脚本仍在波次光照变化时向该组件的exposureEV写入；新增自动曝光不是删除原动态光照规则的许可。
+
+仅在独立炮堡候选副本迁移这条曝光策略写入：同一波次条件、相同三个数值和相同调用位置，目标改为已选camera-exposure的compensationEV，并同步语义绑定表。只通过现有ChangeSet提交该精确脚本文本与绑定修改；禁止删去天空/太阳/战斗/动画/音频或推进逻辑，禁止在引擎加入游戏身份分支、容错跳过缺组件或同时启用互斥的新旧曝光组件。
+
+这是原三场景比较合同对作者侧效果选择迁移的明确补充；原“脚本不改”仍约束全部玩法规则，例外只有有来源绑定的上述曝光policy目标迁移及对应bindings。渲染比较工具须核验逐字节old/new替换，而非放开任意脚本差异；同Tick完整drawables和非imaging camera/light/world输出仍需一致。原候选与失败保持不可变，新副本单独绑定。实际native验证和固定回放通过后才能用于普通运行，不把ChangeSet预览当作实际系统执行成功。

@@ -1,0 +1,20 @@
+/** Add exact ready/draw boundaries without adding callbacks or GPU queries. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,dirname,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const contract=resolve(process.env.N08_PUBLICATION_CONTRACT??'docs/development/contracts/N08-PUBLICATION-WAITS.json');
+const source=resolve('scripts/engine-product/input-stage-refresh.mjs');
+let code=readFileSync(source,'utf8');
+code=code.replaceAll('docs/development/contracts/N08-INPUT-STAGE-REFRESH.json',contract.replaceAll('\\','/'));
+const marker="  const old=\"    return{status:'ready',snapshot:pending.input.snapshot,regions:step.value};\";";
+assert.equal(code.split(marker).length,2);
+const anchor="if(resolve(file)===resolve('studio/electron/renderer/webgl3d-renderer.ts')){\n const changes=[";
+const before="  if(asyncIdentity){cpuPhases?.pause();yield 'draw-ready';cpuPhases?.resume();clearSurface();}";
+const after="  if(asyncIdentity){(globalThis as any).__n08FenceTrace?.event(25,1,snapshot.tick,0);cpuPhases?.pause();yield 'draw-ready';cpuPhases?.resume();(globalThis as any).__n08FenceTrace?.event(26,1,snapshot.tick,0);clearSurface();}";
+code=code.replace(marker,`  replace(${JSON.stringify(anchor)},${JSON.stringify(anchor+'\n'+JSON.stringify([before,after])+',')});\n`+marker);
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/input-publication-waits-adapter-')),generated=join(out,'run.mjs');writeFileSync(generated,code);
+writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),contract,contractSha256:hashFile(contract),before,after,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

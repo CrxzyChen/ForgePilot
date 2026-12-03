@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://aigame.local/schemas/mobile-development-host.schema.json",
+  "title":"mobile-development-host/1",
+  "type":"object","additionalProperties":false,"required":["version","transport","owner"],
+  "properties":{
+    "version":{"const":"mobile-development-host/1"},
+    "transport":{"const":"private-files"},
+    "owner":{"type":"string","minLength":9,"maxLength":128,"pattern":"^preview:[A-Za-z0-9:-]+$"}
+  },
+  "$comment":"Explicit development-only selection, at most 1024 encoded bytes. Reuses native-game-host/1 semantics. No game SDK or remote network control is added."
+}

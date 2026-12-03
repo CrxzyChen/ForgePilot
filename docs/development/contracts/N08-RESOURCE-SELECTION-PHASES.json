@@ -1,0 +1,53 @@
+{
+  "identity": "n08-resource-selection-phases/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "qualification": "NOT_RUN",
+  "targets": [
+    {
+      "path": "studio/electron/renderer/viewport-resource-targets.ts",
+      "functions": [
+        "computeImmutableViewportResourceTargets",
+        "computeViewportResourceTargets"
+      ]
+    },
+    {
+      "path": "studio/electron/renderer/viewport-content-source.ts",
+      "functions": [
+        "getSnapshot",
+        "selectViewportImages"
+      ]
+    }
+  ],
+  "extraScopes": [
+    "resource-selection:lod-references",
+    "resource-selection:animation-key",
+    "resource-selection:objTargets-json",
+    "resource-selection:animationTargets-json",
+    "resource-selection:modelTargets-json"
+  ],
+  "sourceHashes": {
+    "D:\\game-creator\\node_modules\\react-dom\\cjs\\react-dom-client.production.js": "e7e8275ddedd11991183aec736095ba33e90fd4ce04a8dbb413efce1dae6050b",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-content-source.ts": "23a93a2b0cdb14a56989580e82f398b8ddf1173d72f89b03dfa3ad0832d554a8",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-resource-targets.ts": "7111e0b1b455cd5355a293fafe50ea832a5a7785e90f0fbaeab7d93dd61eadac",
+    "D:\\game-creator\\studio\\electron\\renderer\\workbench-panel-runtime-source.ts": "f81216eed66551c851c96440d4c57d615f445e8463a798088cce62e2d89b7cc5",
+    "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-effects-source.ts": "7abf45ca299ae60f4a2e818e2af46d6e4d8948ec5ecf4e1bc5de269eceff6966",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee",
+    "D:\\game-creator\\studio\\electron\\renderer\\Workbench.tsx": "51799a9f35c6fa922c79dc33a23d17201b79922517a380f81a2bdad08625311a",
+    "D:\\game-creator\\studio\\electron\\renderer\\WorkbenchRuntimeView.tsx": "6e003ebe9e4eb790856a71e8b4edcc9bd00bab427b2ca8693edfadbb1f207af8",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78",
+    "D:\\game-creator\\studio\\electron\\renderer\\native-ui-surface-v2.ts": "1573ce332b3b2eac7be540a9b862164489b78fe2f4ebe7fd78c6f24f2a602ff3",
+    "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534",
+    "D:\\game-creator\\scripts\\engine-product\\react-update-phases.ts": "2af642d62f7decc61741da7839a64a6f62c289dd34c3388ba23e3bc59df87e6f",
+    "D:\\game-creator\\package-lock.json": "0c0743b8482347ae6f23e23321d5751cd1c528f97c1684d0d2bf0b1b2804072d",
+    "D:\\game-creator\\studio\\resource-validation\\native-mesh-lod-resources.ts": "513107501268cc17376ffcde914292e67cbf142455cc797b3fe648bae31ab485",
+    "D:\\game-creator\\studio\\electron\\renderer\\animation-resource-loader.ts": "ba4f6d24ce41be2d58680a4dcbd2c1cfce990d345b59ad9d0e3887e83f2dcc35"
+  },
+  "method": "Isolated AST try/finally scopes around actual selector functions and existing nativeMeshLodResources, animationResourceKey and three JSON.stringify calls. Original return/error/evaluation preserved. No product edit, cache, scheduler or GPU change. Retain32names64depth2millionentries; conservation and6negative controls plus original120input5controls/13retirement. Per-call observers add overhead, so treat wall proportions as diagnostic and never ordinary qualification.",
+  "expectedCallSites": {
+    "nativeMeshLodResources": 1,
+    "animationResourceKey": 2,
+    "JSON.stringify": 6
+  },
+  "basis": "artifacts/engine-product/N08/react-update-progress-ax3cl4r6/result.json"
+}

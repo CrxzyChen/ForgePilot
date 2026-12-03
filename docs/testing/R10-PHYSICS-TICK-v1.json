@@ -1,0 +1,20 @@
+{
+  "version": "r10-physics-tick/1",
+  "acceptanceId": "P61-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Host-selected resident physics in the NativeExecution transaction, before public manifest and full solver persistence integration",
+  "schedule": "Guest events and fixed callbacks read the previous committed physics pose; one 60 Hz physics step and engine transform writeback precede component/state commit; contact events are delivered on the next Tick",
+  "expectations": [
+    "2D and 3D resident worlds advance exactly once per successful execution Tick and match independently stepped solver states for 120 Ticks",
+    "Attachment is cold-only, requires complete unique semantic body-to-component bindings and installed engine ownership, and binds initial solver state and mappings into execution revision",
+    "Fixed bodies are checked during attachment but excluded from recurring transform writeback; moving-body output is processed in batches of at most 256 without reinsertion or whole-world snapshots",
+    "Guest failure prevents physics stepping; physics/writeback/event-budget failure rolls back component/state changes and quarantines execution without cloning the solver each Tick",
+    "Wrong Tick does not advance the solver; cancellation is checked before and after physics and failures cannot be saved through host admission",
+    "Physical contact events use stable IDs and the existing bounded event journal; event overflow rejects the Tick rather than truncating events",
+    "Explicit admitted checkpoint export rejects attached physics until a complete solver persistence format exists; diagnostic component checkpoints cannot restore as a plain world because the execution revision differs",
+    "Plain-world execution and persistence remain compatible"
+  ],
+  "command": "cargo test --locked -p ai-game-script-host --lib physics_tick",
+  "notCovered": ["public manifest selection", "guest motion commands and queries", "solver disk persistence", "dynamic body lifecycle", "window journey", "performance qualification"],
+  "qualification": "NOT_RUN"
+}

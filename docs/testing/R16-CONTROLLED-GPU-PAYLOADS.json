@@ -1,0 +1,8 @@
+{
+  "identity": "r16-controlled-gpu-payloads/1",
+  "purpose": "Extend the existing DxgKrnl cardinality check to every selected DxgKrnl and DXGI event,using actual installed templates. Do not claim all-provider payload coverage from the original DxgKrnl-only loop.",
+  "input": "A completed version2 controlled decoder audit with complete-selected-event-counts PASS,and its exact rawXML/metadata artifact hashes. Original host and earlier decoder failures stay retained.",
+  "cases": ["complete-decoder-and-raw-bindings", "all-selected-provider-payload-cardinalities", "scalar-array-and-zero-count-rejection-boundaries"],
+  "checks": "Every actual field name and scalar/array cardinality agrees with its installed EventID/version template. Variable count fields must be unique scalars and nonnegative. Scalar duplicates,missing required fields,unknown fields,array-length mismatch and duplicate zero-array placeholders reject. Preserve every vector value. Explicit single empty zero-array placeholder and absent zero-array fields are allowed as actual OS representations.",
+  "limits": "Cardinality and metadata identity only,not arbitrary inType value validation,ETW session loss attestation,continuous PID birth/role,frame association or GPU execution timing. Modeled negative vectors are parser boundaries,not OS/GPU tests. No replay,capture,runtime changes,installation or formal R16 qualification."
+}

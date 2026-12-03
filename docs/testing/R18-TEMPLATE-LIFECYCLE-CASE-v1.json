@@ -1,0 +1,63 @@
+{
+  "identity": "r18-template-lifecycle-case/1",
+  "plan": {
+    "path": "D:\\game-creator\\docs\\design\\ENGINE-FUNCTIONAL-PLAN.json",
+    "sha256": "e0c5b07fae2c5dbe08a896b5996303077847919bf235e5fc299e107152cac8bd"
+  },
+  "proofs": {
+    "integration": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-integration-case-closure\\run-zn5bszxm\\result.json",
+      "sha256": "9cbb1a9c74a6488de4c843cbffa2f63b8affed8e71869d126bdcd37f3d06c55d"
+    },
+    "journeys": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\three-journeys-bm6i2xtx\\record.json",
+      "sha256": "094e1e7c9b5aa6b7f60dd3d53400b02bdef12f58cbeb86ef945d233164b2d342"
+    },
+    "mcp": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-mcp-authoring-recovery\\verified-cDW5Ob\\record.json",
+      "sha256": "b41ffd01942ca5e57fa29a6cd816705251bae7e440a33d1501e2229a3cbb559f"
+    }
+  },
+  "admission": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-current-combined-admission\\run-n86bao\\admission-observations.json",
+    "sha256": "82fa400989d4a69ebfbd6dd05431a936c484c2831be2dc0fdd1ab0667881726a"
+  },
+  "templateManifests": {
+    "2d": "game-project/6",
+    "3d": "game-project/7",
+    "mixed": "game-project/8"
+  },
+  "knowledgeFiles": {
+    "2d": 25,
+    "3d": 36,
+    "mixed": 36
+  },
+  "minimumLinks": {
+    "2d": 23,
+    "3d": 30,
+    "mixed": 30
+  },
+  "installedSdk": {
+    "path": "sdk/game-sdk/game-sdk.d.ts",
+    "sha256": "d63bfd63dab62207d9c39ceedcc98c047ba3b24d23dfe11a462876e9de3d3c9a"
+  },
+  "localRuleRaw": [
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-mcp-authoring-recovery\\run-3PF91S\\2d-addressed-inverse-conflict-observations.json",
+      "sha256": "a5be5229972345e5e0d0c88ccbfd46d81239dfc804bf0caa95d8bfb76986bdf6"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-mcp-authoring-recovery\\run-3PF91S\\3d-addressed-inverse-conflict-observations.json",
+      "sha256": "638cfa7f9632a8c978ce0cee4537c0bf99456ba40ffcc5cafb5fff0cb0b157b7"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-mcp-authoring-recovery\\run-3PF91S\\mixed-addressed-inverse-conflict-observations.json",
+      "sha256": "b63211f661cc62d869fcf54cb9f828366d30402be658b3f0c1e3b5f0444822bd"
+    }
+  ],
+  "localRuleSha256": "c11e87806686ed35362ccdff3bcc32c6505596c8f0b476b5ab19070fc15fd3e2",
+  "reopenRaw": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\run-N8MdEF\\observations.json",
+    "sha256": "0757b362848bd18b79af76f84e78c85bf84dc22b3962a0a658bca7cf6398e233"
+  }
+}

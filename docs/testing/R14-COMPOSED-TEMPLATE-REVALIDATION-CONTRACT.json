@@ -1,0 +1,10 @@
+{
+  "identity": "r14-composed-template-resource-revalidation/1",
+  "failure": "artifacts/engine-functional/R14/P80-01/run-5cFEx6/result.json",
+  "original": "D:\\game-creator\\artifacts\\engine-functional\\r14-composed-template-revalidation\\run-Ua6gpf\\original-check-p80-integration.ts",
+  "sha256": "b877e07647ded9dd15e59f8f6b6b248dbe4500f8ee4accdb2ca57906cb590c90",
+  "cause": "Base author-scene skill links SDK-owned render-animation reference. Project initialization composes base and SDK resources correctly; observer assumed every linked resource belongs to the skill source layer.",
+  "repair": "Resolve each installed linked reference against composed template precedence sdk/base/3d/2d, matching existing R15 integration observer. Preserve original installed skill and reference byte hash equality, local rules, SDK, motion resource assertions, four case identities and all workload/budgets.",
+  "status": "FROZEN_BEFORE_OBSERVER_REPAIR",
+  "qualification": "NOT_RUN"
+}

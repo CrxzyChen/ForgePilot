@@ -1,0 +1,275 @@
+{
+  "version": "native-animation-controller-components/1",
+  "components": [
+    {
+      "type": "animation:event-cursor",
+      "label": "animation:event-cursor",
+      "fields": [
+        {
+          "name": "version",
+          "type": "string",
+          "default": "native-animation-event-cursor/1"
+        },
+        {
+          "name": "resourceHash",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "instanceId",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "clipId",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "epoch",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "absoluteTick",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "simulationTick",
+          "type": "number",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "animation:controller",
+      "label": "animation:controller",
+      "fields": [
+        {
+          "name": "version",
+          "type": "string",
+          "default": "native-animation-motion-controller/1"
+        },
+        {
+          "name": "definitionHash",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "instanceId",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "stateId",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tick",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "timeAnchorTick",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "timeAnchorPosition",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "timePosition",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "speedNumerator",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "speedDenominator",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "playing",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "clipAnchorPosition",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "transitionId",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "transitionFrom",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "transitionTo",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "transitionStartPosition",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "transitionDurationTicks",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "transitionFromClipAnchorPosition",
+          "type": "number",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "animation:root-state",
+      "label": "animation:root-state",
+      "fields": [
+        {
+          "name": "version",
+          "type": "string",
+          "default": "native-animation-root-state/1"
+        },
+        {
+          "name": "sourceHash",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "instanceId",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "bodyId",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tick",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "deltaX",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "deltaZ",
+          "type": "number",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "animation:action-state",
+      "label": "animation:action-state",
+      "fields": [
+        {
+          "name": "version",
+          "type": "string",
+          "default": "native-animation-action-state/1"
+        },
+        {
+          "name": "sourceHash",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "instanceId",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tick",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "clipId",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "anchorPosition",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "looping",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "animation:deformation-parameters",
+      "label": "animation:deformation-parameters",
+      "fields": [
+        {
+          "name": "targetX",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "targetY",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "targetZ",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "poleX",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "poleY",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "poleZ",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "weight",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "morphA",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "morphB",
+          "type": "number",
+          "default": 0
+        }
+      ]
+    }
+  ]
+}

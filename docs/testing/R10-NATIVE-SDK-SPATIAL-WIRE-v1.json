@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "command": "node scripts/check-r10-native-sdk-spatial-wire.mjs",
+  "expectations": [
+    "Optional observe_sdk_spatial defaults false independently of observe_sdk_access; omitted observation emits no spatial DTO",
+    "Three repetitions across direct/worker, observation on/off and success/failure fixtures; each reached Tick enters querySpatialSnapshot three times, including one rejected request",
+    "Eight successful Ticks report 24 entries; failure at Tick 1 reports 6 despite rollback; restoration resets count and next attempted Tick reports 3",
+    "Actual JSON-lines identical request retry returns identical spatial counters; corrupt selected counter is rejected by the real NativeProjectSession decoder",
+    "Exact version/key/type/nonnegative safe integer and overflow-consistency validation; source, fixture and executable hashes remain stable"
+  ],
+  "scope": "Native process, direct/Worker transport and strict DTO validation; not public Studio/MCP capability or performance qualification",
+  "qualification": "NOT_RUN"
+}

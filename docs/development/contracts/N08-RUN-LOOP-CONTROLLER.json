@@ -1,0 +1,78 @@
+{
+  "identity": "n08-run-loop-controller/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-20T19:48:38.710199+00:00",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\native-runtime\\run_loop.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-controller-before-_fnhpket\\crates\\engine-runtime\\src\\bin\\native-runtime\\run_loop.rs",
+      "sha256": "747a932c901e8acef79957fbe8653bf287f61e212e18294473f09704bac23d9b"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-project-session.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-controller-before-_fnhpket\\studio\\runtime-host\\native-project-session.ts",
+      "sha256": "ce4bb04e2aa5fae59d29b015285918386e0a0672debf2abb4d43fad6effbcc01"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-session-host.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-controller-before-_fnhpket\\studio\\runtime-host\\native-session-host.ts",
+      "sha256": "427bb3623e6725d26ad0700e7d553950c9c96f1c5ab6acfb5756cc338f15e70f"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\adapters\\native-run-loop-session-client.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-controller-before-_fnhpket\\studio\\runtime-host\\adapters\\native-run-loop-session-client.ts",
+      "sha256": "7b7d01821f1b8742b48ebb3edf36cd6bc289f40097fc2aa734a236f370015e22"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-session-worker.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-controller-before-_fnhpket\\studio\\workspace\\runtime-session-worker.ts",
+      "sha256": "f2cadbd8d9da86f7c440db263d1fb0c8517887f6e2e818b693b59d496004e72d"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-controller-before-_fnhpket\\studio\\workspace\\runtime-control-service.ts",
+      "sha256": "0f4ab7041be833c9d6db3d6a3c9168d1427f97c2ddd313dda058883d3546f899"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-owner-worker.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-controller-before-_fnhpket\\studio\\workspace\\runtime-owner-worker.ts",
+      "sha256": "e7dd821f3a05eefe6123f8fb2d6c1328a64ff3847b78f43036e185226d0c5225"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-owner-host.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-controller-before-_fnhpket\\studio\\workspace\\runtime-owner-host.ts",
+      "sha256": "efc2fa49c828be7d71f4c279660a1b513fd55627714eccf910af97b875f25850"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-studio-input-audit.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-controller-before-_fnhpket\\studio\\runtime-host\\native-studio-input-audit.ts",
+      "sha256": "a40bdc081405fef65f91faa3175b56c2b63984378d0861f5a944356c78826560"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-input-recording.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-controller-before-_fnhpket\\studio\\runtime-host\\native-input-recording.ts",
+      "sha256": "48f103e6d6569c67f85fa2d1c46f415203541b1771361cc749c2ccedd1201cef"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-studio-input-policy.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-controller-before-_fnhpket\\studio\\runtime-host\\native-studio-input-policy.ts",
+      "sha256": "ee0deaf3bd21f05e90af4892ca40bbdef2c456e254717b5e1fc21a4c1e071c38"
+    },
+    {
+      "source": "D:\\game-creator\\docs\\development\\ENGINE-PLAN.json",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-controller-before-_fnhpket\\docs\\development\\ENGINE-PLAN.json",
+      "sha256": "56480f5783098941365dc970721715a70850cb190e69541678310f853b800b45"
+    }
+  ],
+  "scope": "Integrate the verified autonomous stream into existing NativeStudioRuntime and runtime-owner Worker; retain input/replay/persistence/lifecycle semantics before ordinary adoption.",
+  "invariants": [
+    "Ordinary inputs retain declared semantic values, capacity256/perTick256/future64. Explicit requested targetTick is native-validated; implicit targets are assigned by native admission, never guessed from a lagging parent snapshot. Pending inputs remain ordered per targetTick and never coalesce.",
+    "Input audit and recording use real accepted/applied native Tick and source values. Unknown outcomes remain unconfirmed; failed guest suffix is not reported committed. Physical releases retain a bounded independent reserve and fail closed if protection cannot be maintained.",
+    "Existing public sync callers retain their explicit synchronous mode. Autonomous mode has an explicit trusted selection and asynchronous input/lifecycle path, without a fallback when native support fails.",
+    "Reuse existing publication, UI/audio, cost observation, save dispatch, restore and scene validation. Normal continuous native Tick does not await editor/control/receipt work beyond bounded delivery backpressure.",
+    "Persistence pauses at an admitted native boundary. Host I/O remains outside deterministic simulation. Cancel native future input ownership explicitly before cold operations; on same-world save/missing/failed-I/O outcome re-admit identical semantic inputs at their original targetTicks, reporting old/new token mapping; on world replacement cancel old inputs and synchronize current physical state explicitly.",
+    "Pause/stop/scene replacement join pending inputs and drain commit stream before closing ledger or clearing audit state. No extra committed frame is discarded and no stale session/generation updates a replacement owner.",
+    "Keep current nonflickering presentation configuration. Adopt ordinary entry only after real lifecycle,4200draw,120input verification. Do not claim Player/long-run/device qualification from private tests."
+  ],
+  "qualification": "NOT_RUN"
+}

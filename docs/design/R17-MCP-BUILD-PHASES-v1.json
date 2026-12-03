@@ -1,0 +1,13 @@
+{
+  "identity": "r17-mcp-build-phases/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": ["P88-02-C4", "P89-02-C2"],
+  "tools": ["build.windows", "build.read_report"],
+  "selection": "Optional costObservation exactly workspace-command-cost/2, with explicit development or release profile and no unknown fields. Reject malformed or unknown selected observation before dispatch. No selector preserves existing default input behavior and does not create an observer.",
+  "delivery": "Request-local WorkspaceCommandCostObserver.run wraps actual callTool execution. Successful or failed replies retain their original business structuredContent and text projection. Add only response result._meta['ai-game/build-cost'] with the detached completed snapshot. Never persist timings inside a build report/manifest or relabel a read_report observation as the original build. Observation includes dispatch/common checks/build/completion link until settlement, not process launch/module import, JSON serialization, output queue or client reception.",
+  "bounds": "Preserve original256KiB build report,128 phase records,64KiB snapshot and existing complete MCP envelope budgets including LF. Metadata consumes the original envelope; overflow remains a bounded MCP_RESPONSE_ENVELOPE_LIMIT with MAY_HAVE_COMPLETED/RECONCILE_FIRST rather than silently dropping observations or increasing the budget. Errors preserve original code/message/details before existing error DTO admission.",
+  "validation": "Record source tools/list failure baseline before implementation. Verify real source and private ordinary Rust/Electron packaged MCP tools/list expose exact selection, three original source/5 presets build development/release via default and observed calls, report/file/archive hashes and source parity, observed read of ordinary report, invalid selection rejects without source/output/report mutation, malformed config preserves original failure details with failed phase metadata, and normal requests after observed failures have no leaked metadata. Preserve original MCP report boundary cases. Verify collector/parser metadata bounds, default behavior, error propagation and concurrent request isolation using unit and existing collector checks.",
+  "limits": "Cross-process metadata delivery and functional parity only, not a new public SDK, new build capability, installation/publication, cold latency qualification, observer overhead qualification, pure CPU/I/O cost or module/queue attribution. Private application builds are test delivery fixtures; active client stays unchanged. Existing failures, budgets and formal33/48 remain.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

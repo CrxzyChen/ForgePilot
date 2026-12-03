@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "buses", "voices"],
+  "properties": {
+    "version": {
+      "const": "native-audio-bindings/1"
+    },
+    "buses": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 256,
+        "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+      }
+    },
+    "voices": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "key"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 256,
+            "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+          },
+          "key": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["object", "component"],
+            "properties": {
+              "object": {
+                "type": "string",
+                "maxLength": 256,
+                "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+              },
+              "component": {
+                "type": "string",
+                "maxLength": 256,
+                "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

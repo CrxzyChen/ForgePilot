@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { build } from 'esbuild';
+import { runtimeReportView, RUNTIME_TRACE_VIEW_PROPERTIES } from '../../studio/workspace/runtime-report-view.ts';
+import { parseMcpRuntimeTraceRequest } from '../../studio/server/mcp-runtime-trace.ts';
+import { runEngineGate } from './evidence.ts';
+const limit=1048576;
+const report=()=>({status:'paused',tick:1,sessionId:'session:combined',generation:1,renderSnapshot:{text:'x'.repeat(2*limit)},observation:{tick:1,failed:false,components:[{key:{object:'fixture:ui',component:'fixture:ui-state'},component:{value:{text:'Combined'}}}]}});
+const view=(r:unknown,q:Record<string,unknown>={})=>runtimeReportView(r,{section:'observation',...q}) as {view:string;traceId:string;observation:ReturnType<typeof report>['observation']};
+const bytes=(v:unknown)=>Buffer.byteLength(JSON.stringify(v));
+const cases=[
+ {id:'large-render-payload-small-selected-observation',run(){const r=report(),before=JSON.stringify(r),v=view(r);assert.equal(v.view,'observation');assert.deepEqual(v.observation,r.observation);assert(!('renderSnapshot'in v));assert(bytes(v)<limit);v.observation.components[0]!.component.value.text='changed';assert.equal(JSON.stringify(r),before);return{detached:true,unrelatedRenderBytes:2*limit};}},
+ {id:'exact-and-over-complete-response-boundary',run(){const r=report();r.renderSnapshot.text='';r.observation.components[0]!.component.value.text='';const overhead=bytes(view(r));r.observation.components[0]!.component.value.text='x'.repeat(limit-overhead);assert.equal(bytes(view(r)),limit);r.observation.components[0]!.component.value.text+='x';assert.throws(()=>view(r),{code:'RUNTIME_TRACE_RESPONSE_LIMIT'});return{limit,identityIncluded:true};}},
+ {id:'stale-missing-null-and-filter-rejections',run(){const r=report(),v=view(r);assert.equal(view(r,{expectedTraceId:v.traceId}).traceId,v.traceId);assert.throws(()=>view({...r,tick:2},{expectedTraceId:v.traceId}),{code:'RUNTIME_TRACE_CHANGED'});assert.throws(()=>view({status:'stopped',tick:0}),{code:'RUNTIME_TRACE_OBSERVATION_UNAVAILABLE'});assert.equal(view({...r,status:'failed',observation:null}).observation,null);for(const q of[{offset:0},{limit:1},{tick:1},{objectId:'fixture:ui'}])assert.throws(()=>view(r,q),{code:'RUNTIME_TRACE_QUERY_INVALID'});return{rejectedFilters:4,staleRejected:true,missingDistinctFromNull:true};}},
+ {id:'discovery-selection-and-existing-view-semantics',run(){assert(RUNTIME_TRACE_VIEW_PROPERTIES.section.enum.includes('observation'));const r=report();const selection={components:[r.observation.components[0]!.key],section:'observation'};assert.deepEqual(parseMcpRuntimeTraceRequest(selection),{input:{components:selection.components},query:{section:'observation'}});assert.equal((runtimeReportView(r) as {view:string}).view,'summary');assert(!('observation'in (runtimeReportView(r,{section:'summary'}) as object)));assert.throws(()=>runtimeReportView(r,{section:'all'}),{code:'RUNTIME_TRACE_RESPONSE_LIMIT'});return{sharedDiscovery:true,autoSummaryPreserved:true,allBudgetPreserved:true};}}
+];
+const deps=await build({entryPoints:[process.argv[1]!],bundle:true,platform:'node',format:'esm',packages:'external',write:false,metafile:true,logLevel:'silent'});
+await runEngineGate('R18','r18-engine-qualification/1','native-observation-view','BOUNDED_TRACE_PROJECTION_NOT_LIVE_HOST_OR_QUALIFICATION',cases,[process.argv[1]!,'docs/design/R18-MCP-NATIVE-OBSERVATION-VIEW-v1.json',...Object.keys(deps.metafile!.inputs)]);

@@ -1,0 +1,18 @@
+{
+  "version": "r10-native-ui-paint-cache/1",
+  "scope": "Retained per-node Player paint data; no change to GPU transport or authoritative UI state",
+  "assertions": [
+    "Changing only menu:title text generates paint for exactly one node after the initial frame",
+    "Equal state and idle frames generate no additional node paint",
+    "Resizing, clipping, visibility, enabled state and focus invalidate affected paint inputs",
+    "Retained output remains byte-equivalent to uncached full node generation",
+    "Document lifetime bounds cache keys; the existing 262144 primitive output limit remains enforced",
+    "Ordinary dynamic Player window generates at most six node paints: four initial visible nodes plus two title changes"
+  ],
+  "qualification": "NOT_RUN",
+  "notCovered": [
+    "GPU buffer delta uploads",
+    "removal of flat draw-list assembly",
+    "CPU timing or full performance qualification"
+  ]
+}

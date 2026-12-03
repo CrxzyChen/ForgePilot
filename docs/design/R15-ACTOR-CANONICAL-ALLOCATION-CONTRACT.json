@@ -1,0 +1,40 @@
+{
+  "identity": "r15-actor-canonical-allocation/1",
+  "parent": "r15-render-animation/1",
+  "status": "FROZEN_BEFORE_CONSTRUCTION",
+  "source": "studio/presentation/selected-animation-actors.ts",
+  "before": "artifacts/engine-functional/r15-actor-canonical-before/v1/selected-animation-actors.ts",
+  "beforeSha256": "37d1f210c5cbd7d4e45ef445ce3bac4316e4a32c58496810ed6fd86bd9c44edb",
+  "failure": {
+    "receipt": "artifacts/engine-functional/R15/studio-frame-after/run-GyU9b5/result.json",
+    "sha256": "f51c9136ed6c2a25e63bf2e370a5798be34882d9afd4796f4c358e4848b0bf2e",
+    "p95Ms": [
+      10.200000047683716,
+      22.09999990463257,
+      10.099999904632568
+    ],
+    "budgetMs": 16.7
+  },
+  "diagnostic": {
+    "receipt": "artifacts/engine-functional/r15-current-studio-cpu-diagnostic/run-L8Uhpr/result.json",
+    "sha256": "13d9366aee7ff9424138a3bf4cd88ed772645faa890fc8c8f38e49d5dd506a7f",
+    "qualification": "NOT_RUN",
+    "finding": "Three 240-tick CPU-profiler observations did not reproduce the failed22.1ms repetition. Sorted canonical control/revision serialization is a sampled recurring allocation hotspot; this repair does not establish the cause of that failed repetition."
+  },
+  "scope": "Replace only Object.fromEntries(Object.keys(v).sort().map(key => [key,v[key]])) in the existing JSON.stringify replacer with sorted-key iteration into a fresh null-prototype object. Preserve full parsing, canonical field coverage, sorted key/value reads, JSON.stringify formatting, per-part validation, actor grouping, revision strings, error order and output identity.",
+  "ownership": "No cache or retained scratch. Each replacer invocation owns its fresh temporary object; no input object or prototype modified. Null prototype safely retains own __proto__ keys without setters.",
+  "forbidden": [
+    "No schema/fixture/budget/sample changes",
+    "No reused validation or skipped source fields",
+    "No claiming diagnostic timing qualifies acceptance",
+    "No discard or retag of failed measurement"
+  ],
+  "acceptance": [
+    "Compare exact original function outputs and exceptions on full640-drawable fresh source ticks and adversarial source/control/part/camera variants",
+    "Deterministic count of eliminated pair-array/fromEntries operations; no RSS inference",
+    "Original selected cadence math and selected full cadence/render parity assertions",
+    "Targeted lint/typecheck and real TS/Cargo dependency guard",
+    "Original120warm600frames x3 numeric qualification plus all affected current formal/closing evidence"
+  ],
+  "qualification": "NOT_RUN"
+}

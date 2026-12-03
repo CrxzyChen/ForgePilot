@@ -1,0 +1,12 @@
+{
+  "version": "r10-physics-save-invalidated-hints/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "fixture": "2D/3D live dynamic contact pair; invalidate graph-valid flag or change either graph epoch, then erase graph membership and clear only the dynamic hint bit",
+  "expectations": [
+    "Nonzero hint counts remain exact for cached qualifying manifolds even when graph epochs are stale",
+    "For live collider parents, a nonzero count requires dynamic bit to match actual awake dynamic parent state",
+    "Zero count remains admissible in invalidated empty graph: backend requalifies on next active contact update",
+    "Benign invalidated graph and zero-count states continue 32 ticks with the same public body state/events as the unmodified internal checkpoint"
+  ],
+  "boundary": "Primitive hints only; not a complete proof of arbitrary external state, cache historical authenticity, or host disk persistence. No public untrusted restore is opened."
+}

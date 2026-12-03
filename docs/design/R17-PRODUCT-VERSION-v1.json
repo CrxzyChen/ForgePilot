@@ -1,0 +1,16 @@
+{
+  "identity": "r17-product-version/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases": ["P88-02-C1", "P89-01-C1"],
+  "scope": "Use the workspace product package version embedded in the built Studio main module for AppInfo.version, ProjectManager engineVersion and StudioGameBuildService engineVersion. Electron runtime version remains separate in AppInfo.electron. No project/package migration or rewriting historical build reports.",
+  "baseline": "The current full Workbench evidence reports engineVersion 44.1.1 while package.json version is 0.4.0-preview.1. Confirm through a new actor before production changes. The ordinary studio:desktop script also launches a JS file directly; packaged directory metadata currently masks this mismatch.",
+  "checks": [
+    "Launch the real prepared App/main/preload in two isolated modes: file entry and directory entry with matching product package metadata. Directory launch is not an installed release and must not be reported as packaged-runtime acceptance.",
+    "For each mode obtain actual AppInfo; create all three supported empty presets using production directory-choice/create IPC, inspect saved project manifests, and build each through production build IPC. All seven version fields per mode must match the product package version; preserve separate actual Electron runtime identity.",
+    "Directory chooser is a test-only native-dialog adapter returning only the owned test parent. Real approval bookkeeping and create/build IPC remain intact. No native dialog UI or permission acceptance claim. Assert the isolated application contains no Codex sidecar so creation cannot start AI or create a conversation.",
+    "Record both baseline modes, actual mismatch fields, source/bundle/binary identities, process exit, generated metadata and build outputs. Reuse the passing 72-operation journey for its historical scope; do not rerun it for this metadata-only fix.",
+    "Targeted main-module type/lint and real dependency guard; inspect packaging source version wiring without installing or publishing. Preserve all original cases and formal progress."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

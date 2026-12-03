@@ -12,18 +12,12 @@ import { mock } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
 
 import { CoalescedUpdate } from '../studio/electron/coalesced-update.ts';
-import {
-  externalProjectChange,
-  reviewRecordChange,
-} from '../studio/electron/project-watch-filter.ts';
+import { externalProjectChange, reviewRecordChange } from '../studio/electron/project-watch-filter.ts';
 
-import {
-  deriveStudioPlanFromText,
-  StudioAgentMessageStream,
-  CodexProcessManager,
-} from '../studio/electron/codex-process-manager.ts';
+import { deriveStudioPlanFromText, StudioAgentMessageStream, CodexProcessManager } from '../studio/electron/codex-process-manager.ts';
 import { CodexAppServerClient } from '../studio/server/codex-app-server-client.ts';
 import { CompletionRunService } from '../studio/workspace/completion-run-service.ts';
+import { readMcpBoundThread } from '../studio/workspace/mcp-thread-binding.ts';
 import { copilotPlanPresentation } from '../studio/electron/renderer/copilot-plan-presentation.ts';
 import type { CodexStudioState } from '../studio/electron/codex-process-manager.ts';
 
@@ -376,6 +370,16 @@ try {
     timeUsedSeconds: 0,
   };
   let startedConfig: Record<string, unknown> | undefined;
+  let createdThreadId = input.threadId;
+  let duringGoalPreparation: (() => void) | undefined;
+  let goalPreparationBarrier: Promise<void> | undefined;
+  let submittedTurn: Record<string, unknown> | undefined;
+  let submittedTurnCount = 0;
+  let turnResponseBarrier: Promise<void> | undefined;
+  let modelReadBarrier: Promise<void> | undefined;
+  let modelPageRequests = 0;
+  let modelReadFailure = false;
+  const goalSetTargets: string[] = [];
   const historyRequests: Record<string, unknown>[] = [];
   let rejectOlderPage = false;
   const historyTurn = (id: string, startedAt: number, text: string) => ({
@@ -430,32 +434,71 @@ try {
       }
       if (method === 'account/read')
         return { account: { type: 'apiKey' }, requiresOpenaiAuth: false };
+      if (method === 'model/list') {
+        modelPageRequests++;
+        await modelReadBarrier;
+        if (modelReadFailure)
+          throw new Error('fixture model directory unavailable');
+        const model = params?.cursor ? 'fixture:low' : 'fixture:high';
+        const effort = params?.cursor ? 'low' : 'high';
+        return {
+          data: [
+            {
+              id: model,
+              model,
+              displayName: model,
+              description: 'Model configuration protocol fixture',
+              hidden: false,
+              isDefault: !params?.cursor,
+              defaultReasoningEffort: effort,
+              supportedReasoningEfforts: [
+                { reasoningEffort: effort, description: 'fixture' },
+              ],
+            },
+          ],
+          nextCursor: params?.cursor ? null : 'second-model-page',
+        };
+      }
       if (
-        method === 'model/list' ||
         method === 'thread/list' ||
         method === 'skills/list' ||
         method === 'mcpServerStatus/list'
       )
         return { data: [] };
+      if (method === 'thread/goal/set') {
+        goalSetTargets.push(String(params?.threadId));
+        duringGoalPreparation?.();
+        duringGoalPreparation = undefined;
+        await goalPreparationBarrier;
+      }
       if (method === 'thread/goal/get' || method === 'thread/goal/set')
         return { goal };
-      if (method === 'thread/start' || method === 'thread/read')
-        return { thread };
+      if (method === 'thread/start')
+        return {
+          thread: { ...thread, id: createdThreadId },
+          model: params?.model ?? 'fixture:high',
+          modelProvider: 'openai',
+          reasoningEffort: params?.model === 'fixture:low' ? 'low' : 'high',
+        };
+      if (method === 'thread/read') return { thread };
       if (method === 'turn/start') {
+        submittedTurn = params;
+        const turnId = `turn-request-${++submittedTurnCount}`;
         this.events.emit('notification', {
           method: 'turn/started',
-          params: { threadId: input.threadId, turn: { id: 'turn-first' } },
+          params: { threadId: input.threadId, turn: { id: turnId } },
         });
         this.events.emit('notification', {
           method: 'item/agentMessage/delta',
           params: {
             threadId: input.threadId,
-            turnId: 'turn-first',
+            turnId,
             itemId: 'early',
             delta: 'Early message',
           },
         });
-        return { turn: { id: 'turn-first' } };
+        await turnResponseBarrier;
+        return { turn: { id: turnId } };
       }
       return {};
     },
@@ -474,6 +517,22 @@ try {
   try {
     const ready = await manager.start(temporary);
     assert.equal(ready.status, 'ready', ready.error ?? '');
+    assert.equal(ready.models.length, 2);
+    assert.throws(() => manager.setModel('fixture:low'), /Goal 正在执行/);
+    clients[0].events.emit('notification', {
+      method: 'thread/goal/updated',
+      params: { threadId: input.threadId, goal: { ...goal, status: 'paused' } },
+    });
+    assert.equal(manager.setModel('fixture:low').reasoningEffort, 'low');
+    manager.setDefaultReasoningEffort('high');
+    assert.equal(manager.getState().model, 'fixture:low');
+    assert.equal(
+      manager.getState().reasoningEffort,
+      'low',
+      'global defaults do not change this conversation',
+    );
+    assert.throws(() => manager.setReasoningEffort('high'), /不支持/);
+    assert.equal(manager.setModel('fixture:high').reasoningEffort, 'high');
     assert.equal(
       historyRequests.length,
       1,
@@ -591,7 +650,25 @@ try {
       params: { threadId: input.threadId, requestId: 'cleared-form' },
     });
     assert.equal(manager.getState().pendingApprovals.length, 0);
+    clients[0].events.emit('notification', {
+      method: 'thread/goal/updated',
+      params: { threadId: input.threadId, goal: { ...goal, status: 'paused' } },
+    });
+    assert.equal(manager.getState().goal?.status, 'paused');
+    let duplicateSubmission: Promise<void> | undefined;
+    duringGoalPreparation = () => {
+      assert.throws(() => manager.setModel('fixture:low'), /Goal/);
+      duplicateSubmission = assert.rejects(
+        manager.startTurn('ask', 'duplicate'),
+        /正在执行/,
+      );
+    };
     await manager.startTurn('goal', input.objective);
+    await duplicateSubmission;
+    assert.equal(submittedTurn?.model, 'fixture:high');
+    assert.equal(submittedTurn?.effort, 'high');
+    assert.equal(manager.getState().model, 'fixture:high');
+    assert.equal(manager.getState().reasoningEffort, 'high');
     assert.equal(
       manager.getState().activeTurn?.text,
       'Early message',
@@ -604,7 +681,41 @@ try {
         params: { threadId: input.threadId, ...params },
       });
     };
+    const originalSelection = manager.getState().activeTurn!.requestSelection;
+    assert.deepEqual(originalSelection, {
+      model: 'fixture:high',
+      effort: 'high',
+      catalogRevision: manager.getState().modelCatalog!.revision,
+    });
+    notify('turn/completed', {
+      turn: { id: manager.getState().activeTurn!.id, status: 'completed' },
+    });
+    notify('thread/goal/updated', { goal: { ...goal, status: 'paused' } });
+    manager.setModel('fixture:low');
+    await manager.refreshModels();
+    assert(
+      manager.getState().modelCatalog!.revision >
+        originalSelection!.catalogRevision,
+    );
+    await manager.retryTurn();
+    assert.equal(submittedTurn?.model, 'fixture:high');
+    assert.equal(submittedTurn?.effort, 'high');
+    assert.deepEqual(
+      manager.getState().activeTurn!.requestSelection,
+      originalSelection,
+    );
+    assert.equal(manager.getState().model, 'fixture:low');
+    notify('turn/completed', {
+      turn: { id: manager.getState().activeTurn!.id, status: 'completed' },
+    });
+    await manager.startTurn(
+      'ask',
+      'Use the explicitly selected next configuration',
+    );
+    assert.equal(submittedTurn?.model, 'fixture:low');
+    assert.equal(submittedTurn?.effort, 'low');
     notify('turn/started', { turn: { id: 'turn-auto-goal' } });
+    assert.equal(manager.getState().activeTurn!.requestSelection, null);
     notify('item/started', {
       turnId: 'turn-auto-goal',
       item: {
@@ -735,6 +846,118 @@ try {
       'completion refresh preserves loaded older pages without duplicate items',
     );
     assert.equal(historyRequests.at(-1)?.cursor, undefined);
+    notify('turn/started', { turn: { id: 'turn-stopping-target' } });
+    let releaseInterrupt!: () => void;
+    const interruption = new Promise<void>((resolve) => {
+      releaseInterrupt = resolve;
+    });
+    const interruptedTargets: string[] = [];
+    mock.method(
+      CodexAppServerClient.prototype,
+      'interruptTurn',
+      async (threadId: string, turnId: string) => {
+        interruptedTargets.push(`${threadId}/${turnId}`);
+        await interruption;
+      },
+    );
+    const stopping = manager.stopGoal();
+    createdThreadId = 'thread-new-during-stop';
+    await manager.createConversation();
+    assert(startedConfig);
+    const config = (
+      startedConfig.mcp_servers as Record<
+        string,
+        { env: Record<string, string> }
+      >
+    )['ai-game-engine'];
+    assert.equal(
+      readMcpBoundThread(temporary, config.env.AIGAME_STUDIO_THREAD_BINDING),
+      createdThreadId,
+    );
+    releaseInterrupt();
+    await stopping;
+    assert.deepEqual(interruptedTargets, [
+      `${input.threadId}/turn-stopping-target`,
+    ]);
+    assert.equal(
+      goalSetTargets.at(-1),
+      input.threadId,
+      'Stop pauses the original thread, not the newly selected one',
+    );
+    assert.equal(manager.getState().threadId, createdThreadId);
+    assert.equal(
+      manager.getState().goal,
+      null,
+      'Late original Goal response must not overwrite the new conversation',
+    );
+    assert.equal(manager.getState().modelCatalog?.status, 'fresh');
+    let releaseTurnResponse!: () => void;
+    turnResponseBarrier = new Promise<void>((resolve) => {
+      releaseTurnResponse = resolve;
+    });
+    const permissionBeforeResponse = manager.getState().permission;
+    const lateTurn = assert.rejects(
+      manager.startTurn('ask', 'delayed response'),
+      /权限已改变/,
+    );
+    const beforeLateResponse = manager.getState().activeTurn;
+    manager.setPermission(
+      permissionBeforeResponse === 'read-only' ? 'on-request' : 'read-only',
+    );
+    releaseTurnResponse();
+    await lateTurn;
+    assert.deepEqual(manager.getState().activeTurn, beforeLateResponse);
+    manager.setPermission(permissionBeforeResponse);
+    turnResponseBarrier = undefined;
+    const fetchedAt = manager.getState().modelCatalog?.fetchedAt;
+    const beforeCachedRefresh = modelPageRequests;
+    await manager.refreshModels('if-stale');
+    assert.equal(
+      modelPageRequests,
+      beforeCachedRefresh,
+      'fresh cache does not repeat model requests',
+    );
+    modelReadFailure = true;
+    await manager.refreshModels();
+    assert.equal(manager.getState().modelCatalog?.status, 'stale');
+    assert.equal(manager.getState().modelCatalog?.fetchedAt, fetchedAt);
+    assert.equal(manager.getState().models.length, 2);
+    modelReadFailure = false;
+    let releaseModels!: () => void;
+    modelReadBarrier = new Promise<void>((resolve) => {
+      releaseModels = resolve;
+    });
+    const beforeRequests = modelPageRequests;
+    const refreshing = manager.refreshModels();
+    const joined = manager.refreshModels();
+    assert.equal(
+      modelPageRequests - beforeRequests,
+      1,
+      'concurrent refresh is single-flight',
+    );
+    assert.equal(manager.getState().modelCatalog?.status, 'loading');
+    let releaseGoalPreparation!: () => void;
+    goalPreparationBarrier = new Promise<void>((resolve) => {
+      releaseGoalPreparation = resolve;
+    });
+    const turnsBeforeAccountChange = submittedTurnCount;
+    const staleSubmission = assert.rejects(
+      manager.startTurn('goal', 'must not submit after logout'),
+      /账号、项目、会话或权限已改变/,
+    );
+    const beforeEpoch = manager.getState().modelCatalog!.epoch;
+    await manager.logout();
+    releaseGoalPreparation();
+    await staleSubmission;
+    assert.equal(submittedTurnCount, turnsBeforeAccountChange);
+    assert.equal(manager.getState().goal, null);
+    assert(manager.getState().modelCatalog!.epoch > beforeEpoch);
+    assert.deepEqual(manager.getState().models, []);
+    releaseModels();
+    await Promise.all([refreshing, joined]);
+    assert.equal(manager.getState().modelCatalog?.status, 'unauthenticated');
+    assert.deepEqual(manager.getState().modelCatalog?.models, []);
+    assert.deepEqual(manager.getState().models, []);
   } finally {
     await manager.stop();
     mock.restoreAll();

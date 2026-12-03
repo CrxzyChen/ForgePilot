@@ -1,0 +1,15 @@
+{
+  "identity": "n08-shadow-finite-scan/1",
+  "status": "FROZEN_BEFORE_TRIAL",
+  "createdAt": "2026-10-20T12:10:30.011636+00:00",
+  "source": "D:\\game-creator\\studio\\electron\\renderer\\model-shadow-pass.ts",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\shadow-finite-before-jcealhcy\\model-shadow-pass.ts",
+  "sourceSha256": "690c09d74aed182c5ab9dd46b74eed7e3e2d5cacc55ca26ae8b0b780f658ea5f",
+  "basis": "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-0ewUVG\\capture-ngZqxz\\main-allocation-analysis.json",
+  "basisSha256": "3c3a8d79a6c4572b9ed1b9c64c3eb41e43c2a8bb2deac9e47886e1ab8402be46",
+  "hypothesis": "Current shadow caster matrix some calls account for38.8MB sampled cumulative allocation in197 callbacks. Replace only two caster matrix finite scans on ordinary16-lane Float32Array with indexed full-lane checks; all geometry, IDs, budgets,GL checks,state restoration,submission remain unchanged. This is distinct from rejected instance-buffer scan and does not retry it.",
+  "candidateScope": "Isolated artifact candidate only. Capture method once, preserve generic/subclass/custom/proxy dispatch; never skip a finite check or trust caller matrix identity.",
+  "acceptance": "Require differential finite-value/error/custom semantics and original14 realGPU branches plus actual before/after depth, all changes and full cleanup. In same Electron compare complete1152caster shadow pass,21alternating pairs of12frames, separately sampled cumulative allocation. Require >=10percent median complete-pass reduction and >=30percent allocation reduction before any ordinary candidate input/lifecycle trial. No adoption solely on microbenchmark.",
+  "qualification": "NOT_RUN",
+  "productionChanged": false
+}

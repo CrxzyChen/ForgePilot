@@ -1,0 +1,26 @@
+{
+  "identity": "r15-camera-source/1",
+  "parent": "r15-render-animation/1",
+  "frozen": true,
+  "initialStatus": "SELECTED_CAMERA_PROJECTION_FIELDS_NOT_ADMITTED_OR_CONSUMED",
+  "selection": {"manifest": "game-project/9", "rendering": "native-scene-render/1", "registry": "native-registry/4", "sdk": "game-sdk/2"},
+  "component": {
+    "type": "render:camera3d",
+    "label": "Camera 3D",
+    "fields": [
+      {"name":"fieldOfView","type":"number","default":60,"constraints":{"minimum":1,"maximum":179,"gpuFinite":true}},
+      {"name":"primary","type":"boolean","default":true},
+      {"name":"near","type":"number","default":0.1,"constraints":{"maximum":100,"positiveNormal":true}},
+      {"name":"far","type":"number","default":100,"constraints":{"maximum":1000,"positiveNormal":true}},
+      {"name":"clearColor","type":"color","default":"#08121f","constraints":{"opaqueColor":true}},
+      {"name":"projection","type":"string","default":"perspective","constraints":{"enum":["perspective","orthographic"]}},
+      {"name":"orthographicHeight","type":"number","default":30,"constraints":{"minimum":0.1,"maximum":100000,"positiveNormal":true}}
+    ]
+  },
+  "projection": "Exactly one enabled primary3D camera in selected3D or mixed source/committed presentation. Old unselected definitions retain their existing contract. New selected camera data must contain exactly the seven fields. Independently admit descriptors in Player; old content/DTO shapes are unchanged.",
+  "numeric": "near<far in both f64 and f32; all supplied fields validated even when dormant. Field constraints reject invalid scalar SDK writes before mutation. Relational or aggregate failure after a committed Tick/restore is terminal for selected host/Player, no world/solver rollback claim.",
+  "wire": "Use existing RuntimeCameraProjection: perspective emits verticalFovRadians and omits orthographicHeight; orthographic emits orthographicHeight and omits verticalFovRadians. Both emit near/far and full invertible affine worldMatrix. No schema or typed public protocol delta and no SDK method.",
+  "gpu": "RH world/view, +Y up and camera forward-Z. Symmetric orthographic bounds +/-height/2 vertically, +/-height*aspect/2 horizontally. StudioOpenGL z[-1,1], PlayerDirectX/wgpu z[0,1]; near and far map to their respective clip limits. Projection matrices and view-projection must remain finite; never clamp an invalid input into success. Perspective behavior and original uniform128-byte layout preserved.",
+  "cache": "Camera component or world-affine change updates only camera state/view uniform, reuses unchanged static drawable entries, buffers and image resources. No recurring full-world scan in input dispatch, no manual guest cache invalidation. Device generation rebuild explicit.",
+  "qualification": "New fresh SDK source, both-host payload/pixels, depth and invalid-source/SDK/Player/lifecycle proof required. Height30 is frozen full-fixture target; small diagnostic heights may verify projection correctness but cannot replace512/32/600frame qualification. P82 remains unaccepted until every parent case passes."
+}

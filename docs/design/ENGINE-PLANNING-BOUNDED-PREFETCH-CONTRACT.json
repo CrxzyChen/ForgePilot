@@ -1,0 +1,54 @@
+{
+  "identity": "engine-planning-bounded-prefetch/1",
+  "status": "FROZEN_BEFORE_CORRECTION",
+  "snapshots": [
+    {
+      "source": "scripts/check-engine-functional-planning.ts",
+      "path": "artifacts/engine-functional/planning-bounded-prefetch-before/v1/check-engine-functional-planning.ts",
+      "sha256": "f7f652eb7fd28385c79c53048bd0a67f168c32c6fe473e0e7645d6fc8cc367a2"
+    },
+    {
+      "source": "scripts/engine/checked-evidence-digests.ts",
+      "path": "artifacts/engine-functional/planning-bounded-prefetch-before/v1/checked-evidence-digests.ts",
+      "sha256": "4fad92b80faa17cce805d79f9c2642984249a26db8b52cbad54be165ecde5eaa"
+    },
+    {
+      "source": "scripts/engine/check-planning-evidence-digests.ts",
+      "path": "artifacts/engine-functional/planning-bounded-prefetch-before/v1/check-planning-evidence-digests.ts",
+      "sha256": "3002c049424fe60d6339a524415e3cd1c44325f851a70572c460ea4c043074bd"
+    }
+  ],
+  "failure": {
+    "path": "artifacts/engine-functional/R11/P71-02/run-GW5DdA/result.json",
+    "sha256": "438aebd2f6a196838a1a810d58c41aabbb82540c0f554178ce96076e123b871c"
+  },
+  "diagnostic": {
+    "path": "artifacts/engine-functional/planning-digest-current-diagnostic/run-MlOlaF/result.json",
+    "sha256": "65de76a427ebf3b388e265e419defff4b56f5bd8fb152150e5db03d66d05916c",
+    "error": "ETIMEDOUT",
+    "elapsedMs": 30027.640199999998,
+    "lastStage": "P83-02 historical raw artifacts",
+    "historicalClosingRawFiles": 15909,
+    "historicalClosingRawBytes": 9172236754,
+    "scope": "Measured diagnostic phase attribution and actual filesystem inventory; does not prove a concurrency speedup before measurement."
+  },
+  "scope": "Planning-only bounded concurrent byte hashing. Keep every original plan/task/case/raw-artifact/source/baseline assertion and all four negative mutation assertions, in their existing synchronous validate function. No product/schema/fixture/budget changes.",
+  "correction": {
+    "prefetch": "Before original validate, defensively collect the already selected passed-task receipt artifact/source paths, retaining baseline snapshot routing and pending-closing source exclusion. Prefetch digest values into this invocation-local owner; failures are retained and thrown only by the original ordered hash request. Malformed receipts still fail in original validate.",
+    "workers": 4,
+    "bufferBytesPerWorker": 1048576,
+    "maximumSimultaneousOpenFiles": 4,
+    "ownership": "Each worker owns one reusable1MiB buffer and one file handle at a time; handles close in finally. No file contents or hashes persist between invocations. Concurrent results are applied in original requested order.",
+    "completion": "Re-read and rehash every successfully observed unique file with the same bounded worker count before success. Same-size and restored-mtime edits and deletion reject. No timestamp-only cache or stored historical digest can substitute for current bytes.",
+    "compatibility": "Existing synchronous hash and verifyUnchanged APIs and their original tests remain. New asynchronous prefetch and completion methods are opt-in for the planner only.",
+    "deadline": "Original30000ms closing child timeout remains unchanged; diagnostics do not qualify a longer deadline."
+  },
+  "acceptance": [
+    "Original helper assertions/identities unchanged and all pass.",
+    "New real-file tests cover duplicate paths, exact SHA bytes, bounded parallelism and buffer ownership, missing/read-error deferral, mutation despite restored timestamps, deletion and independent invocations.",
+    "Mechanical comparison proves every original planner assert and all four negative mutations retained; only prefetch setup and async completion call added.",
+    "Current full pending-closing planner must finish within original30s with all selected byte hashes verified twice; then strict planning after all closing references updated.",
+    "Affected closing checkers bind the new helper source closure; current positive/negative cases and all frozen runtime/device budgets unchanged."
+  ],
+  "qualification": "NOT_RUN"
+}

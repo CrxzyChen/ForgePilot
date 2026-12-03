@@ -1,16 +1,14 @@
+import { assertGameSdkProject } from '../compiler/game-sdk-contract.ts';
+import { prepareNativeProjectDefinition } from '../compiler/native-project-loader.ts';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 import { readProjectManifest } from './project-schema.ts';
-import {
-  type DoctorCheck,
-  type DoctorDiagnostic,
-  type DoctorReport,
-  ProjectError,
-} from './project-types.ts';
+import { type DoctorCheck, type DoctorDiagnostic, type DoctorReport, ProjectError } from '../contracts/project.ts';
 
 export type ProjectDoctorOptions = {
+  /** @deprecated Kept for callers of the old Doctor options. */
   kernelCliPath?: string;
   engineMcpPath?: string;
   engineMcpEnvironment?: NodeJS.ProcessEnv;
@@ -203,17 +201,17 @@ export function runProjectDoctor(
       timeout: 10_000,
       env: options.engineMcpEnvironment ?? process.env,
     });
-    const messages = health.stdout
+    const messages = (health.stdout ?? '')
       .split(/\r?\n/u)
       .filter(Boolean)
       .flatMap((line) => {
         try {
-          return [JSON.parse(line) as { result?: unknown }];
+          return [JSON.parse(line) as { id?: number; result?: unknown }];
         } catch {
           return [];
         }
       });
-    const tools = messages[1]?.result as
+    const tools = messages.find(message => message?.id === 2)?.result as
       | { tools?: Array<{ name?: string }> }
       | undefined;
     if (
@@ -228,7 +226,7 @@ export function runProjectDoctor(
       diagnose({
         code: 'PROJECT_ENGINE_MCP_UNHEALTHY',
         severity: 'error',
-        message: (health.stderr || 'Engine MCP 握手或工具发现失败。').trim(),
+        message: (health.stderr || health.error?.message || 'Engine MCP 握手或工具发现失败。').trim(),
         path: '.codex/config.toml',
       });
       check('mcp', 'Engine MCP 配置与握手', 'failed');
@@ -244,7 +242,9 @@ export function runProjectDoctor(
 
   const requiredPaths = [
     'assets/asset-manifest.json',
-    'build/windows.release.json',
+    manifest?.templates.some(layer => layer.id === 'core:windows') || manifest?.defaultTarget.startsWith('windows-')
+      ? 'build/windows.release.json' : 'build/desktop.release.json',
+    ...(manifest?.defaultTarget==='aarch64-linux-android' ? ['build/android.development.json'] : []),
     'capabilities/components.json',
     'settings/project.json',
     'scripts/runtime.json',
@@ -264,7 +264,22 @@ export function runProjectDoctor(
     check('files', '模板必需文件', 'passed');
   }
 
-  check('runtime-contract', '通用 Scene 与脚本运行契约', 'passed');
+  {
+    try {
+      assertGameSdkProject(root);
+      prepareNativeProjectDefinition(root);
+      check('runtime-contract', '原生 Scene 与脚本运行契约', 'passed');
+    } catch (error) {
+      diagnose({
+        code:
+          error instanceof ProjectError ? error.code : 'NATIVE_PROJECT_INVALID',
+        severity: 'error',
+        message: String(error),
+        path: 'scripts/runtime.json',
+      });
+      check('runtime-contract', '原生 Scene 与脚本运行契约', 'failed');
+    }
+  }
 
   const gitPath = join(root, '.git');
   if (existsSync(gitPath) && statSync(gitPath).isDirectory()) {

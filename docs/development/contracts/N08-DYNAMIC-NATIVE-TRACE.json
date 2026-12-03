@@ -1,0 +1,11 @@
+{
+  "identity": "n08-dynamic-native-trace/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/render-projection-progress-o7xj8vcm/result.json",
+  "problem": "Existing native compound diagnostics stop after64requests, before the ordinary neutral workload changes atTick121. Later Worker request wall time cannot identify native advance/pose versus encoding/write costs.",
+  "contract": "Add optional process diagnostic --trace-compound-after-tick=N, accepted only with --trace-compound-cost. N is a canonical decimal u64 no greater than1000000; duplicate, malformed or orphan options fail before serving. Default0 preserves existing initial64handler/64frame tracing. Handler observation starts only when request.expected_tick>=N; frame observation starts only when reply.next_tick>N. Existing independent64record budgets remain, including their original failure semantics. No gameplay, scheduling, SDK, response DTO, compression or numeric admission changes.",
+  "ownership": "Process-local immutable selection, same stderr sink and bounded65536byte collector; no extra process, history, network, privilege or persistent system configuration.",
+  "validation": ["refresh pre-change Rust regression with actual failures/ignores retained", "argument and threshold boundaries", "current Release plain versus traced actual compound request/reply equality excluding preexisting nondeterministic timing fields", "ordinary unchanged600warmup120input capture with traceAfterTick100", "pair actual native sequence/tick records with Worker request stages; no cross-clock subtraction"],
+  "qualification": "Diagnostic only. Overload, missing windows and zero latency samples remain failures; no60Hz,frame,input,GPUorOS-present acceptance claim."
+}

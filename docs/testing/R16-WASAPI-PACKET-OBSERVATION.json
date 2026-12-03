@@ -1,0 +1,18 @@
+{
+  "identity": "r16-wasapi-packet-observation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "parent": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+  "failureBaseline": "artifacts/engine-functional/r16-ordinary-audio2-loopback/run-JHkMhg/ordinary-audio-control-eof/loopback/observer-stdout.jsonl",
+  "failure": "Installed CPAL0.16 exposes timestamp but discards GetBuffer flags and does not request device position. Existing observer truthfully reports NOT_EXPOSED_BY_CPAL; it cannot qualify zero discontinuities/dropouts.",
+  "implementation": "Build a measurement-only copy of the exact installed CPAL0.16 source in a unique artifacts directory. Expose GetBuffer packet framecount, raw flags, device position and QPC100ns through InputCallbackInfo; retain stream creation, scheduling and endpoint loopback path. Normalize SILENT packets to zeros according to WASAPI semantics before constructing sample data. Never modify installed registry sources, workspace Cargo dependencies, engine runtime or product binaries.",
+  "capture": "One explicit JSON start/stop capture bounded to30seconds, stereo F32 default single endpoint, independent literal-zero output clock. Preserve startup prelude packet metadata, every active packet, all PCM, command QPC stamps and errors. No timestamp reconstruction from expected game ticks; no discarded flagged packets inside the active window.",
+  "checks": [
+    "Original installed CPAL files unchanged and hashes bound to copied/modified source and observer binary",
+    "Every active callback reports matching frame/sample counts and raw WASAPI flags/device/QPC values",
+    "Exact contiguous sample indexing; packet device-frame gaps, discontinuity and timestamp-error flags reported and rejected for qualification",
+    "No silently successful timeout, overflow, malformed command or missing metadata",
+    "Instrumented observer is separate measurement infrastructure, not ordinary host delivery or full endpoint journey acceptance"
+  ],
+  "source": "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudiocaptureclient-getbuffer",
+  "limits": "A single endpoint and quiet observer check do not prove distinct endpoint switching, gain/stereo/seek journey, acoustic output or CPU/GPU performance. Full frozen qualification remains NOT_RUN until measured independently."
+}

@@ -1,0 +1,13 @@
+{
+  "acceptanceId": "P59-02",
+  "revision": "native-sdk-access-diagnostics/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "Ordinary Studio native ownership explicitly selects SDK access diagnostics and runtime.read_trace returns a bounded versioned latest-sample diagnostic",
+    "Samples identify session, execution revision, receipt sequence and sampled Tick; world replacement never reuses an earlier world's sample",
+    "NO_SESSION and NOT_SAMPLED are explicit and never fabricated zero measurements; qualification remains NOT_EVALUATED",
+    "MCP full and summary trace views preserve the same diagnostic as the owning human command path without advancing the world",
+    "Returned diagnostic mutation cannot alter later reads; no native round trip is introduced by status-only trace polling",
+    "Failure receipts retain actual failed-tick work; restart and stop do not expose old samples"
+  ]
+}

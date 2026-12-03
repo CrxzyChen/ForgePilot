@@ -1,0 +1,11 @@
+{
+  "identity": "r17-mcp-output-failure-profile/1",
+  "status": "FROZEN_BEFORE_FAILURE_LIFECYCLE_QUALIFICATION",
+  "purpose": "Qualify the implemented terminal path with a reader that never resumes until the child has exited; do not infer terminal retirement from a reader that eventually drains.",
+  "candidateBehavior": "On output capacity failure, the current candidate aborts tracked requests, disposes registry/review ownership, closes input and destroys its output stream. It emits one fixed structured stderr failure and schedules a 2000 ms unreferenced process-exit watchdog for an OS pipe write that cannot cancel promptly.",
+  "fixture": "Eight 2 MiB durable test-report reads on an owned source MCP child. Never read stdout until the actual child exit event. Observe stderr, exit code/signal, elapsed time from fatal receipt and exact persisted report/source bytes. An external 8000 ms observer deadline is a test-harness safety timeout, not a promoted performance budget. Reconnect with a fresh server and read the same report exactly once.",
+  "expected": "One MCP_OUTPUT_BACKPRESSURE diagnostic, operationStatus=MAY_HAVE_COMPLETED and retry=RECONCILE_FIRST. Child exits code 1 without harness termination while stdout is still unread. Fresh connection reads the unchanged durable evidence. No successful rollback, complete old reply or all-worker quiescence claim.",
+  "scope": "Functional terminal lifecycle only. Record actual watchdog latency without declaring the 2000 ms cancellation/performance gate passed. Active mutation/native-worker cancellation is a separate scope; these requests are read-only stored DTO queries.",
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

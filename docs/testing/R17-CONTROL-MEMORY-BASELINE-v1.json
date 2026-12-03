@@ -1,0 +1,17 @@
+{
+  "identity": "r17-control-memory-baseline/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "actor": "scripts/engine/measure-r17-control-phases-v2.mjs",
+  "actorProfile": "docs/testing/R17-CONTROL-PHASE-BASELINE-v2.json",
+  "purpose": "First actual control/worker process-tree memory baseline. Keep all source/5 presets,8warm and24measured operations, full review and addressed inverse checks. Run source and ordinary bundled entries separately. Prior parent-only memory and public latency evidence is preserved.",
+  "reader": "scripts/engine/owned-process-native-snapshot-v2.py",
+  "ownership": "Python owns a fresh Node actor wrapper, binds PID and Win32 creation time, and samples only that tree. The observer is outside it. Wrapper transparently observes actual direct child_process.spawn calls to bind MCP roots using actual --project argv plus PID/creation-time window. Native ancestry uses PID+birth, rejects reused parents and tracks previously observed live orphan descendants. Root stays alive through product retirement; no unrelated process is included or terminated.",
+  "measurement": "One checked x64 SystemProcessInformation buffer per100ms slot, with native query start/end timestamps. Retain per-owner current RSS/private commit/CPU and optional OS lifetime RSS high-water. Sum current counters only within a single sample for simultaneously observed MCP descendants and the complete owned actor tree. Never add independent high-water marks. Process-tree RSS includes shared pages and is not exclusive physical memory.",
+  "limits": {"intervalMs": 100, "maximumSeconds": 900, "productRetirementDeadlineMs": 15000, "controlProcessPeakRssBytes": 1073741824, "postWarmControlRssGrowthInvestigationBytes": 67108864},
+  "classification": "Original1GiB limit applies separately to actual MCP control processes, not to the sum of workers. Tree/worker measurements are diagnostic until their own applicable scope and retention calibration are complete. Missing/late/skipped samples remain explicit; no favorable retries. An inconsistent OS lifetime peak stays unavailable, never clamped. Every observed MCP descendant must naturally retire by the fixed deadline after actor completion; observed retirement does not prove every allocation is freed or every short-lived process was sampled.",
+  "functional": "The unchanged actor still verifies all operations, full review and exact source restoration. New memory collection must not weaken those checks. Bind actor, native reader, observer, contract, OS/runtime and source/binary evidence; retain raw logs and exact failed results.",
+  "limitations": ["Discrete100ms sampling can miss short-lived children and spikes. Observer overhead is measured separately but not yet qualified against an independent no-observer control.", "No forced GC, allocator purge, extended warmup or post-hoc trend tolerance.15s retirement observation is a fixed lifecycle window, not a delayed steady-state sample.", "Private commit, RSS and optional lifetime high-water remain distinct. JS active heap, external/GPU allocations, bounded retention calibration and100x3tail qualification remain NOT_RUN."],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

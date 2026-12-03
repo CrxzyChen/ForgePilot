@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "resource-cancel-release/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "command": "cargo test -p ai-game-player --bin ai-game-player resource_pool --offline -- --nocapture --test-threads=1",
+  "expectations": [
+    "Hold both shared workers; cancellation and destruction of queued ReadLane jobs immediately release captured owner references without another submission or worker completion",
+    "Cancelled queued closures never execute; completion is published and callbacks run outside the queue mutex",
+    "Explicit cancellation is idempotent and counts once; dropped lanes cannot retain queued project owners",
+    "Existing two-worker/eight-queued bounds and one hundred cancelled generations remain valid"
+  ],
+  "qualification": "NOT_RUN",
+  "limitations": "Active I/O remains cooperatively non-interruptible. This is an owner-retention correctness check, not process memory or full resource lifecycle qualification."
+}

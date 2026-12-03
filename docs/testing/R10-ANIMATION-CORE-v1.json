@@ -1,0 +1,8 @@
+{
+  "version": "r10-animation-core/1",
+  "scope": "P61-03 shared headless implementation required before native SDK animation admission",
+  "modules": ["animation_sampling", "animation_hierarchy", "animation_instance", "animation_pose_layers", "animation_blend_tree"],
+  "invariants": ["single production implementation consumed by Player", "no window/GPU/filesystem/clock/random production dependencies", "existing Player fixture test paths preserved", "headless core matches neutral reference poses and palettes", "current machine/layer GPU parity remains valid"],
+  "notCovered": ["native guest SDK calls", "project animation compiler", "engine-owned event dispatch", "full animation acceptance"],
+  "qualification": "NOT_RUN"
+}

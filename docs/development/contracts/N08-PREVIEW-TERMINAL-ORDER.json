@@ -1,0 +1,27 @@
+{
+  "identity": "native-preview-terminal-order/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": {
+    "crates/player/src/native_game_host.rs": "3a920d590d90e702a179c64cd95070cbc58aa641cf599fdd597ddeb2b2e08d3d",
+    "studio/runtime-host/adapters/native-game-host-client.ts": "590fc8a873147300baabad030b76883b564e4b2859247f45a74baa2512283b79",
+    "studio/runtime-host/adapters/native-game-host-client.test.ts": "92303a2ec48ef8953bd92e92a87d1fd91a5892758fb9e50554b8ae65516bcc22",
+    "studio/workspace/native-preview-service.ts": "ed30dd8e7aa7fcb347cc6c9b8741c88575ed142ed24edb93f4672594d34b6087",
+    "scripts/engine-product/diagnose-native-preview-terminal.mjs": "950479b90cb995a391d9dadcecd74b3739b6bfb6fddfdba0441d35966b7390d1"
+  },
+  "failureEvidence": [
+    "artifacts/engine-product/N08/host-services-verification-4didkcti/service-ordinary-results.json",
+    "artifacts/engine-product/N08/preview-terminal-race-L9ZBmc/result.json"
+  ],
+  "contract": [
+    "Window wake rejection during teardown ends control serving without declaring session failure; only actual terminal resource-release proof plus clean process exit permits stopped.",
+    "Serialize final terminal and normal responses using the endpoint terminal lock; no response may follow terminal, duplicate finish remains rejected.",
+    "Malformed requests, replay, wrong owner, real session failure, incomplete transport and absent terminal remain failures. No client error suppression or loosened decoder.",
+    "No new Tick handoff, presentation change, SDK or normal-window focus change."
+  ],
+  "validation": [
+    "Existing protocol assertions plus terminal ordering and error retention regression",
+    "12 actual ordinary preview windows with overlapping status requests",
+    "Fresh ordinary Studio lifecycle, input and frame evidence before platform acceptance"
+  ],
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\preview-terminal-order-baseline-_whlsq4j\\baseline.json"
+}

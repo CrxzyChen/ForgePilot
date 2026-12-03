@@ -1,0 +1,14 @@
+{
+  "revision": "r10-studio-audio-admission/1",
+  "acceptanceId": "P62-01",
+  "limit": 128,
+  "overflowPolicy": "Reject the whole incoming presentation before changing the active consumer state; no voice stealing",
+  "expected": [
+    "128 voices sharing content require one load, one decode and 4000 resident PCM bytes",
+    "129-voice replacement is rejected with NATIVE_AUDIO_VOICE_LIMIT without stopping existing voices or changing counters",
+    "Invalid voice replacement is rejected with NATIVE_AUDIO_VOICE_INVALID without changing session, catalogs, buses or active cursors",
+    "After rejection, the prior snapshot remains reusable and stopping releases all voices and PCM"
+  ],
+  "command": "node scripts/check-r10-studio-audio-output.ts",
+  "device": "Injected; consumer admission only, not dynamic guest allocation or real 128-voice signal qualification"
+}

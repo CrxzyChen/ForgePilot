@@ -1,0 +1,12 @@
+{
+  "version": "r10-electron-live-publication/1",
+  "fixture": { "drawables": 512, "inputsPerRun": 128, "repetitions": 3 },
+  "assertions": [
+    "Real native registry host publishes live state through Electron IPC and production preload/subscriber",
+    "Input-only windows deliver 128 payload-free messages and retain renderer payload identity",
+    "Single-step commits all accepted inputs and updates the renderer world",
+    "Restart resets input audit and stop clears the renderer world",
+    "Harness shuts down owned hosts and workers"
+  ],
+  "scope": "Live native registry in owned Node host plus isolated Electron bridge; not full Workbench shell, physical OS input or performance qualification"
+}

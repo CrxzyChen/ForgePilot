@@ -1,0 +1,41 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": 1,
+  "scope": "Native component storage foundation only; not SDK or default-entrypoint acceptance",
+  "status": "FROZEN_EXPECTATIONS",
+  "command": "cargo test --offline -p ai-game-script-host native_components",
+  "platform": "Windows x86_64; workspace Rust toolchain and Cargo.lock",
+  "observation": "Native state assertions, structured errors and undo-record count; no timing qualification",
+  "report": "artifacts/r10-native-components-v1/test-output.txt",
+  "fixture": {
+    "objects": 512,
+    "componentType": "fixture:counter",
+    "initialData": { "n": 0, "nested": { "value": 2 } },
+    "systemOrder": ["fixture:first", "fixture:second"],
+    "writes": [{ "object": "fixture:0", "pointer": "/n", "value": 1 }]
+  },
+  "limits": {
+    "components": 65536,
+    "componentValueBytes": 65536,
+    "componentValueNodes": 4096,
+    "componentDepth": 32,
+    "worldValueBytes": 67108864,
+    "batchWrites": 256
+  },
+  "assertions": [
+    "First system write then read returns 1; second system reads 1",
+    "Two writes to one component in one Tick create exactly one undo record; untouched 511 components are not copied into undo",
+    "A batch containing a valid write and a schema-invalid write makes no changes and preserves all current views",
+    "Unauthorized write and absent JSON pointer reject without mutation",
+    "Component update, system exit, rollback and close invalidate relevant old views with SDK_VIEW_EXPIRED",
+    "A view from a different world is rejected even with equal semantic IDs",
+    "Rollback restores values and Tick exactly; committed Tick advances exactly once",
+    "Oversized batch and over-budget values reject atomically",
+    "Reads return isolated values and perform no JSON encoding or parsing"
+  ],
+  "excludedFromPassClaim": [
+    "QuickJS binding, module residency, events, structural operations, RNG and checkpoint",
+    "Cross-process replay and ordinary Studio/Player integration",
+    "Performance qualification"
+  ]
+}

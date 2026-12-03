@@ -1,0 +1,25 @@
+.native-game-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.native-game-ui[data-game-ui='empty'] {
+  pointer-events: none;
+  visibility: hidden;
+}
+.native-game-ui-status {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  z-index: 3;
+  padding: 6px 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  font-size: 11px;
+  pointer-events: none;
+}
+.native-game-ui-status[role='alert'] {
+  color: var(--danger);
+}

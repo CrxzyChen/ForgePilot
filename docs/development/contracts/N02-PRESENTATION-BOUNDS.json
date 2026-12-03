@@ -1,0 +1,28 @@
+{
+  "identity": "engine-presentation-bounds/1",
+  "task": "N02-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "First implementation slice: ordinary Studio private MessagePort publisher. Player delivery, reconstructable latest-frame coalescing, GPU generations and bridge diagnostic transport remain required before N02-02 acceptance.",
+  "studioPrivatePort": {
+    "messages": 256,
+    "messageChargedBytes": 4194304,
+    "pendingChargedBytes": 67108864,
+    "oldestUnacknowledgedMs": 5000,
+    "chargeNodesPerMessage": 131072,
+    "chargeDepth": 128,
+    "layoutChargedBytesSeparate": 262144,
+    "chargeRule": "Conservative logical transport charge, not RSS or exact Electron wire size: null/undefined/number/boolean 8; UTF-16 string 16+2*length; object/array 32 plus each own enumerable data field 16+2*key.length plus child charge; ArrayBuffer 32+byteLength; view 32 plus full backing buffer charge. Aliased subtrees may be charged repeatedly. Unsupported values/accessors/cycles reject before postMessage. Traversal aborts at message/node/depth budget; no JSON stringify or full buffer copy. Deeply frozen, buffer-free subtrees may cache charge in a WeakMap.",
+    "basis": "Keep existing 256-message count cap and five-second control deadline. A 64 MiB charged backlog is an explicit per-port engineering ceiling inside the existing Studio 1536 MiB process-tree envelope, not an increase of that envelope or a memory qualification. A 4 MiB individual message ceiling prevents one message consuming the entire queue. Existing 32-actor full publication charges about 2.27 MiB; dense full-publication floods should hit bytes before count. Qualification must still satisfy the adopted 20% reserve and 2% private-growth limits.",
+    "ack": "ACK releases transport storage only; it is not Tick success, consumer admission, paint, GPU completion or audible sound. Retiring a port reports first/last/count/chargedBytes of unacknowledged serials as unconfirmed; never claim them applied or safely replayable.",
+    "deadline": "Monotonic send timestamp of oldest unacknowledged message, not last traffic. Schedule one timer; ACK of oldest moves deadline to next oldest; fresh publish/refresh cannot extend it. Check deadline before publish and controls as well as timer. Close is idempotent, clears timer/ledger/layout/listeners and prevents late callbacks from reviving the owner. Actual dispatch can be delayed by the host event loop; report lateness, do not claim real-time OS enforcement.",
+    "overload": "Reject the candidate before native postMessage if individual/count/aggregate budget would be exceeded. Close with structured reason and terminal range; no automatic fallback, silent packet discard, simulated Tick skip or unbounded ACK wait.",
+    "regression": "Preserve original assertions. The old 256-large-message count-axis case conflicts with the newly earlier byte limit: run that same original load and assertions under an explicitly injected 768 MiB logical test-only count profile. Production defaults remain 64 MiB and receive separate actual Electron blocked-consumer byte/deadline tests. The count-only profile is not production memory qualification; never compare it as an optimized workload."
+  },
+  "notAcceptedByThisSlice": [
+    "N02-02 final acceptance or memory/RSS qualification",
+    "Player reliable DTO bytes and age bounds",
+    "Reconstructable latest-frame merging across delta/resource generations",
+    "GPU resize/device-loss/exit generation coverage",
+    "N02-03 reliable event/short-sound conservation"
+  ]
+}

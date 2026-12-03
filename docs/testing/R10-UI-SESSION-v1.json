@@ -1,0 +1,12 @@
+{
+  "revision": "r10-ui-session/1",
+  "acceptanceId": "P62-02",
+  "scope": "Presentation session ownership and caching; no project manifest, guest SDK or OS window integration claim",
+  "cases": [
+    "1000 identical viewport refreshes cause zero additional parse/layout/control replacements",
+    "Viewport resize resolves once without reparsing source and preserves semantic focus",
+    "Malformed source and invalid resized geometry leave committed layout and held input unchanged",
+    "Successful source replacement cancels removed control activation but consumes its release"
+  ],
+  "command": "python -X utf8 scripts/check-r10-ui-kernel.py"
+}

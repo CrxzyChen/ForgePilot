@@ -1,0 +1,7 @@
+{
+  "version": "r10-ui-game-view/1",
+  "scope": "Production NativeGameUi in real Electron through preload and native UI runtime; no standalone Player or OS DPI qualification",
+  "sizes": [[960,640],[1280,720],[1920,1080]],
+  "required": ["catalog/3 entry auto mount", "UI click does not reach game", "ordinary key press/repeat/release", "unconsumed pointer reaches game once", "unmount releases held key", "zero workspace snapshots"],
+  "runner": "node scripts/check-r10-ui-game-view.ts"
+}

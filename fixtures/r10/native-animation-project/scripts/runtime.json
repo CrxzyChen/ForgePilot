@@ -1,0 +1,37 @@
+{
+  "version": "game-project/5",
+  "scene": "scenes/main.game.json",
+  "registry": "capabilities/components.json",
+  "seed": 7,
+  "input_actions": {},
+  "builtin_components": [],
+  "prefabs": [],
+  "modules": [
+    {
+      "id": "fixture:module",
+      "source": "scripts/animation.ts"
+    }
+  ],
+  "systems": [
+    {
+      "id": "fixture:run",
+      "module": "fixture:module",
+      "export": "run",
+      "writable": [
+        {
+          "object": "actor:a",
+          "component": "instance:clock"
+        },
+        {
+          "object": "actor:b",
+          "component": "instance:clock"
+        }
+      ],
+      "object_namespace": null
+    }
+  ],
+  "animation": {
+    "version": "native-scene-animation/1",
+    "source": "animations/clocks.json"
+  }
+}

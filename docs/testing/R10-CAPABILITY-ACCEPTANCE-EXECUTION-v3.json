@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P59-04",
+  "revision": "capability-acceptance-path-identity/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "command": "node scripts/check-r10-capability-acceptance-execution.ts",
+  "requirements": [
+    "Preserve v2 cases and real SDK discovery producer acceptance.",
+    "After all children finish, a path used by an earlier child must still resolve to its group-start canonical file, even if a later child redirects a directory junction to identical bytes.",
+    "Reject a changed canonical input as ACCEPTANCE_INPUT_IDENTITY_CHANGED:<relative path>; unchanged in-root junction inputs remain accepted.",
+    "Use actual filesystem junctions in isolated test artifacts, never alter installed project paths. Both identical-content targets are in the fixture root.",
+    "This host audit check adds no runtime Tick work and does not claim transitive dependency, installed build or performance qualification."
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Player Worker accepts one bounded Tick or persistence request at a time; persistence replies cannot be consumed as Tick advancement",
+    "Successful load publishes a fresh-session presentation and resumed ticks match an independently advanced Player",
+    "Corrupt saves and missing configuration produce one failed receipt without terminating the valid world",
+    "Cancellation after restore interrupts the replacement VM; cancellation recorded before handle replacement applies to the replacement too",
+    "Storage root and game identity come from window host composition, not request payloads",
+    "Independent Rust writer exits before reader starts; reader receives only storage location, restores Tick3 and reaches Tick6 with identical full checkpoint and presentation; two system states, random, events, held input and spawned object remain intact"
+  ],
+  "remaining": "Window/SDK command dispatch and reply handling, durable idempotency and commit/close outcome lookup, scene transitions and independently delivered Player acceptance"
+}

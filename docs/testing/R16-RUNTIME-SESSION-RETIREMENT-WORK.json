@@ -1,0 +1,53 @@
+{
+  "identity": "r16-runtime-session-retirement-work/1",
+  "date": "2026-10-10",
+  "status": "FROZEN_BEFORE_FIRST_EXECUTION",
+  "receipts": {
+    "runtime": {
+      "path": "artifacts/engine-functional/R16/runtime-process/run-N1rgXB/result.json",
+      "sha256": "80502f28e5920376f2bf3e686f654e935daf3797e9557967747ec802c364920d",
+      "status": "PASS",
+      "caseIds": [
+        "batch-1-repetition-0-observed-false",
+        "batch-1-repetition-0-observed-true",
+        "batch-1-repetition-1-observed-false",
+        "batch-1-repetition-1-observed-true",
+        "batch-1-repetition-2-observed-false",
+        "batch-1-repetition-2-observed-true",
+        "batch-4-repetition-0-observed-false",
+        "batch-4-repetition-0-observed-true",
+        "batch-4-repetition-1-observed-false",
+        "batch-4-repetition-1-observed-true",
+        "batch-4-repetition-2-observed-false",
+        "batch-4-repetition-2-observed-true",
+        "batch-8-repetition-0-observed-false",
+        "batch-8-repetition-0-observed-true",
+        "batch-8-repetition-1-observed-false",
+        "batch-8-repetition-1-observed-true",
+        "batch-8-repetition-2-observed-false",
+        "batch-8-repetition-2-observed-true"
+      ]
+    },
+    "tail": {
+      "path": "artifacts/engine-functional/r16-resource-audio-tail-work/run-ufalb_3a/result.json",
+      "sha256": "da1c6976fe865a5e461a5616deca7a7e241d80ea9bc2a434a95cf9754ba4153a",
+      "status": "PASS_SCOPED",
+      "caseIds": [
+        "exact-current-parent-source-binary-and-raw-artifact-lineage",
+        "recorded-three-current-player-steady32-voice-windows",
+        "unchanged-static-image-real-gpu-three-dpi-original-probe",
+        "retired-product-device-callback-publication-controls",
+        "missing-failed-and-corrupted-work-records-rejected"
+      ]
+    }
+  },
+  "inputs": {
+    "scripts/engine/check-r16-runtime-session-retirement-work.py": "6d09516bec1c9988e5d7adfe9f73678511dfe4952ef72767d7142127166ed369",
+    "docs/testing/ROUND-16-CRITERIA.md": "23fd1f2f6ef4b567baa4f2e8eecddc1f48116c442f87ed91a505c90eca4f0cf2",
+    "docs/design/R16-MEASUREMENT-CONTRACT.json": "dc61d451dbb996761ea794d16ab1ac71857181b489c6001053daae4ff2beb77b",
+    "scripts/engine/probe-r16-process-absence.py": "0dea55a2cdcaac3232b88e2af6bc4fe36bbbddf4338b14c584943adfc7add177"
+  },
+  "scope": "Read-only reassessment of18 original current-source ordinary headless host close receipts: observation null, all six transport owner counts0 and successful structured PID/birth absence probes with no query error. This is distinct from historical Player query NOT_RUN, which remains unaccepted. Combine with the immutable19-row supplemental work report; every metric retains its declared observed scope. No full Studio/Player session-registry, GPU live-window timing, numeric neutrality, memory-trend, physical endpoint or whole-round qualification. Preserve original four P86-02 failures, formal task dependencies and roadmap33/48.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

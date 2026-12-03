@@ -1,0 +1,25 @@
+{
+  "identity": "r17-incremental-changeset-watch-event-correction/1",
+  "status": "FROZEN_BEFORE_DIRECTORY_EVENT_FIX",
+  "parent": {
+    "path": "D:\\game-creator\\docs\\testing\\R17-INCREMENTAL-CHANGESET-REFRESH-v1.json",
+    "sha256": "d843049b7ddc92503b374e81d107aa4f64bfad3fe6bbc52adc7e012f39d7853a"
+  },
+  "failure": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-incremental-changeset-refresh\\candidate-0-RtzqG8\\result.json",
+    "sha256": "b15ff256b6a103fd6bb69420971e4806d04ae9cb46fecfe7134c0785a36d6077"
+  },
+  "nativeProbe": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-incremental-changeset-refresh\\watch-iGihe0\\result.json",
+    "sha256": "c818b14ea335f3ccac3c07ff689d3824462d195c04bf5d3493afba7222d92d3a"
+  },
+  "probeActor": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-incremental-changeset-refresh\\watch-probe.cjs",
+    "sha256": "d247be192b5ab6fa66f073f8ee892635c7090328bb078a1f38775fec2d34f88e"
+  },
+  "finding": "Installed Electron native watcher emits change events for the proposal directory metadata alongside addressed atomic temporary/final file events. Treating that directory metadata as unknown contents caused16fullreads in the successful8-operation business journey. Whole-directory replacement instead emitted rename events.",
+  "correction": "Pass the actual watcher event type. Exact proposal-directory change events are metadata-only and cause no additional invalidation. Its rename or unknown event still invalidates all records; ancestor .aigame/local or .aigame rename also invalidates all. Missing filename and unknown files inside the proposal directory still invalidate all. Canonical and UUID-atomic-temporary file events remain addressed, including deletes.",
+  "required": "Keep original19assertions; add actual-native-event replay and ancestor/directory replacement regressions, then repeat the failed current GUI cell against the corrected build before history864. Original zero-full-read work assertion remains unchanged.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

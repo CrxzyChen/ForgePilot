@@ -1,0 +1,20 @@
+{
+  "identity": "r17-changeset-list-ownership/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases": ["P88-01-C4", "P89-02-C2"],
+  "trigger": "The current list implementation parses every durable record into a fresh object graph, removes private bodies, then structured-clones that already isolated public graph. The retained mixed failure prefix contains 775 records and 30269377 stored bytes. This redundant work is visible in code; it is not established as the cause of historical timeout or mutex failure.",
+  "target": "For canonical records without a recovery transition, return the newly parsed public graph directly. Zero additional structuredClone calls inside listing of these records. Keep every public field, complete file diffs, ordering and caller isolation. Do not introduce a cache, skip authoritative reads, omit validation or change malformed-record fallback/recovery.",
+  "ownership": "JSON.parse creates a new graph on each read. The public projection removes approvedFiles and originalFiles. Receipt verification reads the parsed graph; transitions still use the existing decoder, persistence and audit path. No reference to the non-recovery public graph is retained by the service or shared with another call.",
+  "baseline": "Before editing production, freeze its complete import closure and run the same diagnostic actor against a byte-verified private clone of the retained failed prefix. Observe first/repeated/same-length same-mtime edited list calls through the actual registry and OS lock under the actual Electron Node runtime. Report the zero-copy target separately from semantic/checker success.",
+  "validation": [
+    "Verify all 1619 original failed-prefix files before cloning and after testing; never modify original evidence.",
+    "Compare every returned public field against independently parsed stored records; keep complete outputs as compressed artifacts.",
+    "Mutate returned nested public objects, repeat listing, and verify the stored graph remains isolated. Observe same-length same-mtime external metadata changes on the next call.",
+    "Check unchanged project inventory, receipt data, history and normal disposal; count stored reads, base64 decodes and additional deep copies.",
+    "Retain existing 3-preset 1/8/24-record work assertions, malformed shape and recovery tests, real crash recovery and original change isolation checks.",
+    "Use targeted lint, type checking and the actual TS/Cargo dependency guard. A full latency matrix is not required to establish this work reduction."
+  ],
+  "limits": ["Measured instrumented durations are diagnostic only, not CPU attribution, observer qualification or performance acceptance.", "This change does not repair the historical mutex or worker timeout by inference.", "R16 formal dependency, all 48 tasks/192 cases and formal 33/48 remain unchanged."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

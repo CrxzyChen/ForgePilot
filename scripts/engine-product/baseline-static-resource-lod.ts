@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, writeFileSync, copyFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { build } from 'esbuild';
+import { createStaticResourceLodFixture } from './static-resource-lod-fixture.ts';
+import { prepareNativeProjectDefinition } from '../../studio/compiler/native-project-loader.ts';
+import { hashFile } from '../engine/evidence.ts';
+mkdirSync('artifacts/engine-product/N05', { recursive: true });
+const out = mkdtempSync(resolve('artifacts/engine-product/N05/static-lod-before-'));
+const graph = await build({ entryPoints: [import.meta.filename], write: false, bundle: true, platform: 'node', format: 'esm', packages: 'external', metafile: true, logLevel: 'silent' });
+const inputs = [...Object.keys(graph.metafile!.inputs), 'docs/development/contracts/N05-STATIC-RESOURCE-LOD.md'];
+mkdirSync(join(out, 'inputs'));
+const hashes = Object.fromEntries(inputs.map(p => [p, hashFile(p)]));
+const snapshots = Object.fromEntries(inputs.map((p, i) => { const dest = join(out, 'inputs', String(i)); copyFileSync(p, dest); return [p, dest]; }));
+const fixture = createStaticResourceLodFixture(out);
+let code: string | undefined, message: string | undefined;
+try { prepareNativeProjectDefinition(fixture.root); } catch (e) { code = (e as { code?: string }).code; message = String(e); }
+writeFileSync(join(out, 'result.json'), JSON.stringify({ identity: 'native-static-mesh-lod/1', status: 'BASELINE_UNAVAILABLE', objects: fixture.scene.objects.length, actualCode: code, message, hashes, snapshots, artifacts: Object.fromEntries(fixture.files.map(p => [p, hashFile(p)])) }, null, 2));
+assert.equal(code, 'NATIVE_BUILTIN_UNSUPPORTED');
+console.log(JSON.stringify({ out, code, status: 'BASELINE_UNAVAILABLE' }));

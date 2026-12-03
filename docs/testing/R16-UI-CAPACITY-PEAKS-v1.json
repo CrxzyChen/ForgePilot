@@ -1,0 +1,14 @@
+{
+  "identity": "r16-ui-capacity-peaks/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": ["P86-02-C2", "P91-02-C3"],
+  "gap": "Ready/closed UI owner snapshots do not preserve transient decode/raster reservations or lifetime cache maxima. Existing bounded allocation policies remain unchanged.",
+  "scope": "Per-view image and glyph logical allocation charge, resident entries and pair-cache lifetime peaks. Reservations count before asynchronous image decoding or synchronous raster construction, including failed/canceled work. Distinct image aliases share one allocation. Disposing clears current resident storage but preserves maxima and does not hide a still-pending image decode.",
+  "limits": {"imageBytes": 268435456, "imageEntries": 1024, "imageDecodeLanes": 1, "glyphBytes": 33554432, "glyphEntries": 2048, "glyphMetricPairs": 512},
+  "method": "Detached explicit capacity getters on resource and glyph owners, forwarded through the ordinary surface/view. Constant scalar updates at existing allocation/admission and pair insertion points only. No history, cache scan, new raster/IO, warmed glyph-hit work, changed eviction policy or altered resource error behavior.",
+  "cases": ["image-shared-allocation-and-retained-peaks", "image-pending-decode-cancel", "image-decode-failure", "image-wrong-dimensions", "glyph-pressure-and-retained-peaks", "glyph-failed-raster-reservation", "ordinary-view-capacity-forwarding"],
+  "verification": "Preserve executable missing-API failures before implementation. Use real Electron image decode, pinned font, glyph rasterization and controlled held/failing operations. Verify independent bitmap dimensions/byte charges, 2048-entry pressure/eviction, 512-pair bound, rejected allocation and close retention. Rerun original pending-start/cleanup and pixel/metric regressions with unchanged assertions; collect all UI peaks together in one fixed ordinary mixed 39-cycle workload.",
+  "limitsOfEvidence": ["Charges are logical requested payload bounds, not physical allocator or GPU-resident measurements", "Encoded IO, browser decode temporaries, font realization and device copies remain separate", "Surface paint canvases and compositor allocations are outside these cache counters", "No full process-memory peak, calibrated trend or observer-neutrality qualification"],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

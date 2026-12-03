@@ -1,0 +1,14 @@
+{
+  "identity": "r16-retired-input-feedback/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "originalCases": ["P86-01-C1", "P86-01-C3"],
+  "source": "studio/electron/renderer/Workbench.tsx",
+  "windowFailure": "artifacts/engine-functional/R16/current-mixed-workbench-scenes-dpi-1/run-0andad/result.json",
+  "callbackFailure": "artifacts/engine-functional/r16-retired-input-feedback/run-votZj7/result.json",
+  "baseline": "Original scene transition fails after.uiErrors.length==0 with WORKSPACE_RUNTIME_INPUT_STALE. Actual callback execution passes3/8: five retired-owner dispatch/completion checks fail.",
+  "required": "Bind renderer input dispatch and asynchronous feedback to the current runtime store session/generation and running/paused status. A retired render callback must not submit; pending responses for a retired owner must not update current diagnostics, toast or panel. Current-owner rejection and transport failures remain visible and addressed. Backend stale-input rejection, queue semantics and no-retry behavior remain unchanged.",
+  "validation": ["Eight controlled executions of the actual Workbench callback", "Original whole Workbench scene transition and source restoration cases", "Targeted type/lint checks"],
+  "limits": "No token/style/viewport geometry changes. No physical-input latency or performance qualification. Original window and callback failures stay immutable.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

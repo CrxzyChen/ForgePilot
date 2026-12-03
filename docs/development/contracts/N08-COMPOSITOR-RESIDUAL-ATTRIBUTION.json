@@ -1,0 +1,19 @@
+{
+  "identity": "studio-compositor-residual-attribution/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "task": "N08-01",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-sdPmFi/candidate.json",
+  "failure": "artifacts/engine-product/N08/studio-startup-memory-matrix-y4_96ra3/result.json",
+  "baseline": "The integrated 128 MiB compositor policy completes 39 lifetimes, 4680 frames and 6101 complete 100ms native samples, but the first window fails DPI 2 tree endpoint 33.921875 MiB, slope-window 31.66015625 MiB and positive owner endpoints 32.1875 MiB against 30.72 MiB. GPU PID 7128/birth 134367385274141519 contributes endpoint 26.8671875 MiB and slope-window 15.299479166666664 MiB. RSS/private peaks 946.15625/896.9375 MiB remain below 1228.8. Windows 2/3 are not run.",
+  "question": "Does the installed 128 MiB compositor capacity remain effective through the full workload, and which exposed GPU allocator owners still change? Separate reusable tiles from visible tiles, shared aliases, Skia, driver/swapchain resources and native allocator reservations. Do not infer residual allocation cause from OS counters or tune another capacity merely to obtain a favorable numeric sample.",
+  "collection": "One diagnostic with the exact new failed matrix actor, original 39 lifetimes, all forty assertions, complete changing captures, audio, DPI and retirement. Specialize only paths and diagnostic boundaries; keep the already integrated production policy. No further product policy change during collection.",
+  "boundaries": [6, 7, 8, 18, 19, 20, 36, 37, 38],
+  "observation": "Reuse the preflighted collector: one separately sealed deterministic:false detailed memory-infra dump at each selected original post-close boundary, with native role identities, geometry, heap/DOM and request timing. Nine traces maximum, 32 MiB each, 1 MiB reads, 15-second command/seal limit and original 1200-second workload watchdog. No GC, cache trim, restart, extra warmup or numeric qualification.",
+  "analysis": "Reuse the nine-bracket analyzer with required Browser/Tab/GPU providers and persistent PID/birth checks. Preserve all nodes and edges, unknown providers and all values; never sum overlapping allocator views. Compare all three same-DPI brackets and verify actual resource holdings against the already selected 128 MiB policy.",
+  "qualification": "DIAGNOSTIC_ONLY",
+  "limitations": [
+    "Instrumented observations cannot replace the failed uninstrumented matrix; no unchanged numerical retry is authorized by this diagnostic.",
+    "Adjacent native counters and allocator dumps are not an atomic decomposition of Windows private commit, and released resources need not return pages immediately.",
+    "Hearing and external device deferrals remain pending. No installation, publication or active-client replacement."
+  ]
+}

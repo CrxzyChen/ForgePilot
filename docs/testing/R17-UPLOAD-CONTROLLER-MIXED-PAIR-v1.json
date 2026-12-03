@@ -1,0 +1,24 @@
+{
+  "identity":"r17-upload-controller-mixed-pair/1",
+  "status":"FROZEN_BEFORE_FIXTURE_AND_MEASURED_ACTORS",
+  "policy":"docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "originalCase":"P88-02-C4",
+  "parent":"artifacts/engine-functional/r17-upload-2d-texture-pair/audit-2oxy4x37/audit.json",
+  "controllerFixture":"artifacts/engine-functional/r17-controller-texture-window/fixture-9tQlPk/fixture.json",
+  "spriteFixture":"artifacts/engine-functional/r17-upload-2d-texture-pair/fixtures-DFTgJz/sprite-atlas.fixture.json",
+  "presets":[
+    {"id":"controller","staticDrawables":512,"actors":32,"parts":4,"skins":128,"sprites":0},
+    {"id":"mixed-controller-sprites","staticDrawables":512,"actors":32,"parts":4,"skins":128,"sprites":64}
+  ],
+  "construction":[
+    "Verify all original controller fixture source bytes against its recorded hashes, copy to private directories, explicitly migrate game-project/9 to current game-project/10 with native-ui-catalog/5 status panel, then compile through ordinary current compiler. Preserve full512static/32actor/4part/128skin controller workload, materials, physics, scripts and resources. Historical evidence is immutable.",
+    "Mixed preset adds the prior verified64-sprite atlas source using a disjoint mixed: namespace, its camera2d, resources and two ordinary SDK writes per Tick. Retain the complete controller scene and script, declare scene.space mixed, add only required2D builtins and the ordinary sprite system. No cache flushing, forced updates, simulation stepping or display changes.",
+    "Both off/uploads modes require two complete post-submission resource snapshots with exact expected path/hash payload records, stable sourceSession/generation/device and advancing sourceTick/frame. Require positive controller aggregate, and positive spriteInstances for mixed. Controller part records intentionally carry0static bytes; do not interpret these as missing buffers or per-part GPU ownership. Verify one actual controller GPU observation after resource readiness and before fixed warmup: current source session/scene, admitted controller/base/four-part hashes, nonempty subset of known32instances, and two valid timestamped compute passes. This does not prove all actors updated, all outputs warm or all-frame GPU timing.",
+    "Use the existing bounded100attempt/30second resource readiness and fixed8warm+100measured100ms slots, three fixed off/uploads pairs, same five upload operations and native bounds. One common controller GPU request is outside sampling; no timing-based warmup or favorable retry. Exactly6 ordinary windows per preset. Stop and retain any failed cell.",
+    "Freeze profile/fixture/compiler/native/interpreter/hardware identities before measured actors; verify owned window96DPI and1280x720 before/after. Preserve raw requests, all lateness, dropped events, CPU/elapsed differences, endpoint renderer GPU reply and normal close. Pacing/request/CPU measurements are descriptive, not uninstrumented release cost, pure causal overhead, state parity or performance qualification."
+  ],
+  "functionalCollection":"NOT_RUN",
+  "workloadCapacity":"NOT_QUALIFIED",
+  "performanceQualification":"NOT_RUN",
+  "formalAdmission":false
+}

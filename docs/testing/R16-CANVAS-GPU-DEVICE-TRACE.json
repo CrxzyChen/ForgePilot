@@ -1,0 +1,62 @@
+{
+  "identity": "r16-canvas-GPU-device-timestamp-capability/1",
+  "date": "2026-10-10",
+  "status": "FROZEN_BEFORE_FIRST_EXECUTION",
+  "hypothesis": "The existing resource traces selected GPU service work but omitted the device category. At the installed Chromium source version, gpu.device traces can be generated from actual available GL GPU timer queries, including GL-backed raster decoders. Test emission on the actual ordinary Canvas UI workload; do not assume category availability, default Skia backend or frame coverage.",
+  "upstreamSources": "artifacts/engine-functional/r16-canvas-gpu-timestamp-source/review-1q4qv1wo/sources.json",
+  "originalProbe": "scripts/engine/r16-studio-input-latency-probe.mjs",
+  "fixtureReceipt": "artifacts/engine-functional/R16/player-input-latency/run-eRylwR/result.json",
+  "fixturePackage": "D:\\game-creator\\artifacts\\engine-functional\\r16-player-input-latency\\run-C8l3w9\\fixture\\neutral-ui-audio\\input-latency.player.json",
+  "nativeBinaries": [
+    "target/release/game-runtime.exe",
+    "target/release/ai-game-player.exe",
+    "target/debug/ui-runtime-v2.exe",
+    "target/debug/kernelctl.exe",
+    "target/debug/studio-host-clock.exe"
+  ],
+  "categories": [
+    "gpu",
+    "viz",
+    "cc",
+    "benchmark",
+    "disabled-by-default-gpu.device",
+    "disabled-by-default-gpu.service",
+    "disabled-by-default-gpu.decoder",
+    "disabled-by-default-skia.gpu"
+  ],
+  "maxTraceBytes": 67108864,
+  "inputs": {
+    "scripts/engine/check-r16-canvas-gpu-device-trace.ts": "ed7ef8689bd43e9d96e10ce3dc2130c37e15b8de46add4c730f8485318901806",
+    "scripts/engine/r16-studio-input-latency-probe.mjs": "998361b7a94a4b3e679e63fbc4918d5a081a8740913390449086b45b10ac1493",
+    "scripts/engine/owned-process-tree.py": "7a06e879f1aa06b003e8f8e413f16e2375273776cc69b6866d6e92aa32998e97",
+    "scripts/build-electron.mjs": "151b664604faa592b699925fd211cf7b22341abb0691db45c2f4b9eba894f5f5",
+    "scripts/mikktspace-bundle-plugin.mjs": "983329a12dabe78a956edd4d37f938f567bb24357b72c4f9e8e097d8309095c0",
+    "scripts/copy-installed-authoring-fixtures.mjs": "a17a8718d4f8a74d175ac8ae68e695e8df313ac766207e4f4af731a2230a3e72",
+    "package-lock.json": "0c0743b8482347ae6f23e23321d5751cd1c528f97c1684d0d2bf0b1b2804072d",
+    "docs/design/R16-MEASUREMENT-CONTRACT.json": "dc61d451dbb996761ea794d16ab1ac71857181b489c6001053daae4ff2beb77b",
+    "docs/testing/ROUND-16-CRITERIA.md": "23fd1f2f6ef4b567baa4f2e8eecddc1f48116c442f87ed91a505c90eca4f0cf2",
+    "third-party/ai-game-sans-sc/AIGameSansSC.ttf": "b8d7a285f42eaba2878dc9555a25b8fea229635824a002afd834f5ffc2baecb1",
+    "artifacts\\engine-functional\\r16-canvas-gpu-timestamp-source\\review-1q4qv1wo\\gles2_cmd_decoder_passthrough.cc": "4642a1be02abde75b8f072359c4574342ba0bafd75df82a6a0aa6479dc426c7d",
+    "artifacts\\engine-functional\\r16-canvas-gpu-timestamp-source\\review-1q4qv1wo\\gpu_tracer.cc": "c204af987e14034495c99c490ed3aaf990a0f99aa28ef7194588f231b20aa31d",
+    "artifacts\\engine-functional\\r16-canvas-gpu-timestamp-source\\review-1q4qv1wo\\raster_decoder.cc": "805e0b1c5d38e2857e1536e70f986ac3ba992c6cd6345aea7ce3acab2d02867e",
+    "artifacts\\engine-functional\\r16-canvas-gpu-timestamp-source\\review-1q4qv1wo\\raster_decoder.h": "617aac354c423e0590b1bfb40a7dfd8da4929e6ccb74480e44d88ce3c7feebb6",
+    "artifacts\\engine-functional\\r16-canvas-gpu-timestamp-source\\review-1q4qv1wo\\skia_output_surface_impl_on_gpu.cc": "9c8eef472741d60657d34a121a24c7cabe32c5560474fc5e4272f4363b4509f0",
+    "artifacts\\engine-functional\\r16-canvas-gpu-timestamp-source\\review-1q4qv1wo\\sources.json": "d13cca4c8ec253e17c45732afd6f3dddab7c38b8122530f16141c615804df93f",
+    "artifacts/engine-functional/R16/player-input-latency/run-eRylwR/result.json": "2f25532746307a025643ec00fa3a3c01eb59df18f6611a771518213117ed25c0",
+    "D:\\game-creator\\artifacts\\engine-functional\\r16-player-input-latency\\run-C8l3w9\\fixture\\neutral-ui-audio\\input-latency.player.json": "b3e7007d8ea3ff0cc42d5edae5f2ad3eb589b3ce06475169a231d323b8badb31",
+    "target/release/game-runtime.exe": "c7fae17ba020cdfcc0ca737540343c3f0660fa8d57bf0eac272b291e51ea9a32",
+    "target/release/ai-game-player.exe": "a1ba344b1492d74c3ccaff8ec1c1914f81f862c557e0224481040be238c8ef9c",
+    "target/debug/ui-runtime-v2.exe": "e43dd44735c07288c160b8b5cfdec7334dcdeb0835b2707abfd46aaddc5a23e7",
+    "target/debug/kernelctl.exe": "753aca82a4444669943f6c7be0b1b5a72a05ce40f1c6988d5f69339390e61778",
+    "target/debug/studio-host-clock.exe": "c8c6e844820608fcb697de3724c585411077e30806c8bbd25168e58ec4d285b9"
+  },
+  "cases": [
+    "exact-original-probe-reversal-and-fixture-current-input-bindings",
+    "current-isolated-default-Studio-build-no-renderer-overlay",
+    "original20-actual-composed-inputs-and32-voice-retirement",
+    "actual-GPU-device-timestamp-events-and-unmatched-scopes-inventory"
+  ],
+  "scope": "One isolated current ordinary Studio build with original unchanged20 semantic input/pixel/audio/retirement assertions atDPR1.5. Only diagnostic trace attachment, streamed recording and cleanup added by an exact reversible specialization. No original frame cardinality/budget/fixture/assertion relaxed. Original fixture subtree only is reused; its old complete source receipt is not readmitted. Native tool binaries explicit. Timestamp emission inventory is capability evidence only, not GPU main-pass timing,600 completed frames/allDPI/repetitions, default/counter neutrality, memory or whole-round qualification. Zero events is a missing measurement, not GPU zero work. No administrator/session/OS policy/backend changes, user-client restart, installation/publication or R17 authority.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

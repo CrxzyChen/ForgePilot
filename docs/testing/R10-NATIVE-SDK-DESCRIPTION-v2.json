@@ -1,0 +1,22 @@
+{
+  "acceptanceId": "P59-04",
+  "fixtureRevision": "native-sdk-description/2",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Describe every currently declared NativeContext operation, view read and module helper, with cost and visibility",
+    "Native /2-/7 selection controls minimum-version availability; first report requires-manifest-upgrade for too-old versions, otherwise requires-capability-selection for missing requiredCapability, otherwise available. Invalid configuration and legacy return no native operations.",
+    "Cost descriptions are algorithmic contracts, not timings; performance remains NOT_EVALUATED and operation counters NOT_IMPLEMENTED unless explicitly supplied",
+    "Human registry command, direct MCP tool and capabilities.list share exactly the same description",
+    "Returned data is independent and discovery never edits project files",
+    "Output validates against a versioned schema and missing or invalid metadata fails tests",
+    "Standalone bundled description works without repository source documents",
+    "Optional persistence operations require explicit native-persistence-mailbox/1 selection, advertise algorithmic O(Q) costs and current dispatch boundaries; null and unsupported capabilities reject selection.",
+    "Installed TypeScript declarations require capability narrowing, accept semantic request IDs and typed outcomes, and reject filesystem-shaped slot arguments",
+    "Schema rejects old /1 descriptions, unknown availability states and requires-capability-selection without requiredCapability; no performance or implementation qualification changes",
+    "All six supported manifest versions test optional persistence both absent and enabled; read-only project files and human/MCP/isolated bundle behavior remain equivalent"
+  ],
+  "commands": ["node scripts/check-r10-native-sdk-description.ts"],
+  "report": "artifacts/r10-native-sdk-description-v2/run-*/result.json",
+  "previousRevision": "R10-NATIVE-SDK-DESCRIPTION-v1.json"
+}

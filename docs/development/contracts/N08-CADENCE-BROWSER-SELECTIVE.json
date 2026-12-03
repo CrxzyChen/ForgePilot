@@ -1,0 +1,21 @@
+{
+  "identity": "n08-cadence-browser-selective/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "createdAt": "2026-10-20T03:57:14.251403+00:00",
+  "revision": "Distinct category set removes toplevel acrossallprocesses after firsttrace32MiB capacity rejection. Same256RAF/16384rows/32MiB/fullworkload/original4200lifecycle. Originalfailedwindow retained; no originalperformance qualification or favorable resampling.",
+  "rationale": "Truncated-prefix inventory155210events: base,toplevel22754+toplevel53759+toplevel,mojom10057 dominatevolume. Retain devtools.timeline,v8.execute,blink.user_timing,blink,blink.bindings forGC/message/script/render spans.",
+  "limitations": [
+    "No toplevel RunTask coverage in selectivewindow; uncovered cannot mean idle.",
+    "Same exact scalaridentity and8negativecontrols; all raw GC/message spans retained, nested union.",
+    "Originalfailedcleanup exit0/no matchinglive processes; no pretraceownedbirth census, cannotclaim13identityretirement."
+  ],
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\cadence-browser-trace-selective.mjs": "7b4f91ac904da2a74b7dca613c275e4a558a63587feffcbb9ac3d2f770bf9eee",
+    "D:\\game-creator\\scripts\\engine-product\\capture-cadence-selective.mjs": "f65b81a9e5514429cb099093ffe3b97e348fd30661e59792b0a0df3b84c6cb39",
+    "D:\\game-creator\\scripts\\engine-product\\analyze-cadence-window.py": "6f4656037c41551687e78efdadf4ecdb0f2ae4673459d949660fc6e34ca152bf",
+    "D:\\game-creator\\docs\\development\\contracts\\N08-CADENCE-BROWSER-WINDOW.json": "27d847f8f1fac350878774858085aafa0f0465890777728f20c340d6928018bc"
+  },
+  "volumeEvidence": "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-gvLuZW\\capture-hmo3K4\\truncated-volume-inventory.json",
+  "volumeSha256": "580cd30a4c0bcc2f58a308b9e78107e7a434c1609e2ecec039140dda393727c5",
+  "qualification": "NOT_RUN"
+}

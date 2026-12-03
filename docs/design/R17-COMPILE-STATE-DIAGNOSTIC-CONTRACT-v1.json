@@ -1,0 +1,25 @@
+{
+  "identity": "r17-compile-state-diagnostics/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": ["P88-02-C1", "P88-02-C2"],
+  "scope": "Project current bounded native-compile-diagnostics/1 errors into persisted runtime failure summaries used by runtime.read_state, runtime.read_trace and normal publication. Preserve all compiler rows and source locations, rather than a generic path-only message with file empty and line/column zero.",
+  "sourceContract": "docs/design/R17-COMPILE-DIAGNOSTIC-CONTRACT-v1.json",
+  "projection": {
+    "code": "Original TS<number> for complete compiler rows; NATIVE_COMPILE_FAILED for explicit omitted diagnostics",
+    "message": "Original flattened TypeScript message for complete rows; explicit omission reason for omitted rows",
+    "file": "Original project-relative path",
+    "positions": "One-based UTF-16 line/column/endLine/endColumn when AVAILABLE. When UNAVAILABLE, retain existing zero start-position sentinel, omit end positions and explicitly expose locationStatus UNAVAILABLE.",
+    "metadata": "severity error, actual failure Tick, phase game-runtime, null system/object/module IDs; never assign an unproven system or executing Tick to a compilation failure",
+    "diagnosticsStatus": "COMPLETE for every complete row, or a single explicit OMITTED_OVER_BUDGET/OMITTED_INVALID row with no partial list represented as complete",
+    "ownership": "Validate and detach once when recording failure. Each summary returns fresh rows, so consumer mutation cannot change retained failure state. Stop/recovery clears all compiler failure rows together with the original failure."
+  },
+  "budget": {
+    "maxDiagnosticArrayUtf8Bytes": 1048576,
+    "rationale": "Reuse the existing 1MiB diagnostic-return bound. Charge the mapped array including repeated runtime metadata, not merely the source DTO size; this bounds retained and published diagnostic data but is not a performance qualification or full response-envelope guarantee.",
+    "admission": "Validate source DTO and mapped rows before retaining or encoding output. Stop on overflow; omit the entire set. Omission row itself must fit; drop an oversized path explicitly with location unavailable. Existing outer transport admission remains independent."
+  },
+  "preserve": ["Original compiler domain errors and startup error DTO", "Non-compiler runtime/script/resource failures and overload diagnostics", "Session cleanup, failed status, ordered authoritative Ticks and explicit recovery", "Original 48 tasks/192 cases and formal dependencies"],
+  "verification": ["Same three presets and three ordinary entry paths as the Worker baseline; full startup failure DTO, repeated state and trace queries agree on both real compiler errors, including CRLF/CJK/surrogate positions.", "Mutating a returned human-service diagnostic does not affect subsequent state. Exact source restore permits two actual Ticks and stop; state/trace diagnostics clear on recovery.", "Direct projection checks cover input/retained-output mutation, complete/unavailable positions, exact UTF-8 output boundary, one-byte overflow, metadata expansion, invalid/omitted input and oversized-path fallback. Preserve original control/host regressions."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

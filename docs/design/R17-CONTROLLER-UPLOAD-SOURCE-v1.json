@@ -1,0 +1,29 @@
+{
+  "identity": "r17-controller-upload-source/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "selection": "Add player.diagnostics.controller-source to session12 only. No native operation or session/version upgrade. Existing source commands and shared one-pending source slot remain intact.",
+  "targets": "Exact tagged union: file roles controller/base/animation with path and contentSha256; mesh role with semantic resource and contentSha256. Model IDs resolve only through current scripts/runtime.json game-project/9 resource_catalog and native-resource-catalog/3 with exactly one matching mesh ID and matching declared SHA. No directory search or guessed path.",
+  "claims": "Verify supplied claims, not authenticated upload events, unique referrers, skin membership, decoder validity or authored causality. File targets establish current raw bytes only. Model receipts include current manifest/catalog hashes and resolved path; they do not claim that current catalog equals the captured runtime catalog.",
+  "io": "Canonical project-relative paths, reject junction/symlink segments, Windows device/ADS/reserved/private paths. Async descriptor read in64KiB chunks with regular-file identity,size,mtime,ctime checks before/after and owner checks across awaits. Recheck manifest/catalog exact hashes after resource verification; later opening must verify again. JSON file roles are raw bytes, not parsing or SDK admission.",
+  "bounds": {
+    "requestBytes": 8192,
+    "replyBytes": 16384,
+    "mcpWireBytes": 57344,
+    "pathAndIdentityUtf8Bytes": 4096,
+    "manifestBytes": 1048576,
+    "catalogBytes": 4194304,
+    "jsonResourceBytes": 4194304,
+    "meshResourceBytes": 67108864,
+    "readChunkBytes": 65536,
+    "pendingSourceReads": 1
+  },
+  "acceptance": [
+    "Freeze four actual human/sourceMCP failures across the two previously observed ordinary SDK9 controller project variants before production edits.",
+    "Exact detached target admission, malformed/path/hash/version/duplicate/catalog membership and stale content controls; exact per-file budgets with one-byte-over; cancellation during chunks and after close, changing manifest/catalog during target read, no alias escape.",
+    "Six actual human/source/privateMCP journeys verify controller/base/animation and four model resources from recorded uploads, compare resolved bytes/hashes/current catalog receipts, reject changed files/stale sessions, retain closed history, reject session11, two normal witnessed closes each.",
+    "Actual source slot busy both directions with inherited mesh/static/sprite reads; replacement/disposal during I/O discard late receipts. Source/private tools/list strict schema; targeted type/lint and real TS/Cargo guard. Original test assertions and formal33/48 unchanged."
+  ],
+  "next": "Connect verified controller resources to the Workbench with exact displayed-byte revalidation and lifetime/dirty-buffer guards; source receipt alone must not install documents.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

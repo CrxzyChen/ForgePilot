@@ -1,0 +1,15 @@
+{
+  "identity": "r18-studio-collector-parity/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "originalCases": ["P90-02-C4", "P92-01-C4"],
+  "scope": "Functional equivalence of the newly implemented Studio native commit ledger/publication and draw observer on the actual ordinary Workbench. Historical headless observer parity and continuous2d collection do not establish this comparison.",
+  "fixtures": "All three completed R18 authoring journey presets2d/3d/mixed, exact original source bytes and full object/animation/material populations. Seed1801. Two independent real Electron parents per preset; default first and selected second. No performance inference from this fixed order.",
+  "recipe": "Start paused with one ordinary Tick (public start requires1..8); Tick0 has empty input. For each following Tick1..143 queue input:neutral=value tick%5 with explicit target Tick, then advance in batches of at most8. Both modes use the same recipe and144committedTicks. This is an ordinary Studio recipe, not a replacement for the original headless Tick0 input assertion.",
+  "selection": "Same private candidate, conditional trusted constructor port from private parent environment. Selected mode also enables the existing per-canvas draw observer; default leaves it unselected. No public command or SDK selector. Current main/control/preload/worker/renderer source closure and actual native image bound.",
+  "commonInspection": "One private parent stdin request after Tick144 calls the existing host savePersistent method and records its actual full save. Common one-entry callable is installed at runtime construction in both modes and only invoked while paused; no simulation hook or per-frame I/O. Save dataVersion3 and exact payload/hash equality required, including solver state. This does not establish external-I/O rollback.",
+  "assertions": ["All inputs and authoritative Tick boundaries equal, no failed continuation", "Default metadata absent and no final ledger; selected metadata has same session/revision and contiguous144commit final ledger", "Exact full physics save data and SHA256 parity", "Actual final viewport RGBA pixels and geometry equal at Tick144", "Selected draw observer records valid actual frames and then stops; no record is called a present", "Each original source preserved; all six application exits and observed PID/birth retirements succeed"],
+  "stopCondition": "Exactly one144Tick pair per preset, six parents. Retain all failures; no adaptive repetition or unchanged long-run matrix.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "remaining": "Numerical observer cost, complete presentation/GPU/input/reference-machine and memory qualification remain separate. Functional parity alone cannot qualify performance."
+}

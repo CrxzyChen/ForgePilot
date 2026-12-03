@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "framework-performance-gate-plan",
+  "date": "2026-09-24",
+  "authority": "docs/architecture/0027-framework-owned-runtime-performance.md",
+  "capabilityScope": "docs/design/ENGINE-CAPABILITY-SCOPE.md",
+  "legacyGamePolicy": "Engine contracts may be explicitly versioned; existing games may migrate or be recreated. Neutral fixtures and ordinary SDK examples qualify the engine.",
+  "policyStatus": "OWNER_DIRECTED",
+  "implementationStatus": "NOT_IMPLEMENTED",
+  "qualificationStatus": "NOT_RUN",
+  "scope": ["sdk", "script-host", "runtime-session", "animation", "resources", "renderer", "input-scheduling", "default-entrypoints"],
+  "rules": [
+    {"id": "FP-01", "name": "persistent-session", "requires": ["revision-bound module reuse", "bounded semantic inputs and deltas", "rebuild and replay equivalence"]},
+    {"id": "FP-02", "name": "bounded-sdk-cost", "requires": ["documented operation costs", "no default per-read JSON roundtrip", "explicitly versioned identity and write-read semantics with preserved isolation and determinism"]},
+    {"id": "FP-03", "name": "incremental-updates", "requires": ["dependency-bound invalidation", "no unconditional full-static-world processing", "numeric determinism equivalence"]},
+    {"id": "FP-04", "name": "actor-animation-sharing", "requires": ["actor-level control", "compatible pose reuse across materials", "independent instance correctness"]},
+    {"id": "FP-05", "name": "resident-versioned-resources", "requires": ["bounded versioned caches", "change and device invalidation", "no unchanged warm-resource decode or static upload"]},
+    {"id": "FP-06", "name": "responsive-input", "requires": ["no input-thread monopolization by simulation", "ordered fixed ticks", "bounded queue and explicit overload"]},
+    {"id": "FP-07", "name": "consumer-driven-observation", "requires": ["bounded opt-in history", "no discarded full-history generation", "observation mode state equivalence"]},
+    {"id": "FP-08", "name": "default-path-parity", "requires": ["ordinary SDK fixtures", "preview and Player coverage", "no game-specific engine fast path"]}
+  ],
+  "gatePlan": [
+    {"id": "FPG-01", "rules": ["FP-01", "FP-02", "FP-03", "FP-07"], "kind": "work-counters-and-equivalence", "runner": null, "status": "NOT_IMPLEMENTED"},
+    {"id": "FPG-02", "rules": ["FP-04", "FP-05"], "kind": "resource-and-animation-lifecycle", "runner": null, "status": "NOT_IMPLEMENTED"},
+    {"id": "FPG-03", "rules": ["FP-06", "FP-08"], "kind": "reference-hardware-and-real-interaction", "runner": null, "status": "NOT_IMPLEMENTED"}
+  ],
+  "candidateProfile": {
+    "status": "UNQUALIFIED_TARGET",
+    "referenceHardware": null,
+    "fixtureRevision": null,
+    "resolution": [1280, 720],
+    "simulationHz": 60,
+    "frameP95TargetMs": 16.7,
+    "inputToVisibleP95TargetMs": 100,
+    "note": "Initial target only. Freeze measured hardware, workload, sampling and memory budgets before performance qualification; this file does not claim passing performance."
+  },
+  "requiredEvidence": ["sourceHash", "binaryHash", "projectHash", "fixtureId", "hardwareAndDriver", "buildProfile", "samplingMethod", "operationCounters", "timingSamples", "memoryObservations", "correctnessResult", "invalidationResult", "limitations"],
+  "baselineEvidence": ["docs/testing/RECONNECT-PLAYER-RESPONSIVENESS-2026-09-24.md"],
+  "exceptions": []
+}

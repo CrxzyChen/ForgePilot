@@ -1,0 +1,14 @@
+{
+  "version": "r10-native-animation-webgl/1",
+  "fixture": "Ordinary native animation two actors with 1/4/8 material parts; committed snapshots at ticks 0,3,4,20 from run-bvpv1z9z",
+  "resolution": [320, 240],
+  "assertions": [
+    "Real Electron WebGL2 uses production drawWebGl3D and preview-worker animation resources",
+    "All twelve frames contain both actors; tick 0 and 20 differ; paused left actor pixels at ticks 3 and 4 match",
+    "Compatible actor pose sampling per frame does not exceed two for every material count",
+    "Against recorded Player reference: foreground IoU >=0.98 and each actor foreground centroid distance <=1 pixel"
+  ],
+  "foreground": "green > red + 10 and blue > red + 10",
+  "scope": "Production viewport renderer inside isolated hidden Electron window; not full Studio shell input, performance qualification or advanced animation coverage",
+  "qualification": "NOT_RUN"
+}

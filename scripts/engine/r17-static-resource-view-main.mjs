@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {app,BrowserWindow} from 'electron';
+const {out}=JSON.parse(readFileSync(process.argv[2],'utf8'));app.setPath('userData',out+'/user-data');
+let win;const cases=[];const js=s=>win.webContents.executeJavaScript(s);const pause=()=>new Promise(r=>setTimeout(r,40));
+async function wait(s){const end=Date.now()+6000;while(Date.now()<end){if(await js(s))return;await pause();}throw Error('view timeout: '+s);}
+async function show(path,data,image=null){const doc=await js(`window.show(${JSON.stringify(path)},${JSON.stringify(Array.from(data))},${JSON.stringify(image)})`);await wait(`document.querySelector('[data-static-resource-view]')?.dataset.path===${JSON.stringify(path)}`);return doc;}
+async function screenshot(name){writeFileSync(out+'/'+name+'.png',(await win.webContents.capturePage()).toPNG());}
+void app.whenReady().then(async()=>{try{
+ win=new BrowserWindow({show:false,width:960,height:640,webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true}});await win.loadURL(pathToFileURL(out+'/index.html').href);await wait(`typeof window.show==='function'`);
+ // Browser-generated PNG is a controlled fixture; production Rust inspection is covered separately.
+ const png=await js(`(()=>{const c=document.createElement('canvas');c.width=c.height=4;const x=c.getContext('2d');x.fillStyle='#49cddd';x.fillRect(0,0,4,4);return Array.from(Uint8Array.from(atob(c.toDataURL().split(',')[1]),c=>c.charCodeAt(0)));})()`);
+ const image=await show('assets/verified.png',png,{mime:'image/png',width:4,height:4});await wait(`document.querySelector('img')?.naturalWidth===4`);
+ assert.deepEqual(await js(`(async()=>Array.from(new Uint8Array(await(await fetch(document.querySelector('img').src)).arrayBuffer())))()`),png);cases.push({id:'image-exact-verified-blob',status:'PASS',hash:image.hash});
+ await show('assets/broken.png',[0,1,2],{mime:'image/png',width:4,height:4});await wait(`document.querySelector('[role="alert"]')?.textContent.includes('图片无法显示')`);cases.push({id:'browser-decode-failure-explicit-controlled',status:'PASS'});
+ const obj=Buffer.from('v 0 0 0\n'.repeat(10000));await show('assets/'+('long-name-'.repeat(14))+'.obj',obj);assert(await js(`document.querySelector('textarea').readOnly&&document.querySelector('textarea').value.length===65536&&document.body.textContent.includes('仅显示前 64 KiB 文本')&&document.body.textContent.includes('未解码模型')`));cases.push({id:'obj-bounded-readonly-raw-text',status:'PASS'});
+ win.show();win.focus();await js(`document.querySelector('textarea').focus()`);win.webContents.sendInputEvent({type:'keyDown',keyCode:'Tab'});win.webContents.sendInputEvent({type:'keyUp',keyCode:'Tab'});win.webContents.sendInputEvent({type:'keyDown',keyCode:'Tab'});win.webContents.sendInputEvent({type:'keyUp',keyCode:'Tab'});await js(`document.querySelector('textarea').focus()`);await pause();
+ const focus=await js(`({readonly:document.activeElement.readOnly,visible:document.activeElement.matches(':focus-visible'),outline:getComputedStyle(document.activeElement).outlineStyle,accent:getComputedStyle(document.activeElement).getPropertyValue('--accent').trim()})`);assert(focus.readonly&&focus.visible);assert.notEqual(focus.outline,'none');assert.equal(focus.accent,'#49cddd');await screenshot('obj-normal');
+ win.webContents.setZoomFactor(1.5);await js(`document.getElementById('root').style.width='260px'`);await pause();const geometry=await js(`(()=>{const p=document.querySelector('[data-static-resource-view]');return{scroll:p.scrollWidth,client:p.clientWidth};})()`);assert(geometry.scroll<=geometry.client+1);await screenshot('obj-260-150');cases.push({id:'keyboard-and260px150percent',status:'PASS',focus,geometry});
+ await show('assets/raw.glb',Buffer.alloc(512,0x61));assert(await js(`document.body.textContent.includes('原始二进制字节')&&document.body.textContent.includes('仅显示前 256 字节')&&document.body.textContent.includes('未解码模型')&&document.querySelector('textarea').value.split('\\n').length===16`));await screenshot('glb-260-150');cases.push({id:'glb-bounded-raw-hex-no-model-decode',status:'PASS'});
+ await show('assets/nonutf8.obj',[255,254,0]);assert(await js(`document.body.textContent.includes('原始二进制字节')&&document.querySelector('textarea').value==='00000000  ff fe 00'`));cases.push({id:'nonutf8-obj-explicit-hex-fallback',status:'PASS'});
+ writeFileSync(out+'/observations.json',JSON.stringify({status:'PASS',scope:'CONTROLLED_BYTES_REAL_RENDERER_VIEW_NOT_NATIVE_MESH_JOURNEY',cases},null,2));win.destroy();app.exit(0);
+}catch(e){writeFileSync(out+'/observations.json',JSON.stringify({status:'FAIL',cases,error:String(e.stack??e)},null,2));console.error(e);if(win)win.destroy();app.exit(1);}});

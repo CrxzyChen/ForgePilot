@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { readFileSync,writeFileSync } from 'node:fs';
+import { resolve,join } from 'node:path';
+import { fingerprintChangeSetAssetSource } from '../studio/workspace/changesets/asset-source-snapshot.ts';
+import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
+const base=resolve('artifacts/engine-product/N14/03-scene-gameplay/large-01'),root=join(base,'frontier'),path='scenes/main.game.json';
+const source=readFileSync(join(root,path),'utf8'),input=JSON.parse(readFileSync('artifacts/c05-source-format-20261105/operation.json','utf8'));
+const registry=new StudioCommandRegistry({projectRoot:root,kernelCliPath:resolve('target/debug/kernelctl.exe')});
+const service=new StudioChangeSetService({projectRoot:root,kernelCliPath:resolve('target/debug/kernelctl.exe'),registry});
+const before=fingerprintChangeSetAssetSource(root),cases=[],times:any={};
+const operations=[{command:'scene.transform.move',input}];
+const timed=async(name:string,fn:()=>any)=>{const t=performance.now();const v=await fn();times[name]=performance.now()-t;return v;};
+try{
+ const a=await timed('preview',()=>service.propose({summary:'One-unit scene edit',operations}));
+ const b=await timed('repeat',()=>service.propose({summary:'Repeat identical edit',operations}));
+ assert.deepEqual(a.files,b.files);assert.equal(a.files.length,1);assert.equal(a.files[0].path,path);
+ const review=service.readCompleteReviewBytes({id:a.id,proposalHash:a.proposalHash,path,side:'after'}).bytes!;
+ assert(review.length<Buffer.byteLength(source)+100);
+ cases.push('full current10 project fits unchanged snapshot budget before and after compact edit');
+ const approved=await timed('approval',()=>service.approve(a.id));assert.deepEqual(approved.files,a.files);
+ await timed('apply',()=>service.apply(a.id));
+ const after=readFileSync(join(root,path),'utf8');assert.equal(after,review.toString('utf8'));
+ const expected=JSON.parse(source);expected.objects.find((o:any)=>o.id===input.objectId).components.find((c:any)=>c.type==='core:transform3d').data.position=input.value;
+ assert.deepEqual(JSON.parse(after),expected);cases.push('repeated preview, approval and applied bytes equal; only selected position changed');
+ registry.execute('history.undo');assert.equal(readFileSync(join(root,path),'utf8'),source);assert.equal(fingerprintChangeSetAssetSource(root),before);
+ registry.execute('history.redo');assert.equal(readFileSync(join(root,path),'utf8'),after);cases.push('undo exact original bytes and full fingerprint; redo exact approved bytes');
+ const stale=await timed('stalePreview',()=>service.propose({summary:'Stale candidate',operations:[{command:'scene.transform.move',input:{...input,value:{...input.value,x:input.value.x+1}}}]}));
+ registry.execute('scene.transform.move',{...input,value:{...input.value,x:input.value.x+2}});
+ assert.throws(()=>service.approve(stale.id));assert.equal(service.read(stale.id).status,'awaitingApproval');
+ registry.execute('history.undo');assert.equal(readFileSync(join(root,path),'utf8'),after);
+ registry.execute('history.undo');assert.equal(readFileSync(join(root,path),'utf8'),source);assert.equal(fingerprintChangeSetAssetSource(root),before);
+ cases.push('source version change rejects stale approval; cleanup restores entire source fingerprint');
+ const result={status:'PASS',cases,times,sourceBytes:Buffer.byteLength(source),candidateBytes:Buffer.byteLength(after),sourceRestored:true,fingerprint:before,proposalIds:[a.id,b.id,stale.id]};
+ writeFileSync(join(base,'changeset-check.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+}finally{registry.dispose();}

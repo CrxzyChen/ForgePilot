@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { inspectAudioCandidate } from '../studio/workspace/audio-candidate-inspection.ts';
-import { ProjectError } from '../studio/project/project-types.ts';
+import { ProjectError } from '../studio/contracts/project.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const player =

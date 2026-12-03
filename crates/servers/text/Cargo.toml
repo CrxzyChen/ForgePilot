@@ -1,0 +1,22 @@
+[package]
+name = "ai-game-text"
+description = "CPU fonts, paragraph flow, positioned text and glyph residency"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ai-game-core = { path = "../../engine-core" }
+ab_glyph = "=0.2.32"
+sha2 = "=0.10.9"
+unicode-segmentation = "=1.13.3"
+harfrust = "=0.16.0"
+unicode-bidi = "=0.3.18"
+serde = { version = "1", features = ["derive", "rc"] }
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true

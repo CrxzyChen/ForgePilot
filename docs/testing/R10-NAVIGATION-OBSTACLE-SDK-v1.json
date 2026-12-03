@@ -1,0 +1,20 @@
+{
+  "version": "r10-navigation-obstacle-sdk/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Explicit navigation obstacle writers, bounded deferred SDK edits and native physical following",
+  "authority": "Optional obstacle_writers in native-navigation/1 lists existing system IDs; absent means no write authority. Does not grant physical collider creation or movement.",
+  "api": {
+    "updateNavigationObstacles": "{expectedRevision, changes:[{op:upsert,obstacle:{id,min,max}} | {op:remove,id}]} -> void",
+    "readNavigationMesh": "Committed revision and bounded obstacle catalog; detached snapshot, callback-scoped"
+  },
+  "limits": {"changesPerTick":16,"obstacleCatalog":16,"agents":128,"queryUnitsPerTick":64,"gridCells":16384,"gridSpans":16384},
+  "ordering": "Guest success, destination/cancel intents, cancel removed agents, one combined obstacle commit using actual physical anchors, path search, follow, physics. A changed mesh keeps destination version and replaces live mesh tokens. Same-content edits do not rebuild.",
+  "checks": [
+    "Selected SDK in ordinary typed /7 and /8 projects changes a route around a physical wall and arrives within .15 by Tick 1200, repeated in three fresh hosts",
+    "Committed mesh state is unchanged during callbacks; no-op updates preserve mesh revision and generation counters",
+    "Writer omission/unknown writer/duplicate writer, missing permission, expired callbacks before JS getters, stale revision, duplicate per-Tick IDs, invalid bounds and capacity reject",
+    "Guest failure discards pending edits; invalid caught edits leave later valid commands usable; engine-phase failures quarantine without claiming full solver rollback",
+    "Cancelled/removed agents do not replan; live agents use actual physical anchors and keep destination versions; obstacle removal restores routing"
+  ],
+  "qualification": "NOT_RUN; real window/AI journeys, complete physical saves, timings and lifecycle qualification remain required"
+}

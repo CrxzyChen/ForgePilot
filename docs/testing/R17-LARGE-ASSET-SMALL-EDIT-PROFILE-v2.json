@@ -1,0 +1,38 @@
+{
+  "identity": "r17-large-asset-small-edit/2",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "tasks": ["P87-02", "P88-01", "P89-01"],
+  "originalCases": [
+    "P87-02-C2",
+    "P88-01-C1",
+    "P88-01-C2",
+    "P88-01-C3",
+    "P89-01-C2"
+  ],
+  "fixture": {
+    "parent": "r17-neutral-authoring-source/5",
+    "preset": "2d",
+    "seed": 1701,
+    "asset": "A valid RGBA8 PNG, 4096 by 2560, unfiltered scanlines and level-0 zlib. Encoded bytes exceed 40 MiB without trailing padding. Declare its actual hash in native-resource-catalog/3 and bind it to a real render:sprite2d component under Game SDK 2.0.0-preview.10 and game-project/10.",
+    "minimumEncodedBytes": 41943040,
+    "maximumEncodedBytes": 67108864,
+    "decodedBytes": 41943040,
+    "edit": "Write one short docs/asset-capacity-note.txt file with an exact base hash. The selected asset bytes and hash never change."
+  },
+  "requiredScenarios": [
+    "Current ordinary compiler and installed image decoder admit the actual sprite resource; extension/registration alone is insufficient.",
+    "Direct preparation and shared Worker preparation both return exactly the same single-file review, without writing source or including asset bytes in the returned proposal.",
+    "Actual MCP proposal, approval/application, addressed rollback proposal/application restore the original owned text bytes. Asset identity and full source fingerprint are preserved across the complete round trip.",
+    "Rejected baseline proposals leave no changed source, persisted review or leaked preview scratch. Record actual errors, never recode the old source-size rejection as success."
+  ],
+  "migrationRequirements": [
+    "Separate editable source, asset inventory/hash, binary bytes, selected changes, temporary snapshots and transport accounting; retain source file/traversal bounds and semantic fingerprint identity.",
+    "No hardlink or symlink from a candidate into original storage. Stream binary copies with bounded buffers; detect replacement, actual growth and hash conflicts. Final parent revalidation still includes unchanged assets.",
+    "Existing 16-operation/file, diff and complete-envelope guards remain until their own versioned migration. No implicit permission, approval, rollback or external-conflict exemption.",
+    "Retain old v1 source-budget regressions and failed receipts. Implement separate v2 expectations; any changed scope must be explicit.",
+    "This fixture proves capacity for this admitted asset and small edit only. Compiler decoding cost, full native rendering, working-memory qualification and arbitrary project size are separate."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

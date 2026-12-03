@@ -1,5 +1,5 @@
+import type { AssetGenerationApprovalPolicy } from '../studio/contracts/commands/asset-jobs.ts';
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import {
   cpSync,
   mkdtempSync,
@@ -11,12 +11,9 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-import { ProjectError } from '../studio/project/project-types.ts';
+import { ProjectError } from '../studio/contracts/project.ts';
 import { ProviderModelCatalogService } from '../studio/settings/provider-model-catalog-service.ts';
-import {
-  StudioAssetJobBroker,
-  type AssetGenerationApprovalPolicy,
-} from '../studio/workspace/studio-asset-job-broker.ts';
+import { StudioAssetJobBroker } from '../studio/workspace/asset-jobs/index.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
 
 const repository = resolve(process.cwd());
@@ -64,7 +61,7 @@ function allText(path: string): string {
 }
 
 try {
-  cpSync(join(repository, 'examples', 'tank-arena'), projectRoot, {
+  cpSync(join(repository, 'fixtures', 'authoring', 'tank-arena'), projectRoot, {
     recursive: true,
     filter: (source) =>
       !['.git', '.aigame', 'out', 'dist'].includes(
@@ -199,6 +196,9 @@ try {
     completionRunId: string;
     planStepId: string | null;
   } | null = null;
+  const providerBytesBefore = readFileSync(
+    join(projectRoot, '.ai/providers.json'),
+  );
   const broker = new StudioAssetJobBroker({
     projectRoot,
     registry,
@@ -217,6 +217,10 @@ try {
       return secret;
     },
   });
+  assert.deepEqual(
+    readFileSync(join(projectRoot, '.ai/providers.json')),
+    providerBytesBefore,
+  );
   const disconnectedBroker = new StudioAssetJobBroker({
     projectRoot,
     registry,
@@ -409,20 +413,26 @@ try {
   assert.equal(musicReady.status, 'awaitingReview');
   assert.match(outbound.at(-1)?.url ?? '', /\/v1\/music/u);
 
-  const legacy = broker.submit({
-    kind: 'audio',
+  assert.throws(
+    () =>
+      broker.submit({
+        // @ts-expect-error retired public capability must also be rejected at runtime
+        kind: 'audio',
+        providerId: 'local-placeholder',
+        prompt: 'retired alias',
+        outputName: 'retired.wav',
+        variants: 1,
+      }),
+    { code: 'ASSET_JOB_KIND_INVALID' },
+  );
+  const speech = broker.submit({
+    kind: 'speechGeneration',
     providerId: 'local-placeholder',
-    prompt: 'legacy narration fixture',
-    outputName: 'legacy.wav',
+    prompt: 'current narration fixture',
+    outputName: 'speech.wav',
     variants: 1,
   });
-  assert.equal(legacy.kind, 'speechGeneration');
-  assert.deepEqual(legacy.legacyMigration, {
-    requestedCapability: 'audio',
-    resolvedCapability: 'speechGeneration',
-    rule: 'audio-to-speech-generation-v1',
-  });
-  assert.equal(broker.run(legacy.id).status, 'awaitingReview');
+  assert.equal(broker.run(speech.id).status, 'awaitingReview');
 
   assert.throws(
     () =>
@@ -669,36 +679,41 @@ try {
     reloaded.list().find((job) => job.id === diagnosticFailure.id)?.failure,
     diagnosticFailure.failure,
   );
-  const legacyPath = join(projectRoot, '.aigame/local/asset-jobs/jobs.json');
-  const legacyStore = JSON.parse(readFileSync(legacyPath, 'utf8'));
-  const legacyCandidateJob = legacyStore.jobs.find(
-    (job: { id: string }) => job.id === sound.id,
-  );
-  const invalidLegacy = Buffer.from('ID3P29-DETERMINISTIC-AUDIO');
-  const outboundBeforeLegacyReload = outbound.length;
-  writeFileSync(
-    join(projectRoot, legacyCandidateJob.candidates[0].path),
-    invalidLegacy,
-  );
-  delete legacyCandidateJob.candidates[0].media;
-  legacyCandidateJob.candidates[0].sha256 = createHash('sha256')
-    .update(invalidLegacy)
-    .digest('hex');
-  writeFileSync(legacyPath, JSON.stringify(legacyStore));
-  const legacyReload = new StudioAssetJobBroker({ projectRoot, registry });
-  const invalidJob = legacyReload.list().find((job) => job.id === sound.id)!;
-  assert.equal(invalidJob.status, 'failed');
-  assert.equal(invalidJob.failure?.code, 'ASSET_AUDIO_LEGACY_UNVERIFIED');
-  assert.equal(invalidJob.candidates[0]?.media.kind, 'audio');
+  const storePath = join(projectRoot, '.aigame/local/asset-jobs/jobs.json');
+  const currentBytes = readFileSync(storePath);
+  const currentStore = JSON.parse(currentBytes.toString());
+  assert.equal(currentStore.schemaVersion, '2.0.0');
+  const outboundBeforeRejectedReload = outbound.length;
+  const oldBytes = JSON.stringify({ ...currentStore, schemaVersion: '1.0.0' });
+  writeFileSync(storePath, oldBytes);
+  assert.throws(() => new StudioAssetJobBroker({ projectRoot, registry }), {
+    code: 'ASSET_JOB_STORE_VERSION_UNSUPPORTED',
+  });
   assert.equal(
-    legacyReload.list().length,
-    legacyStore.jobs.length,
-    'Other job history survives',
+    readFileSync(storePath, 'utf8'),
+    oldBytes,
+    'Rejected store is never rewritten',
   );
+  const invalidStore = structuredClone(currentStore);
+  delete invalidStore.jobs.find((job: { id: string }) => job.id === sound.id)
+    .candidates[0].media;
+  const invalidBytes = JSON.stringify(invalidStore);
+  writeFileSync(storePath, invalidBytes);
+  assert.throws(() => new StudioAssetJobBroker({ projectRoot, registry }), {
+    code: 'ASSET_JOB_STORE_INVALID',
+  });
+  assert.equal(readFileSync(storePath, 'utf8'), invalidBytes);
   assert.equal(
     outbound.length,
-    outboundBeforeLegacyReload,
-    'Recovery must not resubmit a paid job',
+    outboundBeforeRejectedReload,
+    'Rejected records never resubmit a paid job',
+  );
+  writeFileSync(storePath, currentBytes);
+
+  assert.deepEqual(
+    readFileSync(join(projectRoot, '.ai/providers.json')),
+    providerBytesBefore,
+    'Media generation and recovery preserve provider source bytes',
   );
   console.log(
     JSON.stringify(
@@ -710,7 +725,9 @@ try {
           'elevenlabs-sound-effect',
           'elevenlabs-music',
         ],
-        legacyAudioMigration: true,
+        retiredAudioAliasRejected: true,
+        unsupportedStoreRejectedWithoutWrite: true,
+        providerSourcePreserved: true,
         outboundRequests: outbound.length,
         idempotentRetry: true,
         failureCategories: expectedCategories.map(([, category]) => category),

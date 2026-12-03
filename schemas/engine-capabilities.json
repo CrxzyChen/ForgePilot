@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aigame.local/schemas/engine-capabilities.json",
+  "title": "Engine capability requirements / 1",
+  "description": "Authored requirements only. Provider profiles and qualification results are never accepted as project claims.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "features"
+  ],
+  "properties": {
+    "version": {
+      "const": "engine-capability-requirements/1"
+    },
+    "features": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "contract",
+          "fallback"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 96,
+            "pattern": "^[a-z0-9_.-]+:[a-z0-9_.:-]+$"
+          },
+          "contract": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "fallback": {
+            "enum": [
+              "reject",
+              "disable"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$comment": "Semantic admission rejects duplicate feature IDs, even when versions or fallback values differ. Unknown required IDs and contract mismatches are rejected by Application using actual provider facts."
+}

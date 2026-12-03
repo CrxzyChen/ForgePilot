@@ -1,0 +1,12 @@
+{
+  "version": "n08-pose-input-focus-boundary/1",
+  "status": "FROZEN_BEFORE_METHOD_CHANGE",
+  "failure": "artifacts/engine-product/N08/native-pose-input-CgmuAd/pose-input-iligytx8/result.json",
+  "candidate": "artifacts/engine-product/N08/host-services-verification-bzrgyrhs/after/build-binding.json",
+  "observed": "KeyD press accepted at displayed Tick979, sequence1 committed at981. No subsequent key event, but sequence2 committed at1196 before close. Held1 has200/234 correct and34 opposite observations; no latency samples. Original result remains FAIL.",
+  "hypothesis": "An uncommanded focus release changed authoritative input; do not label this a pose calculation failure or claim the originating OS event was captured.",
+  "diagnostic": "On the same owned ordinary binary/fixture, establish actual focus and held1, restore the previously foreground window, verify held0 plus a second committed input without a posted key-up. Record foreground handles/timestamps, trace and normal close. No engine change or suppressed release.",
+  "methodCorrection": "Posted-input measurements do not claim physical keyboard or foreground focus. Restore the pre-test foreground before warmup and hold measurements; keep target visible/topmost with existing occlusion checks. Require target remains unfocused throughout sampling and reject any focus transition. Studio records pre-launch foreground and passes it to the child observer. Do not force focus during measured samples.",
+  "preservedAssertions": ["same fixture/resources/landmarks", "300ms settling and4second holds", "at least100 observations,90percent intended and zero opposite classifications", "120 alternating inputs,3 predetermined repetitions, P95<=100ms", "process birth, occlusion, full source binding and normal retirement", "no retry of a failed measured window within a collection"],
+  "acceptance": "Preserve the failed collection. Bind the corrected method and all new windows, then repeat three pose windows per host. Reuse only unchanged successful frame/image evidence. No historical failure is silently overwritten or reclassified as a pass."
+}

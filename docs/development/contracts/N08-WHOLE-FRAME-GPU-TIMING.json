@@ -1,0 +1,42 @@
+{
+  "identity": "n08-whole-frame-gpu-timing/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\whole-frame-gpu-before-owrd6tl0\\webgl3d-renderer.ts",
+      "sha256": "3503fbb638b449b694c9c97a60ae1a4b484fbaa168bf4973bad4abc977e9da4c"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-gpu-pass-observer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\whole-frame-gpu-before-owrd6tl0\\webgl-gpu-pass-observer.ts",
+      "sha256": "1db63629531933518828aa681005d35c9b3570d07c0f07335093dc1068c892f7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\whole-frame-gpu-before-owrd6tl0\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\whole-frame-gpu-before-owrd6tl0\\controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/raf-visibility-progress-q9ter9yz/result.json",
+  "scope": "Diagnostic build only: move existing optional main timer for async controller frames to after draw-ready before default clear, and end after selected2d overlay plus linear composite. Includes shadow,main,overlay,composite and command-stream gaps; excludes deformation before barrier, browser compositor and scanout. Sync remains original main-only and must not be misclassified.",
+  "correlation": "Scalar events20/21/22 identify timer begin/end/present by private frame ordinal,tick,submissions; associate main fence only when created after present inside the same successful draw callback. Holds have0submissions and no new main fence. Validate against animation query fence IDs. Keep initial/terminal incomplete boundary explicit.",
+  "invariants": [
+    "No production file change,extra poll,tick/candidate replacement or changed target budgets.",
+    "Same observer disjoint/ownership/error/pending16/sample4096 constraints and full retirement.",
+    "Normal composition,READusage,complete validation,2prechecks,original1198objects/32actors/128parts/720p and120inputpixel collection.",
+    "Scalar trace retains16384capacity; overflow is failure, not truncation success."
+  ],
+  "checks": [
+    "Existing actual GPU observer lifecycle assertions",
+    "Original input/pixel/ledger/audio/13process retirement",
+    "Full timer begin/end/present/fence pairing and negative controls",
+    "Different CPU/GPU clocks never subtracted; added queries not ordinary qualification"
+  ],
+  "qualification": "NOT_RUN"
+}

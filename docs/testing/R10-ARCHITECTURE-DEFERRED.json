@@ -1,0 +1,85 @@
+{
+  "version": "r10-deferred-work/1",
+  "identity": "r10-architecture/1",
+  "scope": "Existing gaps and observations only; no functional implementation authorized by this registry.",
+  "items": [
+    {
+      "id": "D01",
+      "status": "DEFERRED",
+      "area": "capability delivery",
+      "observation": "Installed discovery reports implementation=partial, qualification=NOT_EVALUATED, evidence=NOT_BOUND. Per-backend/guest/host delivery must be proved separately.",
+      "source": "studio/capabilities/game-sdk-description.ts"
+    },
+    {
+      "id": "D02",
+      "status": "DEFERRED",
+      "area": "animation",
+      "observation": "Current control methods do not supply advanced blend/state-machine/event/root-motion/socket controls.",
+      "source": "studio/capabilities/game-sdk-description.ts"
+    },
+    {
+      "id": "D03",
+      "status": "DEFERRED",
+      "area": "audio",
+      "observation": "Committed voice control state does not establish resource/device playback support.",
+      "source": "sdk/game-sdk/game-sdk.d.ts"
+    },
+    {
+      "id": "D04",
+      "status": "DEFERRED",
+      "area": "save delivery",
+      "observation": "Cross-host save-format interchange is not implemented; solver and external I/O rollback are separate guarantees.",
+      "source": "sdk/game-sdk/game-sdk.d.ts"
+    },
+    {
+      "id": "D05",
+      "status": "DEFERRED",
+      "area": "visual/performance qualification",
+      "observation": "GPU/window and CPU performance qualification not provided by the sole SDK gate; current R10 does not implement qualification or measurement tools.",
+      "source": "docs/testing/SINGLE-GAME-SDK-ACCEPTANCE.json"
+    },
+    {
+      "id": "D06",
+      "status": "DEFERRED",
+      "area": "test execution coverage",
+      "observation": "Cleanup evidence records ignored Player cases and statically migrated runners without fresh execution. Source identities below remain NOT_RUN, not inherited PASS.",
+      "source": "docs/testing/PROJECT-CLEANUP-ACCEPTANCE.json"
+    }
+  ],
+  "knownFailureObservations": [
+    {
+      "id": "F01",
+      "status": "HISTORICAL_RESOLVED_NOT_REVALIDATED",
+      "observation": "Interrupted incremental linker errors were recorded and recovered during cleanup. Do not silently remove this observation or introduce runtime retry/cache deletion.",
+      "source": "docs/testing/PROJECT-CLEANUP-ACCEPTANCE.json"
+    },
+    {
+      "id": "F02",
+      "status": "DEFERRED_EXISTING_TEST_SOURCE_LINT",
+      "observation": "Broad scripts/r10 directory lint included retained historical regression helpers and found pre-existing explicit-any/unsafe chaining plus duplicate worldRuntimePath keys in live-runtime-publication-host.ts and authoring-public-checks.ts. These unchanged source files predate this Goal; target new architecture gate files separately. No existing defect repair under FRAMEWORK_ONLY.",
+      "command": "npx oxlint scripts/r10 scripts/check-r10-architecture-inventory.ts scripts/check-r10-architecture-boundaries.ts scripts/check-r10-architecture-test-map.ts",
+      "sourceFiles": [
+        "scripts/r10/live-runtime-publication-host.ts",
+        "scripts/r10/authoring-public-checks.ts"
+      ],
+      "scope": "Existing helpers are not accepted by P64 structural tests."
+    },
+    {
+      "id": "F03",
+      "status": "DEFERRED_PREEXISTING_ASSERTION_MISMATCH",
+      "observation": "Retained immutable-projection regression expects 512 component copies on public restore; transferred-checkpoint implementation reports 0. Frozen original session/world and original assertion reproduce the same failure at line 167. Assertions and implementation are unchanged; no qualification claimed.",
+      "sourceFiles": [
+        "scripts/check-r10-native-immutable-projection.ts",
+        "studio/presentation/native-world-projection.ts",
+        "studio/runtime-host/native-project-session.ts"
+      ],
+      "evidence": [
+        "artifacts/r10-architecture/P66-02/run-5Glbe5/result.json"
+      ],
+      "baselineScope": "Frozen pre-migration session/world/test, imports rebased to unchanged current dependencies"
+    }
+  ],
+  "currentFunctionalFailureStatus": "EXPLICIT_PREEXISTING_FAILURE_F03",
+  "currentFunctionalSkipStatus": "Source-declared ignores are indexed; runtime skips must be recorded by later affected-behavior gates.",
+  "policy": "Fix only migration-introduced regressions. Existing failures remain explicit; missing capability cannot be made PASS by fake success."
+}

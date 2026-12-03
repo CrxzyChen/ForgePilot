@@ -1,0 +1,8 @@
+{
+  "identity": "r16-presentmon-console-diagnostic/1",
+  "status": "FROZEN_BEFORE_LAUNCH",
+  "parent": "docs/testing/R16-PRESENTMON-OFFLINE.json",
+  "hypothesis": "The installed NVIDIA fork exited1 without stdout/stderr under CREATE_NO_WINDOW. Static tool strings contain every requested option and the original tool hash still matches. Check whether an inherited pseudoconsole reveals a console initialization diagnostic or produces CSV. This does not assert that lack of a console caused the original failure.",
+  "procedure": "Same installed executable/hash, same saved ETL and owned historical process filter33048, same no_top/qpc_time/verbose/dont_restart_as_admin options, new output directory. Require parent stdin/stdout isatty. Inherit pseudoconsole, remove only CREATE_NO_WINDOW and pipe redirection. Bound the exact child120seconds, persist PID/command/times/exit and any generated CSV. Preserve original failure and do not retry valid performance samples.",
+  "limits": "Offline tool diagnostic only. No live capture, service start, driver installation, elevation, system setting or user-client change. Console output is available through the task terminal and is not claimed byte-complete in the filesystem receipt. CSV existence/schema alone is not GPU timestamp,mainpass,600frame,currentrevision or fullround qualification."
+}

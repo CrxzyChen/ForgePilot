@@ -1,0 +1,32 @@
+{
+  "identity": "n08-render-worker-resident-transport/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/render-worker-feasibility-progress-g97o0lvh/result.json",
+  "sources": [
+    {
+      "path": "studio/presentation/native-render-bridge.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-resident-before-nuqt6v14\\native-render-bridge.ts",
+      "sha256": "2b7a0e8499854cccdeaa5e1486f660a90002f426d58bf50d98ec1ba753aa9157"
+    },
+    {
+      "path": "studio/presentation/native-controller-render-transport.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-resident-before-nuqt6v14\\native-controller-render-transport.ts",
+      "sha256": "0de6c570af3eac3ef7018b4ff43b0c35d12a1c98c5537a29c425ab6ba43d6bb3"
+    }
+  ],
+  "scope": "Add explicit private native-presentation-transfer/1 decoder ownership using existing complete transferred numeric admission and lazy presentation materialization; existing default/native-worker-transfer semantics unchanged. Add renderer Worker content owner with one resource revision and one frame baseline, strict generation/serial/resource revision and exact installed decoder. New path exercised by real Worker before ordinary integration; no default entry switch yet.",
+  "resources": "Cold controller-only ready resources copied once per revision,4tested parts with hard16model/16animation maximum and bounded128MiB structured payload estimate plus256MiB decoded and384MiB GPU existing model admission. No loader AbortController,callback,plan orGLhandle crosses. Worker constructs local controller plans once, owns supplied cloned ImageBitmaps, closes exactlyonce onreplacement/failure/dispose; oldrevision preserved onfailed candidate. Resource sets keyed bymonotonicrevision, frames reference revision and resource semantic keys, not arrayindices. Revisionreplacement requires owning render transaction idle/disposed beforeuse; content owner itself ownsnoGL. Basic/noncontroller resources explicitly reject untiltheiradmission integration exists.",
+  "frames": "One decoder per fixed session/revision/generation. Strict serial increments andnondecreasingtick, candidateframe header verified before consuming numeric buffer. Exact packedf64 buffer transferdetaches, complete numeric/metadata/identity admission retained; changed render rows frozen through existing private runtime owner. Encoder owns only previous frame baseline. Failure poisons frameowner so continuationrequiresnewowner; malformed requests cannot partially advance baseline forreuse. Resource mismatch rejects beforedecode.",
+  "checks": [
+    "Original bridge/controller/worker tests unchanged; explicit newownership rejection, malformedlate numeric, serial/stalegeneration/resourceversion andpoison tests",
+    "Actual32actor128part3frame allRGBA parity againstoriginal main-thread oracle, stable resident resources sentonce, packedbufferdetachment andno raw controller actors transported",
+    "Resource replacement andfailure,duplicatekeys/count/payloadbounds,bitmap exactclose,framefailure andexplicitdispose; types/lint/architecture",
+    "Ordinary SDK integration, mixed2D/3D,visiblecanvas,device/resize andcandidate-control-sustained input remain required andnotclaimed bythisstage"
+  ],
+  "invariants": [
+    "No budget/quality/workload changes",
+    "RAF-only/two0or4ms tasks andno-flicker context unchanged inordinarypath",
+    "No installation/publication oractiveclientrestart"
+  ],
+  "qualification": "NOT_RUN"
+}

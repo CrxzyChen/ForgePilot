@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P61-01",
+  "revision": "native-physics-character-window/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-physics-character-window.ts",
+  "fixture": "Ordinary /7 project: radius .25, half-height .5 kinematic capsule at (-1,.76,0), floor and wall, matching OBJ capsule, cube floor/wall visuals and perspective camera. Explicit 3D physics/resource catalog, zero gravity. Auto variant moves (.02,-.1,.01) each Tick; manual variant moves only while input:move is held.",
+  "assertions": [
+    "GPU captures come from actual Winit/wgpu surfaces at fixed Tick 1 and 120, not an offscreen renderer. Three or more frames presented, three visible meshes, no failure.",
+    "Capsule-colored pixels are present in both frames (>50), with centroid movement >10 pixels; manually inspect shape, floor/wall visibility and clipping. Pixel checks alone do not prove physics.",
+    "Host and Player Tick 120 presentation payloads agree; bound capsule x in (.5,.67], y in (.7,.8), z in (1,1.3).",
+    "Owned manual window receives posted Win32 F6 pause, held D, F7 steps, D release, F6 resume, pause and cancellation. Pause may finish one in-flight Tick. Accepted settled steps each advance exactly one Tick and remain paused.",
+    "Held D moves the rendered capsule; after release an idle step preserves its position. Resume advances Tick and motion. Input audit has no rejection/truncation, ordered accepted/submitted/applied sequences.",
+    "Replay the committed input records in a new headless Player, using applied Tick minus one, and compare final presentation payload exactly. Close only the fixture process and archive receipts/captures/source and executable hashes."
+  ],
+  "scope": "Real window/GPU surface, production debug controls and posted-message input correctness. Not physical SendInput, latency, release performance, full Studio UI journey, physical saves or complete P61-01 qualification."
+}

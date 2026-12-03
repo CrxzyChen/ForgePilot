@@ -1,0 +1,8 @@
+{
+  "revision": "r10-ui-catalog/1",
+  "scope": "Explicit native-project UI source catalog dependency admission; kernel node/layout validation occurs at open, SDK/Player not connected",
+  "selection": {"ui":{"version":"native-ui-catalog/1","source":"ui/catalog.json"}},
+  "limits": {"documents":64,"catalogBytes":262144,"documentBytes":4194304,"aggregateDocumentBytes":16777216,"nodesPerDocument":4096},
+  "cases": ["Manifest admission with semantic IDs and content receipts", "Document content changes invalidate project revision", "Cached immutable definition reused then invalidated by UI source edit", "Reject traversal, duplicates, unknown versions/fields, oversized list and malformed UTF8"],
+  "qualification": "NOT_RUN"
+}

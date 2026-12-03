@@ -1,0 +1,13 @@
+{
+  "identity": "r16-player-lifecycle-dpi100-current/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parents": [
+    "docs/design/R16-MEASUREMENT-CONTRACT.json",
+    "docs/testing/R16-PLAYER-LIFECYCLE-OBSERVATION.json",
+    "docs/testing/R16-PLAYER-LIFECYCLE-WINDOW-TRACE.json"
+  ],
+  "scope": "Three sequential fresh current Release Player parents at actual96DPI. Reuse original check-r16-player-lifecycle.ts and Python fixture/body byte-exact.30live/idle cycles perparent,UI200/audio32,120committed ticks and120distinct composedframes percycle. No OSsettings change.",
+  "repetitions": "Exactly3designated sequentialparents;no overlapping builds,otherchecks orwindows duringmeasurement. Keep everyfailure;no replacementrerun. Eachparent usesfirstclosedcycle asbaseline andeverylaterclosedRSSgrowth<=32MiB;close<=2000ms. No forcedGC/cacheclear/restart/process exclusion.",
+  "audit": "Original5independent auditcases rununchanged perparent. Preserve knownhistorical failures(old996testledgerandhistoricalsourceclosure). Separate current1001testledger with889passed/112originalignored,completecurrenthashes,failedbaselines,originalmeasurementassertions,all10800composedPNGs/2880cursors/180RSSboundaries and87source reopens. No oldPASS promotion.",
+  "limits": "Fixed96DPI evidenceonly,notwarm1/1.5/2rotation,physicalinput/photonlatency,mainGPUexecution,endpointsignal,StudioRSSorfullP85/R16qualification. Formal32/48,R16accepted2/6unchanged."
+}

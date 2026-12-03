@@ -1,0 +1,28 @@
+{
+  "op": "open",
+  "engine_write_policy": {
+    "version": "native-engine-write-policy/1",
+    "components": [
+      {"object":"fixture:body","component":"fixture:value"},
+      {"object":"fixture:guard","component":"fixture:value"}
+    ]
+  },
+  "input_actions": {},
+  "project_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "registry": {
+    "schemaVersion":"2.0.0-alpha.1",
+    "components":[{"type":"fixture:data","label":"Data","fields":[{"name":"n","type":"number","default":0}]}]
+  },
+  "objects": ["fixture:body","fixture:guard","fixture:free"],
+  "components": [
+    [{"object":"fixture:body","component":"fixture:value"},{"component_type":"fixture:data","value":{"n":0}}],
+    [{"object":"fixture:guard","component":"fixture:value"},{"component_type":"fixture:data","value":{"n":0}}],
+    [{"object":"fixture:free","component":"fixture:value"},{"component_type":"fixture:data","value":{"n":0}}]
+  ],
+  "modules": [{
+    "id":"fixture:module","source":"scripts/main.ts",
+    "code":"exports.run={onFixedUpdate(ctx){let denied=false;try{ctx.writeField('fixture:body','fixture:value','/n',99);}catch(e){if(e.code!=='SDK_ENGINE_WRITE_DENIED')throw e;denied=true;}if(!denied)throw Error('ownership bypass');if(ctx.readField('fixture:body','fixture:value','/n')!==0)throw Error('owned mutation');ctx.writeField('fixture:free','fixture:value','/n',ctx.tick+1);ctx.setState({tick:ctx.tick,random:ctx.randomU32()});ctx.emit('fixture:tick',{tick:ctx.tick});}};"
+  }],
+  "systems": [{"id":"fixture:run","module":"fixture:module","export":"run","writable":[{"object":"fixture:body","component":"fixture:value"},{"object":"fixture:free","component":"fixture:value"}],"object_namespace":"fixture"}],
+  "seed": 42
+}

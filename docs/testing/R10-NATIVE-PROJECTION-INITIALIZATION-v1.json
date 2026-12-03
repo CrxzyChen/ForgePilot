@@ -1,0 +1,14 @@
+{
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-native-projection-initialization.ts",
+  "expectations": [
+    "Direct initialization matches an equivalent single committed delta for empty, mutable and deeply immutable worlds, including order, component flags, observed values, copy/reuse counts and subsequent updates",
+    "Duplicate object/component IDs, missing owners, invalid IDs/types/flags, malformed pairs, invalid values, depth/node/value/world limits and invalid ticks retain NATIVE_PROJECTION_INVALID rejection",
+    "Validate all initial data before copying component values; initialization failure does not perform component deep copies",
+    "Source values and observations remain isolated; immutable input is reused under the existing proof policy",
+    "Checkpoint initialization and actual host restore/presentation retain their regression contracts"
+  ],
+  "measurement": "Compare preserved old constructor and candidate in fresh processes on the same 512-component definition. Separate unprofiled timing from sampled cumulative allocations including collected objects. No memory qualification or forced GC; retain raw samples and source hashes.",
+  "scope": "Remove synthetic initial delta and temporary overlays. Ordinary incremental apply and its atomic validation are unchanged; lifecycle budgets remain frozen."
+}

@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P61-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "fixture": "Ordinary /7 project with floor, wall and camera. Capsule exists only in source Prefab; explicit native-physics-prefabs/1 selection. Create at Tick index 2, namespace-authorized character moves at 3..5 (three x=.02 moves, x=-.94 within .0001 before deletion), destroy at 6.",
+  "assertions": [
+    "Strict guest TypeScript and ordinary development package build pass.",
+    "Fresh host and Node-free independent Player produce identical final render payload at completed Tick 8; newborn body absent before birth and after destruction in solver queries and components.",
+    "Actual wgpu-surface captures at completed Ticks 1, 5 and 8 show 2, 3 and 2 drawables with at least three presented frames each.",
+    "Cyan capsule pixels equal zero before birth and after destruction, exceed 50 while alive; orange wall pixels exceed 50 in all captures.",
+    "Manually inspect all three captures to verify capsule appearance/removal and stable floor/wall/camera composition."
+  ],
+  "boundary": "Targeted physical lifecycle and resource rendering. Not physical saves, nested physical-body support, OS input latency, device recovery or performance qualification."
+}

@@ -1,0 +1,24 @@
+{
+  "identity": "studio-compositor-capacity/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "task": "N08-01",
+  "failure": "artifacts/engine-product/N08/studio-startup-memory-matrix-qo6edyy8/result.json",
+  "diagnostic": "artifacts/engine-product/N08/studio-gpu-attribution-NfKWTE/gpu-allocation-analysis.json",
+  "measuredBaseline": "Nine complete separate dumps preserve all 39 lifetimes. At DPI 2, compositor tiles total 136.4609375/149.2578125/144.5859375 MiB, with exactly 53.40625 MiB in use and 83.0546875/95.8515625/91.1796875 MiB free; every tile maps to a GPU shared-image alias. GPU malloc grows about 11-13 MiB in its own overlapping view. The diagnostic does not reproduce or fully explain the failed matrix's 55.8359375 MiB GPU endpoint growth.",
+  "change": "Give ordinary Studio Chromium compositors a fixed 128 MiB visible resource policy using force-gpu-mem-available-mb before readiness. Keep the current renderer/main nursery settings, hardware acceleration, physical surface dimensions, content, DPI transitions, capture method, shader quality and all functional assertions. No teardown-time cache clear or added idle.",
+  "rationale": "128 MiB exceeds twice the measured largest 53.40625 MiB visible tile working set while bounding a reusable owner whose default observed holdings exceed that value. This is a fixed framework resource capacity for verification, not an adjusted acceptance envelope or a universal whole-GPU cap. Current Chromium sources choose a desktop compositor policy of at least 512 MiB by default and expose this override; actual installed runtime enforcement still must be measured.",
+  "mechanism": "Run one default arm then one selected-policy arm against the same current built Workbench and neutral project, each preserving the first three complete original lifetimes, 360 changing captures, all 40 original assertions, three DPI transitions and six static capture PNGs. At each close use one separately sealed nondeterministic native dump. Require actual selected-policy tile holdings within 128 MiB, unchanged visible tile working sets and pixel-identical static captures across arms. Preserve lower-level driver/allocator storage separately. Requested flag presence alone is insufficient.",
+  "integration": "Only after the short actual-runtime mechanism/content proof, install the policy in the ordinary Studio main entry and build a fresh isolated candidate. Exercise its real native bootstrap, and run the existing complete editor review/apply/inverse scenarios including 16 files and 6 MiB aggregate. Inspect real UI captures under the Studio UI contract. Preserve tokens, geometry, focus and interaction states.",
+  "numeric": "Any new numeric collection requires the integrated changed candidate and completed scope checks. Retain 9 warmup plus 30 measured cycles, three independent parents, 100ms complete sampling, the 1228.8 MiB Studio peak ceiling and 30.72 MiB drift allowance, existing first-failure stop, all resource/work assertions and every past failure. No fourth attempt or cross-matrix pooling.",
+  "limitations": [
+    "This policy controls compositor resources, not total GPU memory, Skia, native allocator commit, multiple-window aggregate usage or unsampled transients.",
+    "Released resources need not return pages to the OS. The complete uninstrumented window may still fail and must remain failed.",
+    "Original rendering/complete-frame/input and long-run qualifications remain necessary under N08-02/N08-03. No general large-display or physical 192-DPI qualification is inferred.",
+    "No forced GC, quality reduction, install, publish or active-client replacement. Hearing and external device deferrals remain unchanged."
+  ],
+  "references": [
+    "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.65/third_party/blink/renderer/platform/widget/compositing/layer_tree_settings.cc",
+    "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.65/cc/resources/resource_pool.cc"
+  ],
+  "qualification": "NOT_RUN"
+}

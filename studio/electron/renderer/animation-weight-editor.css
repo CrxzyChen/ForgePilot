@@ -1,0 +1,13 @@
+.animation-weight-editor canvas {
+  display: block;
+  width: 100%;
+  height: 280px;
+  min-width: 0;
+  touch-action: none;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.animation-weight-editor output {
+  display: block;
+  color: var(--muted);
+}

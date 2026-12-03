@@ -1,0 +1,12 @@
+{
+  "identity":"r17-player-diagnostic-host/1",
+  "status":"FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase":"P88-02-C1",
+  "scope":"Trusted host adapter attaches to exactly one already-owned, explicitly selected standalone Player child process. It does not spawn arbitrary tools, replace Studio's headless session, own gameplay, or claim Studio/MCP product delivery.",
+  "selection":"Caller selects existing native-player-live-decode/1 plus native-player-diagnostics/1 at process launch and grants the adapter exclusive stdin ownership. Existing audio-device-stdio is never multiplexed or implicitly disabled; the Player continues to reject conflicting selection.",
+  "protocol":"Validate ATTACHED before requests; bind all replies to its owner and exactly one active requestId. Strict detached snapshot schema and original 256-record/512KiB cost bounds; 540672-byte response frame and 4096-byte request. OBSERVED is sample data, not execution success/completion or current scene/Tick.",
+  "lifecycle":"At most one pending read; concurrent reads reject BUSY without queueing. Finite configurable 1..30000ms handshake and per-read timeout. Malformed/oversized/invalid UTF8/unsolicited/stale/mismatched response, write failure, process exit or pipe EOF rejects pending work, invalidates client, releases buffers/timer, ends diagnostic stdin, and never kills game process. Detach is idempotent and releases adapter listeners. No retention of snapshot history.",
+  "acceptance":["Same before/after actor first establishes missing host adapter explicitly; after implementation attach to two existing real Player window fixtures, perform reads while alive, detach, then verify normal 180-frame completion and terminal ownership", "Controlled fragmented/coalesced frames, strict schemas and corrupted rows, bounded frames and queues, timeout, blocked writer, write failure, child exit/EOF, late old-owner reply, caller mutation and detach cleanup", "Targeted strict TypeScript/lint and actual TS/Cargo dependency guard; preserve prior Rust protocol/tests without edits"],
+  "limitations":"This is the host transport building block, not a standalone-window launcher, ordinary Studio/MCP command registration, GUI presentation, audio control coexistence protocol or performance qualification. Those remain explicit subsequent work.",
+  "qualification":"NOT_RUN","formalAdmission":false
+}

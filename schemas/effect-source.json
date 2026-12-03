@@ -1,0 +1,621 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-game-kernel.dev/schemas/effect-source/1",
+  "$comment": "Source byte limit, globally unique cue IDs, cross-field burst/medium/light/audio semantics, reserved particle budget, temporal bounds and decoded audio lengths are also enforced by parseEffectSource/validateEffectAudioDurations. Schema registration alone is not runtime delivery.",
+  "title": "Composite effect source /1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "effectId",
+    "name",
+    "ticksPerSecond",
+    "durationTicks",
+    "layers",
+    "audio",
+    "lights",
+    "preview"
+  ],
+  "properties": {
+    "version": {
+      "const": "effect-source/1"
+    },
+    "effectId": {
+      "$ref": "#/$defs/semantic"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "\\S"
+    },
+    "ticksPerSecond": {
+      "const": 60
+    },
+    "durationTicks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4200
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/layer"
+      }
+    },
+    "audio": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/audio"
+      }
+    },
+    "lights": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/light"
+      }
+    },
+    "preview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sampleTicks"],
+      "properties": {
+        "sampleTicks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4200
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "semantic": {
+      "type": "string",
+      "maxLength": 160,
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+    },
+    "delay": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 600
+    },
+    "offset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -1000000.0,
+          "maximum": 1000000.0
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000.0,
+          "maximum": 1000000.0
+        },
+        "z": {
+          "type": "number",
+          "minimum": -1000000.0,
+          "maximum": 1000000.0
+        }
+      }
+    },
+    "burst": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "startTick",
+        "durationTicks",
+        "count",
+        "seed",
+        "velocity",
+        "spread",
+        "gravity",
+        "worldSpace",
+        "origin",
+        "surface",
+        "facing",
+        "atlasColumns",
+        "atlasRows",
+        "atlasFrames",
+        "scaleCurve",
+        "alphaCurve",
+        "colorStart",
+        "colorEnd",
+        "rotation",
+        "angularVelocity",
+        "delayTicks",
+        "frameBlend",
+        "direction",
+        "lighting",
+        "detachOnTrigger",
+        "maxBursts"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "enum": ["native-burst3d/4", "native-burst3d/5", "native-burst3d/6"]
+        },
+        "startTick": {
+          "const": -1
+        },
+        "durationTicks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "seed": {
+          "const": 0
+        },
+        "velocity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "y": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "z": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            }
+          }
+        },
+        "spread": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "gravity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "y": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "z": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            }
+          }
+        },
+        "worldSpace": {
+          "const": false
+        },
+        "origin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {
+              "const": 0
+            },
+            "y": {
+              "const": 0
+            },
+            "z": {
+              "const": 0
+            }
+          }
+        },
+        "surface": {
+          "type": "string",
+          "enum": ["mesh", "alpha", "additive"]
+        },
+        "facing": {
+          "type": "string",
+          "enum": ["mesh", "billboard", "axial", "directional"]
+        },
+        "atlasColumns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "atlasRows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "atlasFrames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "scaleCurve": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 16
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 16
+            },
+            "z": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 16
+            }
+          }
+        },
+        "alphaCurve": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "z": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "colorStart": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "z": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "colorEnd": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "z": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -6.283186,
+          "maximum": 6.283186
+        },
+        "angularVelocity": {
+          "type": "number",
+          "minimum": -20,
+          "maximum": 20
+        },
+        "delayTicks": {
+          "const": 0
+        },
+        "frameBlend": {
+          "type": "boolean"
+        },
+        "direction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "y": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "z": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            }
+          }
+        },
+        "lighting": {
+          "type": "string",
+          "enum": ["unlit", "scene"]
+        },
+        "detachOnTrigger": {
+          "const": true
+        },
+        "maxBursts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      }
+    },
+    "medium": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "softDistance",
+        "density",
+        "lighting",
+        "scattering"
+      ],
+      "properties": {
+        "version": {
+          "const": "native-particle-medium/1"
+        },
+        "softDistance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "density": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 4
+        },
+        "lighting": {
+          "enum": ["unlit", "smoke"]
+        },
+        "scattering": {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 0.6
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "delayTicks",
+        "meshResourceId",
+        "offset",
+        "rotation",
+        "scale",
+        "orientToNormal",
+        "burst"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semantic"
+        },
+        "delayTicks": {
+          "$ref": "#/$defs/delay"
+        },
+        "meshResourceId": {
+          "$ref": "#/$defs/semantic"
+        },
+        "offset": {
+          "$ref": "#/$defs/offset"
+        },
+        "rotation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": -360000,
+              "maximum": 360000
+            },
+            "y": {
+              "type": "number",
+              "minimum": -360000,
+              "maximum": 360000
+            },
+            "z": {
+              "type": "number",
+              "minimum": -360000,
+              "maximum": 360000
+            }
+          }
+        },
+        "scale": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 1.1754943508222875e-38,
+              "maximum": 1000000.0
+            },
+            "y": {
+              "type": "number",
+              "minimum": 1.1754943508222875e-38,
+              "maximum": 1000000.0
+            },
+            "z": {
+              "type": "number",
+              "minimum": 1.1754943508222875e-38,
+              "maximum": 1000000.0
+            }
+          }
+        },
+        "orientToNormal": {
+          "type": "boolean"
+        },
+        "burst": {
+          "$ref": "#/$defs/burst"
+        },
+        "medium": {
+          "$ref": "#/$defs/medium"
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "delayTicks",
+        "clipResourceId",
+        "volume",
+        "referenceDistance",
+        "maximumDistance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semantic"
+        },
+        "delayTicks": {
+          "$ref": "#/$defs/delay"
+        },
+        "clipResourceId": {
+          "$ref": "#/$defs/semantic"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "referenceDistance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000.0
+        },
+        "maximumDistance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000.0
+        }
+      }
+    },
+    "light": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "delayTicks",
+        "durationTicks",
+        "offset",
+        "light",
+        "intensityCurve"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semantic"
+        },
+        "delayTicks": {
+          "$ref": "#/$defs/delay"
+        },
+        "durationTicks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4200
+        },
+        "offset": {
+          "$ref": "#/$defs/offset"
+        },
+        "light": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["color", "intensity", "radius"],
+          "properties": {
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}([fF]{2})?$"
+            },
+            "intensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 16
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 1.1754943508222875e-38,
+              "maximum": 100
+            }
+          }
+        },
+        "intensityCurve": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "z": {
+              "const": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

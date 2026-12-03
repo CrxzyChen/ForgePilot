@@ -1,0 +1,24 @@
+{
+  "identity": "n08-private-child-dispatch/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\native-runtime-publication.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\private-child-before-y5cf70lo\\native-runtime-publication.ts",
+      "sha256": "f32093ea6cb3f5be215eb8a4ae89a17b73a2f718a7bf631d41c805b70890da06"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/private-own-traversal-progress-tz_97ybt/result.json",
+  "change": "Keep Object.values eager ordered capture. Inside the loop, call consume only for truthy object children. The original first consume branch returns primitive/null/function leaves unchanged and its return is unused here. Root admission stays unchanged; every object still runs the same ownership/cycle/prototype/freeze/proof path.",
+  "invariants": [
+    "No new storage/cache, no changed ownership or admission, no skipped numeric validation.",
+    "Generic copier and eager getter semantics unchanged; private eager capture also retained.",
+    "Normalcomposition,READusage,allnumeric/GLchecks,2prechecks and100msbudget unchanged."
+  ],
+  "validation": [
+    "Exact current-baseline differential of136Worker ticks/137snapshots and existing graphfailure/genericisolation cases.",
+    "Separate instrumented modules count consume calls; CPU microbenchmarks use uninstrumented modules.",
+    "Private eager property capture and primitive-leaf identity/NaN/signedzero tests.",
+    "Original publication/MessagePort lifecycle checks,types/lint,ordinary120input andadjacentcontrol before adoption."
+  ]
+}

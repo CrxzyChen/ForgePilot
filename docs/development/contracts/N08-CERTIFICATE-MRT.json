@@ -1,0 +1,19 @@
+{
+  "identity": "n08-certificate-mrt/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "baseline": "artifacts/engine-product/N08/player-commit-endpoint-progress-4tn3bsrj/result.json",
+  "source": {
+    "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-mrt-before-o2kq80lu\\skin-output-certificate.ts",
+    "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+  },
+  "behavior": "Isolated candidate: one fragment per256-vertex block computes unchanged integer certificate once and writes min/max to two RGBA32UI attachments. Pack blocks in32columns, read two planes into the same bounded32KiB pack buffer, decode all statuses before mutating bounds. Same source COPY staging, numeric predicates, full CPU fallback, fences, budgets and no-flicker context. Production unchanged until parity, fault/lifetime checks and ordinary input evidence support adoption.",
+  "required": [
+    "finite/lane/threshold and block-edge CPU parity including partial rows",
+    "silent/partial read, draw and either pack plane cannot reuse stale valid data",
+    "foreign GL state, allocation failure, rollback, pending close, device loss/rebuild and exact storage accounting",
+    "alternating paired GPU/CPU measurements at original128parts/49152vertices, no qualification claim",
+    "ordinary fixed120-input capture before production adoption"
+  ],
+  "qualification": "NOT_RUN"
+}

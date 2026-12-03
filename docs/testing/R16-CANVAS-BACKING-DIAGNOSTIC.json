@@ -1,0 +1,10 @@
+{
+  "identity": "r16-canvas-backing-diagnostic/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "qualification": "NOT_RUN",
+  "source": "Same verified Studio product build from run-vM9BYV; its 15/30 lifecycle attempt remains failed. Reuse only its successful build, immutable source hashes and artifacts. Resolve changed measurement runner/contract through exact pre-change snapshots.",
+  "modes": ["baseline", "glyphs", "surface", "both"],
+  "intervention": "Diagnostic-only prototype wrappers request willReadFrequently:true for OffscreenCanvas 2D contexts (glyphs) and/or HTMLCanvasElement 2D contexts whose owner has native-ui2-pixels class (surface). Record call counts, requested options and actual getContextAttributes. The request does not prove a CPU backing implementation. Baseline wrappers record identical metadata without changing options. Keep only numeric metadata, no canvas/context references.",
+  "fixture": "Unchanged mixed public SDK fixture, UI200/audio32/four PCM resources, complete Workbench, six cycles, 120 distinct composed frames per cycle, actual Chromium DPR1/1.5/2 rotation and live transition at frame60, outer2000*d by1600*d, logical viewport1280x720. Compare composed static row-001 PNG pixels across modes for all three DPR values. No forced GC or cache clear.",
+  "measurements": "Fixed close-boundary birth-validated process trees with bounded availability recording; six detailed nondeterministic Chromium memory-infra dumps. Preserve every failed or partial run. Tracing and wrappers perturb allocation/timing: all RSS and timing remain diagnostic, never replace the original first-warm every-cycle32MiB contract or 30cycle repetitions. Any mode adoption requires separate product review and ordinary acceptance."
+}

@@ -1,0 +1,15 @@
+{
+  "identity": "r16-pcm-warm-cache-adoption/1",
+  "proposal": "docs/testing/R16-PCM-WARM-CACHE-PROPOSAL.json",
+  "authorization": { "date": "2026-10-08", "ownerReply": "同意", "scope": "Owner approved the explained8MiB/32entry PCM cache and narrow frozen retirement/decode-count adjustments.32MiB total growth budget unchanged." },
+  "capacityBytes": 8388608,
+  "capacityEntries": 32,
+  "ownership": "Renderer document owns a project-scoped LRU of verified PCM. Project selection changes invalidate entries and pending admissions. Audio2 scene/output owners still retire all voices, devices and scene references; cancelled decode completions cannot populate warm cache. Renderer destruction releases cache.",
+  "identityRule": "Encoded SHA256 + requested sample rate + decoder revision. Every request still uses the ordinary project/path/hash/metadata loader and output admission; warm decoder additionally takes exclusive bytes and verifies their hash. Changed PCM content/rate/revision cannot hit an incompatible entry.",
+  "mutationRule": "Consumers see frozen metadata and copied channels. Only private WebAudio host adapter unwraps the native buffer for playback. Eviction drops the warm reference without invalidating existing scene playback.",
+  "bounds": "LRU simultaneously enforces8MiB and32entries; oversized PCM bypasses warm storage and remains subject to existing256MiB output admission. Concurrent misses may decode independently but replacement accounting must remain exact. Errors never enter cache.",
+  "measurementAmendment": "Original30cycles,3600distinct frames,960audio start-stop pairs,resource validation,all-process RSS,first-warm reference,close limits and32MiB growth budget remain. Four ordinary loads per cycle and two SHA checks per loaded WAV remain independently observed; native decode total becomes4 for unchanged four-clip fixture across30cycles. Native calls and hash checks are reported separately.",
+  "failureBaseline": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-RQSnoS/result.json",
+  "requiredVerification": ["immutable channels", "content/rate/project invalidation", "LRU entry/byte bounds and oversize bypass", "concurrent completion accounting", "cancelled and failed decode rejection", "ordinary resource/hash/metadata negative checks", "actual WebAudio playback/retirement", "original full workload under approved count amendment"],
+  "qualification": "NOT_RUN"
+}

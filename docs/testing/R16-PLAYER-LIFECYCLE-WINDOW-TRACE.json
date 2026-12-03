@@ -1,0 +1,9 @@
+{
+  "identity": "r16-player-lifecycle-window-trace/1",
+  "status": "FROZEN_BEFORE_CAPACITY_BASELINE",
+  "parent": "docs/testing/R16-PLAYER-LIFECYCLE-OBSERVATION.json",
+  "problem": "Actual composed120distinctframes need more than120submitted ticks. Initial ordinary30cycle run-Y2sAao has about300committedTicks percycle;the16384record windowtrace can truncate before30cycles. Preserve the complete initial outcome,including partialframes/RSS and rawtruncation. Do not infer fullcoverage from submittedframes or droptraceevents.",
+  "requiredBehavior": "Explicit opt-in ordinary windowtrace remains bounded at65536events;the in-process observer keeps onlyits existingcounter and emits sequentialJSON. Simulation scheduling,inputsemantics and normal disabledobserver remainunchanged. A new test mustfail at16384for30cycles*600ticks*(commit+present)+60lifecycleevents=36060,andpass at65536.600ticks is a diagnostic capacity fixture,not claimed actualmeasuredperformance. Preserve original boundary/truncation/clock/hold tests verbatim. Overflow muststill emit trace-truncated exactlyonce and then stop;never silentlywraporreset.",
+  "validation": "Run failed new capacitybaseline beforeboundchange,thenfocused andfullcurrentRustledger/TS-Cargoguard,buildcurrentRelease,andrepeatall30ordinarycycles. Do notreusepartialrunasacceptance orselectRSS. Preserve initial32MiBbudget,all30closedchecks,120completedframes andactualDPI1limitations.",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,35 @@
+{
+  "identity": "r16-text-em-metrics/1",
+  "frozen": true,
+  "task": "P85-01",
+  "authority": "R16 logical-pixel geometry and same-font host delivery; functional correction within authorized R11-R18 work.",
+  "selection": "text_style.size is the font em size in logical pixels, multiplied by host DPI exactly once. This is the installed Player physical_scale convention. Studio must not divide that size by the face ascent-plus-descent ratio.",
+  "font": {
+    "file": "third-party/ai-game-sans-sc/AIGameSansSC.ttf",
+    "sha256": "b8d7a285f42eaba2878dc9555a25b8fea229635824a002afd834f5ffc2baecb1",
+    "weight": 400,
+    "unitsPerEm": 1000,
+    "hheaAscent": 1160,
+    "hheaDescent": -288,
+    "cjkAdvance": 1000
+  },
+  "baselineSource": {
+    "path": "studio/electron/renderer/native-ui-glyph-cache-v2.ts",
+    "sha256": "33cf81470dfb70f3a4c3e643815be533f12727d348e7f6dab4618931d83390ba"
+  },
+  "oracle": "Independent browser Canvas uses the pinned face at size*dpi px without product helpers or height normalization. Compare run width, baseline, line height and composed alpha ink bounds. Chinese-only advance and font ascent/descent also compare against the pinned TTF tables. The font tables are checked before baseline execution.",
+  "matrix": {
+    "dpi": [1, 1.5, 2],
+    "size": [12, 16, 24],
+    "align": ["left", "center", "right"],
+    "texts": ["中文菜单", "菜单项目 020", "中文 AV To 帧1000\r\n第二行 �"]
+  },
+  "limits": {
+    "metricErrorLogicalPixels": 1,
+    "inkExtentErrorLogicalPixels": 1,
+    "inkMinimumAlpha": 32
+  },
+  "regression": "Keep the original metric, bitmap and failed-constructor probe files and assertions byte-identical. Their frozen reference receives one addressable font-scale formula correction to 1 under this contract; all other reference bytes, original test identities and assertions remain unchanged. Preserve the old height-normalized source and failed baseline.",
+  "acceptance": "Current em metrics and ink bounds pass all 81 combinations; original 11 regression cases pass against the unit-corrected reference. Inspect current full Workbench at 150% and exercise its original input journey. No font bytes, shell tokens, source geometry, input routing, cache capacities or memory policy change.",
+  "scope": "Font size and placement correction only; no formal task/round acceptance, RSS qualification, GPU/device measurement, installation or publication. Existing successful Studio text-pixel evidence is historical after this source edit; unrelated native Player evidence remains scoped to its unchanged binary."
+}

@@ -1,0 +1,12 @@
+{
+  "version": "n08-detached-pose-preparation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/host-services-verification-sphkex4x/after/build-binding.json",
+  "scope": "Ordinary Player and Studio committed display preparation; no new SDK or world access in Player",
+  "capture": ["opaque owned runtime capture version, execution revision, committed tick", "at most 32 actors with semantic identities, owned controller streams, layer time, affine world, IK and deformation metadata", "Arc-pinned admitted pose and constraint resources; no VM, world, component references or reparsing"],
+  "consumer": ["sampling, typed pose validation, attachments and palette packing after ordered delivery leaves the scheduler lock", "check session/revision/tick against stamped commit identity before materialization", "a preparation failure fails and cancels the dispatch; no later candidate may become visible", "initial, restore and explicit control observations remain synchronous barriers"],
+  "bounds": ["existing 8 MiB message and 32 MiB queue limits remain", "capture and validation context retained size measured; prospective pose/observer/palette reservation computed from admitted layout before returning Tick credit", "materialized output is checked against the reserved bound", "no extra preparation thread, unbounded queue or detached shutdown owner"],
+  "measurement": ["display conversion nested substage elapsed time", "pose world capture separate from sample mathematics and DTO packing", "default off clocks; diagnostic evidence is not performance qualification"],
+  "required": ["captured input independent of subsequent world changes and owner disposal", "old and detached outputs identical", "stale identity and late failure reject whole delivery", "bounded delivery and shutdown checks", "ordinary Player/Studio frame windows, 1440 pose/material inputs, lifecycle and fixed-image checks"],
+  "remainingQualification": ["full N08 profile matrix", "60 minute stability", "physical input to photon"]
+}

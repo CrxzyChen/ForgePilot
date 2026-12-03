@@ -1,0 +1,19 @@
+{
+  "version": "r10-physics-save-state-schema/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Remaining serialized object field sets, engine-owned collider policies, force dimensions and island scalar types",
+  "policy": {
+    "fields": "Exact current backend field sets for body/collider sets and objects, pose/velocity/forces, narrow-phase, island containers and links; reject duplicate, missing or injected fields",
+    "forces": "Finite f32 linear vectors and dimension-specific angular values; no user force/torque API in this engine contract, so those accumulators stay zero; 3D gyroscopic policy stays at backend default",
+    "colliders": "Solid or Sensor, enabled, default collision-type and solver-group policy, COLLISION_EVENTS only, no hooks, default force-event threshold, zero user_data; public collision membership/filter are any u32 with And mode",
+    "changeFlags": "No bits outside current RigidBodyChanges/ColliderChanges masks",
+    "islands": "u32 epochs, sleep scan and split counters; boolean bootstrapped/sleeping; exact field sets, with existing bounded memberships/link validation retaining responsibility for references",
+    "forceEvents": "Current installed collider contract has no force-event subscription; force_event_pairs must remain empty"
+  },
+  "checks": [
+    "Resealed missing/unknown nested fields, force dimension errors, forbidden policy changes, unsupported change bits and wrong scalar types reject",
+    "Ordinary group filters and both Sensor/Solid authoring remain valid",
+    "All current 2D/3D lifecycle, sleep/wake, primitive, CCD and internal continuation regressions pass"
+  ],
+  "notProven": "All invalidated-epoch and long-lived counter semantics, historical geometric authenticity or permission to externally restore; public restore remains disabled until final admission audit"
+}

@@ -1,0 +1,39 @@
+{
+  "identity": "r17-asset-source-snapshot/2",
+  "status": "FROZEN_BEFORE_PRODUCT_IMPLEMENTATION",
+  "profile": "docs/testing/R17-LARGE-ASSET-SMALL-EDIT-PROFILE-v2.json",
+  "baseline": "artifacts/engine-functional/R17/P88-01-large-asset-small-edit/run-OFOu2F/result.json",
+  "scope": "Ordinary ChangeSet snapshot/candidate and final parent fingerprint. Preserve the v1 explicit source-only API and its original regression identities. No new SDK capability or renderer path.",
+  "selection": "Inventory all selected regular files with existing exclusions and file/directory/depth limits before content reads. Projects within the old 32 MiB envelope use the unchanged v1 path. Larger projects may separate resources declared by game-project/10 scripts/runtime.json and manifest entries in scripts/scenes.json, using the existing resource/scene catalog validators. Classification is metadata admission only, never content/runtime support. Undeclared files and malformed/unsupported selection cannot acquire asset budget by extension alone.",
+  "limits": {
+    "ordinarySourceBytes": 33554432,
+    "assetFileBytes": 67108864,
+    "aggregateAssetBytes": 268435456,
+    "files": 4096,
+    "directories": 8192,
+    "depth": 128,
+    "streamChunkBytes": 65536,
+    "selectedBytesPerSide": 33554432,
+    "metadataReadBytes": 1048576
+  },
+  "rationale": "Source/traversal/selected-byte limits retain the existing snapshot envelope. Asset file/aggregate limits come from NATIVE_RESOURCE_LIMITS. These are supported capacity guards, not a memory qualification or universal project-size promise.",
+  "invariants": [
+    "Hash every selected actual file and retain the original depth-first path/hash fingerprint. Expected resource hashes must match actual descriptor bytes. Duplicate declarations of one path must agree.",
+    "Copy assets through at most 64 KiB scratch into private ordinary files, never links. Verify file type, containment, descriptor identity, actual length and changes during reads; enforce actual byte guards even after metadata admission.",
+    "Retain source bytes within 32 MiB; retain asset hash/size metadata rather than whole-asset buffers. Compare complete before/after hash maps. Load only changed asset bytes, rechecking their captured hash and descriptor, under the unchanged per-side 32 MiB selected-byte guard.",
+    "Selected operations and all metadata remain ordinary review/approval/journal/audit/rollback inputs. Exceeding selected-byte capacity rejects before review persistence; do not omit changed assets or split transactions.",
+    "Async parent verification remains cancellable and streams source and assets. It must validate current selection metadata and complete content identity; no mtime cache, extension exemption or selective fingerprint.",
+    "Original snapshots/failures remain immutable. Legacy addressed rollback keeps its existing owned-source recovery path. No solver or external-I/O rollback claim."
+  ],
+  "requiredRegression": [
+    "large-asset compiler/direct/shared/MCP round trip",
+    "old ordinary/source-only byte/file/traversal guards",
+    "asset hash conflict and external edit",
+    "link isolation",
+    "actual growth while reading",
+    "cancelled asynchronous verification",
+    "changed-asset selected-byte rejection"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

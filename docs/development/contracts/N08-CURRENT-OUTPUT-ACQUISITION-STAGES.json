@@ -1,0 +1,43 @@
+{
+  "identity": "n08-current-output-acquisition-stages/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\electron\\renderer\\WorkbenchRuntimeEffects.tsx": "d2a5c745d956d1dc61be5596f9cb7bc2b4fa828caa304aa85f359a9ee870b654",
+    "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-effects-source.ts": "7abf45ca299ae60f4a2e818e2af46d6e4d8948ec5ecf4e1bc5de269eceff6966",
+    "D:\\game-creator\\studio\\electron\\renderer\\native-ui-surface-v2.ts": "1573ce332b3b2eac7be540a9b862164489b78fe2f4ebe7fd78c6f24f2a602ff3",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78",
+    "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0",
+    "D:\\game-creator\\studio\\electron\\renderer\\runtime-publication-port.ts": "11f6f90fb745dbc01206612121cfe0db8a52fc3ce066f625a4e65f1164f83362",
+    "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-store.ts": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-gpu-pass-observer.ts": "1db63629531933518828aa681005d35c9b3570d07c0f07335093dc1068c892f7",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-cpu-phase-observer.ts": "039251181dbb059b6e91ec4bb1de420a36be082558a427df06e8274ba2c0dded",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-draw-observation.ts": "84cd468502d61a4769c032a19f009c99aace820d12a1a6379d68be43723566c1",
+    "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts": "fd0abeac94563887cf22716d2b221170638bab039702d32c5d66d14db481e5d3",
+    "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4",
+    "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-model-resource.ts": "8bebe5b7ad62117a758eed6701a8945c856c612d74bd6d6b4f8414a87112b1c4"
+  },
+  "basis": "artifacts/engine-product/N08/current-main-gpu-phase-progress-6kp5s36x/result.json",
+  "method": "Diagnostic build only: stage clocks at acquisition generator boundaries and all yields. Bounded last128completed acquisitions, totals and active/incomplete records explicit. Original mainGPU/CPU observers and full4200callback hardware-bound window retained. No additional fencepoll,timer,publication or validation changes.",
+  "stages": [
+    "request_admission",
+    "planning",
+    "resource_setup",
+    "deformation_submit",
+    "gather_submit",
+    "certificate_submit",
+    "certificate_read",
+    "fallback_validate",
+    "publish_cleanup",
+    "reuse_leases"
+  ],
+  "invariants": [
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "fixed UI presenter",
+    "RAF-only publication",
+    "0/4ms max2preparation tasks",
+    "all original numeric/GPU/ownership validation"
+  ],
+  "qualification": "NOT_RUN"
+}

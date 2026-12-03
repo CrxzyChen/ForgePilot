@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runEngineGate,hashFile} from './evidence.ts';
+const reference='artifacts/engine-functional/R15/studio-controller-number-wire-before/run-Wr43Yi/result.json',baseline=JSON.parse(readFileSync(reference,'utf8')),frames:string[]=baseline.cases[0].details.frames;
+for(const p of frames)assert.equal(hashFile(p),baseline.hashes[p]);
+await runEngineGate('R15','r15-render-animation/1','studio-validated-pose-forwarding-before','BASELINE',[{id:'original-eager-worker-decode-then-forward-full-original-validators-and-32actor-frames',run(){
+ const source=readFileSync('studio/presentation/native-controller-render-transport.ts','utf8');assert(source.includes('controller:unpackNativeControllerRender(delivery.controller)'));return{frames,defaultRendererEager:true,canonicalValidatorsUnchanged:true};
+}}],['scripts/engine/baseline-r15-studio-validated-pose-forwarding.ts','docs/design/R15-STUDIO-VALIDATED-POSE-FORWARDING-CONTRACT.json','studio/presentation/native-controller-wire.ts','studio/presentation/native-controller-render-transport.ts','studio/presentation/native-render-bridge.ts','studio/resource-validation/native-controller-render.ts','studio/resource-validation/native-animation-pose.ts','studio/workspace/native-runtime-publication.ts','studio/workspace/native-runtime-controller-transport.ts','studio/runtime-host/native-session-host.ts','studio/workspace/runtime-publication-subscription.ts',reference,...frames,'artifacts/engine-functional/R15/controller-studio-input-pixel/run-laeVO6/result.json','artifacts/engine-functional/R15/studio-live-cost/run-5XEKNq/result.json']);

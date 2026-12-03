@@ -1,3 +1,4 @@
+import type { CommandResult } from '../../contracts/commands/result.ts';
 import {
   Box,
   Boxes,
@@ -14,19 +15,16 @@ import {
   RotateCcw,
   X,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AssetLibraryManager } from './features/shared-assets/AssetLibraryManager.tsx';
 
-import type {
-  ProjectPreset,
-  ProjectSummary,
-} from '../../project/project-types.ts';
+import type { ProjectPreset, ProjectSummary } from '../../contracts/project.ts';
 import type { WorkspaceSnapshot } from '../../workspace/workspace-types.ts';
-import type { AppInfo, IpcResult, ProjectLoadProgress } from '../contracts.ts';
-import type { CodexStudioState } from '../codex-process-manager.ts';
+import type { AppInfo, ProjectLoadProgress } from '../contracts.ts';
 import { WindowControls } from './WindowControls.tsx';
 import { Workbench } from './Workbench.tsx';
 
-function unwrap<T>(result: IpcResult<T>): T {
+function unwrap<T>(result: CommandResult<T>): T {
   if (!result.ok) {
     throw new Error(`${result.error.code}: ${result.error.message}`);
   }
@@ -60,12 +58,15 @@ const presets: Array<{
 ];
 
 export function App() {
+  const [libraryOpen, setLibraryOpen] = useState(false);
+  const libraryRefresh = useRef<(() => Promise<void>) | null>(null);
+  const libraryManager = libraryOpen ? <AssetLibraryManager onClose={() => setLibraryOpen(false)} onProjectChanged={async () => { await libraryRefresh.current?.(); }} /> : null;
   const [appInfo, setAppInfo] = useState<AppInfo | null>(null);
   const [name, setName] = useState('Untitled Game');
   const [preset, setPreset] = useState<ProjectPreset>('empty');
+  const [newAndroid,setNewAndroid] = useState(false);
   const [parentDirectory, setParentDirectory] = useState<string | null>(null);
   const [project, setProject] = useState<ProjectSummary | null>(null);
-  const [codex, setCodex] = useState<CodexStudioState | null>(null);
   const [workspace, setWorkspace] = useState<WorkspaceSnapshot | null>(null);
   const [recent, setRecent] = useState<string[]>([]);
   const [section, setSection] = useState<'new' | 'open' | 'examples'>('new');
@@ -74,6 +75,26 @@ export function App() {
     useState<ProjectLoadProgress | null>(null);
   const [operationSeconds, setOperationSeconds] = useState(0);
   const [error, setError] = useState<string | null>(null);
+
+  const loadProjectWorkspace = useCallback(async (opened: ProjectSummary) => {
+    try {
+      const snapshot = unwrap(await window.aiGameStudio.workspace.snapshot());
+      setProject(opened);
+      setWorkspace(snapshot);
+    } catch (reason) {
+      try {
+        unwrap(await window.aiGameStudio.projects.close());
+        setProject(null);
+        setWorkspace(null);
+      } catch (cleanupError) {
+        // Keep the acquired project visible for an explicit cleanup retry.
+        setProject(opened);
+        setWorkspace(null);
+        throw new Error(`${String(reason)}；项目尚未关闭，请重试关闭后再打开。${String(cleanupError)}`);
+      }
+      throw reason;
+    }
+  }, []);
 
   useEffect(() => {
     void window.aiGameStudio.app
@@ -88,20 +109,10 @@ export function App() {
       .catch((reason) => setError(String(reason)));
     void window.aiGameStudio.projects.current().then((result) => {
       if (!result.ok || !result.value) return;
-      setProject(result.value);
-      void window.aiGameStudio.workspace
-        .snapshot()
-        .then(unwrap)
-        .then(setWorkspace)
+      void loadProjectWorkspace(result.value)
         .catch((reason) => setError(String(reason)));
     });
-    void window.aiGameStudio.codex
-      .getState()
-      .then(unwrap)
-      .then(setCodex)
-      .catch((reason) => setError(String(reason)));
-    return window.aiGameStudio.codex.onState(setCodex);
-  }, []);
+  }, [loadProjectWorkspace]);
 
   useEffect(
     () => window.aiGameStudio.projects.onProgress(setProjectProgress),
@@ -126,7 +137,7 @@ export function App() {
   };
 
   const createProject = async () => {
-    if (busy) return;
+    if (busy || project) return;
     setOperationSeconds(0);
     setBusy(true);
     setError(null);
@@ -143,11 +154,10 @@ export function App() {
         await window.aiGameStudio.projects.create({
           parentDirectory: parent,
           name,
-          preset,
+            preset: preset === 'empty-2d' && newAndroid ? 'android-2d' : preset,
         }),
       );
-      setProject(created);
-      setWorkspace(unwrap(await window.aiGameStudio.workspace.snapshot()));
+      await loadProjectWorkspace(created);
       setRecent(unwrap(await window.aiGameStudio.projects.recent()));
     } catch (reason) {
       setError(String(reason));
@@ -158,7 +168,7 @@ export function App() {
   };
 
   const openProject = async (path?: string) => {
-    if (busy) return;
+    if (busy || project) return;
     setOperationSeconds(0);
     setBusy(true);
     setError(null);
@@ -180,8 +190,7 @@ export function App() {
         path: selected,
       });
       const opened = unwrap(await window.aiGameStudio.projects.open(selected));
-      setProject(opened);
-      setWorkspace(unwrap(await window.aiGameStudio.workspace.snapshot()));
+      await loadProjectWorkspace(opened);
       setRecent(unwrap(await window.aiGameStudio.projects.recent()));
     } catch (reason) {
       setError(String(reason));
@@ -223,19 +232,35 @@ export function App() {
           key={project.root}
           project={project}
           initialWorkspace={workspace}
-          codex={codex}
+          onOpenLibrary={refresh => { libraryRefresh.current = refresh; setLibraryOpen(true); }}
           onClose={closeProject}
           onError={setError}
         />
+        {libraryManager}
+        {error && (
+          <div className="workbench-error-notice" role="alert">
+            <CircleAlert aria-hidden="true" />
+            <span>{error}</span>
+            <button type="button" aria-label="关闭错误提示" onClick={() => setError(null)}>
+              <X />
+            </button>
+          </div>
+        )}
       </>
     );
   }
 
   return (
     <main className="start-shell">
+      {libraryManager}
       <header className="studio-titlebar">
         <div className="titlebar-brand">
-          <span className="brand-mark">AG</span>
+          {/* oxlint-disable-next-line next/no-img-element -- Electron loads the packaged local SVG directly. */}
+          <img
+            className="brand-mark"
+            src="./brand/forgepilot-icon.svg"
+            alt="ForgePilot Studio"
+          />
           <strong>AI Game Studio</strong>
         </div>
         <span className="titlebar-caption">项目管理器</span>
@@ -244,6 +269,7 @@ export function App() {
 
       <div className="start-layout">
         <nav className="start-nav" aria-label="项目管理器">
+          <button onClick={() => { libraryRefresh.current = null; setLibraryOpen(true); }}><Boxes /> 素材库管理器</button>
           <div className="start-logo">
             <Sparkles />
             <div>
@@ -324,6 +350,14 @@ export function App() {
               <CircleAlert /> {error}
             </div>
           )}
+          {project && !workspace && (
+            <button className="open-project-action" disabled={busy} onClick={() => {
+              setBusy(true);
+              void closeProject().catch((reason) => setError(String(reason))).finally(() => setBusy(false));
+            }}>
+              <X /> {busy ? '正在关闭项目…' : '重试关闭项目'}
+            </button>
+          )}
 
           {section === 'new' && (
             <div className="start-page">
@@ -351,6 +385,11 @@ export function App() {
                   );
                 })}
               </div>
+              {preset==='empty-2d' && <label className="build-platform-select new-project-platform">构建目标
+                <select aria-label="新项目构建目标" value={newAndroid?'android':'desktop'} onChange={e=>setNewAndroid(e.target.value==='android')}>
+                  <option value="desktop">本机桌面</option><option value="android">Android · APK</option>
+                </select>
+              </label>}
               <div className="create-form">
                 <label>
                   项目名称
@@ -371,7 +410,7 @@ export function App() {
                 </label>
                 <button
                   className="start-primary"
-                  disabled={busy || name.trim().length === 0}
+                  disabled={busy || !!project || name.trim().length === 0}
                   onClick={() => void createProject()}
                 >
                   {busy ? '正在初始化项目…' : '创建项目'} <ChevronRight />
@@ -389,7 +428,7 @@ export function App() {
               </header>
               <button
                 className="open-project-action"
-                disabled={busy}
+                disabled={busy || !!project}
                 onClick={() => void openProject()}
               >
                 {busy ? <LoaderCircle /> : <FolderOpen />}
@@ -403,7 +442,7 @@ export function App() {
                 {recent.map((path) => (
                   <button
                     key={path}
-                    disabled={busy}
+                    disabled={busy || !!project}
                     onClick={() => void openProject(path)}
                   >
                     <span>{path.split(/[\\/]/u).at(-1)}</span>

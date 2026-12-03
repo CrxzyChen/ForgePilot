@@ -1,0 +1,17 @@
+{
+  "identity": "r17-inspector-field-draft/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "parent": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "problem": "Generic Inspector fields dispatch source mutations on each keystroke. Numeric intermediate empty/minus input can emit NaN, resource paths are submitted before entry is complete, and generic controls do not observe the Workbench busy state.",
+  "behavior": [
+    "String/resource/color-text and number/vector fields keep a local draft; blur or non-composing Enter submits one complete value through the existing human scene.component.update command.",
+    "Empty, non-decimal or non-finite numeric drafts never dispatch. Vector edits preserve other axes. Escape discards the draft without dispatch.",
+    "Checkbox and color-picker intentional changes remain immediate. Controls disable during pending work; duplicate commit is suppressed.",
+    "A source value changed outside a dirty field blocks stale submission and offers draft reset. Key drafts by scene, selected object, component and field; selection changes never reuse another owner's draft.",
+    "Failures retain the draft and show an accessible error, permitting correction or reset. No authoring service, AI approval, transaction or runtime admission boundary is bypassed."
+  ],
+  "validation": "Reproduce old handlers in a real Electron renderer from exact current Workbench source, retaining source snapshots. Then test the production component with real DOM input/focus/key events, plus the complete Workbench's ordinary IPC command and saved scene/audit path on an isolated project. Check existing styling and error/disabled states. This does not establish all per-domain Inspector or real AI conversation coverage.",
+  "formalAdmission": false,
+  "qualification": "NOT_RUN",
+  "preserves": "Original R17 cases, 48 tasks/192 cases, source authority, permission/validation/audit path and formal R16 dependency. No release or active-client replacement."
+}

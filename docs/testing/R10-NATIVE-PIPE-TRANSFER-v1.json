@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-pipe-transfer/1",
+  "expectations": [
+    "Private child-process pipe chunks with exclusive, full, fixed, transferable ArrayBuffer ownership move directly to the worker without a payload copy",
+    "Pooled, marked-untransferable, partial, shared or resizable backing stores are copied into exact-sized transferable buffers; original storage and adjacent bytes remain intact",
+    "MessageChannel delivery preserves exact binary bytes, detaches only owned transfer storage and exposes no adjacent backing-store bytes",
+    "Actual release native-runtime full RPC, 512 objects/256 active, restore and sixteen ticks preserve all results; cumulative direct plus copied bytes equal received pipe bytes",
+    "Close releases native child, worker lease and queued requests; existing queue/backpressure and render tests remain applicable"
+  ],
+  "commands": ["node scripts/check-r10-native-pipe-transfer.ts"],
+  "qualification": "NOT_RUN",
+  "limitations": "The helper is host-internal and requires exclusive input ownership. Full extent alone does not establish ownership for arbitrary caller buffers. Transport copy counts do not establish private-memory or CPU qualification."
+}

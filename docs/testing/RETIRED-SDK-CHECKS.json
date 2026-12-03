@@ -1,0 +1,420 @@
+{
+  "version": "retired-sdk-checks/1",
+  "authority": "docs/architecture/0028-single-game-sdk-and-engine-ownership.md",
+  "status": "RETIRED_NOT_CURRENT_ACCEPTANCE",
+  "replacement": "npm run check:sdk:single",
+  "typecheckBoundary": "Engine host and current SDK gate; game projects/fixtures typecheck against their own installed SDK, never merged into host ambient declarations.",
+  "checks": [
+    {
+      "name": "check:p39:game-evidence",
+      "command": "node scripts/check-workspace-evidence-chain.mjs && node scripts/check-p39-game-evidence.mjs",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p39-game-evidence.mjs"
+      ]
+    },
+    {
+      "name": "check:legacy:ir",
+      "command": "node scripts/generate-game-ir.mjs --check",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": []
+    },
+    {
+      "name": "check:p8:foundation",
+      "command": "npm run build:kernel && npm run build:electron && node scripts/check-p8-foundation.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p8-foundation.ts"
+      ]
+    },
+    {
+      "name": "check:p31:test-feedback",
+      "command": "node scripts/check-p31-test-report-sync.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p31-test-report-sync.ts"
+      ]
+    },
+    {
+      "name": "check:p31:package-verification",
+      "command": "npm run build:electron && node scripts/check-p31-package-verification.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p31-package-verification.ts"
+      ]
+    },
+    {
+      "name": "check:p31:assertions",
+      "command": "npm run build:electron && node scripts/check-p31-runtime-assertions.ts && node scripts/check-p31-ui-content-assertions.ts && npm run check:p31:test-feedback",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p31-runtime-assertions.ts",
+        "scripts/check-p31-ui-content-assertions.ts"
+      ]
+    },
+    {
+      "name": "check:p31:tool-output",
+      "command": "npm run build:electron && node scripts/check-p31-tool-output-review.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p31-tool-output-review.ts"
+      ]
+    },
+    {
+      "name": "check:p32:agent",
+      "command": "npm run build:electron && node scripts/check-p32-agent-completion-bridge.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p32-agent-completion-bridge.ts"
+      ]
+    },
+    {
+      "name": "check:p20:release",
+      "command": "cargo test --locked -p ai-game-player && cargo build --release --locked -p ai-game-player -p ai-game-script-host -p ai-game-kernel-cli && node scripts/check-p29-audio-inspection.ts target/release/ai-game-player.exe && npm run build:electron && node scripts/check-p30-native-player-window.ts target/release/ai-game-player.exe && node scripts/check-p20-release.ts && npm run package:studio:windows && node scripts/check-p20-installed-studio.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p20-release.ts",
+        "scripts/check-p20-installed-studio.ts"
+      ]
+    },
+    {
+      "name": "check:p20:installed",
+      "command": "node scripts/check-p20-installed-studio.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p20-installed-studio.ts"
+      ]
+    },
+    {
+      "name": "check:legacy:tank",
+      "command": "npm run check:legacy:ir && npm run check:kernel && npm run check:p1 && npm run check:p2 && npm run check:p3 && npm run check:p4 && npm run check:p5 && npm run check:p6 && npm run check:p7 && npm run check:p11:tank-arena && npm run check:p12:tank-arena",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": []
+    },
+    {
+      "name": "check:p38:observation",
+      "command": "cargo build --locked -p ai-game-player -p ai-game-script-host --bins && node scripts/check-p38-model-observation-views.ts --gpu && node scripts/check-p38-model-observation-mcp.ts && node scripts/check-p38-import-observation.ts --format=glb && node scripts/check-p38-import-observation.ts --format=gltf && node scripts/check-p38-import-observation.ts --format=obj",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p38-model-observation-mcp.ts"
+      ]
+    },
+    {
+      "name": "check:p38:orchestration-bundled",
+      "command": "npm run build:electron && node scripts/check-p38-model-goal-mcp.ts --bundled && node scripts/check-p32-agent-completion-bridge.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p32-agent-completion-bridge.ts"
+      ]
+    },
+    {
+      "name": "check:p37:native-glb",
+      "command": "cargo build --locked -p ai-game-player && cargo test --locked -p ai-game-player && node scripts/check-p37-native-glb.ts && node scripts/check-p37-resource-preview.ts && node scripts/check-p37-resource-loader.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-native-glb.ts"
+      ]
+    },
+    {
+      "name": "check:p37:recovery",
+      "command": "cargo build --locked -p ai-game-script-host -p ai-game-player --bins && node scripts/check-p37-model-collision-boundary.ts && node scripts/check-p37-projection-parity.ts && node scripts/check-p37-model-recovery.ts && node scripts/check-p37-resource-preview.ts && node scripts/check-p37-resource-loader.ts && node scripts/check-p37-viewport-resource-budget.ts && node scripts/check-p37-viewport-images.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-model-collision-boundary.ts",
+        "scripts/check-p37-projection-parity.ts"
+      ]
+    },
+    {
+      "name": "check:p37:external-minimal",
+      "command": "node scripts/check-p37-external-minimal.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-external-minimal.ts"
+      ]
+    },
+    {
+      "name": "check:p37:external-complex",
+      "command": "node scripts/check-p37-external-complex.ts --format=obj && node scripts/check-p37-external-complex.ts --format=glb && node scripts/check-p37-external-complex.ts --format=gltf",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-external-complex.ts",
+        "scripts/check-p37-external-complex.ts",
+        "scripts/check-p37-external-complex.ts"
+      ]
+    },
+    {
+      "name": "check:p37:import-texture-packages",
+      "command": "node scripts/check-p37-external-complex.ts --format=obj --texture && node scripts/check-p37-external-complex.ts --format=glb --texture && node scripts/check-p37-external-complex.ts --format=gltf --texture",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-external-complex.ts",
+        "scripts/check-p37-external-complex.ts",
+        "scripts/check-p37-external-complex.ts"
+      ]
+    },
+    {
+      "name": "check:p37:mcp-rollback",
+      "command": "node scripts/check-p37-mcp-rollback.ts && node scripts/check-p37-shared-import-reimport.ts --format=glb --texture-revision --mcp && node scripts/check-p37-shared-import-reimport.ts --format=gltf --texture-revision --mcp && node scripts/check-p37-shared-import-reimport.ts --format=obj --texture-revision --mcp",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-shared-import-reimport.ts",
+        "scripts/check-p37-shared-import-reimport.ts",
+        "scripts/check-p37-shared-import-reimport.ts"
+      ]
+    },
+    {
+      "name": "check:p37:import-structure",
+      "command": "node scripts/check-p37-import-structure.ts && node scripts/check-p37-external-minimal.ts --structure",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-external-minimal.ts"
+      ]
+    },
+    {
+      "name": "check:p37:shared-import-reimport",
+      "command": "node scripts/check-p37-shared-import-reimport.ts --format=glb && node scripts/check-p37-shared-import-reimport.ts --format=gltf && node scripts/check-p37-shared-import-reimport.ts --format=obj",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-shared-import-reimport.ts",
+        "scripts/check-p37-shared-import-reimport.ts",
+        "scripts/check-p37-shared-import-reimport.ts"
+      ]
+    },
+    {
+      "name": "check:p37:shared-import-packages",
+      "command": "node scripts/check-p37-shared-import-reimport.ts --format=glb --packages && node scripts/check-p37-shared-import-reimport.ts --format=gltf --packages && node scripts/check-p37-shared-import-reimport.ts --format=obj --packages",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-shared-import-reimport.ts",
+        "scripts/check-p37-shared-import-reimport.ts",
+        "scripts/check-p37-shared-import-reimport.ts"
+      ]
+    },
+    {
+      "name": "check:p37:shared-import-native",
+      "command": "node scripts/check-p37-shared-import-reimport.ts --format=glb --gpu && node scripts/check-p37-shared-import-reimport.ts --format=gltf --gpu && node scripts/check-p37-shared-import-reimport.ts --format=obj --gpu",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-shared-import-reimport.ts",
+        "scripts/check-p37-shared-import-reimport.ts",
+        "scripts/check-p37-shared-import-reimport.ts"
+      ]
+    },
+    {
+      "name": "check:p37:shared-texture-packages",
+      "command": "node scripts/check-p37-shared-import-reimport.ts --format=glb --texture-revision --packages && node scripts/check-p37-shared-import-reimport.ts --format=gltf --texture-revision --packages && node scripts/check-p37-shared-import-reimport.ts --format=obj --texture-revision --packages",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-shared-import-reimport.ts",
+        "scripts/check-p37-shared-import-reimport.ts",
+        "scripts/check-p37-shared-import-reimport.ts"
+      ]
+    },
+    {
+      "name": "check:p37:shared-texture-native",
+      "command": "node scripts/check-p37-shared-import-reimport.ts --format=glb --texture-revision --gpu --mcp && node scripts/check-p37-shared-import-reimport.ts --format=gltf --texture-revision --gpu --mcp && node scripts/check-p37-shared-import-reimport.ts --format=obj --texture-revision --gpu --mcp",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-shared-import-reimport.ts",
+        "scripts/check-p37-shared-import-reimport.ts",
+        "scripts/check-p37-shared-import-reimport.ts"
+      ]
+    },
+    {
+      "name": "check:p37:import-parametric-packages",
+      "command": "node scripts/check-p37-external-complex.ts --format=obj --parametric && node scripts/check-p37-external-complex.ts --format=glb --parametric && node scripts/check-p37-external-complex.ts --format=gltf --parametric",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-external-complex.ts",
+        "scripts/check-p37-external-complex.ts",
+        "scripts/check-p37-external-complex.ts"
+      ]
+    },
+    {
+      "name": "check:p37:shared-resources",
+      "command": "node scripts/check-p37-model-resource-references.ts && node scripts/check-p37-shared-resources.ts --mcp",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-shared-resources.ts"
+      ]
+    },
+    {
+      "name": "check:p37:shared-native",
+      "command": "cargo build --locked -p ai-game-player && node scripts/check-p37-shared-resources.ts --gpu --mcp",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-shared-resources.ts"
+      ]
+    },
+    {
+      "name": "check:p37:publication",
+      "command": "node scripts/check-p37-model-publication.ts && node scripts/check-p37-model-recovery.ts && node scripts/check-p37-texture-publication.ts && node scripts/check-p37-import-overrides.ts && node scripts/check-p37-import-geometry.ts && node scripts/check-p37-preview-requests.ts && node scripts/check-p37-import-texture-loader.ts && node scripts/check-p37-import-transaction.ts && npm run check:p37:shared-resources",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-model-publication.ts"
+      ]
+    },
+    {
+      "name": "check:p37:resource-lifecycle",
+      "command": "npm run check:p36:model-editor && npm run check:p37:glb-export && npm run check:p37:publication && node scripts/check-p37-model-publication.ts --bundled && node scripts/check-p37-texture-publication.ts --bundled && node scripts/check-p37-import-transaction.ts --bundled && node scripts/check-p35-model-authoring.ts --bundled",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-p37-model-publication.ts"
+      ]
+    },
+    {
+      "name": "check:r10:installed-capability-test",
+      "command": "node scripts/check-r10-installed-capability-test.mjs",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-r10-installed-capability-test.mjs"
+      ]
+    },
+    {
+      "name": "check:r10:studio-input-audit",
+      "command": "node scripts/check-r10-native-studio-input-audit.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-r10-native-studio-input-audit.ts"
+      ]
+    },
+    {
+      "name": "check:r10:studio-input-capacity",
+      "command": "node scripts/check-r10-native-studio-input-capacity.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-r10-native-studio-input-capacity.ts"
+      ]
+    },
+    {
+      "name": "check:r10:studio-slow-input",
+      "command": "node scripts/check-r10-native-studio-slow-input.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-r10-native-studio-slow-input.ts"
+      ]
+    },
+    {
+      "name": "check:r10:studio-scene",
+      "command": "node scripts/check-r10-native-studio-scene.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-r10-native-studio-scene.ts"
+      ]
+    },
+    {
+      "name": "check:r10:sdk-scene-dispatch",
+      "command": "node scripts/check-r10-native-sdk-scene-dispatch.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-r10-native-sdk-scene-dispatch.ts"
+      ]
+    },
+    {
+      "name": "check:r10:sdk-description",
+      "command": "node scripts/check-r10-native-sdk-description.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028.",
+      "sources": [
+        "scripts/check-r10-native-sdk-description.ts"
+      ]
+    },
+    {
+      "name": "check:p23",
+      "command": "npm run check:p23:runtime && node scripts/check-p23-studio-viewport.ts && npm run check:p23:interaction",
+      "reason": "Depends on retired SDK gates.",
+      "dependencies": [
+        "check:p23:runtime"
+      ]
+    },
+    {
+      "name": "check:p24",
+      "command": "npm run check:p24:physics && npm run check:p24:sprite && npm run check:p24:audio && npm run check:p24:ui && npm run check:p24:tank",
+      "reason": "Depends on retired SDK gates.",
+      "dependencies": [
+        "check:p24:physics",
+        "check:p24:sprite",
+        "check:p24:audio",
+        "check:p24:ui",
+        "check:p24:tank"
+      ]
+    },
+    {
+      "name": "check:round04:machine",
+      "command": "npm run typecheck && npm run check:p23 && npm run check:p24 && npm run check:p25 && npm run check:p26",
+      "reason": "Depends on retired SDK gates.",
+      "dependencies": [
+        "check:p23",
+        "check:p24",
+        "check:p25",
+        "check:p26"
+      ]
+    },
+    {
+      "name": "check:p32",
+      "command": "npm run check:p32:authorization && npm run check:p32:progress && npm run check:p32:recovery && npm run check:p32:retry && npm run check:p32:changeset && npm run check:p32:agent && npm run check:studio-ui-contract",
+      "reason": "Depends on retired SDK gates.",
+      "dependencies": [
+        "check:p32:agent"
+      ]
+    },
+    {
+      "name": "check:p32:clean-profile",
+      "command": "npm run check:p15:shell && npm run check:p26 && npm run check:p29 && npm run check:p1 && npm run check:p15:quality && npm run check:p20:release",
+      "reason": "Depends on retired SDK gates.",
+      "dependencies": [
+        "check:p26",
+        "check:p20:release"
+      ]
+    },
+    {
+      "name": "check:p31:candidate-readiness",
+      "command": "npm run check:p31:foundation && npm run check:p31:tool-output && npm run check:p31:visual-candidates && npm run check:p31:review-ui",
+      "reason": "Depends on retired SDK gates.",
+      "dependencies": [
+        "check:p31:foundation",
+        "check:p31:tool-output"
+      ]
+    },
+    {
+      "name": "check",
+      "command": "npm run check:environment && npm run check:install:lock && npm run check:codex-protocol && npm run check:studio-ui-contract && npm run format:check && npm run lint && npm run typecheck && npm run check:p14:rebaseline && npm run check:p15:shell && npm run check:p15:quality && npm run check:p16:editor && npm run check:p17:authoring && npm run check:p18:runtime && npm run check:p19:capabilities && npm run check:p21:tank-enablers && npm run check:p20:release",
+      "reason": "Depends on retired SDK gates.",
+      "dependencies": [
+        "check:p14:rebaseline",
+        "check:p18:runtime",
+        "check:p21:tank-enablers",
+        "check:p20:release"
+      ]
+    },
+    {
+      "name": "check:p38:equivalence",
+      "command": "npm run build:electron && npm run check:p38:write-parity && npm run check:p38:discovery && node scripts/check-p38-model-discovery.ts --bundled && npm run check:p37:mcp-rollback && node scripts/check-p36-model-document-ui.ts --authoring-only && node scripts/check-p36-model-document-ui.ts --resource-viewport-only && npm run check:p37:external-ui",
+      "reason": "Depends on retired SDK gates.",
+      "dependencies": [
+        "check:p37:mcp-rollback"
+      ]
+    },
+    {
+      "name": "check:p38:model-copilot",
+      "command": "npm run check:p38:discovery && npm run check:p38:observation && npm run check:p38:knowledge && npm run check:p38:context && npm run check:p38:orchestration-core && npm run check:p38:orchestration-bundled",
+      "reason": "Depends on retired SDK gates.",
+      "dependencies": [
+        "check:p38:observation",
+        "check:p38:orchestration-bundled"
+      ]
+    },
+    {
+      "name": "check:p37:model-import",
+      "command": "cargo build --locked -p ai-game-player -p ai-game-script-host --bins && npm run build:electron && npm run check:p37:glb-export && npm run check:p37:obj-import && node scripts/check-p37-material-conversion.ts && npm run check:p37:import-transform && node scripts/check-p37-import-structure.ts && node scripts/check-p37-import-parametric.ts && node scripts/check-p37-import-origin.ts && node scripts/check-p37-import-duplicate-plan.ts && node scripts/check-p37-import-texture-overrides.ts && node scripts/check-p37-import-texture-snapshots.ts && npm run check:p37:reimport-preview && npm run check:p37:reimport-sources && npm run check:p37:external-minimal && npm run check:p37:external-complex && npm run check:p37:import-texture-packages && npm run check:p37:import-parametric-packages && npm run check:p37:shared-import-native && npm run check:p37:shared-texture-native && npm run check:p37:external-ui",
+      "reason": "Depends on retired SDK gates.",
+      "dependencies": [
+        "check:p37:external-minimal",
+        "check:p37:external-complex",
+        "check:p37:import-texture-packages",
+        "check:p37:import-parametric-packages",
+        "check:p37:shared-import-native",
+        "check:p37:shared-texture-native"
+      ]
+    }
+  ]
+}

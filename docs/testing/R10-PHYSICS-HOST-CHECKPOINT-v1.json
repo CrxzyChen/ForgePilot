@@ -1,0 +1,15 @@
+{
+  "version": "r10-physics-host-checkpoint/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Internal opaque driver checkpoint foundation; public file save remains unavailable until external solver and execution restoration are integrated",
+  "saved": ["complete engine-issued solver checkpoint", "execution revision", "initial driver digest", "semantic body-to-component bindings", "runtime-born body IDs", "last character movement results"],
+  "derived": ["object-to-body index", "moving body bindings", "engine-owned key sets"],
+  "sourceOwned": ["prefab catalog", "permissions and namespaces", "script modules and system schedule"],
+  "expectations": [
+    "Reject capture when any pending command, removal, birth, character command or associated ID set is nonempty",
+    "Restore only against a freshly compiled matching source identity; no source or live driver mutation on failure",
+    "Reject incomplete/duplicate bindings, unknown born IDs, character state on non-kinematic or 2D bodies",
+    "Preserve body states, events, runtime birth ownership and character results across internal restoration; independently rebuild derived indexes",
+    "Diagnostic operation counters restart on restored candidate; no authoritative pending work is dropped"
+  ]
+}

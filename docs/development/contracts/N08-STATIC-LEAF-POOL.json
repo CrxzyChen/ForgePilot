@@ -1,0 +1,19 @@
+{
+  "identity": "n08-static-leaf-pool/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": "D:\\game-creator\\studio\\presentation\\native-render-projection.ts",
+  "sourceSha256": "8f11a178d55e682a3349ea2ff67b42eefd2f43cac6a50319b2331619d448b816",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\static-leaf-pool-candidate-r34nepjn\\original.ts",
+  "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\static-leaf-pool-candidate-r34nepjn\\candidate.ts",
+  "helper": "D:\\game-creator\\artifacts\\engine-product\\N08\\static-leaf-pool-candidate-r34nepjn\\native-static-leaf-pool.ts",
+  "basis": "artifacts/engine-functional/N08/receiver-unique-graph-census/run-uPj5VA/result.json",
+  "scope": "Projection-instance bounded pool of complete frozen primitive-only tint arrays and material-binding records. Apply only after original full part conversion/deepfreeze, never perTick dynamic transform path. Share exact ordered own data properties including signedzero andundefined; unsupported shapes/prototypes/accessors/nonfinite/nested objects preserve original value. No serialization protocol, validation, scheduler or public SDK change.",
+  "retention": "At most256leaf references and64KiB conservatively charged key+properties+array slots; key<=1024chars. FIFO eviction, no history of DTOs/resources/matrices/controllerbuffers. Pool dies with projection; recreated projection gets freshpool. Failed conversion can leave only already frozen independently valid primitive leaves within cap.",
+  "checks": [
+    "original/candidate current real600warm120ticks MessageChannel121fullvalue parity; actualuniquegraph counts andnochangefieldvalues",
+    "pool exact value/order/type/signedzero/undefined/holes/accessor/extra-key/nestedfallback/eviction/clear controls",
+    "measure complete publication encoder/layout/clone/admission/ownership, not intern lookup alone; >=10percent localmedian andnoP95regression beforeordinarytrial",
+    "ordinarycontrol/candidate/repeat120inputs must pass100ms with no>5msregression; complete applicableoriginalprojection/lifecycle/pixelchecks before adoption"
+  ],
+  "qualification": "NOT_RUN"
+}

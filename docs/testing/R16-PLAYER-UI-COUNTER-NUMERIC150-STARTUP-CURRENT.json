@@ -1,0 +1,87 @@
+{
+  "identity": "r16-player-ui-counter-numeric150-startup-current/1",
+  "date": "2026-10-10",
+  "status": "FROZEN_BEFORE_FIRST_CURRENT_SOURCE_READMISSION",
+  "firstPair": "artifacts/engine-functional/R16/player-ui-counter-numeric150-startup/run-Aqed6B/result.json",
+  "continuation": "artifacts/engine-functional/R16/player-ui-counter-numeric150-startup-continuation/run-qzRVjS/result.json",
+  "continuationMethod": "artifacts/engine-functional/r16-player-ui-counter-numeric150-startup-continuation/prepared-fd8e087p/method.json",
+  "rawAccounting": "scripts/engine/check-r16-player-ui-counter-numeric-current-v3.py",
+  "originalCursorAudit": "scripts/engine/check-r16-player-window-performance-evidence.py",
+  "rawAccountingGeometry": [
+    [
+      "assert ui['dpi'] == 1",
+      "assert ui['dpi'] == 1.5"
+    ],
+    [
+      "== (1280, 720)",
+      "== (1920, 1080)"
+    ],
+    [
+      "starts=32, stops=32, dpi=1",
+      "starts=32, stops=32, dpi=1.5"
+    ],
+    [
+      "afterExit='NOT_RUN_ORIGINAL_FAILURE_PRECEDED_THIS_QUERY'",
+      "afterExit='NOT_RUN_HOST_QUERY_NOT_ABSENCE_PROOF_NATIVE_HANDLE_SIGNALED_SEPARATELY'"
+    ]
+  ],
+  "cursorCapacityPredicate": [
+    "assert 0 < len(rows) <= trace['limit'] == 2048",
+    "assert 0 < len(rows) <= 2048 <= trace['limit'] == 4096"
+  ],
+  "caseIds": [
+    "original-assertions-and-two-versioned-pre-render-adapters-source-equivalent",
+    "six-actual144DPI-full600-frame-and-native-query-budgets",
+    "32-voice-lifetimes-and-Native-PID-birth-signaled-owner-retirement",
+    "ten-corrupt-native-ownership-counter-and-OS-sample-rejections"
+  ],
+  "scope": "Complete selected UI-counter numerical comparison on actual144DPI only:reuse exact two already-PASS pair0 parents and execute only the four previously unexecuted repetitions1/2. Preserve old six100%-instead-of150FAILs and startup gate2PASS4FAIL,including unknown underlying publication exception/confirmedaborted-created-PIDABSENT. All original fixture/nativebinary/SDK/compiler,budgets,1320sampled/600selectedframes,32voice startsby120/stopsafterlastframe,five rawOS samples and>=600 conservativeTicks stay exact. The retained original account logic is specialized only for actual144DPI geometry and accurate postexit NOT_RUN label;final ownedprocess handle signal+samebirth is independently checked. Known installed4096 cursor capacity is explicitly adapted while old observed-record cap2048 and all cursor semantics remain;old exact2048-capacity test notreadmitted. Three paired metric tables anddel tasare observations,not causalzero-overhead. Common audio/frame tracing stillon,200% and otheroptions/fullneutralityNOT_RUN/INCOMPLETE. No StudioCanvasGPU/composedinput/physicalaudio/R16memory/source/globalround qualification,product/system/client changes or R17 authorization. Explicit current source readmission only for two pre-render metadata BigInt constructor spellings. Original snapshots/current source hashes are both bound, exact one-token byte substitution is verified, 24 old/current actual Native metadata checks and144 detached invalid metadata rejections PASS. Retain old syntax, line-ending, esbuild Unicode-filter failures. No Native remeasurement or metric/scope change.",
+  "formalAdmission": false,
+  "qualification": "NOT_RUN",
+  "inputs": {
+    "scripts/engine/check-r16-player-ui-counter-numeric150-startup-evidence.py": "15a385bf0639d8d733012affa2bdbc9f36d5428bace5f950b1b71387d296af17",
+    "artifacts/engine-functional/R16/player-ui-counter-numeric150-startup/run-Aqed6B/result.json": "efabf2773b981c13e1ae39894d906fca282b5952f2ac99c69258e2c0ff58f532",
+    "artifacts/engine-functional/R16/player-ui-counter-numeric150-startup-continuation/run-qzRVjS/result.json": "8c046f31d144bcb83491d1533d82a1a430cf3781e432eba5f330959597e8d087",
+    "artifacts/engine-functional/r16-player-ui-counter-numeric150-startup-continuation/prepared-fd8e087p/method.json": "216c75c32c0d0fc61f1e08b66d514edc7f14191777068934ec78ace098e64737",
+    "scripts/engine/check-r16-player-ui-counter-numeric-current-v3.py": "2f732f65c0edddf4a67575c0cec611342a62a371aa21133ed1abf0b79df60bcc",
+    "scripts/engine/check-r16-player-window-performance-evidence.py": "a596399d5166d254b270c65ce2144a790e717f1a0fd4770fff7f56dca2f150e1",
+    "docs/testing/R16-PLAYER-UI-COUNTER-NUMERIC150-STARTUP.json": "87fc1cafb2dc0ce4322f6ba0c2326afaf70facdab5ee41acf9d73fa202bcdda0",
+    "docs/testing/R16-PLAYER-UI-COUNTER-NUMERIC150-STARTUP-CONTINUATION.json": "21d4be1544bd6e171560c0aee754548ac55e18fb4b96f8ba8ad030f295f35e57",
+    "scripts/engine/r16-owned-startup-position.py": "d2bfe6e66be282f7d1ffca55aa79b9355d53255aefc6f80ec2037fe88316a4db",
+    "scripts/engine/r16-owned-startup-position.ts": "0fe29ef6224703123bd13047c86dacff9e9b5b677c0b153a5f51db9ddff81c2a",
+    "scripts/engine/r16-owned-startup-position-v2.py": "17b9b6837f54be4f5559b03fac182f8a8de20055b8a9adbcdaf578ef47a410e7",
+    "scripts/engine/r16-owned-startup-position-v2.ts": "b4eb901ac2bc8d69020f6acb61374708bb5e423884d1f268bf2b029ab056fa96",
+    "crates/player/src/native_audio_cursor_trace.rs": "3fe6a6d1ebe2b5900d498c5021a631518a628ca946e4abf4d2a91c24df5a6bf4",
+    "docs/design/R16-MEASUREMENT-CONTRACT.json": "dc61d451dbb996761ea794d16ab1ac71857181b489c6001053daae4ff2beb77b",
+    "docs/testing/ROUND-16-CRITERIA.md": "23fd1f2f6ef4b567baa4f2e8eecddc1f48116c442f87ed91a505c90eca4f0cf2",
+    "artifacts/engine-functional/r16-player-ui-counter-numeric150-startup/run-1GOLQA/launch-1-false/pending-owner-query.json": "bd8962097f4da84787e397ce3e3a2402254f13a6f6c9e9416177cd9701ff3bdb",
+    "D:\\game-creator\\scripts\\engine\\check-r16-player-ui-counter-numeric150-startup-current.py": "c36689565adcfecde7de5290b709ba351f777899c3eeba33e1d3a2b2a74b8d75",
+    "D:\\game-creator\\docs\\testing\\R16-PLAYER-UI-COUNTER-NUMERIC150-STARTUP-EVIDENCE.json": "d914a2b1316a427db037347c2155ed5d7b907857c76091d2a4b3e353657f6a64",
+    "D:\\game-creator\\artifacts\\engine-functional\\r16-player-ui-counter-numeric150-startup-continuation\\audit-prbf_cn2\\result.json": "6a4d9a78fbfac774d55dc1c45e34996f04a3ff22905a25b8229e11c0f55c6cec",
+    "D:\\game-creator\\artifacts\\engine-functional\\r16-player-ui-counter-numeric150-startup-continuation\\metadata-compat-v38l2k80\\source-projections-v2.json": "8d3e8bb1fc3f22de23f50d98afea6d218c8f11e0d3474331ec71d9ef002020cd",
+    "D:\\game-creator\\artifacts\\engine-functional\\r16-player-ui-counter-numeric150-startup-continuation\\metadata-compat-v38l2k80\\validator-result-v3.json": "63503ef8dec8ca461b71fcdcf3371c5207a90a9f7e9f3b729209c950af322236",
+    "D:\\game-creator\\artifacts\\engine-functional\\r16-player-ui-counter-numeric150-startup-continuation\\metadata-compat-v38l2k80\\audit-adapter.json": "05706da9464c7ab8c9a3c71a2ec288011bda7858e1add35cc2a2d50adb00b416"
+  },
+  "sourceProjections": [
+    {
+      "source": "scripts/engine/r16-owned-startup-position.ts",
+      "originalSha256": "0fe29ef6224703123bd13047c86dacff9e9b5b677c0b153a5f51db9ddff81c2a",
+      "currentSha256": "8e56b7168f81eb81a6ccd5e76549f3d8324897e51d343b96c1335af1418d58be",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\r16-player-ui-counter-numeric150-startup-continuation\\metadata-compat-v38l2k80\\r16-owned-startup-position-before.ts",
+      "before": "504911232000000000n",
+      "after": "BigInt('504911232000000000')",
+      "scope": "Only pre-render Native identity metadata BigInt literal compatibility with existing ES2017 target. Same exact integer;no Native args/observer/runtime/helperPython/budgets or measuredframes changed."
+    },
+    {
+      "source": "scripts/engine/r16-owned-startup-position-v2.ts",
+      "originalSha256": "b4eb901ac2bc8d69020f6acb61374708bb5e423884d1f268bf2b029ab056fa96",
+      "currentSha256": "6ba77fc381188ef0f8b2c8e1ce75c1d08784cf96a2cbf15f558700dcd83a9515",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\r16-player-ui-counter-numeric150-startup-continuation\\metadata-compat-v38l2k80\\r16-owned-startup-position-v2-before.ts",
+      "before": "504911232000000000n",
+      "after": "BigInt('504911232000000000')",
+      "scope": "Only pre-render Native identity metadata BigInt literal compatibility with existing ES2017 target. Same exact integer;no Native args/observer/runtime/helperPython/budgets or measuredframes changed."
+    }
+  ],
+  "compatibilityReceipt": "D:\\game-creator\\artifacts\\engine-functional\\r16-player-ui-counter-numeric150-startup-continuation\\metadata-compat-v38l2k80\\validator-result-v3.json",
+  "originalAuditReceipt": "artifacts/engine-functional/r16-player-ui-counter-numeric150-startup-continuation/audit-prbf_cn2/result.json"
+}

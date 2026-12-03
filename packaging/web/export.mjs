@@ -1,0 +1,26 @@
+import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs';
+import {join,resolve,dirname} from 'node:path';
+import {createHash} from 'node:crypto';
+import {prepareWebPlayerPackage} from '../../studio/workspace/web-player-service.ts';
+import {WEB_SUPPORT} from '../../studio/contracts/web-player.ts';
+const [projectArg,wasmArg,outputArg,optionsArg]=process.argv.slice(2);
+if(!optionsArg)throw Error('Usage: node packaging/web/export.mjs <project> <wasm> <new-output> <options.json>');
+const root=resolve(projectArg),out=resolve(outputArg),source=resolve('packaging/web');
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const options=JSON.parse(readFileSync(optionsArg));
+const bundle=prepareWebPlayerPackage(root,options);
+mkdirSync(out,{recursive:false});
+const origins={};
+for(const name of ['index.html','bootstrap.mjs','player.mjs','worker.mjs'])origins[name]=join(source,name);
+for(const name of ['wasi','canvas','storage','input','audio','content'])origins['platform/'+name+'.mjs']=resolve('crates/platform/drivers/src/web/'+name+'.mjs');
+origins['interaction/browser.mjs']=resolve('crates/engine-interaction/src/browser.mjs');
+origins['resources/browser.mjs']=resolve('crates/servers/resources/src/browser.mjs');
+origins['aigame_web.wasm']=resolve(wasmArg);
+for(const [name,path]of Object.entries(origins)){mkdirSync(dirname(join(out,name)),{recursive:true});copyFileSync(path,join(out,name));}
+writeFileSync(join(out,'game.json'),JSON.stringify(bundle));writeFileSync(join(out,'support.json'),JSON.stringify(WEB_SUPPORT,null,2));
+const files=Object.fromEntries([...Object.keys(origins),'game.json','support.json'].sort().map(name=>[name,sha(readFileSync(join(out,name)))]));
+const identity=sha(JSON.stringify(files)),manifest={version:'web-offline-package/1',identity,files};
+const worker=readFileSync(join(source,'service-worker.mjs'),'utf8').replace('/* EXPORT_MANIFEST */ null',JSON.stringify(manifest));
+writeFileSync(join(out,'service-worker.mjs'),worker);writeFileSync(join(out,'integrity.json'),JSON.stringify(manifest,null,2));
+writeFileSync(join(out,'export-receipt.json'),JSON.stringify({status:'EXPORTED_NOT_RUNTIME_QUALIFIED',manifest,serviceWorkerSha256:sha(worker),origins,support:WEB_SUPPORT},null,2));
+console.log(JSON.stringify({out,identity,files:Object.keys(files).length,support:WEB_SUPPORT}));

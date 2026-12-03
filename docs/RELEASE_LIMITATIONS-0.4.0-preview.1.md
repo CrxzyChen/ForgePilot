@@ -1,62 +1,97 @@
-# AI Game Studio 0.4.0 Preview 1 limitations
+# ForgePilot Studio 0.4.0 Preview 1 — delivery limitations
 
-- Version: `0.4.0-preview.1`
-- Target: Windows x64, unsigned portable ZIP
-- State: candidate for Round 05 qualification, **not independently human accepted**
-- Evidence: `docs/testing/P31-FINAL-PLAY-EVIDENCE.md` and the Round 05 checklist
+## Current candidate: Round 07 toolchain
 
-## What this candidate is for
+Windows x64, unsigned portable ZIP. This is a local development candidate, not
+an external release or independent user acceptance. STUDIO-BUILD-MANIFEST.json
+binds source content hash, commit, dirty state, binary hashes and clean-path gate.
+A dirty source snapshot is not an eligible clean release candidate.
 
-Round 05 connects the Studio Copilot's Goal and Plan to structured media jobs,
-candidate review, transactional imports, runtime observations, tests, and game
-packages. The supervised original Tank project has nine imported images, ten
-audio resources, 22 tests / 276 assertions, and Development / Release archives.
-This evidence demonstrates that particular workflow; it does not establish that
-an unfamiliar developer can complete it without assistance.
+R7 character modeling acceptance was cancelled, not passed. R6 was owner-accepted
+and closed with its historical 30/40 engineering record; this candidate does not
+reopen R6 or convert unexecuted independent checks to passes.
 
-## Distribution and engine scope
+R7 adds editable continuous control meshes, symmetry/subdivision, sweep/loft and
+thickness, face-corner UVs, UV editing/checker observations, shared material sources,
+five texture channels, supported PBR/Toon/outline controls, light/shadow settings,
+and structured model/resource observation and export reports. Source remains
+authoritative; GLB, render geometry, previews and caches are derived.
 
-Studio includes Electron, Player, script host, Engine MCP, templates and the
-Codex app-server dependency. A global Node.js, Rust or Codex installation is not
-required to run the portable application. Source builds do require the documented
-development toolchain. There is no installer, signing, automatic updater or Store
-release. Removing the portable application leaves projects and user data intact.
+The real Studio Copilot signal-lantern workflow demonstrates original non-character
+model/UV revisions, generated texture binding, scene setup, deterministic tests and
+a verified native game ZIP. Initial host application, paid-job execution and
+delegated media review/import were supervised and recorded; it is not entirely
+unattended. A static prop demo is not a complete gameplay loop. The test asset is
+separate from Studio; unspecified model license and provider-output image
+provenance do not grant public redistribution.
 
-Windows x64 is the only delivered target. The engine supports the implemented 2D
-sprite, input, deterministic AABB physics, script, audio and UI slices. Its 3D
-slice covers cameras, primitives, static OBJ meshes, simple materials, lighting,
-transform hierarchy and deterministic AABB interactions. PBR, shadows, skeletal
-animation, complex physics constraints, networking, rich animation/layout suites,
-and mobile / Web / mini-program export are not delivered. The isolated script
-host is not advertised as a security boundary for hostile third-party projects.
+## Modeling, import and rendering boundaries
 
-## AI and media
+- Static authoring only: no sculpting, skeleton/skin/animation authoring, FBX or
+  .blend editing. GLB/glTF/OBJ imports retain supported subsets and editable
+  overlays, not reconstructed original parametric history.
+- PBR is bounded metallic/roughness direct lighting, not full environment reflection
+  or IBL. Display output is fixed SDR/sRGB, not HDR or a color-management suite.
+- Emission does not imply bloom or illuminating nearby surfaces. Shadows support
+  bounded single-directional-light mapping, not dynamic global illumination.
+- Transparent-object sorting is not universally correct for intersecting or
+  self-overlapping transparent surfaces.
+- Toon and outline use ForgePilot extras. Standard external glTF viewers can lose
+  these features. Read exportCompatibility and MODEL-EXPORT-COMPATIBILITY.json;
+  parsing a GLB does not guarantee identical appearance. Model export excludes
+  scene lights/cameras, preview settings and editable control cages.
+- UV projection/packing does not automatically fix internal folds or hidden cap
+  overlaps. Large thickness can self-intersect. Geometry checks do not certify
+  art quality, universal watertightness or reference likeness.
+- The signal lantern retains curved-rim UV skew, buried sweep-cap overlap, a dark
+  handle and visible golden shell grain. These are not silently marked fixed.
+- Runtime/version changes can mark generated resources stale; rebuild through the
+  resource workflow. Do not bypass version/hash guards to reuse stale metadata.
 
-Copilot requires supported sign-in and network access. Provider credentials live
-in the OS-user credential store, not the project. Configured provider/model
-routes and actual account access determine which media can be generated.
-OpenAI and Bailian image, supported Bailian speech, and ElevenLabs sound-effect /
-music paths have scoped adapters; a discovered model is not proof that every
-capability or account entitlement works. Video and unrestricted provider/model
-compatibility are not claimed. Provider price, availability and terms remain
-external. Unknown cost is not reported as free.
+## Distribution and runtime
 
-Generation authorization, candidate selection and ChangeSet approval are separate
-gates. Explicit owner delegation for the supervised test project does not allow
-the project agent to approve itself, expose credentials or widen global policy.
-Cancellation and timeout may require reconciliation rather than another billed
-request. Audio decoding, waveforms and machine assertions do not prove perceptual
-quality. Provenance records do not replace license or commercial-use review.
+Studio includes Electron, Player, script host, Engine MCP, templates and official
+Codex 0.153.4. No global Node.js, Rust or Codex is needed to run the portable app;
+source builds still require the development toolchain. There is no installer,
+signing, automatic updater or Store release. Removing the app does not remove
+projects or OS-user data. Windows x64 is the delivered target; mobile, browser and
+mini-program export are not delivered.
 
-## Qualification boundary
+The 2D/3D simulation uses the declared deterministic script/physics subset.
+Complex physics constraints, networking and a complete animation suite are not
+delivered. The script host is not a hostile-project security boundary.
 
-The build manifest binds the exact source commit, Git tree and source-file hash.
-An eligible acceptance kit must match that clean 0.4.0 source checkout; a renamed
-old archive or dirty working tree is not sufficient. Checks and isolated replay
-remain machine evidence, not independent human acceptance or proof of physical
-network isolation.
+When old game output cannot be cleaned, a build can use a new build-XXXXXX folder.
+Use the report's exact outputDirectory/zipPath; old output may be incomplete.
+Retained generations consume disk space and are not automatically reclaimed.
+Game ZIPs exclude editable source, Studio, Codex, instructions, tests and private
+caches; retain the separate editable project.
 
-`R5-OBS-001` remains open until a qualifying independent participant completes
-Journeys A–E in the role-separated kit and the signed evidence passes its offline
-validator. Do not present this candidate as a generally production-ready engine
-or Round 05 as fully delivered before that gate passes.
+## AI, generation and credentials
+
+Copilot requires supported sign-in and network access. Model catalog visibility
+does not guarantee account access. Supported reasoning settings follow the live
+catalog. Stop an active Goal and await turn completion before switching its model;
+seamless active-Goal model switching is not delivered.
+
+Credentials stay in the OS-user store, not the editable delivery archive.
+Provider/model routing and entitlement determine available generation. Scoped
+OpenAI/Bailian image, supported Bailian speech and ElevenLabs sound/music adapters
+are not universal compatibility. Video is not claimed as delivered. Prices and
+availability are external; unknown cost is not free. Cancellation or timeout
+requires reconciliation before retrying potentially billed work.
+
+Configured policy, validation, preview, audit and rollback remain in force.
+Owner delegation does not let an agent grant itself authority or expose secrets.
+AI-delegated review is not manual-human review. Machine checks and provenance
+metadata do not establish perceptual quality or legal rights.
+
+## Acceptance status
+
+R7 P42–P45 have engineering evidence. Editable relocation/rebuild is same-machine
+evidence; desktop handoff, independent environment, final delivery evidence and
+explicit user confirmation remain separate requirements. Clean PATH/user-data
+tests do not prove a separate machine or network isolation. The required full
+check has a recorded sandbox P15 GPU startup failure; separate native checks do
+not make that full command pass. This candidate is not production-ready or
+independently accepted.

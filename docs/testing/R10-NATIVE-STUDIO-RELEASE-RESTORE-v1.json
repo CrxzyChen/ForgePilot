@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "fixture": "native-project movement with mailbox/1; save after Tick 0, load action at Tick >=2; paused Studio owner",
+  "repetitions": 3,
+  "expectations": [
+    "Save at Tick 1 and observe success, then apply held physical move=1",
+    "Queue 255 movement events plus a load event, defer a single physical release at full capacity",
+    "An eight-Tick request stops at the automatic world replacement; loaded session and generation change, Tick resets to 1, actor resets to saved x=0",
+    "Old release barrier is cancelled exactly once; latest physical zero is queued via restore-sync, never resynchronizing old move=1",
+    "Old identity input rejects without changing accounting; next two Ticks keep actor stationary; saved slot bytes remain unchanged",
+    "Fresh physical press and release after restoration work; accepted input accounting remains conserved and queue peak stays <=256"
+  ],
+  "command": "node scripts/check-r10-native-studio-release-restore.ts",
+  "scope": "Actual SDK mailbox save/load through shared Studio controls with pending release; not Electron/OS, cross-scene catalog migration or performance qualification",
+  "qualification": "NOT_RUN"
+}

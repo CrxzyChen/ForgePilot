@@ -1,0 +1,37 @@
+{
+  "identity": "n08-ready-input-candidate/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\Workbench.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ready-input-before-tqtee3e0\\Workbench.tsx",
+      "sha256": "51799a9f35c6fa922c79dc33a23d17201b79922517a380f81a2bdad08625311a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ready-input-before-tqtee3e0\\EngineViewport.tsx",
+      "sha256": "f5adbfc30dfdbb456d165b4db7bb65b05f0bfb184a4cc6aea24fa78421022f6c"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ready-input-before-tqtee3e0\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ready-input-before-tqtee3e0\\webgl3d-renderer.ts",
+      "sha256": "f93001610d78480b4112b7c2a6b3a1a2fe4c16a6d69d3d6386ccfa30f539b3fc"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-caIu4v/capture-7pXS5y/input-latency-analysis.json",
+  "previousRejected": "artifacts/engine-product/N08/input-candidate-rejected-yfj3wqwr/result.json",
+  "behavior": "Only an unpublished draw-ready candidate may be replaced once for a newer admitted applied-input audit revision, with identical viewport owner/scope/resources. Never cancel gpu-pending work for input priority. Use whole latest detached snapshot and original generator retirement; preserve prior composed picture, normal composition, two preparation tasks/RAF, validation and no starvation.",
+  "checks": [
+    "Ready once replacement and100revisions do not starve",
+    "GPU-pending candidate not cancelled by input",
+    "Foreignscope/resource/owner and failure cleanup",
+    "RealGPU whole pixels, pending-old publication,resize/device/lifecycle",
+    "Ordinary600warmup120inputs, instrument actual ready-only replacement count"
+  ],
+  "qualification": "NOT_RUN"
+}

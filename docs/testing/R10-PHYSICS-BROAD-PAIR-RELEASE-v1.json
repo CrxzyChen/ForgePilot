@@ -1,0 +1,14 @@
+{
+  "version": "r10-physics-broad-pair-release/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "fixture": "2D/3D, two overlapping dynamic balls, zero gravity, 160 remove/reinsert/step cycles; alternate replacing both bodies and just one body",
+  "expectations": {
+    "pairCountAfterStep": 1,
+    "pairEndpoints": "Current collider generations only",
+    "adjacency": "Exact reciprocal pair table, no orphan old generation",
+    "checkpoint": "Pass all implemented preflight without repairing state"
+  },
+  "implementation": "Capture removed colliders' old adjacency before new pairs can overwrite a reused slot; process removal using existing bounded adjacency path, not a whole-world scan",
+  "evidence": "Capture pre-fix failure against lock-verified local Rapier with existing color patch; record new upstream-file diff; run all physics and downstream host physics tests",
+  "qualification": "Correctness and bounded state growth; no CPU/frame qualification"
+}

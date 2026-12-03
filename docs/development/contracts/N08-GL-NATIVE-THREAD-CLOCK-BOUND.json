@@ -1,0 +1,189 @@
+{
+  "identity": "n08-gl-native-thread-clock-bound/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "createdAt": "2026-10-20T00:15:27.796136+00:00",
+  "qualification": "NOT_RUN",
+  "baseline": "artifacts/engine-product/N08/actor-scalar-revision-progress-wyqiaif9/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-render-projection.ts",
+      "sha256": "38b3590361508d5e147498c85a39fcaec5a78c3735a2c73267794dfb01fa46a7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-static-leaf-pool.ts",
+      "sha256": "3ca7064927fe38bfc3b57a76da676cf78c5a41fb4720c7bbc272ef2c85ea99ca"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-store.ts",
+      "sha256": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\browser-task-trace-observer.mjs",
+      "sha256": "7967d6ff12a55665dd986816e8ae2b200ef08f5724066cdd714c327d2752f834"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-animation-state-pool.ts",
+      "sha256": "be6acddd999a30d48ee7a4dd9cbdc2add27ab0d9edc3e333a47be26785cf6cad"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-presentation-instances.mjs",
+      "sha256": "3dc8c7935c1234dd1f65bdb165518e52fe164058803a303bb3f648092eecf83a"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-presentation-instances.mjs",
+      "sha256": "91c46467f1fd00a9def674a5d9191c9ac849a0d619d5218dc4c32446a90406a8"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\diagnostic-presentation-instance-trace.ts",
+      "sha256": "a630091a9d86afd8e0c9548540a0c49bd3082b9d1ef8c62331a1d5041da648b5"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-presentation-instance-trace.mjs",
+      "sha256": "f183699f7f2126a4676ec56955d654d38cbf9ecf466263d7ba2a7a56e28bcedd"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\browser-message-trace-observer.mjs",
+      "sha256": "7900c06f619761860caca6655fa071c23ebd473c6a2f8691935cb40c4cab2f59"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-browser-message-deserialization.mjs",
+      "sha256": "d35f962f4d99dd3b96ff736ac95a8453eac63a5fdd8fe110ec9c88b4403b34ad"
+    },
+    {
+      "path": "D:\\game-creator\\node_modules\\electron\\dist\\electron.exe",
+      "sha256": "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-gl-native-thread-clock.mjs",
+      "sha256": "6ac4d3a93eb4a41f771eabfabeb6fe134fcbf581f1f90c983d82f24cf8445079"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-gl-native-thread-clock.mjs",
+      "sha256": "c3d921f4d1d66856c50155269edabbffd2c9870b46235815b7b7d7e9c38f7022"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\browser-gl-thread-trace-observer.mjs",
+      "sha256": "b7d7af30275d2266282876e4453484cc3d61f10000dcbf30f571bfca3250dc31"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\gl-native-thread-marks.mjs",
+      "sha256": "46f89f86147d6c3ab5a0598df23aaa64bdb2981836b3fd6a467c185dd4deb0e3"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\instrument-gl-native-calls.mjs",
+      "sha256": "d85cff38b7fa56e7f52b20e2b6df527894db9f25fe62e058ca59430317086ce5"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-gl-native-thread-marks.mjs",
+      "sha256": "48d7e4a8fe8abd97cc31505ef65a6df8ee56d2a256c92c1fca6e0a7b050ef5b4"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts",
+      "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "sha256": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-main-draw-state.ts",
+      "sha256": "0a9ccc059245d01ca27bf860dd34e82761be19bc7e022c447d0ab803b588b983"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "sha256": "fd0abeac94563887cf22716d2b221170638bab039702d32c5d66d14db481e5d3"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-gl-native-thread-clock-linked.mjs",
+      "sha256": "da6a701a17266e17e838a00d0cdaca422112677e56432194ccb6899f823103ed"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-gl-native-thread-clock-linked.mjs",
+      "sha256": "a24cc7e5026fc20deaea39bee7ab74683389226b90c17b3b542eee4666043d58"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-gl-native-thread-marks-linked.mjs",
+      "sha256": "973033923f4a826c661af0a89fcbd8756aecf41dfce90b283114b7c234663423"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-gl-native-thread-clock-bound.mjs",
+      "sha256": "b9d67c4cb44f57d704cdb03c87ef771827b9d3b4a9f77838cd8708aed74f4287"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-gl-native-thread-clock-bound.mjs",
+      "sha256": "5b1d88335a5a94615f59fc6009eb97063ff864ac59cf34f8b3cf0b762ccf8441"
+    }
+  ],
+  "scope": "Current retained animation-state-sharing source. Diagnostic-only unique preparation instance IDs, generator step boundaries, publication/cancellation and fence-to-instance associations. Existing full120 inputs and first20 browser trace; no additional GPU calls, polling, scheduler changes or CPU profiler.",
+  "bounds": {
+    "scalarRows": 32768,
+    "traceBytes": 33554432,
+    "traceUsageRows": 64,
+    "inputMarks": 20,
+    "instanceRows": 32768
+  },
+  "analysis": "Pair exact unique native call IDs on mainrenderer thread, same scope/method/instance, finite ts/tts and monotonic nonnegative differences. Report wall/thread/signed wall-minus-thread and quantization anomalies; never clamp residual into GPU. Nested GC retained separately. Thread gap includes preemption/blocking/instrumentation,not exclusively driver orGPU. Missingtts fails measurement; missing native category not zero. Originalinput5,queue6+8,instance10,browser9 controls; native-call pairing corruption controls. No CPU profiler/GPUqueries/GLprototype monkeypatch or production change.",
+  "invariants": [
+    "Production source unchanged. Full admission/ownership and candidate lifecycle retained; instrumentation is isolated in ordinary diagnostic bundles.",
+    "Native UI2,preserveDrawingBuffer true,desynchronized false,RAF-only publication and two0/4ms preparation tasks unchanged.",
+    "Original120input pixel/ledger/lifecycle/retirement assertions and budgets remain.",
+    "Current snapshot+presentationEpoch return shape preserved in observer source anchors."
+  ],
+  "checks": [
+    "Full120input original checks, explicit diagnostic budget result",
+    "Clock mapping/trace loss/capacity controls",
+    "Queue IDs/terminal types/monotonic clock and capture boundaries",
+    "Exclusive interval partition conservation and negative controls"
+  ],
+  "eventSchema": {
+    "rows": [
+      "kind",
+      "rendererTimeMs",
+      "instanceId",
+      "a",
+      "b",
+      "c"
+    ],
+    "kinds": {
+      "1": "start: a=tick,b=sequence,c=origin0task1RAF",
+      "2": "generator step entered",
+      "3": "step exited: a=0GPU-pending1draw-ready2done3error",
+      "4": "cancel",
+      "5": "publish",
+      "6": "fence association: a=fenceId,b=role0controller1main"
+    },
+    "untracked": "A pending instance created before begin has no assigned ID; its step count remains explicit."
+  },
+  "method": "Fresh diagnostic build from current restored production. TS AST wraps only lexical gl/this.gl calls to activity query,getError,getBufferSubData,readPixels,fenceSync,clientWaitSync,flush in five specified files; original call count,receiver,args,return/throw order and scheduling retained. First20inputs only marks begin/end without backdatedstartTime; clear browser marks immediately. Each mark emits actual trace ts and tts. Maximum4096calls8192marks,0overflow required. Full120input/32MiBbrowserloss/capacity guards unchanged.",
+  "traceBound": "Original32MiB,20inputs,64markers and bufferloss check unchanged. Exceeding bound fails collection; never truncate or drop evidence.",
+  "targets": [
+    "skin-output-certificate.ts",
+    "webgl-animation-skinner.ts",
+    "studio-main-draw-state.ts",
+    "selected-skin-output-pool.ts",
+    "controller-gpu-candidate.ts"
+  ],
+  "priorContract": "D:\\game-creator\\docs\\development\\contracts\\N08-GL-NATIVE-THREAD-CLOCK-LINKED.json",
+  "priorSha256": "4e29abb2eef29c764d3051ce0af38a5be755ed9fbde822af678b64d91cb0cb31",
+  "correction": "Linked adapter stopped at nested import string syntax beforebuild. Serialize import using JSON.stringify at outertemplate interpolation; preserve both failed adapters/receipts and original assertions."
+}

@@ -1,0 +1,38 @@
+{
+  "identity": "r16-target-source-semantics/1",
+  "status": "FROZEN_TARGET_NOT_RUN",
+  "schema": "docs/design/R16-TARGET-SOURCE-SCHEMAS.json",
+  "qualification": "NOT_RUN",
+  "scope": "Exact source-shape candidate and executable planning examples. Does not implement admission, world components or hosts.",
+  "ui": {
+    "document": "At most 4MiB UTF-8, 4096 nodes and 65536 aggregate UTF-8 text bytes. UTF-8 byte bounds apply in addition to JSON Schema codepoint lengths. IDs at most256 UTF-8 bytes. Parent must appear before child; duplicate IDs reject. All fields required, irrelevant fields explicitly null; unknown fields reject.",
+    "fixedList": "A fixed_list belongs only to a clipping panel. Immediate child rows require anchors_min [0,0], anchors_max [1,0], offsets [0,0,0,0]; the derived slot spans the panel width and has row_height, in authored source order. Visibility=false does not collapse a slot. Normal descendants may be positioned relative to their row; nested fixed lists anywhere below a fixed list reject. Scrolling uses content extent including disabled/invisible slots. Source state and semantic IDs never become public row indices.",
+    "text": "All labels/buttons select text_style explicitly; no implicit system-font fallback. Font request has explicit missingFace and missingGlyph policy. Unsupported face or glyph is a diagnostic with permitted fallback or a rejection. Original text stays authoritative.",
+    "catalog": "Entry must identify one document. IDs and source paths unique. Bindings identify unique button nodes and declared number actions. State binding nodes unique; key identifies an installed ui:state. Total static UTF-8 bytes plus per-node reservations <=65536, bound text fits its reservation; aggregate document source bytes <=16MiB. Paths canonicalized within root, hashes physically verified.",
+    "resources": "Images resolve semantic IDs to existing admitted PNG/JPEG resources, never node-supplied OS paths/URLs. Font is engine-owned font:noto-sans-sc with pinned file identity."
+  },
+  "audio": {
+    "binding": "Exactly one bus:master; unique bus/voice IDs and per-kind component keys. Listener key identifies one enabled audio:listener. Bus key identifies enabled audio:bus whose busId equals source ID. Voice key identifies enabled original audio:voice whose voiceId equals source ID; original ten voice fields and clock-zero admission unchanged. Optional emitter key identifies enabled audio:emitter, may be shared. Voices refer only to admitted clips/buses. Unknown or mismatched component types reject.",
+    "positions": "Listener/emitter positions are exact vec3 objects {x,y,z}, matching installed component field grammar; independent committed world-space vectors bounded ±1e9 on each axis. They are not transform handles or implicitly inherited transforms. Calculate distance with bounded float64 math; maximumDistance strictly greater than referenceDistance. No new bounds are inferred for existing transform components.",
+    "gain": "master = muted ? 0 : volume. For master-bound voice use master once; for child-bound voice multiply master and child's muted/volume. Multiply voice volume and linear spatial attenuation. Nonspatial voice gain factor1; spatial d<=reference gives1, d>=maximum gives0, otherwise (maximum-d)/(maximum-reference). Stereo channels preserve identity and relative gain.",
+    "lifecycle": "Authored bindings immutable within source revision. Ordinary permissioned component writes become visible only after commit. Last-owner/scene-exit release and device generation checks must be implemented in both hosts. World rollback does not restore emitted sound.",
+    "capacities": {
+      "voices": 128,
+      "buses": 32,
+      "acceptedControlsPerTick": 256,
+      "decodedBytes": 268435456,
+      "decodeLanesPerHost": 1
+    }
+  },
+  "font": {
+    "id": "font:noto-sans-sc",
+    "file": "third-party/noto-sans-sc/NotoSansSC.ttf",
+    "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+    "bytes": 17772300,
+    "weight": 400,
+    "replacement": "U+FFFD"
+  },
+  "remainingBeforeFreeze": [],
+  "capabilityRegistration": "UNAVAILABLE",
+  "frozen": true
+}

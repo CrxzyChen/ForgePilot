@@ -1,0 +1,11 @@
+{
+  "identity": "r16-studio-audio-journey/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "parent": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+  "source": "Exact ordinary public Project10/GameSDK2 journey verified for Player, copied into an isolated project. Reuse only an exact source/artifact-verified complete Workbench build. Launch and stop through ordinary toolbar controls. Do not inject snapshots or alter SDK action ticks.",
+  "measurement": "Separate continuous bounded instrumented WASAPI observer, initial500ms quiet; renderer records each increasing runtime publication tick with explicit Date.now UTC bracket including1ms quantization. Independent Python records QPC/UTC brackets every250ms. Record actual transparent AudioContext source start/stop arguments, decode counts and retirement, never replace audio samples. Product runtime/publications are unchanged.",
+  "counts": "32initial source starts; SDK pause retires32, resume starts32, seek retires32/starts32, SDK stop retires32. Total96starts/96stops,4decodes,1context closed at toolbar stop. Preserve full event order and source offsets; counts alone do not establish correct seek offset.",
+  "analysis": "Use identical frozen gain/stereo/quiet thresholds and quarter-second windows. Initial reference at observed publication61 plus200ms; later action at publication(actionTick+1) plus200ms. Reject missing exact publication ticks, clock offset spread or bracket width above1ms, and windows crossing the next observed action. These timestamps observe publication delivery, not authoritative commit; transition latency remains NOT_RUN.",
+  "scope": "ORDINARY_STUDIO_ENDPOINT_STABLE_SIGNAL_AND_TRANSPARENT_SOURCE_LIFECYCLE_ONLY",
+  "notAccepted": ["authoritative commit-to-endpoint transition deadline", "physical OS input", "acoustic output", "Release CPU/GPU/RSS performance", "distinct physical endpoint switching"]
+}

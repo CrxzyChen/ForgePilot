@@ -1,0 +1,17 @@
+{
+  "identity": "n08-retarget-validation-work/1",
+  "createdAt": "2026-10-20T14:13:52.842985+00:00",
+  "sourceHashes": {
+    "D:\\game-creator\\crates\\animation\\src\\animation_retarget\\admitted.rs": "ad7aaa521acf57bab427eb76bbd3c35a81d6f1aef10e7c16a300a714f7cf1997",
+    "D:\\game-creator\\crates\\animation\\src\\animation_hierarchy\\admitted.rs": "01d6ca855d5e6c7bc258e3b8e758e69739d510f2e5aeaf15e61009e3b48c4616",
+    "D:\\game-creator\\crates\\animation\\src\\animation_ik.rs": "3de36608a9778085a9fdbc1ccba90a0b79c88cb72c565ff055f69f79fcbc62b2",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\owned-ik-micro-result.json": "f7e2698a5cb41397f9a525860e31bb694d98560735c18f90ced00d0d34671818"
+  },
+  "scope": "Separate candidate from rejected ownership-onlyIK. Current retarget clones a filtered bone pose map, generates full named matrix map, then drops it for validation. Validate same member poses in same admitted traversal order directly, retaining all matrix/scale checks but omitting temporary maps. No retarget-output cache, no changes toIK.",
+  "criteria": {
+    "micro": "120x32 alternating retarget+unchangedIK; bit/error parity and >=10% aggregate reduction, both order groups positive. No timing threshold changes after measurement.",
+    "runtime": "Original animation/native animation/controller/session tests; actual current baseline1200Tickfull-state parity; ordinary full4200callbacks and fixed60Hz budget; ordinary120input comparison no>5msP95regression. Keep all failures."
+  },
+  "qualification": "NOT_RUN",
+  "productionChanged": false
+}

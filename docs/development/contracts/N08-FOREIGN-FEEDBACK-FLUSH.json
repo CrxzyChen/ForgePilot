@@ -1,0 +1,8 @@
+{
+  "identity": "n08-foreign-feedback-flush/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "qualification": "NOT_RUN",
+  "source": "D:\\game-creator\\scripts\\engine-product\\check-foreign-feedback-stages.mjs",
+  "sourceSha256": "3d4ddb0e99faebb330d0db0ceef1a3a2cc7224bfccf1a4d6e001e197f0620ca0",
+  "change": "Six additional original-source diagnostic controls: explicit buffer initialization, allocation size query before foreign binding, unbinding around flush/fence, before fence or before poll. No production change. Determine why before-drain unbinding succeeds but read-method isolation fails."
+}

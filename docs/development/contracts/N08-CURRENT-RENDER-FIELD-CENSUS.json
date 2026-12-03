@@ -1,0 +1,14 @@
+{
+  "identity": "n08-current-render-field-census/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "prepared": "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-QhJiBu\\prepared.json",
+  "preparedSha256": "fdd7d51e8778ad4aeb29683c79faf1a06ac02a2f3df22872d34d5134523efb51",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\presentation\\native-render-projection.ts": "2d59e3be807c6c6a2993a22bb32b8d1a04bc81c886a03f61bbb26796dc546615",
+    "D:\\game-creator\\studio\\presentation\\native-controller-render-projection.ts": "a5e4c535f4fd18c2f7a846ef3884ce1a54531e8f5b13da77d980702889ca67a6",
+    "D:\\game-creator\\studio\\presentation\\native-worker-render-fields.ts": "7e1adc46986a3a5c12e4fa43e1c6c730788d84169636c08cb00641083af1da8b",
+    "D:\\game-creator\\studio\\presentation\\native-render-bridge.ts": "712988f1da5b69a7992103d3822f89ec5a759641a6767162ec9cff988ab0f649"
+  },
+  "scope": "Current ordinary NativeProjectSession with unchanged mixed1198fixture/runtime from prepared build,600warmup and24inspectedticks. Census only field transport changed identities and actual distinct object allocations; no performance claim. Bound source andruntime/fixture, copy fixture beforeexecution, close session. No production changes.",
+  "hypothesis": "Determine whether newly allocated transport subtrees are value-equal or numeric tuple duplicates before proposing structural reuse. Do not infer current behavior from old136tick field census."
+}

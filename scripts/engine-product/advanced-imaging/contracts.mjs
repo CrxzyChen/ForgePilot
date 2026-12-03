@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {postRequest,advancedFixture} from './fixture.mjs';
+import {parseRenderingFeatures} from '../../../studio/resource-validation/rendering-features.ts';
+import {prepareNativeProjectDefinition} from '../../../studio/compiler/native-project-loader.ts';
+import {webFixture} from '../web/fixture.mjs';
+import {prepareWebPlayerPackage} from '../../../studio/workspace/web-player-service.ts';
+const out=resolve(process.argv[2]);mkdirSync(out,{recursive:true});const valid=postRequest(true),checks=[];
+const check=(name,f)=>{f();checks.push({name,status:'PASS'});};
+check('roundtrip detached intent',()=>{const result=parseRenderingFeatures(valid,'game-project/10');assert.deepEqual(result,valid);result.postProcessing.bloom.radius=1;assert.equal(valid.postProcessing.bloom.radius,5);});
+check('old versions do not acquire post processing',()=>{for(const version of ['rendering-features/1','rendering-mobile2d/1','rendering-features/3'])assert.throws(()=>parseRenderingFeatures({...valid,version},'game-project/10'));const missing=structuredClone(valid);delete missing.postProcessing;assert.throws(()=>parseRenderingFeatures(missing,'game-project/10'));assert.throws(()=>parseRenderingFeatures({...valid,postProcessing:null},'game-project/10'));});
+check('bounded integral parameters',()=>{for(const [effect,key,values]of [['reflections','steps',[7,65,1.5,null,'32']],['reflections','distanceMilli',[99,100001]],['reflections','thicknessMilli',[0,1001]],['reflections','strengthPermille',[-1,1001]],['bloom','radius',[0,9]],['bloom','thresholdMilli',[-1,16001]],['bloom','strengthPermille',[-1,2001]]])for(const value of values){const bad=structuredClone(valid);bad.postProcessing[effect][key]=value;assert.throws(()=>parseRenderingFeatures(bad,'game-project/10'),effect+'.'+key);}});
+check('unknown fields and required base rejected',()=>{assert.throws(()=>parseRenderingFeatures({...valid,tier:'base'},'game-project/10'));const bad=structuredClone(valid);bad.postProcessing.bloom.history=true;assert.throws(()=>parseRenderingFeatures(bad,'game-project/10'));assert.throws(()=>parseRenderingFeatures(valid,'game-project/9'));});
+check('ordinary compiler consumes same versioned intent',()=>{const f=advancedFixture(out,'on');const definition=prepareNativeProjectDefinition(f.root);assert.deepEqual(definition.renderingFeatures,valid);});
+check('browser rejects advanced native intent and preserves original Web source',()=>{const f=webFixture(join(out,'browser'));const path=join(f.root,'scripts/runtime.json'),manifest=JSON.parse(readFileSync(path));assert.equal(prepareWebPlayerPackage(f.root,f.options).version,'web-player/1');manifest.version='game-project/10';manifest.renderingFeatures=postRequest(false);writeFileSync(path,JSON.stringify(manifest));assert.throws(()=>prepareWebPlayerPackage(f.root,f.options),e=>e.code==='WEB_CAPABILITY_UNSUPPORTED');});
+writeFileSync(join(out,'result.json'),JSON.stringify({status:'PASS',cases:checks,scope:'Cold source validation; actual device and ordinary host evidence remain separate.'},null,2)+'\n',{flag:'wx'});console.log('PASS '+checks.length+' advanced contract groups');

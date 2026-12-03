@@ -1,0 +1,19 @@
+{
+  "identity": "r17-static-resource-open/1",
+  "status": "FROZEN_BEFORE_BYTE_PORT_BASELINE_AND_IMPLEMENTATION",
+  "parents": ["docs/design/R17-STATIC-UPLOAD-SOURCE-v1.json", "docs/design/R17-STATIC-UPLOAD-WORKBENCH-v1.json"],
+  "port": "Dedicated trusted Electron workspace.staticUploadResource(target, projectRoot) IPC. Reuse exact static source target/path/descriptor/hash admission, with opt-in bounded bytes collection; ordinary source verification remains streaming without a full-file buffer. One pending binary read per main reader, no waiting queue. Recheck workspace identity/root across awaits; renderer additionally guards diagnostic owner and document generation. This is a read-only project resource port, not a native session or event receipt.",
+  "limits": {"resourceBytes": 67108864, "chunkBytes": 65536, "pendingBinaryReads": 1, "queuedBinaryReads": 0, "targetBytes": 8192, "retainedVerifiedDocuments": 1, "objTextPreviewBytes": 65536, "binaryHexPreviewBytes": 256},
+  "bytes": "Return detached admitted target, exact contentSha256, byte count/family and original Uint8Array bytes. PNG/JPEG additionally pass the existing Rust image inspector against these same bytes before delivery; no SVG widening. OBJ/GLB remain raw resource inspection, not parsed-model or render support. IPC binary payload is local and distinct from bounded JSON/MCP diagnostic replies. Recheck current project after inspection. Renderer recomputes SHA256 from the actual returned bytes before Blob/text/hex creation and any document mutation; receipt metadata alone is insufficient.",
+  "workbench": "onOpenStaticUploadSource uses admitted target and panel isCurrent guard. Capture workspace lifetime and document generation, check dirty buffer before I/O and immediately before commit, and reject late/mismatched results without document activation, preview install or selection mutation. Preserve existing tab pinned state. Open a read-only resource view with path/hash/size/category. Display verified image bytes via object URL; OBJ displays explicitly bounded UTF8 text or fallback hex, GLB bounded hex with clear no-model-decode label. One retained verified document; revoke image URL on replacement, close, project switch and unmount. Do not silently show an ordinary cached preview for an evicted verified document.",
+  "acceptance": [
+    "Actual isolated Electron preload rejects/misses staticUploadResource before production edits; preserve failure snapshots. Existing full-panel missing-locate callback evidence remains applicable until Workbench wiring.",
+    "Real byte reader: actual PNG plus raw OBJ/GLB,64MiB exact/over, stale bytes/path escape/junction/midstream change/cancellation, no mutation of returned target, bounded concurrent rejection and post-inspection project replacement. Original streaming source assertions preserved.",
+    "Actual Workbench opening function and renderer admission with controlled bytes: wrong raw hash despite plausible receipt, format/family/length mismatch, dirty before/during read, retired document/owner/project, same tab success/pinned preservation, replacement/revoke and no mutation before admission.",
+    "Controlled Electron view: image uses verified bytes, image failure explicit, bounded text/hex labels, disabled missing identity, keyboard/260px/150% geometry; prior19+15+34 panel controls retained with explicit default10.",
+    "Two full isolated Workbench projects use actual static uploads and observed targets, source verification, byte port and actual displayed image bytes; changed file rejects, normal close and owned project retirement. Controlled function callbacks do not substitute for this gate.",
+    "Relevant full types, targeted lint, UI contract and actual dependency guard; source/native/prepared-app bindings. Preserve failure baselines, no unmeasured performance or original-case promotion."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

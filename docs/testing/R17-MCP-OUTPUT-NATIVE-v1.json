@@ -1,0 +1,22 @@
+{
+  "identity": "r17-mcp-output-native/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "contract": "docs/design/R17-MCP-OUTPUT-CONTRACT-v1.json",
+  "failureProfile": "docs/testing/R17-MCP-OUTPUT-FAILURE-PROFILE-v2.json",
+  "priorDelivery": "artifacts/engine-functional/r17-native-launcher-tail/prepared-hl_8n5vl/prepared.json",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "cases": ["ordinary-reader-sequential", "ping-output-submitted-while-reader-stalled", "unread-pipe-exit-and-fresh-connection"],
+  "delivery": "Fresh ordinary Vite node22 ESM MCP and three control worker bundles in an isolated private root. Byte-verified prior Rust launcher, native binaries and resources; exact Electron executable. Production engineMcpLaunch. No installation, publication, active client replacement or native rebuild qualification.",
+  "reportBytes": 2097152,
+  "requests": 8,
+  "responsiveObservationMs": 500,
+  "terminalDeadlineMs": 8000,
+  "ordinaryDeadlineMs": 15000,
+  "retirementObservationMs": 15000,
+  "processSamplingMs": 100,
+  "assertions": "Ordinary eight exact full reports and exit0. Instrumented case observes ping submission while report callback is still pending; after drain exact report and ping, exit0. Uninstrumented terminal case never reads stdout before launcher OS exit, requires exit1, one structured MCP_OUTPUT_BACKPRESSURE/MAY_HAVE_COMPLETED/RECONCILE_FIRST diagnostic, no harness kill and a fresh actual launcher connection reading the unchanged durable report. Every case preserves authoring source and report hash. Native OS snapshots bind PID plus creation identity; observe four actual launcher/Electron groups, and all observed descendants absent for five consecutive samples after actor completion within retirement deadline.",
+  "observer": "Only responsive case uses unchanged r17-stdout-observer-v2.mjs via explicit inherited NODE_OPTIONS --import; this instrumentation is recorded and is not observer equivalence. Ordinary and terminal/recovery use empty NODE_OPTIONS. Parent process reader is independent of product and records raw snapshots, sample lateness and missing samples. A 100ms sample is not proof that short-lived children never existed.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "limitations": ["Active mutation/worker cancellation and quiescence are not exercised", "No cancellation <=2000ms claim", "No memory retention/media/full distribution/performance qualification", "No inheritance of historical source-epoch timing"]
+}

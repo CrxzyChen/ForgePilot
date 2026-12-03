@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P61-01",
+  "fixtureRevision": "native-physics-collider-config/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Resident 2D/3D single-collider body configuration and shared compiled source admission; not project compiler, guest SDK or public physical saves",
+  "contract": "ColliderConfig uses stable body ID, finite local offset bounded by 1000 per axis, and optional mass within [0.01,1000]. Mass applies only to dynamic bodies; omission preserves current collider mass mode. Offset applies to fixed/dynamic/kinematic bodies. Preflight the entire bounded command batch before mutation. Recompute body mass properties synchronously so a following same-batch impulse uses the new mass. Update only the changed collider BVH leaf. Exact unchanged parameters do not acquire mutable backend references, wake bodies or count changes.",
+  "compiledSource": "Additive optional collider={offset,mass?} on native-physics/2 bodies. /1 rejects non-null collider selection. Missing/null collider preserves existing /2 behavior. Unknown nested fields and dimension mismatch reject. This is a compiled source configuration, not a project manifest field.",
+  "expectations": [
+    "Mass 2 with impulse 2 yields velocity 1 immediately, then changing mass to 4 and applying impulse 4 adds velocity 1; absolute error <=0.00001 in both dimensions",
+    "Translated and rotated local collider offsets affect immediate ray queries and contacts without changing the authoritative body origin; ray-distance error <=0.0001",
+    "Identical configuration leaves full solver checkpoint fingerprint and mutation counters unchanged",
+    "Unknown IDs, nonfinite/out-of-bound offsets or masses, mass on fixed/kinematic bodies, 257 commands, and later failed commands preserve state atomically",
+    "Valid insert/configure/impulse and remove/reinsert/configure obey command order without world reconstruction",
+    "Configured state and semantic contact events continue exactly across an internal opaque checkpoint for 120 ticks",
+    "Source body order remains canonical, parameters bind execution revision, malformed source cannot replace a live session, and ordinary /1 and /2 fixtures still pass"
+  ],
+  "commands": ["node scripts/check-r10-physics-source.ts"],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,20 @@
+{
+  "identity": "n08-private-resource-dependencies/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "basis": "artifacts/engine-product/N08/input-diagnostics-off-progress-m0yjnizh/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-resource-targets.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\resource-dependency-before-p_4zopa1\\viewport-resource-targets.ts",
+      "sha256": "7111e0b1b455cd5355a293fafe50ea832a5a7785e90f0fbaeab7d93dd61eadac"
+    }
+  ],
+  "behavior": "Before existing full target computation, compare exact resource-relevant fields of current and prior receiver-private immutable drawable arrays. Same catalog/project/session/generation required. Preserve visible and asset branching, ordered array membership, OBJ/GLB/resourceLOD, complete animation/constraints/morph/animationLOD/boneLOD data and property order. Match only private values; generic mutable/deep-frozen/accessor paths unchanged. Exact comparison is stricter than JSON equality (Object.is, key order, holes). Failed/large/deep comparison falls back to original computation, never accepts unvalidated input.",
+  "ownership": "Use existing single resident drawable array and strings; no additional retained graphs, protocol, global map or previous versions. Bounded per-call traversal 65536 visits/depth32; capacity miss recomputes original. Clear on hidden, project/session/generation/catalog changes and before failed computation. Source array provenance from existing private receiver only.",
+  "validation": [
+    "Frozen reference exact target strings and exception comparison; mutable/accessor/generic behavior unchanged; invalid resourceLOD, serialization error recovery, hidden/identity/resource fields/order changes and bounded fallback.",
+    "Actual600warmup120Worker/MessagePort states compared with frozen selector; count complete target computations and preserved selector outputs.",
+    "ActualGame/Scene PNG/picking/sameTick/camera/light/device/lifecycle checks where relevant; ordinary diagnostics-off120input comparison; no budget/quality/validation relaxations."
+  ],
+  "qualification": "NOT_RUN; no stable100ms/fullframe qualification from work counters or one window."
+}

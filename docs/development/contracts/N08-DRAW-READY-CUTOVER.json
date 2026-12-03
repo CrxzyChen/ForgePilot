@@ -1,0 +1,36 @@
+{
+  "identity": "n08-draw-ready-input-cutover/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\draw-ready-cutover-before-m838pvel\\webgl3d-renderer.ts",
+      "sha256": "5aab5e2815816512abe208bbf7cde1422920a97986b2c24d9273e6978ea9e3cb"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\draw-ready-cutover-before-m838pvel\\EngineViewport.tsx",
+      "sha256": "6069c0786511489788cc120326c539669b0ae3288ea53ae4b6a2320bd99c0bc7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\draw-ready-cutover-before-m838pvel\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\Workbench.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\draw-ready-cutover-before-m838pvel\\Workbench.tsx",
+      "sha256": "51799a9f35c6fa922c79dc33a23d17201b79922517a380f81a2bdad08625311a"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-51LVe4/capture-2ZLPl4/input-latency-analysis.json",
+  "priorRejected": "artifacts/engine-product/N08/ready-input-rejected-ffj100i8/result.json",
+  "reason": "With current main-draw backpressure, publishing an obsolete ready frame adds a main GPU submission/completion barrier before latest input can draw. Prior ready-only attempt predated this queue cap and missed GPU-to-ready transitions inside RAF.",
+  "behavior": "Replace at most once for newer committed applied-input audit revision, only after oldGPU output fully validates and before main/shadow drawing. Check both previously-ready candidates and a GPU-to-ready transition reached inside RAF. Never cancel GPU-pending work. Sameowner/scope/resources, whole latest detached snapshot, unchanged timeout/normalcomposition and task budget. Keep general abort cache clearing; no speculative input-acceptance hint.",
+  "checks": [
+    "No GPU-pending cancellation; once-only replacement and failure cleanup",
+    "Actual GPU completion forced into RAF then latestTick135 replaces unpublished121 with identical full PNG",
+    "Main draw backpressure and idle/device/resource lifecycle preserved",
+    "Ordinary120input100ms budget"
+  ]
+}

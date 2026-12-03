@@ -4,11 +4,7 @@ import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import {
-  KernelControlService,
-  type ChangeSet,
-  type JsonValue,
-} from '../examples/tank-legacy-regression/studio-server/kernel-control-service.ts';
+import { KernelControlService, type ChangeSet, type JsonValue } from '../examples/tank-legacy-regression/studio-server/kernel-control-service.ts';
 import { resolveBuildEnvironment } from './msvc-environment.mjs';
 
 const repository = process.cwd();

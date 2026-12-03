@@ -1,0 +1,11 @@
+{
+  "version": "r15-controller-morph-gpu/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Studio internal WebGL2 kernel consumes admitted cold two-target native-controller-morph/1 deltas and bounded scalar weights before skinning. No selected compiler3 or Player delivery claim. Existing basic skinning behavior and original checks remain unchanged.",
+  "cold": "Caller verifies profile/base resource bytes and hashes. Pure cold compilation validates exact profile fields,1536 ordered semantic corners including seams, two uniquely named targets, <=3072 finite sparse deltas, defaults[-1,1], optional nonsingular affine part transform. Expand six vec4 delta columns once; pack normal/tangent presence separately. Kernel owns copied cold data and one immutable RGBA32F6x1536 texture, counted in payload; construction failures release allocations and restore GPU bindings/unpack state.",
+  "hot": "Only two finite weights[-1,1] and existing semantic-derived palette update. No corner CPU deformation, hot sparse maps, input vertex uploads or source reads. Sorted target order; apply morph position/normal/outline/tangent before skinning, respect part transform, normalize and orthogonalize directions, retain handedness and influences. Plain kernel path remains exact when no morph resource is installed; passing weights to an uninstalled morph path rejects explicitly.",
+  "failure": "Validate complete weight/palette requests before draw or updating old output. GPU degenerate/nonfinite output cannot be accepted. Private output buffers are owned by host transaction; a direct caller retains failure isolation responsibilities. Old selected pool is not automatically full morph support. Dispose/rebuild release delta texture and do not reuse old device resources.",
+  "qualification": "Immutable actual-device absence baseline, then actual Electron WebGL2 readback versus independent/legacy CPU numeric reference on1536 seam corners, two signed targets, transformed normals/tangents and skin palette. Count cold texture uploads and zero hot vertex uploads. Validate invalid weights, absent installation, disposal/rebuild and GPU state restoration. Timing or parent32x4/window acceptance remain NOT_RUN until measured."
+}

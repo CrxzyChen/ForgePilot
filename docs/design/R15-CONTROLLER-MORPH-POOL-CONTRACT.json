@@ -1,0 +1,11 @@
+{
+  "version": "r15-controller-morph-pool/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Extend the existing private selected GPU output transaction with cold morph input and two scalar weights. Full selected compiler3/host publication and Player remain unavailable.",
+  "parts": "Admit original1536corner profile once. Internal contiguous partition packing may select1..1536 corners with verified offset/count; profile/base hashes and target identity remain pinned. Four384corner material partitions total1536 actor corners. Internal slots are disposable packing, never SDK protocol IDs.",
+  "identity": "Cold private owner identifies exact mesh/skin/part/profile/base/target/transform generation. Reject changing installation or pinned profile metadata on a live owner. Keys include actual f32 palette bytes and two f32 weight bytes; equal palette with different weights must not alias. Identical four consumers can share one output; independent inputs preserve separate outputs.",
+  "transaction": "Validate all requests and weight/profile metadata before allocation/draw. Existing256output,64MiBCPU,256MiBGPU and16MiBstaging caps remain. Count copied cold delta bytes, GPU texture bytes and outputs. Every output finite and valid directions before publishing; late invalid request, GPU read/geometry/commit failure releases pending allocations and retains old leased output. No historical output growth. Last lease releases kernel/morph texture and staging.",
+  "qualification": "Immutable actual pool baseline demonstrates absent morph and false alias of different extra weights. After construction compare real GPU32actors x4parts1536corners per actor; equal-weight sharing, divergence, hot uploads0, malformed late actor, budget pressure, read failure, release and rebuild. Original20pool/13model/12output assertions stay intact. Numeric/functionality only; parent frame budgets and two-host controller qualification remain NOT_RUN."
+}

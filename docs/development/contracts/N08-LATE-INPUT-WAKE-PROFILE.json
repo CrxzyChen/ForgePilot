@@ -1,0 +1,25 @@
+{
+  "identity": "n08-late-input-wake-profile/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "createdAt": "2026-10-20T18:32:13.386001+00:00",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\runtime-host\\native-session-schedule.ts": "7f2af4f529b138dc1c059496f773e6280d911a918b1a201dab8e5332815a1824",
+    "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts": "5482004e04cc3fe0370384b027a49f6f27315f4adf527f16f499a1c462db2384",
+    "D:\\game-creator\\scripts\\engine-product\\late-input-wake-observer.ts": "5feda5aee0abd2643b1149133f7ae9b85c78a9f16b7bea0bd2217aab95eb61e7",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-late-input-wake.mjs": "c5af604b4101f19a881b34b2a95dd18957873c83e2ab0bf956345d5a21b414be"
+  },
+  "evidence": {
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-tqV5FJ\\capture-2DM3Je\\result.json": "7200c4ae600b248ede0e33c2f32b3742fb5de0bc2c6306853cd0bba1478ea3d1",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-II981W\\capture-CXyHqN\\result.json": "33d09258f4a390322dc6766e2e19c0ffa7e10c6356f85e94dc028d0577855810"
+  },
+  "candidate": "NOT_ADOPTED_PENDING_TICK_STABILITY",
+  "regression": "P95 input98.2261->93.6325ms but Tick gap17.6834->22.6409ms; max21.3243->32.2243ms. Mean input improved, max worsened107.1772->140.3993ms.",
+  "scope": "Isolated full4200draw ordinary mixed window; record planned local sampling time, idle-publication completion, actual wake and native-await start/end. Bounded50000 rows/thread, flush at exit only. No runtime behavior, timer or rendering setting change.",
+  "validation": [
+    "Zero overflow, finite monotonic timestamps, same owning thread",
+    "Pair planned/woke/advance with tick IDs and complete ledger",
+    "Retain full4200draw/600warm/3600measured,12negative controls and process retirement",
+    "Distinguish timer overshoot, publication running across deadline, and execution/reply delay; no cross-clock subtraction"
+  ],
+  "qualification": "NOT_RUN"
+}

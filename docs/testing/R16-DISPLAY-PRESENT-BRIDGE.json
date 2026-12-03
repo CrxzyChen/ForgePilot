@@ -1,0 +1,11 @@
+{
+  "identity": "r16-display-present-bridge/1",
+  "clockReceipt": "artifacts/engine-functional/r16-native-gpu-clock/run-jm6snxwi/result.json",
+  "pipelineReceipt": "artifacts/engine-functional/r16-studio-frame-pipeline/run-5qn7rmg5/result.json",
+  "sourceDirectory": "artifacts/engine-functional/r16-native-gpu-clock/source-_k7fr8kx",
+  "priorExploration": "artifacts/engine-functional/r16-native-gpu-clock/association-9carbmmb/result.json",
+  "procedure": "Pair all owned DXGI42/43 records by process/thread; quarantine duplicate starts and retain unmatched records. For every already reconstructed complete presented frame inside the original markers, select its unique STEP_BUFFER_SWAP_POST_SUBMIT by exact display_trace_id. Associate a unique owned Present pair conservatively inside that same PID/thread scope: raw begin >= (serialized ts+1)us and raw end <= (ts+dur)us. No nearest match or tolerance extension. Preserve all unassociated pairs and all original boundary/no-update frames. Check injectivity and ambiguity rejection.",
+  "cases": ["bound-clock-pipeline-source-inputs", "owned-present-pairing", "conservative-display-present-association", "association-rejection-vectors"],
+  "sourceReview": "Chromium152.0.7977.65 DEPS pins Perfetto9c7ce42050379be8c24a270f395e00c7347965cb. ExportSlices independently integer-divides timestamp and duration nanoseconds by1000. Serialized start/duration therefore each omit less than1us; a safe inner interval excludes the first1us and uses the serialized end without any extension. This source review explains why the earlier narrow-scope equality can reject legitimate boundary events; it does not promote its50unmatched rows or prove each discrepancy's cause.",
+  "limits": "Present API wall calls linked to exact Chromium display IDs only. This is not physical display completion, continuous process-birth attestation, GPU packet ownership or GPU main-pass execution. All597presentedframes remain below the600minimum. Upstream source review is not a full Electron binary source/build attestation. No recording, installation, elevation or formal roadmap promotion."
+}

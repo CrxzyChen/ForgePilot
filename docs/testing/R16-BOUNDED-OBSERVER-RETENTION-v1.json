@@ -1,0 +1,13 @@
+{
+  "identity": "r16-bounded-observer-retention/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "problem": "The current per-record writer still keeps every complete cycle/frame record and process-query attempt reachable in the measured main process. In the 99-cycle diagnostic this is 99 cycle records and 199 process observations. Per-record writes reduced serialization but explicitly preserved these arrays; that historical method and its failures remain unchanged.",
+  "source": "artifacts/engine-functional/r16-memory-plateau-workbench/run-mAcJd9/probe.mjs",
+  "sourceGate": "artifacts/engine-functional/R16/memory-plateau-diagnostic-repetition-1/run-PlKaeI/result.json",
+  "method": "New opt-in collector specialization only. Replace the cycle history with scalar count/frame/tick totals, and the process-observation history with a scalar ordinal. Keep at most the current cycle's frames and each current query's at-most-three attempts until written. Keep all original per-record writes, input/resource/work/timeout assertions, sampled boundaries, source/scene actions, frame/audio/DPI workload and original raw record contents. Reconstruct full aggregates in the controller only after measured child termination.",
+  "baselineAndReplay": "Execute the original and specialized retention statements in separate real Electron main processes. Stream the actual 99-cycle/199-observation record files in original order; do not preload full data arrays in either child. Write each original record, sample natural main heap only diagnostically, and reconstruct complete canonical aggregates after exit. Baseline must show retained history and fail the new bounded-observer condition; candidate must retain zero completed record payloads while counts/totals and every aggregate byte match the original. No forced GC or inferred reclamation deadline.",
+  "guards": "Every specialization anchor must occur exactly once; reversibility and all original assert-call texts/order must match. Reject missing or duplicate raw record identities and noncanonical reconstruction names. Original record sources and historical collector are never overwritten.",
+  "adoption": "Replay is evidence about collector ownership only. Do not claim a product RSS repair or adopt a new tolerance from it. A subsequent current-source full mixed-workload collection must freeze the bounded method and verify all original resource/work assertions before assessing memory effect; do not repeat the unchanged99-cycle method.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

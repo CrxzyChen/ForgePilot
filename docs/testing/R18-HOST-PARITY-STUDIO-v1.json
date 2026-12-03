@@ -1,0 +1,42 @@
+{
+  "originalCases": [
+    "P91-01-C1",
+    "P91-01-C4",
+    "P92-01-C1",
+    "P92-01-C4"
+  ],
+  "seed": 1801,
+  "ticks": 144,
+  "batchSize": 8,
+  "componentPageSize": 256,
+  "frames": "Tick0 has no input, matching the public paused start. For each Tick1..143, input:neutral value=tick%5. Queue explicit future Ticks in batches of at most8, then advance the exact guarded paused owner. Same recipe for direct native, actual Studio, MCP and Player.",
+  "scale": {
+    "staticObjects": 1024,
+    "actors": 32,
+    "partsPerActor": 4
+  },
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "identity": "r18-studio-host-parity/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "preparedDelivery": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-ordinary-approval-isolation\\desktop-bzn8d2qq\\prepared.json",
+    "sha256": "72a3babe54c496b817c38747e056c5411352dcee5bdc5bf6e27e9a228dde9e68"
+  },
+  "references": [
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-host-parity\\run-TYbLeG\\3d-observations.json",
+      "sha256": "ed91d0572aa1989c3f691c594ec7a946d3e1829e9a6e6da5ce99db378cec76ae"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-host-parity\\run-TYbLeG\\mixed-observations.json",
+      "sha256": "fd3ec88738d295675d642a4df388678ab445fab470bafa2c2d3f6dd3b877c913"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-host-parity\\run-hGYjVL\\2d-observations.json",
+      "sha256": "25fdc24e9b521ad22497b3a91f663fadab24380da679aa0e1c6be4110b8b82c4"
+    }
+  ],
+  "scope": "Actual private Studio public IPC input and component state at Tick144 plus visible Game canvas. Compare complete components to native/MCP/standalone Player. No physical-input, render-pixel equality or numerical qualification.",
+  "stopCondition": "One execution per preset; unchanged source; normal owned application exit. Preserve failures. Existing approved creation and builds are reused, not repeated."
+}

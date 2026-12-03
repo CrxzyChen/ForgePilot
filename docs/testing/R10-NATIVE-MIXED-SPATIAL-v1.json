@@ -1,0 +1,25 @@
+{
+  "version": "r10-native-mixed-spatial/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Compiled native world prerequisite for mixed project admission; not mixed rendering or default-template acceptance",
+  "contract": {
+    "spatial": "mixed-spatial-snapshots/1",
+    "checkpoint": 8,
+    "identity": "One semantic object graph; independent 2D and 3D affine composition; absent dimensional transforms supply identity",
+    "query": "Mixed guest requests require space=2d|3d and results echo space; existing single-space request and result shapes remain unchanged",
+    "visibility": "Queries read both indexes at the last committed Tick; publish both only after all derived validation succeeds",
+    "cost": "Reuse existing incremental transforms and index algorithms; no-op Tick performs zero index updates in both dimensions",
+    "exclusions": ["project manifest /8 admission", "mixed renderer", "default mixed template", "dual physics solvers", "physical solver saves"]
+  },
+  "requiredChecks": [
+    "Same object ID can have different bounds in each dimension; missing or invalid mixed space rejects",
+    "Single-space requests still reject unknown space fields",
+    "Parent edits affect only descendants in the edited dimension; mixed incremental indexes match fresh rebuild",
+    "No-op preserves both index work counters",
+    "Invalid bound in either dimension prevents publication of both; rollback preserves committed state",
+    "Destroyed objects leave both indexes",
+    "Checkpoint 8 restores both indexes, script state and continued execution; single-space or absent source mode rejects it",
+    "Guest query callback lifetime and last-committed visibility remain enforced"
+  ],
+  "qualification": "Correctness and operation counters only; no CPU, frame-time or R10 compound acceptance claim"
+}

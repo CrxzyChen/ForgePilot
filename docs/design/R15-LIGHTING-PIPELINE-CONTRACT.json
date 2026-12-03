@@ -1,0 +1,33 @@
+{
+  "version": "r15-lighting-pipeline-contract/1",
+  "identity": "r15-lighting-pipeline/1",
+  "parent": "docs/design/R15-RENDER-ANIMATION-CONTRACT.json",
+  "frozenBeforeRendererImplementation": true,
+  "date": "2026-10-01",
+  "qualification": "NOT_RUN",
+  "delivery": "INTERNAL_PREPARATION_ONLY_SELECTED_BACKEND_UNAVAILABLE",
+  "scope": "Precise lighting arithmetic, finite GPU conversion and private data preparation under the parent four-point/one-directional targets; no parent budget, count, topology or pixel threshold changes.",
+  "ownership": "The authoring source names semantic light objects. Projection supplies detached committed world positions/directions; compiler verifies source, permissions and capability selection. Player and Studio derive GPU state without live world storage. The private fixed GPU arrays are not SDK or public renderer handles.",
+  "pointLights": {
+    "maximum": 4,
+    "radiusMax": 100,
+    "radiusRepresentation": "Positive normal finite f32 after checked conversion; values that flush to zero or overflow are rejected rather than divided by zero in shaders.",
+    "intensityRange": [0, 16],
+    "colorRange": [0, 1],
+    "colorAlpha": 1,
+    "ambientIntensity": 0,
+    "shadows": "UNAVAILABLE",
+    "falloff": "For0<=distance<radius: relative=distance/radius; window=1-relative^4; attenuation=window^2/max(distance^2,1). At/outside radius attenuation0. Center attenuation1. Contribution multiplies source intensity/color and actual BRDF/Lambert/Toon response.",
+    "centerPolicy": "When distance approaches0, the light direction uses the fragment normal instead of normalizing a zero vector. No NaN output or inverse-distance singularity.",
+    "nativeLayout": {"pointBytes": 32, "catalogBytes": 128, "pointFields": ["private position+radius vec4", "private color+intensity vec4"], "unusedEntries": "ZERO_NO_CONTRIBUTION"}
+  },
+  "directional": {
+    "maximum": 1,
+    "ambientFillOwner": true,
+    "direction": "Authored local direction transforms by committed world linear basis, normalizes once in projection; zero/singular/nonfinite results reject.",
+    "shadow": "One1024x1024 map and3x3 PCF as frozen by parent; finite explicit settings, no point shadow. Existing legacy first-directional shadow behavior remains its own selected contract until the new adapter is wired."
+  },
+  "material": "Opaque or alpha-mask PBR metallic-roughness/three-band Toon. Hash-pinned admitted image IDs only for baseColor, normal and metallicRoughness. Unknown mode/channel, general translucency, invalid cutoff/factors or undeclared image rejects. Material/texture version changes invalidate only their actual consumers.",
+  "uniformIsolation": "Keep the existing Scene3DUniform128-byte layout and original assertions. Point lights use a separate private uniform binding. Reuse the buffer while semantic values and device generation match; dynamic lighting uploads are attributed separately from static mesh/texture uploads.",
+  "tests": "Analytical preparation/layout/falloff and negative tests are internal partial evidence. Only current admitted SDK/source, Studio+Player actual image/GPU/workload/lifecycle cases may qualify P82-01; internal tests never fabricate that acceptance."
+}

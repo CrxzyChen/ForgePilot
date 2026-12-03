@@ -1,0 +1,20 @@
+{
+  "identity": "r16-canvas-gpu-device-trace-evidence/1",
+  "date": "2026-10-10",
+  "status": "FROZEN_BEFORE_FIRST_EXECUTION",
+  "parent": "artifacts/engine-functional/r16-canvas-gpu-device-trace/focused-m41n7m_r/focused-result.json",
+  "raw": "artifacts/engine-functional/r16-canvas-gpu-device-trace/focused-m41n7m_r",
+  "sourceReview": "artifacts/engine-functional/r16-canvas-gpu-timestamp-source/review-1q4qv1wo/sources.json",
+  "deviceEvents": 808,
+  "inputs": {
+    "scripts/engine/check-r16-canvas-gpu-device-trace-evidence.py": "09b07bc551a8442531545ce6552c68ecfba64afef86faf01a7969bc0a2de6168",
+    "artifacts/engine-functional/r16-canvas-gpu-device-trace/focused-m41n7m_r/focused-result.json": "5202cfc05e78ae174256870b8c76ad7554afadd8e1674eea5042c4ec118a4364",
+    "artifacts/engine-functional/r16-canvas-gpu-device-trace/focused-m41n7m_r/gpu-device-trace.json": "8a1dbd4cd5e0cf5771b6cf225c128715b1ea08ecaa0173a065ec823f53157c42",
+    "artifacts/engine-functional/r16-canvas-gpu-device-trace/focused-m41n7m_r/timestamp-inventory.json": "0a3815a720db9d166ec835da47758d3ab0c0ac78b2ab5099dd17e5807fc3410d",
+    "artifacts/engine-functional/r16-canvas-gpu-timestamp-source/review-1q4qv1wo/sources.json": "d13cca4c8ec253e17c45732afd6f3dddab7c38b8122530f16141c615804df93f",
+    "docs/testing/ROUND-16-CRITERIA.md": "23fd1f2f6ef4b567baa4f2e8eecddc1f48116c442f87ed91a505c90eca4f0cf2"
+  },
+  "scope": "Independent complete raw query-category audit for the focused current ordinary Studio original20-input window. Preserve all808 device events, every complete/async interval and zero-duration export point. Query events only, not service CPU intervals. Bind the actual GPU Process metadata to same sampled PID/birth/parent at live and closed boundaries; this is not continuous process lifetime proof. Raw exported durations remain raw: the pinned matching Chromium source subtracts1us from positive GPUTrace end values. No main-pass identity,600-frame association, corrected GPU duration or timing/budget acceptance is invented. Eleven detached corruptions rejected. Preserve initial64MiB overflowFAIL, other R16 numerical/physical/source gaps and formal33/48. No app/product/backend/system changes, privileged recording or publication.",
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

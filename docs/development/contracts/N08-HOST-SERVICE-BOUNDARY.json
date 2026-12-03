@@ -1,0 +1,14 @@
+{
+  "identity": "native-host-service-boundary/1",
+  "status": "FROZEN_NOT_RUN",
+  "task": "N08-07",
+  "baseline": "artifacts/engine-product/N08/host-services-baseline-b8ddlmyd/baseline.json",
+  "scope": [
+    "Move SDK/host persistence control execution out of Worker transport and presentation construction into a shared private service.",
+    "Keep the existing simulation owner, single command flight, source sharing, ordered receipts, commit identities, restore barrier and failure behavior.",
+    "Record bounded per-session Tick/persistence/projection-refresh dispatch-to-receipt elapsed totals/count/max; report current wait cause on demand only. Durations include Worker execution and wake delay, and are not CPU time or physical display latency."
+  ],
+  "nonChanges": ["No new threads/processes, asynchronous save, scheduler pause exemption, public SDK operation, new resource handles, queue growth or relaxed validation.", "active_source uses Rc sharing; do not claim deep-copy elimination or a performance improvement from moving code."],
+  "failureBaselines": ["native-preview-input-persistence-M39kID", "122.267635ms scheduler overload", "immutable-only Tick3305 overload"],
+  "checks": ["Actual Worker save/load/scene/failure tests and bounded dispatch tests", "Ordinary native host and Studio lifecycle paths", "Same-load current-version input, full CPU frame and fixed commit cadence; existing 16.7ms/100ms budgets and 60Hz profile", "Source/binary identity and fixed-size on-demand report below existing 8192-byte envelope"]
+}

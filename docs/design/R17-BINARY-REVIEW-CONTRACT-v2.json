@@ -1,0 +1,17 @@
+{
+  "identity": "r17-binary-review/2",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "authority": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "scope": "Extend source MCP changeset-review/2 snapshots with complete hash-verified binary bytes and device-free native inspection for PNG/JPEG, PCM WAV, MP3, Vorbis OGG and supported static GLB. This is review delivery and scoped decode evidence, not visual/audio quality, animation, runtime installation or full R17 qualification.",
+  "snapshot": "Retain original ChangeSet DTO and omittedText. Add binaryAssets entries with path, before/after side, exact fileHash, byteLength, encoding base64, complete content and native inspection. Full payload is covered by snapshotHash and delivered through existing bounded pages. Use exact stored or hash-verified rematerialized proposal bytes; never substitute current files for missing historical bytes. Public change.read_file remains UTF8-only.",
+  "inspection": "Select a format by extension only to select the native decoder, never as proof of validity. PNG/JPEG use existing model-image validation, audio uses existing audio candidate validation, GLB uses the real static GLB decoder and strictly validates its report. Unknown binary and malformed/unsupported media fail closed. Executable is host-owned; public tool arguments and project content cannot select it. Returned evidence explicitly says visualReviewPerformed=false, audioPlaybackPerformed=false, runtimeAdmission=NOT_RUN; static GLB reports gpuRendered=false.",
+  "lifecycle": "One opening review per MCP host, admitted before content collection or native spawn; excess opens reject immediately with CHANGESET_REVIEW_BUSY and no queue. Inspections run sequentially and asynchronously, at most one child at a time. Each process has20s timeout, combined16KiB stdout/stderr cap, minimal environment and no device/window. Cancellation, timeout and overflow kill the child and settle only on close; opening capacity is released in finally. Recheck proposal identity after await. Existing8 retained sessions,128MiB UTF8/UTF16 retained limits and5minute fixed TTL remain. These bounds do not establish measured peak RSS or latency qualification.",
+  "approval": "Delivery completion grants no approval. Existing native permission, domain audit, atomic apply, conflicts and addressed inverse remain mandatory. Unknown or incomplete binary evidence cannot produce an apply receipt.",
+  "requiredCases": [
+    "Real MCP neutral PNG, PCM WAV and static GLB import each fail the old complete-review path, with native validity independently established before the baseline. After implementation, pages reconstruct exact binary bytes and metadata, missing proof rejects, apply writes exact bytes and addressed inverse restores the original source fingerprint.",
+    "Malformed known format, MIME/extension mismatch, unknown binary, decoder missing/failing, wrong file hash and stale binding reject without source writes; public UTF8 file reads still reject binary.",
+    "Incomplete/canceled review does not yield a receipt. Concurrent open rejects before spawning; abort closes the decoder and restores capacity. Existing text-review, atomic transaction and versioned aggregate admission checks retain their assertions."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

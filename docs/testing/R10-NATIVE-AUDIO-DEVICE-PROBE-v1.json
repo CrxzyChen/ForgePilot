@@ -1,0 +1,25 @@
+{
+  "fixtureRevision": "native-audio-device-probe/1",
+  "acceptanceId": "P62-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "source": {
+    "frames": 1000,
+    "sampleRate": 8000,
+    "channels": 1,
+    "gain": 0.01,
+    "loop": false
+  },
+  "expectations": [
+    "Production RodioDevice opens the current default device and accepts one resident PCM source",
+    "One bounded decode; fixed Tick completion removes the output source; teardown releases stream and sink",
+    "Device absence or initialization failure is recorded as failure, not skipped or replaced with a mock"
+  ],
+  "notProven": [
+    "Loopback sample signal",
+    "Human listening quality",
+    "Real window journey",
+    "OS output latency",
+    "Device recovery"
+  ],
+  "qualification": "NOT_RUN"
+}

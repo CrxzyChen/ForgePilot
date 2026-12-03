@@ -1,0 +1,23 @@
+{
+  "identity": "r17-diagnostic-budget-entries/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "originalCases": ["P88-02-C1", "P88-02-C2"],
+  "contracts": ["docs/design/R17-DIAGNOSTIC-RETURN-CONTRACT-v1.json", "docs/design/R17-DIAGNOSTIC-MCP-SELECTION-v1.json"],
+  "originalActor": "scripts/engine/check-r17-diagnostic-mcp-errors.ts",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "preparedDelivery": "artifacts/engine-functional/r17-mcp-output-native/prepared-Ss3P4W/prepared.json",
+  "presets": ["2d", "3d", "mixed"],
+  "entries": ["human-service", "source-mcp", "packaged-mcp"],
+  "largePath": "scripts/diagnostic-large.ts",
+  "smallPath": "scripts/diagnostic-small.ts",
+  "sourceUnit": "const = 1;\n",
+  "largeRepetitions": 8000,
+  "smallRepetitions": 1000,
+  "expectedSmallRows": 2000,
+  "maxReturnedDiagnosticBytes": 1048576,
+  "observerRequestTimeoutMs": 90000,
+  "observerWireBytesPerProcess": 16777216,
+  "scope": "Extend the original aggregate/selected overflow, exact path, invalid MCP argument and subsequent fresh-query assertions to three presets and direct registry/source MCP/ordinary private Rust-Electron MCP. Retain complete wire replies. This does not change the original actor or product, or establish full parser/GUI/cost attribution/performance qualification.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

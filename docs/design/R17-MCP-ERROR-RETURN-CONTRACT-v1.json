@@ -1,0 +1,14 @@
+{
+  "identity": "r17-mcp-error-return/1",
+  "round": "r17-studio-ai-delivery/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "authority": "R17-AUTHORING-CONTRACT-v1.json budget.returnedDiagnosticBytes",
+  "maxReturnedBytes": 1048576,
+  "measurement": "UTF-8 compact JSON of the complete MCP tool exception payload {ok:false,code,message,details}; text/structured duplication and JSON-RPC request identity are separate.",
+  "behavior": "At the common MCP tool exception exit, incrementally admit the existing commandError projection. Preserve exact existing errors within budget. If details exceed the budget or contain invalid JSON, replace details with an explicit diagnosticsStatus and maxReturnedBytes. Keep the original code and message if they fit. If the message still exceeds the ceiling, replace it with a fixed failure message and explicit messageStatus. If even the code cannot fit, use COMMAND_EXECUTION_FAILED with explicit originalCodeStatus. Re-admit every reduced response. Never claim successful validation, complete omitted diagnostics, persisted missing detail, or a completed operation. Other commandError consumers remain unchanged.",
+  "cases": ["test.run", "replay.run", "build.windows"],
+  "fixture": "Each actual source-MCP entry is initialized against the neutral source/5 2d project, then reads a frozen invalid scene with a 1 MiB+256 byte unknown property name. Preserve the actual error code, verify rejection without authored source writes, restore the scene, then run a real passing native test in the same server. Capture raw replies and sources before product edits. A passing baseline case may indicate an existing guard and must remain passing without invented failures.",
+  "limits": ["No compiler allocation, native transport, serialization construction RSS, complete MCP envelope or installed distribution qualification.", "Oversized exception details are not persisted by this projection; omission must stay explicit.", "Other command adapters, successful result families and startup failures outside the tool handler retain their own contracts."],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

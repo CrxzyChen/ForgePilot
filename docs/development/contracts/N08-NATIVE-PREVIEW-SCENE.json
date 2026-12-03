@@ -1,0 +1,7 @@
+{
+  "identity": "native-preview-entry-scene/1",
+  "task": "N08-05",
+  "baseline": "artifacts/engine-product/N08/native-preview-input-persistence-VEOdDl/result.json",
+  "failure": "SDK scene replacement succeeds after scheduler fix; explicit preview entry scene still fails the compiler default-manifest equality check.",
+  "required": "Preview may explicitly select a scene path declared by exactly one admitted native scene catalog manifest. Default Player compilation keeps its strict entry-manifest equality. Missing, ambiguous, invalid or escaping selection fails without fallback. Compile and validate every catalog scene, preserve source index, resources, SDK admission and content budgets. Never modify the project manifest for preview."
+}

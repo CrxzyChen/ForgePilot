@@ -1,0 +1,17 @@
+{
+  "identity": "r17-diff-registry-lifetime/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "parent": "docs/testing/R17-EDITOR-COMMAND-LIFETIME-v1.json",
+  "monaco": "0.52.2",
+  "cycles": 20,
+  "requirements": [
+    "Run the original actual React/Electron source/diff mount, replacement, unmount and real keyboard focus scenario, retaining every original assertion.",
+    "Additionally observe public monaco.editor.getDiffEditors() and the installed keybinding service's actual DOM listener containers. Return only scalar counts, IDs and connectivity; never retain editor objects in observations.",
+    "Freeze installed-source baseline before production changes. After each diff content replacement only the current diff is registered; after unmount the diff registry and DOM listener containers return to their initial counts without forced GC.",
+    "Two simultaneous diff editors remain independently registered and receive their own F7/Shift-F7 input. Disposing one must not retire another editor's registry or listeners.",
+    "Preserve all existing source save/navigation registration assertions, source models' intentional lifetime, styles and approval behavior. Do not install or mutate node_modules.",
+    "A narrow fix must be tied to the actual installed dependency contract and independently checked. Minimal registry closure does not establish full Workbench memory qualification; validate the actual review workflow separately."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

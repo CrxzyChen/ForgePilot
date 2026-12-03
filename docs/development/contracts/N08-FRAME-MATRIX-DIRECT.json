@@ -1,0 +1,36 @@
+{
+  "identity": "n08-frame-matrix-direct/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/frame-matrix-row-progress-r_4jyd4l/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-frame-matrix-cache.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\frame-matrix-direct-before-1yrfe2ph\\studio-frame-matrix-cache.ts",
+      "sha256": "388c5a359e2a88769faa50c3dc2b3676b170fe7dfff3ada611946464f8681e91"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-presentation-numeric-cache.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\frame-matrix-direct-before-1yrfe2ph\\studio-presentation-numeric-cache.ts",
+      "sha256": "205b0c9c3fe5b5f9433847516583e9e8038db1325a975aa3e10fc2fb29f0c4a0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\frame-matrix-direct-before-1yrfe2ph\\webgl3d-renderer.ts",
+      "sha256": "4213fb4a2c07c9dd6000e2439404905f3eabed99fbd0368a154456fc430e65b7"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-frame-matrix-row.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\frame-matrix-direct-before-1yrfe2ph\\check-frame-matrix-row.mjs",
+      "sha256": "90508ea3b4d71a4516e22c8a06753c9fd5d50496e79d75a896b5b41447448998"
+    }
+  ],
+  "change": "Store the first successfully cached private resolver once per frame cache. Its proven16lane Float32 matrices become direct Map values, avoiding one wrapper object per common-resolver entry. Other resolver functions use existing borrow wrapper; generic entries retain kind/value rows. Cached private lookup and all miss admission/copy/shape checks remain. No renderer/SDK/protocol change; ordinary renderer already shares one resolveMatrix per frame.",
+  "ownership": "One callback field retained only by a frame-owned cache, no global history or persistent DTO retention. Resolver chosen only after successful bounded admission; failures cannot seed it. Distinct same-ID object inputs remain distinct Map keys; switching resolver re-resolves exactly as before. Generic reads replace/copy and invalidate borrow entries. Private borrowed matrices are read-only by ownership, never modified or detached by consumers. No mutation of private matrices to add metadata.",
+  "bounds": "4096entries/4MiB and320byte conservative borrowed row charge retained. Direct rows charge320 regardless of representation. Public reports/prepared/reused/entries/retainedBytesEstimate are exact prior values; no weakening memory cap. One shared callback fits existing conservative per-row overhead. New cache/frame owns independent resolver identity.",
+  "validation": [
+    "Original frame/borrow/private/numeric tests unchanged; previous work counter recognizes direct Float32 Map entries as borrow rows while preserving all expectedcounts andassertions. Freeze priorcounter source for oldevidence.",
+    "Differential exactvalues/reports/identity/error ordering, resolver replacement/interleavedgeneric/mutable/getter/sameIDalias/disabled/newframe/capacity4096/byte cap. Actual Map.set observations distinguish direct entries from newly allocated wrapper objects.",
+    "40alternating isolatedCPU pairs with1152mixed inputs/eightconsumers, wholewindow main/shadow PNG/inputs/idle/device/teardown, types/lint.",
+    "Ordinary120input withfullvalidation andnormalcomposition; no qualification from microtiming."
+  ]
+}

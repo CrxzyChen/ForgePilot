@@ -1,0 +1,20 @@
+{
+  "identity": "r16-bounded-calibration-observer/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases": ["P86-02-C2", "P90-02-C4", "P91-02-C3"],
+  "problem": "The historical active/idle calibration v2 entry still retains every complete cycle and process-query attempt inside the measured parent. The later bounded lifecycle collector did not update this separate entry. The historical three-pair reference therefore cannot establish current bounded-observer calibration.",
+  "activeSource": "artifacts/engine-functional/r16-memory-timeline-lifecycle-workbench/run-iuwLtR/probe.mjs",
+  "idleSource": "artifacts/engine-functional/r16-memory-timeline-lifecycle-workbench/run-ObIEL4/probe.mjs",
+  "sourceReceipt": "artifacts/engine-functional/r16-memory-trend-calibration/pair-2-v2-dedan1ez/result.json",
+  "method": "New opt-in calibration specialization reuses boundLifecycleObserver. In the idle arm, preserve the before-close query duration as one scalar captured immediately after that query; do not look it up in accumulated query history after the later query. Retain all original per-record file writes, retries, deadline and PID/birth checks,39cycles,120captures,9warmup/30measured and three independent active/idle pairs. Reconstruct complete history only after child exit. No new delay,GC or measurement tolerance.",
+  "validation": [
+    "Execute original retained-history statements against the actual39cycle/79query records and preserve the failing zero-completed-payload baseline",
+    "Both specialized arms retain zero completed payloads; scalar totals and written raw records match their originals",
+    "All original assert-call expressions/order and reverse transformation match; generated modules parse",
+    "Original and specialized process-query functions agree on retries,raw records,birth rejection,exhaustion and before-close duration despite a later different-duration query",
+    "Missing,duplicate or unconverted anchors fail closed"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "limits": "Collector correctness only. It neither proves allocator retention bounds nor supplies numeric tolerance or a current product-memory PASS. Historical reference captures and failures remain unchanged. Current source/build/SDK/fixture admission and actual new reference executions are separate required work."
+}

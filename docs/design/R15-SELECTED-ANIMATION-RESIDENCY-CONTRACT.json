@@ -1,0 +1,29 @@
+{
+  "identity": "r15-selected-animation-residency/1",
+  "parent": "r15-render-animation/1",
+  "frozen": true,
+  "implementation": "NOT_IMPLEMENTED_UNAVAILABLE",
+  "baselineWork": "artifacts/engine-functional/R15/animation-read-before/run-7tNJKA/result.json",
+  "currentSharedByteProof": "artifacts/engine-functional/R15/animation-read-delivery/run-juTymb/result.json",
+  "selection": "Only admitted game-project/9 native-scene-render/1 projections emit a new derived basic binding1.9.0. Authoritative animation/2 clocks and semantic SDK operations are unchanged; controller/3 stays unavailable. Existing1.8.0 and older internal frame-integrity paths keep their original rules, not historical SDK/project fallback.",
+  "binding": "Same exact sourcePath/sourceHash/skinId/state/descriptorPath:null fields as1.8.0, with schemaVersion1.9.0 explicitly declaring version-pinned presenter residency and render1 default pose cadence. Emit and recognize it only after both hosts and actual backend resource preparation implement it.",
+  "revisionSemantics": "Game IR resource hashes and committed projection generation select immutable bytes. Cold admission must check real source and mesh bytes against declared SHA256 with path/type/size validation. A running1.9 presenter holds those verified bytes; physical files alone do not republish a running revision. Resource hash/path/root or projection generation change triggers admission of the new revision, never a mismatch fallback. External edits enter Studio's existing refresh/restart publication path; failed admission remains a failed presentation/session until the real contract permits continuation.1.8 continues per-frame physical verification unchanged.",
+  "ownership": "Renderer owns disposable selected CPU resource and pose/output residency. World/guest hold only authoritative clocks and parameters. No filesystem, GPU, array index or mutable VM handle enters Game SDK. Device generation owns GPU outputs; retained CPU resources may rebuild without file re-read, while actual CPU eviction is measured.",
+  "resourceKey": "Kind, project identity/root, admitted relative path, complete physical content hash and dependent source hash. Never path/mtime alone or unverified caller hash. Shared parts and actors consume one validated resource version.",
+  "bounds": {
+    "sourceEntries": 16,
+    "sourceBytes": 67108864,
+    "meshEntries": 64,
+    "encodedMeshBytes": 67108864,
+    "decodedMeshBytes": 134217728,
+    "actorEntries": 4096,
+    "resourceWorkers": 2,
+    "resourceQueuedTasks": 8,
+    "combinedGpuPayloadBytes": 268435456
+  },
+  "lod": "Default render1 distances15/30m give presentation pose cadence1/2/4 successfully presented frames. First frame, source/mesh/binding revision, clip/anchor/seek/speed/play-state change or generation change refreshes pose immediately. Distance bucket transitions and device recovery invalidate the appropriate disposable outputs. Clock/controller/event/root authority remains every60Hz Tick, never skipped for visibility or LOD. Four material parts share the semantic actor cadence decision; continuous tick time alone does not turn it into four decisions.",
+  "validationOnHit": "Validate current exact binding and playback identity/ranges/clock against the admitted typed source even if cadence holds prior vertices. Current model/source revision and dependent output identity must still match. Unavailable advanced resource combinations reject, not silently bypass numeric validation.",
+  "invalidationAndRelease": "Project/scene change, save restore/projection generation, resource hash/path change, removed last consumer, explicit presentation release, CPU budget eviction and GPU/device generation. Clear removed resource and actor/output ownership; no unbounded dormant residency or per-game fast path.",
+  "targetWork": "Stable warmed selected resources: physical source reads0, parse/decode0 and static uploads0. Paused/unchanged compatible pose outputs: GPU deformation/output upload0. Dynamic cadence work is reported by semantic actor and parts, with counts and actual bounded bytes. This step does not claim controller3 functionality.",
+  "acceptance": "Freeze actual current1.9 unavailable parser/Player failure before implementation. Use fresh full512static/32x4 basic animation2 source with existing120walk/240attack/300pause/330resume/360half/420seek journey, real SDK/save/independent Player and actual ordinary EngineViewport/backend workers. Verify default cadence and authoritative clocks, malformed hit inputs, cold corruption, resource republish/generation/removal/device/pressure failures, exact same-cadence two-host images and actual work counters. Original1.8 integrity and explicit pressure assertions remain intact. Keep120warm600x3 CPU/GPU/input/residency qualification separate and NOT_RUN until measured."
+}

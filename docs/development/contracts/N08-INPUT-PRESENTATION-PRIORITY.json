@@ -1,0 +1,20 @@
+{
+  "identity": "n08-input-presentation-priority/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "studio/electron/renderer/workbench-runtime-store.ts",
+      "snapshot": "D:/game-creator/artifacts/engine-product/N08/input-presentation-before-_qpwie_o/studio/electron/renderer/workbench-runtime-store.ts",
+      "sha256": "648531b836b64c9baf0cd3d77afb30d7c2bcdc4a2e06dc82ab8470c311ca8d17"
+    }
+  ],
+  "behavior": "An admitted committed input (same session,generation,auditid and strictly increased applied count) publishes the current reconstructed state to presentation subscribers immediately, cancelling the older RAF. Only input commit, not accepted/submitted/rejected/duplicate counters, creates this boundary. Reliable subscribers retain every commit before presentation; ordinary no-input updates retain one-latest-RAF coalescing.",
+  "ownership": "Existing store owns current/presentation/oneRAFepoch. No newqueue,RAF,rendererstate,publicprotocol orworkload exemption. Actual drawing and GPU validation remain in the viewport scheduler. Latecallbacks and stalecommandguard unchanged.",
+  "verification": [
+    "Input accepted/submitted still coalesce,applied immediate,cancelled callback cannotoverwrite",
+    "Sameaudit/session/generation and monotoniccount boundaries, reliable-before-presentation ordering, unsubscribe/replacement behavior",
+    "Existing latestpresentation/reliableoutputs tests and originalordinary120inputPNG100msmeasurement"
+  ],
+  "qualification": "NOT_RUN; no source-style/token/layout changes."
+}

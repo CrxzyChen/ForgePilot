@@ -1,0 +1,101 @@
+{
+  "identity": "r18-workbench-long-run/1",
+  "status": "FROZEN_BEFORE_ACTORS",
+  "originalCases": [
+    "P91-01-C3",
+    "P91-02-C3",
+    "P92-01-C3"
+  ],
+  "originalContract": {
+    "path": "D:\\game-creator\\docs\\design\\R18-COMBINED-CONTRACT-v1.json",
+    "sha256": "5cf2f0169c7d638567a7271fca6cd7370e6aaf5e31e4720a9b5516354b79238e"
+  },
+  "preparedDelivery": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-ordinary-approval-isolation\\desktop-i78r6kgv\\prepared.json",
+    "sha256": "91e0b86b9fb52f179a2ab4ed39df8d9ba8c4aaf2756b12fd89c3a8e50ddd4bff"
+  },
+  "sourceJourney": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\run-N8MdEF\\observations.json",
+    "sha256": "0757b362848bd18b79af76f84e78c85bf84dc22b3962a0a658bca7cf6398e233"
+  },
+  "presets": [
+    "mixed",
+    "3d",
+    "2d"
+  ],
+  "scale": {
+    "id": "neutral-engine-profile-v1",
+    "presets": [
+      "2d",
+      "3d",
+      "mixed"
+    ],
+    "gameplayObjects": 1024,
+    "animatedActors": 32,
+    "materialsPerActor": 4,
+    "warmupFrames": 600,
+    "sampleFrames": 3600,
+    "repetitions": 3,
+    "longRunMinutes": 60,
+    "resolution": [
+      1280,
+      720
+    ],
+    "simulationHz": 60,
+    "seed": 1801
+  },
+  "durationSeconds": 3600,
+  "sampleSeconds": 30,
+  "seed": 1801,
+  "resolution": [
+    1280,
+    720
+  ],
+  "logLimitBytes": 67108864,
+  "events": [
+    {
+      "atSeconds": 600,
+      "kind": "project-reopen"
+    },
+    {
+      "atSeconds": 1200,
+      "kind": "resource-revision"
+    },
+    {
+      "atSeconds": 1800,
+      "kind": "source-revision"
+    },
+    {
+      "atSeconds": 2400,
+      "kind": "webgl-context-rebuild"
+    },
+    {
+      "atSeconds": 3000,
+      "kind": "seed-and-replay"
+    }
+  ],
+  "method": [
+    "Three actual ordinary Workbench windows sequentially, one full original-scale preset each,3600seconds from continuous rendering start. Lifecycle boundaries are included and recorded; no inference from the short preflight.",
+    "Actual96DPI monitor with1280x720physical client; private visibility/placement entry only. Ordinary main/preload/renderer/IPC/runtime/SDK sources remain unchanged.",
+    "At30second boundaries record monotonic elapsed time, authoritative/presented Tick, resource identity, bounded input/release queues and detached PID+birth RSS/private memory. Retain all over-budget diagnostics.",
+    "Project close retires old native owners; reopen/new session rejects old Tick guards. Audio bytes corrupted only in owned fixture must fail and retire the owner; restore and recover exact initial selected components.",
+    "Public scene.component.update invalidates source/replay identity; restore original bytes via public command and reseed. Controlled WebGL loss/restoration must reproduce the paused composited viewport exactly. This is not physical GPU removal or administrator capture.",
+    "144Tick seed/input-log replay before and after long-time invalidations must preserve all committed Tick hashes; ordinary long simulation uses recordInputs=false and keeps the original3600Tick recording capacity.",
+    "All fixed source bytes must restore; final native owners and all observed application processes must retire normally. Failures remain failures; no adaptive warmup, forcedGC, dropped authoritative ticks or reduced fixture scale."
+  ],
+  "preflight": {
+    "presets": [
+      "mixed"
+    ],
+    "durationQualification": false,
+    "method": "Execute exactly the five new invalidation actions and observers with1second intervals, on full fixture. Check actor correctness before spending3hours; this cannot count as60minutes."
+  },
+  "limits": [
+    "Functional actual-duration and lifecycle coverage only. Current debug native build is not Release numerical qualification.",
+    "Detached30second process observations do not establish complete transient process coverage, coherent original peak budgets, GPU residency or independently calibrated memory trends.",
+    "No physical-input latency, compositor GPU timing qualification, second audio output,192DPI or standalone Player60minute coverage claimed.",
+    "Full P91-01-C3 acceptance still requires original residency/queue/random/replay coverage assessment; elapsed time alone is insufficient."
+  ],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

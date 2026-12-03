@@ -1,0 +1,8 @@
+{
+  "identity": "n08-engine-profile-cold-readiness/1",
+  "status": "FROZEN_BEFORE_READINESS_CORRECTION",
+  "failure": "artifacts/engine-functional/N08/studio-engine-profile-window/run-SUyjVp/result.json",
+  "finding": "At fixed500ms after UI readiness, current mixed rendering displays NATIVE_CONTROLLER_VIEWPORT_REQUEST_INVALID, retry visible, WebGL1x720; native pausedTick1 and UI Combined0 exist. This records a real draw failure but does not establish whether independent model loading later completes. Original ordinary heavy-load collector waited for data-render-tick; the new UI/audio-derived collector waited only for game UI readiness.",
+  "method": "Preserve initial500ms geometry, resource-status text and screenshot. Before starting any observation or continuous simulation, poll bounded renderer readiness every200ms for at most30seconds, retaining every status sample. Require data-render-tick equal to paused authoritative tick, no renderPending and exact1280x720 WebGL backing. Then run every unchanged geometry, owner, ledger, negative control and retirement assertion. No retry button, refresh, source change or alternate resource. Persistent error at deadline fails with retained samples and screenshot. Record cold-ready latency separately; do not hide initial errors or count the readiness wait as warmup/performance success.",
+  "limits": "Collector lifecycle correction only. It neither fixes a product error nor changes the full4200 callback/native capture, adopted load, steady budgets or cold-ready acceptance requirement. Qualification remains NOT_RUN."
+}

@@ -1,0 +1,29 @@
+{
+  "identity": "n08-preparation-geometry/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": {
+    "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\preparation-geometry-before-hrk8afb7\\EngineViewport.tsx",
+    "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+  },
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\preparation-geometry-before-hrk8afb7\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    }
+  ],
+  "evidence": "artifacts/engine-product/N08/input-capture-page-prepared-1ExaaM/capture-SMHxRv/native-invalidation-call-sites.json",
+  "change": "Reuse last RAF-measured logical width,height,DPR only in speculative preparation. No preparation geometry read. Clear effect-local tuple on existing invalidation, draw failure and effect retirement; skip new preparation until tuple exists and currentDPR matches. RAF draw keeps original freshgetBoundingClientRect and unchanged source/dimension identity cancels stale candidate before visible publication. Pointer coordinates still read actual rectangle.",
+  "ownership": "One3numbertuple per installed effect; no cross-effect/world retention. ResizeObserver,device/font/image invalidations clear it. A pre-observer resize can prepare old-sized offscreen work but freshRAF dimensions cancel beforepublish.",
+  "validation": [
+    "ActualGameScene originalPNG,hitregions,pointer,idle,device andretirement differential; resize+DPR whilepending beforevisiblepublish mustnotpublishstalegeometry.",
+    "Source-bound native tasks compare actualforcedlayout stack sites. Candidate mustremove preparation-originforcedlayout and reduce Layout time perLayerize>=20%.",
+    "Ordinary120inputcandidate/control/candidate,original100msbudget. BothcandidateP95 mustbeatcontrol>=3ms toretain; elseexactrestore."
+  ],
+  "invariants": [
+    "preserveDrawingBuffer:true,desynchronized:false,RAF-only,2preparationattempts0/4ms",
+    "No skippednumeric/GLvalidation,quality orhostTick changes"
+  ],
+  "qualification": "NOT_RUN"
+}

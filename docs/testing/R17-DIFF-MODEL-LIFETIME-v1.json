@@ -1,0 +1,15 @@
+{
+  "identity": "r17-diff-model-lifetime/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "parent": "docs/testing/R17-DIFF-REGISTRY-LIFETIME-v1.json",
+  "cycles": 20,
+  "requirements": [
+    "Preserve actual React/Electron source/diff lifecycle, content replacement, keyboard focus/save/navigation and surviving-editor checks.",
+    "At each mounted diff capture only a WeakRef and stable editor ID for its actual installed DiffEditorViewModel. After ordinary cleanup inspect whether a surviving view model's real DisposableStore is disposed and empty; collected targets are explicitly recorded. Never wrap disposers or force GC.",
+    "Freeze the current implicit-view-model baseline before implementation. Candidate uses Monaco's public createViewModel/setModel/dispose contract to own the view model explicitly, and detaches it before releasing it and its text models.",
+    "After each replacement/unmount all retired surviving view models must be disposed with zero registered disposables. Preserve current active view model while mounted; no borrowed text model is disposed unexpectedly.",
+    "Registry/listener closure remains required. A local disposal pass is not proof of full Workbench weak-reference collection or memory qualification; follow with the original full review checks on a new current build only if the targeted candidate passes."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

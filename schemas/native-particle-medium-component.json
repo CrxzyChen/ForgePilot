@@ -1,0 +1,11 @@
+{
+  "type": "render:particle-medium",
+  "label": "Particle medium /1",
+  "fields": [
+    {"name":"version","type":"string","default":"native-particle-medium/1","constraints":{"enum":["native-particle-medium/1"]}},
+    {"name":"softDistance","type":"number","default":0.2,"constraints":{"minimum":0,"maximum":10,"gpuFinite":true}},
+    {"name":"density","type":"number","default":1,"constraints":{"minimum":0.01,"maximum":4,"gpuFinite":true}},
+    {"name":"lighting","type":"string","default":"smoke","constraints":{"enum":["unlit","smoke"]}},
+    {"name":"scattering","type":"number","default":0.2,"constraints":{"minimum":-0.5,"maximum":0.6,"gpuFinite":true}}
+  ]
+}

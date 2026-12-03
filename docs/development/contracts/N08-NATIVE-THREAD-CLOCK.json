@@ -1,0 +1,31 @@
+{
+  "identity": "n08-native-thread-clock/1",
+  "status": "FROZEN_BEFORE_ANALYSIS",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\electron\\renderer\\WorkbenchRuntimeEffects.tsx": "d2a5c745d956d1dc61be5596f9cb7bc2b4fa828caa304aa85f359a9ee870b654",
+    "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-effects-source.ts": "7abf45ca299ae60f4a2e818e2af46d6e4d8948ec5ecf4e1bc5de269eceff6966",
+    "D:\\game-creator\\studio\\electron\\renderer\\native-ui-surface-v2.ts": "1573ce332b3b2eac7be540a9b862164489b78fe2f4ebe7fd78c6f24f2a602ff3",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78",
+    "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0",
+    "D:\\game-creator\\studio\\electron\\renderer\\runtime-publication-port.ts": "11f6f90fb745dbc01206612121cfe0db8a52fc3ce066f625a4e65f1164f83362",
+    "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-store.ts": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6"
+  },
+  "input": "artifacts/engine-product/N08/input-capture-page-prepared-D6ITEQ/capture-MawbvU",
+  "method": "Read-only supplement to the existing stable trace. Compare whole contained X-event wall and recorded thread-clock unions. Preserve missing thread clocks; never proportionally interpolate partial cache-wait intersections. Distinguish full stable window and wholly-contained cache-wait cohorts. Attribute GC episode enclosure to decoder, GPU wait or source-mapped callback without identifying allocation ownership.",
+  "invariants": [
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "stable visible UI presenter",
+    "RAF-only publication",
+    "0/4ms max2 preparation tasks",
+    "retain all ownership/validation boundaries"
+  ],
+  "qualification": "NOT_RUN",
+  "acceptance": [
+    "Verify bound trace, original stable analysis and callback source map hashes.",
+    "Conserve wall unions and GC episode groups; preserve incomplete clocks and boundary spans explicitly.",
+    "Reject malformed clocks and wrong renderer; controls cover overlap, nesting, missing clocks and partial cache boundaries.",
+    "No production changes and no claimed latency gain from diagnostic scope accounting."
+  ]
+}

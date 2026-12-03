@@ -1,0 +1,15 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-observation-report/1",
+  "fixture": {"objects": 512, "active": 256, "ticks": 8, "paths": ["public advance", "worker advanceForHost"], "render": [false, true]},
+  "expectations": [
+    "Observed headless sessions still validate and commit every tick and retain independently readable state, but materialize zero render change reports or component keys",
+    "Rendering sessions keep the complete change report: 256 final component keys for the eight-tick batch",
+    "Public advance still returns all eight detailed ticks; worker forwarding still contains the original full native frame",
+    "All four actual native sessions produce identical checkpoints and active/inactive component state",
+    "Explicit no-report application preserves atomic rejection of a malformed late tick, object metadata, 2D/3D transforms, public input isolation and observation isolation"
+  ],
+  "command": "node scripts/check-r10-native-observation-report.ts",
+  "qualification": "NOT_RUN",
+  "limitations": "Exact change-report work counts, not process allocation bytes or proof of the16MiB lifecycle budget. Full native receipts and default API result semantics remain unchanged."
+}

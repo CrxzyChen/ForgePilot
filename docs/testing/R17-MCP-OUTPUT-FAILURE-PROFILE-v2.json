@@ -1,0 +1,12 @@
+{
+  "identity": "r17-mcp-output-failure-profile/2",
+  "status": "FROZEN_BEFORE_TERMINAL_WATCHDOG_FIX",
+  "previous": "R17-MCP-OUTPUT-FAILURE-PROFILE-v1.json",
+  "failureBaseline": "artifacts/engine-functional/R17/P88-02-mcp-output-terminal/run-rsEDrH/result.json",
+  "actualFailure": "Queue stopped after three 4194435-byte writes and emitted the terminal diagnostic, but process.exit(1) did not finish while its OS pipe write remained blocked. The external 8000 ms harness deadline had to kill the server. Preserve that failed lifecycle result.",
+  "behavior": "Retain request aborts, registry/review disposal, input closure, output destruction and one structured stderr diagnostic. After the existing 2000 ms grace, terminate only the current failed MCP process with process.kill(process.pid, SIGKILL), bypassing Node cleanup waiting for the blocked filesystem write. This is a last-resort failed-transport watchdog, never a retry, restart, child-tree kill or user-client replacement.",
+  "expected": "The unchanged Windows lifecycle actor must observe exit code 1 without harness termination and while stdout remains unread, then read unchanged evidence through a fresh server. Other platforms require separate signal/exit qualification. Record actual fatal-to-exit duration without claiming the original cancellation performance budget passed.",
+  "limits": ["Operations may have completed before transport failure. No rollback or delivery success is inferred.", "Only the owned source-MCP server is terminated. Full lifecycle/quiescence of every possible active mutation or child worker remains separate.", "Existing read-only capacity, responsiveness and review callback invariants must still pass."],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

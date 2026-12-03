@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/prepare-input-gpu-timing.mjs'),contract=resolve('docs/development/contracts/N08-POST-INSTANCING-MAIN-HOST-PROFILE.json');
+const spec=JSON.parse(readFileSync(contract,'utf8'));for(const row of spec.sources)assert.equal(hashFile(row.path),row.sha256);
+let code=readFileSync(source,'utf8');const edits=[];
+const replace=(before,after)=>{assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});};
+replace('observeWebGlGpuPass,webGlGpuPassTimes','observeWebGlGpuPass,webGlGpuPassTimes,observeWebGlCpuPhases,webGlCpuPhases');
+replace('trace.begin=()=>{observeWebGlGpuPass', 'Object.assign(globalThis,{__n08CpuStart:()=>observeWebGlCpuPhases(canvas()),__n08CpuReport:()=>webGlCpuPhases(canvas())});\ntrace.begin=()=>{observeWebGlGpuPass');
+replace("const contract=resolve('docs/development/contracts/N08-INPUT-GPU-TIMING.json');",'const contract='+JSON.stringify(contract)+';');
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,prefix,_q,p)=>prefix+JSON.stringify(pathToFileURL(resolve(dirname(source),p)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/post-instancing-profile-build-adapter-')),generated=join(out,'prepare.mjs');writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),contract,contractSha256:hashFile(contract),script:import.meta.filename,scriptSha256:hashFile(import.meta.filename),edits,generated,generatedSha256:hashFile(generated)},null,2));await import(pathToFileURL(generated).href);

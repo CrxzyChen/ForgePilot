@@ -1,0 +1,23 @@
+{
+  "identity": "n08-final-sample-reuse/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "baseline": "artifacts/engine-product/N08/alpha-location-progress-3_l25b1r/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\final-sample-before-yqlqg4gh\\webgl3d-renderer.ts",
+      "sha256": "4fba4f95d8e2b994522efd74e819bf7b764cf678ffc533125a78772be5b9c398"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\linear-composite-target.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\final-sample-before-yqlqg4gh\\linear-composite-target.ts",
+      "sha256": "dbe37f03c8e1368cd43abc8825178ded5cf721f057ee881df281837875df4f03"
+    }
+  ],
+  "hypothesis": "Ordinary async renderer always renders scene/shadow/selected2D into existing linear multisampled target, resolves it,then draws one fullscreen texture triangle to default framebuffer. Current default context also requests antialias:true. Test eliminating only default-buffer multisampling while retaining the exact offscreen sample selection/shaders/resolution andfull-frame validation. This is a pixel-equivalence hypothesis,not permission to reduce scene quality.",
+  "change": "Only new async WebGL2 context requests antialias:false. Generic synchronous context creation retains antialias:true. Existing contexts keep installed attributes; no restart of activeclient. preserveDrawingBuffer:true anddesynchronized:false unchanged.",
+  "quality": "Actual frozen/current Game andScene complete PNGs must be byte-identical,including cold/animated/pending/resize/device restoration,pointer andownership. Verify default context beforeAAtrue/defaultsamples>0,currentAAfalse/defaultsamples0; offscreen sample count unchanged>0. Original linear/alpha/flip/resize/state/retirement tests retained andextend to paired true/false default contexts. Any pixel mismatch rejects experiment; no relaxed tolerance.",
+  "performance": "Only after quality/lifecycle passes,build completeordinary mixed with unchanged1198objects32actors128parts720p. Collect current then exact-beforecontrol then currentrepeat sequentially. Both candidateP95 must be at least5ms below control to retain; otherwise restoreexactbefore. All100ms failures and all samples retained. Sustainedcurrent check ifretained. No fullqualification implied.",
+  "limits": "No shader/scale/geometry/sample-count reduction inside linear target,noadditionalpolling,noremovedGLchecks,noinputhandler/tick/RAFchange. SDK/protocolunchanged.",
+  "qualification": "NOT_RUN"
+}

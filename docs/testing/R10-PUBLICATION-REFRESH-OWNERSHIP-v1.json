@@ -1,0 +1,11 @@
+{
+  "version": "r10-publication-refresh-ownership/1",
+  "assertions": [
+    "Receiving a replacement baseline does not release ownership of a still-pending refresh request",
+    "Further base mismatches do not create overlapping refresh requests",
+    "After settlement or rejection, a later mismatch can request recovery again",
+    "Unsubscribed listeners neither publish nor request recovery"
+  ],
+  "repetitions": 3,
+  "scope": "Subscription request lifecycle with deterministic deferred acknowledgements; not network timing qualification"
+}

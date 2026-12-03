@@ -1,0 +1,13 @@
+{
+  "revision": "r10-ui-source-patch/1",
+  "acceptanceId": "P62-02",
+  "scope": "Retained UI source text/state patches and subtree propagation; geometry/text shaping and host delivery remain unimplemented",
+  "cases": [
+    "One label text update visits one node and performs zero layout/control replacement; same value visits zero",
+    "Parent visibility propagates only its subtree, preserves independent branch and matches full rebuild",
+    "Patch persists across viewport resize, source replacement rebuilds lookup",
+    "Unknown IDs, panel text and text budget overflow reject without source or interaction changes"
+  ],
+  "budget": { "maxTextBytes": 65536, "maxNodes": 4096 },
+  "command": "python -X utf8 scripts/check-r10-ui-kernel.py"
+}

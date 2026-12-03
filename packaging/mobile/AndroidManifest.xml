@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.aigame.player.development" android:versionCode="1" android:versionName="0.1">
+  <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="36" />
+  <uses-feature android:name="android.hardware.vulkan.version" android:version="0x00401000" android:required="true" />
+  <application android:appCategory="game" android:label="AI Game Player" android:hasCode="true" android:debuggable="true" android:allowBackup="false" android:extractNativeLibs="false" android:theme="@android:style/Theme.Material.NoActionBar">
+    <activity android:name="com.aigame.player.GameActivity" android:exported="true" android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode" android:windowSoftInputMode="stateAlwaysHidden|adjustNothing">
+      <meta-data android:name="android.app.lib_name" android:value="aigame_mobile" />
+      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+    </activity>
+  </application>
+</manifest>

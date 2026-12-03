@@ -1,0 +1,15 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-native-definition-cache.ts",
+  "expectations": [
+    "512-object ordinary SDK project: repeated session definition preparation reuses immutable identity and performs zero JSON.parse calls on cache hit",
+    "Every dependency content and canonical target is rechecked; same-size source change with restored mtime invalidates",
+    "Manifest, registry and scene changes invalidate; invalid source and missing dependency never return a cached success",
+    "Public preparation results stay independently mutable; cached definition recursively immutable; session seed override never changes cached definition",
+    "Cache has at most four entries and 8MiB conservative charge; oversized definitions bypass retention; LRU eviction and failed verification release entries",
+    "Ordinary session advance/checkpoint/restore and host/render regressions preserve authoritative state"
+  ],
+  "scope": "Source definition reuse; dependency bytes still read and hashed. Not memory-growth qualification; retained cache must be included in lifecycle measurements."
+}

@@ -1,0 +1,28 @@
+{
+  "acceptanceId": "P59-04",
+  "fixtureRevision": "native-scene-resource-parity/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "fixture": {
+    "preset": "empty-2d",
+    "runtimeSdk": "native-sdk-v2",
+    "transactions": 6,
+    "operations": 14,
+    "mcpProcesses": 3,
+    "resource": "Fixed 1x1 PNG bytes with registered source-changed asset identity; not GPU import qualification"
+  },
+  "expectations": [
+    "Each phase executes production human commands, undoes every operation to the identical workspace fingerprint, previews actual MCP ChangeSet bytes without mutation, rejects unapproved application, approves and applies through actual MCP with byte-for-byte human parity",
+    "Scene startup selection updates project entry, native manifest scene, project settings and both Windows build entries together; selected startup scene cannot be trashed",
+    "Nested scene creation, name change, duplication and trash persist; history undo restores exact files; duplicate Scene identity differs from its source",
+    "Custom health schema and inspector editor are discoverable equally through human/MCP; maximum defaults to100, current75; unknown field mutation rejects without writes",
+    "Import settings mark the registered resource source-changed; reimport records exact bytes and SHA256 and ready status; identity and provenance remain intact",
+    "A missing resource reference is reported; repairing it to the existing PNG changes the reviewed scene bytes and clears the missing entry; dependencies include the referring scene",
+    "Startup trash, unknown component field, nonexistent resource replacement and unregistered reimport reject through both human command and actual MCP proposal without changing source fingerprint",
+    "First proposal survives an actual MCP process restart before approval; final descriptors, Scene and dependencies survive a third distinct MCP process; all clients close before result publication",
+    "Implementation, contracts and actual binary inputs are hashed before and after; changed or missing inputs reject PASS"
+  ],
+  "commands": ["node scripts/check-r10-native-scene-resource-parity.ts"],
+  "report": "artifacts/r10-native-scene-resource-parity-v1/run-*/result.json",
+  "qualification": "NOT_RUN",
+  "limitations": "Source authoring transaction coverage only. Does not replace full check:p17:authoring/check:p19:capabilities, validate installed recipes, native custom gameplay execution, decoder/GPU imports, Prefab identity compatibility, actual inspector UI or AI model journey."
+}

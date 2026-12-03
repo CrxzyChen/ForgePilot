@@ -1,0 +1,12 @@
+{
+  "identity": "r17-player-diagnostic-workbench/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "scope": "Complete actual App/Workbench/main/preload/registry diagnostic journey in an isolated private application. Add Run > Player diagnostics navigation that opens the existing runtime document without starting Studio runtime or the independent Player automatically.",
+  "journey": "Two immutable neutral projects copied to isolated working roots. Actual App opens project, user-facing Run menu opens diagnostics with no preview start, panel starts v2, reads and displays real decoder records, resource action activates the corresponding real document, return to diagnostics recovers the same host session, audio inventory/unavailable states, normal stop with actual final witness/exit0. Also leave a live diagnostic Player, close project via Workbench, observe that exact owned child exits and private scratch is retired, then reopen project and verify no prior session. No injected session status, custom App mock, or direct host command may substitute for these actions.",
+  "inspection": "Observe real production preload calls and current-project status through the public API where needed; use bounded CDP diagnostics for assertions and screenshots. Document screenshots/layout, source/Player/bundle identities, actual process retirement and file contents unchanged. Prefer current isolated build layout and existing development UI2 no-AI startup mode; do not modify or restart the installed client.",
+  "acceptance": ["Freeze missing navigation failure baseline against current full application before menu implementation", "Repeat same full-app actor for two projects, inspect original production DOM and actual file document, project close/reopen, stable ownership and no unintended runtime start", "Relevant type/lint/design/dependency checks; no source fixture writes, no swallowed close failures or fabricated snapshots"],
+  "limitations": "Programmatic CDP/DOM controls and screenshots are not physical input or hardware DPI qualification. No complete three-preset authoring journey, GPU/backend attribution, full file/field/Tick attribution, observer overhead, memory or performance acceptance. Second physical audio endpoint remains deferred. No installation/publication.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

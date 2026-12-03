@@ -1,0 +1,20 @@
+{
+  "version": "n08-display-ready-boundary/1",
+  "status": "FROZEN_BEFORE_CORRECTION",
+  "baseline": "artifacts\\engine-product\\N08\\host-services-verification-_cj1nptk\\service-ordinary-results.json",
+  "analysis": "artifacts\\engine-product\\N08\\host-services-verification-_cj1nptk\\display-boundary-analysis.json",
+  "failure": "Actual first pose run P95 133.5577ms >100ms; all120 samples and both held poses valid; do not resample or erase. Subsequent collection not run.",
+  "change": "Nonblocking ready-commit admission at the start of each native redraw, before snapshot selection; retain about_to_wait input/control/idle consumption. No Tick execution or waiting at redraw.",
+  "invariants": [
+    "Independent display timer and same simulation owner remain",
+    "Do not wait for pending preparation or execute a Tick in redraw",
+    "Retain all validation, reliable FIFO, audio lane, restore/cancel/failure gates",
+    "Prepared snapshot must be installed before choosing redraw contents",
+    "No relaxed input/pose/cadence threshold, no changed swapchain or low-latency direct-present setting"
+  ],
+  "required": [
+    "Targeted scheduling/queue/lifecycle tests",
+    "New source-bound ordinary Player/Studio frame, input, GPU image and lifecycle windows",
+    "Original failure remains explicit; no claim about physical vblank or photon timing"
+  ]
+}

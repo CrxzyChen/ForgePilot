@@ -1,0 +1,18 @@
+{
+  "revision": "r10-ui-session-owner/1",
+  "scope": "UI ownership and asynchronous Studio registry commands; no Workbench mounting or manifest admission yet",
+  "cases": [
+    "Opening replacement UI invalidates old token",
+    "Stale read/input/resize/close cannot affect new session",
+    "Stop cancels pending source load and awaits UI process closure",
+    "Concurrent opens retain only latest owner",
+    "Game runtime stop/restart invalidates owned UI",
+    "Failed scene preparation preserves UI; successful scene replacement invalidates old UI token",
+    "Studio registry opens, snapshots, inputs, resizes, scrolls and closes UI; malformed arguments reject without invalidating live UI",
+    "Real MCP tools/list and tools/call expose matching descriptors and exercise semantic keyboard activation, scroll, validation and stop",
+    "Renderer port and bridge components avoid workspace snapshots and stop dispatch after close",
+    "Bridge rejects stale project before dispatch and suppresses late result after replacement; actual Electron IPC qualification pending",
+    "Active session catalog is copied, opens by semantic ID, rejects changed source and refreshes on game restart"
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { phases, roadmapMeta } from '../lib/roadmap.ts';
+import { phases, roundHistory } from '../lib/historical-roadmap.ts';
 
 const decision = JSON.parse(
   readFileSync(
@@ -12,8 +12,8 @@ assert.equal(decision.decision, 'owner-accepted');
 assert.equal(decision.closed, true);
 assert.equal(decision.independentAcceptance.status, 'deferred');
 assert.equal(decision.independentAcceptance.result, 'NOT_RUN');
-assert.equal(roadmapMeta.ownerAccepted, true);
-assert.match(roadmapMeta.acceptanceSummary, /P33.*延期/);
+assert.equal(roundHistory.R5.ownerAccepted, true);
+assert.match(roundHistory.R5.acceptanceSummary, /P33.*延期/);
 const p33 = phases.find((p) => p.code === 'P33')!;
 assert.notEqual(p33.status, 'completed');
 assert(

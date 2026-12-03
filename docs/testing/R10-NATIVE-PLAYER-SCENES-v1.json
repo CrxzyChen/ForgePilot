@@ -1,0 +1,15 @@
+{
+  "version": "r10-native-player-scenes/1",
+  "scope": "P60-03 compiled native-player/4 scene dispatch, worker and window controller",
+  "limits": { "scenes": 256, "compiledBundleBytes": 67108864, "mailbox": 16 },
+  "requirements": [
+    "Explicit /4 includes a flat stable-ID catalog of /2 or /3 compiled bundles and source scene data; old bundles reject catalogs; nested catalogs rejected",
+    "Ordinary export includes target modules, scenes and resource closure; standalone execution does not read project source or run Node",
+    "Failed target admission keeps source session/tick/world intact and returns a consumable failure",
+    "Successful dispatch replaces session at Tick 0, cancels remaining old requests, caches terminal receipts and shares immutable catalog across replacements",
+    "Save/load after switch restores current target definition and retains catalog; catalog revision changes reject saved compatibility",
+    "Window controller cancels queued old inputs, changes action declarations, retains only compatible held values and preserves pause state"
+  ],
+  "notCovered": ["OS keyboard input", "GPU async resource cancellation", "crash recovery", "Studio/Player save interoperability", "performance qualification"],
+  "status": "NOT_RUN"
+}

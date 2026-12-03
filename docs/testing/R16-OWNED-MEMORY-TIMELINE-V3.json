@@ -1,0 +1,12 @@
+{
+  "identity": "r16-owned-memory-timeline/3",
+  "status": "FROZEN_BEFORE_CORRECTED_COLLECTION",
+  "parent": "docs/testing/R16-OWNED-MEMORY-TIMELINE-V2.json",
+  "failureBaseline": "artifacts/engine-functional/r16-cold-start-memory/matrix-4t37s5hu/result.json",
+  "reproduction": "artifacts/engine-functional/r16-cold-start-memory/snapshot-diagnostic-2gtjs9el/diagnostic.json",
+  "observed": "One of240 rapid-child snapshots reproduced a live python.exe row with RSS12754944 and lifetime peak12750848bytes, a4096byte inconsistency. The original strict V2 reader rejected the entire sample. Preserve that failure; the temporal cause of the kernel counter discrepancy is not proven.",
+  "change": "Separate current RSS/private-commit availability from the optional OS lifetime high-water consistency. Preserve every raw native counter unchanged. If lifetime peak is below current RSS, mark that owner's lifetime peak INCONSISTENT and report aggregate lifetime-high-water availability as unavailable for that owner. Never clamp peak up to current RSS, hide the sample or report the inconsistent lifetime peak as valid.",
+  "preserves": "Same native syscall,checked x64 offsets,byte units,PID/birth and ancestry logic,100ms cadence,current RSS/private commit sums,all query/layout/identity/coverage failures,zero-favorable-retry rules and1536MiB simultaneous sampled peak limit. The owned-tree peak is computed only from current RSS,never OS lifetime maxima.",
+  "qualification": "NOT_RUN",
+  "implementation": "Versioned readers/observer specialize exact SHA-bound V1/V2 source functions. Original files and their prior evidence remain unchanged. Controls must verify unchanged current counters,unavailable inconsistent lifetime peaks,and rejection of wrong identities or missing samples."
+}

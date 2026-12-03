@@ -1,0 +1,27 @@
+{
+  "identity": "n08-post-cutover-instance-analysis/1",
+  "status": "FROZEN_BEFORE_CURRENT_CAPTURE",
+  "createdAt": "2026-10-20T01:27:57.928441+00:00",
+  "origin2": "Inputreplacement, preceding trackedinstance must be canceled after cleanup done; firstuntrackedboundary explicit",
+  "phases": "Include canceled lifetimes and cancellation-to-replacement intervals; keep published frame fields and original10negativecontrols. Finalpause tick bounds every recordedtick.",
+  "baselineParity": {
+    "raw": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-fPbmO1\\capture-GYSSdx\\result.json",
+    "published": 703,
+    "canceled": 0,
+    "allOriginalFieldsEqual": true
+  },
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\analyze-presentation-instances.py",
+      "sha256": "35f61cc7eee5bccf4c13af826448d5d98e4ae22d5fefd973d4b637b5d83b82c6"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\analyze-post-cutover-instances.py",
+      "sha256": "b85bbd1b8f9c1fb6e1ea15a134a4f46fac9827f74b6ad599a03627ecd519dbb7"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-fPbmO1\\capture-GYSSdx\\result.json",
+      "sha256": "51c9de7b61b4f6b40fb258929ddf84c6ee87c2db4db00728d324d6846c2d5eb6"
+    }
+  ]
+}

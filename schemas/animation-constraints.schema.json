@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-game.local/schemas/animation-constraints.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "animationId", "constraints"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "id": {
+      "type": "string",
+      "pattern": "^constraint-set:[A-Za-z0-9_.:/-]+$",
+      "maxLength": 160
+    },
+    "animationId": {
+      "type": "string",
+      "pattern": "^animation:[A-Za-z0-9_.:/-]+$",
+      "maxLength": 160
+    },
+    "constraints": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "skeletonId",
+          "enabled",
+          "rootBoneId",
+          "jointBoneId",
+          "tipBoneId",
+          "target",
+          "pole",
+          "minBend",
+          "maxBend",
+          "weight"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^constraint:[A-Za-z0-9_.:/-]+$",
+            "maxLength": 160
+          },
+          "kind": { "const": "two-bone-ik" },
+          "skeletonId": {
+            "type": "string",
+            "pattern": "^skeleton:[A-Za-z0-9_.:/-]+$",
+            "maxLength": 160
+          },
+          "enabled": { "type": "boolean" },
+          "rootBoneId": { "$ref": "#/$defs/boneId" },
+          "jointBoneId": { "$ref": "#/$defs/boneId" },
+          "tipBoneId": { "$ref": "#/$defs/boneId" },
+          "target": { "$ref": "#/$defs/vector" },
+          "pole": { "$ref": "#/$defs/vector" },
+          "minBend": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3.141592653589793
+          },
+          "maxBend": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3.141592653589793
+          },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "boneId": {
+      "type": "string",
+      "pattern": "^bone:[A-Za-z0-9_.:/-]+$",
+      "maxLength": 160
+    },
+    "vector": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": -1000000000,
+        "maximum": 1000000000
+      }
+    }
+  }
+}

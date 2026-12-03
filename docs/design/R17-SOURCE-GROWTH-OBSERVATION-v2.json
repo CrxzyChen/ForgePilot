@@ -1,0 +1,14 @@
+{
+  "identity": "r17-source-growth-observer/2",
+  "status": "FROZEN_BEFORE_CORRECTED_ACTOR",
+  "parentContract": "docs/design/R17-CHANGESET-SOURCE-CONTRACT-v1.json",
+  "priorChecker": "scripts/engine/check-r17-source-snapshot.ts",
+  "priorReceipt": "artifacts/engine-functional/R17/P88-01-source-snapshot/run-nj9CDP/result.json",
+  "priorObservedActualReadBytes": 0,
+  "priorGrowthScope": "INSUFFICIENT_OBSERVER_IDENTITY_NOT_ACCEPTED",
+  "failure": "The openSync observer reassigned its target when the injected writeFileSync opened the same path for writing. The returned zero-read and closed flag did not prove reader bytes or reader closure. Preserve the raw prior PASS; do not adopt that growth measurement.",
+  "correction": "Versioned checker tracks the same path only when opened with flag r. It must observe positive actual read bytes and positive maximum read size, the original <=32 MiB+1 ceiling and <=64 KiB chunk bound, and closure of that same read descriptor. Perform real injected file growth and ordinary source capture; no faked read results.",
+  "preserved": "All other case identities, source fixtures, original budgets and existing assertions remain; only read-descriptor observer identity and stronger positive-read assertions change. Product source does not change for this observer correction.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

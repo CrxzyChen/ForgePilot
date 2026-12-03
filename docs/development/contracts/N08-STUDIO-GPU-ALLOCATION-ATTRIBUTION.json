@@ -1,0 +1,21 @@
+{
+  "identity": "studio-gpu-allocation-attribution/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "task": "N08-01",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-eCZJE7/candidate.json",
+  "failure": "artifacts/engine-product/N08/studio-startup-memory-matrix-qo6edyy8/result.json",
+  "baseline": "Window 1 passed; window 2 completed all original work and 6052 complete native samples but failed private-commit growth at DPI 1 and 2. GPU PID 20412/birth 134367364177775590 contributes 55.8359375 MiB endpoint and 54.19921875 MiB slope-window at DPI 2. Tree slope-window is 81.015625 MiB versus 30.72 MiB. Peak reserve passed. Window 3 was not run.",
+  "question": "Which currently exposed Chromium allocator owners account for the GPU-process growth and its DPI-dependent variation? Distinguish compositor tile resources, GPU shared-image aliases, swapchain backing, Skia and native allocator reservations; do not infer a leak from OS commit alone.",
+  "collection": "One current actual native-bootstrap ordinary Workbench diagnostic, preserving 39 original lifetimes, UI200/audio32, 120 changing composed captures per lifetime, all original assertions, static pixel pairs, fixed DPI transitions and retirement. Use the failed current matrix actor with reversible output/project path replacements and diagnostic calls only.",
+  "boundaries": [6, 7, 8, 18, 19, 20, 36, 37, 38],
+  "observation": "After each selected original close sample, start a separate memory-infra trace, request exactly one detailed deterministic:false dump, stop and seal that trace. Record request timing, renderer heap/DOM, exact app process role identities, and geometry. Each sealed file must contain exactly one allocator dump group; this avoids guessing requested GUID versus exporter-ID equivalence or joining unrelated clocks. Preserve every raw allocator node/edge and unknown or absent providers.",
+  "bounds": "At most 9 explicit dump requests and 9 independently sealed trace files, 32 MiB each, 1 MiB per IO read, 15-second command/trace completion timeout and the existing 1200-second workload watchdog. No CPU/heap profiler, forced GC, cache trim, extra warmup, process restart, GPU-budget flag, content reduction, numerical rerun or current-client replacement.",
+  "analysis": "Require Browser, Tab and GPU allocator providers for each complete bracket, verify persistent PID/birth identity from original native boundary observations, keep unavailable auxiliary providers explicit, and never sum overlapping aliases or allocator hierarchy levels. Compare the predeclared same-DPI groups and report every captured value, including decreases and allocation-capacity changes.",
+  "qualification": "DIAGNOSTIC_ONLY",
+  "limitations": [
+    "Trace collection changes timing and allocation; its counters cannot replace the failed uninstrumented matrix or qualify memory.",
+    "A dump and native close sample are adjacent observations, not an atomic decomposition of Windows private commit.",
+    "Historical compositor-pool experiments may supply specific parsing patterns, but their task status and measurements are not current acceptance.",
+    "Actual hearing and previously deferred device checks remain pending. No installation or publication."
+  ]
+}

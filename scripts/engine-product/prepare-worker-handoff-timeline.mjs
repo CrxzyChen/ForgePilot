@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+import {workerHandoffTimelinePatches} from './worker-handoff-timeline-patches.mjs';
+assert.equal(process.argv[7],'B');
+const contract=resolve('docs/development/contracts/N08-WORKER-HANDOFF-TIMELINE.json');
+for(const r of JSON.parse(readFileSync(contract,'utf8')).sources)assert.equal(hashFile(r.path),r.sha256);
+const source=resolve('scripts/engine-product/prepare-worker-ordinary-profile.mjs');let code=readFileSync(source,'utf8');
+assert.equal(code.split('const overlay=').length,2);code=code.replace('const overlay=','let overlay=');
+const patch=Object.entries(workerHandoffTimelinePatches).map(([file,edits])=>`if(resolve(file)===resolve(${JSON.stringify(file)})){code=code.replaceAll('\\r\\n','\\n');for(const [before,after]of ${JSON.stringify(edits)}){assert.equal(code.split(before).length,2,before);code=code.replace(before,()=>after);edits.push({path:resolve(file),before,after});}return code;}\n`).join('');
+const anchor='const bound=[import.meta.filename,contract,manifestPath,manifest.candidate];';assert.equal(code.split(anchor).length,2);
+code=code.replace(anchor,()=>`overlay=${JSON.stringify(patch)}+overlay;\nconst bound=[import.meta.filename,contract,manifestPath,manifest.candidate,${[import.meta.filename,contract,resolve('scripts/engine-product/worker-handoff-timeline-patches.mjs')].map(p=>JSON.stringify(p)).join(',')}];`);
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/worker-handoff-build-')),generated=join(out,'prepare.mjs');writeFileSync(generated,code);
+writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sha256:hashFile(source),contract,patches:workerHandoffTimelinePatches,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

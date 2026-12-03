@@ -1,0 +1,11 @@
+{
+  "version": "r10-physics-island-removal-count/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "fixture": "2D and 3D two contacting dynamic balls, internal checkpoint with occupied persistent-island pending removal count at u32::MAX, then remove one body and continue 32 ticks",
+  "expectations": [
+    "Removal count saturates rather than panics in debug or wraps to zero in release",
+    "All pending-removal increment and merge paths use saturating arithmetic; count is only a pending-work predicate, not an exact public statistic",
+    "Remaining body continues with identical state/events to the ordinary-count reference and checkpoints pass physical preflight"
+  ],
+  "boundary": "Test-only internal capture constructs the boundary; no public untrusted restore. Sleep clock/deadline wrap and invalidated solver epochs remain separate outstanding work. No performance qualification."
+}

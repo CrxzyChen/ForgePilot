@@ -1,0 +1,12 @@
+{
+  "revision": "r10-native-audio-concurrency/1",
+  "acceptanceId": "P62-01",
+  "presets": ["empty-2d", "empty-3d", "empty"],
+  "repetitions": 3,
+  "voices": 128,
+  "overflowVoices": 129,
+  "sequence": "All voices play at Tick 0, pause at Tick 4, resume at Tick 10; save after Tick 8 and continue through Tick 12; restore in a new native process and compare complete checkpoint and audio payload",
+  "expected": ["128 distinct bound voices and one shared clip/resource", "All voices paused at checkpoint 8 and playing at checkpoint 12", "Complete restored checkpoint and audio payload equal uninterrupted execution", "129 voices rejected by ordinary project compiler before opening a runtime"],
+  "command": "node scripts/check-r10-native-audio-concurrency.ts",
+  "scope": "Ordinary compiler, guest SDK, native process and audio projection; no device output, dynamic allocation or performance qualification"
+}

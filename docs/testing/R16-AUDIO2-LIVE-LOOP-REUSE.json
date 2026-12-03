@@ -1,0 +1,10 @@
+{
+  "identity": "r16-audio2-live-loop-reuse/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "parent": "docs/architecture/0027-framework-owned-runtime-performance.md",
+  "trigger": "Current renderer allocation sample attributes recurring allocations to native-audio-output audioPosition. Reconcile recomputes exact BigInt phase and timeline for already-live looping voices with identical owned immutable voice state.",
+  "target": "Reuse a matching live cursor for unchanged owned immutable loop+playing voice and same clip hash, preserving gain changes. No phase computation or new BigInt conversions for600hot updates of32unchanged looping voices. All cold/start/recovery/seek/nonloop paths keep exact current audioPosition arithmetic.",
+  "safety": "Mutable caller payloads still detach/revalidate. Changes to phase,loop,playing,sequence,clip or scene identity cannot use old cursor identity. Paused host retires cursors; resume starts each once at committed phase. Nonloop exact end and gain-only changes remain correct.",
+  "verification": "Freeze this target and collect actual failing baseline before product edit. Count synchronous calls to built-in BigInt only during the hot update loop; restore original function immediately. Also verify actual output-owner fake-device start/stop/gain records, authoritative phase values and source decode counts. Existing original audio2 output/catalog/device suites remain unchanged and must pass. Fake output checks are not endpoint or RSS qualification."
+}

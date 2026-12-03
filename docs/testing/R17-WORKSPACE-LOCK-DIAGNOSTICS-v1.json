@@ -1,0 +1,25 @@
+{
+  "identity": "r17-workspace-lock-failure-diagnostics/1",
+  "source": "studio/workspace/workspace-write-lock.ts",
+  "cases": [
+    "timeout",
+    "busy",
+    "service_error",
+    "release_failure"
+  ],
+  "method": "Actual caller and actual worker construction; controlled postMessage interception supplies shared protocol states without acquiring an OS pipe. This is deterministic fault-protocol coverage, not root-cause reproduction or mutual-exclusion proof.",
+  "required": [
+    "Preserve existing error codes and messages, 2000ms wait bounds and fail-closed behavior.",
+    "Error details identify phase, wait result, semantic observed state and whether worker was started by this call; no OS path, pointer or public storage handle.",
+    "No action on failed acquire; release requested in all controlled outcomes; release failure prevents subsequent actions.",
+    "Retain original P35 real Windows lock gate unchanged for OS exclusion/crash recovery."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "checker": "scripts/engine/check-r17-workspace-lock-diagnostics.mjs",
+  "frozenFailureBaseline": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-workbench-capture-cost-pair\\workspace-lock-faults-ajzdj3p6\\baseline.json",
+    "sha256": "cd7eaea600dabd99c9948b786bdc9a06be0baa437609a77e9d54ee3aa32e8866"
+  },
+  "scope": "Structured diagnosis only; no claim that the observed mixed Studio lock failure is fixed."
+}

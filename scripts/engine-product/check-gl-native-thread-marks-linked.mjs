@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {createGlNativeThreadMarks} from './gl-native-thread-marks.mjs';
+import {instrumentGlNativeCalls} from './instrument-gl-native-calls.mjs';
+import {transformSync} from 'esbuild';
+const marks=[],cleared=[],perf={mark:(name,data)=>marks.push({name,...data}),clearMarks:name=>cleared.push(name)};
+const scope=createGlNativeThreadMarks(perf,()=>42);assert.equal(scope.enter('test','activity'),undefined);scope.leave(undefined);scope.begin();
+const a=scope.enter('test','activity'),b=scope.enter('test','getError');assert.throws(()=>scope.leave(a),/STACK/);scope.leave(b);scope.leave(a);
+assert.throws(()=>scope.enter('test','unknown'),/SCOPE/);assert.throws(()=>scope.begin(),/BEGIN/);
+for(let i=2;i<4096;i++){const t=scope.enter('test','flush');scope.leave(t);}
+assert.equal(scope.enter('test','flush'),undefined);scope.leave(undefined);
+const r=scope.end();assert.deepEqual(r,{identity:'n08-gl-native-thread-marks/1',calls:4096,overflow:1,retired:true});
+assert.equal(marks.length,8192);assert.equal(cleared.length,8192);assert.equal(marks[0].detail.instance,42);
+assert.throws(()=>scope.end(),/END/);assert.throws(()=>scope.begin(),/BEGIN/);
+const source='export function run(gl){return gl.getError();}';
+const output=instrumentGlNativeCalls('skin-output-certificate.ts',source);assert.equal(output.edits.length,1);
+const code=transformSync(output.code,{loader:'ts',format:'esm'}).code;
+const api=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));let calls=0;
+const gl={value:17,getError(){calls++;return this.value;}};assert.equal(api.run(gl),17);assert.equal(calls,1);
+const sentinel=Error('original');gl.getError=function(){calls++;throw sentinel;};assert.throws(()=>api.run(gl),e=>e===sentinel);assert.equal(calls,2);
+assert.equal(instrumentGlNativeCalls('untouched.ts',source).code,source);
+console.log(JSON.stringify({status:'PASS',checks:['disabled-no-marks','nesting-and-stack','scope-admission','one-shot-lifetime','4096-bound-and-overflow','8192-marks-cleared','instance-id','call-count-this-return','same-error-propagation','unselected-source-unchanged']}));

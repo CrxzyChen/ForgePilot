@@ -1,0 +1,8 @@
+{
+  "type":"render:night-light",
+  "label":"Night light /1",
+  "fields":[
+    {"name":"version","type":"string","default":"native-night-light/1","constraints":{"enum":["native-night-light/1"]}},
+    {"name":"dayFactor","type":"number","default":0,"constraints":{"minimum":0,"maximum":1,"gpuFinite":true}}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "operations": [
+    {
+      "name": "ctx.updateNavigationRegions",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-navigation/3",
+      "requiredPhysicsDimension": "3d"
+    },
+    {
+      "name": "ctx.readNavigationRegions",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-navigation/3",
+      "requiredPhysicsDimension": "3d"
+    }
+  ]
+}

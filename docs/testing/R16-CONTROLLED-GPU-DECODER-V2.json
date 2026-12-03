@@ -1,0 +1,10 @@
+{
+  "identity": "r16-controlled-gpu-decoder/2",
+  "baseline": "artifacts/engine-functional/r16-controlled-gpu-decoder/run-i0gi6qjc/result.json",
+  "baselineFinding": "Unchanged300second offline reader stopped at64384of69953selected events,51863400raw bytes,301.6990343seconds. Audit remains1PASS/3FAIL,decodercompletefalse. Earlier assembly-schema failure0PASS/4FAIL and exact source snapshot remain run-t86_2j27. Neither failure is promoted.",
+  "change": "Separate exact decoder derivative changes only the single offline elapsed threshold300to420seconds. All queries,tasks,providers,rawXML,templates,hash guards and original full-count/schema/snapshot-link assertions stay identical. Separate supervisor480seconds;original decoder and version1 collector unchanged. Verify the exact derivative before dispatch.",
+  "cases": ["same-trace-retained-integrity-and-failures", "complete-selected-event-counts", "installed-payload-schema-and-context-maps", "owned-process-snapshot-and-metadata-links"],
+  "supervision": "Own Popen child only;exact fresh helper ARMED plus live PID/birth verification takes precedence. Partial files/stdout/stderr/command result remain. Normal completion never implies watcher interruption passed.",
+  "scope": "Same retained900MB controlled trace,all69953selected events and complete installed metadata. No new capture,probe workload,OS change,installation or publication.",
+  "limits": "Only offline conversion bound changes. Existing capture120/30/60second recorder bounds,host artifact90second acknowledgement,600completedframe and8msGPU budgets remain unchanged. Original hostFAIL and decoder-auditFAIL stay. Warm PID/birth links are not continuous role/lifetime or exactframe/GPUexecution evidence. Merged loss headers do not attest all underlying sessions. Formal R16 qualification NOT_RUN."
+}

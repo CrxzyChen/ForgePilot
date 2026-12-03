@@ -1,0 +1,29 @@
+{
+  "op": "open",
+  "input_actions": {},
+  "project_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "physics": {
+    "version": "native-physics/1",
+    "world": {
+      "dimension": "2d", "gravity": [0, -9.81], "capacity": 2,
+      "bodies": [
+        {"id":"fixture:body","transform":{"object":"fixture:body","component":"fixture:transform"},"motion":"dynamic","position":[0,2],"velocity":[0,0],"orientation":{"kind":"angle","radians":0},"shape":{"kind":"ball","radius":0.5},"density":1,"restitution":0,"friction":0.5,"sensor":false,"memberships":4294967295,"filter":4294967295},
+        {"id":"fixture:floor","transform":{"object":"fixture:floor","component":"fixture:transform"},"motion":"fixed","position":[0,0],"velocity":[0,0],"orientation":{"kind":"angle","radians":0},"shape":{"kind":"box","half_extents":[5,0.5]},"density":1,"restitution":0,"friction":0.5,"sensor":false,"memberships":4294967295,"filter":4294967295}
+      ]
+    }
+  },
+  "engine_write_policy": {"version":"native-engine-write-policy/1","components":[{"object":"fixture:body","component":"fixture:transform"},{"object":"fixture:floor","component":"fixture:transform"}]},
+  "object_states": {
+    "fixture:body":{"name":"Body","parent":null,"enabled":true,"visible":true,"order":0},
+    "fixture:floor":{"name":"Floor","parent":null,"enabled":true,"visible":true,"order":1}
+  },
+  "registry":{"schemaVersion":"2.0.0-alpha.1","components":[{"type":"core:transform2d","label":"Transform","fields":[{"name":"position","type":"vec2","default":{"x":0,"y":0}},{"name":"rotation","type":"number","default":0},{"name":"scale","type":"vec2","default":{"x":1,"y":1}}]}]},
+  "objects":["fixture:body","fixture:floor"],
+  "components":[
+    [{"object":"fixture:body","component":"fixture:transform"},{"component_type":"core:transform2d","value":{"position":{"x":0,"y":2},"rotation":0,"scale":{"x":1,"y":1}}}],
+    [{"object":"fixture:floor","component":"fixture:transform"},{"component_type":"core:transform2d","value":{"position":{"x":0,"y":0},"rotation":0,"scale":{"x":1,"y":1}}}]
+  ],
+  "modules":[{"id":"fixture:module","source":"scripts/main.ts","code":"exports.run={onFixedUpdate(ctx){let denied=false;try{ctx.writeField('fixture:body','fixture:transform','/position/y',100);}catch(e){if(e.code!=='SDK_ENGINE_WRITE_DENIED')throw e;denied=true;}if(!denied)throw Error('ownership bypass');ctx.setState(ctx.tick+1);}};"}],
+  "systems":[{"id":"fixture:run","module":"fixture:module","export":"run","writable":[{"object":"fixture:body","component":"fixture:transform"}],"object_namespace":"fixture"}],
+  "seed":7
+}

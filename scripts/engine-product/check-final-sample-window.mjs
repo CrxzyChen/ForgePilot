@@ -1,0 +1,23 @@
+/** Exact whole-picture comparison while retaining the scene's offscreen MSAA. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/check-draw-fence-idle-gpu.mjs');
+let code=readFileSync(source,'utf8');const edits=[];
+const replace=(before,after)=>{assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});};
+replace("const contract='docs/development/contracts/N08-DRAW-BACKPRESSURE.json'","const contract='docs/development/contracts/N08-FINAL-SAMPLE-REUSE.json'");
+replace("'draw-fence-idle-gpu','ACTUAL_5200MS_IDLE_THEN_NEW_WHOLE_FRAME_AND_DEVICE_RETIREMENT'","'final-sample-window','EXACT_RESOLVED_SCENE_PIXELS_WITH_SINGLE_SAMPLE_DEFAULT_BUFFER'");
+replace("drawBackpressureWaits:globalThis.__n08DrawWaits??0,", 'contextAttributes:canvas().getContext("webgl2").getContextAttributes(),defaultSamples:canvas().getContext("webgl2").getParameter(canvas().getContext("webgl2").SAMPLES),compositeSamples:globalThis.__n08CompositeSamples,drawBackpressureWaits:globalThis.__n08DrawWaits??0,');
+replace('(EngineViewport\\\\.tsx|webgl3d-renderer\\\\.ts)$','(EngineViewport\\\\.tsx|webgl3d-renderer\\\\.ts|linear-composite-target\\\\.ts)$');
+const hook="if(args.path.endsWith('linear-composite-target.ts')){const before='    const shaders: WebGLShader[] = [];';assert.equal(contents.split(before).length,2);contents=contents.replace(before,'    globalThis.__n08CompositeSamples=this.samples;'+before);}";
+replace("return{contents,loader:args.path.endsWith('.tsx')?'tsx':'ts'",hook+"return{contents,loader:args.path.endsWith('.tsx')?'tsx':'ts'");
+const checks="const contexts=r=>r.samples.map(s=>({attributes:s.contextAttributes,defaultSamples:s.defaultSamples,compositeSamples:s.compositeSamples}));for(const s of before.samples){assert.equal(s.contextAttributes.antialias,true);assert(s.defaultSamples>0&&s.compositeSamples>0);}for(const r of [game,scene])for(const [i,s]of r.samples.entries()){assert.equal(s.contextAttributes.antialias,false);assert.equal(s.defaultSamples,0);assert.equal(s.compositeSamples,before.samples[i].compositeSamples);assert.equal(s.contextAttributes.preserveDrawingBuffer,true);assert.equal(s.contextAttributes.desynchronized,false);}";
+replace(" assert(game.samples.at(-1).drawBackpressureWaits>0);",checks+" assert(game.samples.at(-1).drawBackpressureWaits>0);");
+replace('return{mainDrawWaits:',"return{contexts:{before:contexts(before),current:contexts(game),scene:contexts(scene)},mainDrawWaits:");
+replace('[import.meta.filename,source,contract,','[import.meta.filename,'+JSON.stringify(import.meta.filename)+',source,contract,');
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,prefix,_q,p)=>prefix+JSON.stringify(pathToFileURL(resolve(dirname(source),p)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/final-sample-window-adapter-')),generated=join(out,'check.mjs');writeFileSync(generated,code);
+writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),adapter:import.meta.filename,adapterSha256:hashFile(import.meta.filename),edits,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

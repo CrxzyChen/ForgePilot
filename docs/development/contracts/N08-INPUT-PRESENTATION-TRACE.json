@@ -1,0 +1,8 @@
+{
+  "identity": "n08-input-presentation-trace/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "scope": "Only enable already compiled bounded fence/draw scalar hooks for first20of120inputs. Record renderer performance.now around existing Workbench IPC and actual receipt Tick. Pair first successful drawTick greater than accepted inputTick on the same renderer clock. This is draw submission, not compositor/photon completion; independent actualPNG upperbounds remain required.",
+  "bounds": "Existing16384rows; reject any overflow; no GPU polling/new renderer callbacks. Same production path,600warmup120inputs100msbudget. Preserve all failures.",
+  "qualification": "NOT_RUN"
+}

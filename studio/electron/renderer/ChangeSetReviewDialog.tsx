@@ -1,6 +1,6 @@
+import type { StudioChangeSet } from '../../contracts/commands/changesets.ts';
 import { X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import type { StudioChangeSet } from '../../workspace/studio-change-set-service.ts';
 
 export function ChangeSetReviewDialog({
   change,

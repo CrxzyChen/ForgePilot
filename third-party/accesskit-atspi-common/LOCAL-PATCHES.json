@@ -1,0 +1,27 @@
+{
+  "version": "ca01-accesskit-read-only-patches/1",
+  "reason": "Align native setter availability/return values with declared read-only and action support; no writable application API added.",
+  "edits": [
+    {
+      "path": "src/node.rs",
+      "anchor": "    pub fn set_caret_offset(&self, offset: i32) -> Result<bool> {\n        self.resolve_for_text_with_context(|node, tree, context| {\n",
+      "addition": "            // CA01 set_caret_offset: unsupported operations return false, not success.\n            if !node.supports_action(Action::SetTextSelection, &filter) {\n                return Ok(false);\n            }\n",
+      "after": true,
+      "count": 1
+    },
+    {
+      "path": "src/node.rs",
+      "anchor": "            // Simply collapse the selection",
+      "addition": "            // CA01 remove_selection: unsupported operations return false, not success.\n            if !node.supports_action(Action::SetTextSelection, &filter) {\n                return Ok(false);\n            }\n",
+      "after": false,
+      "count": 1
+    },
+    {
+      "path": "src/node.rs",
+      "anchor": "            let range = text_range_from_offsets(&node, start_offset, end_offset)",
+      "addition": "            // CA01 set_selection: unsupported operations return false, not success.\n            if !node.supports_action(Action::SetTextSelection, &filter) {\n                return Ok(false);\n            }\n",
+      "after": false,
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "identity": "n08-certificate-bounded-square/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": {
+    "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-square-before-uv_x90w7\\skin-output-certificate.ts",
+    "sha256": "6f5fb7291d133abdcfd69184f3404f14f02564b97e854eb898f057cdcad1cb60"
+  },
+  "basis": [
+    "artifacts/engine-product/N08/worker-held-final-verification.json",
+    "docs/development/contracts/N08-CERTIFICATE-PARALLEL-REDUCTION.json"
+  ],
+  "mechanism": "Only replace nearUnit integer square products. For sum<=2^32+2^21 each q16 component<=floor(sqrt(2^32+2^21))=65551. Reject any larger component, then exact square high word is uint(v>=65536), low word v*v modulo2^32. Existing add64 and interval comparison unchanged. Keep orthogonality, finite/range checks, raster layout, readback, failure recovery and bounds exactly.",
+  "proof": {
+    "upper": 4297064448,
+    "largestComponent": 65551,
+    "lowArithmetic": "unsigned32 modulo2^32",
+    "highWord": "0 for0..65535,1 for65536..65551",
+    "boundCheck": "65551^2<=upper<65552^2; every square nonnegative"
+  },
+  "checks": [
+    "Independent exact integer CPU oracle and realGPU original/candidate nearUnit classification at component boundaries, interval boundaries,carry patterns and deterministic random vectors in0..131072.",
+    "Original whole certificate numeric/poison/readback/foreign-state/resource assertions; unchanged allocation/accounting; actual128parts49152vertices30alternating complete pipeline pairs.",
+    "Local median full pipeline improvement>=10percent andP95no regression before ordinary integration; then original lifecycle/full4200window and input gates. No favorable timing retries."
+  ],
+  "qualification": "NOT_RUN",
+  "ordinaryAdopted": false
+}

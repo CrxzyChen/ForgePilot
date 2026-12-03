@@ -1,0 +1,9 @@
+{
+  "revision": "r10-ui-surface/1",
+  "scope": "Isolated real Electron renderer using native UI process and production DOM consumer; not Workbench, Player or real OS DPI qualification",
+  "sizes": [[1280,720],[1920,1080]],
+  "cases": ["Native source produces panel, Chinese label and button geometry", "One-node text patch preserves unrelated DOM identity and reports one update", "Duplicate/unknown patch rejected before DOM mutation", "Text markup displayed literally, never interpreted as HTML", "Dispose releases consumer nodes"],
+  "maxNodes": 4096,
+  "maxPatchNodes": 256,
+  "maxTextBytes": 65536
+}

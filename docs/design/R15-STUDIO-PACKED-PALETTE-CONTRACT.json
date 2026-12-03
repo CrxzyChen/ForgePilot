@@ -1,0 +1,20 @@
+{
+  "identity": "r15-studio-packed-palette/1",
+  "parent": "r15-selected-studio-pose-palette/3",
+  "task": "P82-01",
+  "frozen": true,
+  "remainingDecisions": [],
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "before": "artifacts/engine-functional/R15/studio-frame-after/run-e41j3Y/result.json",
+  "diagnostic": "artifacts/engine-functional/R15/studio-phase-diagnostic/run-5COfSt/result.json",
+  "scope": "Private selected1.9 single renderer invocation. Public playbackPalette continues detached f64 matrices; existing sampler/pose/time logic and original tests remain. New internal packed playback uses the same private resolved palette and semantic ordered bone IDs, not actor/clip/game heuristics.",
+  "validation": "Admitted immutable source, actual current clock/source/clip and pose/time checks precede each request. Ordered bone IDs must resolve to16-component original matrices; compare incoming ID values before packing hit. Pack through identical Float32 conversion. Return copied bytes, never mutable private matrices or packed storage. Original pool validates each actual incoming Float32 size/finite/affine before lookup and every actual GPU output remains validated; packing alone does not declare valid GPU output.",
+  "ownership": "Canonical private palette Map identity is frame-owned and not returned; selected playbackPalette always returns detached matrices. Packed rows key exact private palette plus copied ordered bone ID values. 256 packed rows/4MiB combined estimated metadata+packed bytes; pressure/disabled uses original pack without retention. Cache and counters discarded per invocation, no cross-frame resource history; original pose cache retains its own8MiB/256 time/256 pose bounds.",
+  "cases": [
+    "Original playback16bone/independent clocks/idle/nonidle/signedzero/invalid source and time/pressure/disabled assertions intact; exact original Float32 bytes for full128 parts",
+    "Detached public matrices and returned packed bytes, mutated/reordered bone IDs and different palettes, missing mapping/shape negative; no merging authoritative clocks",
+    "Actual bounded packed rows/byte pressure and disabled/new-frame path; ordinary two-host/cadence and GPU input/output validation preserved",
+    "Current source subcost/count diagnostic and original120warm600x3 retain16.7ms and all historical failures; no parent qualification from reduced packing"
+  ],
+  "acceptance": "Partial private preparation only; parent P82/R15 unaccepted"
+}

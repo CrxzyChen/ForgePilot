@@ -1,0 +1,13 @@
+"""Freeze the private structured-clone graph traversal trial."""
+import hashlib,json,pathlib,tempfile
+root=pathlib.Path.cwd();base=root/'artifacts/engine-product/N08'
+contract=root/'docs/development/contracts/N08-PRIVATE-OWN-TRAVERSAL.json';assert not contract.exists()
+source=root/'studio/workspace/native-runtime-publication.ts';out=pathlib.Path(tempfile.mkdtemp(prefix='private-own-traversal-before-',dir=base));snapshot=out/source.name;snapshot.write_bytes(source.read_bytes())
+spec=dict(identity='n08-private-own-traversal/1',status='FROZEN_BEFORE_TRIAL',sources=[dict(path=str(source),snapshot=str(snapshot),sha256=hashlib.sha256(snapshot.read_bytes()).hexdigest())],
+ baseline='artifacts/engine-product/N08/primitive-stable-progress-yzzphy_f/result.json',
+ evidence='artifacts/engine-product/N08/input-capture-page-prepared-7FiAAP/capture-axM3cI/renderer-cpu-analysis.json',
+ change='Only message-port-transfer/1 private consume replaces Object.values child materialization with own-enumerable for-in traversal. No explicit values array per visited node. Object.hasOwn excludes inherited keys. Retain exact own string-key order, sparse/named arrays, symbols/nonenumerable exclusion, cycle/prototype rejection, freeze-before-proof and successful-child recovery.',
+ boundary='Private transport has already structured-cloned DTOs; accessors, proxies and symbols are not producer identities across that boundary. Do not broaden admission or use this path for generic bridge callbacks. Generic copier retains eager ordered accessor capture and descriptor semantics unchanged. No new ownership shortcuts, caches, storage or limits. Invalid graph/freeze-failure tests still required.',
+ invariants=['No skipped graph validation, freeze or proof registration. Only completed children/root get private proof.','No new dependency, SDK/protocol, scheduling, rendering or composition change.','Original100msinput budget,120input/600warmup/1198objects/32actors,allreadback/GLchecks/2prechecks unchanged.'],
+ validation=['Differential137snapshots from136actualWorker ticks including controllertransition; complete runtime/render/audio equality.','Existing sparse/named/shared/inherited/cycle/prototype/freeze-failure/generic-copy assertions, bothcurrentbaseline modules retain cross-owner proof.','Count explicit Object.values calls and freeze/WeakSet registrations; alternating freshactualgraph CPU timings exclude clone, not input qualification.','Original message-port field/publication lifecycle checks, targetedtypes/lint and ordinary adjacent input before adoption.'])
+contract.write_bytes((json.dumps(spec,ensure_ascii=False,indent=2)+'\n').encode());print(contract)

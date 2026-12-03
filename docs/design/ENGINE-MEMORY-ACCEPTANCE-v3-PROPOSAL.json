@@ -1,0 +1,91 @@
+{
+  "identity": "engine-memory-acceptance-proposal/3",
+  "date": "2026-10-17",
+  "status": "PROPOSED_NOT_ACTIVE",
+  "request": "重新审视内存验收方法是否合理，提出有依据、能实际执行的修订方案，不要继续靠重复审计停在33/48。",
+  "recommendation": "Replace the prior requirement for an independently proven platform retention/slope allowance with a declared, finite-workload product memory envelope. Keep hard lifetime/resource limits. Evaluate private-commit drift against an explicit capacity-risk budget; keep RSS drift diagnostic. Qualification is for the measured workload and duration, not proof of leak freedom for all future execution.",
+  "assessment": {
+    "soundExistingRules": ["Exact PID/birth ownership and coherent simultaneous sums", "Resource retirement, queue/cache capacity and failure isolation", "Separate RSS, private commit, heap use/capacity and GPU metrics", "Fixed workloads, repetitions, all failed samples and immutable historical evidence", "Do not derive an allowance by fitting failed qualification data"],
+    "methodDefects": [
+      "A theoretical independent bound on all V8/browser/decoder/platform retention is not supplied by the platform contract and is not necessary to test a finite product capacity requirement. Treating it as a mandatory precursor leaves no executable decision rule.",
+      "A positive RSS slope is not a leak diagnosis; conversely a below-cap peak alone cannot establish long-term stability.",
+      "Repeated reference matrices and ownership audits cannot manufacture an absent acceptance threshold. Further unchanged audit output is not development progress.",
+      "The prior agent conclusion that no meaningful software work remained was too broad: capacity-risk policy was unresolved, not demonstrably impossible to formulate. This proposal makes the policy decision explicit."
+    ]
+  },
+  "basis": {
+    "platformFacts": [
+      {"source": "https://learn.microsoft.com/en-us/windows/win32/memory/working-set", "supports": "Working set is currently resident pageable memory; shared pages and OS trimming affect it. It is not an owned-live-object counter."},
+      {"source": "https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-process_memory_counters_ex", "supports": "WorkingSetSize and PrivateUsage measure different things. PrivateUsage is private committed memory; neither is a direct leak verdict."},
+      {"source": "https://v8.dev/blog/trash-talk", "supports": "Sweeping returns dead-object regions to free lists for reuse; collection schedules and compaction are runtime choices. Live-object retirement does not imply immediate proportional process-memory reduction."},
+      {"source": "https://nodejs.org/api/process.html#processmemoryusage", "supports": "heap/external/arrayBuffers and RSS have distinct scopes; arrayBuffers is included in external. The glibc fragmentation example is Linux-specific and is not evidence for the current Windows cause."}
+    ],
+    "localEvidence": {
+      "referenceRecord": "artifacts/engine-functional/r16-timeline-writer/reviewed-sq7xdn1s/record.json",
+      "matrix": "artifacts/engine-functional/r16-bounded-calibration-observer/prepared-v4-rcgbq4k6/result.json",
+      "integrityAudit": "artifacts/engine-functional/r16-bounded-calibration-observer/prepared-v4-rcgbq4k6/review-c0x7efz4/result.json",
+      "lifecycleReview": "artifacts/engine-functional/r16-lifecycle-trend/review-c446aaud/result.json",
+      "capacityRecord": "artifacts/engine-functional/r16-encoded-buffer-bound/verified/record.json",
+      "interpretation": "Six reference parents,234cycles,34600continuous samples and no missing slots already exist. Activity RSS peaks are approximately1021/1056/1059MiB under1536MiB; positive private-commit growth remains. The52428802-byte logical buffer bound covers only named owners, not total process allocation. Existing data informs feasibility and likely failure locations, not fitted limits or retrospective PASS."
+    },
+    "productRiskChoice": {
+      "scope": "Explicit recommended engineering policy, not a platform guarantee, empirical noise estimate, confidence interval or currently approved budget.",
+      "reserveFraction": 0.2,
+      "reserveWindows": 10,
+      "growthFraction": 0.02,
+      "rationale": "Retain20% of each admitted memory envelope as capacity reserve. Allocate at most one tenth of that reserve to positive private-commit drift per declared test window:20%/10=2%. For60-minute windows this is ten window-equivalents of arithmetic headroom at the same drift, NOT a ten-hour qualification or prediction guarantee. For30-reopen windows it is ten30-reopen-equivalents, not a time conversion. These choices are deliberately independent of the observed failed slopes; all three current active references fail the proposed anti-cancellation guard.",
+      "decisionNeededBeforeActivation": "Adopt or replace these explicit reserve and drift-risk choices once, before future qualification. Do not claim external sources prescribe20%,10windows or2%, and do not tune them after a qualification failure."
+    }
+  },
+  "memoryEnvelopesMiB": [
+    {"scope": "runtime", "existingRssHardCap": 512, "proposedPrivateCommitHardCap": 512, "qualificationPeakCeiling": 409.6, "privateDriftBudgetPerWindow": 10.24},
+    {"scope": "Player", "existingRssHardCap": 1024, "proposedPrivateCommitHardCap": 1024, "qualificationPeakCeiling": 819.2, "privateDriftBudgetPerWindow": 20.48},
+    {"scope": "Studio owned viewport process tree", "existingRssHardCap": 1536, "proposedPrivateCommitHardCap": 1536, "qualificationPeakCeiling": 1228.8, "privateDriftBudgetPerWindow": 30.72},
+    {"scope": "R17 control process only", "existingRssHardCap": 1024, "proposedPrivateCommitHardCap": 1024, "qualificationPeakCeiling": 819.2, "privateDriftBudgetPerWindow": 20.48}
+  ],
+  "envelopeNotes": [
+    "The private-commit cap is a NEW explicit product budget; its numerical equality to the existing RSS cap does not mean the metrics are equivalent. It constrains commit pressure in addition to resident footprint.",
+    "Existing process scopes remain exact. R17control1024MiB is not silently expanded to its whole tree. Applicable runtime/Player child scopes keep their own limits; any extra worker scope must have an explicit budget before whole-chain admission.",
+    "Original RSS hard caps remain unchanged. Passing below the hard cap but above the80% qualification ceiling yields insufficient margin, not PASS. This proposal adds reserve rather than raising an existing cap."
+  ],
+  "hardRequirements": [
+    "All original work, input/order, close deadline, audio/font/canvas/native-child retirement and failure assertions pass; known retained retired owners fail even when numerically tiny.",
+    "Caches, active/retired pending operations and queues remain within declared owner limits; logical reservations reconcile to actual tracked backing storage where measurable. Missing material owner/child coverage is INCOMPLETE, never implicitly zero.",
+    "RSS and private commit stay inside their admitted peak envelopes with the declared reserve. No summation of different-time individual peaks.",
+    "Complete source/binary/runtime/fixture/observer/hardware identity;100ms existing finite native sampling with explicit missed-transient limitation, valid writer sealing and no original coverage failures.",
+    "Exact persistent PID/birth cohorts; missing/replaced persistent owners reject. Existing narrow verified finite-helper lifecycle proof may classify absent helper samples, but retains all helper bytes in tree samples and peaks.",
+    "No forced GC, cache trim, extra idle, adaptive warmup, process restart, omitted work or favorable rerun inside qualification. Diagnostic GC/snapshots remain separate and cannot substitute their resulting counters."
+  ],
+  "privateCommitDriftRule": {
+    "r16CycleWindow": "Keep original9warm+30measured cycles,3independent parents, all3finalDPIs. For each DPI use all ten after-close privateBytes observations. D=last-three median minus first-three median; S=Theil-Sen slope per original global reopen index multiplied by30. Require max(0,D,S)<=G for the tree, plus the no-cancellation guard below. Warmup remains fixed; no post-hoc plateau search.",
+    "noCancellation": "For each same-DPI persistent cohort compute Dp and Sp identically. Require sum(max(0,Dp))<=G AND sum(max(0,Sp))<=G. These are deliberately conservative growth-risk indices; they are not simultaneous physical peaks or a decomposition of the aggregate median. No shrinkage in one owner offsets another owner's growth. Finite helpers have no invented trend and remain included in aggregate/peak/resource checks.",
+    "sixtyMinuteWindow": "Keep originalR18duration and prescribed recovery/resource/device events. After the already frozen warmup, retain the full60minutes at original cadence. For each predeclared comparable workload/DPI/phase, form fixed one-minute private-commit medians, not chosen minima. Evaluate D between first/last three comparable bins and Theil-Sen slope against real minute timestamps times60, with the same tree and owner positive-sum guards. Each required stratum needs at least six non-overlapping comparable bins spanning at least30minutes; otherwise that comparison is INCOMPLETE and requires an explicitly frozen stratum schedule, not phase mixing or a claim of zero growth. All transient peaks remain under the whole-window cap.",
+    "rss": "Preserve original16/32/64MiB alerts and all RSS slopes/deltas. RSS-only growth does not fail the private-drift guard; RSS peak/reserve and resource failures remain blocking. Report such growth alongside commit/heap/owner observations without claiming a leak or a proven allocator cause.",
+    "statistics": "Deterministic engineering guard, not a statistical confidence statement. Do not treat adjacent native samples or ten per-DPI boundaries as independent experiments; do not pool repetitions or subtract idle slopes. Every required independent run must pass."
+  },
+  "results": {
+    "FAIL_RESOURCE_LIFETIME": "Actual resource/queue/ownership/close assertion failed; fix its named code path.",
+    "FAIL_PEAK_BUDGET": "An original RSS hard cap or explicit private-commit hard cap was exceeded.",
+    "FAIL_CAPACITY_MARGIN": "Peak is below its hard cap but exceeds the80% qualification ceiling.",
+    "FAIL_PRIVATE_COMMIT_DRIFT": "Private-commit growth risk exceedsG. This is a capacity qualification failure, not an automatic leak diagnosis. Investigate the addressed owner using already collected allocation/retention evidence; repair a proved cause or explicitly narrow the product's supported profile in a separately reviewed policy. Do not inflateG to fit.",
+    "INCOMPLETE_EVIDENCE": "Name the missing identity, owner, metric, phase or original assertion and the single action required to supply it. No undirected repeat audit.",
+    "PASS_MEMORY_PROFILE": "Only when all applicable resource,peak,reserve,private-drift,coverage and repetition checks pass. Declare exact measured workload/duration. No promise of indefinite bounded memory, no physical-input/GPU-frame acceptance, no historical FAIL rewrite and no automatic round completion."
+  },
+  "boundedExecutionPlan": [
+    {"step": 1, "deliverable": "Review this explicit policy and offline sensitivity report", "newWorkloadRuns": 0, "exit": "Named reserve/private-commit/growth choices and scope approved for a new version; current v2 remains authoritative until then."},
+    {"step": 2, "deliverable": "Implement one versioned memory-profile evaluator and original-case adapter", "newWorkloadRuns": 0, "controls": ["Flat cohort passes only its numeric subcheck", "Real persistent growth fails", "One owner growing while another shrinks fails", "RSS-only movement stays alert while hard peak still fails", "Transient helper bytes remain included", "Missing/replaced owner/phase/sample fails coverage", "Tiny real retired-owner leak fails even belowG", "Boundary equality,invalid numbers,source drift and unchanged original failures"], "exit": "Deterministic PASS/FAIL/INCOMPLETE decisions and exact original-case mapping; do not require full product performance to accept the method implementation."},
+    {"step": 3, "deliverable": "Use existing failing reference owners to choose one repair target", "newWorkloadRuns": 0, "exit": "Review existing precise heap, allocator and owner evidence first. Only a specified missing retaining path/counter warrants one bounded diagnostic; its question and code decision must be written before launch. Repeated same audit is not allowed. No new six-parent calibration matrix."},
+    {"step": 4, "deliverable": "Apply and verify the demonstrated repair, then qualify", "newWorkloadRuns": "At most one planned three-parent R16qualification matrix for an unchanged candidate; rerun only after a concrete repair or confirmed invalid observation. Reuse matching R18six-cell duration evidence only if raw counters,strata,source/binary and observer scope meet this version; otherwise run only the cells with a named missing obligation, not the whole matrix by default.", "exit": "A failed guard is a concrete product/measurement result, not a reason to invent another audit method. Scope-relevant changes determine retests."},
+    {"step": 5, "deliverable": "Close eligible original case dimensions", "newWorkloadRuns": 0, "exit": "P90-02-C4 method freeze may close after an implemented validated method and its other original method obligations pass; it does not wait for subsequent performance success. P86-02-C2/P89-02-C2/P91-01-C3/P91-02-C3 gain only their proved memory dimension. R16devices,whole-frame,input andR16→R17→R18dependencies remain. No promise of an immediate task-count increase."}
+  ],
+  "activation": {
+    "activePolicyChanged": false,
+    "requiresVersionedAdoption": true,
+    "historyPreserved": true,
+    "formalProgress": "33/48",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "deferred": ["Administrator GPU recording", "Second physical audio endpoint"],
+    "notRequiredForMethodWork": ["Administrator rights", "GPU trace", "New display hardware", "Repeated unchanged reference captures"]
+  }
+}

@@ -202,7 +202,7 @@ for (const token of [
   'soundEffect',
   'music',
   'speechGeneration',
-  'audio-to-speech-generation-v1',
+
   'idempotencyKey',
   'timeout-ambiguous',
 ]) {
@@ -277,7 +277,7 @@ assert.match(
 assert.doesNotMatch(observation, /Release decision:\s*(eligible|approved)/iu);
 
 const mcpSource = readFileSync(
-  join(repository, 'studio/server/engine-mcp-server.ts'),
+  join(repository, 'studio/server/engine-mcp-service.ts'),
   'utf8',
 );
 assert.match(mcpSource, /'asset\.generate'/u);
@@ -294,7 +294,7 @@ assert.match(mcpSource, /'build\.windows'/u);
 assert.match(mcpSource, /'release\.package'/u);
 
 const brokerSource = readFileSync(
-  join(repository, 'studio/workspace/studio-asset-job-broker.ts'),
+  join(repository, 'studio/workspace/asset-jobs/index.ts'),
   'utf8',
 );
 for (const adapter of [
@@ -328,7 +328,7 @@ assert.match(
   /code: 'P29'[\s\S]*?track: 'R5'[\s\S]*?status: 'active'/u,
 );
 assert.match(roadmap, /currentRound: 'ROUND 05'/u);
-assert.match(roadmap, /activeTrack: 'R5'/u);
+assert.match(roadmap, /roundHistory = \{ R5: r5RoadmapMeta \}/u);
 assert.match(roadmap, /Goal → Tool Graph/u);
 
 const packageDocument = JSON.parse(

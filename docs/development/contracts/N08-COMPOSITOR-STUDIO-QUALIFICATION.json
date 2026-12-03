@@ -1,0 +1,18 @@
+{
+  "identity": "compositor-studio-qualification/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-sdPmFi/candidate.json",
+  "integration": "artifacts/engine-product/N08/compositor-integration-jqao7ni5/result.json",
+  "sourceCorrection": "docs/development/contracts/N08-STUDIO-COMPOSITOR-CAPACITY.json",
+  "priorFailure": "artifacts/engine-product/N08/studio-startup-memory-matrix-qo6edyy8/result.json",
+  "reason": "The ordinary Studio main now applies the measured 128 MiB compositor resource capacity before app readiness. Actual native bootstrap, complete editor review/apply/inverse, original observer parity and delayed asynchronous writes have passed on this candidate. This is a changed-source collection; prior GPU growth failure remains preserved.",
+  "limits": "Original three-window matrix, first-failure stop, 39 lifetimes per window with nine warmup and thirty measured cycles, original DPI, work, audio, pixels and forty assertions. Complete native-root 100ms sampling. Existing 1228.8 MiB peak and 30.72 MiB drift envelopes unchanged.",
+  "observer": "Original parity-checked bounded asynchronous observer. No CPU/heap/transport/native-memory tracing, forced GC, extra warmup, altered audio/debt deadlines, fourth attempt or pooling of favorable windows.",
+  "controlScope": "Reuse the existing native MCP numeric evidence only through the integration receipt's verified unchanged executable/runtime/fixture scope. No new control capture claimed. Studio main changes are excluded from that reuse and require this new matrix.",
+  "limitations": [
+    "The internal resource capacity does not bound whole GPU private commit and has not yet passed the adopted numeric envelope.",
+    "Previous scheduling overload was not reproduced in diagnostics and remains an observed failure, not a proven scheduler fix.",
+    "CPU/frame/input and long-run qualification remain separate; owner-deferred listening and devices are unchanged."
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,26 @@
+{
+  "acceptanceId": "P61-01",
+  "revision": "native-physics-motion/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-physics-source.ts",
+  "contract": {
+    "operation": "ctx.commandPhysics",
+    "selection": "A selected resident physical world; native-scene-physics/1 on manifest /6 or /7",
+    "request": "Strict {dimension: 2d|3d, commands: [{kind: velocity|impulse, body: semanticID, value: dimension-sized vector}]}",
+    "authority": "Every target body's bound transform key must be in the current system's writable set. Generic transform writes remain engine-owned and denied.",
+    "budget": "1..256 commands per call and at most 256 accepted commands across all callbacks in one Tick; finite input coordinates in [-1000,1000] checked before f32 conversion",
+    "requestConversionBudget": "Existing direct-binding limits also apply independently: 65536 charged bytes, 4096 nodes, depth 32. A 256-command request can exceed the byte budget; 8 calls of 32 commands exercise the full Tick queue without relaxing conversion limits.",
+    "visibility": "Commands retain callback order and array order; validate and append atomically. Solver/query/transform remain at the last committed snapshot during callbacks. Apply after all guest callbacks succeed, before the fixed solver step.",
+    "failure": "Caught invalid calls append nothing. Failed guest Tick discards all accepted commands before any solver mutation. Solver-phase failures retain existing session quarantine semantics; no claim of solver rollback.",
+    "cost": "For C new commands, O(C log(B+C)) admission, O(C log B) permission binding lookup and O(C) bounded queue append. No scanning earlier queued commands, solver checkpoint or full-world copy. Apply revalidates total Q <= 256 once.",
+    "scope": "Callback-scoped callable; expired call fails before request getters. No commands on projects without physics. Velocity supports dynamic/kinematic; impulse dynamic only; fixed rejects. No pose, spawn/remove, dynamics or character commands in this revision."
+  },
+  "assertions": [
+    "2D and 3D velocity changes advance position by velocity/60 within 0.00002 in an unconstrained zero-gravity fixture; zero impulse leaves velocity unchanged.",
+    "Two systems share one ordered queue; later velocity overrides earlier velocity without exposing uncommitted solver changes to queries.",
+    "Unknown ID, wrong dimension, fixed body, missing permission, nonfinite/boundary overflow, unknown fields and global queue overflow reject atomically.",
+    "Uncaught error after queueing produces zero solver steps and applied commands; pending commands are discarded. No new checkpoint captures or module recompilation.",
+    "Callback expiry and ordinary project/independent Player consumption must be tested before declaring the guest motion SDK delivery complete."
+  ]
+}

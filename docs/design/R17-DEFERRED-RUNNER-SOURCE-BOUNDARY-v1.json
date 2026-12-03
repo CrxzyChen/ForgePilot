@@ -1,0 +1,13 @@
+{
+  "identity": "r17-deferred-runner-source-boundary/1",
+  "status": "FROZEN_BEFORE_BOUNDARY_BASELINE_AND_REPAIR",
+  "parent": "docs/design/R17-DEFERRED-COMMAND-RUNNERS-v1.json",
+  "scope": "Repair the newly introduced first-import boundary without widening original source conflict scope or changing public command contracts.",
+  "baseline": "Fresh actual source registry process; native Node load hook returns the original loader result while recording one owned external edit at the first matching executor load. Replay script and test definition edits remain valid. Both commands must reject with their original source-changed code, preserve external bytes and persist no successful report. Preserve failing intermediate results before repair.",
+  "implementation": "Extract existing synchronous bounded reading, parsing and preparation into small admission modules. Retain exact parsers, budgets and error messages; original service exports remain compatible. Registry prepares invocation-owned data before await import, rechecks cancellation and exact original source scope after import, then passes that prepared data to the trusted internal executor. Replay guards its recipe bytes and original compiled project revision; project test guards its definition bytes only. No whole-workspace revision guard or additional unrelated source gate.",
+  "ownership": "Prepared bytes, definitions and frames belong to one request, are bounded by unchanged original limits and are not cached. No retained worlds, solver checkpoints or shared results. Original direct service calls still prepare synchronously before their first execution await. Registry busy ownership and finally reset remain unchanged.",
+  "verification": "Repeat fresh-load conflicts, actual successful first use, request cancellation, registry disposal, mutual busy rejection and failure recovery. Preserve original replay/input-log assertions. Verify ordinary source and private esbuild delivery and unchanged original authoring workload/1000ms P95.",
+  "limits": "Synchronous admission remains on explicit test/replay commands; zero unused executor loads is not startup, RSS or round qualification.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

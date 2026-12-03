@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WindowsPerformanceRecorder Version="1.0">
+  <Profiles>
+    <EventCollector Id="R16GpuCollector" Name="R16 GPU allocation collector">
+      <BufferSize Value="128" />
+      <Buffers Value="128" />
+      <MaximumFileSize Value="2048" FileMode="Sequential" />
+    </EventCollector>
+    <EventProvider Id="R16Dxg" Name="802ec45a-1e99-4b83-9920-87c98277ba9d" NonPagedMemory="true" Level="5" Strict="true">
+      <Keywords><Keyword Value="0x45" /></Keywords>
+      <CaptureStateOnStart Timeout="30"><Keyword Value="0x45" /></CaptureStateOnStart>
+      <CaptureStateOnSave Timeout="30"><Keyword Value="0x45" /></CaptureStateOnSave>
+      <EventFilters FilterIn="true">
+        <EventId Value="33" /><EventId Value="34" /><EventId Value="35" />
+        <EventId Value="36" /><EventId Value="37" /><EventId Value="38" />
+        <EventId Value="110" /><EventId Value="288" /><EventId Value="289" />
+        <EventId Value="367" /><EventId Value="371" />
+      </EventFilters>
+    </EventProvider>
+    <Profile Id="R16GpuAllocation.Verbose.File" Name="R16GpuAllocation" Description="Bounded lifecycle GPU allocation diagnostic" LoggingMode="File" DetailLevel="Verbose">
+      <Collectors><EventCollectorId Value="R16GpuCollector"><EventProviders><EventProviderId Value="R16Dxg" /></EventProviders></EventCollectorId></Collectors>
+    </Profile>
+  </Profiles>
+</WindowsPerformanceRecorder>

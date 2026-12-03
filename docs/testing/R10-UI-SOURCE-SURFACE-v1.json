@@ -1,0 +1,15 @@
+{
+  "revision": "r10-ui-source-surface/1",
+  "fixture": "tests/fixtures/r10-ui-source/menu.ui.json",
+  "scope": "Source file to production async loader/host, native process, production DOM and input adapter in isolated Electron",
+  "extends": ["R10-UI-SURFACE-v1.json", "R10-UI-DOM-INPUT-v1.json"],
+  "cases": [
+    "Both window sizes use openSource with an independently hash-verified file receipt",
+    "Existing geometry, clipping, text, incremental update and input assertions all run",
+    "Captured initial source text and final pixels remain available for inspection",
+    "Each native process closes and the source file remains unchanged"
+  ],
+  "workbenchIntegration": false,
+  "playerIntegration": false,
+  "qualification": "NOT_RUN"
+}

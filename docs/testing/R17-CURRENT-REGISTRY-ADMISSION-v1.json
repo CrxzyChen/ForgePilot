@@ -1,0 +1,18 @@
+{
+  "identity": "r17-current-registry-admission/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "originalCases": ["P88-01-C2", "P88-01-C3", "P88-02-C3", "P89-01-C3", "P89-01-C4", "P89-02-C1"],
+  "nativeBuild": "artifacts/engine-functional/r18-current-release/prepared-QgucB9/build-binding.json",
+  "reason": "The registry's only deltas since the R17 approval source epoch are trusted commit-collection selection and explicit font forwarding to the animation preview backend. Verify these boundaries with the current native candidate before whole-round applicability assembly.",
+  "actors": [
+    "scripts/engine/check-r18-studio-frame-publication.mjs",
+    "scripts/engine/check-r18-controller-preview-backend.mjs",
+    "scripts/engine/check-r18-preview-cancellation.mjs",
+    "scripts/engine/check-r18-resource-worker-interruption.mjs"
+  ],
+  "method": "Preserve all original cases, fixtures, failure codes, controlled boundaries and assertions. Derive private actors by relocating imports and substituting the exact verified Release Runtime/Player paths and build binding only. The auxiliary kernel binary remains the recorded development helper. Revalidate complete raw evidence and source bytes.",
+  "expectedCases": [5, 2, 2, 2],
+  "stopCondition": "Eleven affected original cases pass with no mandatory failures or skips, including public-selection/font injection refusal, default-off collection, retirement, queued cancellation, actual read-boundary worker interruption and normal recovery. This is a supporting scope, not whole P89-02-C1.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

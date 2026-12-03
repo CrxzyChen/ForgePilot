@@ -1,0 +1,19 @@
+{
+  "identity": "r15-studio-matrix-output/1",
+  "parent": "r15-studio-frame-matrix/1",
+  "task": "P82-01",
+  "frozen": true,
+  "remainingDecisions": [],
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "before": "artifacts/engine-functional/R15/studio-frame-after/run-QTP4Vd/result.json",
+  "diagnostic": "artifacts/engine-functional/R15/studio-phase-diagnostic/run-KGEaAZ/result.json",
+  "scope": "Private synchronous selected renderer invocation. Original get interface continues detached results and original assertions. New getInto writes the same original float32 values into a caller-owned exact16 Float32Array; no private matrix escapes.",
+  "validation": "Original identity, representation and all raw Object.is components are compared before every hit; misses use original validator and matrix computation. Invalid output length/type rejects before writing. Changed, singular, nonfinite and overflow values reject exactly as original. Pressure/disabled use original computation without retention.",
+  "ownership": "One private16-component scratch buffer belongs to renderer invocation; consumers must consume synchronously, copy before retention or GPU submission. Shadow casters already copy through Array.from, instance records copy through set, multiply creates independent output, determinant reads finish before another matrix lookup; no async/public consumers. Cache stores private detached matrices, original4096 rows/4MiB estimates and no cross-frame history remain.",
+  "cases": [
+    "Original numeric matrix assertions unchanged; new640 drawable original equality, isolated caller output, dirty/signedzero/representation/invalid/pressure/disabled/newframe",
+    "Actual default two-host images, main/shadow/picking and cadence preserve behavior and teardown",
+    "Current short diagnostic and original120warm600x3 retain16.7ms with all historical failures preserved"
+  ],
+  "acceptance": "Partial preparation only, P82 and full controller/GPU/input/RSS qualification remain unaccepted"
+}

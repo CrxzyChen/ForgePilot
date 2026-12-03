@@ -1,0 +1,15 @@
+{
+  "identity": "r17-changeset-diff-admission/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_PRODUCT_EDITS",
+  "authority": "docs/testing/R17-CONSTRUCTION-WORK-ORDER-PROPOSAL.json",
+  "parentContract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "scope": "Independent P88-01 ordinary ChangeSet aggregate returned file-diff admission. No complete returned DTO, diagnostic, memory, latency or formal round qualification.",
+  "limitBytes": 262144,
+  "measurement": "Count the exact UTF-8 bytes of JSON.stringify(materialized.diffs), including array/object punctuation, paths, hashes, nulls, beforeText, afterText and JSON escapes. This is the aggregate file-diff preview, not a per-file allowance. Stop counting at the first over-budget charge without assembling a second serialized aggregate review.",
+  "behavior": "Ordinary proposal materialization, including candidate rematerialization for approval, rejects CHANGESET_DIFF_BUDGET_EXCEEDED before returning or persisting a review. Preserve all existing file hashes, text/null classification and explicit change.read_file paging. Do not silently remove text to make a multi-file preview fit, fabricate approval or change source after rejection. Binary and existing oversized individual text remain represented by the original hash/null protocol; this is not a new full-file-content delivery claim.",
+  "legacyRecovery": "Keep actual single addressed change.rollback's original exact owned-byte restoration and existing stored file-diff evidence. Do not impose the new ordinary aggregate preview limit on an inverse of a previously applied transaction. The inverse flag alone is not this exception. Legacy recovery is not diff-budget qualification, solver rollback or external-I/O rollback.",
+  "baseline": "Use exact source/5 Game SDK 2 neutral 2D fixture bytes in owned copies. Before edits retain actual direct/shared outcomes for two medium text files whose aggregate exceeds the limit, a single file whose before+after aggregate exceeds it, JSON-escaped text whose encoded preview exceeds it, and sixteen individually small files whose aggregate exceeds it. Keep case identities and rejection assertions unchanged after implementation.",
+  "boundaries": "Use actual returned file-diff JSON bytes to prepare exact 262144-byte ASCII, Unicode and escaped-text boundaries. Verify inclusive acceptance, one-byte rejection, unchanged original source, no persisted rejected review, and correct metadata/hash/null handling for binary content. Run actual old applied oversized-preview inverse through approval and apply against immutable pre-change sources.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

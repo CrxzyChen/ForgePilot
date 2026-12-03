@@ -1,0 +1,27 @@
+{
+  "identity": "n08-actor-revision-reuse/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-19T15:55:37.724865+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\selected-animation-actors.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\actor-revision-before-9tc06w_r\\selected-animation-actors.ts",
+      "sha256": "c68bb10d9c19eb4ae1d9b79e6d680cce23ea8ae25ad5aa4aff7e27063a1a1cae"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-animation-control-cache.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\actor-revision-before-9tc06w_r\\studio-animation-control-cache.ts",
+      "sha256": "5c3e0714bad2092b747b7288149e642880e483c056d1d54d7a47862f4a353d43"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/input-capture-page-prepared-lZs7P3/capture-afAwae/cache-steady-native-analysis.json",
+  "finding": "selectedAnimationActors has36.645ms exclusive sampled work in2546.449ms steady profile. Every preparedframe reconstructs and canonicalizes actor revision from generation,control,andparts even when onlyTick/camera/position changes. This is measured preparation work, not established soleinputbottleneck.",
+  "change": "Optional revision preparation for selected actors. Existing context/generation control cache stores current actor scalar part revision only for receiver-private drawables. Compare actor,generation,control,insertion-ordered part IDs and primitive values exactly before reusing canonical string. Original parse,duplicate part,part clock,advanced feature,distance,playing andtick checks retained. Generic/unproven/non-string resource fields use original canonical routine. No DTO/GL handles or matrices retained.",
+  "bounds": "At most4096revision rows, shared original4MiB owner budget with binding rows. Numeric/string metadata conservatively charged. Evict unvisitedrows eachcall, clear with owner. Dirty inputs call originalcanonical routine. No warmup,quality,scheduler,validation,frame publication orno-flickerchange.",
+  "validation": [
+    "Frozen reference complete actor outputs from137actualNative/MessagePort snapshots; generic/malformed/prototype/duplicate/error/generation/asset/partorder/camera/tick/capacity/clear checks. Existing4actor-controlcases unchanged.",
+    "Measure complete actor preparation with alternating original/current on actualprivate snapshots. Retain only localmedianCPUimproves>=10percent and allcorrectnesschecks pass; otherwise exactrestore before ordinaryrun.",
+    "If localfilterpasses, currentGame/Scene PNG,input,device,idle,zeroresource checks;types/lint; ordinary120input candidate/control/candidate. Retain only bothcandidateP95improve>=3ms againstfrozencontrol; no100ms/fullframequalificationfromlocalwork."
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -119,8 +119,9 @@ native gray buttons, unstyled white surfaces, or default `16px` form text.
 
 ### Copilot progress placement
 
-Goal / Plan progress belongs in a compact, collapsible card immediately above
-the composer, not above the conversation. The collapsed header retains the
+Goal / Plan progress belongs in a compact, collapsible card above the composer,
+not above the conversation. When reviews are pending, the unified Copilot
+approval queue sits between progress and the composer. The collapsed header retains the
 status, an objective/current-step summary, and applicable stop, resume, retry,
 or remove actions. These actions are siblings of the disclosure button, never
 hidden inside its body or nested inside the toggle target. Details scroll within
@@ -148,16 +149,21 @@ redesign request:
 
 ## Agent implementation workflow
 
-1. Read this file and inspect the closest existing component pattern.
-2. State which existing tokens and primitive patterns the change will reuse.
-3. Add a failing contract, computed-style, geometry, or interaction assertion
-   for the defect or new invariant.
+1. Read relevant sections and inspect the closest existing component pattern.
+   Review the whole contract for a global change or to establish the baseline.
+2. Reuse the existing tokens and primitive patterns for the affected component.
+3. Add a regression assertion when it protects meaningful behavior or a new
+   invariant; cosmetic changes may use an appropriate visual check.
 4. Implement every relevant interaction state and minimum-size behavior.
-5. Inspect the real Electron result at 960×640 and 150% scale when applicable.
-6. Run `npm run check:studio-ui-contract`, `npm run check:p15:quality`, and the
-   phase/full gate required by `AGENTS.md`.
-7. Update evidence and roadmap only after checks pass.
+5. Inspect the real Electron result. Check 960×640 when resizing or overflow is
+   affected, and 150% scale when scaling or density is affected.
+6. Run targeted checks under the root AGENTS fast-iteration policy. Use the
+   shared contract or Electron gate when the changed behavior requires it;
+   do not automatically run full suites or package a local UI edit.
+7. Report the result and continue the authorized task. Update roadmap only for
+   verified delivery items; ordinary UI changes do not require roadmap edits.
 
-Screenshots are supporting references. The token contract, computed styles,
-geometry, interactions, and executable gates determine whether a future change
-still belongs to Midnight Workshop.
+Choose evidence for the affected behavior: visual comparison for appearance,
+computed styles for token use, geometry for layout, and interaction checks for
+controls. Shared contract changes also need their relevant executable gates;
+an ordinary edit does not require every evidence type.

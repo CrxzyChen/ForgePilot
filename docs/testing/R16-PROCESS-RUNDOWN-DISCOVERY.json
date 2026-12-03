@@ -1,0 +1,8 @@
+{
+  "identity": "r16-process-rundown-discovery/1",
+  "source": "Existing controlled ETL SHA256471a6ca9f8464cad5e8e48abf81bb6551cee16f6d053669bdb8033d4af9f72bf. Complete summary contains Process GUID3d6fa8d0-fe05-11d0-9dda-00c04fd7ba7c:1652Defunctv5,437DCEndv4,29Endv4,29Terminatev2,29Startv4.",
+  "procedure": "Discover actual classic event XML/schema identity using two bounded Get-WinEvent samples,MaxEvents1 each. Query either the classic Process GUID or kernel session GUID9e814aad-3204-11d2-9a82-006008a86939 with exactVersion/Opcode:4/4 and5/39. Store actual XML,command/error/deadline/tool/source hashes. Inspect header identity and field names only in user-facing output. Samples are intentionally incomplete and never establish all2176process events or lifetime acceptance.",
+  "constraints": "Offline retained file only,no installation/newcapture/OSchange. Use actual installed reader;do not invent v4/v5layouts from the older v2documentation. Do not rename a kernel-object address to a creation time. Preserve absent creation/lifetime fields explicitly. A later full reader must compare actual opcode/version counts with the complete summary.",
+  "limits": "Schema discovery only. No process birth,continuous lifetime,role,frame or GPU/performance qualification. Fresh fixed helper actualARMED/livePID-birth takes precedence;stop only own decoder. No whole-scope acceptance from MaxEvents1.",
+  "references": ["https://learn.microsoft.com/en-us/windows/win32/etw/process-v2-typegroup1", "https://devblogs.microsoft.com/oldnewthing/20201210-00/?p=104536/", "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared/evntrace.h"]
+}

@@ -1,0 +1,22 @@
+{
+  "identity": "r18-current-studio-phase-diagnostic/1",
+  "kind": "BOUNDED_COST_DIAGNOSTIC_NOT_QUALIFICATION",
+  "originalCases": ["P91-02-C1", "P91-02-C3"],
+  "baseline": "artifacts/engine-functional/r18-studio-collector-cost/review-ft2qb6ew/record.json",
+  "baselineSha256": "d4fcf09081929abdda863ee4e5cbc2966b74df6917395ab127fea68d12645dcc",
+  "repair": "artifacts/engine-functional/r18-renderer-controller-ownership/review-3odzexuj/record.json",
+  "preset": "mixed",
+  "continuousSeconds": 30,
+  "maximumRetainedAdvances": 4096,
+  "method": "Reuse the existing main/worker/UI/renderer phase observers and30second sampled renderer CPU profile. Copy the immutable latest collector-cost app, bind its four reviewed source changes, rebuild current main/native-session-worker/renderer in the new private copy, and run the original full mixed fixture plus five action-preflight recovery events. Record actual runtime image identity and normal owner retirement. All original functional assertions remain.",
+  "purpose": "The18window common-probe baseline predates the removed224256byte receiver copy. Locate remaining current native-wait, projection, pose, UI delivery and renderer CPU costs; do not assume the old34Tick/s result is current or that a small copy fix achieved60Hz.",
+  "limits": [
+    "One new current-source mixed run; no repeated18window or60minute matrix.",
+    "Timing probes and CPU sampling are uncalibrated diagnostics; not complete-frame/GPU/physical-input or memory qualification.",
+    "Client1280x720 at actual96DPI; record actual game canvas separately and do not claim1280x720 game rendering from shell size.",
+    "Pinned Release game-runtime; copied native helpers/preload/other workers retain their previous build scopes. No whole Release Studio admission.",
+    "No forced GC, heap flags, reduced content, skipped Tick, budget change, device recorder, installation or active-client replacement."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

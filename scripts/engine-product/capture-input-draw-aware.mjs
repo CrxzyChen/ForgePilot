@@ -1,0 +1,21 @@
+/** All original actual-pixel assertions retained; avoid readback before draw. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+import {waitForInputDraw} from './input-draw-readiness-observer.mjs';
+const source=resolve('scripts/engine-product/capture-input-tail-trace.mjs');
+const contract=resolve('docs/development/contracts/N08-INPUT-DRAW-AWARE-CAPTURE.json');
+let code=readFileSync(source,'utf8');
+const before='      let accepted;';
+const after=`      assert.equal(state.inputMode,'continuous');row.drawWaitStartedAt=performance.now();row.drawWait=await evaluate('('+${JSON.stringify(waitForInputDraw.toString())}+')('+row.ack.tick+','+Math.max(1,2000-(performance.now()-row.startedAt))+')');row.drawWaitEndedAt=performance.now();\n      let accepted;`;
+const marker='const out=mkdtempSync';assert.equal(code.split(marker).length,2);
+code=code.replace(marker,`replace(${JSON.stringify(before)},${JSON.stringify(after)});\n`+marker);
+code=code.replace("'ALL120_INPUT_STAGE_DIAGNOSTIC_NOT_PERFORMANCE_QUALIFICATION'","'ALL120_DRAW_AWARE_REAL_COMPOSED_PIXEL_UPPER_BOUND_NOT_QUALIFICATION'");
+code=code.replace('[import.meta.filename,source,gatePath,contract]', '[import.meta.filename,source,gatePath,contract,'+[import.meta.filename,contract,resolve('scripts/engine-product/input-draw-readiness-observer.mjs')].map(p=>JSON.stringify(p)).join(',')+']');
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,path)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),path)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/input-draw-aware-adapter-')),generated=join(out,'capture.mjs');
+writeFileSync(generated,code);
+writeFileSync(join(out,'method.json'),JSON.stringify({source,sourceSha256:hashFile(source),observer:import.meta.filename,observerSha256:hashFile(import.meta.filename),contract,contractSha256:hashFile(contract),generated,generatedSha256:hashFile(generated),before,after},null,2));
+await import(pathToFileURL(generated).href);

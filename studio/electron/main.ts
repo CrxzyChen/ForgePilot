@@ -1,11 +1,70 @@
-import { spawnSync } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import { dispatchNativePreview } from './native-preview-bridge.ts';
+import { SharedAssetController } from './shared-asset-controller.ts';
+import { ExternalArtService } from '../external-art/service.ts';
+import type { ExternalArtConfig, MpfbCharacterSpec } from '../contracts/external-art.ts';
+import type {
+  PublicLibraryOperation,
+  LibrarySourceRequest,
+} from '../contracts/library-manager.ts';
+import { SceneRenderSessions } from './scene-render-sessions.ts';
+import { validSceneRenderRequest } from '../contracts/scene-render-preview.ts';
+import type {
+  SceneSourceRequest,
+  SceneTransformRequest,
+  ScenePickRequest,
+  SceneRenderPreviewRequest,
+  SceneRenderViewRequest,
+} from '../contracts/scene-render-preview.ts';
+import { StaticUploadResourceReader } from './static-upload-resource.ts';
+import { dispatchPlayerDiagnostic } from './player-diagnostic-bridge.ts';
+import workspacePackage from '../../package.json' with { type: 'json' };
 import {
-  createServer,
-  type IncomingMessage,
-  type Server as HttpServer,
-  type ServerResponse,
-} from 'node:http';
+  WorkbenchReviewFlow,
+  type WorkbenchReviewAction,
+} from './workbench-review-flow.ts';
+import { handleRuntimeBrokerRequest } from './runtime-broker-http.ts';
+import { registerRuntimePublicationPort } from './runtime-publication-port.ts';
+import { packRuntimeControllerPublication } from '../workspace/native-runtime-controller-transport.ts';
+import { readNativeAudioResource } from './native-audio-resource.ts';
+import { readNativeImageResource } from './native-image-resource.ts';
+import {
+  dispatchNativeUi,
+  dispatchNativeUiResource,
+  dispatchNativeUiFontVerification,
+} from './native-ui-command-bridge.ts';
+import { registerNativeUiResourceReply } from './native-ui-resource-reply.ts';
+import { executeWorkspaceCommand } from './workspace-command-bridge.ts';
+import {
+  executeRuntimeControl,
+  type StudioRuntimeControl,
+} from './runtime-control-bridge.ts';
+import { engineMcpDoctorOptions, engineMcpLaunch } from './engine-mcp-launch.ts';
+import { applyStudioRendererMemoryPolicy } from './renderer-memory-policy.ts';
+import { applyStudioCompositorMemoryPolicy } from './compositor-memory-policy.ts';
+import {
+  assertCopilotConversationBinding,
+  type CopilotConversationBinding,
+} from './copilot-conversation-binding.ts';
+import {
+  createChangeCommandContext,
+  createAssetCommandContext,
+  dispatchBrokerCommand,
+} from '../commands/host-contexts.ts';
+import { trustedCommandHandler } from './command-handler.ts';
+import { handleAssetBrokerRequest } from './asset-broker-http.ts';
+import { assetCommands } from '../commands/domains/asset-jobs.ts';
+
+import { changeCommands } from '../commands/domains/changesets.ts';
+import type { AnimationQueryRequest } from '../contracts/commands/animation-queries.ts';
+
+import type {
+  AnimationResourcePreviewRequest,
+  AnimationImportInspectionRequest,
+} from './model-import-preview-requests.ts';
+import { spawnSync } from 'node:child_process';
+import { importCopilotAttachment } from './copilot-attachment-import.ts';
+import { randomUUID } from 'node:crypto';
+import { createServer, type Server as HttpServer } from 'node:http';
 import {
   existsSync,
   mkdirSync,
@@ -14,7 +73,8 @@ import {
   writeFileSync,
   type FSWatcher,
 } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { clearWorkspaceScratch, disposableRoot } from '../workspace/workspace-storage.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import {
@@ -22,26 +82,25 @@ import {
   BrowserWindow,
   dialog,
   ipcMain,
+  net,
   safeStorage,
   session,
   shell,
-  type IpcMainInvokeEvent,
 } from 'electron';
 
 import { ProjectManager } from '../project/project-manager.ts';
-import {
-  externalProjectChange,
-  reviewRecordChange,
-} from './project-watch-filter.ts';
+import { stopGoalModelJobs } from '../model/stop-goal-model-jobs.ts';
+import { externalProjectChange } from './project-watch-filter.ts';
+import { ChangeSetRefreshWatcher } from './changeset-refresh-watcher.ts';
+import { parseSelectedChangeSetRequest } from '../contracts/changeset-refresh.ts';
 import {
   ProjectError,
   type CreateProjectRequest,
   type ProjectSummary,
-} from '../project/project-types.ts';
+} from '../contracts/project.ts';
 import {
   IPC_CHANNELS,
   type AppInfo,
-  type IpcResult,
   type ProjectLoadProgress,
   type StudioCloseState,
   type StudioWindowState,
@@ -50,14 +109,16 @@ import {
   CodexProcessManager,
   type CodexTurnMode,
 } from './codex-process-manager.ts';
+import { PINNED_CODEX_VERSION } from '../server/codex-sidecar-resolver.ts';
 import { StudioCommandRegistry } from '../workspace/studio-command-registry.ts';
-import { StudioChangeSetService } from '../workspace/studio-change-set-service.ts';
-import {
-  StudioAssetJobBroker,
-  normalizeAssetCapability,
-  type AssetJobKind,
-} from '../workspace/studio-asset-job-broker.ts';
+import { StudioChangeSetService } from '../workspace/changesets/index.ts';
+import { StudioAssetJobBroker } from '../workspace/asset-jobs/index.ts';
+import { isTripoDownloadHost } from '../workspace/asset-jobs/tripo.ts';
 import { StudioGameBuildService } from '../workspace/studio-game-build-service.ts';
+import {AndroidBuildHost} from './android-build-host.ts';
+import {androidToolNames} from '../workspace/android-build-tools.ts';
+import type {AndroidSdkVersions, AndroidTool} from '../contracts/android-build.ts';
+import type {SourceHandoff} from '../contracts/source-handoff.ts';
 import {
   CompletionRunService,
   type CompletionRun,
@@ -71,9 +132,19 @@ import { CredentialVaultService } from '../settings/credential-vault-service.ts'
 import { CREDENTIAL_PROVIDER_DEFINITIONS } from '../settings/credential-provider-definitions.ts';
 import { ProviderModelCatalogService } from '../settings/provider-model-catalog-service.ts';
 import { migrateLegacyProviderConnections } from '../settings/legacy-provider-connection-migration.ts';
-import { effectiveGenerationApproval } from '../settings/generation-approval-policy.ts';
 import { CoalescedUpdate } from './coalesced-update.ts';
+import { CompletionRefresh } from './completion-refresh.ts';
 import { verifyTestFeedback } from './test-feedback-verification.ts';
+import { verifyModelPreview } from './model-preview-verification.ts';
+
+import {
+  ModelImportPreviewRequests,
+  type ModelImportPreviewRequest,
+  type ModelResourcePreviewRequest,
+  type ModelImportInspectionRequest,
+  type ModelImportReimportRequest,
+  type ModelImportSelectionRequest,
+} from './model-import-preview-requests.ts';
 import { verifyPlanStatus } from './plan-status-verification.ts';
 import { verifyChangeReview } from './change-review-verification.ts';
 
@@ -83,24 +154,23 @@ const applicationRoot = process.env.AIGAME_STUDIO_ROOT
   : app.isPackaged
     ? join(process.resourcesPath, 'app')
     : resolve(moduleDirectory, '..', '..', '..');
-const rendererEntry = join(
-  applicationRoot,
-  'dist',
-  'electron',
-  'renderer',
-  'index.html',
-);
-const preloadEntry = join(
-  applicationRoot,
-  'dist',
-  'electron',
-  'preload',
-  'preload.cjs',
-);
+// UI and preload belong to this build. The framework root supplies tools and
+// templates; it must not silently pair an isolated host with another build's UI.
+const rendererEntry = resolve(moduleDirectory, '..', 'renderer', 'index.html');
+const preloadEntry = resolve(moduleDirectory, '..', 'preload', 'preload.cjs');
 const p20GateParent = process.env.AIGAME_STUDIO_P20_GATE_PARENT;
 const p15QualityGateParent = process.env.AIGAME_STUDIO_P15_QUALITY_GATE_PARENT;
 const p23GateProject = process.env.AIGAME_STUDIO_P23_GATE_PROJECT;
+const p36GateProject = process.env.AIGAME_STUDIO_P36_GATE_PROJECT;
+// Development-only external UI2 journey drives the real Workbench/IPC. Keep
+// the GPU and ordinary renderer, with an isolated profile and no AI startup.
+const ui2GateProject = !app.isPackaged
+  ? process.env.AIGAME_STUDIO_UI2_GATE_PROJECT
+  : undefined;
 const p30GateProject = process.env.AIGAME_STUDIO_P30_GATE_PROJECT;
+const r9GateProject = !app.isPackaged
+  ? process.env.AIGAME_STUDIO_R9_GATE_PROJECT
+  : undefined;
 const candidateReviewGateProject =
   process.env.AIGAME_STUDIO_CANDIDATE_REVIEW_GATE_PROJECT;
 const candidateReviewGatePathFilter =
@@ -112,73 +182,56 @@ const candidateReviewGateAudio =
   process.env.AIGAME_STUDIO_CANDIDATE_REVIEW_GATE_MEDIA === 'audio';
 const candidatePreviewGateCalls = new Map<string, number>();
 const smokeMode =
+  Boolean(r9GateProject) ||
   process.env.AIGAME_STUDIO_SMOKE === '1' ||
   Boolean(p20GateParent) ||
   Boolean(p15QualityGateParent) ||
   Boolean(p23GateProject) ||
+  Boolean(p36GateProject) ||
+  Boolean(ui2GateProject) ||
   Boolean(p30GateProject) ||
   Boolean(candidateReviewGateProject);
 
 if (process.env.AIGAME_STUDIO_USER_DATA) {
   app.setPath('userData', resolve(process.env.AIGAME_STUDIO_USER_DATA));
 }
-if (smokeMode) app.commandLine.appendSwitch('disable-gpu');
-if (p15QualityGateParent)
-  app.commandLine.appendSwitch('force-device-scale-factor', '1.5');
+applyStudioRendererMemoryPolicy(app);
+applyStudioCompositorMemoryPolicy(app);
+// Chromium's optional Windows DirectX/DirectML information probe launches a
+// separate GPU process after startup. Studio does not consume that metadata;
+// keep ordinary GPU rendering and adapter discovery enabled.
+if (process.platform === 'win32')
+  app.commandLine.appendSwitch('disable-gpu-process-for-dx12-info-collection');
+if (smokeMode && !p36GateProject && !ui2GateProject)
+  app.commandLine.appendSwitch('disable-gpu');
+if (smokeMode) app.commandLine.appendSwitch('disable-renderer-backgrounding');
+if (p15QualityGateParent || p36GateProject)
+  app.commandLine.appendSwitch(
+    'force-device-scale-factor',
+    p36GateProject && process.env.AIGAME_STUDIO_P44_PREVIEW_SHADOW_ONLY === '1'
+      ? '1'
+      : '1.5',
+  );
 
-const kernelCliPath =
-  process.platform === 'win32'
-    ? join(applicationRoot, 'bin', 'kernelctl.exe')
-    : join(applicationRoot, 'bin', 'kernelctl');
-const gameRuntimePath =
-  process.platform === 'win32'
-    ? join(
-        applicationRoot,
-        app.isPackaged ? 'bin' : 'target/debug',
-        'ai-game-player.exe',
-      )
-    : join(
-        applicationRoot,
-        app.isPackaged ? 'bin' : 'target/debug',
-        'ai-game-player',
-      );
-const projectScriptHostPath =
-  process.platform === 'win32'
-    ? join(
-        applicationRoot,
-        app.isPackaged ? 'bin' : 'target/debug',
-        'project-script-host.exe',
-      )
-    : join(
-        applicationRoot,
-        app.isPackaged ? 'bin' : 'target/debug',
-        'project-script-host',
-      );
+// Host and compute-service must use the same fixed native installation layout.
+const nativeBinaryRoot = join(
+  applicationRoot,
+  app.isPackaged ? 'bin' : 'target/debug',
+);
+const nativeExecutable = (name: string) =>
+  join(nativeBinaryRoot, process.platform === 'win32' ? name + '.exe' : name);
+const kernelCliPath = nativeExecutable('kernelctl');
+const gameRuntimePath = nativeExecutable('ai-game-player');
+const worldRuntimePath = nativeExecutable('game-runtime');
+const uiFontPath = join(
+  applicationRoot,
+  'third-party/ai-game-sans-sc/AIGameSansSC.ttf',
+);
 const projectManager = new ProjectManager({
   templateRoot: join(applicationRoot, 'templates'),
   storageDirectory: join(app.getPath('userData'), 'projects'),
-  engineVersion: app.getVersion(),
-  doctor: {
-    kernelCliPath,
-    engineMcpPath:
-      process.platform === 'win32'
-        ? join(applicationRoot, 'bin', 'aigame-mcp.exe')
-        : join(applicationRoot, 'bin', 'aigame-mcp'),
-    engineMcpEnvironment: {
-      ...process.env,
-      AIGAME_STUDIO_NODE_RUNTIME: process.execPath,
-      AIGAME_STUDIO_ENGINE_MCP_SERVER: join(
-        applicationRoot,
-        'dist',
-        'electron',
-        'engine-mcp',
-        'server.js',
-      ),
-      AIGAME_STUDIO_KERNEL_CLI: kernelCliPath,
-      AIGAME_STUDIO_GAME_RUNTIME: gameRuntimePath,
-      AIGAME_STUDIO_SCRIPT_HOST: projectScriptHostPath,
-    },
-  },
+  engineVersion: workspacePackage.version,
+  doctor: engineMcpDoctorOptions(applicationRoot, process.execPath, nativeBinaryRoot),
 });
 const codexManager = new CodexProcessManager({
   applicationRoot,
@@ -188,20 +241,49 @@ const settingsService = new StudioSettingsService({
   userDataDirectory: app.getPath('userData'),
   getProjectRoot: () => projectManager.activeRoot,
 });
+const externalArt = new ExternalArtService({
+  storageRoot: app.getPath('userData'),
+  scriptPath: join(dirname(fileURLToPath(import.meta.url)), '../external-art/character.py'),
+  context: () => {
+    const owner = requireWorkspace(), broker = requireAssetJobs(), root = projectManager.activeRoot;
+    if (!root || !owner.lifetimeSignal) throw new ProjectError('WORKSPACE_NOT_OPEN', '请先打开人物所属项目。');
+    return {
+      root, signal: owner.lifetimeSignal,
+      isCurrent: () => workspace === owner && assetJobs === broker && projectManager.activeRoot === root,
+      register: (input, options) => broker.registerExternalModelOutput(input, options),
+    };
+  },
+});
+const sharedAssets = new SharedAssetController({
+  storageRoot: app.getPath('userData'),
+  defaultRoot: process.env.AIGAME_STUDIO_LIBRARY_ROOT,
+  inspectorExecutable: gameRuntimePath,
+  effectRecipePath: join(applicationRoot, 'sdk/game-sdk/recipes/composite-effect.ts'),
+  uiFontPath,
+  trash: (path) => shell.trashItem(path),
+  project: () => {
+    if (!workspace || !projectManager.activeRoot) return null;
+    const owner = workspace,
+      root = projectManager.activeRoot;
+    return {
+      root,
+      registry: owner,
+      signal: owner.lifetimeSignal,
+      isCurrent: () =>
+        workspace === owner && projectManager.activeRoot === root,
+    };
+  },
+});
 function applyAgentSettings(): void {
   const values = settingsService.get('agent').values;
   if (typeof values.reasoningEffort === 'string') {
-    try {
-      codexManager.setReasoningEffort(values.reasoningEffort);
-    } catch {
-      // The selected model remains authoritative when it lacks this effort.
-    }
+    codexManager.setDefaultReasoningEffort(values.reasoningEffort);
   }
-  codexManager.setPermission(
-    values.approvalPolicy === 'never' ? 'read-only' : 'on-request',
-  );
 }
 function applyAiToolSettings(): void {
+  const agentDefaults = settingsService.get('agent').values;
+  if (typeof agentDefaults.reasoningEffort === 'string')
+    codexManager.setDefaultReasoningEffort(agentDefaults.reasoningEffort);
   const values = settingsService.get('ai-tools').values;
   codexManager.setIntegrationPreferences({
     mcpEnabled: values.mcpEnabled !== false,
@@ -222,16 +304,49 @@ const providerModelCatalog = new ProviderModelCatalogService({
 const approvedParents = new Set<string>();
 const approvedProjects = new Set<string>();
 let mainWindow: BrowserWindow | null = null;
+let runtimePublicationPorts:
+  | ReturnType<typeof registerRuntimePublicationPort>
+  | undefined;
 let workspace: StudioCommandRegistry | null = null;
+const modelImportPreviews = new ModelImportPreviewRequests();
+const sceneRenderSessions = new SceneRenderSessions(modelImportPreviews, event => {
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send(IPC_CHANNELS.workspaceSceneRenderRetired,event);
+});
 let changeSets: StudioChangeSetService | null = null;
+let workbenchReviewFlow: {
+  owner: StudioCommandRegistry;
+  flow: WorkbenchReviewFlow;
+} | null = null;
+function retireWorkbenchReview() {
+  workbenchReviewFlow?.flow.dispose();
+  workbenchReviewFlow = null;
+}
+function requireWorkbenchReview() {
+  const owner = requireWorkspace();
+  if (workbenchReviewFlow?.owner !== owner) {
+    retireWorkbenchReview();
+    workbenchReviewFlow = {
+      owner,
+      flow: new WorkbenchReviewFlow(requireChangeSets(), owner, (request) => {
+        if (mainWindow && !mainWindow.isDestroyed())
+          mainWindow.webContents.send(
+            IPC_CHANNELS.changeSetReviewChanged,
+            request,
+          );
+      }),
+    };
+  }
+  return workbenchReviewFlow.flow;
+}
 let assetJobs: StudioAssetJobBroker | null = null;
 let gameBuild: StudioGameBuildService | null = null;
+let androidBuild: AndroidBuildHost | null = null;
 let completionRuns: CompletionRunService | null = null;
 let assetBrokerBridge: HttpServer | null = null;
 const assetBrokerBridgeToken = randomUUID();
 let projectWatcher: FSWatcher | null = null;
 let projectWatcherTimer: ReturnType<typeof setTimeout> | null = null;
-let reviewWatcherUpdates: CoalescedUpdate | null = null;
+let reviewWatcherUpdates: ChangeSetRefreshWatcher | null = null;
 let rendererRecoveryTask: Promise<void> | null = null;
 let rendererRecovery: AppInfo['rendererRecovery'] = null;
 let allowWindowClose = false;
@@ -242,220 +357,35 @@ let closeState: StudioCloseState = {
   agentActive: false,
 };
 
-function assetToolArguments(value: unknown): Record<string, unknown> {
-  return value && typeof value === 'object' && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : {};
-}
-
-function assetToolString(value: unknown, name: string): string {
-  if (typeof value !== 'string' || value.length === 0) {
-    throw new ProjectError(
-      'ASSET_BROKER_ARGUMENT_INVALID',
-      `${name} 必须是非空字符串。`,
-    );
-  }
-  return value;
-}
-
-function assetToolKind(value: unknown): AssetJobKind {
-  const kind = assetToolString(value, 'kind') as AssetJobKind;
-  if (
-    !['image', 'soundEffect', 'music', 'speechGeneration', 'audio'].includes(
-      kind,
-    )
-  ) {
-    throw new ProjectError(
-      'ASSET_BROKER_KIND_INVALID',
-      `不支持的媒体能力：${kind}`,
-    );
-  }
-  return kind;
-}
-
-async function dispatchAssetBrokerTool(
-  name: string,
-  rawArguments: unknown,
-): Promise<unknown> {
-  const args = assetToolArguments(rawArguments);
-  switch (name) {
-    case 'asset.job_list':
-      return { jobs: requireAssetJobs().list() };
-    case 'asset.register_tool_output':
-      return requireAssetJobs().registerToolOutput({
-        kind: normalizeAssetCapability(assetToolKind(args.kind)),
-        providerId: assetToolString(args.providerId, 'providerId'),
-        modelId: assetToolString(args.modelId, 'modelId'),
-        prompt: assetToolString(args.prompt, 'prompt'),
-        outputName: assetToolString(args.outputName, 'outputName'),
-        sourcePath: assetToolString(args.sourcePath, 'sourcePath'),
-        expectedSha256: assetToolString(args.expectedSha256, 'expectedSha256'),
-        toolCallId: assetToolString(args.toolCallId, 'toolCallId'),
-        idempotencyKey: assetToolString(args.idempotencyKey, 'idempotencyKey'),
-        parameters:
-          args.parameters &&
-          typeof args.parameters === 'object' &&
-          !Array.isArray(args.parameters)
-            ? (args.parameters as Record<string, string | number | boolean>)
-            : undefined,
-      });
-    case 'asset.provider_health':
-      return { providers: requireAssetJobs().providers() };
-    case 'asset.estimate':
-      return requireAssetJobs().estimate({
-        kind:
-          args.kind === undefined
-            ? 'image'
-            : normalizeAssetCapability(assetToolKind(args.kind)),
-        providerId:
-          typeof args.providerId === 'string' ? args.providerId : undefined,
-        modelId: typeof args.modelId === 'string' ? args.modelId : undefined,
-        variants: typeof args.variants === 'number' ? args.variants : undefined,
-      });
-    case 'asset.cancel':
-      return requireAssetJobs().cancel(assetToolString(args.id, 'id'));
-    case 'asset.generate': {
-      const job = requireAssetJobs().submit({
-        kind: assetToolKind(args.kind),
-        providerId:
-          typeof args.providerId === 'string' ? args.providerId : undefined,
-        modelId: typeof args.modelId === 'string' ? args.modelId : undefined,
-        parameters:
-          args.parameters &&
-          typeof args.parameters === 'object' &&
-          !Array.isArray(args.parameters)
-            ? (args.parameters as Record<string, string | number | boolean>)
-            : undefined,
-        prompt: assetToolString(args.prompt, 'prompt'),
-        outputName: assetToolString(args.outputName, 'outputName'),
-        variants: typeof args.variants === 'number' ? args.variants : undefined,
-      });
-      return requireAssetJobs().runWithPolicy(job.id);
-    }
-    case 'asset.retry':
-      return requireAssetJobs().retryWithPolicy(assetToolString(args.id, 'id'));
-    case 'asset.resume':
-      return requireAssetJobs().resumeWithPolicy(
-        assetToolString(args.id, 'id'),
-      );
-    case 'asset.recommend':
-      return requireAssetJobs().recommendCandidate(
-        assetToolString(args.id, 'id'),
-        assetToolString(args.candidateId, 'candidateId'),
-        Array.isArray(args.reasons)
-          ? args.reasons.map((reason) => assetToolString(reason, 'reason'))
-          : [],
-        Array.isArray(args.evidenceIds)
-          ? args.evidenceIds.map((evidence) =>
-              assetToolString(evidence, 'evidenceId'),
-            )
-          : [],
-      );
-    case 'asset.regenerate': {
-      const job = requireAssetJobs().regenerate(
-        assetToolString(args.id, 'id'),
-        assetToolString(args.candidateId, 'candidateId'),
-        assetToolString(args.instruction, 'instruction'),
-      );
-      return requireAssetJobs().runWithPolicy(job.id);
-    }
-    case 'asset.master_audio':
-      return requireAssetJobs().masterCandidate(
-        assetToolString(args.id, 'id'),
-        assetToolString(args.candidateId, 'candidateId'),
-        assetToolString(args.expectedSha256, 'expectedSha256'),
-        args.spec,
-      );
-    case 'asset.inspect_candidate':
-      return requireAssetJobs().inspectCandidate(
-        assetToolString(args.id, 'id'),
-        assetToolString(args.candidateId, 'candidateId'),
-      );
-    default:
-      throw new ProjectError(
-        'ASSET_BROKER_TOOL_NOT_FOUND',
-        `安全资源 Broker 不支持工具：${name}`,
-      );
-  }
-}
-
-function sendAssetBrokerResponse(
-  response: ServerResponse,
-  status: number,
-  value: unknown,
-): void {
-  const body = JSON.stringify(value);
-  response.writeHead(status, {
-    'content-type': 'application/json; charset=utf-8',
-    'content-length': Buffer.byteLength(body),
-    'cache-control': 'no-store',
-  });
-  response.end(body);
-}
-
-async function handleAssetBrokerRequest(
-  request: IncomingMessage,
-  response: ServerResponse,
-): Promise<void> {
-  try {
-    if (
-      request.method !== 'POST' ||
-      request.url !== '/v1/asset-tools' ||
-      request.headers.authorization !== `Bearer ${assetBrokerBridgeToken}`
-    ) {
-      sendAssetBrokerResponse(response, 404, { ok: false });
-      return;
-    }
-    const chunks: Buffer[] = [];
-    let size = 0;
-    for await (const chunk of request) {
-      const bytes = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
-      size += bytes.byteLength;
-      if (size > 256 * 1024) {
-        throw new ProjectError(
-          'ASSET_BROKER_REQUEST_TOO_LARGE',
-          '资源 Broker 请求超过 256 KiB 限制。',
-        );
-      }
-      chunks.push(bytes);
-    }
-    const input = JSON.parse(Buffer.concat(chunks).toString('utf8')) as {
-      projectRoot?: unknown;
-      name?: unknown;
-      arguments?: unknown;
-    };
-    if (
-      typeof input.projectRoot !== 'string' ||
-      resolve(input.projectRoot) !== resolve(projectManager.activeRoot ?? '')
-    ) {
-      throw new ProjectError(
-        'ASSET_BROKER_PROJECT_REJECTED',
-        '资源 Broker 请求不属于当前打开项目。',
-      );
-    }
-    const value = await dispatchAssetBrokerTool(
-      assetToolString(input.name, 'name'),
-      input.arguments,
-    );
-    sendAssetBrokerResponse(response, 200, { ok: true, value });
-  } catch (error) {
-    sendAssetBrokerResponse(response, 400, {
-      ok: false,
-      error: {
-        code:
-          error instanceof ProjectError
-            ? error.code
-            : 'ASSET_BROKER_REQUEST_FAILED',
-        message: error instanceof Error ? error.message : String(error),
-      },
-    });
-  }
-}
-
 async function startAssetBrokerBridge(): Promise<void> {
   if (assetBrokerBridge) return;
   const server = createServer((request, response) => {
-    void handleAssetBrokerRequest(request, response);
+    if (request.url === '/v1/runtime-tools') {
+      void handleRuntimeBrokerRequest(
+        {
+          token: assetBrokerBridgeToken,
+          activeRoot: () => projectManager.activeRoot,
+          owner: requireWorkspace,
+        },
+        request,
+        response,
+      );
+      return;
+    }
+    void handleAssetBrokerRequest(
+      {
+        token: assetBrokerBridgeToken,
+        activeRoot: () => projectManager.activeRoot,
+        dispatch: (name, input) =>
+          dispatchBrokerCommand(name, input, {
+            changes: requireChangeSets,
+            jobs: requireAssetJobs,
+            assets: () => requireWorkspace().snapshot().assets,
+          }),
+      },
+      request,
+      response,
+    );
   });
   await new Promise<void>((resolveListen, reject) => {
     server.once('error', reject);
@@ -487,7 +417,9 @@ function stopAssetBrokerBridge(): void {
 }
 
 function quitWithCode(code: number): void {
+  externalArt.dispose();
   reviewWatcherUpdates?.dispose();
+  retireWorkbenchReview();
   workspace?.dispose();
   workspace = null;
   assetJobs = null;
@@ -1350,8 +1282,20 @@ async function runP15QualityGate(window: BrowserWindow) {
       before.visualTheme.changeSetFileLayout.projectFontSize &&
     !before.visualTheme.sourceControlPresentation.hasNativeLightSurface;
 
+  const brandIcon = await window.webContents.executeJavaScript(`(() => {
+    const image = document.querySelector('img.brand-mark');
+    const bounds = image?.getBoundingClientRect();
+    return { loaded: image?.complete && image?.naturalWidth > 0,
+      width: bounds?.width, height: bounds?.height,
+      name: image?.getAttribute('alt') };
+  })()`);
   const gate = {
+    brandIcon,
     ok:
+      brandIcon.loaded &&
+      brandIcon.width === 22 &&
+      brandIcon.height === 22 &&
+      brandIcon.name === 'ForgePilot Studio' &&
       before.devicePixelRatio >= 1.25 &&
       before.viewport.width >= 940 &&
       before.viewport.height >= 600 &&
@@ -1853,7 +1797,7 @@ async function runP23QualityGate(window: BrowserWindow) {
   await delay(220);
   const advanced = requireWorkspace().snapshot().runtime;
   const liveInputStartedAt = performance.now();
-  const liveInputAccepted = requireWorkspace().queueRuntimeInput({
+  const liveInputAccepted = await requireWorkspace().queueRuntimeInputAsync({
     action: 'input:test/live',
     value: 1,
     source: 'automation',
@@ -1893,7 +1837,7 @@ async function runP23QualityGate(window: BrowserWindow) {
 
   let rejectedLateInput = false;
   try {
-    requireWorkspace().execute('runtime.input', {
+    await requireWorkspace().executeAsync('runtime.input', {
       tick: Math.max(0, stepped.tick - 1),
       action: 'input:test/late',
       value: 1,
@@ -1915,11 +1859,11 @@ async function runP23QualityGate(window: BrowserWindow) {
       `import { defineSystem } from '@aigame/sdk';\nexport const updateBall = defineSystem({ onFixedUpdate() { throw new Error('P23_PREVIEW_FAILURE'); } });\n`,
       'utf8',
     );
-    const failed = requireWorkspace().execute('runtime.restart', {
+    const failed = await requireWorkspace().executeAsync('runtime.restart', {
       ticks: 1,
-    }).snapshot.runtime;
+    });
     isolatedFailure =
-      failed.status === 'failed' &&
+      failed.refresh === 'runtime' && failed.runtime.status === 'failed' &&
       !window.isDestroyed() &&
       !window.webContents.isCrashed();
   } finally {
@@ -2182,7 +2126,7 @@ async function runCandidateReviewGate(window: BrowserWindow) {
         : images.filter((image) => image.getAttribute('src')?.startsWith('data:image/')).length,
       metadataComplete: metadata.every((value) => value.includes('SHA-256') && value.includes('awaitingReview')),
       actionsComplete: actionLabels.every((labels) =>
-        ['选择并提议导入', '拒绝', '按意见再生成'].every((label) => labels.includes(label))
+        ['审阅并导入', '拒绝', '按意见再生成'].every((label) => labels.includes(label))
       ),
       geometryContained: Boolean(dockBounds) && candidateBounds.every((bounds) =>
         bounds.left >= dockBounds.left && bounds.right <= dockBounds.right + 1
@@ -2343,23 +2287,55 @@ function requireWorkspace(): StudioCommandRegistry {
   return workspace;
 }
 
-function openWorkspace(projectRoot: string): void {
+async function openWorkspace(projectRoot: string): Promise<void> {
+  if (workspace) await modelImportPreviews.retire(workspace);
+  await workspace?.retireRuntimeSessions();
+  completionRefreshEpoch++;
+  completionSourceSignature = '';
+  completionRefreshRunId = null;
   reviewWatcherUpdates?.dispose();
+  retireWorkbenchReview();
   workspace?.dispose();
   projectWatcher?.close();
   projectWatcher = null;
   workspace = new StudioCommandRegistry({
     projectRoot,
+    runtimeOwner: 'studio-runtime-owner/1',
+    runtimeExecution: 'native-run-loop/1',
     kernelCliPath,
-    scriptHostPath: projectScriptHostPath,
+    getModelCompletionContext: () => {
+      const threadId = codexManager.getState().threadId;
+      const run = threadId ? completionRuns?.latestForThread(threadId) : null;
+      if (run?.status === 'stopping')
+        throw new ProjectError(
+          'COMPLETION_RUN_STOPPING',
+          'Goal 正在停止，不能开始新的模型任务。',
+        );
+      return run && !['stopped', 'succeeded', 'failed'].includes(run.status)
+        ? { completionRunId: run.runId, planStepId: run.activePlanStepId }
+        : null;
+    },
+    worldRuntimePath: worldRuntimePath,
     playerExecutablePath: gameRuntimePath,
+    uiFontPath,
   });
-  workspace.onRuntimeUpdate((runtime) => {
+  workspace.onNativeUiPublication((value) => {
+    if (mainWindow && !mainWindow.isDestroyed())
+      mainWindow.webContents.send(IPC_CHANNELS.workspaceNativeUiState, {
+        projectRoot,
+        value,
+      });
+  });
+  workspace.onRuntimePublication((runtime) => {
     if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.webContents.send(IPC_CHANNELS.workspaceRuntimeState, runtime);
+      const delivery = packRuntimeControllerPublication(runtime);
+      runtimePublicationPorts?.publishBridge(delivery);
+      runtimePublicationPorts?.publish(delivery);
     }
-  });
+  }, 'immutable-transport');
   changeSets = new StudioChangeSetService({
+    defaultReviewProtocol: 'changeset-review/2',
+    defaultCapacity: 'changeset-capacity/2',
     projectRoot,
     kernelCliPath,
     registry: workspace,
@@ -2373,6 +2349,19 @@ function openWorkspace(projectRoot: string): void {
     getCompletionContext: () => completionRuns?.context() ?? null,
     onExternalLink: (completionRunId, kind, id) =>
       completionRuns?.link(completionRunId, kind, id),
+    fetchImpl: (input, init) => {
+      const url = new URL(
+        typeof input === 'string'
+          ? input
+          : input instanceof URL
+            ? input.href
+            : input.url,
+      );
+      // Tripo follows the desktop network/proxy configuration used by Chromium.
+      return isTripoDownloadHost(url.hostname)
+        ? net.fetch(url.href, init)
+        : fetch(input, init);
+    },
     resolveCredential: (id) => credentialVault.resolve(id),
     getCredentialRef: (providerId) => {
       return (
@@ -2432,27 +2421,42 @@ function openWorkspace(projectRoot: string): void {
         apiHost: apiHost || null,
       };
     },
-    getApprovalPolicy: () => {
-      return currentGenerationApproval();
-    },
   });
   gameBuild = new StudioGameBuildService({
     projectRoot,
     kernelCliPath,
     runtimeExecutablePath: gameRuntimePath,
-    scriptHostPath: projectScriptHostPath,
-    engineVersion: app.getVersion(),
+    uiFontPath,
+    engineVersion: workspacePackage.version,
   });
-  reviewWatcherUpdates = new CoalescedUpdate(() => {
-    if (mainWindow && !mainWindow.isDestroyed())
-      mainWindow.webContents.send(IPC_CHANNELS.changeSetChanged);
-  }, 80);
+  androidBuild = new AndroidBuildHost({projectRoot, desktop:gameBuild, registry:workspace, frameworkRoot:applicationRoot,
+    userData:app.getPath('userData'), packageWorker:resolve(moduleDirectory,'../android-package-worker/worker.js')});
+  reviewWatcherUpdates = new ChangeSetRefreshWatcher(
+    projectRoot,
+    (notification) => {
+      if (mainWindow && !mainWindow.isDestroyed())
+        mainWindow.webContents.send(
+          IPC_CHANNELS.changeSetChanged,
+          notification,
+        );
+    },
+    80,
+  );
   projectWatcher = watch(
     projectRoot,
     { recursive: true },
     (_event, filename) => {
-      if (reviewRecordChange(filename)) {
-        reviewWatcherUpdates?.request();
+      // Runtime traces are deliberately excluded: they change every batch.
+      const changed = String(filename ?? '').replaceAll('\\', '/');
+      if (
+        /^\.aigame\/(?:model-jobs\/|local\/(?:changes\/|asset-jobs\/|model-observations\/|completion-runs\/runs\.json$))/u.test(
+          changed,
+        )
+      ) {
+        completionRefreshDirty = true;
+        codexStateUpdates.request();
+      }
+      if (reviewWatcherUpdates?.request(filename, _event)) {
         return;
       }
       const path = externalProjectChange(filename);
@@ -2469,43 +2473,17 @@ function openWorkspace(projectRoot: string): void {
   );
 }
 
-function currentGenerationApproval() {
-  const state = codexManager.getState();
-  return effectiveGenerationApproval(settingsService.get('ai-tools').values, {
-    projectRoot: projectManager.activeRoot,
-    threadId: state.threadId,
-    goalStatus: state.goal?.status ?? null,
-    completionRunId: completionRuns?.context()?.completionRunId ?? null,
-  });
-}
-
 function completionAuthority(): Omit<
   CompletionRun['authority'],
   'capturedAt' | 'policyHash'
 > {
-  const policy = currentGenerationApproval();
-  const approvalMode = policy.mode;
-  const limit = policy.autoApproveMaxCny;
   return {
-    providerApprovalMode:
-      approvalMode === 'auto'
-        ? 'pre-authorized'
-        : approvalMode === 'budget'
-          ? 'known-budget'
-          : 'per-call',
+    providerApprovalMode: 'codex-native',
     candidateSelectionMode: 'human-required',
-    changeSetApprovalMode: 'human-required',
+    changeSetApprovalMode: 'codex-native',
     budgetCurrency: 'CNY',
-    budgetLimit: Number.isFinite(limit) ? Math.max(0, limit) : 0,
+    budgetLimit: 0,
   };
-}
-
-function reconcileCompletionRun(runId: string): CompletionRun | null {
-  if (!completionRuns) return null;
-  return completionRuns.reconcile(runId, {
-    assetJobs: assetJobs?.list() ?? [],
-    changeSets: changeSets?.list() ?? [],
-  });
 }
 
 function requireChangeSets(): StudioChangeSetService {
@@ -2529,6 +2507,11 @@ function requireGameBuild(): StudioGameBuildService {
   return gameBuild;
 }
 
+function requireAndroidBuild() {
+  if (!androidBuild) throw new ProjectError('WORKSPACE_NOT_OPEN','请先打开游戏项目。');
+  return androidBuild;
+}
+
 // Notifications can arrive once per streamed token, including tool arguments.
 // Read the current canonical state at flush time; never reconcile all project
 // ChangeSets or flood renderer IPC once for every intermediate snapshot.
@@ -2541,11 +2524,34 @@ function publishCodexState(): void {
   }
 }
 
+let completionSourceSignature = '';
+let completionRefreshRunId: string | null = null;
+let completionRefreshEpoch = 0;
+let completionRefreshDirty = true;
+let completionRefreshedAt = 0;
+const completionRefresh = new CompletionRefresh(
+  (input, run) => {
+    if (
+      input.projectRoot !== projectManager.activeRoot ||
+      run.runId !== completionRefreshRunId ||
+      input.presentationKey !== completionSourceSignature
+    )
+      return;
+    codexManager.setCompletionRunSnapshot(run);
+    publishCodexState();
+  },
+  (error) =>
+    console.warn(
+      '[studio] Background completion refresh failed; retaining last verified state.',
+      error,
+    ),
+);
+
 const codexStateUpdates = new CoalescedUpdate(
   () => {
     const state = codexManager.getState();
     if (completionRuns && state.goal && state.threadId) {
-      const run = completionRuns.syncGoal({
+      const source = {
         threadId: state.threadId,
         objective: state.goal.objective,
         status: state.goal.status,
@@ -2556,12 +2562,41 @@ const codexStateUpdates = new CoalescedUpdate(
             ? state.activeTurn.plan
             : state.goalPlan,
         authority: completionAuthority(),
+      };
+      // Usage timestamps and streamed text do not change Goal semantics.
+      const signature = JSON.stringify({
+        ...source,
+        updatedAt: 0,
+        epoch: completionRefreshEpoch,
       });
-      codexManager.setCompletionRunSnapshot(reconcileCompletionRun(run.runId));
+      if (signature !== completionSourceSignature) {
+        const run = completionRuns.syncGoal(source);
+        completionSourceSignature = signature;
+        completionRefreshRunId = run.runId;
+        completionRefreshDirty = true;
+        codexManager.setCompletionRunSnapshot(run);
+      }
     } else {
+      completionSourceSignature = '';
+      completionRefreshRunId = null;
       codexManager.setCompletionRunSnapshot(null);
     }
     publishCodexState();
+    const root = projectManager.activeRoot;
+    if (
+      root &&
+      completionRefreshRunId &&
+      (completionRefreshDirty || Date.now() - completionRefreshedAt >= 5000)
+    ) {
+      completionRefreshDirty = false;
+      completionRefreshedAt = Date.now();
+      completionRefresh.request({
+        projectRoot: root,
+        kernelCliPath,
+        runId: completionRefreshRunId,
+        presentationKey: completionSourceSignature,
+      });
+    }
   },
   100,
   () => {
@@ -2575,42 +2610,21 @@ const codexStateUpdates = new CoalescedUpdate(
   },
 );
 codexManager.events.on('invalidated', () => codexStateUpdates.request());
-app.once('will-quit', () => codexStateUpdates.dispose());
-
-function result<T>(operation: () => T | Promise<T>): Promise<IpcResult<T>> {
-  return Promise.resolve()
-    .then(operation)
-    .then((value) => ({ ok: true as const, value }))
-    .catch((error: unknown) => ({
-      ok: false as const,
-      error: {
-        code:
-          error instanceof ProjectError
-            ? error.code
-            : 'STUDIO_OPERATION_FAILED',
-        message: error instanceof Error ? error.message : String(error),
-        details: error instanceof ProjectError ? error.details : undefined,
-      },
-    }));
-}
-
-function validateSender(event: IpcMainInvokeEvent): void {
-  if (event.senderFrame?.url !== pathToFileURL(rendererEntry).href) {
-    throw new ProjectError(
-      'STUDIO_IPC_SENDER_REJECTED',
-      'IPC 请求不是来自受信任的 Studio renderer。',
-    );
-  }
-}
+app.once('will-quit', () => {
+  externalArt.dispose();
+  sharedAssets.dispose();
+  codexStateUpdates.dispose();
+  completionRefresh.dispose();
+});
 
 function handle<Args extends unknown[], Value>(
   channel: string,
   operation: (...args: Args) => Value | Promise<Value>,
 ): void {
-  ipcMain.handle(channel, (event, ...args: Args) => {
-    validateSender(event);
-    return result(() => operation(...args));
-  });
+  ipcMain.handle(
+    channel,
+    trustedCommandHandler(pathToFileURL(rendererEntry).href, operation),
+  );
 }
 
 function sendProjectProgress(progress: ProjectLoadProgress): void {
@@ -2619,12 +2633,81 @@ function sendProjectProgress(progress: ProjectLoadProgress): void {
   }
 }
 
+async function stopCurrentGoal() {
+  const before = codexManager.getState();
+  const targetRuns = completionRuns;
+  const targetRoot = projectManager.activeRoot;
+  const target = before.threadId
+    ? targetRuns?.latestForThread(before.threadId)
+    : null;
+  if (target && targetRuns)
+    codexManager.setCompletionRunSnapshot(
+      targetRuns.beginStopping(target.runId),
+    );
+  await codexManager.stopGoal();
+  if (target && targetRoot && targetRuns) {
+    await stopGoalModelJobs(targetRoot, target.runId);
+    const stopped = targetRuns.stop(target.runId);
+    if (
+      completionRuns === targetRuns &&
+      projectManager.activeRoot === targetRoot &&
+      codexManager.getState().threadId === before.threadId
+    )
+      codexManager.setCompletionRunSnapshot(stopped);
+  }
+  return codexManager.getState();
+}
+
+function setProjectDevelopmentPolicy() {
+  throw new Error('Studio 独立开发权限已移除，请使用 Codex 原生权限。');
+}
+
+function startBoundCodexTurn(
+  mode: CodexTurnMode,
+  prompt: string,
+  attachments: Parameters<CodexProcessManager['startTurn']>[2],
+  goalTokenBudget: number | null,
+  binding: CopilotConversationBinding,
+) {
+  assertCopilotConversationBinding(
+    binding,
+    projectManager.getActiveProject()?.root ?? null,
+    codexManager.getState(),
+  );
+  if (!['ask', 'plan', 'agent', 'goal'].includes(mode))
+    throw new ProjectError('CODEX_MODE_INVALID', 'Codex 模式无效。');
+  return codexManager.startTurn(mode, prompt, attachments, goalTokenBudget);
+}
+
+function boundConversationAction<Args extends unknown[], Result>(
+  operation: (...args: Args) => Result,
+) {
+  return (...values: [...Args, CopilotConversationBinding]): Result => {
+    const binding = values.pop();
+    assertCopilotConversationBinding(
+      binding,
+      projectManager.getActiveProject()?.root ?? null,
+      codexManager.getState(),
+    );
+    return operation(...(values as unknown as Args));
+  };
+}
+
 function registerIpc(): void {
+  runtimePublicationPorts = registerRuntimePublicationPort(
+    ipcMain,
+    pathToFileURL(rendererEntry).href,
+    () => ({
+      sender: mainWindow?.webContents,
+      root: projectManager.activeRoot ?? undefined,
+      workspace: workspace ?? undefined,
+    }),
+  );
   handle(
     IPC_CHANNELS.appGetInfo,
     (): AppInfo => ({
       name: app.getName(),
-      version: app.getVersion(),
+      version: workspacePackage.version,
       platform: process.platform,
       electron: process.versions.electron,
       rendererRecovery,
@@ -2695,7 +2778,7 @@ function registerIpc(): void {
         message: '正在建立引擎工作区并索引项目文件…',
         path: project.root,
       });
-      openWorkspace(project.root);
+      await openWorkspace(project.root);
       applyAiToolSettings();
       sendProjectProgress({
         operation: 'create',
@@ -2736,28 +2819,34 @@ function registerIpc(): void {
       message: '正在载入引擎工作区、资源与场景索引…',
       path: project.root,
     });
-    openWorkspace(project.root);
-    applyAiToolSettings();
-    sendProjectProgress({
-      operation: 'open',
-      stage: 'codex',
-      message: '正在连接项目 Codex 与 Engine MCP…',
-      path: project.root,
-    });
-    await codexManager.start(project.root);
+    await openWorkspace(project.root);
+    // Reopening a project retains the same no-AI development gate as startup.
+    if (!ui2GateProject) {
+      applyAiToolSettings();
+      sendProjectProgress({
+        operation: 'open',
+        stage: 'codex',
+        message: '正在连接项目 Codex 与 Engine MCP…',
+        path: project.root,
+      });
+      await codexManager.start(project.root);
+    }
     sendProjectProgress({
       operation: 'open',
       stage: 'finalizing',
       message: '正在恢复上次的文档与面板布局…',
       path: project.root,
     });
-    applyAgentSettings();
+    if (!ui2GateProject) applyAgentSettings();
     return project;
   });
   handle(IPC_CHANNELS.projectClose, async () => {
+    if (workspace) await modelImportPreviews.retire(workspace);
+    await workspace?.retireRuntimeSessions();
     reviewWatcherUpdates?.dispose();
     reviewWatcherUpdates = null;
     await codexManager.stop();
+    retireWorkbenchReview();
     workspace?.dispose();
     projectWatcher?.close();
     projectWatcher = null;
@@ -2765,6 +2854,7 @@ function registerIpc(): void {
     changeSets = null;
     assetJobs = null;
     gameBuild = null;
+    androidBuild = null;
     completionRuns = null;
     projectManager.closeProject();
     return null;
@@ -2772,9 +2862,33 @@ function registerIpc(): void {
   handle(IPC_CHANNELS.projectRecent, () => projectManager.listRecent());
   handle(IPC_CHANNELS.projectDoctor, () => projectManager.doctor());
   handle(IPC_CHANNELS.projectCurrent, () => projectManager.getActiveProject());
+  handle(IPC_CHANNELS.settingsClearTemporaryFiles, async () => {
+    const paths = [moduleDirectory, process.cwd(), app.getPath('userData'), projectManager.activeRoot];
+    if (paths.some(path => {
+      if (!path) return false;
+      const part = relative(disposableRoot, path);
+      return part !== '..' && !part.startsWith('..' + sep) && !isAbsolute(part);
+    })) throw Error('当前 Studio 或打开的项目位于临时目录，请从常规位置打开后再清理。');
+    return clearWorkspaceScratch();
+  });
   handle(IPC_CHANNELS.settingsGet, (scope: StudioSettingsScope) =>
     settingsService.get(scope),
   );
+  handle(IPC_CHANNELS.externalArtGetConfig, () => externalArt.getConfig());
+  handle(IPC_CHANNELS.externalArtSaveConfig, (input: ExternalArtConfig) => externalArt.saveConfig(input));
+  handle(IPC_CHANNELS.externalArtProbe, () => externalArt.probe());
+  handle(IPC_CHANNELS.externalArtListJobs, (projectRoot: string) => externalArt.listJobs(projectRoot));
+  handle(IPC_CHANNELS.externalArtStart, (input: { projectRoot: string; spec: MpfbCharacterSpec }) => externalArt.start(input));
+  handle(IPC_CHANNELS.externalArtCancel, (input: { projectRoot: string; id: string }) => externalArt.cancel(input));
+  handle(IPC_CHANNELS.externalArtBrowsePath, async (kind: 'blender' | 'mpfb' | 'assets') => {
+    if (!['blender', 'mpfb', 'assets'].includes(kind)) throw new ProjectError('EXTERNAL_ART_INPUT_INVALID', '未知工具路径类型。');
+    const choice = await dialog.showOpenDialog({
+      title: kind === 'blender' ? '选择现有 Blender 可执行文件' : kind === 'mpfb' ? '选择 MPFB 插件目录' : '选择 MPFB 资源目录',
+      properties: kind === 'blender' ? ['openFile'] : ['openDirectory'],
+      ...(kind === 'blender' && process.platform === 'win32' ? { filters: [{ name: 'Blender', extensions: ['exe'] }] } : {}),
+    });
+    return choice.canceled || !choice.filePaths[0] ? null : resolve(choice.filePaths[0]);
+  });
   handle(
     IPC_CHANNELS.settingsUpdate,
     async (scope: StudioSettingsScope, patch: Record<string, unknown>) => {
@@ -2816,9 +2930,78 @@ function registerIpc(): void {
     (input: Parameters<ProviderModelCatalogService['discover']>[0]) =>
       providerModelCatalog.discover(input),
   );
-  handle(IPC_CHANNELS.workspaceSnapshot, () => requireWorkspace().snapshot());
-  handle(IPC_CHANNELS.workspaceReadText, (path: string) =>
-    requireWorkspace().readText(path),
+  handle(IPC_CHANNELS.workspaceSnapshot, async () => {
+    const owner = requireWorkspace();
+    const snapshot = await owner.querySnapshot();
+    if (workspace !== owner) throw new Error('项目已切换，已丢弃旧项目快照。');
+    return snapshot;
+  });
+  handle(IPC_CHANNELS.workspaceMetadata, async () => {
+    const owner = requireWorkspace();
+    const metadata = await owner.queryMetadata();
+    if (workspace !== owner)
+      throw new Error('项目已切换，已丢弃旧项目元数据。');
+    return metadata;
+  });
+  handle(IPC_CHANNELS.workspaceSceneRenderPreview, (input: SceneRenderPreviewRequest, projectRoot: string) => {
+    const owner = requireWorkspace(), root = projectManager.activeRoot;
+    if (!root || typeof projectRoot !== 'string' || resolve(projectRoot) !== root)
+      throw new ProjectError('WORKSPACE_CHANGED', '场景所属项目已切换。');
+    if (!validSceneRenderRequest(input)) throw new ProjectError('SCENE_RENDER_PREVIEW_INPUT', '无效场景预览请求。');
+    return sceneRenderSessions.open(owner, { ...input, kind: 'scene-render-preview', projectRoot: root, inspectorExecutable: gameRuntimePath, computeGuardExecutable: nativeExecutable('studio-compute-guard'), uiFontPath },
+      () => workspace === owner && projectManager.activeRoot === root);
+  });
+  handle(IPC_CHANNELS.workspaceSceneRenderView, (input: SceneRenderViewRequest, projectRoot: string) => {
+    const owner=requireWorkspace(),root=projectManager.activeRoot;
+    if (!root || typeof projectRoot!=='string' || resolve(projectRoot)!==root)
+      throw new ProjectError('WORKSPACE_CHANGED','场景所属项目已切换。');
+    return sceneRenderSessions.view(owner,input,()=>workspace===owner&&projectManager.activeRoot===root);
+  });
+  handle(IPC_CHANNELS.workspaceSceneRenderPick, (input: ScenePickRequest, projectRoot: string) => {
+    const owner=requireWorkspace(),root=projectManager.activeRoot;
+    if (!root || typeof projectRoot!=='string' || resolve(projectRoot)!==root)
+      throw new ProjectError('WORKSPACE_CHANGED','场景所属项目已切换。');
+    return sceneRenderSessions.pick(owner,input,()=>workspace===owner&&projectManager.activeRoot===root);
+  });
+  handle(IPC_CHANNELS.workspaceSceneRenderTransform, (input: SceneTransformRequest, projectRoot: string) => {
+    const owner=requireWorkspace(),root=projectManager.activeRoot;
+    if (!root || typeof projectRoot!=='string' || resolve(projectRoot)!==root)
+      throw new ProjectError('WORKSPACE_CHANGED','场景所属项目已切换。');
+    return sceneRenderSessions.transform(owner,input,()=>workspace===owner&&projectManager.activeRoot===root);
+  });
+  handle(IPC_CHANNELS.workspaceSceneRenderSource, (input: SceneSourceRequest, projectRoot: string) => {
+    const owner=requireWorkspace(),root=projectManager.activeRoot;
+    if (!root || typeof projectRoot!=='string' || resolve(projectRoot)!==root)
+      throw new ProjectError('WORKSPACE_CHANGED','场景所属项目已切换。');
+    return sceneRenderSessions.rebase(owner,input,()=>workspace===owner&&projectManager.activeRoot===root);
+  });
+  handle(
+    IPC_CHANNELS.workspaceSceneResourceContext,
+    (path: string, projectRoot: string) => {
+      const owner = requireWorkspace(),
+        root = projectManager.activeRoot;
+      if (
+        !root ||
+        typeof projectRoot !== 'string' ||
+        resolve(projectRoot) !== root
+      )
+        throw new ProjectError('WORKSPACE_CHANGED', '场景所属项目已切换。');
+      return owner.readSceneResourceContext(
+        path,
+        () => workspace === owner && projectManager.activeRoot === root,
+      );
+    },
+  );
+  handle(IPC_CHANNELS.workspaceReadText, async (path: string, projectRoot?: string) => {
+    if (projectRoot !== undefined && (typeof projectRoot !== 'string' || resolve(projectRoot) !== projectManager.activeRoot))
+      throw new ProjectError('SOURCE_HANDOFF_PROJECT', '项目已切换，旧文档读取请求已拒绝。');
+    const owner = requireWorkspace();
+    const value = await owner.readDocumentText(path);
+    if (workspace !== owner) throw new ProjectError('SOURCE_HANDOFF_PROJECT', '项目已切换，旧文档读取结果已拒绝。');
+    return value;
+  });
+  handle(IPC_CHANNELS.workspaceProjectReferences, () =>
+    requireWorkspace().projectReferences(),
   );
   handle(IPC_CHANNELS.workspaceGetState, () =>
     requireWorkspace().getWorkspaceState(),
@@ -2828,13 +3011,252 @@ function registerIpc(): void {
   );
   handle(
     IPC_CHANNELS.workspaceExecute,
-    (command: string, input: Record<string, unknown> = {}) =>
-      requireWorkspace().execute(command, input),
+    async (command: string, input: Record<string, unknown> = {}, projectRoot?: string) => {
+      if (projectRoot !== undefined && (typeof projectRoot !== 'string' || resolve(projectRoot) !== projectManager.activeRoot))
+        throw new ProjectError('SOURCE_HANDOFF_PROJECT', '项目已切换，旧文档保存请求已拒绝。');
+      const owner = requireWorkspace();
+      return executeWorkspaceCommand(
+        owner,
+        command,
+        input,
+        () => workspace === owner,
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.sharedAssetRequest,
+    (libraryId: string, operation: PublicLibraryOperation, input: never) =>
+      sharedAssets.request(libraryId, operation, input),
+  );
+  handle(IPC_CHANNELS.sharedAssetConnections, () => sharedAssets.connections());
+  handle(
+    IPC_CHANNELS.sharedAssetConnect,
+    async (
+      mode: 'create' | 'connect' | 'relocate',
+      expectedHash: string | null,
+      libraryId?: string,
+    ) => {
+      if (!['create', 'connect', 'relocate'].includes(mode))
+        throw new ProjectError('ASSET_LIBRARY_INVALID', '未知连接方式。');
+      const choice = await dialog.showOpenDialog({
+        title:
+          mode === 'create'
+            ? '选择空目录创建素材库'
+            : mode === 'relocate'
+              ? '重新定位同一个素材库'
+              : '连接现有素材库',
+        properties:
+          mode === 'create'
+            ? ['openDirectory', 'createDirectory']
+            : ['openDirectory'],
+      });
+      return choice.canceled || !choice.filePaths[0]
+        ? null
+        : sharedAssets.connect(
+            choice.filePaths[0],
+            mode,
+            expectedHash,
+            libraryId,
+          );
+    },
+  );
+  handle(
+    IPC_CHANNELS.sharedAssetDisconnect,
+    (libraryId: string, expectedHash: string | null) =>
+      sharedAssets.disconnect(libraryId, expectedHash),
+  );
+  handle(IPC_CHANNELS.sharedAssetSourceChoose, async () => {
+    const choice = await dialog.showOpenDialog({
+      title: '选择模型、材质、贴图或 WAV 音频；模型外置依赖请同时选择',
+      properties: ['openFile', 'multiSelections'],
+      filters: [
+        {
+          name: '素材与依赖',
+          extensions: [
+            'glb',
+            'gltf',
+            'obj',
+            'mtl',
+            'bin',
+            'png',
+            'jpg',
+            'jpeg',
+            'qoi',
+            'json',
+            'wav',
+          ],
+        },
+      ],
+    });
+    if (choice.canceled || !choice.filePaths.length) return null;
+    const primary = choice.filePaths.find((path) =>
+      /\.(glb|gltf|obj|material\.json)$/i.test(path),
+    );
+    return sharedAssets.selectSource(
+      primary
+        ? [primary, ...choice.filePaths.filter((path) => path !== primary)]
+        : choice.filePaths,
+    );
+  });
+  handle(
+    IPC_CHANNELS.sharedAssetSourceDraft,
+    (libraryId: string, input: LibrarySourceRequest) =>
+      sharedAssets.draftSource(libraryId, input),
+  );
+  handle(IPC_CHANNELS.sharedAssetProject, () => sharedAssets.project());
+  handle(IPC_CHANNELS.sharedEnvironmentPrepare, (input:import('../contracts/environment-preset.ts').EnvironmentApplyInput)=>sharedAssets.prepareEnvironment(input));
+  handle(IPC_CHANNELS.sharedEffectPrepare, (input:import('../contracts/effect-application.ts').EffectApplyInput)=>sharedAssets.prepareEffect(input));
+  handle(IPC_CHANNELS.sharedEnvironmentPreview, (preset:import('../contracts/environment-preset.ts').EnvironmentPreset)=>sharedAssets.previewEnvironment(preset));
+  handle(
+    IPC_CHANNELS.sharedAssetPrepare,
+    (
+      libraryId: string,
+      input: import('../contracts/library-operations.ts').SharedAssetOperationInputs['projectPrepare'],
+    ) => sharedAssets.prepareImport(libraryId, input),
+  );
+  handle(IPC_CHANNELS.sharedAssetConfirm, (token: string) =>
+    sharedAssets.confirmImport(token),
+  );
+  handle(IPC_CHANNELS.sharedAssetDeletePreview, (libraryId: string) =>
+    sharedAssets.previewDelete(libraryId),
+  );
+  handle(IPC_CHANNELS.sharedAssetDeleteConfirm, (token: string, name: string) =>
+    sharedAssets.confirmDelete(token, name),
+  );
+  handle(IPC_CHANNELS.sharedAssetCancel, (token: string) =>
+    sharedAssets.cancel(token),
+  );
+  handle(
+    IPC_CHANNELS.workspaceRuntimeControl,
+    (
+      projectRoot: string,
+      command: StudioRuntimeControl,
+      input: Record<string, unknown> = {},
+    ) => {
+      const owner = requireWorkspace(),
+        root = projectManager.activeRoot;
+      return executeRuntimeControl(
+        owner,
+        root,
+        projectRoot,
+        command,
+        input,
+        () => workspace === owner && projectManager.activeRoot === root,
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceNativePreview,
+    (projectRoot: string, command: string, input: unknown) => {
+      const owner = requireWorkspace(),
+        root = projectManager.activeRoot;
+      return dispatchNativePreview(
+        owner,
+        root,
+        projectRoot,
+        command,
+        input,
+        () => workspace === owner && projectManager.activeRoot === root,
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspacePlayerDiagnostic,
+    (projectRoot: string, command: string, input: unknown) => {
+      const owner = requireWorkspace(),
+        root = projectManager.activeRoot;
+      return dispatchPlayerDiagnostic(
+        owner,
+        root,
+        projectRoot,
+        command,
+        input,
+        () => workspace === owner && projectManager.activeRoot === root,
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceNativeUiWatch,
+    (projectRoot: string, token: string, active: boolean) => {
+      if (
+        projectRoot !== projectManager.activeRoot ||
+        typeof token !== 'string' ||
+        token.length > 256 ||
+        typeof active !== 'boolean'
+      )
+        throw Error('WORKSPACE_CHANGED');
+      requireWorkspace().watchNativeUi(token, active);
+      return { watching: active };
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceNativeUiAck,
+    (projectRoot: string, token: string, sequence: number) => {
+      if (
+        projectRoot !== projectManager.activeRoot ||
+        typeof token !== 'string' ||
+        !Number.isSafeInteger(sequence)
+      )
+        return { acknowledged: false };
+      requireWorkspace().ackNativeUi(token, sequence);
+      return { acknowledged: true };
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceNativeUi,
+    (projectRoot: string, command: string, input: unknown) => {
+      const owner = requireWorkspace();
+      const root = projectManager.activeRoot;
+      return dispatchNativeUi(
+        owner,
+        root,
+        projectRoot,
+        command,
+        input,
+        () => workspace === owner && projectManager.activeRoot === root,
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceNativeUiFontVerification,
+    (projectRoot: unknown, token: unknown, id: unknown) => {
+      const owner = requireWorkspace();
+      const root = projectManager.activeRoot;
+      return dispatchNativeUiFontVerification(
+        owner,
+        root,
+        projectRoot,
+        token,
+        id,
+        () => workspace === owner && projectManager.activeRoot === root,
+      );
+    },
+  );
+  registerNativeUiResourceReply(
+    ipcMain,
+    pathToFileURL(rendererEntry).href,
+    (projectRoot: unknown, token: unknown, id: unknown) => {
+      const owner = requireWorkspace();
+      const root = projectManager.activeRoot;
+      return dispatchNativeUiResource(
+        owner,
+        root,
+        projectRoot,
+        token,
+        id,
+        () => workspace === owner && projectManager.activeRoot === root,
+      );
+    },
   );
   handle(
     IPC_CHANNELS.workspaceRuntimeInput,
-    (input: Record<string, unknown> = {}) =>
-      requireWorkspace().queueRuntimeInput(input),
+    (
+      input: Record<string, unknown> = {},
+      expected?: { projectRoot: string; sessionId: string; generation: number },
+    ) => requireWorkspace().queueRuntimeInputAsync(input, expected),
+  );
+  handle(IPC_CHANNELS.workspaceRuntimeRefresh, () =>
+    requireWorkspace().refreshRuntimePublication(),
   );
   handle(IPC_CHANNELS.workspaceImportAsset, async () => {
     const choice = await dialog.showOpenDialog({
@@ -2850,32 +3272,404 @@ function registerIpc(): void {
     if (choice.canceled) return null;
     return requireWorkspace().importAsset(choice.filePaths[0]);
   });
-  handle(IPC_CHANNELS.workspaceAssetPreview, (path: string) =>
-    requireWorkspace().readAssetPreview(path),
+  handle(
+    IPC_CHANNELS.workspaceModelTexturePreview,
+    (resourceId: string, expectedSha256: string) =>
+      requireWorkspace().readModelTexturePreview(resourceId, expectedSha256),
   );
-  handle(IPC_CHANNELS.assetJobList, () => requireAssetJobs().list());
+  handle(
+    IPC_CHANNELS.workspaceNativeAudioResource,
+    (path: string, hash: string, projectRoot: string) => {
+      const owner = requireWorkspace();
+      const root = projectManager.activeRoot;
+      if (
+        !root ||
+        typeof projectRoot !== 'string' ||
+        resolve(projectRoot) !== root
+      )
+        throw new ProjectError('WORKSPACE_CHANGED', '音频所属项目已切换。');
+      return readNativeAudioResource(
+        root,
+        path,
+        hash,
+        () => workspace === owner && projectManager.activeRoot === root,
+      );
+    },
+  );
+  const staticUploadResourceReader = new StaticUploadResourceReader();
+  handle(
+    IPC_CHANNELS.workspaceStaticUploadResource,
+    (target: unknown, projectRoot: unknown) => {
+      const owner = requireWorkspace();
+      const root = projectManager.activeRoot;
+      if (
+        !root ||
+        typeof projectRoot !== 'string' ||
+        resolve(projectRoot) !== root
+      )
+        throw new ProjectError('WORKSPACE_CHANGED', '资源所属项目已切换。');
+      return staticUploadResourceReader.read(
+        root,
+        target,
+        () => workspace === owner && projectManager.activeRoot === root,
+        gameRuntimePath,
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceAnimationUploadResource,
+    (target: unknown, projectRoot: unknown, sessionId: unknown) => {
+      const owner = requireWorkspace();
+      const root = projectManager.activeRoot;
+      if (
+        !root ||
+        typeof projectRoot !== 'string' ||
+        resolve(projectRoot) !== root
+      )
+        throw new ProjectError('WORKSPACE_CHANGED', '资源所属项目已切换。');
+      const sessionCurrent = owner.animationSourceOwner(sessionId);
+      return staticUploadResourceReader.readAnimation(
+        root,
+        target,
+        () =>
+          workspace === owner &&
+          projectManager.activeRoot === root &&
+          sessionCurrent(),
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceFrameImageUploadResource,
+    (target: unknown, projectRoot: unknown) => {
+      const owner = requireWorkspace();
+      const root = projectManager.activeRoot;
+      if (
+        !root ||
+        typeof projectRoot !== 'string' ||
+        resolve(projectRoot) !== root
+      )
+        throw new ProjectError('WORKSPACE_CHANGED', '资源所属项目已切换。');
+      return staticUploadResourceReader.readFrameImage(
+        root,
+        target,
+        () => workspace === owner && projectManager.activeRoot === root,
+        gameRuntimePath,
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceControllerUploadResource,
+    (target: unknown, projectRoot: unknown) => {
+      const owner = requireWorkspace();
+      const root = projectManager.activeRoot;
+      if (
+        !root ||
+        typeof projectRoot !== 'string' ||
+        resolve(projectRoot) !== root
+      )
+        throw new ProjectError('WORKSPACE_CHANGED', '资源所属项目已切换。');
+      return staticUploadResourceReader.readController(
+        root,
+        target,
+        () => workspace === owner && projectManager.activeRoot === root,
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceMeshUploadResource,
+    (target: unknown, projectRoot: unknown) => {
+      const owner = requireWorkspace();
+      const root = projectManager.activeRoot;
+      if (
+        !root ||
+        typeof projectRoot !== 'string' ||
+        resolve(projectRoot) !== root
+      )
+        throw new ProjectError('WORKSPACE_CHANGED', '资源所属项目已切换。');
+      return staticUploadResourceReader.readMesh(
+        root,
+        target,
+        () => workspace === owner && projectManager.activeRoot === root,
+        gameRuntimePath,
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceAssetPreview,
+    (path: string, projectRoot?: string) => {
+      if (
+        projectRoot !== undefined &&
+        resolve(projectRoot) !== projectManager.activeRoot
+      )
+        throw new ProjectError(
+          'WORKSPACE_CHANGED',
+          '项目已切换，请在原项目查看图片。',
+        );
+      return requireWorkspace().readAssetPreview(path);
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceNativeImageResource,
+    (path: string, hash: string, projectRoot: string) => {
+      const owner = requireWorkspace();
+      const root = projectManager.activeRoot;
+      if (
+        !root ||
+        typeof projectRoot !== 'string' ||
+        resolve(projectRoot) !== root
+      )
+        throw new ProjectError('WORKSPACE_CHANGED', '图片所属项目已切换。');
+      return readNativeImageResource(
+        root,
+        path,
+        hash,
+        () => workspace === owner && projectManager.activeRoot === root,
+        gameRuntimePath,
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceAnimationResourcePreview,
+    (input: AnimationResourcePreviewRequest) => {
+      const owner = requireWorkspace();
+      return modelImportPreviews.animationResource(
+        owner,
+        input,
+        () => workspace === owner,
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceAnimationQuery,
+    (input: AnimationQueryRequest) => {
+      const owner = requireWorkspace();
+      return modelImportPreviews.animationQuery(
+        owner,
+        input,
+        () => workspace === owner,
+        (progress) => {
+          if (mainWindow && !mainWindow.isDestroyed())
+            mainWindow.webContents.send(
+              IPC_CHANNELS.workspaceAnimationQueryProgress,
+              progress,
+            );
+        },
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceAnimationImportInspect,
+    (input: AnimationImportInspectionRequest) => {
+      const owner = requireWorkspace();
+      return modelImportPreviews.animationInspect(
+        owner,
+        input,
+        () => workspace === owner,
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceModelResourcePreview,
+    (input: ModelResourcePreviewRequest) => {
+      const owner = requireWorkspace();
+      return modelImportPreviews.resource(
+        owner,
+        input,
+        () => workspace === owner,
+        (progress) => {
+          if (mainWindow && !mainWindow.isDestroyed())
+            mainWindow.webContents.send(
+              IPC_CHANNELS.workspaceModelResourcePreviewProgress,
+              progress,
+            );
+        },
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceModelResourcePreviewCancel,
+    (requestId: string) =>
+      modelImportPreviews.cancel(requireWorkspace(), requestId),
+  );
+  handle(
+    IPC_CHANNELS.workspaceModelImportPreview,
+    (input: ModelImportPreviewRequest) => {
+      const owner = requireWorkspace();
+      return modelImportPreviews.run(
+        owner,
+        input,
+        () => workspace === owner,
+        (progress) => {
+          if (mainWindow && !mainWindow.isDestroyed())
+            mainWindow.webContents.send(
+              IPC_CHANNELS.workspaceModelImportPreviewProgress,
+              progress,
+            );
+        },
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceModelImportInspect,
+    (input: ModelImportInspectionRequest) => {
+      const owner = requireWorkspace();
+      return modelImportPreviews.inspect(
+        owner,
+        input,
+        () => workspace === owner,
+        (progress) => {
+          if (mainWindow && !mainWindow.isDestroyed())
+            mainWindow.webContents.send(
+              IPC_CHANNELS.workspaceModelImportInspectProgress,
+              progress,
+            );
+        },
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceModelImportReimport,
+    (input: ModelImportReimportRequest) => {
+      const owner = requireWorkspace();
+      return modelImportPreviews.reimport(
+        owner,
+        input,
+        () => workspace === owner,
+        (progress) => {
+          if (mainWindow && !mainWindow.isDestroyed())
+            mainWindow.webContents.send(
+              IPC_CHANNELS.workspaceModelImportInspectProgress,
+              progress,
+            );
+        },
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.workspaceModelImportSelect,
+    (input: ModelImportSelectionRequest) => {
+      const owner = requireWorkspace();
+      return modelImportPreviews.select(
+        owner,
+        input,
+        () => workspace === owner,
+        async () => {
+          const choice = await dialog.showOpenDialog({
+            title: '选择外部模型',
+            properties: ['openFile'],
+            filters: [
+              {
+                name: '静态模型 GLB / glTF / OBJ',
+                extensions: ['glb', 'gltf', 'obj'],
+              },
+            ],
+          });
+          return choice.canceled ? null : (choice.filePaths[0] ?? null);
+        },
+        (progress) => {
+          if (mainWindow && !mainWindow.isDestroyed())
+            mainWindow.webContents.send(
+              IPC_CHANNELS.workspaceModelImportInspectProgress,
+              progress,
+            );
+        },
+      );
+    },
+  );
+  handle(IPC_CHANNELS.workspaceModelImportPreviewCancel, (requestId: string) =>
+    workspace ? modelImportPreviews.cancel(workspace, requestId) : false,
+  );
+  handle(
+    IPC_CHANNELS.assetJobList,
+    async () =>
+      (
+        await assetCommands.execute(
+          'asset.job_list',
+          {},
+          createAssetCommandContext(
+            requireAssetJobs(),
+            () => requireWorkspace().snapshot().assets,
+          ),
+        )
+      ).jobs,
+  );
   handle(
     IPC_CHANNELS.assetJobSubmit,
     (input: Parameters<StudioAssetJobBroker['submit']>[0]) =>
       requireAssetJobs().submit(input),
   );
   handle(IPC_CHANNELS.assetJobRun, (id: string) =>
-    requireAssetJobs().approveAndRun(id),
+    assetCommands.execute(
+      'asset.resume',
+      { id },
+      createAssetCommandContext(
+        requireAssetJobs(),
+        () => requireWorkspace().snapshot().assets,
+        'human',
+      ),
+    ),
   );
   handle(IPC_CHANNELS.assetJobRetry, (id: string) =>
-    requireAssetJobs().approveAndRetry(id),
+    assetCommands.execute(
+      'asset.retry',
+      { id },
+      createAssetCommandContext(
+        requireAssetJobs(),
+        () => requireWorkspace().snapshot().assets,
+        'human',
+      ),
+    ),
   );
   handle(IPC_CHANNELS.assetJobCancel, (id: string) =>
-    requireAssetJobs().cancel(id),
+    assetCommands.execute(
+      'asset.cancel',
+      { id },
+      createAssetCommandContext(
+        requireAssetJobs(),
+        () => requireWorkspace().snapshot().assets,
+      ),
+    ),
   );
-  handle(IPC_CHANNELS.assetProviderList, () => requireAssetJobs().providers());
+  handle(
+    IPC_CHANNELS.assetProviderList,
+    async () =>
+      (
+        await assetCommands.execute(
+          'asset.provider_health',
+          {},
+          createAssetCommandContext(
+            requireAssetJobs(),
+            () => requireWorkspace().snapshot().assets,
+          ),
+        )
+      ).providers,
+  );
   handle(
     IPC_CHANNELS.assetProviderEstimate,
     (input: Parameters<StudioAssetJobBroker['estimate']>[0]) =>
-      requireAssetJobs().estimate(input),
+      assetCommands.execute(
+        'asset.estimate',
+        input,
+        createAssetCommandContext(
+          requireAssetJobs(),
+          () => requireWorkspace().snapshot().assets,
+        ),
+      ),
   );
-  handle(IPC_CHANNELS.assetJobSelect, (id: string, candidateId: string) =>
-    requireAssetJobs().select(id, candidateId),
+  handle(
+    IPC_CHANNELS.assetImportReviewPrepare,
+    (input: import('../contracts/asset-import-review.ts').AssetImportReviewRequest) =>
+      requireAssetJobs().prepareImportReview(input),
+  );
+  handle(
+    IPC_CHANNELS.assetImportReviewConfirm,
+    (input: import('../contracts/asset-import-review.ts').AssetImportReviewConfirm) =>
+      requireAssetJobs().confirmImportReview(input),
+  );
+  handle(
+    IPC_CHANNELS.assetImportReviewCancel,
+    (input: import('../contracts/asset-import-review.ts').AssetImportReviewCancel) =>
+      requireAssetJobs().cancelImportReview(input),
   );
   handle(
     IPC_CHANNELS.assetCandidatePreview,
@@ -2891,6 +3685,16 @@ function registerIpc(): void {
     },
   );
   handle(
+    IPC_CHANNELS.assetCandidateModelPreview,
+    (input: import('../contracts/asset-candidate-preview.ts').AssetCandidateModelPreviewRequest) => {
+      const owner = requireWorkspace(), broker = requireAssetJobs();
+      return modelImportPreviews.prepareChange(
+        owner, input?.requestId, () => workspace === owner && assetJobs === broker,
+        signal => broker.previewCandidateModel(input, { signal }),
+      );
+    },
+  );
+  handle(
     IPC_CHANNELS.assetCandidateReject,
     (id: string, candidateId: string, reason: string) =>
       requireAssetJobs().rejectCandidate(id, candidateId, reason),
@@ -2898,8 +3702,15 @@ function registerIpc(): void {
   handle(
     IPC_CHANNELS.assetCandidateRegenerate,
     async (id: string, candidateId: string, instruction: string) => {
-      const job = requireAssetJobs().regenerate(id, candidateId, instruction);
-      return requireAssetJobs().runWithPolicy(job.id);
+      return assetCommands.execute(
+        'asset.regenerate',
+        { id, candidateId, instruction },
+        createAssetCommandContext(
+          requireAssetJobs(),
+          () => requireWorkspace().snapshot().assets,
+          'human',
+        ),
+      );
     },
   );
   handle(
@@ -2907,8 +3718,35 @@ function registerIpc(): void {
     (id: string, outcome: 'confirmed-not-run' | 'confirmed-run') =>
       requireAssetJobs().reconcileAmbiguousTimeout(id, outcome),
   );
-  handle(IPC_CHANNELS.gameBuild, (profile: 'development' | 'release') =>
-    requireGameBuild().execute('build.windows', { profile }),
+  handle(IPC_CHANNELS.androidBuildStatus, () => requireAndroidBuild().status());
+  handle(IPC_CHANNELS.androidBuildSaveSdk, (versions:AndroidSdkVersions, expected:string|null, source:SourceHandoff) =>
+    requireAndroidBuild().saveVersions(versions,expected,source));
+  handle(IPC_CHANNELS.androidBuildInstallSdk, (source:SourceHandoff, expected:string|null) =>
+    requireAndroidBuild().installPackages(source,expected));
+  handle(IPC_CHANNELS.androidBuildChooseTool, async (tool:AndroidTool) => {
+    const owner = requireAndroidBuild();
+    if (!Object.hasOwn(androidToolNames,tool)) throw Error('未知的 Android 工具。');
+    const choice = await dialog.showOpenDialog({
+      title:'选择 '+androidToolNames[tool],
+      properties:tool==='nativeBuildReceipt'?['openFile']:['openDirectory'],
+      ...(tool==='nativeBuildReceipt'?{filters:[{name:'Android Player 构建清单',extensions:['json']}]}:{}),
+    });
+    if (owner !== androidBuild) throw Error('项目已切换。');
+    if (!choice.canceled && choice.filePaths[0]) owner.configure(tool,choice.filePaths[0]);
+    return owner.status();
+  });
+  handle(IPC_CHANNELS.androidBuildRun, (source: SourceHandoff, expectedConfigHash?: string | null) => {
+    if (!source) throw Error('缺少项目来源确认。');
+    return requireAndroidBuild().build(source,expectedConfigHash);
+  });
+  handle(IPC_CHANNELS.androidBuildReveal, (id:string) => {
+    const result=requireAndroidBuild().latest();
+    if (!result || result.buildId!==id || !existsSync(result.artifact)) throw Error('APK 不存在或属于另一次构建。');
+    shell.showItemInFolder(result.artifact);
+    return null;
+  });
+  handle(IPC_CHANNELS.gameBuild, (profile: 'development' | 'release', source?: import('../contracts/source-handoff.ts').SourceHandoff) =>
+    requireGameBuild().execute(process.platform==='win32'?'build.windows':'build.native', { profile, source }),
   );
   handle(
     IPC_CHANNELS.gameBuildVerify,
@@ -2920,11 +3758,173 @@ function registerIpc(): void {
     (profile: 'development' | 'release') =>
       requireGameBuild().execute('build.read_report', { profile }),
   );
-  handle(IPC_CHANNELS.changeSetList, () => requireChangeSets().list());
+  handle(
+    IPC_CHANNELS.changeSetReadResourceModelReview,
+    (
+      input: Parameters<
+        StudioCommandRegistry['readChangeSetResourceModelReview']
+      >[0],
+      requestId: string,
+    ) => {
+      const owner = requireWorkspace();
+      return modelImportPreviews.prepareChange(
+        owner,
+        requestId,
+        () => workspace === owner,
+        (signal) => owner.readChangeSetResourceModelReview(input, { signal }),
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.changeSetReadResourceReview,
+    (
+      input: Parameters<
+        StudioCommandRegistry['readChangeSetResourceReview']
+      >[0],
+      requestId: string,
+    ) => {
+      const owner = requireWorkspace();
+      return modelImportPreviews.prepareChange(
+        owner,
+        requestId,
+        () => workspace === owner,
+        (signal) => owner.readChangeSetResourceReview(input, { signal }),
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.changeSetReadFileReview,
+    (
+      input: Parameters<StudioCommandRegistry['readChangeSetFileReview']>[0],
+      requestId: string,
+    ) => {
+      const owner = requireWorkspace();
+      return modelImportPreviews.prepareChange(
+        owner,
+        requestId,
+        () => workspace === owner,
+        (signal) => owner.readChangeSetFileReview(input, { signal }),
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.changeSetList,
+    async () =>
+      (
+        await changeCommands.execute(
+          'change.list',
+          {},
+          createChangeCommandContext(requireChangeSets()),
+        )
+      ).changes,
+  );
+  handle(IPC_CHANNELS.changeSetReadSelected, (input: unknown) => {
+    const project = projectManager.getActiveProject();
+    if (!project)
+      throw new ProjectError('WORKSPACE_UNAVAILABLE', '没有打开的项目。');
+    const ids = parseSelectedChangeSetRequest(input, project.root);
+    return requireChangeSets().readSelected(ids);
+  });
+  handle(
+    IPC_CHANNELS.changeSetProposeRollback,
+    (input: Parameters<StudioChangeSetService['proposeRollback']>[0]) =>
+      changeCommands.execute(
+        'change.propose_rollback',
+        input,
+        createChangeCommandContext(requireChangeSets()),
+      ),
+  );
+  handle(
+    IPC_CHANNELS.changeSetPropose,
+    (
+      input: Parameters<StudioChangeSetService['propose']>[0],
+      requestId?: string,
+    ) => {
+      const service = requireChangeSets();
+      if (requestId === undefined)
+        return changeCommands.execute(
+          'change.propose',
+          input,
+          createChangeCommandContext(service),
+        );
+      const owner = requireWorkspace();
+      return modelImportPreviews.prepareChange(
+        owner,
+        requestId,
+        () => workspace === owner,
+        (signal) =>
+          changeCommands.execute(
+            'change.propose',
+            input,
+            createChangeCommandContext(service, signal),
+          ),
+      );
+    },
+  );
+  handle(
+    IPC_CHANNELS.changeSetRequestApproval,
+    (id: string, selection?: string[], requestId?: string) => {
+      const service = requireChangeSets(),
+        change = service.read(id);
+      const owner = requireWorkspace(),
+        flow =
+          change.reviewProtocol === 'changeset-review/2'
+            ? requireWorkbenchReview()
+            : null;
+      const approve = (signal?: AbortSignal) =>
+        flow
+          ? flow.request(change, selection, signal)
+          : service.approveAsync(id, selection, { signal });
+      return requestId === undefined
+        ? approve()
+        : modelImportPreviews.prepareChange(
+            owner,
+            requestId,
+            () => workspace === owner,
+            approve,
+          );
+    },
+  );
+  handle(
+    IPC_CHANNELS.changeSetReviewAction,
+    (action: WorkbenchReviewAction, input: unknown, requestId?: string) => {
+      const owner = requireWorkspace(),
+        flow = requireWorkbenchReview();
+      if (action === 'readFile') {
+        if (!requestId)
+          throw new ProjectError(
+            'CHANGESET_ARGUMENT_INVALID',
+            '文件审阅需要请求标识。',
+          );
+        return modelImportPreviews.prepareChange(
+          owner,
+          requestId,
+          () => workspace === owner,
+          (signal) => flow.action(action, input, signal),
+        );
+      }
+      return flow.action(action, input);
+    },
+  );
   handle(
     IPC_CHANNELS.changeSetApprove,
-    (id: string, selectedOperationIds: string[]) =>
-      requireChangeSets().approve(id, selectedOperationIds),
+    (id: string, selectedOperationIds: string[], requestId?: string) => {
+      const service = requireChangeSets();
+      if (service.read(id).reviewProtocol === 'changeset-review/2')
+        throw new ProjectError(
+          'CHANGESET_REVIEW_REQUIRED',
+          '请通过完整审阅界面确认全部内容后再批准此提案。',
+        );
+      if (requestId === undefined)
+        return service.approveAsync(id, selectedOperationIds);
+      const owner = requireWorkspace();
+      return modelImportPreviews.prepareChange(
+        owner,
+        requestId,
+        () => workspace === owner,
+        (signal) => service.approveAsync(id, selectedOperationIds, { signal }),
+      );
+    },
   );
   handle(
     IPC_CHANNELS.changeSetReject,
@@ -2939,15 +3939,26 @@ function registerIpc(): void {
   handle(IPC_CHANNELS.changeSetApply, (id: string) =>
     requireChangeSets().apply(id),
   );
-  handle(IPC_CHANNELS.changeSetTest, (id: string) =>
-    requireChangeSets().test(id),
+  handle(
+    IPC_CHANNELS.changeSetTest,
+    async (id: string) => await requireChangeSets().test(id),
   );
   handle(IPC_CHANNELS.changeSetRollback, (id: string) =>
     requireChangeSets().rollback(id),
   );
   handle(IPC_CHANNELS.codexGetState, () => codexManager.getState());
-  handle(IPC_CHANNELS.codexLoadOlderHistory, () =>
-    codexManager.loadOlderHistory(),
+  handle(
+    IPC_CHANNELS.codexImportAttachment,
+    (root: string, input: { name: string; base64: string }) => {
+      const project = projectManager.getActiveProject();
+      if (!project || project.root !== root)
+        throw new Error('项目已切换，请在当前项目重新添加附件。');
+      return importCopilotAttachment(project.root, input);
+    },
+  );
+  handle(
+    IPC_CHANNELS.codexLoadOlderHistory,
+    boundConversationAction(() => codexManager.loadOlderHistory()),
   );
   handle(IPC_CHANNELS.codexLogin, async () => {
     const login = await codexManager.loginChatGpt();
@@ -2967,92 +3978,95 @@ function registerIpc(): void {
     return codexManager.getState();
   });
   handle(IPC_CHANNELS.codexLogout, () => codexManager.logout());
-  handle(IPC_CHANNELS.codexStartTurn, (mode: CodexTurnMode, prompt: string) => {
-    if (!['ask', 'plan', 'agent', 'goal'].includes(mode)) {
-      throw new ProjectError('CODEX_MODE_INVALID', 'Codex 模式无效。');
-    }
-    return codexManager.startTurn(mode, prompt);
-  });
-  handle(IPC_CHANNELS.codexSetModel, (model: string) =>
-    codexManager.setModel(model),
+  handle(IPC_CHANNELS.codexStartTurn, startBoundCodexTurn);
+  handle(
+    IPC_CHANNELS.codexSetModel,
+    boundConversationAction((model: string) => codexManager.setModel(model)),
   );
-  handle(IPC_CHANNELS.codexSetReasoningEffort, (effort: string) =>
-    codexManager.setReasoningEffort(effort),
+  handle(IPC_CHANNELS.codexRefreshModels, (mode?: 'manual' | 'if-stale') =>
+    codexManager.refreshModels(mode),
+  );
+  handle(
+    IPC_CHANNELS.codexSetReasoningEffort,
+    boundConversationAction((effort: string) =>
+      codexManager.setReasoningEffort(effort),
+    ),
   );
   handle(
     IPC_CHANNELS.codexSetPermission,
-    (permission: 'read-only' | 'on-request') => {
-      if (!['read-only', 'on-request'].includes(permission))
-        throw new ProjectError(
-          'CODEX_PERMISSION_INVALID',
-          'Codex 权限模式无效。',
-        );
-      return codexManager.setPermission(permission);
-    },
+    boundConversationAction(
+      (
+        permission: import('./development-execution-policy.ts').NativePermissionMode,
+      ) => codexManager.setNativePermission(permission),
+    ),
   );
-  handle(IPC_CHANNELS.codexRetryTurn, () => codexManager.retryTurn());
-  handle(IPC_CHANNELS.codexCreateConversation, () =>
-    codexManager.createConversation(),
+  handle(
+    IPC_CHANNELS.codexRetryTurn,
+    boundConversationAction(() => codexManager.retryTurn()),
   );
-  handle(IPC_CHANNELS.codexSelectConversation, (threadId: string) =>
-    codexManager.selectConversation(threadId),
+  handle(IPC_CHANNELS.codexSetDevelopmentPolicy, setProjectDevelopmentPolicy);
+  handle(
+    IPC_CHANNELS.codexCreateConversation,
+    boundConversationAction(() => codexManager.createConversation()),
+  );
+  handle(
+    IPC_CHANNELS.codexSelectConversation,
+    boundConversationAction((threadId: string) =>
+      codexManager.selectConversation(threadId),
+    ),
   );
   handle(
     IPC_CHANNELS.codexSetGoal,
     (objective: string, tokenBudget?: number | null) =>
       codexManager.setGoal(objective, tokenBudget),
   );
+  handle(IPC_CHANNELS.codexAuthorizeGoalChanges, () => {
+    throw new Error('Goal 独立授权已移除，请使用统一开发权限设置。');
+  });
   handle(
     IPC_CHANNELS.codexSetGoalStatus,
-    (
-      status:
-        | 'active'
-        | 'paused'
-        | 'blocked'
-        | 'usageLimited'
-        | 'budgetLimited'
-        | 'complete',
-    ) => codexManager.setGoalStatus(status),
+    boundConversationAction(
+      (status: Parameters<CodexProcessManager['setGoalStatus']>[0]) =>
+        codexManager.setGoalStatus(status),
+    ),
   );
-  handle(IPC_CHANNELS.codexStopGoal, async () => {
-    const state = await codexManager.stopGoal();
-    if (state.threadId) {
-      const run = completionRuns?.latestForThread(state.threadId);
+
+  handle(IPC_CHANNELS.codexStopGoal, boundConversationAction(stopCurrentGoal));
+  handle(
+    IPC_CHANNELS.codexClearGoal,
+    boundConversationAction(async () => {
+      const before = codexManager.getState();
+      const run = before.threadId
+        ? completionRuns?.latestForThread(before.threadId)
+        : null;
       if (run && !['stopped', 'succeeded', 'failed'].includes(run.status)) {
-        codexManager.setCompletionRunSnapshot(
-          completionRuns?.stop(run.runId) ?? null,
+        throw new ProjectError(
+          'COMPLETION_RUN_NOT_TERMINAL',
+          '请先停止或完成 Goal，再从 Copilot 面板移除。',
         );
       }
-    }
-    return state;
-  });
-  handle(IPC_CHANNELS.codexClearGoal, async () => {
-    const before = codexManager.getState();
-    const run = before.threadId
-      ? completionRuns?.latestForThread(before.threadId)
-      : null;
-    if (run && !['stopped', 'succeeded', 'failed'].includes(run.status)) {
-      throw new ProjectError(
-        'COMPLETION_RUN_NOT_TERMINAL',
-        '请先停止或完成 Goal，再从 Copilot 面板移除。',
-      );
-    }
-    const state = await codexManager.clearGoal();
-    if (run) completionRuns?.removePresentation(run.runId);
-    return state;
-  });
-  handle(IPC_CHANNELS.codexInterruptTurn, () => codexManager.interruptTurn());
+      const state = await codexManager.clearGoal();
+      if (run) completionRuns?.removePresentation(run.runId);
+      return state;
+    }),
+  );
+  handle(
+    IPC_CHANNELS.codexInterruptTurn,
+    boundConversationAction(() => codexManager.interruptTurn()),
+  );
   handle(
     IPC_CHANNELS.codexDecideApproval,
-    (id: string | number, decision: 'accept' | 'decline') => {
-      if (decision !== 'accept' && decision !== 'decline') {
-        throw new ProjectError(
-          'CODEX_APPROVAL_INVALID',
-          'Codex 审批决策无效。',
-        );
-      }
-      return codexManager.decideApproval(id, decision);
-    },
+    boundConversationAction(
+      (id: string | number, decision: 'accept' | 'decline') => {
+        if (decision !== 'accept' && decision !== 'decline') {
+          throw new ProjectError(
+            'CODEX_APPROVAL_INVALID',
+            'Codex 审批决策无效。',
+          );
+        }
+        return codexManager.decideApproval(id, decision);
+      },
+    ),
   );
 }
 
@@ -3069,19 +4083,29 @@ async function createWindow(): Promise<void> {
       preset: 'empty-2d',
       initializeGit: false,
     });
-    openWorkspace(project.root);
+    await openWorkspace(project.root);
   }
   const requestedProject =
     process.env.AIGAME_STUDIO_OPEN_PROJECT ??
+    r9GateProject ??
     p23GateProject ??
+    p36GateProject ??
+    ui2GateProject ??
     p30GateProject ??
     candidateReviewGateProject;
   if (requestedProject && !projectManager.activeRoot) {
     const root = resolve(requestedProject);
     approvedProjects.add(root);
     const project = projectManager.openProject(root);
-    openWorkspace(project.root);
-    if (!p23GateProject && !p30GateProject && !candidateReviewGateProject) {
+    await openWorkspace(project.root);
+    if (
+      !p23GateProject &&
+      !r9GateProject &&
+      !p36GateProject &&
+      !ui2GateProject &&
+      !p30GateProject &&
+      !candidateReviewGateProject
+    ) {
       applyAiToolSettings();
       await codexManager.start(project.root);
       applyAgentSettings();
@@ -3093,7 +4117,18 @@ async function createWindow(): Promise<void> {
     minWidth: 960,
     minHeight: 640,
     frame: false,
-    show: !smokeMode,
+    show: false,
+    // Automated UI journeys retain a real rendered window and synthetic input,
+    // but must never activate over the user's foreground application.
+    focusable: !smokeMode,
+    icon: join(
+      applicationRoot,
+      'dist',
+      'electron',
+      'renderer',
+      'brand',
+      'forgepilot.ico',
+    ),
     backgroundColor: '#080b11',
     webPreferences: {
       preload: preloadEntry,
@@ -3102,10 +4137,18 @@ async function createWindow(): Promise<void> {
       sandbox: true,
       webSecurity: true,
       spellcheck: false,
+      backgroundThrottling: !smokeMode,
     },
   });
   mainWindow = window;
+  window.webContents.on(
+    'did-start-navigation',
+    (_event, _url, inPlace, mainFrame) => {
+      if (mainFrame && !inPlace) retireWorkbenchReview();
+    },
+  );
   window.webContents.on('render-process-gone', (_event, details) => {
+    retireWorkbenchReview();
     if (window.isDestroyed() || details.reason === 'clean-exit') return;
     rendererRecovery = {
       count: (rendererRecovery?.count ?? 0) + 1,
@@ -3114,7 +4157,13 @@ async function createWindow(): Promise<void> {
     };
     rendererRecoveryTask = window.loadFile(rendererEntry).then(() => undefined);
   });
-  if (persistedWindow?.maximized) window.maximize();
+  // Reveal only after the first complete page paint. Maximizing a hidden
+  // BrowserWindow can also show it, so restore that state at the same boundary.
+  window.once('ready-to-show', () => {
+    if (smokeMode || window.isDestroyed()) return;
+    if (persistedWindow?.maximized) window.maximize();
+    window.show();
+  });
   window.on('maximize', () => publishWindowState(window));
   window.on('unmaximize', () => publishWindowState(window));
   window.on('enter-full-screen', () => publishWindowState(window));
@@ -3141,8 +4190,11 @@ async function createWindow(): Promise<void> {
       type: 'warning',
       title: '关闭 AI Game Studio？',
       message: '仍有工作正在进行',
-      detail: `${risks.join('、')}。关闭可能中断工作；未保存文档不会自动丢弃。`,
-      buttons: ['返回 Studio', '仍然关闭'],
+      detail: `${risks.join('、')}。关闭可能中断工作。${closeState.dirtyDocuments > 0 ? '未保存修改将丢失；请选择“返回 Studio”并保存，或明确放弃修改。' : '请确认是否中断这些任务。'}`,
+      buttons: [
+        '返回 Studio',
+        closeState.dirtyDocuments > 0 ? '放弃修改并关闭' : '仍然关闭',
+      ],
       defaultId: 0,
       cancelId: 0,
     });
@@ -3161,13 +4213,57 @@ async function createWindow(): Promise<void> {
   });
   await window.loadFile(rendererEntry);
 
-  if (p15QualityGateParent) {
+  if (smokeMode) {
+    // Chromium may process trusted test input without activating an OS window.
+    // This affects only automated journeys; interactive focus remains native.
+    window.webContents.debugger.attach('1.3');
+    await window.webContents.debugger.sendCommand(
+      'Emulation.setFocusEmulationEnabled',
+      { enabled: true },
+    );
+  }
+
+  if (r9GateProject) {
+    const { verifyScheduling } = await import('./scheduling-verification.ts');
+    // Isolate the external AI port; project and workspace IPC stay real.
+    codexManager.start = async () => codexManager.getState();
+    await verifyScheduling(window, {
+      nativeMcp: () => {
+        const address = assetBrokerBridge?.address();
+        if (
+          !address ||
+          typeof address === 'string' ||
+          !projectManager.activeRoot
+        )
+          throw new Error(
+            'Product runtime bridge is not listening for the active project.',
+          );
+        return {
+          projectRoot: projectManager.activeRoot,
+          config: engineMcpLaunch(applicationRoot, process.execPath, '', {
+            url: `http://127.0.0.1:${address.port}/v1/asset-tools`,
+            token: assetBrokerBridgeToken,
+          }),
+        };
+      },
+      approveProject: (root) => {
+        approvedProjects.add(resolve(root));
+      },
+    });
+    quitWithCode(0);
+  } else if (p36GateProject) {
+    await verifyModelPreview(window, applicationRoot, codexManager);
+    retireWorkbenchReview();
+    workspace?.dispose();
+    projectManager.closeProject();
+    quitWithCode(0);
+  } else if (p15QualityGateParent) {
     const gate = await runP15QualityGate(window);
     const feedback = await verifyTestFeedback(
       window,
       projectManager.activeRoot!,
       applicationRoot,
-      { kernelCliPath, scriptHostPath: projectScriptHostPath },
+      { kernelCliPath, worldRuntimePath },
     );
     const reviewFeedback = await verifyChangeReview(
       window,
@@ -3179,6 +4275,56 @@ async function createWindow(): Promise<void> {
       window,
       projectManager.activeRoot!,
       applicationRoot,
+      (operation) => {
+        ipcMain.removeHandler(IPC_CHANNELS.codexStopGoal);
+        handle(IPC_CHANNELS.codexStopGoal, operation);
+        return () => {
+          ipcMain.removeHandler(IPC_CHANNELS.codexStopGoal);
+          handle(
+            IPC_CHANNELS.codexStopGoal,
+            boundConversationAction(stopCurrentGoal),
+          );
+        };
+      },
+      (operation) => {
+        ipcMain.removeHandler(IPC_CHANNELS.codexStartTurn);
+        handle(IPC_CHANNELS.codexStartTurn, operation);
+        return () => {
+          ipcMain.removeHandler(IPC_CHANNELS.codexStartTurn);
+          handle(IPC_CHANNELS.codexStartTurn, startBoundCodexTurn);
+        };
+      },
+      (operation) => {
+        ipcMain.removeHandler(IPC_CHANNELS.codexSetGoalStatus);
+        handle(IPC_CHANNELS.codexSetGoalStatus, operation);
+        return () => {
+          ipcMain.removeHandler(IPC_CHANNELS.codexSetGoalStatus);
+          handle(
+            IPC_CHANNELS.codexSetGoalStatus,
+            boundConversationAction(
+              (status: Parameters<CodexProcessManager['setGoalStatus']>[0]) =>
+                codexManager.setGoalStatus(status),
+            ),
+          );
+        };
+      },
+      (operation) => {
+        ipcMain.removeHandler(IPC_CHANNELS.codexSetPermission);
+        handle(IPC_CHANNELS.codexSetPermission, operation);
+        return () => {
+          ipcMain.removeHandler(IPC_CHANNELS.codexSetPermission);
+          handle(
+            IPC_CHANNELS.codexSetPermission,
+            boundConversationAction(
+              (
+                permission: Parameters<
+                  CodexProcessManager['setNativePermission']
+                >[0],
+              ) => codexManager.setNativePermission(permission),
+            ),
+          );
+        };
+      },
     );
     projectManager.closeProject();
     quitWithCode(
@@ -3191,7 +4337,7 @@ async function createWindow(): Promise<void> {
       preset: 'empty-2d',
       initializeGit: false,
     });
-    openWorkspace(project.root);
+    await openWorkspace(project.root);
     applyAiToolSettings();
     const doctor = projectManager.doctor();
     const codex = await codexManager.start(project.root);
@@ -3207,11 +4353,13 @@ async function createWindow(): Promise<void> {
     const validation = requireWorkspace().execute('project.validate').data as {
       ok?: boolean;
     };
-    const runtime = requireWorkspace().execute('runtime.start', {
-      ticks: 3,
-      seed: 20260902,
-    }).data as { status?: string };
-    const build = requireGameBuild().execute('release.package');
+    const runtime = (
+      await requireWorkspace().executeAsync('runtime.start', {
+        ticks: 3,
+        seed: 20260902,
+      })
+    ).data as { status?: string };
+    const build = await requireGameBuild().execute('release.package');
     const player = spawnSync(
       join(build.outputDirectory, build.executable),
       ['--verify'],
@@ -3232,7 +4380,7 @@ async function createWindow(): Promise<void> {
       ok:
         doctor.ok &&
         codex.status === 'ready' &&
-        codex.version === '0.152.1' &&
+        codex.version === PINNED_CODEX_VERSION &&
         validation.ok === true &&
         runtime.status === 'completed' &&
         player.status === 0 &&
@@ -3252,20 +4400,23 @@ async function createWindow(): Promise<void> {
     quitWithCode(gate.ok ? 0 : 1);
   } else if (p23GateProject) {
     const gate = await runP23QualityGate(window);
+    retireWorkbenchReview();
     workspace?.dispose();
     projectManager.closeProject();
     quitWithCode(gate.ok ? 0 : 1);
   } else if (p30GateProject) {
     const gate = await runP30ObservationGate(window);
+    retireWorkbenchReview();
     workspace?.dispose();
     projectManager.closeProject();
     quitWithCode(gate.ok ? 0 : 1);
   } else if (candidateReviewGateProject) {
     const gate = await runCandidateReviewGate(window);
+    retireWorkbenchReview();
     workspace?.dispose();
     projectManager.closeProject();
     quitWithCode(gate.ok ? 0 : 1);
-  } else if (smokeMode) {
+  } else if (smokeMode && !ui2GateProject) {
     const probe = (await window.webContents.executeJavaScript(`({
       hasBridge: typeof window.aiGameStudio === 'object',
       bridgeKeys: Object.keys(window.aiGameStudio ?? {}).sort(),
@@ -3299,7 +4450,8 @@ void app
   .then(async () => {
     app.setAppUserModelId('dev.aigamekernel.studio');
     migrateLegacyProviderConnections(settingsService, credentialVault);
-    if (!smokeMode || p20GateParent) await startAssetBrokerBridge();
+    if (!smokeMode || p20GateParent || r9GateProject)
+      await startAssetBrokerBridge();
     registerIpc();
     await createWindow();
   })
@@ -3308,7 +4460,18 @@ void app
     app.exit(1);
   });
 
-app.on('before-quit', () => {
+let previewQuitRetired = false;
+app.on('before-quit', (event) => {
+  if (!previewQuitRetired && workspace) {
+    event.preventDefault();
+    void Promise.all([modelImportPreviews.retire(workspace), workspace.retireRuntimeSessions()])
+      .catch((error) => console.error('NATIVE_PREVIEW_QUIT_FAILED', error))
+      .finally(() => {
+        previewQuitRetired = true;
+        app.quit();
+      });
+    return;
+  }
   void codexManager.stop();
   stopAssetBrokerBridge();
   projectManager.closeProject();

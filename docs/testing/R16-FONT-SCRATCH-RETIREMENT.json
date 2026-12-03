@@ -1,0 +1,9 @@
+{
+  "identity": "r16-font-scratch-retirement/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "scope": "Compiler-owned pinned-font scratch lifetime, not IPC response lifetime or whole-parent RSS qualification.",
+  "hypothesis": "loadNativeUiFontV2 allocates one exclusive full-font Buffer, hashes and parses it, then returns only copied cmap groups. Explicitly retiring its backing on success and failure can eliminate deferred scratch storage without caching admission or changing file validation.",
+  "cases": ["successful-admission-retires-exclusive-scratch-and-preserves-coverage", "changed-font-failure-retires-exclusive-scratch", "size-failure-allocates-no-font-scratch"],
+  "measurement": "Intercept Buffer.alloc synchronously only around the real loader; retain references to matching owned allocations and record their backing byteLength immediately after return/throw. No GC or RSS inference. Compare admitted coverage against an independently parsed original for every Unicode scalar after retirement. Preserve changed-size/hash rejection and caller-owned font bytes.",
+  "limits": "This does not establish that the observed 17MiB main-process peak comes solely from this loader; asynchronous presentation reads and IPC copies remain separate. No whole R16 acceptance or memory budget changes."
+}

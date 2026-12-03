@@ -1,0 +1,15 @@
+{
+  "identity": "studio-static-decoration/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "task": "N08-01",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-H6KYnY/candidate.json",
+  "allocatorEvidence": "artifacts/engine-product/N08/stable-shell-gpu-pairs-oalVXU/gpu-pairs-analysis.json",
+  "priorPaintEvidence": "artifacts/engine-product/N08/paint-trace-28tdh3kg/paint-analysis.json",
+  "rejectedExperiments": ["artifacts/engine-functional/N08/studio-summary-paint/run-i4giig/result.json", "artifacts/engine-functional/N08/studio-summary-layer/run-CODxjD/result.json"],
+  "hypothesis": "The live Tick card repaints rounded decoration with changing text. Keep text in its existing rasterization context and isolate only the static decorative background. This addresses repeated rounded-paint allocation without promoting text or changing cache capacities. Existing sampled SkPath evidence is a hypothesis input, not proof that this accounts for all current private-commit growth.",
+  "selectedCss": ".runtime-summary-grid article:first-child{position:relative;isolation:isolate;border-color:transparent;border-radius:0;background:transparent}.runtime-summary-grid article:first-child::before{content:\"\";position:absolute;inset:-1px;z-index:-1;pointer-events:none;border:1px solid var(--border);border-radius:8px;background:color-mix(in srgb,var(--panel),transparent 8%);transform:translateZ(0)}",
+  "work": "Use the current built ordinary Workbench through its native bootstrap for the original first three complete lifetimes, 360 changing frames, audio32, all forty original assertions, three DPI transitions, six trace windows and six original static game-row pixel pairs. Product files are unchanged during this experiment.",
+  "acceptance": "Full-window geometry and exact decoded RGBA must match with the decoration rule enabled and disabled at every paused DPI. During changing-frame traces, the separate static decorative layer must avoid recurrent paint while the Tick value continues to change. Preserve unknown trace nodes explicitly. Reject adoption if either pixel parity or static-paint isolation fails. Functional PASS alone is insufficient.",
+  "limits": "Keep existing observer transport limits and compare full PNGs offline. No GC, added numeric warmup, capacity change, quality reduction, cadence reduction or unchanged numeric retry. The small added compositor layer still counts toward later ordinary memory qualification.",
+  "qualification": "DIAGNOSTIC_ONLY"
+}

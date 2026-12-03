@@ -1,0 +1,28 @@
+{
+  "identity": "r17-typescript-first-use-contract/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "authority": "docs/testing/R17-CONSTRUCTION-WORK-ORDER-PROPOSAL.json",
+  "parentContract": "docs/design/R17-TYPESCRIPT-LOADING-CONTRACT-v1.json",
+  "preparation": "artifacts/engine-functional/r17-typescript-first-use/prepared-f3Edfl/preparation.json",
+  "failureBaseline": [
+    "artifacts/engine-functional/R17/P88-01-bundled-source-parity/run-VWWBEW/result.json",
+    "artifacts/engine-functional/R17/P88-01-source-parity/run-IgG9lZ/result.json"
+  ],
+  "diagnostic": "artifacts/engine-functional/r17-proposal-worker-cpu/run-PI5uX4/report.json",
+  "selection": "Same installed TypeScript package and version, resolved by Node createRequire from the host module. No installation, fallback, proxy API or alternative compiler.",
+  "change": "Resolve the synchronous compiler/parser API at its first actual operation, rather than on importing the registry. Valid JSON, text search and source IR edits need no TypeScript compiler. TS/TSX diagnostics, malformed JSON diagnostics, native module compilation, dependency parsing and installed SDK checks retain the exact API and options.",
+  "ownership": "Node CommonJS module cache owns the exact installed object for the process lifetime. No authored input/result cache is added. A private one-shot preview process still ends after its proposal. Installed dependency upgrades require the existing process restart; this change does not install or hot reload dependencies.",
+  "cost": "Zero TypeScript loads on unused ordinary registry import and source-only edits; one module evaluation at the first actual compiler/parser use. Each later use resolves the same Node-cached object. Compiler cache keys, source hashes, output and diagnostics remain unchanged.",
+  "failure": "Loading and compiler errors propagate at the actual operation. A failed module load is never fabricated as successful or turned into an alternate implementation. Existing failed-session, validation and transaction handling remain in force.",
+  "verification": [
+    "Actual cold child registry import and source-only edit without any TypeScript load",
+    "Exact before/after module emission, dependency rejection, language diagnostic and compiler cache comparisons",
+    "Installed SDK positive and negative declaration/type cases",
+    "Current source and ordinary bundled neutral authoring journey with original parity assertions",
+    "Original fixed 8 warm/24 measured samples per path/preset, seed1701 and 1000ms budget",
+    "Targeted strict typing/lint and real TS/Cargo architecture dependency guard"
+  ],
+  "limits": "No lock, approval, audit, validation, worker isolation, inverse bytes or source budget changes. Child RSS, queue and full R17 qualification remain separate unmeasured obligations.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

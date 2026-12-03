@@ -1,0 +1,27 @@
+{
+  "version": "r10-engine-policy-source/1",
+  "acceptanceId": "P61-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Compiled source and host admission of engine-owned component authority",
+  "contract": {
+    "field": "engine_write_policy",
+    "version": "native-engine-write-policy/1",
+    "components": "Unique stable ComponentKey array, at most 65536; omitted/null/empty means no engine-owned components"
+  },
+  "expectations": [
+    "Unknown versions and fields reject during strict source deserialization; duplicate or over-limit keys reject with SDK_ENGINE_OWNERSHIP_INVALID before VM creation",
+    "Source ordering does not affect identity; nonempty ownership changes execution identity; empty and omitted selection preserve existing identity",
+    "Fresh open and checkpoint restore install the same source policy after world models and before guest execution",
+    "Compiled NativeProgram and JSON-lines process adapter produce identical checkpoints under the same source and ticks",
+    "Restoration with absent or changed source ownership rejects before swapping the live session; existing session and checkpoint remain usable",
+    "A guest with explicit writable keys and namespace still cannot mutate an engine-owned component after open or restore",
+    "Embedded Player persistence retains source ownership and continues deterministically after load"
+  ],
+  "commands": [
+    "cargo test --locked -p ai-game-script-host --lib",
+    "cargo test --locked -p ai-game-script-host --bin native-runtime",
+    "cargo test --locked -p ai-game-player --bin ai-game-player native_player_save_engine_policy"
+  ],
+  "notCovered": ["public game manifest/compiler selection", "automatic physics stepping", "solver disk codec", "physics window journey", "performance qualification"],
+  "qualification": "NOT_RUN"
+}

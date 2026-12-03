@@ -1,0 +1,27 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-session-host/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Framework-owned bounded worker host with owner-thread native child and complete semantic RPC; initial headless CLI integration",
+  "limits": {
+    "youngMiB": 8,
+    "oldMiB": 512,
+    "stackMiB": 8,
+    "requests": 16
+  },
+  "expectations": [
+    "Prepare/compile/projection and JSON native protocol run in bounded worker; Rust still executes all gameplay",
+    "Owner thread owns ChildProcess handle; worker crash/close kills and waits for child, without relying on unverified PID killing",
+    "RPC returns full advance/checkpoint/observation values; same authoritative state as direct session",
+    "Close rejects pending requests, releases worker and child, and is idempotent",
+    "Ordinary projectctl native-run uses host; no changes to QuickJS isolation, native session5 or SDK visibility semantics",
+    "Opening malformed project and worker failure release any started child"
+  ],
+  "commands": [
+    "node scripts/check-r10-native-session-host.ts",
+    "node scripts/check-r10-native-lifecycle.ts"
+  ],
+  "report": "artifacts/r10-native-session-host-v1/run-*/result.json",
+  "qualification": "NOT_RUN",
+  "remaining": "Studio render/trace integration and full lifecycle/performance qualification are not completed by CLI integration"
+}

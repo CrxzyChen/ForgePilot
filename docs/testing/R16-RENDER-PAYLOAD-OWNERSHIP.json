@@ -1,0 +1,10 @@
+{
+  "identity": "r16-render-payload-ownership/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_PRODUCT_EDIT",
+  "evidence": "Actual owned Workbench eligibility run-IcqaQN reports stable payload identity but unfrozen payload/arrays after bridge transport, plus five preview decoders despite zero drawables. Component-only raster success did not reach the ordinary host; run-PgGALa remains0/2FAIL.",
+  "target": "Each runtime publication subscription owns detached immutable render payloads using the existing bounded ImmutableRenderTransport copier. Cold mutable wire inputs are not frozen/mutated; reuse publications retain the owned payload without traversing its graph. Delta rows preserve unaffected owned references. Refresh, ordering, cancellation, failure and existing public protocol remain unchanged. This is internal receiver ownership, not a new SDK selection.",
+  "rasterAdmission": "Frame image exclusion concerns visible drawable asset references, not unrelated preview images retained in the decoder map. Keep mutable standalone component payloads ineligible; do not weaken deep immutability checks to make host tests pass.",
+  "tests": "Mutable bridge-like reset and600 actual encoder reuse publications, original values and Tick ordering, zero warm own-key traversals, deep immutability and caller detachment, independently owned subscriptions and delta reuse; preserve original publication refresh/liveness/store/delta/audio regressions. Current ordinary Workbench must show advancing presentation Ticks with unchanged raster counts.",
+  "limits": "No retained-memory, RSS, audio output or full R16 claim from ownership assertions. Historical failed host, diagnostic early stop and immutable source snapshots remain.",
+  "qualification": "NOT_RUN"
+}

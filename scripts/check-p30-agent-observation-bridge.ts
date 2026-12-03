@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import {
   cpSync,
@@ -17,7 +18,7 @@ const projectRoot = join(temporary, 'tank-arena');
 let runningChild: ReturnType<typeof spawn> | null = null;
 
 try {
-  cpSync(join(repository, 'examples', 'tank-arena'), projectRoot, {
+  cpSync(join(repository, 'fixtures', 'authoring', 'tank-arena'), projectRoot, {
     recursive: true,
     filter: (source) =>
       !['.git', '.aigame', 'out', 'dist'].includes(
@@ -41,11 +42,11 @@ try {
           'debug',
           'kernelctl.exe',
         ),
-        AIGAME_STUDIO_SCRIPT_HOST: join(
+        AIGAME_STUDIO_WORLD_RUNTIME: join(
           repository,
           'target',
           'debug',
-          'project-script-host.exe',
+          'game-runtime.exe',
         ),
         AIGAME_STUDIO_GAME_RUNTIME: join(
           repository,
@@ -100,7 +101,16 @@ try {
   const content = <T>(response: Record<string, unknown>): T => {
     assert.equal(response.error, undefined, JSON.stringify(response.error));
     const result = response.result as
-      | { structuredContent?: T; isError?: boolean }
+      | {
+          structuredContent?: T;
+          isError?: boolean;
+          content?: Array<{
+            type: string;
+            mimeType?: string;
+            data?: string;
+            text?: string;
+          }>;
+        }
       | undefined;
     assert.equal(
       result?.isError,
@@ -109,8 +119,46 @@ try {
     );
     const value = result?.structuredContent;
     assert(value, JSON.stringify(response));
+    type FrameRecord = { frameArtifact?: { sha256: string } };
+    const record = value as FrameRecord & {
+      observation?: FrameRecord;
+      studio?: FrameRecord;
+      player?: FrameRecord;
+    };
+    const frames = record.frameArtifact
+      ? [record]
+      : record.observation?.frameArtifact
+        ? [record.observation]
+        : record.studio?.frameArtifact && record.player?.frameArtifact
+          ? [record.studio, record.player]
+          : [];
+    if (frames.length) {
+      const images = result!.content!.filter((c) => c.type === 'image');
+      assert.equal(
+        images.length,
+        frames.length,
+        'Runtime evidence must carry actual MCP pixels',
+      );
+      images.forEach((image, index) => {
+        assert.equal(image.mimeType, 'image/png');
+        assert.equal(
+          createHash('sha256')
+            .update(Buffer.from(image.data!, 'base64'))
+            .digest('hex'),
+          frames[index]!.frameArtifact!.sha256,
+        );
+        assert(!JSON.stringify(value).includes(image.data!));
+      });
+    }
     return value;
   };
+
+  const initialized = await rpc(0, 'initialize', {});
+  assert.equal(
+    (initialized.result as { serverInfo: { version: string } }).serverInfo
+      .version,
+    JSON.parse(readFileSync(join(repository, 'package.json'), 'utf8')).version,
+  );
 
   const toolsResponse = await rpc(1, 'tools/list', {});
   const tools =

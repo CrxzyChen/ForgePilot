@@ -1,0 +1,23 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-compiler-cache/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Bounded immutable TS emission cache shared by ordinary native project prepare/open/restore",
+  "expectations": [
+    "Key binds TypeScript version, fixed compiler options, source filename and exact source content hash",
+    "Repeated unchanged load compiles once, source or filename change compiles again",
+    "Only emitted strings retained; no AST, source files, project permissions or mutable command objects cached",
+    "Each project load still reads/hashes/revalidates source, manifest, schema, permissions and file race guards",
+    "LRU capped by entry count and charged UTF-16 bytes; oversized outputs are returned without caching; compile failures never cached",
+    "Real loader produces same emitted source and project revision on hit; edited/restored source yields appropriate revision and diagnostics"
+  ],
+  "limits": {
+    "entries": 128,
+    "chargedBytes": 8388608
+  },
+  "commands": [
+    "node scripts/check-r10-native-compiler-cache.ts"
+  ],
+  "report": "artifacts/r10-native-compiler-cache-v1/result.json",
+  "qualification": "NOT_RUN"
+}

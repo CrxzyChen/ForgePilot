@@ -1,0 +1,22 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Host PlayerSaveStore actual filesystem fault handling, not power-loss durability or all native persistence qualification",
+  "faults": [
+    "partial-write",
+    "flush",
+    "close",
+    "rename",
+    "rename-and-unlink",
+    "write-and-close"
+  ],
+  "expectations": [
+    "Each fault runs in an isolated Node process and temporary save root using production PlayerSaveStore",
+    "Initial slot bytes and digest remain exactly unchanged after an interrupted replacement; a new store reads the original data",
+    "All save I/O failures surface SAVE_WRITE_FAILED even when cleanup also fails; report cleanup failures rather than hide them",
+    "Normal replacement succeeds and changes saved data; all injected functions are restored and test handles released",
+    "Retain per-case errors, hashes, temporary-file observations and child exit codes"
+  ],
+  "command": "node scripts/check-r10-save-io-faults.ts",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,30 @@
+{
+  "revision": "r10-native-audio-concurrency/4",
+  "acceptanceId": "P62-01",
+  "presets": [
+    "empty-2d",
+    "empty-3d",
+    "empty"
+  ],
+  "repetitions": 3,
+  "batches": [
+    1,
+    8
+  ],
+  "voices": 128,
+  "overflowVoices": 129,
+  "sequence": "v1 voice controls retained; compare full Tick 12 checkpoint across batch sizes and repetitions; close writer, require distinct nonzero reader PID, reject a volume=2 forged checkpoint without state change, then restore Tick 8 and continue to 12",
+  "expected": [
+    "18 cases and 18 pairs of distinct host PIDs",
+    "Rejected restore preserves full checkpoint and audio snapshot",
+    "Recovered execution equals uninterrupted execution",
+    "All v1 capacity and playback-state assertions retained",
+    "Production savePersistent writes Tick 8 to an isolated disk slot; new host loadPersistent restores it",
+    "Missing, truncated and checksum-corrupt saves leave checkpoint, audio snapshot and supplied slot bytes unchanged",
+    "Saved receipt hash matches subsequent loaded receipt; disk restoration continues identically to uninterrupted execution",
+    "Inject one fsync failure and one final rename failure during Tick 12 save over Tick 8 slot; each yields SAVE_WRITE_FAILED, old bytes and current state unchanged, no temporary files",
+    "After restoring filesystem functions, save Tick 12 to recovery slot and load in reader, matching complete checkpoint"
+  ],
+  "command": "node scripts/check-r10-native-audio-concurrency.ts",
+  "scope": "Production persistence pipeline with test-process-local injected fsync/rename errors, real temporary files, separate native reader; not power loss, disk-full hardware or Player qualification"
+}

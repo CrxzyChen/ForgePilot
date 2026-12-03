@@ -1,0 +1,18 @@
+{
+  "acceptanceId": "P59-02",
+  "supports": "P60-01 foundation; not spatial-query acceptance",
+  "fixtureRevision": "native-transform2d/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "convention": "column-vector affine [a,b,c,d,tx,ty], world=parent*local, degrees CCW, missing transform=identity",
+  "expectations": [
+    "Nonuniform scale followed by child rotation preserves shear in the full affine matrix",
+    "Only changed transforms/reparented objects and their descendants recompute; unrelated gameplay fields and empty Ticks do no transform work",
+    "No-op transform writes do no matrix work or matrix delta",
+    "Reparenting, removing a transform, spawning a hierarchy and subtree deletion update only affected derived entries",
+    "Duplicate transform components and nonfinite composed matrices reject before world commit; components, metadata and derived cache remain unchanged",
+    "Snapshots persist authoritative source data only; a fresh restore reconstructs the exact derived matrices",
+    "Deep hierarchies use iterative traversal; reference full composition matches incremental updates",
+    "Derived transform data is emitted as bounded changed-ID deltas and retains semantic IDs"
+  ],
+  "qualification": "NOT_RUN"
+}

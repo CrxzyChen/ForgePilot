@@ -1,0 +1,9 @@
+{
+  "identity": "n08-cadence-phases-main-fence-probe/1",
+  "status": "FROZEN_BEFORE_CORRECTED_FUNCTIONAL_RUN",
+  "failure": "artifacts/engine-functional/N08/cadence-phases-picture/run-aA8gxv/result.json",
+  "finding": "Original probe delayed the next fence, which is animation completion. All 28 real fences retired; 23 forced pending polls, zero early reads/blocking waits/errors. The separate assertion of naturally occurring previous-main-frame waits observed zero, so that branch was untested. Preserve the failed gate.",
+  "change": "Test-only renderer marks main-frame fence construction. Existing actual-WebGL fence probe forces those marked syncs to report TIMEOUT_EXPIRED for three original polls too. No added polling/tasks, no production source edit. Preserve all original assertions including mainDrawWaits>0, exact stationary pixels, pending composed image, input dispatch, cleanup and real device restoration.",
+  "qualification": "NOT_RUN",
+  "performanceSampling": "This is fault injection only; never use it for performance."
+}

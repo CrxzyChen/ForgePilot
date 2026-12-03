@@ -1,0 +1,15 @@
+{
+  "identity": "r17-compile-diagnostics/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "contract": "docs/design/R17-COMPILE-DIAGNOSTIC-CONTRACT-v1.json",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "baselineDelivery": "artifacts/engine-functional/r17-mcp-output-native/prepared-irKaof/prepared.json",
+  "entries": ["human-service", "source-mcp", "packaged-mcp"],
+  "path": "scripts/neutral.ts",
+  "source": "// Compiler address probe\r\nimport { defineSystem } from '@aigame/sdk';\r\nexport const emoji = '中文😀'; export const broken = ;\r\nexport const second = ;\r\nexport const update = defineSystem({onFixedUpdate(){}});\r\n",
+  "observerRequestTimeoutMs": 90000,
+  "observerWireBytesPerProcess": 16777216,
+  "expected": "All original presets/entries reject real compilation with the exact two installed-TypeScript CommonJS emission error codes/messages and one-based UTF-16 spans in native-compile-diagnostics/1. No output/success report; exact source restore and subsequent normal diagnostics succeed.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

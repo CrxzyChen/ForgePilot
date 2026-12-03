@@ -8,6 +8,7 @@ export type CopilotActivity = {
   updatedAt: number;
 };
 export type CopilotFeedback = {
+  timeline?: Array<{ id: string; kind: 'message' | 'activity'; text?: string }>;
   startedAt: number;
   updatedAt: number;
   items: CopilotActivity[];
@@ -109,7 +110,28 @@ export function reduceFeedback(
 ): CopilotFeedback {
   const state = previous ?? { startedAt: now, updatedAt: now, items: [] };
   const items = [...state.items];
+  const timeline = [...(state.timeline ?? [])];
   const raw = value.item;
+  const message = raw as
+    | { id?: string; type?: string; text?: string }
+    | undefined;
+  const delta = method === 'item/agentMessage/delta';
+  const messageId = delta ? value.itemId : message?.id;
+  if (
+    typeof messageId === 'string' &&
+    (delta ||
+      ((method === 'item/started' || method === 'item/completed') &&
+        message?.type === 'agentMessage'))
+  ) {
+    const index = timeline.findIndex((entry) => entry.id === messageId);
+    const previousText = index >= 0 ? (timeline[index].text ?? '') : '';
+    const text = delta
+      ? previousText + (typeof value.delta === 'string' ? value.delta : '')
+      : (message?.text ?? previousText);
+    const entry = { id: messageId, kind: 'message' as const, text };
+    if (index >= 0) timeline[index] = entry;
+    else timeline.push(entry);
+  }
   if (
     (method === 'item/started' || method === 'item/completed') &&
     raw &&
@@ -117,6 +139,8 @@ export function reduceFeedback(
   ) {
     const item = projectActivity(raw as Record<string, unknown>, now);
     if (item) {
+      if (!timeline.some((entry) => entry.id === item.id))
+        timeline.push({ id: item.id, kind: 'activity' });
       const index = items.findIndex((old) => old.id === item.id);
       if (index >= 0) item.startedAt = items[index].startedAt;
       if (method === 'item/completed' && item.status === 'inProgress')
@@ -145,5 +169,10 @@ export function reduceFeedback(
         items[index] = { ...items[index], status: 'ended', updatedAt: now };
     }
   }
-  return { ...state, updatedAt: now, items: items.slice(-80) };
+  return {
+    ...state,
+    updatedAt: now,
+    items: items.slice(-80),
+    timeline: timeline.slice(-160),
+  };
 }

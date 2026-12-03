@@ -1,0 +1,22 @@
+{
+  "identity": "ui-canvas-pool/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "task": "N08-01",
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\ui-canvas-pool-before-0v1ic6j5\\result.json",
+  "hypothesis": "Current NativeUiSurfaceV2 reuses its two paint buffers within a lifetime but creates new HTML canvases and 2D contexts in every new surface. Reuse retired zero-sized canvases across surfaces to reduce recurring browser/context construction. This is not a claim that their turnover explains all observed GPU private growth.",
+  "ownership": "One idle pool per Document in a WeakMap, only internally created canvases, exclusive active leases, at most 64 idle canvases, zero width/height and no connected nodes, styles or project-specific attributes. The document lifetime owns idle objects; no resource, glyph lease, image, font, node ID or session reference is retained.",
+  "reuse": "Default HTML 2D context options stay unchanged. Clear bitmap and state through zero dimensions before reuse; lost contexts, foreign/adopted canvases and overflow are not retained. Pixel dimensions, staged failure cleanup and active paint bytes preserve original admission.",
+  "bounds": {
+    "idleCanvases": 64,
+    "idlePixelBytes": 0,
+    "activePaintBytes": 268435456
+  },
+  "verification": [
+    "Independent native Canvas create/getContext accounting, repeated surface lifetimes, exclusive leases and stale-state/pixel isolation.",
+    "DPI 1/1.5/2 exact pixels versus pre-change source; original storage capacity and resize/failure gates without weakened assertions.",
+    "Capacity overflow, owner document separation, context-loss retirement, removal and zero-sized close.",
+    "Actual ordinary entry: original three lifetimes, 360 captures, six pixel pairs, forty assertions, audio32 and actual child retirement. Then unchanged full numeric windows and budgets."
+  ],
+  "prohibitions": "No GC/purge, hidden workload, changed raster hint or font, attached staging buffers, altered scene limits, favorable unchanged retry, installation or publication.",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,35 @@
+{
+  "identity": "n08-direct-visual-delivery/1",
+  "date": "2026-10-22",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": {
+    "evidence": "artifacts/engine-product/N08/host-services-verification-k0wo1j0v/display-busy-retry-complete-acceptance.json",
+    "sha256": "1e763129ea4931fe93191dee272c06fef0350aebadb80822122c801e1c2fa27b",
+    "sources": "artifacts/engine-product/N08/direct-visual-delivery-mo5fk553/baseline.json"
+  },
+  "ordinaryPath": "PresentationPreparer publishes immutable complete visual state directly to RenderOwner; RenderOwner owns monitor-rate demand pacing independently of window receipt consumption.",
+  "invariants": [
+    "Simulation remains ordered and deterministic; no per-Tick display ACK or GPU wait is added.",
+    "Reliable input/audio/UI/persistence/control receipts remain ordered, bounded and exactly once; reliable backpressure remains explicit.",
+    "Only complete validated visual states may be coalesced. Resolve base-dependent updates before publication. Share immutable payloads without copying palettes for both consumers.",
+    "Validate session, execution revision, generation, sequence, Tick, controller provenance and byte reservations before publication; lifecycle boundaries fence old versions.",
+    "Scene replacement and projection recovery suspend visual publication/draw until explicit validated installation; GPU/device/window-handle recovery remains ordered.",
+    "Close/cancel/failure cannot be undone by a late preparation, completion or initialization; retire actual owners and leases.",
+    "UI semantic layout stays on interaction owner; complete captured UI paint state is an independent versioned context, retaining initial painter ownership across coalescing.",
+    "Normal render completions cannot require a window ACK or grow unbounded; failures, lifecycle results and diagnostic presentation records are not silently dropped.",
+    "Render pacing has no catch-up draw burst, hidden-window spin or changed GPU acquire fences/present mode.",
+    "Retain prior failures and ignores; input P95 <=100ms and existing CPU/GPU/cadence budgets are unchanged. Average 60/s alone is not stable 60Hz qualification."
+  ],
+  "verification": {
+    "directDeliveryAndCoalescing": "NOT_RUN",
+    "versionAndFailureNegativeControls": "NOT_RUN",
+    "ordinaryPlayerStudio4200": "NOT_RUN",
+    "poseAndMaterial1440Inputs": "NOT_RUN",
+    "lifecycleAndDeviceRecovery": "NOT_RUN",
+    "audioAndUiResponsiveness": "NOT_RUN",
+    "stable60Hz": "NOT_QUALIFIED",
+    "fullMatrixAndSixtyMinutes": "NOT_RUN",
+    "listening": "OWNER_DEFERRED"
+  },
+  "attributionLimit": "83.7911ms ready-to-window delivery is an aggregate queue boundary, not proven window CPU blockage. The historical 58.224ms tail remains unassigned; direct delivery cannot remove GPU/driver fence waits."
+}

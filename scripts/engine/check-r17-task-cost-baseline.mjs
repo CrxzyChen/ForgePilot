@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,mkdtempSync,writeFileSync,readFileSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+import {TaskCoordinator} from '../../studio/tasks/coordinator.ts';
+const base=resolve('artifacts/engine-functional/r17-task-lifecycle-cost');mkdirSync(base,{recursive:true});const out=mkdtempSync(join(base,'baseline-'));
+const paths=['docs/design/R17-TASK-LIFECYCLE-COST-v1.json','studio/tasks/coordinator.ts','studio/tasks/transport.ts','studio/tasks/client.ts','scripts/engine/check-r17-task-cost-baseline.mjs'];
+const bindings=Object.fromEntries(paths.map(p=>{const b=readFileSync(p);const copy=join(out,p.replaceAll('/','__'));writeFileSync(copy,b);return[p,createHash('sha256').update(b).digest('hex')];}));
+const coordinator=new TaskCoordinator(),owner=coordinator.openOwner();
+const task=owner.submit({projectId:'neutral',generation:0,attempt:1,requestId:'baseline',chain:'changeset',priority:'interactive',timeoutMs:2000},()=>({result:Promise.resolve(42),closed:Promise.resolve(),cancel(){}}),undefined,'task-lifecycle-cost/1');
+assert.equal(await task.result,42);await task.closed;owner.close();coordinator.close();
+const observed={selectedCollectorAvailable:typeof task.costSnapshot==='function',transportAdvertisesCost:readFileSync('studio/tasks/transport.ts','utf8').includes('task-lifecycle-cost/1')};
+const missing=!observed.selectedCollectorAvailable&&!observed.transportAdvertisesCost;
+writeFileSync(join(out,'result.json'),JSON.stringify({identity:'r17-task-lifecycle-cost-baseline/1',status:missing?'EXPECTED_MISSING_CAPABILITY_RECORDED':'UNEXPECTED',observed,bindings,qualification:'NOT_RUN',formalAdmission:false},null,2));
+console.log(JSON.stringify({out,observed,status:missing?'EXPECTED_MISSING_CAPABILITY_RECORDED':'UNEXPECTED'}));process.exitCode=missing?0:1;

@@ -1,0 +1,21 @@
+/** Repair diagnostic process selection; preserve the failed capture and build. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/input-native-stages.mjs');
+const contract=resolve('docs/development/contracts/N08-INPUT-NATIVE-CAPTURE-IDENTITY.json');
+for(const row of JSON.parse(readFileSync(contract,'utf8')).sources)assert.equal(hashFile(row.path),row.sha256,row.path);
+let code=readFileSync(source,'utf8');
+const before=code.split('\n').find(line=>line.includes('replace("assert(!native.args.includes'));
+assert(before);
+const old="for(const native of state.runningProcesses.nativeIdentities)assert(!native.args.includes('--trace-compound-cost'))";
+const next="assert.equal(state.runningProcesses.nativeIdentities.filter(n=>!n.args.includes('--host-schedule')).length,1);assert.equal(state.runningProcesses.nativeIdentities.filter(n=>n.args.includes('--host-schedule')).length,1);for(const native of state.runningProcesses.nativeIdentities){if(native.args.includes('--host-schedule'))assert.deepEqual(native.args.slice(1),['--host-schedule']);else assert.deepEqual(native.args.slice(1),['--trace-compound-cost','--trace-compound-after-tick=600']);}";
+const after='  replace('+JSON.stringify(old)+','+JSON.stringify(next)+');';
+assert.equal(code.split(before).length,2);code=code.replace(before,after);
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,prefix,_q,p)=>prefix+JSON.stringify(pathToFileURL(resolve(dirname(source),p)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/input-native-capture-identity-')),generated=join(out,'run.mjs');writeFileSync(generated,code);
+writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),contract,contractSha256:hashFile(contract),generated,generatedSha256:hashFile(generated),before,after,adapter:import.meta.filename,adapterSha256:hashFile(import.meta.filename)},null,2));
+process.argv.splice(2,0,'capture');
+await import(pathToFileURL(generated).href);

@@ -1,0 +1,16 @@
+{
+  "identity": "r17-current-worker-profile/1",
+  "status": "FROZEN_BEFORE_ACTORS",
+  "scope": "Diagnose current bundled changeset worker at the actual prepared Electron run-as-node runtime. This is a fixed six-worker diagnostic, not a replacement acceptance matrix or retry-until-success run.",
+  "cases": ["2d-clean-audio-0.75", "mixed-clean-audio-0.5", "mixed-preserved-failed-prefix-audio-0.5"],
+  "modes": ["ordinary", "v8-profile"],
+  "operation": "Use original source/5 audio object/component scene update. Failed-prefix case uses the exact preserved failed action input, including its summary. Clone all retained files and never mutate the failed original.",
+  "runtime": "Use prepared.runtimeExecutable with ELECTRON_RUN_AS_NODE=1 and the actual bundled changeset-preview-worker/worker.js. Preserve ordinary --max-old-space-size=512, advanced IPC and minimal production environment. Profiling adds only --cpu-prof and a private profile output directory. Record actual process.versions with the same executable first.",
+  "checks": "Bind current prepared sources/assets, actor, contract, fixtures, failed-prefix manifest and runtime executable before execution and recheck after. Verify full before/after source hashes, all prior durable files, exact proposal file content and intended field delta, paired ordinary/profile file parity, clean preview scratch, real awaitingApproval and natural exit zero. Preserve progress/result/error messages and stop reason on failure; do not hide a failed case behind a later success.",
+  "timing": "Parent-relative monotonic timestamps for spawn request, progress, result/error and close. V8 timeDeltas are sampled time intervals, not OS process CPU measurements; native wait, idle and GC samples remain explicit. No cross-process origin subtraction, exclusive wall-time module attribution, P95, overhead equivalence or memory claim.",
+  "deadlineMs": 30000,
+  "failurePolicy": "Terminate only the owned worker on its existing 30-second budget or protocol/output violation. Keep its full failure record and continue other predeclared independent cases once close is confirmed; no retries.",
+  "limits": ["Cloning resets process age and named-pipe identity. Failure-free diagnostic cannot establish repair of the historical mutex or worker timeout.", "No GUI, full service queue journey, OS-cache coldness, automatic observer activation, installation or publication.", "Worker sample intervals can identify candidate cost locations but do not fulfill missing exact module/worker wall-phase or observer qualification by themselves."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

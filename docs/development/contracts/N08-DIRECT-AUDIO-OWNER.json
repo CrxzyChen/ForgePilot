@@ -1,0 +1,33 @@
+{
+  "identity": "n08-direct-audio-owner/1",
+  "date": "2026-10-23",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "parent": "docs/development/contracts/N08-SERVICE-AUTONOMY.json",
+  "baseline": "artifacts/engine-product/N08/service-autonomy-e6jj8y0s/baseline.json",
+  "implementation": "Move ordinary audio2 Tick admission and clock updates into the existing native-audio-owner-v2 thread. Simulation publishes owned packets and contiguous control identities through a bounded private channel. No new audio relay thread. Window retains device startup/user controls, lifecycle release and receipt observation only.",
+  "capacity": {
+    "existingReliableQueueBytes": 33554432,
+    "audioAdditionalQueueBytes": 33554432,
+    "audioMessageBytes": 8388608,
+    "audioSlotsIncludingInFlight": 8,
+    "policy": "Explicit separate upper bound, not a claim of unchanged total retention. Admission reserves one maximum packet before a Tick/control executes; consumed in-flight packet stays charged until admission completes. Pressure pauses production through existing bounded dispatch; terminal cancellation is out of band. No recurring JSON serialization for charging."
+  },
+  "invariants": [
+    "Initial audio state is installed before paused startup attachment; attach validates exact world/Tick identity.",
+    "Consumer validates every Tick/control/replacement against its own contiguous commit cursor. An empty audio packet still advances the cursor and clock.",
+    "Replacement packets retain versioned reset resources and wait for the exact replacement identity to be released by the existing lifecycle coordinator. Save control receipts advance the audio cursor without a window per-Tick acknowledgment.",
+    "Simulation pause/overload/failure and transition controls update a bounded latest policy directly. Audio clock uses the consumer's committed Tick, not the producer's newer frontier.",
+    "Close/cancel is terminal, silences current output and explicitly accounts queued cancellations; late packets/releases cannot revive it. Device explicit close retains its existing non-fatal output-only semantics.",
+    "Audio validation failure is surfaced asynchronously, stops output and prevents subsequent Tick admission; failed-session handling remains explicit.",
+    "The existing device deadline supervisor, delivery ledger, actual device retirement and SDK contract remain. The audio sample callback does not parse packets or perform resource I/O.",
+    "Legacy headless/explicit non-scheduled entry contracts remain distinct; audio2 ordinary window entry must use the direct channel. No SDK fallback is introduced."
+  ],
+  "verification": {
+    "noWindowOrPosePolling": "NOT_RUN",
+    "sequenceVersionCapacityNegativeControls": "NOT_RUN",
+    "pauseResumeReplaceCancelLateResult": "NOT_RUN",
+    "ordinaryPlayerStudioAudioAndInput": "NOT_RUN",
+    "ordinaryCadenceAndLifecycle": "NOT_RUN",
+    "listening": "OWNER_DEFERRED"
+  }
+}

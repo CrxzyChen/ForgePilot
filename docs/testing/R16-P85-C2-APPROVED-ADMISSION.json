@@ -1,0 +1,40 @@
+{
+  "identity": "r16-p85-c2-approved-admission/1",
+  "status": "APPROVED_BEFORE_EXECUTION",
+  "ownerDecision": {
+    "path": "artifacts/engine-functional/r16-current-c2-review/owner-approved-lmff9318/owner-decision.json",
+    "sha256": "eced3b0eb21fdc3921857b55f84df296ad464e5701eaefef7cfbe27ea9a680bd"
+  },
+  "preservedSources": [
+    {
+      "original": "scripts/engine/check-p85-ui.py",
+      "snapshot": "artifacts/engine-functional/r16-current-c2-review/owner-approved-lmff9318/check-p85-ui.py",
+      "sha256": "1f8c2395328885a23b99862dd5a2b096025faa423f313c6d20d7ec525a3f8f35"
+    },
+    {
+      "original": "docs/testing/R16-P85-01-CASE-ASSEMBLY.json",
+      "snapshot": "artifacts/engine-functional/r16-current-c2-review/owner-approved-lmff9318/R16-P85-01-CASE-ASSEMBLY.json",
+      "sha256": "80d3ae7e269a476548716570a130d3949ec97f4673bdefbd634cc0fe00bc6ff1"
+    },
+    {
+      "original": "scripts/engine/check-r16-current-c2-review.py",
+      "snapshot": "artifacts/engine-functional/r16-current-c2-review/owner-approved-lmff9318/check-r16-current-c2-review.py",
+      "sha256": "a9aa02317b5c912fd2519b2da6b863aea522d3853556d67e071095aaaa88d594"
+    }
+  ],
+  "originalCriteria": {
+    "path": "docs/testing/ROUND-16-CRITERIA.md",
+    "sha256": "23fd1f2f6ef4b567baa4f2e8eecddc1f48116c442f87ed91a505c90eca4f0cf2"
+  },
+  "planBeforeRegistration": {
+    "path": "artifacts/engine-functional/r16-current-c2-review/owner-approved-lmff9318/plan-before-registration.json",
+    "sha256": "e83a18a7e87b0cc7e849671787d513bf063fd47dd91723c8bf230fbc910478ad"
+  },
+  "reviewReport": "artifacts/engine-functional/r16-current-c2-review/run-hkqjq3ln/result.json",
+  "runner": "python -X utf8 scripts/engine/check-p85-ui-approved.py",
+  "policy": "Reexecute five unchanged review groups and17negative controls as currentC2. OriginalC1/C3/C4 methods unchanged; original18admission controls unchanged. Exact administrative runner metadata projections only.",
+  "retainedFailures": "All3historicalobservations FAIL/UNEXPLAINED; oldformalC2FAIL remains immutable.",
+  "laterQualification": "P86default/measurement parity and startup/coldstart; CPU/GPU/RSS and audioendpoint contracts remain open.",
+  "changedCriteriaOrBudgets": false,
+  "qualification": "NOT_RUN"
+}

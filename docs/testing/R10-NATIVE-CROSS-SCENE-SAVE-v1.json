@@ -1,0 +1,14 @@
+{
+  "version": "r10-native-cross-scene-save/1",
+  "scope": "P60-03 Player /4 scene-aware disk restore",
+  "saveContract": "native-player-save/3: version, sourceRevision, sceneId, sceneKey (null entry or semantic catalog ID), checkpointJson",
+  "requirements": [
+    "Fresh Player at entry can directly load a target-scene slot from a different process without first replaying scene travel",
+    "Two system states, random state, pending events, held input and spawned object state continue identically after restore",
+    "Target-to-entry restore works even if entry is not a declared catalog alias",
+    "Package entry or catalog changes, unknown selector, malformed selector and mismatched checkpoint reject without changing current world or saved bytes",
+    "Pending old requests receive terminal cancellation and target catalog remains available",
+    "Legacy save /1 and /2 behavior remains same-scene; no inferred path or implicit migration"
+  ],
+  "notCovered": ["Studio save interoperability", "OS input", "power loss", "performance qualification"]
+}

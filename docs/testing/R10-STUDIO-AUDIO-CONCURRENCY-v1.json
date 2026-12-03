@@ -1,0 +1,22 @@
+{
+  "revision": "r10-studio-audio-concurrency/1",
+  "acceptanceId": "P62-01",
+  "repetitions": 3,
+  "voices": 128,
+  "overflowVoices": 129,
+  "fixture": "Consumer-only expansion of ordinary native snapshot, unique semantic voice/binding IDs, shared WAV; each voice has original gain divided by 128",
+  "expected": {
+    "additionalLoads": 1,
+    "additionalDecodes": 1,
+    "additionalStarts": 128,
+    "residentBytes": 4000,
+    "overflowError": "NATIVE_AUDIO_VOICE_LIMIT",
+    "signalRms": [0.000001, 0.0036],
+    "peakMax": 0.0051,
+    "frequencyHz": [436, 444],
+    "afterRejectionRmsRatio": [0.98, 1.02],
+    "stopPeakMax": 0.000001
+  },
+  "command": "python -X utf8 scripts/check-r10-studio-audio-signal.py --concurrency",
+  "scope": "Real Web Audio consumer and graph PCM; synthetic expanded presentation, not native guest allocation, hardware output, full Studio or performance qualification"
+}

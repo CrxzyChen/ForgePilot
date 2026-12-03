@@ -1,0 +1,29 @@
+{
+  "identity": "r16-scheduled-audio-source-readmission/1",
+  "status": "FROZEN_BEFORE_APPLICABILITY_AUDIT",
+  "authority": "docs/testing/R16-P85-AUDIO-SCHEDULED-IMPLEMENTATION-ADMISSION.json",
+  "reason": "The two adopted product modules are syntax-equivalent to the exact candidate already used by complete Workbench builds and physical loopback captures. Preserve all original source hashes and raw records, verify the actual build transforms, and explicitly map only these two modules. All other capture inputs and artifacts must still match. No repeat recording is needed merely for formatting.",
+  "sourceValidation": "artifacts/engine-functional/r16-scheduled-audio-cohort/product-adopted-1shhxl5r/source-validation-CuB0Ba/result.json",
+  "candidateMethod": "artifacts/engine-functional/r16-scheduled-audio-cohort/candidate-qkczvdli/candidate-method.json",
+  "candidateDiagnostic": "artifacts/engine-functional/r16-scheduled-audio-cohort/candidate-qkczvdli/audit-c8wrqw_9/result.json",
+  "currentDevice": "artifacts/engine-functional/R16/audio2-scheduled-web-device/run-RkC4G8/result.json",
+  "currentOutput": "artifacts/engine-functional/R16/audio2-output/run-2ekqok/result.json",
+  "currentUi": "artifacts/engine-functional/R16/studio-audio-ui-dpi-1.5/run-qVfB9K/result.json",
+  "actualDependencyGuard": "artifacts/r10-architecture/P68-01/run-0AapjQ/result.json",
+  "historicalUi": "artifacts/engine-functional/R16/P85-01/run-gm2ra3_j/result.json",
+  "uiApplicability": "The original four UI cases, fonts, UI layout/rendering, input, controller, fixtures and native binaries are unchanged. The sole two source changes implement private audio source deadlines. Current actual Hook/toolbar keyboard focus, pause/loss/recovery, project handoff and retirement assertions at150% cover their affected UI integration. Preserve the prior approved C2 historical-failure revision and exact original receipts; this is a narrow unaffected-UI applicability mapping, not a replay or a blanket complete-source equality claim.",
+  "mapping": {
+    "oldClock": "scripts/engine/studio_audio_control_clocks.py remains unchanged, including literal immediate when and original FAIL receipts.",
+    "newClock": "Actual future when must be finite and within20ms of recorded contextTime. On rich capture use192 ordered direct calls, immutable semantic/session/generation/phase assertions, and actual equal-cohort deadlines. Keep the original observedTick in detached comparisons; no raw rewrite. Retain all six original corruption identities plus five new scheduled/source-cohort corruptions.",
+    "originalCaseIdentitiesOrBudgetsChanged": false,
+    "historicalCauseWaived": false,
+    "actualDeviceRequirementWaived": false
+  },
+  "retainedFailures": [
+    "Both old immediate-clock gates FAIL on intentionally future-scheduled sources.",
+    "Rich-on input ACK crosses multiple actual awaits: single-await enclosure FAIL remains. Rich-off normal input enclosure is separately source-equivalent and passed.",
+    "Old off/on baseline signal neutrality FAIL and historical cause UNEXPLAINED remain.",
+    "Product source-admission adapter V1 CRLF mismatch and V2 SourceFile container-text mismatch remain separately recorded. Neither is a product failure or an erased receipt."
+  ],
+  "formalAcceptance": "P85-02 ACTIVE; four plan cases NOT_RUN. P85-01 remains historically accepted under its approved revision with narrowly refreshed applicability. No whole R16, P86 qualification, distinct physical endpoint, installation, publication or R17 admission."
+}

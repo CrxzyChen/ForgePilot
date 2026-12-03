@@ -1,0 +1,13 @@
+{
+  "identity": "r15-private-parsed-pose-custom-client/1",
+  "parent": "r15-private-parsed-pose-ownership/1",
+  "frozen": true,
+  "failure": "artifacts/engine-functional/R15/controller-studio-host/run-q7VGzh/result.json",
+  "originalCases": [
+    "actual-process-one-pose-observation-per-presented-batch-headless-zero-and-uninstalled-port-rejection",
+    "malformed-late-actor-after-actual-committed-tick-fails-session-and-suppresses-current-and-old-frame"
+  ],
+  "finding": "The new decode path bypassed an existing caller-supplied request override, so original observation counting and malformed-late-actor injection did not execute. Original identities and assertions remain unchanged.",
+  "correction": "Honor an instance/subclass request override through its existing public request port. Its result may be caller-owned, so structuredClone detaches that graph before synchronous owning admission. Default untouched NativeRuntimeClient and ordinary Worker paths still decode their fresh private parse graph directly. Admission errors retire the connection; async decoder rejection is handled without unhandled Promise rejection. This is a generic trusted custom-port boundary, not a fixture or game fast path.",
+  "acceptance": "Rerun both original cases unchanged, plus supplied mutable graph/late rejection and rejected async decoder tests. Current normal endpoint qualification remains separate."
+}

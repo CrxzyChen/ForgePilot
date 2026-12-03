@@ -1,0 +1,21 @@
+{
+  "version": "r10-physics-save-broad-phase/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "backend": "rapier/0.36.0;parry/0.31.1",
+  "scope": "Serialized BVH topology, leaf map, pair map and adjacency; bounded value traversal before backend construction",
+  "policy": {
+    "wideNodes": "At most 2 * MAX_BODIES; parent array same length; iterative traversal from wide slot zero, each reachable slot visited once",
+    "nodeEncoding": "u32 child and data; low 30 data bits are descendant leaf count; change flags 0,1,3; finite dimension-correct AABB with min <= max",
+    "topology": "Internal child slots and parents reciprocal; counts equal child sums; leaf collider slots unique; leaf map exact in both directions",
+    "freeSlots": "Unique nonroot slots, zero nodes, exactly complement reachable wide slots; single-leaf root has zero right node",
+    "pairs": "Unique canonical collider pairs; endpoints live or explicitly retired; u32 frame stamps; exact reciprocal adjacency with no duplicates",
+    "pending": "Preserve bounded previous-update leaf slots and pending AABB handles, including retired endpoints pending next-step cleanup",
+    "notRecomputed": "No BVH rebuild, contact recomputation, queue discard or cache repair during validation"
+  },
+  "checks": [
+    "Reject resealed cycles, shared subtrees, dangling parent/child, leaf-map mismatch, leaf-count mismatch, malformed bounds and free-list corruption",
+    "Reject duplicated pairs, dangling or one-sided adjacency and unknown pending handles",
+    "Accept actual 2D/3D empty/single/multi-leaf, movement, removal/reinsert, sensor and sleeping states; retain source bytes"
+  ],
+  "notProven": "Geometric authenticity of fat bounds against every pending pose, complete CCD and narrow-phase cache semantics, external restore, host persistence or performance qualification"
+}

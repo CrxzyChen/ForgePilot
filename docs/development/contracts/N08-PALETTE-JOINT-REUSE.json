@@ -1,0 +1,26 @@
+{
+  "identity": "n08-palette-joint-reuse/1",
+  "status": "FROZEN_BEFORE_CANDIDATE_TRIAL",
+  "createdAt": "2026-10-20T04:37:05.430610+00:00",
+  "source": "D:\\game-creator\\studio\\animation\\native-controller-palette.ts",
+  "sourceSha256": "be1d6fa10c225999b4c976093bc85a6082c1915d72ddf1a9a1df595c417e4e51",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-joint-reuse-before-07docwqo\\native-controller-palette.ts",
+  "basis": "artifacts/engine-product/N08/animation-submit-stages-final-verification.json",
+  "candidate": "One prepare invocation owns last validated world and produced Float32 palette per compatiblegroup/bone. Original complete input validation, matrixcopy/inverseassert, errororder retained. After that, Object.is on all16binary64lanes selects previouslysuccessful exactsameproduct; reportjointMatrices continuescounting produced outputmatrices. Private diagnostic multiplycallcounter measures actual work. No cross-callcache, no application-specifickey.",
+  "cost": "At most4compatiblegroups*16bones; localarrays retain at most64world16f64arrays and64palette256f32arrays plusindexmetadata (<96KiB estimated),released onreturn/throw. No state persists acrosscalls; returnedframes retainonlytheirownoutputs. Exactsamegroup staticbindinputs, independentmorphweights peractor.",
+  "localRetention": "Originaloutputs/errorsandcopyisolation inclsignedzero,NaN,overflow,getters,latefailure.10real32actor4partframesandneutral1partframes. Alternating21roundcompleteprepare median >=10percentlower. Actualmultiplywork decreases only on exactmatchingworlds. All-changing workload remainsvalid; measured separately.",
+  "ordinaryRetention": "Iflocaleligible, two diagnostics-off120input ordinaryruns musteachP95<=100ms and <=adjacentcontrol+5ms. Otherwisearchivecandidatewithoutproductionpromotion. Lifecycle/imagechecksrequired beforeproductionpromotion.",
+  "invariants": [
+    "RAF-only",
+    "preserveDrawingBuffer=true",
+    "desynchronized=false",
+    "0/4msmax2tasks",
+    "mainfencebarrier retained",
+    "originalvalidation andresourcebudgets retained"
+  ],
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\check-palette-joint-reuse.mjs": "84cb5d9783bfe2135f0ca4fd54ec03b0ad69d4c5f3eb21f5f3b8956bc6290afc",
+    "D:\\game-creator\\studio\\engine-math\\animation-math.ts": "2eb9022be6a0e3578237b445ccc8bbbd2c184ba685eced5a4978b7f49fcc51e7"
+  }
+}

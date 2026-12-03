@@ -1,0 +1,18 @@
+{
+  "identity": "n08-private-numeric-matrix-borrow/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "before": "artifacts/engine-product/N08/numeric-borrow-before-u4rcvn2v/result.json",
+  "finding": "Current actual phase rows show cached matrix preparation0/reuse1152, while every presentation still copies each cached16-float matrix into scratch and then into frame storage. Keep numeric comparison and validation, remove these redundant copies only in private renderer borrowing.",
+  "change": "Numeric cache resolves copied owned matrices internally. Generic getInto remains caller-owned copying with identical output validation. Explicit private-render-input borrow can return internal immutable-by-ownership matrix. A private WeakSet marks only numeric-cache-owned copies; frame borrow reuses those marked matrices, copies all other resolver outputs as before. Ordinary renderer wires this path; no public SDK/protocol change.",
+  "invariants": [
+    "No mutable/generic/getter input gains borrowing; existing ownership proof is required.",
+    "Consumers read synchronously or copy; never mutate or retain beyond presentation. Cache eviction leaves frame-owned reference valid; counters conservatively charge retained matrix bytes.",
+    "Keep exact numeric keys including signed zero, capacity4096/4MiB, failure and generation cleanup. No extra DTO/resource/GL retention in numeric cache.",
+    "Never register arbitrary prepare output; only private copied retained row matrices receive provenance."
+  ],
+  "validation": [
+    "Current actual mixed drawables, multiple frames/eight consumers: original exact matrices, expected slice reductions, scratch isolation and bounded accounting.",
+    "Original matrix/frame/numeric/frustum tests unchanged; typecheck/lint.",
+    "Rebuild ordinary current Electron and run4200 window with original workload and100ms protection. Record actual failures; no complete performance qualification from one pass."
+  ]
+}

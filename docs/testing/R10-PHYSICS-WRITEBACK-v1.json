@@ -1,0 +1,17 @@
+{
+  "version": "r10-physics-writeback/1",
+  "acceptanceId": "P61-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Native component transaction bridge; not automatic execution scheduling or a public manifest capability",
+  "expectations": [
+    "Host physics output stages into actual core:transform2d/core:transform3d records through existing scope authority, schema validation and Tick undo",
+    "2D radians convert to authored degrees; 3D normalized xyzw quaternions convert to the existing Rz*Ry*Rx degree convention, including gimbal lock",
+    "Scale and unrelated authored fields are preserved; unsupported parented or disabled targets reject rather than applying world coordinates as local coordinates",
+    "Batch size is at most 256 with no duplicate keys; all outputs preflight before writes, including late schema failures",
+    "Nonfinite pose or velocity and invalid quaternion reject; unchanged transforms emit no component delta",
+    "Committed physics output reaches existing affine caches; rollback restores source component values and cached transforms",
+    "No full-world snapshot, transport, serialization or per-Tick solver checkpoint is introduced",
+    "Guest write ownership, physics scheduling, component admission and persisted solver format must be installed together before enabling a game manifest"
+  ],
+  "qualification": "NOT_RUN"
+}

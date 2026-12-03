@@ -1,0 +1,20 @@
+{
+  "acceptanceId": "P61-01",
+  "revision": "native-engine-structural-ownership/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "contract": {
+    "entry": "Trusted crate-internal queue_engine_structure, not a generic guest capability",
+    "authority": "Current callback namespace still owns every affected object. Only whole typed-object birth and subtree destruction. New owned keys must name new records; reserved component types cannot be born unprotected.",
+    "visibility": "Records, object graph and ownership become visible together at callback exit. First touched ownership value is journaled; failed Tick restores all three. Tick commit retires only touched journal entries. Source/schema revision does not change with live membership.",
+    "cost": "Ownership is an ordered resident set with O(log C) lookup/update per changed key. Undo stores only changed ownership, not an all-world ownership snapshot. Existing 256 structural-operation and component/value/world budgets remain enforced.",
+    "scope": "Foundation for physical lifecycle. Does not establish solver rollback, public spawn/despawn SDK, dynamic bindings, persistence, ordinary project delivery or performance qualification."
+  },
+  "assertions": [
+    "New engine-owned records are invisible before callback exit and protected from generic writes/destroy afterward; trusted engine writes retain schema validation.",
+    "Rollback removes births and their authority, restores destroyed subtree values and authority, and leaves source revision unchanged.",
+    "Committed deletion removes authority; a later non-engine object reusing the semantic ID does not inherit stale ownership.",
+    "Missing/extra ownership, invalid data, wrong namespace, partial component mutation, duplicates and structural overflow reject before changing graph, records or authority.",
+    "Generic guest structural creation of reserved types remains denied, and close releases live and undo ownership."
+  ]
+}

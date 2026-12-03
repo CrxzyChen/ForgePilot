@@ -1,0 +1,16 @@
+{
+  "identity": "studio-local-media-policy/2",
+  "authority": "R17-WORKBENCH-RESOURCE-REVIEW-CONTRACT-v2.json",
+  "purpose": "Display hash-validated local proposal images and explicitly audition local audio using disposable object URLs.",
+  "directives": {
+    "img-src": ["'self'", "data:", "blob:"],
+    "media-src": ["'self'", "data:", "blob:"],
+    "connect-src": ["'none'"],
+    "object-src": ["'none'"],
+    "frame-src": ["'none'"],
+    "script-src": ["'self'"],
+    "worker-src": ["'self'"]
+  },
+  "preservation": "The v1 local data-audio assertion is retained in the UI checker and its pre-adaptation source is saved under artifacts/engine-functional/r17-workbench-resource-review/local-media-policy-before. V2 validates exact source sets, preserves existing network-block assertions, and exercises actual remote-media CSP violations. No v1 literal-policy execution is claimed for a v2 renderer.",
+  "qualification": "CSP_BEHAVIOR_ONLY"
+}

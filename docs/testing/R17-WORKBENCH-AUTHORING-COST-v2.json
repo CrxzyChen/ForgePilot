@@ -1,0 +1,125 @@
+{
+  "identity": "r17-workbench-authoring-cost/2",
+  "status": "FROZEN_BEFORE_FULL_MATRIX",
+  "originalCases": [
+    "P88-01-C1",
+    "P88-01-C2",
+    "P88-01-C3",
+    "P88-01-C4",
+    "P89-01-C2",
+    "P89-01-C4",
+    "P89-02-C2"
+  ],
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "authoringContract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "functionalJourney": "docs/design/R17-WORKBENCH-AUTHORING-JOURNEY-v1.json",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "operationSource": "scripts/engine/r17-authoring-fixture-v5.ts",
+  "referenceProfile": "docs/testing/R17-HUMAN-AUTHORING-TAIL-v1.json",
+  "currentFailureBaseline": {
+    "command": "node scripts/engine/check-r17-workbench-authoring-journey.mjs <current isolated prepared.json>",
+    "caseIds": [
+      "2d",
+      "3d",
+      "mixed"
+    ],
+    "sourceTransactions": 72,
+    "scope": "Original current-source functional journey and assertions before cost observer implementation; timing instrumentation and per-slot qualification remain NOT_RUN. Do not call this72-operation baseline an8warm/100measured qualification."
+  },
+  "presets": [
+    "2d",
+    "3d",
+    "mixed"
+  ],
+  "repetitions": [
+    1,
+    2,
+    3
+  ],
+  "slots": [
+    "prefab",
+    "transform",
+    "physics",
+    "navigation-or-shape",
+    "material-or-color",
+    "animation",
+    "ui",
+    "audio"
+  ],
+  "warmCycles": 8,
+  "measuredCycles": 100,
+  "operationsPerCycle": 8,
+  "referenceTargetMs": 1000,
+  "geometry": {
+    "contentSize": [
+      1440,
+      920
+    ],
+    "zoomFactor": 1,
+    "activation": "Actual DOM buttons/menu items, centered scroll, complete clipping-aware geometry and center hit-test before action; result summary/editor/confirmation visible after DOM readiness and two separately timestamped requestAnimationFrame callbacks. This is not physical input or compositor presentation."
+  },
+  "timingEndpoints": [
+    "Production preload structured propose call to complete reply and addressed card readiness; no LLM invocation or think-time claim.",
+    "Actual complete-review card button to metadata editor readiness and enabled confirmation, all metadata pages acknowledged under original review protocol.",
+    "Metadata confirm button to local confirmed state.",
+    "Each real file navigation button to loaded validated file editor and enabled confirmation, grouped by original slot/path.",
+    "Each file confirm button to confirmed DOM state and its real host confirmation receipt.",
+    "Actual approve button to closed review and addressed applied card; require exactly one human approval and applied audit per original proposal hash.",
+    "Actual Edit > Undo semantic transaction DOM activation to original isolated-renderer IPC promise receipt, expected ordinary retained console contents visible, and two separate requestAnimationFrame callbacks. Require next unique successful changed reply, exact complete main/renderer reply equality and independently restored source. At200identical messages the visible contents legitimately remain unchanged; label reply plus existing visible confirmation, not a new DOM mutation or compositor frame."
+  ],
+  "schedule": "Repetition then preset, nine fresh private full-app sessions. Within each session perform8warm then100measured cycles, each phase in fixed batches of original cycles0,1,2, with a final partial batch as needed. Each cycle applies all8original operations through production preload propose and actual complete-review controls. Undo only the current batch in reverse via the actual Edit menu to exact initial source. Keep every prior proposal, history and console entry under normal production retention; no cache clearing, pruning, extra unique log messages or favorable retry.",
+  "oracles": "Every proposal/metadata/file confirmation leaves source unchanged. Approve disabled before complete metadata and every file confirmation. Each forward source equals independent current registry reference and full scene/target oracle. Each ordinary undo restores exact addressed before-map, each batch original source. Keep complete policy/permission/approval/audit and failure details. Source restoration does not claim solver or external-I/O rollback.",
+  "measurementBoundaries": "Separate renderer clock, main IPC handler wall time, total reply bytes and observer persistence. Raw serialization/persistence may perturb later actions and is never subtracted as pure cost. Preserve all requests, failures and lateness. Ordinary history/list traffic remains enabled; do not replace it or clear it to make scale pass. Freeze concrete journal/timeout bounds with a versioned observer contract before cost actors, based on this functional baseline; no cost actors until those parameters are frozen.",
+  "stopping": "Private matrix stop-request.json prevents next cell after current actor normal cleanup. Record aborted or forced cleanup as unaccepted. No installation/publication or active user client replacement.",
+  "remaining": "Current v2 boundary verification, full9session8warm/100measured/3repetition collection, independent verification and observer equivalence. No full matrix actors until prerequisite verification passes. Physical input/compositor, native whole-frame/memory and R16 formal/audio dependencies remain separate.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "supersedes": "docs/testing/R17-WORKBENCH-AUTHORING-COST-v1.json",
+  "observerContract": "docs/testing/R17-WORKBENCH-AUTHORING-COST-OBSERVER-v2.json",
+  "observerFailureBaseline": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-workbench-authoring-cost\\delivery-boundary-verified-mb5wql4g\\verification.json",
+    "sha256": "d279e95d7ec1c46434af0f6f2448bfcc7d961eccf004335746fd3e3ee789fd86"
+  },
+  "prerequisites": {
+    "requiredStatus": "SCOPED_RENDERER_DELIVERY_BOUNDARY_VERIFIED",
+    "presets": 3,
+    "forward": 648,
+    "verifiedUndos": 648,
+    "unchangedConsoleUndos": 48,
+    "rule": "Pass an independently verified completed current v2 boundary matrix; check all current source/binary bindings before actors. Preserve the validated historical v1 ambiguity baseline, including its unused earlier v2 candidate source, without relabelling it current qualification."
+  },
+  "counts": {
+    "sessions": 9,
+    "forwardPerSession": 864,
+    "undoPerSession": 864,
+    "warmForwardPerSession": 64,
+    "measuredForwardPerSession": 800,
+    "expectedActionsPerSession": 6048,
+    "expectedActionsTotal": 54432,
+    "measuredGroupsPerSession": 56,
+    "samplesPerMeasuredGroup": 100,
+    "warmSamplesPerGroup": 8
+  },
+  "grouping": {
+    "primary": [
+      "preset",
+      "repetition",
+      "slot",
+      "kind",
+      "fileOrdinalWhenApplicable"
+    ],
+    "kinds": [
+      "propose",
+      "metadata",
+      "metadata-confirm",
+      "file",
+      "file-confirm",
+      "approve",
+      "undo"
+    ],
+    "fixtureFileCount": 1,
+    "pathVariants": "The original three fixed cycles name prefab files neutral-cycle-1/2/3. Group the fixed prefab operation slot as one declared semantic category with100measured actions, preserve every actual path and cycle, and separately report variant counts34/33/33 (warm3/3/2). Exact path/cycle strata have fewer than100points and are diagnostic only; never claim100per exact path or pool different presets/repetitions/operation kinds. Every other slot also retains original cycle input strata."
+  },
+  "persistence": "Use v2 incremental action-start/completed-action/transaction/undo JSONL and bounded checkpoints; complete immutable IPC gzip blobs and renderer receipt journal. Build the full per-cell result once on termination. All source/hash/oracle checks and outer evidence serialization occur outside action clocks but may perturb later actions; do not subtract observer work from measured latency. Capture screenshots only after warm/measured forward and undo boundaries, not after each batch.",
+  "decision": "For each preset/repetition/slot/kind independently retain all8warm and100measured points, nearest-rankP50/P95/max and counts above unchanged1000ms reference. Separate DOM/visible readiness, first/second animation callbacks and actual undo reply. Main IPC handler and observer wall intervals are separate; pending request-approval spans the review workflow and must not be summed with subcalls as computation. A complete collection can contain latency failures; report them without dropping or rerunning favorable samples. Full performance admission additionally requires appropriate observer-equivalence and original-case scope evidence."
+}

@@ -1,0 +1,12 @@
+{
+  "identity": "r18-studio-collector-parity/2",
+  "status": "FROZEN_BEFORE_REPLACEMENT_TRANSPORT",
+  "parent": "docs/testing/R18-STUDIO-COLLECTOR-PARITY-v1.json",
+  "failure": "artifacts/engine-functional/R18/studio-collector-parity/run-1UDPyH/result.json",
+  "independentProbe": "artifacts/engine-functional/r18-studio-collector-parity/stdin-probe-rdq9jvau/result.json",
+  "finding": "The first ordinary off-mode parent reached all144Ticks but the private save request timed out; the separate Electron stdin probe received end with no data. This is transport evidence, not a product or equivalence failure.",
+  "correction": "Replace only the single private stdin request with an isolated parent-owned file notification. The wrapper initializes and watches exactly one request file, accepts exactly one fixed save message, closes its watcher before invoking the same existing savePersistent callback, and writes the same result. Both modes use this common inspection. No per-frame I/O, public protocol or product change.",
+  "preserves": "All original144Ticks/143inputs,three presets,two modes,source bytes,full physics save,exact RGBA pixel comparison,metadata/default-off,normal close and PID/birth retirement assertions. Retain original failed parent and logs. One replacement six-parent matrix, no adaptive repetition.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -2,11 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-import {
-  CodexProcessManager,
-  type CodexStudioState,
-} from '../studio/electron/codex-process-manager.ts';
-import { StudioChangeSetService } from '../studio/workspace/studio-change-set-service.ts';
+import { CodexProcessManager, type CodexStudioState } from '../studio/electron/codex-process-manager.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
 
 const repository = resolve(process.cwd());
@@ -74,7 +71,7 @@ try {
   changes.approve(proposed.id);
   changes.apply(proposed.id);
   assert.match(readFileSync(scenePath, 'utf8'), /"x": 4/u);
-  assert.equal(changes.test(proposed.id).status, 'tested');
+  assert.equal((await changes.test(proposed.id)).status, 'tested');
   assert.equal(changes.rollback(proposed.id).status, 'rolledBack');
   assert.equal(readFileSync(scenePath, 'utf8'), sourceBefore);
   console.log(

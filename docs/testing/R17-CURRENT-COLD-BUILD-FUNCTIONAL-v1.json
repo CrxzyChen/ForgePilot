@@ -1,0 +1,23 @@
+{
+  "identity": "r17-current-cold-build-functional/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "originalCases": [
+    "P88-02-C4"
+  ],
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "preparedDelivery": "artifacts/engine-functional/r17-ordinary-approval-isolation/delivery-P8lgLs/prepared.json",
+  "buildPhaseGate": "artifacts/engine-functional/R17/game-build-phases/run-67OpWL/result.json",
+  "presets": [
+    "2d",
+    "3d",
+    "mixed"
+  ],
+  "entry": "source-mcp",
+  "buildProfile": "development",
+  "buildsPerPreset": 1,
+  "observerRequestTimeoutMs": 90000,
+  "observerWireBytesPerProcess": 16777216,
+  "method": "One new ordinary source MCP process per source/5 preset; build.windows is its first tool call. Compare exact built-file hashes against the current ordinary service default/observed pair. Keep launch/request durations distinct from existing hot-preview Tick costs. Normal exit required. OS caches may be warm. Functional separation only; one sample is not percentile, cold deadline or observer-overhead qualification.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

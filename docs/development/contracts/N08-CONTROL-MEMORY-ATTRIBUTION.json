@@ -1,0 +1,24 @@
+{
+  "identity": "engine-control-memory-attribution/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "baseline": "artifacts/engine-functional/memory-v3-adoption/r17-evaluation-1p3b6e17/result.json",
+  "question": "The unchanged latest 2D/3D control forward stages exceeded 20.48 MiB private-commit drift. Distinguish V8 occupied heap, reserved capacity, external storage and sampled allocation paths before selecting a production correction.",
+  "workload": "One unchanged source actor: all three presets, eight warm operations plus twenty-four measured changes and their original inverse restoration. Preserve all actor assertions and native timeline. Only the exact owned 2D/3D MCP controls receive internal inspector observation; mixed remains in the original workload without this preload observation.",
+  "observer": "Reuse the bounded prior mixed diagnostic preload through recorded exact substitutions. Every 200 ms record process memory, heap spaces and natural GC notifications. Sample allocations every 64 KiB with both collected-object options false. Capture at measured forward and restore starts and three ends, plus final stop. No TCP inspector, forced GC, cache trim, altered startup memory flags or workload scheduling.",
+  "limits": {
+    "intervalMs": 200,
+    "maximumRows": 6000,
+    "samplingIntervalBytes": 65536,
+    "maximumProfileBytes": 8388608,
+    "maximumProfiles": 9,
+    "targetObservationMs": 180000
+  },
+  "interpretation": [
+    "Keep all groups and original failed numerical evidence. This changed observation profile cannot qualify memory or replace unprofiled counters.",
+    "Heap occupied bytes can include unreachable objects pending natural GC. Sample weights are estimates, not a retaining-path census. Array buffers already belong to external storage.",
+    "Boundary observation is asynchronous; retain observation lag and fail analysis on absent required stage coverage. Do not wait inside the product operation.",
+    "Freeze a specific semantic and work regression before any correction. Do not repeat this unchanged diagnostic to seek favorable counters."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

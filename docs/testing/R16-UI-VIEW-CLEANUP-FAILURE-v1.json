@@ -1,0 +1,18 @@
+{
+  "identity": "r16-ui-view-cleanup-failure/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "hypothesis": "NativeUiViewV2.dispose can throw synchronously from unsubscribe/viewport/surface disposal and skip independent renderer owners. A scheduled native close alone does not retire renderer resources.",
+  "fixture": "Historical real UI2 reset publication and neutral image from r16-ui2-electron-resources/run-IdBp6s; current frozen engine font. Replay as controlled renderer input, not current native execution evidence.",
+  "cases": ["ordinary", "unsubscribe-failure", "viewport-failure", "input-reset-failure", "surface-failure", "resource-failure", "native-close-failure", "combined-failures"],
+  "requirements": [
+    "Each case uses an independent Electron renderer with actual current NativeUiViewV2, resources, glyphs, surface, input and viewport. Fonts load and PNG decodes; publication paints 24 nodes with nonempty glyphs and image pixels before disposal.",
+    "dispose always returns its single shared closing promise, including reentrant and repeated calls. Every independent cleanup stage is attempted once; one error cannot skip remaining owners or the native close request.",
+    "Controlled viewport/surface/resource failures run their real disposal first, then throw. They establish continuation across failing stage boundaries, not successful release inside an arbitrarily broken stage.",
+    "After retirement, resources/glyph leases/pixels/font registration/paint nodes/input queue/viewport/receiver are empty or closed; late publication rejects and retired input causes no new route or delivery.",
+    "Preserve single failure identity. Multiple cleanup/native failures remain observable. Native close failure never becomes success; stale-session/workspace behavior remains unchanged.",
+    "Save baseline source bytes and actual observations before changing the product; retain failures. Same actor and assertions run after repair. No native runtime, process memory, GPU timing or complete Workbench qualification is inferred."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

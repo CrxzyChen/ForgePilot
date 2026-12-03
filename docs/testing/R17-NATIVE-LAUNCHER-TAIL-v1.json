@@ -1,0 +1,90 @@
+{
+  "identity": "r17-native-launcher-tail/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "baselineProfile": "docs/testing/R17-CONTROL-PHASE-BASELINE-v2.json",
+  "baselineActor": {
+    "path": "scripts/engine/measure-r17-control-phases-v2.mjs",
+    "sha256": "f2f1f67f62babe6038bfcab40169f7e519a8792290545271f0d360b6ea047b16"
+  },
+  "originalCases": [
+    "P87-02-C3",
+    "P88-01-C1",
+    "P88-01-C3",
+    "P88-01-C4",
+    "P89-02-C2"
+  ],
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "presets": [
+    "2d",
+    "3d",
+    "mixed"
+  ],
+  "entries": [
+    "native-launcher-bundled"
+  ],
+  "path": "mcp",
+  "warmOperations": 8,
+  "measuredOperationsPerPreset": 100,
+  "independentRuns": 3,
+  "journeyCycles": 3,
+  "seed": 1701,
+  "operationMix": "One fixed source/5 cycle0 warm journey (8 changes), followed by its8 exact reviewed inverses. Measured100 consist of four complete original24-change sequences (cycles0/1/2) and the first4 slots of cycle0. Thus slots1..4 appear13times,slots5..8 appear12times. After each24-change batch (and final4) restore every change in reverse order using its actual addressed inverse. The same MCP process remains alive and retains its normal history/cache for all108 changes and108 restores. No restart, cache clearing, forced GC or warm extension. The separate human source oracle uses its original history.undo for each measured batch and verifies exact initial source restoration.",
+  "classes": [
+    "query",
+    "proposal",
+    "apply",
+    "forward",
+    "restore"
+  ],
+  "classMeaning": {
+    "query": "One current selected-scene project.read_file.",
+    "proposal": "Ordinary change.propose complete reply.",
+    "apply": "Ordinary native-permission change.apply complete result.",
+    "forward": "Proposal, complete review and native-permission apply end to end, including observer validation; no subtraction.",
+    "restore": "Addressed inverse proposal, complete review and native-permission apply end to end."
+  },
+  "preserves": "Complete review/page/hash/receipt, native permission, exact file checks, human source parity and final source fingerprint. Original8warm/24regression scripts/results remain unchanged. Original errors/skips and budget failures are not rewritten.",
+  "schedule": "Repetitions1,2,3; presets2d,3d,mixed; nine fresh native Rust launcher and Electron runtime ownership groups, serially. No additional warmup or sample selection.",
+  "measurement": "Same public request start-to-complete parsed wire response and whole semantic timing as phase baseline. Actual per-request worker startup is included. Native binary/source/SDK/fixture/tool identities bound before and after. Read CPU,GPU/driver,OS,totalmemory,active power scheme and Node identity before/after each cell; bind a common reference identity. No GPU/window timing is implied. Every measured sample is retained; class/preset/entry/run groups never pool.",
+  "targets": {
+    "warmSemanticOperationP95Ms": 1000,
+    "coldProposalDeadlineMs": 60000
+  },
+  "quantile": "NEAREST_RANK",
+  "acceptance": "Every applicable class in every cell requires exactly8warm and100measured successful samples and measuredP95<=1000ms; reportP50,P95,max,exceedanceCount. All3independent runs must satisfy the target. No statistical confidence claim. Timing failure does not erase functional success. This is scoped MCP timing evidence; complete performance qualification still requires the missing dimensions below.",
+  "observerLimits": {
+    "perRequestMs": 30000,
+    "perClientWireBytes": 33554432,
+    "perCellWatchdogSeconds": 900,
+    "fixedInterCellSeconds": 6
+  },
+  "missingDimensions": [
+    "Human desktop timing",
+    "Broader query diversity and build/replay classes",
+    "Internal queue/module/source/execution partition",
+    "Observer overhead equivalence",
+    "Coherent memory retention calibration",
+    "GUI/physical input and full R16/R18 qualification",
+    "Installed distribution qualification; private root only"
+  ],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN",
+  "delivery": "Current private Release Player plus byte-identical ordinary MCP/compute bundle, kernel/world/compute guard and Rust launcher in a copied isolated app root. Exact Electron executable via production engineMcpLaunch; no installation or publication.",
+  "preparedBaseline": "artifacts/engine-functional/r17-native-launcher-baseline/prepared-3se5II/prepared.json",
+  "currentPlayerBuild": "artifacts/engine-functional/r16-player-gpu-error-scope-build/prepared-8iip8ij7/build-binding.json",
+  "oldPlayerSourceSnapshot": "artifacts/engine-functional/r16-player-gpu-close-baseline/run-lfxlgftl",
+  "playerSourceReplacement": [
+    "crates/player/src/complete_frame_profile.rs",
+    "crates/player/src/main.rs",
+    "crates/player/src/window_gpu_profile.rs"
+  ],
+  "tailActor": {
+    "path": "scripts/engine/measure-r17-control-tail-v2.mjs",
+    "sha256": "b10587173a1f0c71758036466b8ae6712c1399656956a338758c6235efd6786f"
+  },
+  "nativeAdapter": {
+    "path": "scripts/engine/r17-launcher-envelope-client.mjs",
+    "sha256": "ff892e9c85d5d93c6183396d976bc359ba24a8ff9ce547269794b1ab3fa593a6"
+  }
+}

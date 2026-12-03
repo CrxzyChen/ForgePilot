@@ -1,0 +1,7 @@
+{
+  "identity": "n08-window-metadata-readiness/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "before": "artifacts/engine-product/N08/window-metadata-readiness-before-x7ut0ms9/result.json",
+  "scope": "Collector cold startup only. After menu readiness, poll existence of startup.json and geometry.json every50ms for at most30seconds and stop waiting on child exit. Keep original JSON/parent/flags/geometry assertions; no fabricated metadata, startup retry or changed workload/scheduler. Record wait duration. Runtime timing window starts later and is unchanged.",
+  "verification": "Actual ordinary window with same prepared app/workload and source-bound collector. Preserve initial startup failure; no performance claim from readiness."
+}

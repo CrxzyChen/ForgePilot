@@ -1,0 +1,17 @@
+{
+  "identity": "r16-runtime-details-reuse/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "source": "artifacts/engine-functional/r16-runtime-details/original-workbench.tsx",
+  "sha256": "9b3754d18a181a9c99e5f7f67a866fa40720c497b5cd50a66276e93d9fb49a35",
+  "reason": "Current compact allocation profile attributes 9111640 cumulative sampled bytes to Workbench Game children over six cycles. This identifies recurring construction, not retained memory or proof of RSS causality.",
+  "baseline": "Extract exact original observation details, filtering and debug JSX from frozen Workbench. Production React in actual Electron. 600 updates with absent details and 600 with stable populated details. Original slice/filter work remains a failure baseline; zero recurring detail array work is the candidate target.",
+  "implementation": "Memoize only observation body and debug section by normal React shallow props. No custom comparator or global cache. Observation preview URL is a separate prop. Capture header/button and live summary remain in their original hot subscription with current callbacks and Tick. Preserve DOM, CSS, labels, diagnostics, last20 watches and traces.",
+  "cases": [
+    "Original/candidate markup, geometry and pixels",
+    "600 absent and populated updates: zero detail slices/filters after mount",
+    "Observation diagnostic/preview changes, watches, trace, pause and reset update",
+    "Capture callback remains current through ticks, owner changes, busy and missing projection",
+    "Unmount releases component tree; array instrumentation restored"
+  ],
+  "limits": "Component work evidence is not RSS qualification. Run current full Workbench six-cycle diagnostic after implementation; run original 30-cycle gate only if short diagnostic passes. Preserve all prior RSS failures. Formal32/48 and P85-01 remain unchanged until applicable acceptance passes."
+}

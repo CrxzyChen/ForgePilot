@@ -1,0 +1,15 @@
+{
+  "identity": "r16-memory-timeline-lifecycle/1",
+  "status": "FROZEN_BEFORE_FULL_LIFECYCLE_COLLECTION",
+  "parents": ["docs/testing/R16-MEMORY-ACCEPTANCE-AMENDMENT.json", "docs/testing/R16-OWNED-MEMORY-TIMELINE-V2.json"],
+  "instrumentationEvidence": "artifacts/engine-functional/r16-memory-timeline-workbench-control/run-8oweul0a/audit-7v_j7sjp/result.json",
+  "workload": "Exactly9fixed warmup plus30measured cycles,120distinct composed frames and at least120committed ticks each,32voices,all original input/font/native/audio retirement assertions and close2000ms. Same parent PID/birth and three-DPI rotation/in-session transitions. Existing amendment evaluator is unchanged.",
+  "timeline": "The verified native observer runs as the controller's child, outside the measured Electron tree. First successful100ms sample is a readiness fence before opening the first game session. The root remains alive until a final sample and explicit stop after the39th close boundary. Every slot/failure is retained; no retry based on memory values.",
+  "controller": "Reuse the exact tested short-window controller with an addressable generated specialization: use requested repetition,1200s observer cap and1200s workload-end wait. Other controller logic is byte-identical; the original file and its current evidence remain unchanged. Full workload generation reuses the original9+30 adapter, adding only observer start/end fences and source bindings.",
+  "peakBudgetMiB": 1536,
+  "decision": "A complete sampled breach fails. Missing/timing-invalid trace coverage cannot pass the sampled lifecycle-window budget. A below-budget complete trace establishes only this finite100ms lifecycle-window sampled peak; startup before readiness, spikes shorter than sampling, full CPU/GPU/latency and native allocation ownership remain outside this result. Never sum per-owner lifetime peaks.",
+  "repetitions": "Three required by the parent. Record each requested repetition independently. This collection is calibration/baseline evidence, not a pre-authorized memory qualification; do not choose a numerical growth allowance from its result.",
+  "trend": "Report unchanged amplitude alerts,per-DPI tree/process RSS/private-commit and main heap statistics. Calibrated numerical tolerance remains NOT_RUN. Preserve all previous FAILs and the first boundary-only9+30 run.",
+  "qualification": "NOT_RUN",
+  "prohibited": "No product change,forced GC,cache flush,adaptive warmup,favorable final selection,OS scale change,installation,publication or user-client restart. No concurrent build/check jobs while sampling."
+}

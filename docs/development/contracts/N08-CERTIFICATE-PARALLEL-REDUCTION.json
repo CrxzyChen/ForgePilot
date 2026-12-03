@@ -1,0 +1,43 @@
+{
+  "identity": "n08-certificate-parallel-reduction/1",
+  "status": "FROZEN_BEFORE_CANDIDATE",
+  "createdAt": "2026-10-20T23:53:45.606282+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-parallel-before-_gprd51b\\skin-output-certificate.ts",
+      "sha256": "6f5fb7291d133abdcfd69184f3404f14f02564b97e854eb898f057cdcad1cb60"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-parallel-before-_gprd51b\\selected-skin-output-pool.ts",
+      "sha256": "44aa4507985f8d42dd5d1b70fb276d16105b7bd5f20d4df598f65bbfa3e6a541"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\certificate-block64-probe.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-parallel-before-_gprd51b\\certificate-block64-probe.mjs",
+      "sha256": "7fe5d122dc4f78262d8d2fd56ee608c8a3ccecde2e7194cf42010310fa0f2559"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\certificate-copy-integration-probe.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-parallel-before-_gprd51b\\certificate-copy-integration-probe.mjs",
+      "sha256": "6d785e40df4d41956de1193af3febf76a047e66148d75a9ee36aada159660068"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/cpu-preparation-final-verification.json",
+  "mechanism": "Replace serial128 vertex certificate fragments by16 independent8vertex groups and one integer-only16group reduction pass. Keep each existing integer certificate predicate and exact bit-order min/max; preserve first-invalid vertex and fallback. One added32x2048 RGBA32UI texture/FBO/program, exactly1048576 additional GPU payload bytes, no added CPU arrays. Same one final readPixels/getBufferSubData/fence. No production installation before gates.",
+  "invariants": [
+    "Preserve GPU shader deformation, full numeric admission, uncertain certificate CPU fallback, all source/range/lifetime/activity/state/error/device guards and failed-session policy.",
+    "Preclear each intermediate/final target so missing/partial draws cannot publish stale success; validate intermediate status/range/sentinel before reduction. Preserve foreign state and exact signed-zero bounds.",
+    "No scheduling/polling/context/main-fence/input/Tick changes; preserveDrawingBuffer=true,desynchronized=false,RAF-only,max2tasks0/4ms.",
+    "Charge new static GPU bytes through existing pool eligibility and pending/resident budgets; full allocation failure, cancellation, reuse, device and teardown validation required."
+  ],
+  "acceptance": [
+    "Original360 numeric comparisons/six readback fault controls plus subgroups7/8/15/16/127 edges, intermediate drop/partial/stale sentinel controls. Exact original certification classification, CPU fallback/errors/bounds.",
+    "30 alternating complete actual128part49152vertex GPU transactions,4warm; qualify local candidate only if median improves>=10percent AND P95<=baseline. No favorable reruns. Functional success never overrides benefit failure.",
+    "If localeligible, lifecycle/pool/budgets/images first, then ordinaryA/B4200draw must improve successful callbacks>=5percent; originalledger/process/12controls. InputABBA120 each B P95<=100ms and<=mean(A P95)+5ms.",
+    "No blanket replacement of known failing inactive-foreign-TF gate by default-context tests; historical failure remains explicit if still relevant."
+  ],
+  "qualification": "NOT_RUN",
+  "ordinaryAdopted": false
+}

@@ -1,0 +1,20 @@
+{
+  "identity": "n08-low-latency-context/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "studio/electron/renderer/webgl3d-renderer.ts",
+      "snapshot": "D:/game-creator/artifacts/engine-product/N08/low-latency-context-before-h0ykxe1z/studio/electron/renderer/webgl3d-renderer.ts",
+      "sha256": "a86231d1c931555acb7f9d04277166ff5d4e8c436206683a4b99587740bc5f10"
+    }
+  ],
+  "baseline": "artifacts/engine-functional/N08/input-parallel-observer/run-gTGb40/result.json",
+  "behavior": "Request desynchronized WebGL2 presentation only for the existing ordinary asynchronous presenter; preserve antialias, opaque canvas, retained drawing buffer, offscreen linear composition, GPU fence validation and frame ownership. Read actual context attributes; a hint may be ignored. No budget, workload, scheduling or observation changes.",
+  "sourceReference": "https://developer.chrome.com/blog/desynchronized",
+  "validation": [
+    "Actual context attributes and unchanged120input/600warmup fullcompositedpixel chain; original100msP95",
+    "If hint unavailable or input remains unqualified, preserve evidence and do notclaimqualification. No change to content/canvas composition semantics accepted without actualinspection."
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,41 @@
+{
+  "identity": "r16-p86-preload-failure-readmission/4",
+  "status": "FROZEN_BEFORE_READMISSION",
+  "source": "studio/electron/preload.ts",
+  "originalSha256": "9d3cd79b6b1fa22827b160f9b14bd0b1dc762dba5f34b1f4f9085bd0a6a01bce",
+  "currentSha256": "f0d407db1fd3377a62462b21b285414dc38a9149291d351b2ad60d741a8fb23e",
+  "originalSnapshot": "artifacts/engine-functional/R16/ui-subscription-failure-ownership/run-AGO1f6/inputs/23",
+  "baseline": "artifacts/engine-functional/R16/ui-subscription-failure-ownership/run-AGO1f6/result.json",
+  "currentOwnership": "artifacts/engine-functional/R16/ui-subscription-failure-ownership/run-RWSl2d/result.json",
+  "previousIntegration": "artifacts/engine-functional/R16/P86-01/run-v3-zrtw9lcu/result.json",
+  "previousRunner": {
+    "status": "AVAILABLE",
+    "command": "python -X utf8 scripts/engine/check-p86-integration-current-v3.py"
+  },
+  "runner": {
+    "status": "AVAILABLE",
+    "command": "python -X utf8 scripts/engine/check-p86-integration-current-v4.py"
+  },
+  "caseIds": ["P86-01-C1", "P86-01-C2", "P86-01-C3", "P86-01-C4"],
+  "ownershipCaseIds": [
+    "success-delivery-and-explicit-unsubscribe-retire-listener",
+    "domain-watch-rejection-retains-no-listener",
+    "thrown-watch-IPC-retains-no-listener",
+    "thirty-concurrent-watch-IPC-failures-retain-no-listeners",
+    "failed-subscription-rejects-late-addressed-publication"
+  ],
+  "patch": {
+    "before": "      const watched=await invoke(IPC_CHANNELS.workspaceNativeUiWatch,projectRoot,token,true);\n      if(!watched.ok){ipcRenderer.removeListener(channel,receive);throw Error(watched.error.message);}",
+    "after": "      try {\n        const watched=await invoke(IPC_CHANNELS.workspaceNativeUiWatch,projectRoot,token,true);\n        if(!watched.ok)throw Error(watched.error.message);\n      } catch(error) {\n        // A rejected IPC promise has no subscriber that can call unsubscribe.\n        // Retire its callback before propagating either failure to the owner.\n        ipcRenderer.removeListener(channel,receive);\n        throw error;\n      }"
+  },
+  "scope": "Current P86 functional entry evidence with exact one-file preload error-path correction. Require exact reverse to the immutable baseline source, all other current sources and original raw window/device/bundle artifacts unchanged, plus five fresh actual Electron whole-preload/contextBridge/IPC success/domain-error/transport-error/concurrent-error/late-delivery checks. Ordinary successful subscription/publication/ack/unsubscribe behavior is freshly executed. The old six-window whole Studio build is not claimed to execute after the correction, and its numeric performance is not automatically readmitted.",
+  "limits": [
+    "This establishes and fixes a real error-path listener leak: one failed invoke retained one listener; thirty concurrent failed invokes retained thirty; late addressed publication called a failed subscriber. Current counts are zero and failures still propagate.",
+    "It does not prove those errors occurred in the historical successful long-lifecycle memory recordings, nor explain their entire RSS/private commitment growth. Full memory attribution and original numerical qualification remain open.",
+    "The original ui2-electron-delivery regression cannot execute because its frozen Cargo.toml precondition is stale; it is not counted as a regression PASS. The complete planning checker likewise fails on an early P69-01 SDK declaration hash. Both failures must be retained separately.",
+    "Previous window focus/geometry failures remain unexplained; complete measurement neutrality remains INCOMPLETE. Physical second output remains owner-deferred NOT_RUN.",
+    "Formal33/48, original case identities/statuses and dependencies remain unchanged; P86-01 is not admitted, and no runtime installation, publication or active client replacement is authorized."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

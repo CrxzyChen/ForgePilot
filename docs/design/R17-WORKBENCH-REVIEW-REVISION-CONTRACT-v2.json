@@ -1,0 +1,21 @@
+{
+  "identity": "r17-workbench-review-revision/2",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "authority": [
+    "docs/design/R17-WORKBENCH-COMPLETE-REVIEW-CONTRACT-v2.json",
+    "docs/architecture/0027-framework-owned-runtime-performance.md"
+  ],
+  "scope": "Remove recurring whole-DTO parse, clone and JSON serialization from desktop review metadata/page/file confirmation boundaries. Preserve exact durable content invalidation, full snapshot delivery, domain approval and ownership. This is a scoped workload and isolation change, not full R17 performance qualification.",
+  "ownership": "One open session owns a compact immutable revision binding, file paths and operation ids alongside its already budgeted serialized metadata snapshot. Do not retain a second complete DTO. Fixed TTL, eight sessions, two file reads and eight pending pages remain. Asynchronous revision validation must not create an unbounded queue, publish after cancellation or race receipt consumption.",
+  "revision": "Open binds the DTO to the exact durable record bytes used to decode it. Subsequent validation reads and SHA-256 hashes those bytes asynchronously in bounded chunks without parsing, cloning or serializing the DTO. Do not trust path, size or timestamps alone. Same-size edits with restored mtime, atomic replacements, status/selection/metadata edits and deletion must invalidate. A byte-identical replacement is equivalent. Whitespace-only durable edits may conservatively invalidate.",
+  "cost": "Unchanged per-action DTO read/parse/clone/serialization count is zero after open. Full durable-byte validation remains explicit O(record bytes) I/O and hash work per boundary because external record edits are supported. Each I/O/hash chunk is at most 64KiB and yields between chunks. Bound concurrent validations without queueing and abort them on owner/session retirement. Report all bytes/chunks and timing samples separately; do not claim zero full reads, constant-time validation or fully off-main hashing. One-time open and final domain approval may perform full processing, separately measured and not hidden in recurring counters.",
+  "approval": "One-shot receipt approval must revalidate the reviewed durable revision at the domain approval boundary, including after asynchronous animation preparation. Cancellation before approval must not grant. Existing source conflicts, re-materialization, audits, atomic apply and addressed inverse remain authoritative.",
+  "cases": [
+    "Neutral admitted proposals at 64KiB, 256KiB and sixteen 20KiB files deliver exact complete metadata; after open every page/ack incurs zero whole-DTO read, parse, clone or serialization. Preserve timings and all byte-read counters.",
+    "Actual durable same-size metadata edit with restored mtime, atomic replacement, deletion, status and selection edits invalidate; byte-identical replacement remains valid.",
+    "Concurrent requests, cancel/expiry/owner retirement during validation and duplicate completion/approval cannot leak a receipt or late delivery; overload is explicit with no queue.",
+    "Domain approval rejects changed revision before and after asynchronous preparation; original host ten cases and actual desktop eighteen cases retain their assertions."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

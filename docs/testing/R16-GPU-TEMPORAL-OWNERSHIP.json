@@ -1,0 +1,12 @@
+{
+  "identity": "r16-gpu-temporal-ownership/1",
+  "status": "FROZEN_BEFORE_ANALYZER",
+  "clockReceipt": "artifacts/engine-functional/r16-native-gpu-clock/run-jm6snxwi/result.json",
+  "raw": "artifacts/engine-functional/r16-native-gpu-clock/run-jm6snxwi/raw/gpu-events.json-lines",
+  "ownedGpuPid": 33048,
+  "procedure": "Offline original68908selected events only. Build separate device/context/ParentDxgHwQueue lifetimes from Start/DCStart and Stop, ordered by raw QPC plus event index. Identical DCStart corroboration is retained; duplicate Start or conflicting live metadata invalidates that lifetime. Preserve orphan/mismatching stops and unknown aliases. At each QueuePacket/DmaPacket event require strict interior membership in one valid lifetime for every link. Require the child's creation and event time to belong to the same parent generation. Reject exact timestamp-boundary matches and missing/reused parents. No timeless union of all handle values.",
+  "schema": "Device hDevice -> hProcessId/pDxgAdapter. Context hContext -> hDevice/NodeOrdinal/EngineAffinity. HwQueue ParentDxgHwQueue -> hContext; hHwQueue is not the queue packet alias. Actual typed unsigned little-endian scalar fields must match expected lengths; raw metadata and bytes remain authoritative. These OS handles stay in local diagnostic artifacts, never engine public protocols.",
+  "reference": "https://raw.githubusercontent.com/GameTechDev/PresentMon/main/PresentData/GpuTrace.cpp",
+  "checks": "Bind source/raw/header receipt and downloaded reference bytes; preserve every metadata lifetime and packet resolution. Recompute cardinality and targetPID counts. Test handle recycling, conflicting overlap, stopped/missing parent, alias recycling and exact-boundary rejection. Actual RecordQueuePacketTimestamps task108 presence is counted, not inferred from tool capability.",
+  "limits": "Metadata PID/context/queue correlation only. No claim of continuous process birth or per-provider loss proof. No queued elapsed-time proxy is called GPU execution. No mainpass/frame/physical-display association, GPU timestamp budget or current-product qualification. Original597/600frameFAIL and later source revision changes remain. No recording, elevation, installation, user-client restart or OS changes."
+}

@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runEngineGate,hashFile} from './evidence.ts';
+const failure='artifacts/engine-functional/R15/studio-cycle-heap-observation/run-REPpLb/result.json',r=JSON.parse(readFileSync(failure,'utf8'));assert.equal(r.status,'FAIL');assert.deepEqual(r.changedInputs,[]);for(const[p,h]of Object.entries(r.artifactHashes))assert.equal(hashFile(p),h);
+await runEngineGate('R15','r15-render-animation/1','studio-cycle-heap-lifecycle-before','BASELINE',[{id:'actual-four-session-releases-only-two-fully-disposed-worker-receipts-under-existing-pending-close-policy',run(){
+ const raw=Object.keys(r.artifactHashes).find(p=>p.endsWith('/studio.json')||p.endsWith('\\studio.json'))!,log=Object.keys(r.artifactHashes).find(p=>p.endsWith('worker-heap.jsonl'))!,s=JSON.parse(readFileSync(raw,'utf8')),rows=readFileSync(log,'utf8').trim().split('\n').map(l=>JSON.parse(l));assert.equal(s.cycles.length,3);assert.equal(rows.length,4);assert.equal(rows.filter(w=>w.phase==='disposed').length,2);return{failure,fullSessions:4,actualDisposedReceipts:2,diagnosticExpectationFailure:true};
+}}],['scripts/engine/baseline-r15-studio-cycle-heap-lifecycle.ts','docs/design/R15-STUDIO-CYCLE-HEAP-LIFECYCLE-ADDENDUM.json','scripts/fixtures/controller-studio-cycle-heap-capture.ts','scripts/engine/check-r15-studio-cycle-heap-observation.ts','studio/runtime-host/native-session-host.ts','studio/workspace/runtime-session-worker.ts',failure]);

@@ -1,0 +1,35 @@
+{
+  "identity": "n08-input-candidate-replacement/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "studio/electron/renderer/Workbench.tsx",
+      "snapshot": "D:/game-creator/artifacts/engine-product/N08/input-candidate-before-t0aall66/studio/electron/renderer/Workbench.tsx",
+      "sha256": "51799a9f35c6fa922c79dc33a23d17201b79922517a380f81a2bdad08625311a"
+    },
+    {
+      "path": "studio/electron/renderer/EngineViewport.tsx",
+      "snapshot": "D:/game-creator/artifacts/engine-product/N08/input-candidate-before-t0aall66/studio/electron/renderer/EngineViewport.tsx",
+      "sha256": "33e3113020b04b462ef083a56504c45a8dcd1e8b6e51de6cb251a5fd357654ed"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-frame-source.ts",
+      "snapshot": "D:/game-creator/artifacts/engine-product/N08/input-candidate-before-t0aall66/studio/electron/renderer/viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "studio/electron/renderer/webgl3d-renderer.ts",
+      "snapshot": "D:/game-creator/artifacts/engine-product/N08/input-candidate-before-t0aall66/studio/electron/renderer/webgl3d-renderer.ts",
+      "sha256": "8dd07f5d1e49892e903374719166e8929d5a61a08949ad56058fbca830befde4"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-d5nOP6/capture-HsXH6u/result.json",
+  "behavior": "Private viewport revision comes only from admitted nativeInput auditId/applied counter, never accepted/submitted. A changed input revision may cancel and replace one unpublished warm GPU candidate within the exact same mountedowner/scope/resources; the replacement cannot be replaced before it publishes. Existing generator finally/lease cancellation owns retirement. Whole latest snapshot is used; previous canvas image retained, no mixed Tick data. Scope/resource/device/lifetime changes retain original teardown. Two prep tasks/RAF and all GPU validation,100msinputbudget remain.",
+  "verification": [
+    "Latest wholeTick appliedinput replacement and bounded starvation under repeatedinputs; source frame ownership revision controls",
+    "Actual WebGL pending cancellation/failure, unchanged composed picture before GPUvalidation, device/lifetime retirement",
+    "Ordinary600warmup120inputs fullcompositedpixels, originalnegativecontrols and normal13PIDretirement; reject if no benefit"
+  ],
+  "qualification": "NOT_RUN"
+}

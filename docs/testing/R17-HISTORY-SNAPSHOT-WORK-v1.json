@@ -1,0 +1,35 @@
+{
+  "identity": "r17-history-snapshot-work/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases": [
+    "P88-01-C3",
+    "P89-01-C4",
+    "P89-02-C2"
+  ],
+  "trigger": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-workbench-long-session-repaired\\audit-ucxoQU\\findings.json",
+    "sha256": "e875381c6150270951437ff6104fe7c738183d2e046a910de952303fe369078b"
+  },
+  "prerequisite": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-incremental-changeset-refresh\\audit-MICir4\\audit.json",
+    "sha256": "80e006882278347cb25555ba1c69ac978fde59c8cfe2f83c7314115a28f8eea9"
+  },
+  "scope": "Remove the unused owner-side snapshot produced before the desktop history.undo/history.redo fresh Git query. Preserve synchronous and ordinary executeAsync results and the final full fresh snapshot. No record/source caching, no lazy public snapshot and no changes to command outcomes or authoritative transactions.",
+  "target": "The normal desktop history command performs one complete workspace projection after the existing fresh Git query, instead of producing then discarding a first projection. Both undo and redo. Other commands retain current policy.",
+  "implementationBoundary": "Use an explicit internal fresh-history selection on registry executeAsync and the ordinary desktop bridge. Split command receipt from snapshot construction internally; never fabricate a snapshot. Preserve input validation and transaction locking/recovery. Capture the final snapshot after Git refresh; old-project results still reject and failures still propagate.",
+  "baseline": "Freeze original sources, run original bridge against actual registries for 2d/3d/mixed history0 and mixed history864. Count public snapshot calls and fresh reads of proposal records during undo/redo; preserve source states, result equality and failure status separately from work target.",
+  "required": [
+    "Actual registry undo/redo each produces one final snapshot; direct execute and default executeAsync preserve existing eager semantics.",
+    "Fresh Git annotation and external file changes before the final query remain visible; malformed input, empty history, query errors and project replacement retain errors.",
+    "Concurrent explicit snapshot queries remain current; no completed-result cache or lock held across asynchronous Git work.",
+    "Original bridge5cases and original full phase/receipt assertions remain; new instrumentation must explicitly account for moving registry-snapshot phase to the final projection, never delete the phase check.",
+    "Re-run original0and864 real GUI8apply8undo56actions against current build, preserve incremental zero-full-list gate and source/history/receipt/normal-exit checks."
+  ],
+  "limits": [
+    "No timing budget change or new performance allowance.",
+    "No claims for full multi-preset/repetition qualification, memory or physical input.",
+    "Historical lock failure and5.9second approval remain open."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,23 @@
+{
+  "version": "r10-physics-save-solver-buckets/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "backend": "rapier/0.36.0",
+  "scope": "Solver bucket/manifold references, color masks and force-event backreferences; manifold geometry and broad-phase state remain separate work",
+  "policy": {
+    "buckets": 130,
+    "genericBucket": "Empty: multibodies are unsupported by the current engine contract",
+    "graphPosition": "bucket << 22 | local_index; u32::MAX is absent",
+    "parallelColors": "0..127 share no stored solver body index within one bucket; 128 is sequential overflow",
+    "colorMasks": "Exact u128 mask reconstructed from pair ownership; no duplicate ownership of a body/color bit",
+    "pendingChanges": "Keep stale solver body indices after an island epoch change; require bounded indices and reciprocal references without discarding caches"
+  },
+  "checks": [
+    "Every bucket reference resolves an existing selected solver manifold and has an exact reciprocal graph_pos; no duplicates or orphan positions",
+    "Bucket and manifold color agree; valid graphs retain qualified manifold membership and expected color ordering",
+    "Pair color masks and stored slot ownership agree, including u128 high-bit masks",
+    "Force-event lists and positions agree and all flagged edges are in range",
+    "Resealed malformed bucket counts, edge/manifold indices, positions, colors and masks reject",
+    "Real 2D/3D dynamic/static, dynamic/dynamic, sensor, sleeping and pending removal/reuse checkpoints retain their original caches"
+  ],
+  "qualification": "NOT_RUN; manifold numeric/workspace semantics, broad-phase caches and full external restoration remain required"
+}

@@ -1,0 +1,25 @@
+{
+  "identity": "r16-studio-heap-state/2",
+  "status": "FROZEN_BEFORE_BUILD_AND_MEASUREMENT",
+  "parent": "docs/testing/R16-UI-AUDIO-CYCLE-MEASUREMENT.json",
+  "question": "Do precise unforced JS/embedder/backing-store and DOM counters show accumulation at post-close boundaries, or does observed RSS instead diverge from those sizes? Existing performance.memory values are repeated/coarse and insufficient for this distinction. This diagnostic does not prove a root cause by itself.",
+  "scope": "Six original Workbench UI200/audio32 cycles in one newly owned parent, preserving 120 distinct composed captures per cycle, actual 1/1.5/2 Chromium DPR and live transitions, all release checks and original first-closed 32 MiB and close 2000ms budgets. A six-cycle diagnostic is not thirty-cycle acceptance. No product source changes.",
+  "measurement": "At initial and each live/closed boundary record sequential Runtime.getHeapUsage and Memory.getDOMCounters replies with request/completion times. Use usedSize,totalSize,embedderHeapUsedSize,backingStorageSize; record isolate-wide sizes, not per-context retained objects or process RSS. Closed precision reads follow the original immediately selected process-tree read; keep raw OS observations and coarse performance.memory unchanged. Unsupported commands or missing numeric fields fail explicitly.",
+  "prohibited": [
+    "forced GC",
+    "heap snapshots",
+    "prepareForLeakDetection",
+    "getDOMCountersForLeakDetection",
+    "memory pressure simulation",
+    "cache purging",
+    "changing closure deadline or selecting a favorable RSS retry",
+    "sampling/Tracing overhead in this diagnostic",
+    "replacement of original30-cycle failed evidence"
+  ],
+  "sources": {
+    "heap": "https://chromedevtools.github.io/devtools-protocol/tot/Runtime/#method-getHeapUsage",
+    "dom": "https://chromedevtools.github.io/devtools-protocol/tot/Memory/#method-getDOMCounters"
+  },
+  "qualification": "NOT_RUN",
+  "inputFocus": "First current attempt run-2BORYS built successfully and read precise initial counters, but stopped before cycle0 after the Run click produced no Game view. Focus at that click was not recorded; cause is not retrospectively claimed. Preserve source/contract snapshots and failed raw output. Each diagnostic click now focuses only its newly owned test window, waits for document.hasFocus(), records focus/point/selector/time, then sends the original single mouseDown/mouseUp pair. No DOM click substitution, retry of failed click, OS settings or active user-client restart."
+}

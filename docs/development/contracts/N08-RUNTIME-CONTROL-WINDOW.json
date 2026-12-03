@@ -1,0 +1,7 @@
+{
+  "identity": "n08-runtime-control-window/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "change": "Use the actual ordinary toolbar Continue button and toolbar/menu Pause actions. No test-only resume route. Reuse the existing bound mixed fixture, GPU observer and15second window. Warm through600ticks, pause/drain, enable trace and continue again. This restores the previously failed warm pause/resume journey.",
+  "observation": "Progress uses the existing scalar runtime-store observer. Full workspace runtime.read_state is requested only while paused or after a failure, because its separately preserved diagnostic overhead can itself block the clock. Record authoritative full state after final pause and verify no hostScheduleOverload. Record pre-pause status/tick independently; never relabel paused full state as running. Preserve the old full-query/execute failures; this does not qualify those high-cost APIs.",
+  "controls": "Drive both real toolbar and menu Pause. Original actual audio start/stop,1280x720 geometry, bounded trace, source hash conservation, complete ledger, screenshot and normal process retirement assertions remain. New control acknowledgement transport has separate ownership/lifecycle checks. No60Hz/16.7ms/100ms or physical presentation qualification is implied."
+}

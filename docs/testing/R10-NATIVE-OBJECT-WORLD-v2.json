@@ -1,0 +1,25 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-object-world/2",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Object graph in resident component transactions and SDK callbacks; source/render adapters remain separate",
+  "expectations": [
+    "Object metadata changes are visible after callback exit, while component field writes remain immediately visible",
+    "Spawn and destroy update memberships, component storage and metadata atomically; subtree destroy checks namespace authority and capacity for every descendant",
+    "Invalid metadata changes and late graph conflicts preserve accepted earlier commands",
+    "Failed Tick restores component data, memberships, local/effective metadata and versions together",
+    "Callback reads do not observe pending metadata; the next callback sees it; retained handles reject outside their callback",
+    "Checkpoint v4 carries metadata and restores exact state; v3 without metadata keeps its explicit legacy object model; incompatible mode rejects",
+    "Ordinary metadata deltas contain only touched nodes; unchanged component data is not copied"
+  ],
+  "diskIntegrationExpectations": [
+    "native-project/5 source hierarchy and installed optional SDK declarations compile and run in the resident process",
+    "Fresh-process restore produces exactly equal deltas and checkpoints",
+    "Corrupt effective flags, missing metadata model and changed source revisions reject without replacing the live checkpoint",
+    "Source cycles and missing parents reject initialization; no invalid session is published",
+    "A metadata-only inherited update copies no unchanged components; an empty Tick emits no object metadata changes",
+    "Studio render initialization and Player package preparation accept supported v5 object states and preserve hierarchy; detailed pixel acceptance belongs to native-affine-render/1"
+  ],
+  "qualification": "NOT_RUN",
+  "supersedes": "native-object-world/1 rendering rejection; historical results retained"
+}

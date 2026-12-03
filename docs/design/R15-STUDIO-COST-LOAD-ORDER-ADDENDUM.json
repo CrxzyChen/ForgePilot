@@ -1,0 +1,9 @@
+{
+  "identity": "r15-studio-cost-load-order/1",
+  "parent": "r15-studio-live-cost-diagnostic/1",
+  "frozen": true,
+  "remainingDecisions": [],
+  "baseline": "Actual sUWaj8 diagnostic run retains 600 hot rows for all worker stages but has no worker.project.open row. The original worker module executes await openSession at module evaluation before the static importing diagnostic entry body installs its wrappers. This is a measurement entry ordering failure, not a product open failure; all original assertions and raw files remain preserved.",
+  "construction": "Install the passive original-method wrappers and exit flush first, then await dynamic import of the unchanged normal runtime-session-worker module. The original worker still owns openSession, workerData, transport, and protocol. No product module changes, added messages, synthetic timings, or reduced row requirements. Bind this and the previous entry clarification into new diagnostic receipts.",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,19 @@
+{
+  "version": "r10-physics-definition-restore/1",
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "fixture": "Copy ordinary 2D and 3D projects from artifacts/r10-physics-studio-save-v1/run-NwvVNR; current Release runtime; three repetitions each",
+  "operations": [
+    "Open project, advance one Tick, save and successfully reload unchanged state",
+    "Change only collider size.x from 1 to 2 in canonical execution metadata; recompute public integrity digest while preserving solver bytes",
+    "Load via ordinary NativeProjectSession.loadPersistent"
+  ],
+  "expected": [
+    "Unmodified saves restore normally",
+    "Changed immutable physical definition is rejected with SDK_PHYSICS_CHECKPOINT_INVALID",
+    "Rejection preserves live components, session identity and Tick"
+  ],
+  "scope": "Source/solver/component consistency for immutable initial physical definitions; dynamic physical prefab coverage remains separate",
+  "command": "node scripts/check-r10-physics-definition-restore.ts",
+  "report": "artifacts/r10-physics-definition-restore-v1/run-*/result.json"
+}

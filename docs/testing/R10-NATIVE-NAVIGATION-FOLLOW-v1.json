@@ -1,0 +1,35 @@
+{
+  "version": "r10-native-navigation-follow/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Engine-owned path cursor and fixed-tick steering consumed by the real native 3D character solver; ordinary project SDK and dynamic-obstacle replanning remain subsequent work",
+  "basis": "R10-NATIVE-NAVIGATION-CORE-v1.json",
+  "fixture": {
+    "map": "Core 12x10 hole fixture; hole x=[5,7], z=[2,7]",
+    "physics": "Floor top y=0; fixed wall centered [6,1,4.5], half extents [1,1,2.5]; kinematic capsule radius .25, half_height .5",
+    "startBody": [1.5, 0.76, 4],
+    "bodyToNavigationOffset": [0, -0.66, 0],
+    "target": [10.5, 0.1, 4],
+    "speed": 2,
+    "fixedDt": 0.016666666666666666,
+    "arrivalDistance": 0.15,
+    "cornerDistance": 0.01,
+    "deadlineTicks": 1200,
+    "repeatFreshWorlds": 3
+  },
+  "invariants": [
+    "Steering reads actual post-physics position; it never advances a fictional integrated pose",
+    "Waypoint cursor belongs to the engine request and is reset on retarget; no per-Tick path cloning or geometry rebuild",
+    "One movement aims at one remaining corner, capped by speed/60; no shortcut across unchecked corners",
+    "Queued/searching/cancelled/unreachable/failed requests emit zero movement; stale tokens reject",
+    "Arrival is reported only at the last corner using actual position, never on planned translation",
+    "Invalid position/speed/tolerance rejects before cursor mutation"
+  ],
+  "checks": [
+    "Three fresh real physics worlds route around the wall and arrive within 1200 ticks and .15 distance, with identical trajectory/state",
+    "Movement delta never exceeds speed/60 plus 0.000001; idle/cancelled output is zero",
+    "Cancel during motion stops output and preserves actual body position; retarget rejects old token and reaches only the new target",
+    "A physical wall absent from navigation blocks actual progress and cannot produce false arrival",
+    "Invalid steering inputs preserve subsequent valid output and cursor; mesh replacement invalidates steering token"
+  ],
+  "qualification": "NOT_RUN; this increment does not certify full P61-02, persistence, SDK or performance"
+}

@@ -1,0 +1,8 @@
+{
+  "identity": "r15-studio-worker-release-test-lifecycle/1",
+  "parent": "r15-studio-execution-worker-release/1",
+  "frozen": true,
+  "failure": "artifacts/engine-functional/R15/studio-execution-worker-release/run-gNqF3l/result.json",
+  "finding": "Four actual cases passed, including original30s assertions. The fifth failed because case3 finally called shutdownIdleWorkers: original NativeWorkerPool.shutdown permanently closes the global pool by design. Thus later case5 could not populate an idle entry. This is test sequencing, not evidence of explicit retirement evicting another worker.",
+  "correction": "Move this checker's global pool shutdown to a single outer finally after all cases. Keep every case assertion, original pool script and original idle try/finally unchanged. Individual cases close their owned hosts but do not shut down global ownership before later cases. Preserve original failed receipt; no production change or softened assertion."
+}

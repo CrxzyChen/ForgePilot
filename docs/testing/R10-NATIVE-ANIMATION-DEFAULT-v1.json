@@ -1,0 +1,14 @@
+{
+  "version": "r10-native-animation-default/1",
+  "extends": "R10-NATIVE-ANIMATION-PROJECTION-v1.json",
+  "fixtures": { "actors": 2, "materialParts": [1, 4, 8], "ticks": 20, "restoreTick": 5 },
+  "assertions": [
+    "Worker render payload equals direct session at ticks 0, 3, 4, 20, including restore at tick 5",
+    "Worker converts N controlled actor mesh parts only at control ticks 2, 4, 6, 8; zero otherwise",
+    "Default NativeStudioRuntime start and step payload equals direct session at ticks 3, 4, 20; restart at tick 3 matches",
+    "Binding 1.8 resource keys include source hash; clock changes preserve resource key",
+    "Removed revision never publishes a late response; source mismatch fails before decode"
+  ],
+  "scope": "Default runtime API and Worker projection plus loader state machine; actual Electron window, scene-switch matrix, advanced animation features and performance qualification remain separate gates",
+  "qualification": "NOT_RUN"
+}

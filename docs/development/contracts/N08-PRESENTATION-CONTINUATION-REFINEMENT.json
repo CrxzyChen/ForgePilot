@@ -1,0 +1,7 @@
+{
+  "identity": "n08-presentation-continuation-refinement/1",
+  "status": "FROZEN_BEFORE_REFINEMENT",
+  "before": "D:\\game-creator\\artifacts\\engine-product\\N08\\presentation-continuation-first-bvq91z1r\\result.json",
+  "change": "A normal RAF returning pending grants its current effect epoch permission to continue that already-admitted candidate. Preparation only compares this continuation permission; stale epochs return idle without canceling a candidate. Original scope/resource checks in the next RAF remain the cancellation authority. First continuation uses a zero-delay event-loop task, second uses4ms; still max2perRAF and never draw outside RAF. Existing original overlapping-candidate semantics are retained.",
+  "measurement": "Unfinished trace candidates are missing a recorded validation; cancellation vs capture-end cannot be inferred from them. Keep this limitation explicit. Original source and first run remain bound."
+}

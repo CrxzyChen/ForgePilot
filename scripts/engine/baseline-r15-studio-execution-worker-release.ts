@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runEngineGate,hashFile} from './evidence.ts';
+const failure='artifacts/engine-functional/R15/studio-same-host-cycles/run-BLBnWO/result.json',diagnostic='artifacts/engine-functional/R15/studio-cycle-heap-observation/run-4JX9cA/result.json';
+for(const p of [failure,diagnostic]){const r=JSON.parse(readFileSync(p,'utf8'));assert.equal(r.status,'PASS');assert.deepEqual(r.changedInputs,[]);assert.deepEqual(r.skips,[]);for(const[f,h]of Object.entries(r.artifactHashes))assert.equal(hashFile(f),h);}
+await runEngineGate('R15','r15-render-animation/1','studio-execution-worker-release-before','BASELINE',[{id:'normal-preview-close-cache-versus-termination-retains-two-postcycle-memory-failures-and-actual-heap-diagnostic',run(){
+ const host=readFileSync('studio/runtime-host/native-session-host.ts','utf8'),control=readFileSync('studio/workspace/runtime-control-service.ts','utf8');assert(host.includes('close() {'));assert(control.includes('session?.close(), preparingSession?.close()'));return{failure,diagnostic,defaultIdlePolicyUnchanged:true,explicitPreviewRelease:'NOT_IMPLEMENTED'};
+}}],['scripts/engine/baseline-r15-studio-execution-worker-release.ts','docs/design/R15-STUDIO-EXECUTION-WORKER-RELEASE-CONTRACT.json','studio/runtime-host/native-session-host.ts','studio/runtime-host/native-worker-pool.ts','studio/workspace/runtime-control-service.ts','studio/workspace/runtime-session-worker.ts','scripts/check-r10-native-worker-idle.ts','scripts/check-r10-native-worker-pool.ts','docs/testing/R10-NATIVE-WORKER-IDLE-v1.json',failure,diagnostic]);

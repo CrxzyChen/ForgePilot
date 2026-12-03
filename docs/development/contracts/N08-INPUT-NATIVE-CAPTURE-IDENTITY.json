@@ -1,0 +1,20 @@
+{
+  "identity": "n08-input-native-capture-identity/1",
+  "status": "FROZEN_BEFORE_RETRY",
+  "failure": "artifacts/engine-functional/N08/input-native-stages/run-t2doXH/result.json",
+  "reason": "Original diagnostic incorrectly required trace arguments on the independent host-schedule process. Zero inputs collected. Require exactly one runtime with both trace flags and one clock with only --host-schedule; preserve PID/executable/birth validation and all fullinput checks.",
+  "sources": [
+    {
+      "path": "scripts/engine-product/capture-input-native-stages.mjs",
+      "sha256": "3036b6571cf458ed3773e2e414b0bef59cb57a8e0d64b5eff1789040ff153174"
+    },
+    {
+      "path": "scripts/engine-product/input-native-stages.mjs",
+      "sha256": "690ce46fcb8ebd401dff9709f7b83e76dc306f7c4754825db880f39f9306bcba"
+    },
+    {
+      "path": "docs/development/contracts/N08-INPUT-NATIVE-STAGES.json",
+      "sha256": "5a27df5ef2568bcb0b3b48787a5fbbdaca185b98e0d66bdf7091e10a694c1bc1"
+    }
+  ]
+}

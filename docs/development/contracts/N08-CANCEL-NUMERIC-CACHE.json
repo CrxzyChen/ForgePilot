@@ -1,0 +1,46 @@
+{
+  "identity": "n08-cancel-numeric-cache/1",
+  "createdAt": "2026-10-20T03:04:28.112719+00:00",
+  "productionChanged": false,
+  "qualification": "NOT_RUN",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-cancel-numeric-cache.mjs",
+      "sha256": "e5911584eb18962957aa1f7ed95a184dae55c665b5ed8a24f000d8f6bf771ee3"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\cancel-numeric-candidate-cv1gpvc2\\prepared.json",
+      "sha256": "a26ff6310c4862568771e459c0c8bdecc861b695d1ed80021f01374304ff6788"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-presentation-numeric-cache.ts",
+      "sha256": "0b4d2d510118f7c763518c2f73582aa54eb53d686b6ffde52578e3f9f89e820c"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\cancel-numeric-candidate-cv1gpvc2\\studio-presentation-numeric-cache.ts",
+      "sha256": "b90124efc887c8a5a2080ce4b7038ea65b00a1218dfa7bba99e63e2bbe97875f"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "643cdf17f055e71eb2615f7474bf8c5b10124b24525ddc0c33e2777e9d3022e0"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\cancel-numeric-candidate-cv1gpvc2\\webgl3d-renderer.ts",
+      "sha256": "7bba0126570b53158cba861e4b60d152c46ba458f1835fd53d06b48df0de9528"
+    }
+  ],
+  "scope": "Normal generator.return cancellation invalidates current visit stamp but preserves exact bounded numeric/frustum results. Any caught exception retains clear semantics. Generation change/dispose retain existing clear. Controller bounds and GPU ownership cleanup unchanged. No candidate publication or scheduling changes.",
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-HjP9Me/capture-CI5fXj/target-resource-analysis.json",
+  "required": [
+    "Actual1152 matrices repeatedcancel value and work equality",
+    "Changed numeric lanes signedzero invalidinput lifecycle and budgets",
+    "Original actual GPU cancellation/latest-pixels and lifecycle tests with isolated substitutions",
+    "Complete baseline/candidate/baseline120input windows; all gates<=100msP95, candidateP95<=surroundingbaselineaverage+5ms; no lowered workload or ordinarygain from microbench alone"
+  ],
+  "performance": "Candidate must eliminate full stable-matrix reconstruction after benign cancellations without altering failure cleanup or exposing aborted versions. Full-window latency guard and lifecycle are required before production promotion.",
+  "preWindowCorrection": {
+    "previous": "D:\\game-creator\\artifacts\\engine-product\\N08\\cancel-numeric-contract-before-name.json",
+    "sha256": "235da35775f0c4ad090dfb1a6cfd3981b815734f6bc7278c92db5e3e2f4723a9",
+    "reason": "Rename isolated test local module to candidateModule for repository lint; unchanged assertions rerun, prior result retained."
+  }
+}

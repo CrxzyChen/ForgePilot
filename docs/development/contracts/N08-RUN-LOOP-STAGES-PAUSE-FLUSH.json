@@ -1,0 +1,16 @@
+{
+  "identity": "n08-run-loop-stages-pause-flush/1",
+  "status": "FROZEN_BEFORE_INSTRUMENTATION",
+  "createdAt": "2026-10-21T02:36:03.993212+00:00",
+  "failure": "artifacts/engine-product/N08/studio-engine-profile-prepared-a3Vgyb/capture-4LHeux/result.json",
+  "sources": {
+    "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\native-runtime\\run_loop.rs": "cbb54ccc88367a471c5c253ea975126bbf3577998e53eab8c91bc79a6a3282f1",
+    "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\native-runtime\\host_schedule_port\\wait.rs": "59e9145e232b1a3820fbe286fe266097814df1f20b1c816ead94ba730f35ac2e",
+    "D:\\game-creator\\crates\\engine-runtime\\src\\host_schedule.rs": "3a23ebbb354f4fc88107ff142932e7a3ff999f8e38f1bc962888b9654e004a81"
+  },
+  "method": "Isolated native binary records owner-thread wait/decode/execution/encoding/send wall time, current-thread CPU100ns and cycles. Fixed4096row tail and aggregated totals. Emit only on overload or closing. No scheduler, budget, Tick, input, render or failure behavior changes. Diagnostic runs cannot supersede original failed performance window.",
+  "qualification": "NOT_RUN",
+  "reason": "First ordinary diagnostic completed but trace absent because NativeRunLoopClient.dispose kills native after pause/cancel; Operation Close dump never runs. Dump at explicit Pause outside timing. Preserve first missing-data attempt, never qualify it.",
+  "priorCapture": "artifacts\\engine-product\\N08\\studio-engine-profile-prepared-sfuxbd\\capture-aJmBH7\\result.json",
+  "priorCaptureSha256": "bc4664e2a8e22f8f81a165949b3831a883a23a90e5b8729583d70b187e8a36e5"
+}

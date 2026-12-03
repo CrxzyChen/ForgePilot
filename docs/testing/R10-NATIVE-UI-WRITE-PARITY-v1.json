@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P59-04",
+  "revision": "native-ui-write-parity/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "fixture": "Default empty-2d project explicitly upgraded through source authoring to native-project/5 for UI state; UI catalog/4 with static Chinese label and component-bound score label; three fixed ticks",
+  "expectations": [
+    "Human shared project.file commands and actual stdio MCP ChangeSet produce byte-identical scene, manifest, script, catalog and UI document",
+    "Undo restores exact source fingerprint; proposal preview and unauthorized apply never alter source",
+    "Reviewed bytes equal approved bytes and applied SHA256; repeated apply has no second side effect",
+    "A multi-operation proposal ending in duplicate file creation rejects without committing its earlier edit",
+    "Editing the UI document after approval rejects the stale proposal and preserves the newer source",
+    "Three independent native sessions reopened from authored files produce score text 分数2 after three ticks and exactly equal complete checkpoints",
+    "Record explicit inputs before authoring and reject changed input hashes before PASS"
+  ],
+  "command": "node scripts/check-r10-native-ui-write-parity.ts",
+  "limitations": "Source transaction and committed runtime UI state only; not GPU layout, physical input, performance or model-autonomous journey"
+}

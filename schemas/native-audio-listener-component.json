@@ -1,0 +1,20 @@
+{
+  "type": "audio:listener",
+  "label": "Native audio listener",
+  "fields": [
+    {
+      "name": "schemaVersion",
+      "type": "string",
+      "default": "native-audio-listener/1"
+    },
+    {
+      "name": "position",
+      "type": "vec3",
+      "default": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    }
+  ]
+}

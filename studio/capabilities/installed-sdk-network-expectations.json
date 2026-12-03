@@ -1,0 +1,11 @@
+{
+  "version": "n13-network-sdk-expectations/1",
+  "contract": "N13-01",
+  "operations": [
+    {
+      "name": "ctx.network",
+      "minManifest": 10,
+      "requiredCapability": "network-session/1"
+    }
+  ]
+}

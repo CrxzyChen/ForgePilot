@@ -1,0 +1,13 @@
+{
+  "identity": "r16-pause-entry-parity/1",
+  "task": "P86-01-C1",
+  "parent": "r16-pause-completion/1",
+  "finding": "Workbench and Studio live registry use async execution; standalone MCP runtime.pause still calls registry.execute and acknowledges scheduling cancellation without waiting for an admitted advance.",
+  "requirements": [
+    "Standalone MCP pause awaits the same controller completion as Workbench and Studio live commands.",
+    "A native advance failure is returned as structured MCP error, not a successful paused snapshot.",
+    "Preserve tool name, response shape, project ownership and authorization routing."
+  ],
+  "method": "Real stdio MCP child with an explicitly test-only preload holding its second native advance. A subsequent read_state reply confirms pause was dispatched. Workbench and live registry use the same controlled real host boundary. Release and verify all three admitted ticks; failure arm injects a rejected native operation.",
+  "qualification": "NOT_RUN"
+}

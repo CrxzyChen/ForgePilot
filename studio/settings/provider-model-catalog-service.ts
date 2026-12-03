@@ -1,4 +1,5 @@
-import { ProjectError } from '../project/project-types.ts';
+import { tripoModels } from '../workspace/asset-jobs/tripo.ts';
+import { ProjectError } from '../contracts/project.ts';
 import type { ResolvedCredentialProfile } from './credential-vault-service.ts';
 
 export type ProviderModelCapability =
@@ -23,7 +24,7 @@ export type ProviderModelCatalog = {
   providerId: string;
   credentialId: string;
   fetchedAt: string;
-  source: 'provider-api';
+  source: 'provider-api' | 'documented-catalog';
   models: ProviderModelDescriptor[];
 };
 
@@ -82,6 +83,13 @@ export class ProviderModelCatalogService {
       models = await this.#discoverBailian(credential, apiKey);
     } else if (providerId === 'elevenlabs') {
       models = await this.#discoverElevenLabs(credential, apiKey);
+    } else if (providerId === 'tripo') {
+      models = tripoModels.map((model) => ({
+        id: model.id,
+        label: model.label ?? model.id,
+        author: 'Tripo',
+        capabilities: ['threeD'],
+      }));
     } else {
       throw new ProjectError(
         'MODEL_CATALOG_PROVIDER_UNSUPPORTED',
@@ -93,7 +101,7 @@ export class ProviderModelCatalogService {
       providerId,
       credentialId,
       fetchedAt: new Date().toISOString(),
-      source: 'provider-api',
+      source: providerId === 'tripo' ? 'documented-catalog' : 'provider-api',
       models: [
         ...new Map(models.map((model) => [model.id, model])).values(),
       ].sort((left, right) => left.label.localeCompare(right.label, 'zh-CN')),

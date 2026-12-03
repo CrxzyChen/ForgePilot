@@ -1,0 +1,16 @@
+{
+  "revision": "r10-ui-workbench/1",
+  "scope": "Built development Studio with real Workbench and native processes; no installed package or Player",
+  "cases": [
+    "Open source through file tree",
+    "Runtime availability gates preview",
+    "Source editor and preview do not overlap",
+    "Changing files removes preview",
+    "Game stop removes nodes",
+    "New game session requires explicit preview reopen",
+    "Electron pointer input activates semantic button in full Workbench",
+    "Catalog /3 Game-view auto mount and exactly one script event across two Ticks"
+  ],
+  "qualification": "NOT_RUN",
+  "fixture": "Compact menu authored for the 260px minimum Game viewport; original clipped fixture retained separately"
+}

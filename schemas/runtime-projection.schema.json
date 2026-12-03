@@ -4,9 +4,15 @@
   "title": "AI Game Runtime Projection Protocol",
   "description": "Disposable render, audio, and debug projections emitted by an authoritative runtime session.",
   "oneOf": [
-    { "$ref": "#/$defs/RenderSnapshot" },
-    { "$ref": "#/$defs/AudioEvent" },
-    { "$ref": "#/$defs/DebugSnapshot" }
+    {
+      "$ref": "#/$defs/RenderSnapshot"
+    },
+    {
+      "$ref": "#/$defs/AudioEvent"
+    },
+    {
+      "$ref": "#/$defs/DebugSnapshot"
+    }
   ],
   "$defs": {
     "SemanticId": {
@@ -21,38 +27,78 @@
       "type": "string",
       "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\).+$"
     },
-    "Hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "Hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
     "Vector2": {
       "type": "array",
-      "prefixItems": [{ "type": "number" }, { "type": "number" }],
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
       "items": false
     },
     "Vector3": {
       "type": "array",
       "prefixItems": [
-        { "type": "number" },
-        { "type": "number" },
-        { "type": "number" }
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
       ],
       "items": false
     },
     "Quaternion": {
       "type": "array",
       "prefixItems": [
-        { "type": "number" },
-        { "type": "number" },
-        { "type": "number" },
-        { "type": "number" }
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
       ],
       "items": false
     },
     "Color": {
       "type": "array",
       "prefixItems": [
-        { "type": "number", "minimum": 0, "maximum": 1 },
-        { "type": "number", "minimum": 0, "maximum": 1 },
-        { "type": "number", "minimum": 0, "maximum": 1 },
-        { "type": "number", "minimum": 0, "maximum": 1 }
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
       ],
       "items": false
     },
@@ -67,77 +113,467 @@
         "tick"
       ],
       "properties": {
-        "protocolVersion": { "const": "3.0.0-preview.1" },
-        "kind": { "type": "string" },
-        "sessionId": { "$ref": "#/$defs/SessionId" },
-        "generation": { "type": "integer", "minimum": 1 },
-        "sequence": { "type": "integer", "minimum": 0 },
-        "tick": { "type": "integer", "minimum": 0 }
+        "protocolVersion": {
+          "const": "3.0.0-preview.1"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/SessionId"
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        }
       }
     },
     "AssetReference": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "kind", "sourceHash", "projectPath"],
+      "required": [
+        "id",
+        "kind",
+        "sourceHash",
+        "projectPath"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/SemanticId" },
-        "kind": {
-          "enum": ["image", "audio", "font", "mesh", "material", "shader"]
+        "id": {
+          "$ref": "#/$defs/SemanticId"
         },
-        "sourceHash": { "$ref": "#/$defs/Hash" },
-        "derivedHash": { "$ref": "#/$defs/Hash" },
-        "projectPath": { "$ref": "#/$defs/ProjectPath" },
-        "variant": { "type": "string" }
+        "kind": {
+          "enum": [
+            "image",
+            "audio",
+            "font",
+            "mesh",
+            "material",
+            "shader",
+            "light-probes",
+            "reflection-probes"
+          ]
+        },
+        "sourceHash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "derivedHash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "projectPath": {
+          "$ref": "#/$defs/ProjectPath"
+        },
+        "variant": {
+          "type": "string"
+        }
       }
     },
     "Transform2D": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["position", "rotation", "scale"],
+      "required": [
+        "position",
+        "rotation",
+        "scale"
+      ],
       "properties": {
-        "position": { "$ref": "#/$defs/Vector2" },
+        "position": {
+          "$ref": "#/$defs/Vector2"
+        },
         "rotation": {
           "type": "number",
           "description": "Degrees, counter-clockwise in the Y-up world; not radians."
         },
-        "scale": { "$ref": "#/$defs/Vector2" }
+        "scale": {
+          "$ref": "#/$defs/Vector2"
+        },
+        "matrix": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "number"
+          },
+          "description": "Column-major native world affine [a,b,c,d,tx,ty]; replaces position/rotation/scale when present."
+        }
       }
     },
     "Transform3D": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["position", "rotation", "scale"],
+      "required": [
+        "position",
+        "rotation",
+        "scale"
+      ],
       "properties": {
-        "position": { "$ref": "#/$defs/Vector3" },
-        "rotation": { "$ref": "#/$defs/Quaternion" },
-        "scale": { "$ref": "#/$defs/Vector3" }
+        "position": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "rotation": {
+          "$ref": "#/$defs/Quaternion"
+        },
+        "scale": {
+          "$ref": "#/$defs/Vector3"
+        }
       }
     },
     "Camera": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "space", "primary"],
+      "required": [
+        "id",
+        "space",
+        "primary"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/SemanticId" },
-        "space": { "enum": ["2d", "3d", "ui"] },
-        "primary": { "type": "boolean" },
-        "transform2d": { "$ref": "#/$defs/Transform2D" },
-        "transform3d": { "$ref": "#/$defs/Transform3D" },
-        "orthographicHeight": { "type": "number", "exclusiveMinimum": 0 },
-        "verticalFovRadians": { "type": "number", "exclusiveMinimum": 0 },
-        "near": { "type": "number", "exclusiveMinimum": 0 },
-        "far": { "type": "number", "exclusiveMinimum": 0 },
-        "clearColor": { "$ref": "#/$defs/Color" }
+        "id": {
+          "$ref": "#/$defs/SemanticId"
+        },
+        "space": {
+          "enum": [
+            "2d",
+            "3d",
+            "ui"
+          ]
+        },
+        "primary": {
+          "type": "boolean"
+        },
+        "transform2d": {
+          "$ref": "#/$defs/Transform2D"
+        },
+        "transform3d": {
+          "$ref": "#/$defs/Transform3D"
+        },
+        "orthographicHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "imaging": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "version",
+                "exposureEV",
+                "toneMapping"
+              ],
+              "properties": {
+                "version": {
+                  "const": "native-camera-imaging/1"
+                },
+                "exposureEV": {
+                  "type": "number",
+                  "minimum": -8,
+                  "maximum": 8
+                },
+                "toneMapping": {
+                  "enum": [
+                    "linear",
+                    "reinhard"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "version",
+                "toneMapping",
+                "autoExposure",
+                "zones"
+              ],
+              "properties": {
+                "version": {
+                  "const": "native-camera-imaging/2"
+                },
+                "toneMapping": {
+                  "enum": [
+                    "linear",
+                    "reinhard"
+                  ]
+                },
+                "autoExposure": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "version",
+                    "minEV",
+                    "maxEV",
+                    "compensationEV",
+                    "keyValue",
+                    "brightenHalfLifeSeconds",
+                    "darkenHalfLifeSeconds",
+                    "lowPercentile",
+                    "highPercentile"
+                  ],
+                  "properties": {
+                    "version": {
+                      "const": "native-camera-exposure/1"
+                    },
+                    "minEV": {
+                      "type": "number",
+                      "minimum": -8,
+                      "maximum": 8
+                    },
+                    "maxEV": {
+                      "type": "number",
+                      "minimum": -8,
+                      "maximum": 8
+                    },
+                    "compensationEV": {
+                      "type": "number",
+                      "minimum": -8,
+                      "maximum": 8
+                    },
+                    "keyValue": {
+                      "type": "number",
+                      "minimum": 0.001,
+                      "maximum": 1
+                    },
+                    "brightenHalfLifeSeconds": {
+                      "type": "number",
+                      "minimum": 0.01,
+                      "maximum": 10
+                    },
+                    "darkenHalfLifeSeconds": {
+                      "type": "number",
+                      "minimum": 0.01,
+                      "maximum": 10
+                    },
+                    "lowPercentile": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "highPercentile": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  }
+                },
+                "zones": {
+                  "type": "array",
+                  "maxItems": 64,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "worldToLocal",
+                      "halfExtents",
+                      "blendDistance",
+                      "priority",
+                      "minEV",
+                      "maxEV",
+                      "compensationEV"
+                    ],
+                    "properties": {
+                      "id": {
+                        "$ref": "#/$defs/SemanticId"
+                      },
+                      "worldToLocal": {
+                        "type": "array",
+                        "minItems": 16,
+                        "maxItems": 16,
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "halfExtents": {
+                        "type": "array",
+                        "minItems": 3,
+                        "maxItems": 3,
+                        "items": {
+                          "type": "number",
+                          "maximum": 100000,
+                          "minimum": 1.1754943508222875e-38
+                        }
+                      },
+                      "blendDistance": {
+                        "type": "number",
+                        "maximum": 100000,
+                        "minimum": 1.1754943508222875e-38
+                      },
+                      "priority": {
+                        "type": "integer",
+                        "minimum": -128,
+                        "maximum": 127
+                      },
+                      "minEV": {
+                        "type": "number",
+                        "minimum": -8,
+                        "maximum": 8
+                      },
+                      "maxEV": {
+                        "type": "number",
+                        "minimum": -8,
+                        "maximum": 8
+                      },
+                      "compensationEV": {
+                        "type": "number",
+                        "minimum": -8,
+                        "maximum": 8
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "verticalFovRadians": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "near": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "far": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "clearColor": {
+          "$ref": "#/$defs/Color"
+        },
+        "viewBasis2d": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number"
+          },
+          "description": "Inverse world linear basis [a,b,c,d], applied to world position minus camera transform2d.position."
+        },
+        "worldMatrix": {
+          "type": "array",
+          "minItems": 16,
+          "maxItems": 16,
+          "items": {
+            "type": "number"
+          },
+          "description": "Column-major finite invertible affine camera world matrix; overrides transform3d TRS. GPU view is its inverse."
+        },
+        "spatialLighting": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "radius",
+            "occlusionStrength",
+            "indirectStrength"
+          ],
+          "properties": {
+            "version": {
+              "const": "native-spatial-lighting/1"
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 8
+            },
+            "occlusionStrength": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "indirectStrength": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "environmentVisibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "centerX",
+            "centerY",
+            "centerZ",
+            "radius",
+            "resolution",
+            "strength"
+          ],
+          "properties": {
+            "version": {
+              "const": "native-environment-visibility/1"
+            },
+            "centerX": {
+              "type": "number",
+              "minimum": -100000,
+              "maximum": 100000
+            },
+            "centerY": {
+              "type": "number",
+              "minimum": -100000,
+              "maximum": 100000
+            },
+            "centerZ": {
+              "type": "number",
+              "minimum": -100000,
+              "maximum": 100000
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 4,
+              "maximum": 128
+            },
+            "resolution": {
+              "type": "number",
+              "enum": [
+                256,
+                512,
+                1024
+              ]
+            },
+            "strength": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
       }
     },
     "Drawable": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "objectId", "space", "primitive", "visible", "layer"],
+      "required": [
+        "id",
+        "objectId",
+        "space",
+        "primitive",
+        "visible",
+        "layer"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/SemanticId" },
-        "objectId": { "$ref": "#/$defs/SemanticId" },
-        "space": { "enum": ["2d", "3d", "ui"] },
+        "id": {
+          "$ref": "#/$defs/SemanticId"
+        },
+        "objectId": {
+          "$ref": "#/$defs/SemanticId"
+        },
+        "space": {
+          "enum": [
+            "2d",
+            "3d",
+            "ui"
+          ]
+        },
         "primitive": {
           "enum": [
             "sprite2d",
@@ -148,52 +584,324 @@
             "ui-image"
           ]
         },
-        "visible": { "type": "boolean" },
-        "layer": { "type": "number" },
-        "transform2d": { "$ref": "#/$defs/Transform2D" },
-        "transform3d": { "$ref": "#/$defs/Transform3D" },
-        "asset": { "$ref": "#/$defs/AssetReference" },
-        "material": { "$ref": "#/$defs/AssetReference" },
-        "texture": { "$ref": "#/$defs/AssetReference" },
-        "tint": { "$ref": "#/$defs/Color" },
-        "text": { "type": "string" },
-        "size": { "$ref": "#/$defs/Vector2" },
-        "pivot": { "$ref": "#/$defs/Vector2" },
-        "filter": { "enum": ["nearest", "linear"] },
+        "visible": {
+          "type": "boolean"
+        },
+        "layer": {
+          "type": "number"
+        },
+        "transform2d": {
+          "$ref": "#/$defs/Transform2D"
+        },
+        "transform3d": {
+          "$ref": "#/$defs/Transform3D"
+        },
+        "asset": {
+          "$ref": "#/$defs/AssetReference"
+        },
+        "material": {
+          "$ref": "#/$defs/AssetReference"
+        },
+        "texture": {
+          "$ref": "#/$defs/AssetReference"
+        },
+        "resourceIssue": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "componentId",
+            "field",
+            "reference",
+            "reason"
+          ],
+          "properties": {
+            "code": {
+              "const": "RUNTIME_RESOURCE_REFERENCE_INVALID"
+            },
+            "componentId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "field": {
+              "enum": [
+                "mesh",
+                "texture"
+              ]
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reason": {
+              "enum": [
+                "missing",
+                "invalid",
+                "unavailable",
+                "ambiguous",
+                "kind-mismatch"
+              ]
+            }
+          }
+        },
+        "tint": {
+          "$ref": "#/$defs/Color"
+        },
+        "text": {
+          "type": "string"
+        },
+        "size": {
+          "$ref": "#/$defs/Vector2"
+        },
+        "pivot": {
+          "$ref": "#/$defs/Vector2"
+        },
+        "filter": {
+          "enum": [
+            "nearest",
+            "linear"
+          ]
+        },
         "atlasRegion": {
           "type": "array",
           "prefixItems": [
-            { "type": "number" },
-            { "type": "number" },
-            { "type": "number" },
-            { "type": "number" }
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
           ],
           "items": false
         },
-        "inputAction": { "type": "string", "minLength": 1 }
+        "inputAction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "worldMatrix": {
+          "type": "array",
+          "minItems": 16,
+          "maxItems": 16,
+          "items": {
+            "type": "number"
+          }
+        },
+        "atlasRegionUnits": {
+          "const": "pixels"
+        },
+        "materialBinding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "alpha",
+            "cutoff",
+            "metallic",
+            "roughness",
+            "doubleSided"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "pbr",
+                "toon"
+              ]
+            },
+            "alpha": {
+              "enum": [
+                "opaque",
+                "mask"
+              ]
+            },
+            "cutoff": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "metallic": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "roughness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "doubleSided": {
+              "type": "boolean"
+            },
+            "normalTexture": {
+              "$ref": "#/$defs/AssetReference"
+            },
+            "metallicRoughnessTexture": {
+              "$ref": "#/$defs/AssetReference"
+            }
+          }
+        },
+        "animation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "descriptorPath",
+            "sourcePath",
+            "sourceHash",
+            "skinId",
+            "state"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "const": "1.9.0"
+            },
+            "descriptorPath": {
+              "type": "null"
+            },
+            "sourcePath": {
+              "type": "string",
+              "maxLength": 512,
+              "pattern": "^animations/[a-zA-Z0-9_./-]+\\.animation\\.json$"
+            },
+            "sourceHash": {
+              "$ref": "#/$defs/Hash"
+            },
+            "skinId": {
+              "type": "string",
+              "maxLength": 160,
+              "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+            },
+            "state": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "schemaVersion": {
+                  "const": "1.0.0"
+                },
+                "instanceId": {
+                  "type": "string",
+                  "pattern": "^animation-instance:[a-z0-9][a-z0-9_./-]*$",
+                  "maxLength": 160
+                },
+                "animationId": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+                },
+                "clipId": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+                },
+                "simulationTicksPerSecond": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 48000
+                },
+                "anchorTick": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "positionTick": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "speed": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "numerator": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 16000
+                    },
+                    "denominator": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000
+                    }
+                  },
+                  "required": [
+                    "numerator",
+                    "denominator"
+                  ]
+                },
+                "playing": {
+                  "type": "boolean"
+                },
+                "loop": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "schemaVersion",
+                "instanceId",
+                "animationId",
+                "clipId",
+                "simulationTicksPerSecond",
+                "anchorTick",
+                "positionTick",
+                "speed",
+                "playing",
+                "loop"
+              ]
+            }
+          }
+        },
+        "particleMedium": {
+          "$ref": "#/$defs/ParticleMedium"
+        },
+        "meshVariants": {
+          "$ref": "#/$defs/MeshVariants"
+        },
+        "waterInteraction": {
+          "$ref": "#/$defs/WaterInteraction"
+        },
+        "waterImpulses": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/WaterImpulse"
+          }
+        }
       }
     },
     "Light": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["id", "objectId", "kind", "color", "intensity"],
-      "properties": {
-        "id": { "$ref": "#/$defs/SemanticId" },
-        "objectId": { "$ref": "#/$defs/SemanticId" },
-        "kind": { "const": "directional" },
-        "color": { "$ref": "#/$defs/Color" },
-        "intensity": { "type": "number", "minimum": 0 },
-        "direction": { "$ref": "#/$defs/Vector3" }
-      }
+      "oneOf": [
+        {
+          "$ref": "#/$defs/DirectionalLight"
+        },
+        {
+          "$ref": "#/$defs/PointLight"
+        }
+      ]
     },
     "RenderSnapshot": {
       "allOf": [
-        { "$ref": "#/$defs/ProjectionEnvelope" },
+        {
+          "$ref": "#/$defs/ProjectionEnvelope"
+        },
         {
           "type": "object",
-          "required": ["payload"],
+          "required": [
+            "payload"
+          ],
           "properties": {
-            "kind": { "const": "render.snapshot" },
+            "kind": {
+              "const": "render.snapshot"
+            },
             "payload": {
               "type": "object",
               "additionalProperties": false,
@@ -205,22 +913,492 @@
                 "resources"
               ],
               "properties": {
-                "activeSceneId": { "$ref": "#/$defs/SemanticId" },
+                "activeSceneId": {
+                  "$ref": "#/$defs/SemanticId"
+                },
                 "cameras": {
                   "type": "array",
-                  "items": { "$ref": "#/$defs/Camera" }
+                  "items": {
+                    "$ref": "#/$defs/Camera"
+                  }
                 },
                 "drawables": {
                   "type": "array",
-                  "items": { "$ref": "#/$defs/Drawable" }
+                  "items": {
+                    "$ref": "#/$defs/Drawable"
+                  }
                 },
                 "lights": {
                   "type": "array",
-                  "items": { "$ref": "#/$defs/Light" }
+                  "items": {
+                    "$ref": "#/$defs/Light"
+                  }
                 },
                 "resources": {
                   "type": "array",
-                  "items": { "$ref": "#/$defs/AssetReference" }
+                  "items": {
+                    "$ref": "#/$defs/AssetReference"
+                  }
+                },
+                "controller": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "version",
+                    "catalog",
+                    "observation"
+                  ],
+                  "properties": {
+                    "version": {
+                      "const": "native-controller-render/1"
+                    },
+                    "catalog": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "version",
+                        "controllerPath",
+                        "controllerHash",
+                        "basePath",
+                        "baseHash",
+                        "poseSourceHash",
+                        "constraintHash",
+                        "morphHash",
+                        "parts"
+                      ],
+                      "properties": {
+                        "version": {
+                          "enum": [
+                            "native-controller-resources/1",
+                            "native-controller-resources/2"
+                          ]
+                        },
+                        "controllerPath": {
+                          "$ref": "#/$defs/ProjectPath"
+                        },
+                        "controllerHash": {
+                          "$ref": "#/$defs/Hash"
+                        },
+                        "basePath": {
+                          "$ref": "#/$defs/ProjectPath"
+                        },
+                        "baseHash": {
+                          "$ref": "#/$defs/Hash"
+                        },
+                        "poseSourceHash": {
+                          "$ref": "#/$defs/Hash"
+                        },
+                        "constraintHash": {
+                          "$ref": "#/$defs/Hash"
+                        },
+                        "morphHash": {
+                          "$ref": "#/$defs/Hash"
+                        },
+                        "parts": {
+                          "type": "array",
+                          "minItems": 1,
+                          "maxItems": 4,
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "resource",
+                              "sourceHash",
+                              "skinId",
+                              "animationPath",
+                              "animationHash",
+                              "firstCorner",
+                              "cornerCount"
+                            ],
+                            "properties": {
+                              "resource": {
+                                "$ref": "#/$defs/SemanticId"
+                              },
+                              "sourceHash": {
+                                "$ref": "#/$defs/Hash"
+                              },
+                              "skinId": {
+                                "type": "string",
+                                "maxLength": 160,
+                                "pattern": "^skin:[a-z0-9][a-z0-9_./-]*$"
+                              },
+                              "animationPath": {
+                                "$ref": "#/$defs/ProjectPath"
+                              },
+                              "animationHash": {
+                                "$ref": "#/$defs/Hash"
+                              },
+                              "firstCorner": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1535
+                              },
+                              "cornerCount": {
+                                "enum": [
+                                  384,
+                                  1536
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "version": {
+                                "const": "native-controller-resources/1"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "parts": {
+                                "minItems": 4,
+                                "maxItems": 4,
+                                "items": {
+                                  "properties": {
+                                    "cornerCount": {
+                                      "const": 384
+                                    }
+                                  }
+                                },
+                                "prefixItems": [
+                                  {
+                                    "properties": {
+                                      "firstCorner": {
+                                        "const": 0
+                                      },
+                                      "cornerCount": {
+                                        "const": 384
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "properties": {
+                                      "firstCorner": {
+                                        "const": 384
+                                      },
+                                      "cornerCount": {
+                                        "const": 384
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "properties": {
+                                      "firstCorner": {
+                                        "const": 768
+                                      },
+                                      "cornerCount": {
+                                        "const": 384
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "properties": {
+                                      "firstCorner": {
+                                        "const": 1152
+                                      },
+                                      "cornerCount": {
+                                        "const": 384
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "else": {
+                            "oneOf": [
+                              {
+                                "properties": {
+                                  "parts": {
+                                    "minItems": 1,
+                                    "maxItems": 1,
+                                    "items": {
+                                      "properties": {
+                                        "firstCorner": {
+                                          "const": 0
+                                        },
+                                        "cornerCount": {
+                                          "const": 1536
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "properties": {
+                                  "parts": {
+                                    "minItems": 4,
+                                    "maxItems": 4,
+                                    "items": {
+                                      "properties": {
+                                        "cornerCount": {
+                                          "const": 384
+                                        }
+                                      }
+                                    },
+                                    "prefixItems": [
+                                      {
+                                        "properties": {
+                                          "firstCorner": {
+                                            "const": 0
+                                          },
+                                          "cornerCount": {
+                                            "const": 384
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "properties": {
+                                          "firstCorner": {
+                                            "const": 384
+                                          },
+                                          "cornerCount": {
+                                            "const": 384
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "properties": {
+                                          "firstCorner": {
+                                            "const": 768
+                                          },
+                                          "cornerCount": {
+                                            "const": 384
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "properties": {
+                                          "firstCorner": {
+                                            "const": 1152
+                                          },
+                                          "cornerCount": {
+                                            "const": 384
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "observation": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "version",
+                        "session",
+                        "revision",
+                        "tick",
+                        "actors"
+                      ],
+                      "properties": {
+                        "version": {
+                          "const": "native-animation-pose-observation/1"
+                        },
+                        "session": {
+                          "$ref": "#/$defs/SessionId"
+                        },
+                        "revision": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256
+                        },
+                        "tick": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "actors": {
+                          "type": "array",
+                          "minItems": 0,
+                          "maxItems": 32,
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "version",
+                              "instance",
+                              "sourceHash",
+                              "committedTick",
+                              "poses",
+                              "boneWorlds",
+                              "nodeWorlds",
+                              "socketId",
+                              "socketWorld",
+                              "deformation"
+                            ],
+                            "properties": {
+                              "version": {
+                                "const": "native-animation-pose-snapshot/2"
+                              },
+                              "instance": {
+                                "type": "string",
+                                "maxLength": 160,
+                                "pattern": "^animation-instance:[a-z0-9][a-z0-9_./-]*$"
+                              },
+                              "sourceHash": {
+                                "$ref": "#/$defs/Hash"
+                              },
+                              "committedTick": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "poses": {
+                                "type": "object",
+                                "minProperties": 16,
+                                "maxProperties": 144,
+                                "propertyNames": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "maxLength": 160,
+                                      "pattern": "^bone:[a-z0-9][a-z0-9_./-]*$"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "maxLength": 160,
+                                      "pattern": "^node:[a-z0-9][a-z0-9_./-]*$"
+                                    }
+                                  ]
+                                },
+                                "additionalProperties": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "translation",
+                                    "rotation",
+                                    "scale"
+                                  ],
+                                  "properties": {
+                                    "translation": {
+                                      "type": "array",
+                                      "minItems": 3,
+                                      "maxItems": 3,
+                                      "items": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "rotation": {
+                                      "type": "array",
+                                      "minItems": 4,
+                                      "maxItems": 4,
+                                      "items": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "scale": {
+                                      "type": "array",
+                                      "minItems": 3,
+                                      "maxItems": 3,
+                                      "items": {
+                                        "type": "number"
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "boneWorlds": {
+                                "type": "object",
+                                "minProperties": 16,
+                                "maxProperties": 16,
+                                "propertyNames": {
+                                  "type": "string",
+                                  "maxLength": 160,
+                                  "pattern": "^bone:[a-z0-9][a-z0-9_./-]*$"
+                                },
+                                "additionalProperties": {
+                                  "type": "array",
+                                  "minItems": 16,
+                                  "maxItems": 16,
+                                  "items": {
+                                    "type": "number"
+                                  }
+                                }
+                              },
+                              "nodeWorlds": {
+                                "type": "object",
+                                "minProperties": 0,
+                                "maxProperties": 128,
+                                "propertyNames": {
+                                  "type": "string",
+                                  "maxLength": 160,
+                                  "pattern": "^node:[a-z0-9][a-z0-9_./-]*$"
+                                },
+                                "additionalProperties": {
+                                  "type": "array",
+                                  "minItems": 16,
+                                  "maxItems": 16,
+                                  "items": {
+                                    "type": "number"
+                                  }
+                                }
+                              },
+                              "socketId": {
+                                "type": "string",
+                                "maxLength": 160,
+                                "pattern": "^socket:[a-z0-9][a-z0-9_./-]*$"
+                              },
+                              "socketWorld": {
+                                "type": "array",
+                                "minItems": 16,
+                                "maxItems": 16,
+                                "items": {
+                                  "type": "number"
+                                }
+                              },
+                              "deformation": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "constraintHash",
+                                  "morphHash",
+                                  "morphBaseHash",
+                                  "morphWeights"
+                                ],
+                                "properties": {
+                                  "constraintHash": {
+                                    "$ref": "#/$defs/Hash"
+                                  },
+                                  "morphHash": {
+                                    "$ref": "#/$defs/Hash"
+                                  },
+                                  "morphBaseHash": {
+                                    "$ref": "#/$defs/Hash"
+                                  },
+                                  "morphWeights": {
+                                    "type": "object",
+                                    "minProperties": 2,
+                                    "maxProperties": 2,
+                                    "propertyNames": {
+                                      "type": "string",
+                                      "maxLength": 160,
+                                      "pattern": "^morph:[a-z0-9][a-z0-9_./-]*$"
+                                    },
+                                    "additionalProperties": {
+                                      "type": "number",
+                                      "minimum": -1,
+                                      "maximum": 1
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -231,18 +1409,30 @@
     },
     "AudioEvent": {
       "allOf": [
-        { "$ref": "#/$defs/ProjectionEnvelope" },
+        {
+          "$ref": "#/$defs/ProjectionEnvelope"
+        },
         {
           "type": "object",
-          "required": ["payload"],
+          "required": [
+            "payload"
+          ],
           "properties": {
-            "kind": { "const": "audio.event" },
+            "kind": {
+              "const": "audio.event"
+            },
             "payload": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["eventId", "action", "busId"],
+              "required": [
+                "eventId",
+                "action",
+                "busId"
+              ],
               "properties": {
-                "eventId": { "$ref": "#/$defs/SemanticId" },
+                "eventId": {
+                  "$ref": "#/$defs/SemanticId"
+                },
                 "action": {
                   "enum": [
                     "play",
@@ -253,12 +1443,25 @@
                     "set-muted"
                   ]
                 },
-                "clip": { "$ref": "#/$defs/AssetReference" },
-                "busId": { "$ref": "#/$defs/SemanticId" },
-                "instanceId": { "$ref": "#/$defs/SemanticId" },
-                "volume": { "type": "number", "minimum": 0 },
-                "loop": { "type": "boolean" },
-                "muted": { "type": "boolean" }
+                "clip": {
+                  "$ref": "#/$defs/AssetReference"
+                },
+                "busId": {
+                  "$ref": "#/$defs/SemanticId"
+                },
+                "instanceId": {
+                  "$ref": "#/$defs/SemanticId"
+                },
+                "volume": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "loop": {
+                  "type": "boolean"
+                },
+                "muted": {
+                  "type": "boolean"
+                }
               }
             }
           }
@@ -269,29 +1472,71 @@
     "Diagnostic": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["code", "severity", "message", "tick"],
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "tick"
+      ],
       "properties": {
-        "code": { "type": "string", "minLength": 1 },
-        "severity": { "enum": ["error", "warning", "info"] },
-        "message": { "type": "string", "minLength": 1 },
-        "tick": { "type": "integer", "minimum": 0 },
-        "phase": { "$ref": "#/$defs/SemanticId" },
-        "systemId": { "$ref": "#/$defs/SemanticId" },
-        "moduleId": { "$ref": "#/$defs/SemanticId" },
-        "objectId": { "$ref": "#/$defs/SemanticId" },
-        "projectPath": { "$ref": "#/$defs/ProjectPath" },
-        "line": { "type": "integer", "minimum": 1 },
-        "column": { "type": "integer", "minimum": 1 }
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "phase": {
+          "$ref": "#/$defs/SemanticId"
+        },
+        "systemId": {
+          "$ref": "#/$defs/SemanticId"
+        },
+        "moduleId": {
+          "$ref": "#/$defs/SemanticId"
+        },
+        "objectId": {
+          "$ref": "#/$defs/SemanticId"
+        },
+        "projectPath": {
+          "$ref": "#/$defs/ProjectPath"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        }
       }
     },
     "DebugSnapshot": {
       "allOf": [
-        { "$ref": "#/$defs/ProjectionEnvelope" },
+        {
+          "$ref": "#/$defs/ProjectionEnvelope"
+        },
         {
           "type": "object",
-          "required": ["payload"],
+          "required": [
+            "payload"
+          ],
           "properties": {
-            "kind": { "const": "debug.snapshot" },
+            "kind": {
+              "const": "debug.snapshot"
+            },
             "payload": {
               "type": "object",
               "additionalProperties": false,
@@ -303,24 +1548,46 @@
                 "budgets"
               ],
               "properties": {
-                "stateHash": { "$ref": "#/$defs/Hash" },
+                "stateHash": {
+                  "$ref": "#/$defs/Hash"
+                },
                 "diagnostics": {
                   "type": "array",
-                  "items": { "$ref": "#/$defs/Diagnostic" }
+                  "items": {
+                    "$ref": "#/$defs/Diagnostic"
+                  }
                 },
-                "watches": { "type": "object", "additionalProperties": true },
+                "watches": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
                 "systemTrace": {
                   "type": "array",
-                  "items": { "type": "object" }
+                  "items": {
+                    "type": "object"
+                  }
                 },
                 "budgets": {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["memoryBytes", "instructions", "events"],
+                  "required": [
+                    "memoryBytes",
+                    "instructions",
+                    "events"
+                  ],
                   "properties": {
-                    "memoryBytes": { "type": "integer", "minimum": 0 },
-                    "instructions": { "type": "integer", "minimum": 0 },
-                    "events": { "type": "integer", "minimum": 0 }
+                    "memoryBytes": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "instructions": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "events": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
                   }
                 }
               }
@@ -329,6 +1596,384 @@
         }
       ],
       "unevaluatedProperties": false
+    },
+    "DirectionalLight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "objectId",
+        "kind",
+        "color",
+        "intensity"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/SemanticId"
+        },
+        "objectId": {
+          "$ref": "#/$defs/SemanticId"
+        },
+        "kind": {
+          "const": "directional"
+        },
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "intensity": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ambientIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "direction": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "shadow": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "center",
+            "radius",
+            "resolution",
+            "bias"
+          ],
+          "properties": {
+            "version": {
+              "const": 1
+            },
+            "center": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              }
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 0.001,
+              "maximum": 100000
+            },
+            "resolution": {
+              "enum": [
+                256,
+                512,
+                1024,
+                2048
+              ]
+            },
+            "bias": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.05
+            }
+          }
+        },
+        "lightProbes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "resource",
+            "intensity"
+          ],
+          "properties": {
+            "version": {
+              "const": "native-light-probes/1"
+            },
+            "resource": {
+              "$ref": "#/$defs/AssetReference"
+            },
+            "intensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            }
+          }
+        },
+        "environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "image",
+            "intensity",
+            "rotationDegrees",
+            "tint"
+          ],
+          "properties": {
+            "version": {
+              "const": "native-environment/1"
+            },
+            "image": {
+              "$ref": "#/$defs/AssetReference"
+            },
+            "intensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8
+            },
+            "rotationDegrees": {
+              "type": "number",
+              "minimum": -360,
+              "maximum": 360
+            },
+            "tint": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        "reflectionProbes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "resource",
+            "intensity"
+          ],
+          "properties": {
+            "version": {
+              "const": "native-reflection-probes/1"
+            },
+            "resource": {
+              "$ref": "#/$defs/AssetReference"
+            },
+            "intensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            }
+          }
+        }
+      }
+    },
+    "PointLight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "objectId",
+        "kind",
+        "position",
+        "radius",
+        "color",
+        "intensity",
+        "ambientIntensity"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/SemanticId"
+        },
+        "objectId": {
+          "$ref": "#/$defs/SemanticId"
+        },
+        "kind": {
+          "const": "point"
+        },
+        "position": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Vector3"
+            },
+            {
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ]
+        },
+        "radius": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "color": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Color"
+            },
+            {
+              "minItems": 4,
+              "maxItems": 4,
+              "prefixItems": [
+                true,
+                true,
+                true,
+                {
+                  "const": 1
+                }
+              ],
+              "items": false
+            }
+          ]
+        },
+        "intensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "ambientIntensity": {
+          "const": 0
+        }
+      }
+    },
+    "ParticleMedium": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "softDistance",
+        "density",
+        "lighting",
+        "scattering"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "enum": [
+            "native-particle-medium/1"
+          ]
+        },
+        "softDistance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "density": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 4
+        },
+        "lighting": {
+          "type": "string",
+          "enum": [
+            "unlit",
+            "smoke"
+          ]
+        },
+        "scattering": {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 0.6
+        }
+      }
+    },
+    "MeshVariants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "resources"
+      ],
+      "properties": {
+        "version": {
+          "const": "native-mesh-variants/1"
+        },
+        "resources": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/AssetReference"
+          }
+        }
+      }
+    },
+    "WaterInteraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "startTick",
+        "durationTicks",
+        "radius",
+        "speed",
+        "strength",
+        "foam",
+        "surfaceY",
+        "maxImpulses"
+      ],
+      "properties": {
+        "version": {
+          "const": "native-water-interaction/1"
+        },
+        "startTick": {
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 9007199254740991
+        },
+        "durationTicks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 30
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "foam": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "surfaceY": {
+          "type": "number",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "maxImpulses": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        }
+      }
+    },
+    "WaterImpulse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "settings",
+        "origin"
+      ],
+      "properties": {
+        "settings": {
+          "$ref": "#/$defs/WaterInteraction"
+        },
+        "origin": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": -10000000,
+            "maximum": 10000000
+          }
+        }
+      }
     }
   }
 }

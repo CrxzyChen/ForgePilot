@@ -1,0 +1,13 @@
+{
+  "revision": "r10-ui-source-loading/1",
+  "scope": "Trusted host source-file loading into the real native UI process; no manifest/guest SDK/Workbench admission",
+  "budgetBytes": 4194304,
+  "cases": [
+    "Project-relative UTF-8 JSON opens in native process, snapshot and button activation match source",
+    "Receipt hashes exact source bytes; edits only affect subsequently opened sessions",
+    "Traversal, absolute paths, alternate streams, directory junction escape, malformed UTF-8/JSON and oversized source reject",
+    "Rust rejects invalid document semantics and disposes its process",
+    "Pre-aborted openSource does not read nonexistent source"
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,775 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aigame.invalid/contracts/r16-target-source-draft/1",
+  "$comment": "Frozen R16 source target; executable contract examples only. Compiler/runtime registration and qualification remain NOT_IMPLEMENTED/NOT_RUN.",
+  "$defs": {
+    "semantic": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+    },
+    "nodeId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object",
+        "component"
+      ],
+      "properties": {
+        "object": {
+          "$ref": "#/$defs/semantic"
+        },
+        "component": {
+          "$ref": "#/$defs/semantic"
+        }
+      }
+    },
+    "textStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size",
+        "align"
+      ],
+      "properties": {
+        "size": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 96
+        },
+        "align": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource",
+        "fit"
+      ],
+      "properties": {
+        "resource": {
+          "$ref": "#/$defs/semantic"
+        },
+        "fit": {
+          "enum": [
+            "contain",
+            "stretch"
+          ]
+        }
+      }
+    },
+    "fixedList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "row_height"
+      ],
+      "properties": {
+        "row_height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000
+        }
+      }
+    },
+    "node": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "parent",
+            "anchors_min",
+            "anchors_max",
+            "offsets",
+            "visible",
+            "enabled",
+            "clip_children",
+            "kind",
+            "text",
+            "text_style",
+            "image",
+            "fixed_list"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/nodeId"
+            },
+            "parent": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/nodeId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "anchors_min": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "anchors_max": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "offsets": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1000000000,
+                "maximum": 1000000000
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "visible": {
+              "type": "boolean"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "clip_children": {
+              "type": "boolean"
+            },
+            "kind": {
+              "const": "panel"
+            },
+            "text": {
+              "const": ""
+            },
+            "text_style": {
+              "type": "null"
+            },
+            "image": {
+              "type": "null"
+            },
+            "fixed_list": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/fixedList"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "parent",
+            "anchors_min",
+            "anchors_max",
+            "offsets",
+            "visible",
+            "enabled",
+            "clip_children",
+            "kind",
+            "text",
+            "text_style",
+            "image",
+            "fixed_list"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/nodeId"
+            },
+            "parent": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/nodeId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "anchors_min": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "anchors_max": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "offsets": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1000000000,
+                "maximum": 1000000000
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "visible": {
+              "type": "boolean"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "clip_children": {
+              "type": "boolean"
+            },
+            "kind": {
+              "const": "button"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 65536
+            },
+            "text_style": {
+              "$ref": "#/$defs/textStyle"
+            },
+            "image": {
+              "type": "null"
+            },
+            "fixed_list": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "parent",
+            "anchors_min",
+            "anchors_max",
+            "offsets",
+            "visible",
+            "enabled",
+            "clip_children",
+            "kind",
+            "text",
+            "text_style",
+            "image",
+            "fixed_list"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/nodeId"
+            },
+            "parent": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/nodeId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "anchors_min": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "anchors_max": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "offsets": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1000000000,
+                "maximum": 1000000000
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "visible": {
+              "type": "boolean"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "clip_children": {
+              "type": "boolean"
+            },
+            "kind": {
+              "const": "label"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 65536
+            },
+            "text_style": {
+              "$ref": "#/$defs/textStyle"
+            },
+            "image": {
+              "type": "null"
+            },
+            "fixed_list": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "parent",
+            "anchors_min",
+            "anchors_max",
+            "offsets",
+            "visible",
+            "enabled",
+            "clip_children",
+            "kind",
+            "text",
+            "text_style",
+            "image",
+            "fixed_list"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/nodeId"
+            },
+            "parent": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/nodeId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "anchors_min": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "anchors_max": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "offsets": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1000000000,
+                "maximum": 1000000000
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "visible": {
+              "type": "boolean"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "clip_children": {
+              "type": "boolean"
+            },
+            "kind": {
+              "const": "image"
+            },
+            "text": {
+              "const": ""
+            },
+            "text_style": {
+              "type": "null"
+            },
+            "image": {
+              "$ref": "#/$defs/image"
+            },
+            "fixed_list": {
+              "type": "null"
+            }
+          }
+        }
+      ]
+    },
+    "font": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "face",
+        "missingFace",
+        "missingGlyph"
+      ],
+      "properties": {
+        "face": {
+          "$ref": "#/$defs/semantic"
+        },
+        "missingFace": {
+          "enum": [
+            "bundled-default",
+            "reject"
+          ]
+        },
+        "missingGlyph": {
+          "enum": [
+            "replacement",
+            "reject"
+          ]
+        }
+      }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "font",
+        "nodes"
+      ],
+      "properties": {
+        "version": {
+          "const": "native-ui-document/2"
+        },
+        "font": {
+          "$ref": "#/$defs/font"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          },
+          "minItems": 0,
+          "maxItems": 4096
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node",
+        "action"
+      ],
+      "properties": {
+        "node": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "action": {
+          "$ref": "#/$defs/semantic"
+        }
+      }
+    },
+    "stateBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node",
+        "key",
+        "maxTextBytes"
+      ],
+      "properties": {
+        "node": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "key": {
+          "$ref": "#/$defs/key"
+        },
+        "maxTextBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65536
+        }
+      }
+    },
+    "path": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 256,
+      "pattern": "^(?!.*(?:^|/)\\.\\.?/)(?!.*[\\\\:\\u0000-\\u001f\\u007f])(?!/)(?!.*//).+\\.json$"
+    },
+    "catalogEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source",
+        "bindings",
+        "stateBindings"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semantic"
+        },
+        "source": {
+          "$ref": "#/$defs/path"
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/binding"
+          },
+          "minItems": 0,
+          "maxItems": 4096
+        },
+        "stateBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stateBinding"
+          },
+          "minItems": 0,
+          "maxItems": 4096
+        }
+      }
+    },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "entry",
+        "documents"
+      ],
+      "properties": {
+        "version": {
+          "const": "native-ui-catalog/5"
+        },
+        "entry": {
+          "$ref": "#/$defs/semantic"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/catalogEntry"
+          },
+          "minItems": 1,
+          "maxItems": 64
+        }
+      }
+    },
+    "audioSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "buses",
+        "listener",
+        "voices"
+      ],
+      "properties": {
+        "version": {
+          "const": "native-audio-bindings/2"
+        },
+        "buses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "key"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/semantic"
+              },
+              "key": {
+                "$ref": "#/$defs/key"
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "listener": {
+          "$ref": "#/$defs/key"
+        },
+        "voices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "key",
+              "emitter"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/semantic"
+              },
+              "key": {
+                "$ref": "#/$defs/key"
+              },
+              "emitter": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/key"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 128
+        }
+      }
+    },
+    "bus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "busId",
+        "volume",
+        "muted"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "native-audio-bus/1"
+        },
+        "busId": {
+          "$ref": "#/$defs/semantic"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "muted": {
+          "type": "boolean"
+        }
+      }
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        }
+      }
+    },
+    "listener": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "position"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "native-audio-listener/1"
+        },
+        "position": {
+          "$ref": "#/$defs/position"
+        }
+      }
+    },
+    "emitter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "position",
+        "referenceDistance",
+        "maximumDistance"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "native-audio-emitter/1"
+        },
+        "position": {
+          "$ref": "#/$defs/position"
+        },
+        "referenceDistance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000
+        },
+        "maximumDistance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000
+        }
+      }
+    }
+  }
+}

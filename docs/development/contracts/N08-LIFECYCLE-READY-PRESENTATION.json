@@ -1,0 +1,46 @@
+{
+  "identity": "n08-lifecycle-ready-presentation/1",
+  "status": "FROZEN_BEFORE_CANDIDATE_IMPLEMENTATION",
+  "createdAt": "2026-10-20T11:36:26.818268+00:00",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-store.ts": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78",
+    "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx": "924cab24935117c5b5ca08a948f13231fcd0e8207dc5b592636672d8e7447c99",
+    "D:\\game-creator\\studio\\electron\\renderer\\Workbench.tsx": "08bf309d2405b3a5f4d1ac4e8c932d042df358332018721efa99f2d0b3455278",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-viz-frame-window.mjs": "61286794d93a5b592a7c9e5ee559f60af5242096fe7b6056eaf20884b40e1598",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-main-frame-gpu.mjs": "cce0916c2c2c33c7314147894048268804b3978b3f60cd553c86ddbb2c3f2693",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-studio-engine-profile.mjs": "a333128280a58a1013c44db7096c1747690d37f67999536983b361d22604b0d0",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\frame-drain-final-verification.json": "00108f6d944491b2e384713dd0aa9f4b0be1f7ac076f08c8c8279b45ae87baf1"
+  },
+  "scope": "Studio startup/resume presentation only; shared native scheduler/fixedTick and Player unchanged. Isolated candidate through normal Workbench/store/viewport entry; no production adoption until relevant behavior and ordinary performance checks.",
+  "lifecycle": "Arm once when a committed native lifecycle enters running (including identity replacement). Wait for first successfully painted same-session/generation frame at or beyond boundary Tick. Then keep last valid pixels and defer only that store presentation and viewport owner for one RAF boundary. Restore ordinary scheduling automatically. Never re-arm on ordinary ticks, never periodic, no global RAF override.",
+  "input": "Keyboard/pointer/native-UI input dispatch cancels armed or holding transition before IPC. Input applied publication also cancels and retains immediate presentation bypass. Reliable store listeners continue to see every admitted commit. Hold coalesces only presentation snapshots, never authoritative ticks or input messages.",
+  "ownership": "Pause/stop/failed/completed/session or generation replacement, hidden viewport/window, blur, resource failure, context loss and owner unmount cancel pending work; dispatched stale RAF callbacks cannot release a newer transition. One queued frame max. Release notifies subscribers, does not draw outsideRAF. Preserve mainfence/fullvalidation/resources and0/4ms preparation allowance outside boundedtransition.",
+  "tests": "Meaningful lifecycle/reentrant-cancel/delayedcallback/firstframe/identity/inputcoalescing tests; actual isolated ordinary mixed Run/Pause/Resume build, original4200 window and bound32GPU/browser/scheduler state diagnostics. Only if causal effect survives normal lifecycle: actual UI input, first-input/stop/switch/hidden cases and original120input control plus2candidate <=100msP95 and <=control+5ms; preserve first-frame/intervention gaps. No qualification from unit tests or tiny sample.",
+  "decision": "Do not ship global wrapper or50ms hold. Reject or revise candidate if one boundary cannot establish recovery or input/ownership is delayed. Keep no-flicker context flags andRAFpublication. N08criteriaNOT_RUN until ownscopepassed.",
+  "qualification": "NOT_RUN",
+  "retainedInactiveCandidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\lifecycle-transition-inactive-build.json",
+  "buildIntegration": "Post-transform check all four emitted modules; runtime collection requires SETTLED with actual holds/releases >0. Original inactive-build collector PASS is INVALID_CANDIDATE_INTEGRATION, not optimization evidence.",
+  "previousContract": "D:\\game-creator\\docs\\development\\contracts\\N08-LIFECYCLE-SCOPED-PRESENTATION.json",
+  "previousContractSha256": "e779699aa9147f564c583c57b662e5aaaf0df8d56842ec0310ea8b83cd5ea6a0",
+  "correction": "Initial IntersectionObserver visibility=false is unconfirmed, not an observed hide. Cancel only observed visible-to-hidden or actual document-hidden. Viewport cancellation must name its session/generation; old owner cleanup cannot cancel a replacement. Real cold restart must reach a successful first draw. Prior candidate performance is historical for its version; rerun changed candidate.",
+  "retainedLifecycleFailure": "D:\\game-creator\\artifacts\\engine-product\\N08\\lifecycle-transition-ui-restart-failure.json",
+  "readinessCorrection": "Keep ARMED scalar metadata while awaiting a first successful frame; original draw errors, validation, failure UI and resource retries are unchanged. This phase owns no scheduled task. Input, hide after visibility, context loss, stop/pause or owner replacement still cancel. Draw/preparation failure retires HOLDING work immediately but does not mistake pending resource admission for a failed already-presented transition.",
+  "failureEvidence": [
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-RcEIw2\\capture-7hB5Bp\\result.json",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-RcEIw2\\capture-jBqqrl\\result.json"
+  ],
+  "implementationHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\runtime-presentation-transition-ready.candidate.ts": "87f32f0b18a0aa291785b2f8e66f372fc822414ca87b772ae276432b1ca6b9d1",
+    "D:\\game-creator\\scripts\\engine-product\\lifecycle-transition-ready-patches.mjs": "703af079d9c413e1f84b591f1153254357111eafbba74413f3ed4bc421d41170",
+    "D:\\game-creator\\scripts\\engine-product\\check-lifecycle-ready-candidate.mjs": "5d6d5a542e087a4749680fc99ac670a3091c4f834bdc9bb813e97186916854d7",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-lifecycle-ready-window.mjs": "0fb54ad684c0ff738274e0d12e6e350a7a0b9b444dd921eed48e2505697ac784",
+    "D:\\game-creator\\scripts\\engine-product\\capture-lifecycle-ready-window.mjs": "904c494710edd4595f9167674892ba81642971e74780c50044b080220b5e55ff",
+    "D:\\game-creator\\scripts\\engine-product\\check-lifecycle-ready-ui.mjs": "13c39f153773ac8b14ab62e50ca7e67304bc5cca1a7efa875ec6b6c2973c04b3",
+    "D:\\game-creator\\scripts\\engine-product\\lifecycle-transition-ui-drained-probe.mjs": "ce8a203f25b4253934b4859d8ccd94ea0e8d9cb1601789429f2b3c5a51e96d73",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\lifecycle-transition-check-WOFVCy\\result.json": "fb35a7015ec7e8944e31fed03c80c1eaa6b954b9f26f35ef291a76d1624e3714",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\lifecycle-transition-check-WOFVCy\\type-manifest.json": "e01fc4a58918fa665e4e2fd95652687539c4f1eeb581012206c9b128b7662401"
+  },
+  "candidateCheck": "D:\\game-creator\\artifacts\\engine-product\\N08\\lifecycle-transition-check-WOFVCy\\result.json",
+  "typeManifest": "D:\\game-creator\\artifacts\\engine-product\\N08\\lifecycle-transition-check-WOFVCy\\type-manifest.json"
+}

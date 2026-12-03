@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P61-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "fixture": "Ordinary 2D /6 and 3D /7 project, source Prefab copied from a rotated dynamic box, mass 2, zero initial velocity, zero world gravity; source x=.1, instance translation x=5.",
+  "assertions": [
+    "Explicit native-physics-prefabs/1 selection compiles the source catalog; strict guest TypeScript passes.",
+    "Create at Tick index 0; query sees body from index 1. Apply x impulse 2 at index 1 using namespace authority and no predeclared newborn writable key.",
+    "At callback index 1, x=5.1; at index 3, x=5.1+2/60, tolerance .00002. Initial velocity cannot mask a no-op SDK command.",
+    "Destroy at index 4; query excludes body at 5 and 6. Recreate identical semantic instance ID at 6; body is present at 7.",
+    "Eight completed Ticks in fresh native processes with batches 1 and 8, and Node-free independent Player, yield exactly equal surviving transform records."
+  ],
+  "boundary": "Ordinary authoring, compiler, SDK and headless independent delivery; no window, physical save or performance qualification."
+}

@@ -1,0 +1,11 @@
+{
+  "identity": "r16-post-pcm-compact-observer/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/testing/R16-UI-AUDIO-CYCLE-MEASUREMENT.json",
+  "baseline": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-oDhAz8/result.json",
+  "question": "After content-verified references, viewport frame isolation, glyph metrics and PCM scan changes, separate the remaining full-state measurement observer from current product residency using the exact completed128.4140625MiB failing build. Historical137.765625MiB compact failure remains.",
+  "change": "Reuse the exact hash-verified current baseline Studio bundles. Copy its fixture to a fresh diagnostic directory. Specialize the original emitted probe by replacing only output/project paths and onRuntimeState(s) with onRuntimePublication(p) followed by const s=p.runtime. Keep the same four scalar observations: tick, status, sessionId, generation. Leave product subscriptions unchanged.",
+  "preserved": "All original probe assertions, 30 cycles, 120 distinct captures and at least 120 committed ticks per cycle, UI200/audio32, initial and live DPR transitions, static byte-exact Electron/CDP pairs, process PID/birth checks, first warm closed baseline, every closed RSS <=32MiB, close <=2000ms, and original process observation availability rules. No forced GC, cache clearing, extra warmup, delayed or excluded samples, or favorable repetitions.",
+  "interpretation": "One diagnostic parent, not a replacement qualification runner. Compare complete per-cycle results and all three static DPR pairs against the baseline. A FAIL falsifies sufficiency of this observer change for the memory budget. A PASS still requires measured observer equivalence and explicit integration into the acceptance protocol before any three-repetition qualification. Historical failures remain unchanged.",
+  "qualification": "NOT_RUN"
+}

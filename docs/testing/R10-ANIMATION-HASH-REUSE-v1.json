@@ -1,0 +1,8 @@
+{
+  "version": "r10-animation-hash-reuse/1",
+  "scope": "Frame-local verified-resource SHA-256 reuse",
+  "ownership": "FrameReads dependency entries; one digest per tracked root/path, discarded on frame verify/drop",
+  "limits": {"files":1024,"contentBytes":67108864,"extraDigestBytesMax":32768},
+  "assertions": ["1/4/8 repeated verified reads compute one content digest per frame", "different expected hash still rejected on hit", "smaller byte limit still rejected on hit", "frame-end revision check preserved", "next frame sees changed content", "fingerprint pressure and reuse-disabled modes preserve integrity", "GPU output remains identical"],
+  "qualification": "NOT_RUN"
+}

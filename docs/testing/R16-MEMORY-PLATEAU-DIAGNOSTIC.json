@@ -1,0 +1,29 @@
+{
+  "identity": "r16-memory-plateau-diagnostic/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "parent": "docs/testing/R16-MEMORY-ACCEPTANCE-AMENDMENT.json",
+  "question": "Do immediate same-DPI post-close process RSS/private commitment and main heap capacity continue growing beyond the existing 39-cycle observation horizon?",
+  "basis": "Existing natural GC records show stable post-major-GC main usage with increasing young-generation capacity. The completed GPU heap capture attributes 94.039% of tracked net allocation growth between cycles3 and30 to NVIDIA-only stacks. Neither observation distinguishes later bounded capacity from persistent accumulation. Current calibration stops after39 cycles per independent parent.",
+  "workload": {
+    "parents": 1,
+    "totalCycles": 99,
+    "initialWarmupCycles": 9,
+    "diagnosticBlocks": [[9, 38], [39, 68], [69, 98]],
+    "blockIndexing": "Zero-based inclusive; each fixed block contains30 cycles and ten samples of each final DPI.",
+    "framesPerCycle": 120,
+    "minimumTicksPerCycle": 120,
+    "voices": 32,
+    "dpi": [1, 1.5, 2],
+    "preserved": "Original ordinary titlebar run/pause/stop, changed row text, three-DPI rotation and in-session transition, exact static pixel pairs, source reopen, scene replacement, audio/resource/font/observer/native-child retirement, ownership and2000ms close assertions. Same PID/birth through all99 cycles; retain every sample. No result-dependent stopping or additional repetition."
+  },
+  "observation": "Use the original immediate before/after-close owned process-tree observations and main process.memoryUsage. No new profiler, continuous sampler, heap dump, forcedGC, driver call, cache flush, inserted idle, adaptive warmup or product change. This is boundary growth diagnosis, not full-run peak qualification. Child deadline is3600seconds solely to accommodate fixed additional work; per-cycle deadlines and counters are unchanged.",
+  "analysis": "Revalidate all99 cycles with the unchanged per-cycle resource/work evaluator. Separately preserve the original9+30 prefix assessment. For each fixed block and final DPI, report all samples, per-PID/birth cohorts, Theil-Sen slope and first/last-three medians for tree RSS/private commitment, main heap used/capacity and each process RSS/private commitment. Report missing/replaced cohorts without combining owners. Compare block slopes and medians descriptively; smaller positive growth does not establish a plateau or absence of leaks.",
+  "decision": "One run may distinguish continued late accumulation from reduced late growth and guide the next source investigation. It cannot set a numerical allowance, move the accepted warmup, retrospectively pass historical failures, prove a driver leak, or qualify memory. If late growth persists, retain it and investigate its identified process; do not repeat this unchanged run. If growth diminishes, require independent engineering and calibration evidence before any tolerance or acceptance decision.",
+  "inputs": {
+    "delivery": "artifacts/engine-functional/R16/public-audio2-delivery/run-UmUw7k/result.json",
+    "build": "artifacts/engine-functional/R16/memory-timeline-lifecycle-repetition-1/run-ymVeMZ/result.json",
+    "priorCalibration": "artifacts/engine-functional/r16-memory-trend-calibration/matrix-0zn_44yg/calibration-decision.json"
+  },
+  "qualification": "NOT_RUN",
+  "limits": "Original9+30 qualification, all three repetitions, numerical calibration and other R16 requirements remain unchanged. No installation/publication, existing user-client restart, OS scaling/backend/power change, administrator capture, or concurrent build/check workload during sampling."
+}

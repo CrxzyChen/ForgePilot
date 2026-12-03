@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-capability-admission.ts",
+  "expectations": [
+    "A complete declaration missing Schema, commands, tests, version, build metadata, SDK, limits, costs, diagnostics or vertical acceptance is rejected with CAPABILITY_REGISTRATION_INCOMPLETE",
+    "Every SDK operation has a cost and acceptance tests refer to declared tests; mismatched references reject complete admission",
+    "Partial declarations expose missing fields without being promoted to complete",
+    "Valid synthetic metadata is READY with qualification NOT_EVALUATED; this is not execution evidence",
+    "Existing builtins remain INCOMPLETE under the new contract, preserving historical acceptance without claiming R10 qualification"
+  ],
+  "scope": "Definition metadata admission and reference consistency; artifact authenticity, installed command/schema resolution and execution qualification remain separate requirements"
+}

@@ -1,0 +1,340 @@
+{
+  "identity": "n08-palette-joint-reuse-ordinary/1",
+  "status": "FROZEN_BEFORE_BUILD_CAPTURE",
+  "createdAt": "2026-10-20T04:39:07.403623+00:00",
+  "method": "Freshcontrolcapture on exactunchangedcurrentblock128 ordinarybuild, then privatecandidate two120inputruns onlyifprecedingpassed. EachcandidateP95<=100ms and <=control+5ms. Optionaldiagnosticsoff,originalwholepixel/publication andlifecycle checks retained. Firstfailure rejects promotion;no failedperformance retries.",
+  "local": {
+    "decision": "ELIGIBLE_FOR_ORDINARY_TRIAL",
+    "timing": [
+      {
+        "parts": 1,
+        "mode": "recorded",
+        "originalMedianMs": 0.3899999976158142,
+        "candidateMedianMs": 0.30999999940395356,
+        "reduction": 0.205128201797242
+      },
+      {
+        "parts": 1,
+        "mode": "all-changing",
+        "originalMedianMs": 0.3449999988079071,
+        "candidateMedianMs": 0.3600000023841858,
+        "reduction": -0.04347827138582261
+      },
+      {
+        "parts": 4,
+        "mode": "recorded",
+        "originalMedianMs": 0.3950000017881393,
+        "candidateMedianMs": 0.3050000011920929,
+        "reduction": 0.22784810174334746
+      },
+      {
+        "parts": 4,
+        "mode": "all-changing",
+        "originalMedianMs": 0.35,
+        "candidateMedianMs": 0.3650000005960464,
+        "reduction": -0.042857144560132676
+      }
+    ],
+    "verify": {
+      "palettePairs": 3200,
+      "invalidPoses": 16,
+      "getterCases": 2,
+      "work": [
+        {
+          "parts": 1,
+          "mode": "recorded",
+          "tick": 0,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 1,
+          "mode": "recorded",
+          "tick": 121,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 1,
+          "mode": "recorded",
+          "tick": 135,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 1,
+          "mode": "recorded",
+          "tick": 241,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 1,
+          "mode": "recorded",
+          "tick": 300,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 1,
+          "mode": "recorded",
+          "tick": 301,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 1,
+          "mode": "recorded",
+          "tick": 331,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 1,
+          "mode": "recorded",
+          "tick": 421,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 1,
+          "mode": "recorded",
+          "tick": 481,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 1,
+          "mode": "recorded",
+          "tick": 600,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 1,
+          "mode": "all-changing",
+          "tick": 0,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 1,
+          "mode": "all-changing",
+          "tick": 121,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 1,
+          "mode": "all-changing",
+          "tick": 135,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 1,
+          "mode": "all-changing",
+          "tick": 241,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 1,
+          "mode": "all-changing",
+          "tick": 300,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 1,
+          "mode": "all-changing",
+          "tick": 301,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 1,
+          "mode": "all-changing",
+          "tick": 331,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 1,
+          "mode": "all-changing",
+          "tick": 421,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 1,
+          "mode": "all-changing",
+          "tick": 481,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 1,
+          "mode": "all-changing",
+          "tick": 600,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 4,
+          "mode": "recorded",
+          "tick": 0,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 4,
+          "mode": "recorded",
+          "tick": 121,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 4,
+          "mode": "recorded",
+          "tick": 135,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 4,
+          "mode": "recorded",
+          "tick": 241,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 4,
+          "mode": "recorded",
+          "tick": 300,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 4,
+          "mode": "recorded",
+          "tick": 301,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 4,
+          "mode": "recorded",
+          "tick": 331,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 4,
+          "mode": "recorded",
+          "tick": 421,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 4,
+          "mode": "recorded",
+          "tick": 481,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 4,
+          "mode": "recorded",
+          "tick": 600,
+          "baseline": 1024,
+          "candidate": 218
+        },
+        {
+          "parts": 4,
+          "mode": "all-changing",
+          "tick": 0,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 4,
+          "mode": "all-changing",
+          "tick": 121,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 4,
+          "mode": "all-changing",
+          "tick": 135,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 4,
+          "mode": "all-changing",
+          "tick": 241,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 4,
+          "mode": "all-changing",
+          "tick": 300,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 4,
+          "mode": "all-changing",
+          "tick": 301,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 4,
+          "mode": "all-changing",
+          "tick": 331,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 4,
+          "mode": "all-changing",
+          "tick": 421,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 4,
+          "mode": "all-changing",
+          "tick": 481,
+          "baseline": 1024,
+          "candidate": 1024
+        },
+        {
+          "parts": 4,
+          "mode": "all-changing",
+          "tick": 600,
+          "baseline": 1024,
+          "candidate": 1024
+        }
+      ],
+      "heldFrame": true,
+      "detachedOutput": true,
+      "failedCallCacheDiscarded": true
+    },
+    "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-joint-reuse-check-K3KvvS\\candidate.ts",
+    "candidateSha256": "b23703c3bae7f6a846664de8888fde8f79a01bdca183e1bc3d007bedbd6a5d79",
+    "productionChanged": false
+  },
+  "productionChanged": false,
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-joint-reuse-candidate.json": "2c679736ff21157fb8691c4e9be6d911e6d12e35593d4ea8f04e9c00f75435d8",
+    "D:\\game-creator\\artifacts\\engine-functional\\N08\\palette-joint-reuse\\run-p1wiml\\result.json": "8b438c7122ad6a09ef9ad4a07d603dce6f4af590b0c8efcd73b60634db62a505",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-palette-joint-reuse.mjs": "74a502e76880ac544d1c163f410c79c4e830853f3bd13e33194337578bc891d0",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-fyVvDI\\prepared.json": "afd2d629da47d9e923632940d6b7da9d6d8324a684d6a7eb6aa39721da436175"
+  }
+}

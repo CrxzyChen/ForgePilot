@@ -1,0 +1,8 @@
+{
+  "version": "r10-animation-render-identity/1",
+  "bindingVersion": "1.8.0",
+  "semantics": "Authored clip binding with mandatory immutable sourceHash; null descriptor; source bytes verified before parsing or GPU work; older versions retain their existing semantics",
+  "assertions": ["valid hash produces the same pixels as legacy authored clip binding", "mismatching/missing/invalid hash rejected", "old binding versions reject the new field", "same-path source modification rejected even when otherwise valid"],
+  "exclusions": ["ordinary native project activation", "machine/layer/retarget extension of 1.8", "full P61-03 qualification"],
+  "qualification": "NOT_RUN"
+}

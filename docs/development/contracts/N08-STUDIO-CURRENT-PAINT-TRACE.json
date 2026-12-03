@@ -1,0 +1,13 @@
+{
+  "identity": "studio-current-paint-trace/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "task": "N08-01",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-7SX3ES/candidate.json",
+  "baseProtocol": "docs/development/contracts/N08-STUDIO-PAINT-INVALIDATION.json",
+  "unavailableObserver": "artifacts/engine-functional/N08/studio-paint-invalidation/run-VkB9bc/result.json",
+  "question": "Identify current metric-flow candidate paint/layout invalidations by actual backend DOM identity. LayerTree experiment returned no rectangle events; its FAIL remains. Existing older trace predates current layout and is not current acceptance.",
+  "collection": "Reuse unchanged createPaintInvalidationTrace helper for six windows at original frame ranges 20..31 and 80..91. Use current async ordinary entry with three lifetimes, 360 distinct changing captures, six static pixel pairs, forty original assertions, audio32 and teardown. No CSS injection or workload reduction.",
+  "bounds": "Existing six 32 MiB traces, 1 MiB reads, 4 MiB DOM snapshots, 15-second seal timeout; add 20-second command deadline at adapter and retain ordinary 240-second watchdog. No GC, purge, numeric qualification or extra idle.",
+  "analysis": "Preserve every trace, loss/error, exact backend node identity and unmapped node. Use existing analysis; inspect actual Paint clip geometry separately. Paint and layout events are not exact allocator bytes or whole-process private memory causality.",
+  "qualification": "DIAGNOSTIC_ONLY"
+}

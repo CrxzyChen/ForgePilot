@@ -1,0 +1,16 @@
+{
+  "identity": "n08-pose-dependency-stages-pause-flush-run/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC_SAMPLING",
+  "runs": 1,
+  "profile": "mixed1198objects/32actors/128parts/720p/4200draws; stop on original pause/failure",
+  "hypothesis": "Partition native owner execution, encode, send, decode and deadline wait using validated pause flush; new diagnostic only, original failed ordinary window remains failed.",
+  "qualification": "NOT_RUN",
+  "ordinaryAdopted": false,
+  "replacesPriorFailure": false,
+  "hashes": {
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-xw4AjT\\prepared.json": "701b511547d4641640448dfa624a2cce6150a0a05e2b9b57bfc980f23b6d4a54",
+    "D:\\game-creator\\scripts\\engine-product\\capture-pose-dependency-stages.mjs": "757541f1b05c750cb0185dc35ace1cf4abe1c89d7e8508d1288830a94d9ae82f",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-stages-flush-build-aup5i0wg\\result.json": "00f7ba2f21517935b1485ce016d1305b1e10e526c252b46ec0b8dccc86471992",
+    "D:\\game-creator\\artifacts\\engine-functional\\N08\\run-loop-stages-preflight\\run-C3eXJb\\result.json": "42b1035a2a22e457a2466f3316431a44189f0ecc54b80fb9276fca5eb6aed2b3"
+  }
+}

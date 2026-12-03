@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "device-recovery/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Device-loss callback marks the old renderer unusable and wakes its window through a weak reference",
+    "Recovery cancels old resource lanes, releases old GPU caches and creates a new device and renderer on the bounded resource executor, without blocking the window event loop",
+    "At most one recovery per owner is pending and at most three replacement attempts per owner; further loss is a structured terminal error",
+    "A fresh device generation never receives old GPU resource bindings or decoded old-generation lane results; preserve configured dimensions, capture usage and static resource budget; the window-owned presentation surface is reconfigured for the replacement device",
+    "Explicitly destroy a real offscreen wgpu device, run the production recovery controller, reload the same resource once and verify warm reuse and equivalent rendered pixels",
+    "Label explicit device destruction as injected device loss on real GPU, not spontaneous driver recovery or complete hundred-cycle memory qualification"
+  ],
+  "commands": [
+    "cargo test -p ai-game-player --bin ai-game-player device_recovery --offline -- --include-ignored --nocapture --test-threads=1",
+    "node scripts/check-r10-native-render3d.ts --glb --device-loss"
+  ],
+  "windowExpectation": "Independent ordinary native GLB Player destroys its device after smoke frame one, presents three frames and captures generation two; one recovery attempt, new-generation resource read/decode/upload each one, empty resource queue after completion"
+}

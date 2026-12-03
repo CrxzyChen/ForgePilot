@@ -1,0 +1,9 @@
+{
+  "identity": "r16-player-warm-dpi-rotation/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+  "fixture": "Exact existing current Release input-latency package from run-eRylwR:200UI rows,32voices,four WAVs and ordinary SDK activation counter. No product/binary/workload edits.",
+  "matrix": "Three sequential parents; same HWND/PID/birth within each. Initial placement on existing96DPI before original120warmTicks. Before actions0/5/10/15, alternate destination192/96DPI: move target,return source,move target again.12warm transitions perparent,36total. All moves operate only on the owned window; read actual attached monitor DPI and GetDpiForWindow. Preserve automatic window sizing and require1280x720logical client; do not synthesize WM_DPICHANGED or change OS scaling.",
+  "assertions": "Original20pointer/Enter/Space actions,dispatch-to-pixel100msP95,exact semantic decisions/commits,21finalactivations,32audio start/stop and zero glyph retirement remain byte-exact. After each move wait ordinary committedTicks/presentations; no input is posted during roundtrips. Source panel RGB must match exactly on return; target panel RGB must match exactly on second arrival at unchanged SDK counter. Each capture uses original desktop RGB and owned-window occlusion checks. Actual DPI and size recorded at each boundary, plus per-action DPI.",
+  "limits": "Partial actual96/192DPI warm rotation, not144DPI/fullthree-scale matrix,held-input across DPI,close-reopen30cycles,physical input-to-photon,distinctaudioendpoints,StudioGPU/RSS or fullR16qualification. Initial monitor placement is not counted as a warm transition. Large200%decorated window fit is not claimed; sampled UI panel must be visible. No installation,privilege request,client restart or OS setting changes. Failed samples retained without replacement."
+}

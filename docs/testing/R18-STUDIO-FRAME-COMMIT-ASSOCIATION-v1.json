@@ -1,0 +1,15 @@
+{
+  "identity": "r18-studio-frame-commit-association/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": ["P90-02-C4", "P91-02-C1", "P92-01-C4"],
+  "parents": ["docs/testing/R18-STUDIO-COMMIT-LEDGER-v1.json", "docs/testing/R18-FRAME-TICK-ADMISSION-v2.json"],
+  "selection": "Trusted registry/runtime constructor measurement option selects the host ledger and a final-report sink; ordinary command/SDK arguments cannot select it. A separate explicit per-canvas observer selects renderer collection. Both default off.",
+  "publication": "Optional versioned commitObservation on a render snapshot carries the worker reply cutId and native session/revision/committedThrough/status. The worker captures this after the reply's projection is ready and before posting the reply. Renderer observation reads the candidate snapshot cut at draw begin; the actual drawn snapshot may lag that candidate. No per-frame IPC polling.",
+  "semantics": "This is an acknowledged publication cut, not instantaneous native-process completion at renderer draw begin. tick comes from the actual successful drawn snapshot; committedThrough comes from the candidate's independent worker ledger cut. Repeated/coalesced displayed Ticks are allowed. Foreign generation/session, decreasing cuts or frontier, displayed tick beyond frontier, invalid/truncated ledger state and absent metadata reject observation.",
+  "renderer": "Record successful ordinary EngineViewport draw/reuse callbacks only, with unique draw observation ID, draw begin/end monotonic time, actual displayed Tick and publication frontier. Pending WebGL preparation and failed/no-context draws are separately counted and never fabricated as frames. This is not a present ID, fullframe/GPU duration or physical-input evidence.",
+  "capacity": {"successfulDraws": 4200, "maximumAttempts": 43200, "basis": "600warm+3600measured target draw observations;180seconds times240Hz attempt bound matches the ledger capture capacity. Smaller explicit counts are diagnostic only. On target completion detach observation; excessive attempts invalidate. No change to frame scheduling or authoritative simulation."},
+  "lifecycle": "One explicit observer per canvas; manual stop/unmount retires it, default path has no observation clocks or row allocation. Observer validation failures cannot change ordinary renderer success/failure. Final host report follows confirmed retirement; abrupt retirement remains missing rather than complete.",
+  "validation": ["Freeze actual ordinary native runtime render snapshot lacking commit association before implementation", "Verify default-off and invalid selection plus ordinary runtime publication/retirement integration", "Render actual component in Electron with the unchanged publication encoder/decoder; assert real drawing, repeat/coalesced identities, resource-free reuse, bounded records and unmount retirement", "Exercise wrong/missing metadata, foreign/regressing cuts, pending/failed draws and overflow; retain original renderer and host checks"],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

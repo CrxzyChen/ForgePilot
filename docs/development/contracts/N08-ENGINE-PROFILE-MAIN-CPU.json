@@ -1,0 +1,8 @@
+{
+  "identity": "n08-engine-profile-main-cpu/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "baseline": "artifacts/engine-product/N08/studio-engine-profile-prepared-MPJh9f/capture-gfZvPj/result.json",
+  "finding": "Scalar-only progress run paused at tick2243 with HOST_SCHEDULE_OVERLOAD_DEBT, initialDebtNs101191886. It completed1480 draw callbacks before observation and normal cleanup. The failed4200 window remains failed. Native simulation timing alone does not account for the whole host scheduling path.",
+  "method": "Same prepared ordinary current mixed app and Release companions, source fixture1198objects, real1280x720/DPI1. Enable a local ephemeral main-process inspector at launch. Start a1ms V8 CPU sample profile immediately before ordinary runtime.resume, capture15seconds, then stop profiling and read state. Preserve a pause if it occurs. Raw sample profile is bounded to40000samples/32MiB; source maps and executable/source hashes bind attribution. No concurrent heavy build/test jobs.",
+  "scope": "Diagnostic only, includes startup-to-continuous transitions and profiler overhead. Do not call it a warm steady-state measurement, exact function duration, complete frame, successful4200 capture or throughput qualification. Keep original overload threshold, no auto-resume or changed fixture. Disconnect inspector before normal project/window retirement."
+}

@@ -1,0 +1,17 @@
+{
+ "identity":"r17-player-diagnostic-commands/15",
+ "status":"FROZEN_BEFORE_HOST_BASELINE_AND_IMPLEMENTATION",
+ "originalCase":"P88-02-C1",
+ "selection":"Explicit session15 selects native-player-control/14. player.diagnostics.frame-uploads returns events2, inheriting all session14 operations including current UI image source verification. Session14 remains control13/events1. No implicit upgrade, polling, history, retry or forced cache misses.",
+ "nativeContract":"docs/design/R17-ANIMATION-DERIVED-UPLOAD-v1.json",
+ "validation":"Exact version-bound schemas and exclusions. Preserve all frame1 rules for inherited categories. Three selected-animation buffer-initialize categories have null textures and positive safe byte counts: skin vertices multiples128 up to1000000vertices, palette multiples64 up to16384matrices, original attributes multiples60 up to1000000vertices. Exact admitted-derivation identity fields with bounded semantic IDs, lowercase source/mesh SHA256, explicit unavailable marker. Dependency hashes are not uploaded bytes hashes, causal edits, unique draws or current-file verification.",
+ "bounds":{"events":256,"dataBytes":524288,"nativeReplyBytes":540672,"hostReturnBytes":1048576,"completeMcpWireBytes":3153920,"pendingRequests":1,"nativeDeadlineMs":2000,"identityUtf8Bytes":4096,"errorScalars":1024},
+ "acceptance":[
+  "Retain actual preimplementation session15 rejection with frozen source/binary/fixture hashes.",
+  "Admit unchanged native events2 GPU/window records, reject cross-version events and malformed identities/categories/counts/bytes/keys/private handles; preserve exact data/native/host/MCP byte boundaries, fragmented input, owner/request correlation, busy/timeout/detach and no retry. Keep original frame1 tests unchanged and execute them.",
+  "Real human registry and source MCP journeys using current SDK10 full512static/32actor/128skin ordinary animation fixture, at least64 reads per journey. Actual derived calls must be observed and matched to admitted source files, no fabricated cold evidence; retain missing coverage rather than force resource churn. Inherited reads, stale/closed owner, session14 frame1 regression and witnessed normal closes required.",
+  "Tool discovery schema/descriptions and actual MCP envelope limits, targeted types/lint and actual dependency guard. Private application MCP and Workbench delivery remain explicit follow-up until exercised; host PASS is not proof of either.",
+  "Keep original48tasks192cases, formal33/48, original R17 mappings and R16 dependency. Observer/performance, capacity and whole-round qualification are not established by bounded diagnostics."
+ ],
+ "qualification":"NOT_RUN","formalAdmission":false
+}

@@ -1,0 +1,48 @@
+{
+  "identity": "n08-pending-input-ordinary/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "createdAt": "2026-10-20T01:09:00.534392+00:00",
+  "order": [
+    "candidate",
+    "control",
+    "candidate-repeat"
+  ],
+  "retention": "Both candidate120-inputP95 <=controlP95-5ms AND <=100ms, all original120PNGs/gate/ownership assertions. No productionpromotion from reduced-case pass.",
+  "candidateCounter": "256bounded pairs only after actual generator.return; assert positivecount and strictlynewerTick. No optional tracing.",
+  "candidatePage": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-gEeYQE\\prepared.json",
+  "controlPage": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-ndsbV5\\prepared.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-pending-input-ordinary.mjs",
+      "sha256": "256ec97dd0492602b681b5c795306d4b59041ccdc866f5c39713f75f8c664544"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-pending-input-observed.mjs",
+      "sha256": "56f75a19d5c53f3969395845e9e19f89256d21f262dbd3dbe82c3b118aa22c75"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-gEeYQE\\prepared.json",
+      "sha256": "c5b6708879be6be6a6fcd6f6c1b21972adffdf53cbf6d32a54b1bf6f6df49cf1"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-ndsbV5\\prepared.json",
+      "sha256": "c40d5a8178c55bd5dd7408c081c9f36de5f4100786a8442adf2ddfed91a65143"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-cutover-candidate-5wys4_16\\candidate.json",
+      "sha256": "8f1b28751ee799fffc6d8cfcf31a600208c647ba76f7ddf3c14f1966e1270af6"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-input-publication-gate.mjs",
+      "sha256": "00ff6a1f73d9507381c80bccb679d5444e22fb855e7c299a567fb023c8ae4df6"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\receiver-native-scopes-analysis-wk6yggm6\\input.py",
+      "sha256": "c3687e8ada53e2cfba199e19b5811cdacd4bbfe7f4c323a09548dc1a935a9ac3"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\analyze-input-publication-gate.mjs",
+      "sha256": "7132526f9bb78804fa95bc7b24aaed3c06a5eacf1ad1d2eb7b9ebb8c10d6df1b"
+    }
+  ]
+}

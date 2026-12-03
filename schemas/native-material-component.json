@@ -1,0 +1,14 @@
+{
+ "type":"render:material","label":"Material","fields":[
+  {"name":"color","type":"color","default":"#49cddd","constraints":{"opaqueColor":true}},
+  {"name":"roughness","type":"number","default":0.7,"constraints":{"minimum":0,"maximum":1,"gpuFinite":true}},
+  {"name":"texture","type":"resource","default":""},
+  {"name":"mode","type":"string","default":"pbr","constraints":{"enum":["pbr","toon"]}},
+  {"name":"alpha","type":"string","default":"opaque","constraints":{"enum":["opaque","mask"]}},
+  {"name":"cutoff","type":"number","default":0.5,"constraints":{"minimum":0,"maximum":1,"gpuFinite":true}},
+  {"name":"metallic","type":"number","default":0,"constraints":{"minimum":0,"maximum":1,"gpuFinite":true}},
+  {"name":"doubleSided","type":"boolean","default":false},
+  {"name":"normalTexture","type":"resource","default":""},
+  {"name":"metallicRoughnessTexture","type":"resource","default":""}
+ ]
+}

@@ -1,0 +1,4001 @@
+{
+  "version": "n11-layer-boundaries/1",
+  "date": "2026-11-12",
+  "scope": "N11-11 actual Application execution/session composition plus source-bound Server/Platform/Runtime/Presentation boundaries.",
+  "domains": [
+    {
+      "id": "core",
+      "mayDependOn": []
+    },
+    {
+      "id": "world",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "guest",
+      "mayDependOn": [
+        "core",
+        "world"
+      ]
+    },
+    {
+      "id": "runtime",
+      "mayDependOn": [
+        "core",
+        "world",
+        "guest",
+        "physics",
+        "navigation",
+        "animation"
+      ]
+    },
+    {
+      "id": "physics",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "navigation",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "animation",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "ui",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "platform-api",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "platform-drivers",
+      "mayDependOn": [
+        "core",
+        "platform-api"
+      ]
+    },
+    {
+      "id": "resources",
+      "mayDependOn": [
+        "core",
+        "platform-api"
+      ]
+    },
+    {
+      "id": "rendering",
+      "mayDependOn": [
+        "core",
+        "animation",
+        "resources",
+        "platform-api",
+        "platform-drivers",
+        "platform-wait",
+        "text"
+      ]
+    },
+    {
+      "id": "text",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "audio",
+      "mayDependOn": [
+        "core",
+        "resources",
+        "platform-api"
+      ]
+    },
+    {
+      "id": "storage",
+      "mayDependOn": [
+        "core",
+        "platform-api"
+      ]
+    },
+    {
+      "id": "interaction",
+      "mayDependOn": [
+        "core",
+        "runtime",
+        "ui",
+        "platform-api"
+      ]
+    },
+    {
+      "id": "presentation",
+      "mayDependOn": [
+        "core",
+        "runtime",
+        "rendering",
+        "audio",
+        "text",
+        "animation",
+        "resources",
+        "ui",
+        "interaction"
+      ]
+    },
+    {
+      "id": "application",
+      "mayDependOn": [
+        "core",
+        "runtime",
+        "presentation",
+        "interaction",
+        "resources",
+        "storage",
+        "rendering",
+        "audio",
+        "text",
+        "networking",
+        "platform-api",
+        "media"
+      ]
+    },
+    {
+      "id": "player",
+      "mayDependOn": [
+        "application",
+        "platform-drivers",
+        "core",
+        "media"
+      ]
+    },
+    {
+      "id": "platform-wait",
+      "mayDependOn": []
+    },
+    {
+      "id": "ui-host",
+      "mayDependOn": [
+        "ui",
+        "text"
+      ]
+    },
+    {
+      "id": "networking",
+      "mayDependOn": [
+        "core",
+        "platform-api"
+      ]
+    },
+    {
+      "id": "web-entry",
+      "mayDependOn": [
+        "application"
+      ]
+    },
+    {
+      "id": "media",
+      "mayDependOn": [
+        "core",
+        "platform-api"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "name": "ai-game-animation",
+      "manifest": "crates/servers/animation/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "glam",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.33.11",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "float_roundtrip"
+          ]
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ai-game-application",
+      "manifest": "crates/engine-application/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-audio",
+          "kind": "normal",
+          "path": "crates/servers/audio",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-media",
+          "kind": "normal",
+          "path": "crates/servers/media",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-networking",
+          "kind": "normal",
+          "path": "crates/servers/networking",
+          "requirement": "*",
+          "target": "cfg(not(target_os = \"wasi\"))",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-platform-api",
+          "kind": "normal",
+          "path": "crates/platform/api",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-presentation",
+          "kind": "normal",
+          "path": "crates/engine-presentation",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-rendering",
+          "kind": "normal",
+          "path": "crates/servers/rendering",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-resources",
+          "kind": "normal",
+          "path": "crates/servers/resources",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-runtime",
+          "kind": "normal",
+          "path": "crates/engine-runtime",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-storage",
+          "kind": "dev",
+          "path": "crates/servers/storage",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "inspection"
+          ]
+        },
+        {
+          "name": "ai-game-storage",
+          "kind": "normal",
+          "path": "crates/servers/storage",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-text",
+          "kind": "normal",
+          "path": "crates/servers/text",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "sha2",
+          "kind": "build",
+          "path": null,
+          "requirement": "=0.10.9",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "sha2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.10.9",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-audio",
+      "manifest": "crates/servers/audio/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-platform-api",
+          "kind": "normal",
+          "path": "crates/platform/api",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-platform-drivers",
+          "kind": "dev",
+          "path": "crates/platform/drivers",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-resources",
+          "kind": "normal",
+          "path": "crates/servers/resources",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "base64",
+          "kind": "dev",
+          "path": null,
+          "requirement": "^0.22.1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "rodio",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.21.1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": false,
+          "features": [
+            "mp3",
+            "vorbis",
+            "wav"
+          ]
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "sha2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.10.9",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "symphonia",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.5.5",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": false,
+          "features": [
+            "mp3",
+            "ogg",
+            "pcm",
+            "vorbis",
+            "wav"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ai-game-core",
+      "manifest": "crates/engine-core/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "float_roundtrip"
+          ]
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ai-game-engine-mcp",
+      "manifest": "crates/engine-mcp/Cargo.toml",
+      "dependencies": []
+    },
+    {
+      "name": "ai-game-interaction",
+      "manifest": "crates/engine-interaction/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-platform-api",
+          "kind": "normal",
+          "path": "crates/platform/api",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-runtime",
+          "kind": "normal",
+          "path": "crates/engine-runtime",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-ui",
+          "kind": "normal",
+          "path": "crates/ui",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "sha2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.10.9",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-kernel-cli",
+      "manifest": "examples/tank-legacy-regression/crates/kernel-cli/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-kernel-core",
+          "kind": "normal",
+          "path": "examples/tank-legacy-regression/crates/kernel-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-kernel-core",
+      "manifest": "examples/tank-legacy-regression/crates/kernel-core/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "jsonschema",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.52.1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": false,
+          "features": []
+        },
+        {
+          "name": "regress",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.11.1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "sha2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.10.9",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "typify",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.7.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-kernel-renderer",
+      "manifest": "examples/tank-legacy-regression/crates/kernel-renderer/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-kernel-core",
+          "kind": "normal",
+          "path": "examples/tank-legacy-regression/crates/kernel-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "bytemuck",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.24.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "wgpu",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^30.0.1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "winit",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.30.13",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-kernel-runtime",
+      "manifest": "examples/tank-legacy-regression/crates/kernel-runtime/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-kernel-core",
+          "kind": "normal",
+          "path": "examples/tank-legacy-regression/crates/kernel-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-kernel-renderer",
+          "kind": "normal",
+          "path": "examples/tank-legacy-regression/crates/kernel-renderer",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "pollster",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.4.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "winit",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.30.13",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-media",
+      "manifest": "crates/servers/media/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-platform-api",
+          "kind": "normal",
+          "path": "crates/platform/api",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "image",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.25.8",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": false,
+          "features": [
+            "jpeg"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ai-game-navigation",
+      "manifest": "crates/servers/navigation/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-physics",
+          "kind": "dev",
+          "path": "crates/servers/physics",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "glam",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.32.1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "recastnavigation-rs",
+          "kind": "normal",
+          "path": "third-party/recastnavigation-rs",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": false,
+          "features": []
+        },
+        {
+          "name": "rerecast",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.4.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": false,
+          "features": [
+            "libm",
+            "std"
+          ]
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "sha2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.10",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-networking",
+      "manifest": "crates/servers/networking/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-platform-api",
+          "kind": "normal",
+          "path": "crates/platform/api",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "sha2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.10",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-physics",
+      "manifest": "crates/servers/physics/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ciborium",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.2.2",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "rapier2d",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.36.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "enhanced-determinism",
+            "serde-serialize"
+          ]
+        },
+        {
+          "name": "rapier3d",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.36.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "enhanced-determinism",
+            "serde-serialize"
+          ]
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "sha2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.10",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-platform-api",
+      "manifest": "crates/platform/api/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ai-game-platform-drivers",
+      "manifest": "crates/platform/drivers/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "accesskit_winit",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.34.2",
+          "target": "cfg(any(target_os = \"windows\", target_os = \"linux\", target_os = \"macos\"))",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "accesskit",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.25.2",
+          "target": "cfg(any(target_os = \"windows\", target_os = \"linux\", target_os = \"macos\"))",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-platform-api",
+          "kind": "normal",
+          "path": "crates/platform/api",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "cc",
+          "kind": "build",
+          "path": null,
+          "requirement": "^1.2",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "jni",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.21.1",
+          "target": "cfg(target_os = \"android\")",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "pollster",
+          "kind": "dev",
+          "path": null,
+          "requirement": "^0.4.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "pollster",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.4.0",
+          "target": "cfg(target_os = \"android\")",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "rodio",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.21.1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": false,
+          "features": [
+            "playback"
+          ]
+        },
+        {
+          "name": "rustix",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=1.1.4",
+          "target": "cfg(target_os = \"android\")",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "fs"
+          ]
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "sha2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.10.9",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "wgpu",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^30.0.1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "windows-sys",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.61.2",
+          "target": "cfg(windows)",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "Win32_Foundation",
+            "Win32_System_DataExchange",
+            "Win32_System_Memory",
+            "Win32_UI_Input_XboxController"
+          ]
+        },
+        {
+          "name": "winit",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.30.13",
+          "target": "cfg(target_os = \"android\")",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "android-native-activity"
+          ]
+        },
+        {
+          "name": "winit",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.30.13",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-platform-wait",
+      "manifest": "crates/platform/drivers/wait/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "windows-sys",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.61.2",
+          "target": "cfg(windows)",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "Win32_Foundation",
+            "Win32_Security",
+            "Win32_System_Kernel",
+            "Win32_System_Performance",
+            "Win32_System_Threading",
+            "Win32_System_WindowsProgramming"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ai-game-player",
+      "manifest": "crates/player/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-animation",
+          "kind": "normal",
+          "path": "crates/servers/animation",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-application",
+          "kind": "dev",
+          "path": "crates/engine-application",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "inspection"
+          ]
+        },
+        {
+          "name": "ai-game-application",
+          "kind": "normal",
+          "path": "crates/engine-application",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-audio",
+          "kind": "dev",
+          "path": "crates/servers/audio",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "inspection"
+          ]
+        },
+        {
+          "name": "ai-game-audio",
+          "kind": "normal",
+          "path": "crates/servers/audio",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-interaction",
+          "kind": "normal",
+          "path": "crates/engine-interaction",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-media",
+          "kind": "normal",
+          "path": "crates/servers/media",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-physics",
+          "kind": "dev",
+          "path": "crates/servers/physics",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-platform-api",
+          "kind": "normal",
+          "path": "crates/platform/api",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-platform-drivers",
+          "kind": "normal",
+          "path": "crates/platform/drivers",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-platform-wait",
+          "kind": "normal",
+          "path": "crates/platform/drivers/wait",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-presentation",
+          "kind": "dev",
+          "path": "crates/engine-presentation",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "inspection"
+          ]
+        },
+        {
+          "name": "ai-game-presentation",
+          "kind": "normal",
+          "path": "crates/engine-presentation",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-rendering",
+          "kind": "dev",
+          "path": "crates/servers/rendering",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "inspection"
+          ]
+        },
+        {
+          "name": "ai-game-rendering",
+          "kind": "normal",
+          "path": "crates/servers/rendering",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-resources",
+          "kind": "dev",
+          "path": "crates/servers/resources",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "inspection"
+          ]
+        },
+        {
+          "name": "ai-game-resources",
+          "kind": "normal",
+          "path": "crates/servers/resources",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-runtime",
+          "kind": "normal",
+          "path": "crates/engine-runtime",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-storage",
+          "kind": "dev",
+          "path": "crates/servers/storage",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "inspection"
+          ]
+        },
+        {
+          "name": "ai-game-storage",
+          "kind": "normal",
+          "path": "crates/servers/storage",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-text",
+          "kind": "normal",
+          "path": "crates/servers/text",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-ui",
+          "kind": "normal",
+          "path": "crates/ui",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "base64",
+          "kind": "dev",
+          "path": null,
+          "requirement": "^0.22.1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "bytemuck",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.24.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "glam",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.33.11",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "bytemuck"
+          ]
+        },
+        {
+          "name": "gltf",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=1.4.1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": false,
+          "features": [
+            "names",
+            "utils"
+          ]
+        },
+        {
+          "name": "image",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.25.8",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": false,
+          "features": [
+            "jpeg",
+            "png",
+            "webp"
+          ]
+        },
+        {
+          "name": "pollster",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.4.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "resvg",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.45.1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": false,
+          "features": []
+        },
+        {
+          "name": "rodio",
+          "kind": "dev",
+          "path": null,
+          "requirement": "=0.21.1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": false,
+          "features": [
+            "mp3",
+            "playback",
+            "vorbis",
+            "wav"
+          ]
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "sha2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.10.9",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "wgpu",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^30.0.1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "winit",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.30.13",
+          "target": "cfg(target_os = \"android\")",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "android-native-activity"
+          ]
+        },
+        {
+          "name": "winit",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.30.13",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-player-mobile-entry",
+      "manifest": "crates/player/mobile-entry/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-player",
+          "kind": "normal",
+          "path": "crates/player",
+          "requirement": "*",
+          "target": "cfg(target_os = \"android\")",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "winit",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.30.13",
+          "target": "cfg(target_os = \"android\")",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "android-native-activity"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ai-game-player-web-entry",
+      "manifest": "crates/player/web-entry/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-application",
+          "kind": "normal",
+          "path": "crates/engine-application",
+          "requirement": "*",
+          "target": "cfg(target_os = \"wasi\")",
+          "optional": false,
+          "defaultFeatures": false,
+          "features": [
+            "browser"
+          ]
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": "cfg(target_os = \"wasi\")",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-presentation",
+      "manifest": "crates/engine-presentation/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-animation",
+          "kind": "normal",
+          "path": "crates/servers/animation",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-audio",
+          "kind": "normal",
+          "path": "crates/servers/audio",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-interaction",
+          "kind": "normal",
+          "path": "crates/engine-interaction",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-rendering",
+          "kind": "dev",
+          "path": "crates/servers/rendering",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "inspection"
+          ]
+        },
+        {
+          "name": "ai-game-rendering",
+          "kind": "normal",
+          "path": "crates/servers/rendering",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-resources",
+          "kind": "normal",
+          "path": "crates/servers/resources",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-runtime",
+          "kind": "normal",
+          "path": "crates/engine-runtime",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-text",
+          "kind": "normal",
+          "path": "crates/servers/text",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-ui",
+          "kind": "normal",
+          "path": "crates/ui",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "bytemuck",
+          "kind": "dev",
+          "path": null,
+          "requirement": "^1.24.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "image",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.25.8",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": false,
+          "features": [
+            "jpeg",
+            "png",
+            "webp"
+          ]
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "sha2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.10.9",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-rendering",
+      "manifest": "crates/servers/rendering/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-animation",
+          "kind": "normal",
+          "path": "crates/servers/animation",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-platform-api",
+          "kind": "normal",
+          "path": "crates/platform/api",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-platform-drivers",
+          "kind": "normal",
+          "path": "crates/platform/drivers",
+          "requirement": "*",
+          "target": "cfg(not(target_os = \"wasi\"))",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-platform-wait",
+          "kind": "normal",
+          "path": "crates/platform/drivers/wait",
+          "requirement": "*",
+          "target": "cfg(not(target_os = \"wasi\"))",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-resources",
+          "kind": "dev",
+          "path": "crates/servers/resources",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "inspection"
+          ]
+        },
+        {
+          "name": "ai-game-resources",
+          "kind": "normal",
+          "path": "crates/servers/resources",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-text",
+          "kind": "normal",
+          "path": "crates/servers/text",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "bytemuck",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.24.0",
+          "target": "cfg(not(target_os = \"wasi\"))",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "glam",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.33.11",
+          "target": "cfg(not(target_os = \"wasi\"))",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "bytemuck",
+            "libm",
+            "scalar-math"
+          ]
+        },
+        {
+          "name": "gltf",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=1.4.1",
+          "target": "cfg(not(target_os = \"wasi\"))",
+          "optional": false,
+          "defaultFeatures": false,
+          "features": [
+            "names",
+            "utils"
+          ]
+        },
+        {
+          "name": "image",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.25.8",
+          "target": "cfg(not(target_os = \"wasi\"))",
+          "optional": false,
+          "defaultFeatures": false,
+          "features": [
+            "jpeg",
+            "png",
+            "webp"
+          ]
+        },
+        {
+          "name": "pollster",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.4.0",
+          "target": "cfg(not(target_os = \"wasi\"))",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "resvg",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.45.1",
+          "target": "cfg(not(target_os = \"wasi\"))",
+          "optional": false,
+          "defaultFeatures": false,
+          "features": []
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "sha2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.10.9",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "wgpu",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=30.0.1",
+          "target": "cfg(not(target_os = \"wasi\"))",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "winit",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.30.13",
+          "target": "cfg(not(target_os = \"wasi\"))",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-resources",
+      "manifest": "crates/servers/resources/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-platform-api",
+          "kind": "normal",
+          "path": "crates/platform/api",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "sha2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.10.9",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-runtime",
+      "manifest": "crates/engine-runtime/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-animation",
+          "kind": "normal",
+          "path": "crates/servers/animation",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-navigation",
+          "kind": "normal",
+          "path": "crates/servers/navigation",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-physics",
+          "kind": "normal",
+          "path": "crates/servers/physics",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-script-quickjs",
+          "kind": "normal",
+          "path": "crates/engine-script-quickjs",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-world",
+          "kind": "normal",
+          "path": "crates/engine-world",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "base64",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.22.1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "flate2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=1.1.10",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": false,
+          "features": [
+            "zlib-rs"
+          ]
+        },
+        {
+          "name": "getrandom",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.3",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "float_roundtrip"
+          ]
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "sha2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.10",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-script-quickjs",
+      "manifest": "crates/engine-script-quickjs/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-world",
+          "kind": "normal",
+          "path": "crates/engine-world",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "rquickjs",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.12.2",
+          "target": "cfg(any(target_os = \"android\", target_os = \"ios\"))",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "bindgen"
+          ]
+        },
+        {
+          "name": "rquickjs",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.12.2",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "float_roundtrip"
+          ]
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ai-game-storage",
+      "manifest": "crates/servers/storage/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-platform-api",
+          "kind": "normal",
+          "path": "crates/platform/api",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-platform-drivers",
+          "kind": "dev",
+          "path": "crates/platform/drivers",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "sha2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.10.9",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-text",
+      "manifest": "crates/servers/text/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ab_glyph",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.2.32",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "harfrust",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.16.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde_json",
+          "kind": "dev",
+          "path": null,
+          "requirement": "^1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive",
+            "rc"
+          ]
+        },
+        {
+          "name": "sha2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.10.9",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "unicode-bidi",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.3.18",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "unicode-segmentation",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=1.13.3",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "ai-game-ui",
+      "manifest": "crates/ui/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-text",
+          "kind": "dev",
+          "path": "crates/servers/text",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "raw_value"
+          ]
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive",
+            "rc"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ai-game-ui-host",
+      "manifest": "crates/ui-host/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-text",
+          "kind": "normal",
+          "path": "crates/servers/text",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "ai-game-ui",
+          "kind": "normal",
+          "path": "crates/ui",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "raw_value"
+          ]
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive",
+            "rc"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ai-game-world",
+      "manifest": "crates/engine-world/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "ai-game-core",
+          "kind": "normal",
+          "path": "crates/engine-core",
+          "requirement": "*",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        },
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "float_roundtrip"
+          ]
+        },
+        {
+          "name": "serde",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "derive"
+          ]
+        },
+        {
+          "name": "sha2",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.10",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "studio-compute-guard",
+      "manifest": "crates/compute-guard/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "windows-sys",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^0.61.2",
+          "target": "cfg(windows)",
+          "optional": false,
+          "defaultFeatures": true,
+          "features": [
+            "Win32_Foundation",
+            "Win32_Security",
+            "Win32_System_JobObjects",
+            "Win32_System_Threading"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "studio-host-clock",
+      "manifest": "studio/runtime-host/native-clock/Cargo.toml",
+      "dependencies": [
+        {
+          "name": "serde_json",
+          "kind": "normal",
+          "path": null,
+          "requirement": "^1.0",
+          "target": null,
+          "optional": false,
+          "defaultFeatures": true,
+          "features": []
+        }
+      ]
+    },
+    {
+      "name": "studio-launcher",
+      "manifest": "studio/electron/native-launcher/Cargo.toml",
+      "dependencies": []
+    }
+  ],
+  "moduleDebt": {
+    "crates/player/src/platform/audio.rs": {
+      "references": {
+        "crate::{": 1,
+        "import:crate::{audio::device_port::Device,audio::residency::PcmSource}": 1
+      },
+      "rootGlob": false,
+      "sha256": "56eb8101be6149d7f8eca9380db7f30d27fb082ae98d647af106d8d0c045183b",
+      "retireBy": "N11-07"
+    },
+    "crates/player/src/platform/drawing.rs": {
+      "references": {
+        "crate::{": 1,
+        "crate::static_mesh_gpu": 1,
+        "import:crate::{native_material_images}": 1
+      },
+      "rootGlob": false,
+      "sha256": "0e4e55618f07c42a528369ed361be07160b8704dd63eccf4a29a30669f7ebb1f"
+    },
+    "crates/player/src/platform/files.rs": {
+      "references": {
+        "crate::storage": 5,
+        "crate::native_save_profile": 1,
+        "import:crate::native_save_profile::{Stage,mark}": 1
+      },
+      "rootGlob": false,
+      "sha256": "08d9698cf5dd9eef75a22a6ac9523c5fdd7e28e1a0436a44c0aa9b7829907aac",
+      "retireBy": "N11-02"
+    },
+    "crates/player/src/platform/graphics.rs": {
+      "references": {
+        "crate::window_gpu_profile": 2,
+        "crate::render_timeline": 3
+      },
+      "rootGlob": false,
+      "sha256": "9beb1348043b3862966a6e1d05837aed2ded76e39e59fcb516550de1fbbc9ebc",
+      "retireBy": "N11-02"
+    },
+    "crates/player/src/platform/mesh_resources.rs": {
+      "references": {
+        "crate::render_timeline": 2
+      },
+      "rootGlob": false,
+      "sha256": "665e93936a31d7c4f360e9cc202148c7901473ecc8f962e2ea69a7413ba1a411",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/mesh_resources_tests.rs": {
+      "references": {
+        "crate::{": 1,
+        "crate::native_material_images": 1,
+        "crate::render_resources": 1,
+        "import:crate::{Renderer,platform::drawing::{MeshGeometry,MeshPartBinding},}": 1
+      },
+      "rootGlob": false,
+      "sha256": "6ac54133e2948f285ddb89ea4e44cb3a9a16c7e0b7fa010aede9e22d83837acf",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/offscreen_query.rs": {
+      "references": {
+        "crate::platform": 1
+      },
+      "rootGlob": false,
+      "sha256": "fc539eab17581e116da8c30d4ac6ae065124cda1fc22c8b940148bd0fbdb7cd9",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/offscreen_scene.rs": {
+      "references": {
+        "crate::platform": 2,
+        "crate::visual": 3,
+        "crate::affine_camera3d": 1,
+        "import:crate::platform::renderer::{FrameOutcome,Renderer}": 1,
+        "import:crate::visual::{draw::RenderItem,snapshot::{snapshot_3d_clear,snapshot_camera,snapshot_scene3d},validation::{validate_snapshot_images,validate_snapshot_meshes},}": 1
+      },
+      "rootGlob": false,
+      "sha256": "6f28cb49c7c92494cd25afa36bef73c00cf3f20f19b96d049f91df4342df9c29"
+    },
+    "crates/player/src/platform/offscreen_scene_tests.rs": {
+      "references": {
+        "crate::platform": 1,
+        "crate::visual": 2,
+        "crate::native_reflection_probes": 1,
+        "crate::static_mesh_gpu": 1
+      },
+      "rootGlob": false,
+      "sha256": "2e2a5537b913fd9a998d1b6b2c2d1d883cc7d129f497b0f457e000f09950bd48"
+    },
+    "crates/player/src/platform/offscreen_selection.rs": {
+      "references": {
+        "crate::visual": 1,
+        "crate::platform": 1
+      },
+      "rootGlob": false,
+      "sha256": "333203baf1e1b99e416d6f891c9f65a7999cbcb83fa1973e6a81e1e4a2fe9598",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/renderer.rs": {
+      "references": {
+        "crate::platform": 1,
+        "crate::visual": 4,
+        "crate::{": 1,
+        "crate::render_timeline": 21,
+        "crate::content": 2,
+        "crate::native_shared_presentation": 1,
+        "import:crate::platform::drawing::{CameraUniform,GpuPrimitive,GpuSprite,Scene3DUniform,TextureBinding,Vertex,create_depth_target,create_white_texture,default_scene3d_uniform,painter_depth_state,}": 1,
+        "import:crate::{controller_gpu_diagnostics,controller_upload_events,material_data_binding,native_controller_presentation,native_render_lighting,renderer_gpu_diagnostics,window_gpu_profile,}": 1
+      },
+      "rootGlob": false,
+      "sha256": "7d4ed004d0258d2971e726ebd45d38e97183dbfc45e1f587eaff558f2dfab435"
+    },
+    "crates/player/src/platform/render_pipeline/auxiliary_culling_tests.rs": {
+      "references": {
+        "crate::platform": 2,
+        "crate::visual": 3,
+        "crate::Renderer": 7,
+        "crate::native_material_images": 1,
+        "crate::animation_draw": 1,
+        "crate::native_controller_presentation": 1,
+        "crate::native_material_selected": 1,
+        "import:crate::platform::drawing::{CameraUniform,MeshBinding,MeshPartBinding,default_scene3d_uniform,}": 1,
+        "import:crate::visual::draw::{MeshDraw,RenderItem}": 1
+      },
+      "rootGlob": false,
+      "sha256": "d9c63b52b1faa69723432836b9ccc425b62ecaba84bbb5a10cb2c28c213ab1ae"
+    },
+    "crates/player/src/platform/render_pipeline/bindings.rs": {
+      "references": {
+        "crate::Renderer": 1,
+        "import:super::*": 2
+      },
+      "rootGlob": true,
+      "sha256": "7506cc54d8bd28f2585204550c5085e071858f1198c2a2ec74c39e515bdad935",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/day_sky.rs": {
+      "references": {
+        "crate::native_day_night": 1,
+        "crate::platform": 1
+      },
+      "rootGlob": false,
+      "sha256": "679de578856c0481f1e752e61d009dd04c61ed35d53d65b109409cb63c2b2974"
+    },
+    "crates/player/src/platform/render_pipeline/day_sky_tests.rs": {
+      "references": {
+        "crate::visual": 1,
+        "crate::native_day_night": 2,
+        "crate::Renderer": 2,
+        "import:super::*": 1,
+        "import:crate::visual::snapshot::{snapshot_camera,snapshot_render_items,snapshot_scene3d}": 1
+      },
+      "rootGlob": true,
+      "sha256": "cefd9d77227293b3bbe02dfd725282d7d7c638b431e2fe0a8552632042b04b44",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/dependency_gpu_tests.rs": {
+      "references": {
+        "crate::Renderer": 1
+      },
+      "rootGlob": false,
+      "sha256": "9e3388e4015628de301ed759c98e196ed5564456213285b16896b75dafbf48ba",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/depth_geometry.rs": {
+      "references": {
+        "crate::platform": 1,
+        "crate::native_mesh_instance_work": 1,
+        "crate::frame_upload_events": 2,
+        "import:crate::platform::drawing::{GpuMesh3D,Vertex3D}": 1
+      },
+      "rootGlob": false,
+      "sha256": "8c27a7df918a7e9fda15466b262d15cd9716abc318f3f53436a1127e2e84b138",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/depth_geometry_tests.rs": {
+      "references": {
+        "crate::Renderer": 1,
+        "crate::visual": 1
+      },
+      "rootGlob": false,
+      "sha256": "31621eb20f8c33e854fdbee922a5f93dfa3cb8dd43feb25e9e1cfa5c41d07249",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/environment.rs": {
+      "references": {
+        "crate::{": 1,
+        "crate::native_day_night": 2,
+        "crate::render_resources": 1,
+        "crate::native_shared_presentation": 1,
+        "import:crate::{native_environment::Binding,platform::drawing::TextureBinding}": 1
+      },
+      "rootGlob": false,
+      "sha256": "77da3a7ac7d986e8373fd08f0e0a1088cfb92e8dcc2bfe7eb489b55235a2be22",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/environment_tests.rs": {
+      "references": {
+        "crate::visual": 8,
+        "crate::Renderer": 6,
+        "crate::content": 1,
+        "import:crate::visual::snapshot::{snapshot_camera,snapshot_render_items,snapshot_scene3d}": 1
+      },
+      "rootGlob": false,
+      "sha256": "49eed3d779283a0e90745702b9f32a8de49c2b9a16d2bee53557acac6a8f285f",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/environment_visibility.rs": {
+      "references": {
+        "crate::native_environment_visibility": 2,
+        "crate::render_timeline": 3,
+        "crate::native_shared_presentation": 1
+      },
+      "rootGlob": false,
+      "sha256": "c1b75ac7419020d2d8567c07faeb439f94973f784d96d8627224e516fe58174e"
+    },
+    "crates/player/src/platform/render_pipeline/environment_visibility_tests.rs": {
+      "references": {
+        "crate::visual": 1,
+        "crate::native_environment_visibility": 4,
+        "crate::Renderer": 2,
+        "crate::platform": 3,
+        "crate::renderer_diagnostics": 1,
+        "import:crate::visual::{draw::RenderItem,snapshot::{snapshot_camera,snapshot_mesh_draw},}": 1
+      },
+      "rootGlob": false,
+      "sha256": "b57fe2f05cae574e88596f09a9f62de82b898a0320b68dc7105f4c00fd071420",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/exposure.rs": {
+      "references": {
+        "crate::native_camera_exposure": 1,
+        "crate::window_gpu_profile": 4,
+        "crate::platform": 1
+      },
+      "rootGlob": false,
+      "sha256": "fa1679f9ca1e30017fa3e80d8042e9336e8e0f0e416bee4f93ac610b02e0e94a"
+    },
+    "crates/player/src/platform/render_pipeline/exposure_tests.rs": {
+      "references": {
+        "crate::Renderer": 3,
+        "crate::visual": 3,
+        "crate::platform": 1,
+        "import:super::*": 1
+      },
+      "rootGlob": true,
+      "sha256": "d2cba5c926d3ca77b8b74190778355f3fdbb34b605f27c82f1ebced8d8c6db92",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/frame.rs": {
+      "references": {
+        "crate::renderer_gpu_diagnostics": 2,
+        "crate::window_gpu_profile": 2,
+        "crate::frame_upload_events": 1,
+        "crate::native_controller_presentation": 1,
+        "crate::render_timeline": 1
+      },
+      "rootGlob": false,
+      "sha256": "05c26cba85f4ae0c1f80197c5e46535ce64cb46ddb9be3ab804cdbe06a13308b"
+    },
+    "crates/player/src/platform/render_pipeline/geometry.rs": {
+      "references": {},
+      "rootGlob": false,
+      "sha256": "9082210ce5cb35bbf06ef2e7846a4fd0049003623645e238363062876c827735"
+    },
+    "crates/player/src/platform/render_pipeline/imaging.rs": {
+      "references": {
+        "crate::native_camera_exposure": 2,
+        "crate::platform": 2,
+        "crate::window_gpu_profile": 1,
+        "crate::Renderer": 1,
+        "crate::visual": 5,
+        "crate::native_shared_presentation": 1,
+        "crate::native_camera_imaging": 1
+      },
+      "rootGlob": false,
+      "sha256": "4e4d0d08e85605ec1e9ea96d4d15fbfec47d5267e262bb9624319df5be32a0bc"
+    },
+    "crates/player/src/platform/render_pipeline/light_probes.rs": {
+      "references": {
+        "crate::visual": 2,
+        "crate::content": 1
+      },
+      "rootGlob": false,
+      "sha256": "d9ee17929306c4ba2af35f5f0c77d75a8e9dd0d1d9ef83a7733ee6e7a0ee0af3",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/light_probes_renderer_tests.rs": {
+      "references": {
+        "crate::visual": 1,
+        "crate::Renderer": 10,
+        "crate::renderer_diagnostics": 1,
+        "crate::native_light_probes": 2,
+        "crate::static_mesh_gpu": 1,
+        "import:crate::visual::{light_probe_bakeasbake,light_probe_dataasdata,snapshot::{snapshot_camera,snapshot_render_items,snapshot_scene3d},}": 1
+      },
+      "rootGlob": false,
+      "sha256": "08e194219bd4a90cd3d1b61c95df33bf7139c1e8a60107163b6e19951ad707e4",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/light_probes_tests.rs": {
+      "references": {
+        "crate::visual": 1,
+        "crate::Renderer": 4,
+        "import:super::*": 1,
+        "import:crate::visual::{light_probe_bakeasbake,light_probe_dataasdata}": 1
+      },
+      "rootGlob": true,
+      "sha256": "ae18a2443d8677ae80bb7d746a8c8d1e334d2500e49d552adf7b018c47b22772",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/main_draw.rs": {
+      "references": {
+        "crate::{": 1,
+        "import:crate::{native_controller_presentation,native_primitive_instances,platform::drawing::GpuPrimitive,visual::draw::RenderItem,}": 1
+      },
+      "rootGlob": false,
+      "sha256": "74b54d4f3f4e5d646327e9475d4fe13b80c3ffcc5ac7420e47963accba02db19",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/mesh.rs": {
+      "references": {
+        "crate::{": 1,
+        "import:crate::{platform::drawing::{GpuMesh3D,Vertex3D},}": 1
+      },
+      "rootGlob": false,
+      "sha256": "e93870d9bc9af9115a39f8c7845f9d44421607b5ebebb6f24d3a87f35b9a7351"
+    },
+    "crates/player/src/platform/render_pipeline/mod.rs": {
+      "references": {
+        "crate::platform": 1,
+        "crate::{": 1,
+        "crate::visual": 1,
+        "crate::native_environment": 3,
+        "crate::content": 4,
+        "crate::render_resources": 1,
+        "crate::native_material_images": 1,
+        "crate::native_primitive_instances": 1,
+        "crate::native_sprite_instances": 1,
+        "crate::static_mesh_gpu": 1,
+        "crate::render_timeline": 4,
+        "crate::window_gpu_profile": 2,
+        "crate::renderer_frame_targets": 1,
+        "crate::renderer_gpu_diagnostics": 1,
+        "crate::frame_upload_events": 1,
+        "crate::native_controller_presentation": 1,
+        "import:crate::platform::drawing::{MeshBinding,Scene3DUniform,TextureBinding}": 1,
+        "import:crate::{native_mesh_instances,visual::draw::RenderItem}": 1
+      },
+      "rootGlob": false,
+      "sha256": "87a3715ce6ec66e04b6400bf674d4c430e6036f2827465e99291fb1f32f9c1cb"
+    },
+    "crates/player/src/platform/render_pipeline/owners.rs": {
+      "references": {
+        "crate::native_shared_presentation": 2,
+        "crate::platform": 1,
+        "crate::render_timeline": 4
+      },
+      "rootGlob": false,
+      "sha256": "5b2651cf0a7bdc949711a441c7dc2d22ff6ad7def2097f3338238772e7b66065"
+    },
+    "crates/player/src/platform/render_pipeline/ownership_gpu_tests.rs": {
+      "references": {
+        "crate::{": 1,
+        "crate::Renderer": 7,
+        "crate::renderer_diagnostics": 1,
+        "crate::visual": 2,
+        "import:crate::{platform::drawing::default_scene3d_uniform,visual::snapshot::snapshot_camera,}": 1
+      },
+      "rootGlob": false,
+      "sha256": "3649bbff35aa7991b5a5bfa37ae80227b86c04e7942467b57a252c1114640867"
+    },
+    "crates/player/src/platform/render_pipeline/particle_depth.rs": {
+      "references": {},
+      "rootGlob": false,
+      "sha256": "6d703a919eaa7211883de6550395046379f7d6a618beda9bb81d2e1e4d4cef77"
+    },
+    "crates/player/src/platform/render_pipeline/particle_medium_tests.rs": {
+      "references": {
+        "crate::visual": 3,
+        "crate::Renderer": 1,
+        "crate::platform": 2,
+        "import:crate::visual::{draw::RenderItem,snapshot::snapshot_mesh_draw,sprite_surface::SpriteSurface,}": 1
+      },
+      "rootGlob": false,
+      "sha256": "e5c624c2402caf1b3ca6be30e93dd88fd7feecf8ae4e5172ef71c6369c471c6c"
+    },
+    "crates/player/src/platform/render_pipeline/pass_bindings.rs": {
+      "references": {
+        "crate::render_timeline": 6
+      },
+      "rootGlob": false,
+      "sha256": "918a88d45d0d94606442e8c392c72c22f8436a1d9d35aad07ee8772df4fe899f",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/pass_bindings_tests.rs": {
+      "references": {
+        "crate::Renderer": 1
+      },
+      "rootGlob": false,
+      "sha256": "73c1de918e72da06cd64328301098cf316ee282d04f698ca3b6c6018a7c641cb",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/preparation.rs": {
+      "references": {
+        "crate::platform": 1,
+        "crate::static_glb": 1,
+        "crate::visual": 3,
+        "crate::{": 1,
+        "crate::native_environment": 2,
+        "crate::render_resources": 6,
+        "crate::animation_frame_skin": 1,
+        "crate::animation_pipeline_prepare": 2,
+        "crate::content": 2,
+        "crate::render_timeline": 36,
+        "crate::animation_gpu_cache": 1,
+        "crate::animation_gpu_batch": 1,
+        "import:crate::platform::drawing::{MeshBinding,Scene3DUniform,TextureBinding}": 1,
+        "import:crate::{animation_draw,animation_frame_batch,animation_frame_binding,animation_frame_io,animation_lod,animation_selected_cadence,frame_upload_events,mesh_upload_events,native_controller_presentation,native_material_images,native_mesh_instance_work,native_mesh_instances,native_primitive_instances,native_sprite_instances,static_glb,static_texture_source,static_upload_events,ui_raster_v2,}": 1
+      },
+      "rootGlob": false,
+      "sha256": "bb9f176c9cebd223d3616d4235db0a0b4e75a34b2f9a4ea371ac4730e650379a"
+    },
+    "crates/player/src/platform/render_pipeline/scene_interaction_tests.rs": {
+      "references": {
+        "crate::visual": 2,
+        "crate::Renderer": 2,
+        "import:crate::visual::snapshot::{snapshot_camera,snapshot_render_items,snapshot_scene3d}": 1
+      },
+      "rootGlob": false,
+      "sha256": "73cd2a1295f03757d8825c248f7e86cf928023581a309cc35cf2339463a91769",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/selection.rs": {
+      "references": {
+        "crate::{": 1,
+        "crate::render_resources": 1,
+        "crate::native_mesh_instances": 1,
+        "crate::native_primitive_instances": 1,
+        "crate::frame_upload_events": 1,
+        "crate::render_timeline": 6,
+        "crate::platform": 3,
+        "crate::Renderer": 2,
+        "crate::visual": 1,
+        "crate::animation_draw": 1,
+        "crate::native_controller_presentation": 1,
+        "crate::native_material_images": 1,
+        "import:crate::{platform::drawing::Scene3DUniform,visual::draw::RenderItem}": 1,
+        "import:crate::platform::drawing::{GpuPrimitive,MeshBinding,MeshPartBinding}": 1
+      },
+      "rootGlob": false,
+      "sha256": "bd5541523ac5688475521309e583978ed885eb059a93360216268f9adb18b4a5"
+    },
+    "crates/player/src/platform/render_pipeline/shadow.rs": {
+      "references": {
+        "crate::platform": 1,
+        "crate::render_timeline": 3,
+        "crate::native_controller_presentation": 1,
+        "crate::renderer_gpu_diagnostics": 1,
+        "crate::frame_upload_events": 1
+      },
+      "rootGlob": false,
+      "sha256": "a2c1e72e2a93292eab9957af152bc62c7f7f37ac445dfa1a23a4de3986383299"
+    },
+    "crates/player/src/platform/render_pipeline/shadow_depth.rs": {
+      "references": {
+        "crate::platform": 2,
+        "crate::{": 2,
+        "crate::renderer_frame_targets": 1,
+        "crate::frame_upload_events": 1,
+        "import:crate::{Renderer,platform::drawing::GpuMesh3D,platform::drawing::Vertex3D}": 1,
+        "import:crate::{platform::drawing::CameraUniform,platform::drawing::Scene3DUniform,visual::draw::MeshDraw,visual::draw::RenderItem,}": 1
+      },
+      "rootGlob": false,
+      "sha256": "01f9d1aa141ad4a5a74a3d9ccdafad1cc18bc58d971c6358e59902a66433ca70"
+    },
+    "crates/player/src/platform/render_pipeline/spatial.rs": {
+      "references": {
+        "crate::native_shared_presentation": 1,
+        "crate::native_spatial_lighting": 1
+      },
+      "rootGlob": false,
+      "sha256": "e454520a1cc4afa3928eac1dcd534f0d3502c08698e4957fc56d1c480ca0c8f2"
+    },
+    "crates/player/src/platform/render_pipeline/spatial_tests.rs": {
+      "references": {
+        "crate::visual": 1,
+        "crate::Renderer": 2,
+        "crate::platform": 2,
+        "import:crate::visual::{draw::RenderItem,snapshot::{snapshot_camera,snapshot_mesh_draw},}": 1
+      },
+      "rootGlob": false,
+      "sha256": "15ecb8c9ce7cb14493522747144f89b4d521dafaa9ec50fc4b8c97ab07411349"
+    },
+    "crates/player/src/platform/render_pipeline/specular.rs": {
+      "references": {
+        "crate::content": 1,
+        "crate::static_mesh_gpu": 1
+      },
+      "rootGlob": false,
+      "sha256": "b58c1739c052af17d150ba5bc177a05cbc23f5d6962f6c31797bf7b9e0b1ddc4",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/specular_tests.rs": {
+      "references": {
+        "crate::visual": 6,
+        "crate::Renderer": 6,
+        "crate::static_mesh_gpu": 4,
+        "crate::native_reflection_probes": 4,
+        "crate::renderer_diagnostics": 1,
+        "import:super::*": 1,
+        "import:crate::visual::snapshot::{snapshot_camera,snapshot_render_items,snapshot_scene3d}": 1
+      },
+      "rootGlob": true,
+      "sha256": "a72556894232d84e3cb4bb86ba810256d84507b1647d215994a729c75981bbc2",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/sprite3d.rs": {
+      "references": {
+        "crate::platform": 1,
+        "import:crate::platform::drawing::{GpuMesh3D,Vertex3D}": 1
+      },
+      "rootGlob": false,
+      "sha256": "62c9da5f811cd024531aca190a0e006767ba49c84d1326afee3e45cd9e271ea6"
+    },
+    "crates/player/src/platform/render_pipeline/water.rs": {
+      "references": {
+        "crate::platform": 2,
+        "crate::native_shared_presentation": 1
+      },
+      "rootGlob": false,
+      "sha256": "856134b02852301e16d91fdc86fa72a3d1a389c49199ea1ebac8f5a7ecb19e55"
+    },
+    "crates/player/src/platform/render_pipeline/water_interaction.rs": {
+      "references": {
+        "crate::visual": 1,
+        "crate::native_shared_presentation": 1,
+        "import:crate::visual::water_interaction::{Uniform,snapshot}": 1
+      },
+      "rootGlob": false,
+      "sha256": "b8d630d69f71021fb6affa19ee150493d681a843b6782590188827f7f19ce434",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/weather.rs": {
+      "references": {
+        "crate::native_day_night": 2,
+        "crate::native_shared_presentation": 1
+      },
+      "rootGlob": false,
+      "sha256": "7d26c35ddef739c9fa6e389ea7bc0c46dff6fd86caa07436c026ef4f7c1aa31d"
+    },
+    "crates/player/src/platform/render_pipeline/weather_tests.rs": {
+      "references": {
+        "crate::visual": 2,
+        "crate::native_weather": 1,
+        "crate::native_day_night": 2,
+        "crate::Renderer": 2,
+        "crate::platform": 1,
+        "import:super::*": 1,
+        "import:crate::visual::snapshot::{snapshot_camera,snapshot_render_items,snapshot_scene3d}": 1
+      },
+      "rootGlob": true,
+      "sha256": "37ef3920b8ac2318be6e502323e0956c5f4e7230856c7a166f66141ee5120401",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/resources/animation_upload_tests.rs": {
+      "references": {
+        "crate::Renderer": 1,
+        "crate::static_upload_events": 1,
+        "import:super::*": 1
+      },
+      "rootGlob": true,
+      "sha256": "69b2c5ad4e3269eaf3ecb1d6d672be113565aeb0314943bd24d317b5d0f0601e",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/resources/uploads.rs": {
+      "references": {
+        "crate::platform": 3,
+        "crate::render_timeline": 5,
+        "crate::static_mesh_gpu": 1,
+        "crate::visual": 4,
+        "crate::Renderer": 4,
+        "crate::static_upload_events": 6,
+        "crate::resources": 2,
+        "import:super::*": 2,
+        "import:crate::visual::snapshot::{snapshot_render_items,snapshot_scene3d}": 1
+      },
+      "rootGlob": true,
+      "sha256": "6a036b669c47c9dee2b069349f5b444812294803ebbef1f5adac23980beb54b4",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/resources.rs": {
+      "references": {
+        "crate::{": 1,
+        "crate::native_mesh_instances": 1,
+        "crate::native_sprite_instances": 1,
+        "crate::native_primitive_instances": 1,
+        "crate::native_material_images": 1,
+        "crate::platform": 3,
+        "crate::Renderer": 3,
+        "crate::visual": 9,
+        "crate::render_timeline": 8,
+        "import:crate::{animation_bone_lod,animation_gpu_cache,animation_model_cache,animation_selected_resources,animation_source_cache,native_controller_presentation,native_material_images,platform::drawing::StaticResourceWork,platform::drawing::TextureBinding,resources,static_glb,static_mesh_gpu,static_texture_source,static_upload_events,ui_raster_v2,visual::draw::RenderItem,}": 1,
+        "import:super::*": 1
+      },
+      "rootGlob": true,
+      "sha256": "a5021f0c2739d0e98330983f4debcb78ac2569f170246cb5743fcd82a97cf502",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/resource_demand.rs": {
+      "references": {
+        "crate::{": 2,
+        "crate::visual": 3,
+        "crate::animation_draw": 2,
+        "crate::platform": 1,
+        "import:crate::{native_controller_presentation,native_material_images,ui_raster_v2,visual::draw::{DrawInput,InputIdentity,MeshDraw,RenderItem},}": 1,
+        "import:super::*": 1,
+        "import:crate::{platform::drawing::GpuSprite,ui_glyph_cache_v2::Glyph,visual::draw::SpriteDraw,}": 1,
+        "import:crate::visual::draw::{DrawInput,ResidentDraws}": 2
+      },
+      "rootGlob": true,
+      "sha256": "bc71aafc15126ebee4015e27b25c8d9f94b2f72d77118a43c310410a2625a01c",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/wasapi.rs": {
+      "references": {
+        "crate::audio": 1,
+        "crate::{": 1,
+        "import:crate::{audio::device::{Backend,Endpoint,Signal},audio::device_port::Device,audio::residency::PcmSource,}": 1
+      },
+      "rootGlob": false,
+      "sha256": "fe02107ca436c756f47b69d27dacfcaa8672994ce1c34aa62de7d11de49d51a9",
+      "retireBy": "N11-07"
+    },
+    "crates/player/src/platform/offscreen_state.rs": {
+      "references": {
+        "import:super::*": 1
+      },
+      "rootGlob": true,
+      "sha256": "fb7f60e0ac0743b6ef7a5d5f9afe04313f7be22a9c3d41fd83ce6feaf097c7fa",
+      "retireBy": "N11-05"
+    },
+    "crates/player/src/platform/render_pipeline/plan.rs": {
+      "references": {
+        "import:super::*": 1
+      },
+      "rootGlob": true,
+      "sha256": "9e03711c75f0eb9087351b425c0521d236d8cef6b71c2cdd744e6e5ca163d368",
+      "retireBy": "N11-05"
+    }
+  },
+  "lexicalScope": "All qualified crate roots, exact grouped root imports, and any wildcard import. Wildcard-bearing legacy files remain byte-frozen until made explicit. Not macro/type expansion.",
+  "retiredPaths": [
+    "crates/player/src/platform/files.rs",
+    "crates/player/src/platform/graphics.rs",
+    "crates/player/src/platform/window.rs",
+    "crates/player/src/platform/wake.rs",
+    "crates/platform-wait",
+    "crates/physics",
+    "crates/navigation",
+    "crates/animation",
+    "crates/engine-runtime/src/native_execution/systems.rs",
+    "crates/engine-runtime/src/native_execution/activity.rs",
+    "crates/engine-runtime/src/native_execution/physics_tick.rs",
+    "crates/engine-runtime/src/native_execution/physics_tick",
+    "crates/engine-runtime/src/native_execution/navigation_tick.rs",
+    "crates/engine-runtime/src/native_execution/navigation_tick",
+    "crates/engine-runtime/src/native_execution/navigation_binding.rs",
+    "crates/engine-runtime/src/native_execution/animation_clock.rs",
+    "crates/engine-runtime/src/native_execution/animation_clock",
+    "crates/engine-runtime/src/native_execution/audio_control.rs",
+    "crates/engine-runtime/src/native_execution/audio_control",
+    "crates/engine-runtime/src/native_execution/terrain.rs",
+    "crates/engine-runtime/src/native_execution/physics_character.rs",
+    "crates/engine-runtime/src/native_execution/physics_lifecycle.rs",
+    "crates/engine-runtime/src/native_execution/physics_motion.rs",
+    "crates/engine-runtime/src/native_execution/physics_prefab.rs",
+    "crates/engine-runtime/src/native_execution/physics_query.rs",
+    "crates/engine-runtime/src/native_execution/physics_root_motion.rs",
+    "crates/engine-runtime/src/native_execution/physics_checkpoint.rs",
+    "crates/engine-runtime/src/native_execution/physics_checkpoint",
+    "crates/player/src/resources",
+    "crates/player/src/platform/resources.rs",
+    "crates/player/src/platform/resources",
+    "crates/player/src/animation_resource.rs",
+    "crates/player/src/animation_selected_resources.rs",
+    "crates/player/src/animation_cold_prepare.rs",
+    "crates/player/src/animation_cold_prepare_tests.rs",
+    "crates/player/src/animation_generation_tests.rs",
+    "crates/player/src/static_glb.rs",
+    "crates/player/src/static_texture_source.rs",
+    "crates/player/src/animation_snapshot.rs",
+    "crates/player/src/animation_source_cache.rs",
+    "crates/player/src/animation_model_cache.rs",
+    "crates/player/src/render_quality.rs",
+    "crates/player/src/shadow_settings.rs",
+    "crates/player/src/water_material.rs",
+    "crates/player/src/visual/material_graph.rs",
+    "crates/player/src/visual/material_graph_noise.wgsl",
+    "crates/player/src/platform/static_residency.rs",
+    "crates/player/src/platform/render_pipeline/plan.rs",
+    "crates/player/src/multisample_target.rs",
+    "crates/player/src/native_render_visibility.rs",
+    "crates/player/src/affine_camera3d.rs",
+    "crates/player/src/animation-bounds.wgsl",
+    "crates/player/src/animation-render-vertices.wgsl",
+    "crates/player/src/animation-skinning.wgsl",
+    "crates/player/src/animation_binding_cache.rs",
+    "crates/player/src/animation_binding_cache_test.rs",
+    "crates/player/src/animation_blend_tree.rs",
+    "crates/player/src/animation_bone_lod.rs",
+    "crates/player/src/animation_bone_lod_derive.rs",
+    "crates/player/src/animation_bone_lod_quality.rs",
+    "crates/player/src/animation_cadence_revision_test.rs",
+    "crates/player/src/animation_conservative_bounds.rs",
+    "crates/player/src/animation_constraint_resource.rs",
+    "crates/player/src/animation_draw.rs",
+    "crates/player/src/animation_draw_binding.rs",
+    "crates/player/src/animation_draw_binding_tests.rs",
+    "crates/player/src/animation_elbow_test.rs",
+    "crates/player/src/animation_event_resource.rs",
+    "crates/player/src/animation_events.rs",
+    "crates/player/src/animation_frame_batch.rs",
+    "crates/player/src/animation_frame_binding.rs",
+    "crates/player/src/animation_frame_binding_test.rs",
+    "crates/player/src/animation_frame_hash_test.rs",
+    "crates/player/src/animation_frame_hierarchy.rs",
+    "crates/player/src/animation_frame_io.rs",
+    "crates/player/src/animation_frame_io_pressure_test.rs",
+    "crates/player/src/animation_frame_playback.rs",
+    "crates/player/src/animation_frame_skin.rs",
+    "crates/player/src/animation_frame_skin_restore_tests.rs",
+    "crates/player/src/animation_gpu_batch.rs",
+    "crates/player/src/animation_gpu_batch_test.rs",
+    "crates/player/src/animation_gpu_benchmark.rs",
+    "crates/player/src/animation_gpu_cache.rs",
+    "crates/player/src/animation_hierarchy.rs",
+    "crates/player/src/animation_ik.rs",
+    "crates/player/src/animation_instance.rs",
+    "crates/player/src/animation_layer_instance.rs",
+    "crates/player/src/animation_layer_resource.rs",
+    "crates/player/src/animation_layer_root_motion.rs",
+    "crates/player/src/animation_layer_stack.rs",
+    "crates/player/src/animation_lifecycle_test.rs",
+    "crates/player/src/animation_lod.rs",
+    "crates/player/src/animation_machine.rs",
+    "crates/player/src/animation_machine_resource.rs",
+    "crates/player/src/animation_mesh.rs",
+    "crates/player/src/animation_morph.rs",
+    "crates/player/src/animation_morph_model.rs",
+    "crates/player/src/animation_morph_resource.rs",
+    "crates/player/src/animation_morph_retarget.rs",
+    "crates/player/src/animation_morph_retarget_resource.rs",
+    "crates/player/src/animation_node_capture.rs",
+    "crates/player/src/animation_node_draw.rs",
+    "crates/player/src/animation_node_mesh.rs",
+    "crates/player/src/animation_node_residency_test.rs",
+    "crates/player/src/animation_nonblocking_test.rs",
+    "crates/player/src/animation_pipeline_prepare.rs",
+    "crates/player/src/animation_pose_layers.rs",
+    "crates/player/src/animation_prototype_upload_test.rs",
+    "crates/player/src/animation_readiness_tests.rs",
+    "crates/player/src/animation_render_identity_test.rs",
+    "crates/player/src/animation_retarget.rs",
+    "crates/player/src/animation_retarget_resource.rs",
+    "crates/player/src/animation_revision_test.rs",
+    "crates/player/src/animation_root_motion.rs",
+    "crates/player/src/animation_root_resource.rs",
+    "crates/player/src/animation_sampling.rs",
+    "crates/player/src/animation_selected_cadence.rs",
+    "crates/player/src/animation_selected_hierarchy_test.rs",
+    "crates/player/src/animation_selected_residency_test.rs",
+    "crates/player/src/animation_skinning.rs",
+    "crates/player/src/animation_sockets.rs",
+    "crates/player/src/animation_upload_test.rs",
+    "crates/player/src/content/animation_cold_prepare.rs",
+    "crates/player/src/content/animation_cold_prepare_tests.rs",
+    "crates/player/src/content/animation_generation_tests.rs",
+    "crates/player/src/content/animation_resource.rs",
+    "crates/player/src/content/animation_selected_resources.rs",
+    "crates/player/src/content/animation_snapshot.rs",
+    "crates/player/src/content/cache_adapters.rs",
+    "crates/player/src/content/image.rs",
+    "crates/player/src/content/job_context.rs",
+    "crates/player/src/content/light_probes.rs",
+    "crates/player/src/content/mip.rs",
+    "crates/player/src/content/mod.rs",
+    "crates/player/src/content/model_cache_tests.rs",
+    "crates/player/src/content/owner.rs",
+    "crates/player/src/content/reflection_probes.rs",
+    "crates/player/src/content/source_cache_tests.rs",
+    "crates/player/src/content/static_glb.rs",
+    "crates/player/src/content/static_texture_source.rs",
+    "crates/player/src/content/texture_delivery.rs",
+    "crates/player/src/content/texture_delivery/shared.rs",
+    "crates/player/src/content/texture_delivery/shared_tests.rs",
+    "crates/player/src/controller_gpu_diagnostics.rs",
+    "crates/player/src/controller_material_upload_tests.rs",
+    "crates/player/src/controller_upload_events.rs",
+    "crates/player/src/controller_upload_events_tests.rs",
+    "crates/player/src/device_recovery.rs",
+    "crates/player/src/diagnostics/environment.rs",
+    "crates/player/src/diagnostics/reflection_prefilter.rs",
+    "crates/player/src/diagnostics/reflection_probes.rs",
+    "crates/player/src/diagnostics/snapshot.rs",
+    "crates/player/src/frame_upload_events.rs",
+    "crates/player/src/instance_upload_batch.rs",
+    "crates/player/src/material_data_binding.rs",
+    "crates/player/src/material_graph_gpu_tests.rs",
+    "crates/player/src/mesh_upload_events.rs",
+    "crates/player/src/mesh_upload_events_tests.rs",
+    "crates/player/src/model_image_inspection.rs",
+    "crates/player/src/multisample_tests.rs",
+    "crates/player/src/native-controller-morph-skin.wgsl",
+    "crates/player/src/native-controller-validate-pack.wgsl",
+    "crates/player/src/native_camera3d_selected.rs",
+    "crates/player/src/native_camera_exposure.rs",
+    "crates/player/src/native_camera_exposure_tests.rs",
+    "crates/player/src/native_camera_imaging.rs",
+    "crates/player/src/native_controller_attachments.rs",
+    "crates/player/src/native_controller_bounds.rs",
+    "crates/player/src/native_controller_gpu.rs",
+    "crates/player/src/native_controller_palette.rs",
+    "crates/player/src/native_controller_presentation.rs",
+    "crates/player/src/native_controller_projection.rs",
+    "crates/player/src/native_controller_residency.rs",
+    "crates/player/src/native_controller_resources.rs",
+    "crates/player/src/native_day_night.rs",
+    "crates/player/src/native_directional_lights.rs",
+    "crates/player/src/native_environment.rs",
+    "crates/player/src/native_environment_visibility.rs",
+    "crates/player/src/native_instance_residency_tests.rs",
+    "crates/player/src/native_light_probes.rs",
+    "crates/player/src/native_material_images.rs",
+    "crates/player/src/native_material_selected.rs",
+    "crates/player/src/native_mesh_instance_work.rs",
+    "crates/player/src/native_mesh_instances.rs",
+    "crates/player/src/native_mesh_lod.rs",
+    "crates/player/src/native_mesh_parse_cache.rs",
+    "crates/player/src/native_point_lights.rs",
+    "crates/player/src/native_primitive_instances.rs",
+    "crates/player/src/native_reflection_probes.rs",
+    "crates/player/src/native_render_lighting.rs",
+    "crates/player/src/native_render_lighting_gpu_test.rs",
+    "crates/player/src/native_resources.rs",
+    "crates/player/src/native_shapes_selected.rs",
+    "crates/player/src/native_spatial_lighting.rs",
+    "crates/player/src/native_sprite_gpu_tests.rs",
+    "crates/player/src/native_sprite_instances.rs",
+    "crates/player/src/native_sprite_restore_gpu_tests.rs",
+    "crates/player/src/native_weather.rs",
+    "crates/player/src/platform/drawing.rs",
+    "crates/player/src/platform/hdr_capture.rs",
+    "crates/player/src/platform/mesh_resources.rs",
+    "crates/player/src/platform/mesh_resources_tests.rs",
+    "crates/player/src/platform/offscreen_query.rs",
+    "crates/player/src/platform/offscreen_scene.rs",
+    "crates/player/src/platform/offscreen_scene_tests.rs",
+    "crates/player/src/platform/offscreen_selection.rs",
+    "crates/player/src/platform/offscreen_state.rs",
+    "crates/player/src/platform/render_pipeline/auxiliary_culling_tests.rs",
+    "crates/player/src/platform/render_pipeline/bindings.rs",
+    "crates/player/src/platform/render_pipeline/day_sky.rs",
+    "crates/player/src/platform/render_pipeline/day_sky.wgsl",
+    "crates/player/src/platform/render_pipeline/day_sky_tests.rs",
+    "crates/player/src/platform/render_pipeline/dependency_gpu_tests.rs",
+    "crates/player/src/platform/render_pipeline/depth_geometry.rs",
+    "crates/player/src/platform/render_pipeline/depth_geometry_tests.rs",
+    "crates/player/src/platform/render_pipeline/environment-bake.wgsl",
+    "crates/player/src/platform/render_pipeline/environment-prefilter-common.wgsl",
+    "crates/player/src/platform/render_pipeline/environment-visibility.wgsl",
+    "crates/player/src/platform/render_pipeline/environment.rs",
+    "crates/player/src/platform/render_pipeline/environment.wgsl",
+    "crates/player/src/platform/render_pipeline/environment_tests.rs",
+    "crates/player/src/platform/render_pipeline/environment_visibility.rs",
+    "crates/player/src/platform/render_pipeline/environment_visibility_tests.rs",
+    "crates/player/src/platform/render_pipeline/exposure.rs",
+    "crates/player/src/platform/render_pipeline/exposure.wgsl",
+    "crates/player/src/platform/render_pipeline/exposure_display.wgsl",
+    "crates/player/src/platform/render_pipeline/exposure_tests.rs",
+    "crates/player/src/platform/render_pipeline/frame.rs",
+    "crates/player/src/platform/render_pipeline/geometry.rs",
+    "crates/player/src/platform/render_pipeline/imaging.rs",
+    "crates/player/src/platform/render_pipeline/imaging.wgsl",
+    "crates/player/src/platform/render_pipeline/light-probes.wgsl",
+    "crates/player/src/platform/render_pipeline/light_probes.rs",
+    "crates/player/src/platform/render_pipeline/light_probes_renderer_tests.rs",
+    "crates/player/src/platform/render_pipeline/light_probes_tests.rs",
+    "crates/player/src/platform/render_pipeline/main_draw.rs",
+    "crates/player/src/platform/render_pipeline/mesh.rs",
+    "crates/player/src/platform/render_pipeline/mod.rs",
+    "crates/player/src/platform/render_pipeline/owners.rs",
+    "crates/player/src/platform/render_pipeline/ownership_gpu_tests.rs",
+    "crates/player/src/platform/render_pipeline/particle_depth.rs",
+    "crates/player/src/platform/render_pipeline/particle_medium_tests.rs",
+    "crates/player/src/platform/render_pipeline/pass_bindings.rs",
+    "crates/player/src/platform/render_pipeline/pass_bindings_tests.rs",
+    "crates/player/src/platform/render_pipeline/preparation.rs",
+    "crates/player/src/platform/render_pipeline/scene_interaction_tests.rs",
+    "crates/player/src/platform/render_pipeline/selection.rs",
+    "crates/player/src/platform/render_pipeline/shadow.rs",
+    "crates/player/src/platform/render_pipeline/shadow_depth.rs",
+    "crates/player/src/platform/render_pipeline/spatial-compute.wgsl",
+    "crates/player/src/platform/render_pipeline/spatial.rs",
+    "crates/player/src/platform/render_pipeline/spatial.wgsl",
+    "crates/player/src/platform/render_pipeline/spatial_tests.rs",
+    "crates/player/src/platform/render_pipeline/specular.rs",
+    "crates/player/src/platform/render_pipeline/specular_tests.rs",
+    "crates/player/src/platform/render_pipeline/sprite3d.rs",
+    "crates/player/src/platform/render_pipeline/sprite3d.wgsl",
+    "crates/player/src/platform/render_pipeline/water.rs",
+    "crates/player/src/platform/render_pipeline/water_interaction.rs",
+    "crates/player/src/platform/render_pipeline/weather.rs",
+    "crates/player/src/platform/render_pipeline/weather.wgsl",
+    "crates/player/src/platform/render_pipeline/weather_tests.rs",
+    "crates/player/src/platform/renderer.rs",
+    "crates/player/src/platform/resource_demand.rs",
+    "crates/player/src/player-mesh3d.wgsl",
+    "crates/player/src/player-sprite.wgsl",
+    "crates/player/src/player.wgsl",
+    "crates/player/src/render_resources/animation_upload_tests.rs",
+    "crates/player/src/render_resources/gpu.rs",
+    "crates/player/src/render_resources/mod.rs",
+    "crates/player/src/render_resources/uploads.rs",
+    "crates/player/src/render_restore_timeline_tests.rs",
+    "crates/player/src/render_timeline.rs",
+    "crates/player/src/renderer_diagnostics.rs",
+    "crates/player/src/renderer_frame_targets.rs",
+    "crates/player/src/renderer_gpu_diagnostics.rs",
+    "crates/player/src/renderer_gpu_shadow_tests.rs",
+    "crates/player/src/resource_budget.rs",
+    "crates/player/src/resource_decode_cost.rs",
+    "crates/player/src/resource_decode_cost_tests.rs",
+    "crates/player/src/resource_decode_live.rs",
+    "crates/player/src/resource_decode_live_tests.rs",
+    "crates/player/src/shadow-depth.wgsl",
+    "crates/player/src/shadow-receiver.wgsl",
+    "crates/player/src/sprite_resource_budget_tests.rs",
+    "crates/player/src/sprite_upload_events.rs",
+    "crates/player/src/sprite_upload_events_tests.rs",
+    "crates/player/src/sprite_upload_lifecycle_tests.rs",
+    "crates/player/src/static_mesh_gpu.rs",
+    "crates/player/src/static_mesh_gpu/textures.rs",
+    "crates/player/src/static_mesh_gpu/upload.rs",
+    "crates/player/src/static_resource_tests.rs",
+    "crates/player/src/static_texture_async_tests.rs",
+    "crates/player/src/static_upload_events.rs",
+    "crates/player/src/static_upload_events_tests.rs",
+    "crates/player/src/ui_raster_v2.rs",
+    "crates/player/src/unicode_text.rs",
+    "crates/player/src/visual/burst.rs",
+    "crates/player/src/visual/burst_emissions.rs",
+    "crates/player/src/visual/burst_performance_tests.rs",
+    "crates/player/src/visual/draw.rs",
+    "crates/player/src/visual/light_probe_bake.rs",
+    "crates/player/src/visual/light_probe_data.rs",
+    "crates/player/src/visual/light_probe_geometry.rs",
+    "crates/player/src/visual/mesh.rs",
+    "crates/player/src/visual/mesh_variants.rs",
+    "crates/player/src/visual/particle_medium.rs",
+    "crates/player/src/visual/reflection_probe_data.rs",
+    "crates/player/src/visual/render.rs",
+    "crates/player/src/visual/resources.rs",
+    "crates/player/src/visual/snapshot.rs",
+    "crates/player/src/visual/sprite_surface.rs",
+    "crates/player/src/visual/stream_cells.rs",
+    "crates/player/src/visual/terrain.rs",
+    "crates/player/src/visual/validation.rs",
+    "crates/player/src/visual/water_interaction.rs",
+    "crates/player/src/water-material.wgsl",
+    "crates/player/src/water_material_gpu_tests.rs",
+    "crates/player/src/window_exposure_compute_profile.rs",
+    "crates/player/src/window_exposure_compute_profile_tests.rs",
+    "crates/player/src/window_exposure_profile.rs",
+    "crates/player/src/window_exposure_profile_tests.rs",
+    "crates/player/src/window_gpu_pass_profile.rs",
+    "crates/player/src/window_gpu_pass_profile_tests.rs",
+    "crates/player/src/window_gpu_profile.rs",
+    "crates/ui/src/text_font.rs",
+    "crates/ui/src/text_flow.rs",
+    "crates/player/src/ui_glyph_cache_v2.rs",
+    "crates/player/src/ui_glyph_cache_v2_tests.rs",
+    "crates/player/src/ui_text_run_v2.rs",
+    "crates/servers/rendering/src/raster_glyph.rs",
+    "crates/ui/src/bin/ui-runtime-v2.rs",
+    "crates/ui/src/bin/ui-runtime.rs",
+    "crates/ui/src/bin/ui_runtime_v2/protocol.rs",
+    "crates/ui/src/bin/ui_runtime_v2/tests.rs",
+    "crates/servers/rendering/src/unicode_text.rs",
+    "crates/servers/rendering/src/resource_decode_cost.rs",
+    "crates/servers/rendering/src/resource_decode_live.rs",
+    "crates/player/src/audio/source.rs",
+    "crates/player/src/audio/state.rs",
+    "crates/player/src/audio/state_v2.rs",
+    "crates/player/src/audio/ledger.rs",
+    "crates/player/src/audio/device_port.rs",
+    "crates/player/src/audio/output.rs",
+    "crates/player/src/audio/residency.rs",
+    "crates/player/src/audio/voices.rs",
+    "crates/player/src/audio/device.rs",
+    "crates/player/src/audio_inspection.rs",
+    "crates/player/src/audio_master.rs",
+    "crates/player/src/native_audio_residency_tests.rs",
+    "crates/player/src/native_audio_voice_batch_tests.rs",
+    "crates/player/src/native_audio_device_v2_tests.rs",
+    "crates/player/src/native_audio_cursor_trace_output_tests.rs",
+    "crates/player/src/platform/audio.rs",
+    "crates/player/src/platform/wasapi.rs",
+    "crates/player/src/storage/capture.rs",
+    "crates/player/src/storage/candidate.rs",
+    "crates/player/src/storage/restore_profile.rs",
+    "crates/player/src/storage/detached_history_tests.rs",
+    "crates/player/src/storage/recovery.rs",
+    "crates/player/src/storage/io.rs",
+    "crates/player/src/storage/file_port.rs",
+    "crates/player/src/storage/files.rs",
+    "crates/player/src/storage/files/partitions.rs",
+    "crates/player/src/storage/files/partitions/tests.rs",
+    "crates/player/src/storage/files/partitions/transport_tests.rs",
+    "crates/player/src/storage/files/partitions/wrapped_tests.rs",
+    "crates/player/src/player_save_tests.rs",
+    "crates/player/src/storage/mod.rs",
+    "crates/player/src/native_player_save.rs",
+    "crates/player/src/native_player_storage.rs",
+    "crates/player/src/native_player_async_save.rs",
+    "crates/player/src/native_player_persistence_dispatch.rs",
+    "crates/engine-runtime/src/session/input.rs",
+    "crates/engine-runtime/src/session/mod.rs",
+    "crates/engine-runtime/src/session/observation.rs",
+    "crates/engine-runtime/src/session/persistence.rs",
+    "crates/engine-runtime/src/session/tests.rs",
+    "crates/engine-runtime/src/session/ui_input.rs",
+    "crates/engine-runtime/src/session/tests/restore_definition.rs",
+    "crates/engine-runtime/src/session/tests/restore_definition/assembly.rs",
+    "crates/engine-runtime/src/native_program/advance_controller_tests.rs",
+    "crates/engine-runtime/src/native_program/animation_action_tests.rs",
+    "crates/engine-runtime/src/native_program/animation_clock_tests.rs",
+    "crates/engine-runtime/src/native_program/animation_controller_tests.rs",
+    "crates/engine-runtime/src/native_program/animation_deformation_tests.rs",
+    "crates/engine-runtime/src/native_program/animation_event_tests.rs",
+    "crates/engine-runtime/src/native_program/animation_pose_port_tests.rs",
+    "crates/engine-runtime/src/native_program/animation_root_tests.rs",
+    "crates/engine-runtime/src/native_program/audio_control_tests.rs",
+    "crates/engine-runtime/src/native_program/engine_policy.rs",
+    "crates/engine-runtime/src/native_program/engine_policy_tests.rs",
+    "crates/engine-runtime/src/native_program/engine_type_policy_tests.rs",
+    "crates/engine-runtime/src/native_program/physics.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests.rs",
+    "crates/engine-runtime/src/native_program/physics/component_pose.rs",
+    "crates/engine-runtime/src/native_program/physics/prefabs.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests/activity.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests/component_pose.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests/detached_restore.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests/navigation_regions.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests/navigation_save.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests/navigation_sdk.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests/navigation_sdk_obstacles.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests/partitions.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests/physics_mailbox.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests/physics_sdk_character.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests/physics_sdk_lifecycle.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests/physics_sdk_motion.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests/physics_sdk_prefab.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests/physics_sdk_query.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests/residency.rs",
+    "crates/engine-runtime/src/native_program/physics_source_tests/terrain.rs",
+    "crates/engine-runtime/src/native_program.rs",
+    "crates/engine-runtime/src/commit_identity.rs",
+    "crates/engine-runtime/src/native_execution/control.rs",
+    "crates/engine-runtime/src/native_execution/calls.rs",
+    "crates/engine-runtime/src/native_execution/system_cost.rs",
+    "crates/engine-runtime/src/native_execution/plan.rs",
+    "crates/engine-runtime/src/session",
+    "crates/engine-runtime/src/native_program",
+    "crates/player/src/output/source.rs",
+    "crates/player/src/output/source/cold_tests.rs",
+    "crates/player/src/output/source/grouped_tests.rs",
+    "crates/player/src/ui/projection.rs",
+    "crates/player/src/visual/ui.rs",
+    "crates/player/src/audio/projection.rs",
+    "crates/player/src/audio/projection_v2.rs",
+    "crates/player/src/ui/mod.rs",
+    "crates/player/src/native_commit_delivery.rs",
+    "crates/player/src/visual/borrow_tests.rs",
+    "crates/player/src/visual/capture.rs",
+    "crates/player/src/visual/component_admission_tests.rs",
+    "crates/player/src/visual/conversion.rs",
+    "crates/player/src/visual/detached_history.rs",
+    "crates/player/src/visual/detached_history_tests.rs",
+    "crates/player/src/visual/environment_tests.rs",
+    "crates/player/src/visual/features.rs",
+    "crates/player/src/visual/mod.rs",
+    "crates/player/src/visual/pose.rs",
+    "crates/player/src/visual/pose_tests.rs",
+    "crates/player/src/visual/prepare.rs",
+    "crates/player/src/visual/render_output.rs",
+    "crates/player/src/visual/scene.rs",
+    "crates/player/src/visual/scene_interaction_tests.rs",
+    "crates/player/src/visual/upload_source.rs",
+    "crates/player/src/native_shared_presentation.rs",
+    "crates/player/src/native_animation_projection.rs",
+    "crates/player/src/native_sprites_selected.rs",
+    "crates/player/src/native_delivery_budget.rs",
+    "crates/player/src/native_visual_delivery.rs",
+    "crates/player/src/native_ui_bundle.rs",
+    "crates/player/src/native_ui_bundle_v3.rs",
+    "crates/player/src/native_ui_window.rs",
+    "crates/player/src/native_ui_window_v2.rs",
+    "crates/player/src/native_ui_window_dispatch.rs",
+    "crates/player/src/native_ui_window_v2_tests.rs",
+    "crates/player/src/native_ui_bundle_v3_tests.rs",
+    "crates/player/src/native_render3d.rs",
+    "crates/player/src/native_ui_bundle/state.rs",
+    "crates/player/src/native_camera2d.rs",
+    "crates/player/src/native_render3d_preparation_tests.rs",
+    "crates/player/src/native_player.rs",
+    "crates/player/src/persistence/session/receipts.rs",
+    "crates/player/src/native_player_motion.rs",
+    "crates/player/src/persistence/session/install.rs",
+    "crates/player/src/persistence/session/dispatch.rs",
+    "crates/player/src/persistence/session/save.rs",
+    "crates/player/src/session_source.rs",
+    "crates/player/src/session_source_restore.rs",
+    "crates/player/src/session_source_catalog.rs",
+    "crates/player/src/session_source_index.rs",
+    "crates/player/src/audio/delivery.rs",
+    "crates/player/src/native_ui_delivery_v2.rs",
+    "crates/player/src/execution_error.rs",
+    "crates/player/src/output/mod.rs",
+    "crates/player/src/session_replacement.rs",
+    "crates/player/src/native_host_operations.rs",
+    "crates/player/src/persistence/delivery.rs",
+    "crates/player/src/native_save_profile.rs",
+    "crates/player/src/persistence/restore_profile.rs",
+    "crates/player/src/session_replacement/tests.rs",
+    "crates/player/src/persistence/capture.rs",
+    "crates/player/src/persistence/candidate.rs",
+    "crates/player/src/persistence/jobs.rs",
+    "crates/player/src/output/tests.rs",
+    "crates/player/src/native_schedule.rs",
+    "crates/player/src/native_player_worker.rs",
+    "crates/player/src/native_player_dispatch.rs",
+    "crates/player/src/native_simulation_owner.rs",
+    "crates/player/src/native_presentation_worker.rs",
+    "crates/player/src/native_persistence_window.rs",
+    "crates/player/src/native_player_process.rs",
+    "crates/player/src/animation_socket_resource.rs",
+    "crates/platform/drivers/src/audio/wasapi.rs"
+  ],
+  "resourceMigration": {
+    "contract": "docs/development/contracts/N11-04-CPU-RESOURCE-LIFETIMES.md",
+    "cpuOwner": "crates/player/src/content/owner.rs",
+    "gpuOwner": "crates/player/src/render_resources/gpu.rs",
+    "staging": "Rendering-specific content adapters move with the full Rendering implementation in N11-05.",
+    "changedModuleImports": [
+      "crates/player/src/platform/mesh_resources_tests.rs",
+      "crates/player/src/platform/offscreen_query.rs",
+      "crates/player/src/platform/offscreen_scene.rs",
+      "crates/player/src/platform/offscreen_scene_tests.rs",
+      "crates/player/src/platform/offscreen_selection.rs",
+      "crates/player/src/platform/renderer.rs",
+      "crates/player/src/platform/render_pipeline/auxiliary_culling_tests.rs",
+      "crates/player/src/platform/render_pipeline/depth_geometry_tests.rs",
+      "crates/player/src/platform/render_pipeline/environment.rs",
+      "crates/player/src/platform/render_pipeline/environment_tests.rs",
+      "crates/player/src/platform/render_pipeline/environment_visibility.rs",
+      "crates/player/src/platform/render_pipeline/environment_visibility_tests.rs",
+      "crates/player/src/platform/render_pipeline/light_probes.rs",
+      "crates/player/src/platform/render_pipeline/light_probes_renderer_tests.rs",
+      "crates/player/src/platform/render_pipeline/main_draw.rs",
+      "crates/player/src/platform/render_pipeline/mesh.rs",
+      "crates/player/src/platform/render_pipeline/mod.rs",
+      "crates/player/src/platform/render_pipeline/preparation.rs",
+      "crates/player/src/platform/render_pipeline/scene_interaction_tests.rs",
+      "crates/player/src/platform/render_pipeline/selection.rs",
+      "crates/player/src/platform/render_pipeline/shadow.rs",
+      "crates/player/src/platform/render_pipeline/shadow_depth.rs",
+      "crates/player/src/platform/render_pipeline/spatial_tests.rs",
+      "crates/player/src/platform/render_pipeline/specular.rs"
+    ]
+  },
+  "presentationSources": [
+    "crates/player/src/render_service_owner.rs",
+    "crates/player/src/render_output.rs"
+  ],
+  "testOnlyFixtures": [
+    {
+      "module": "animation_socket_resource",
+      "root": "crates/player/src/app.rs",
+      "source": "crates/player/src/test_support/animation_socket_resource.rs",
+      "retiredSource": "crates/player/src/animation_socket_resource.rs",
+      "sha256": "06e19e97ea0d2423d19cf1ad110ddb25150b6c36398525494b5120d31df827d0"
+    }
+  ]
+}

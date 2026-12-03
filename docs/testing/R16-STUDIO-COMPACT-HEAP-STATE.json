@@ -1,0 +1,10 @@
+{
+  "identity": "r16-studio-compact-heap-state/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/testing/R16-STUDIO-HEAP-STATE.json",
+  "baseline": "artifacts/engine-functional/R16/studio-heap-state-repetition-1/run-Dm3Bme/result.json",
+  "hypothesis": "The measurement-only onRuntimeState subscription materializes full runtime state across contextBridge on each tick. Prior allocation attribution identifies this allocation source, but the older traced compact experiment did not establish RSS improvement. Re-test one variable on the current audio-loop-reuse build with precise unforced counters and no tracing, preserving the negative historical result.",
+  "change": "Only the diagnostic runtime telemetry subscription uses onRuntimePublication and reads p.runtime for the same tick/status/session/generation fields. Product subscribers, UI200/audio32, per-Tick lifecycle text marker, captures, focus verification, scale transitions, original OS boundaries, all six cycles and budgets unchanged. All baseline Studio bundles and current source hashes must match before reuse.",
+  "outcome": "Compare all six cycles and exact static composed pixels at all three DPR. Candidate must complete original assertions; record failures without selecting favorable repetitions. Fewer bytes or a lower RSS in one run is not proof of a product fix or thirty-cycle qualification.",
+  "qualification": "NOT_RUN"
+}

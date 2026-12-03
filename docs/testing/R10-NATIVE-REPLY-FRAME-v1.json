@@ -1,0 +1,21 @@
+{
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "commands": [
+    "node scripts/check-r10-native-reply-frame.ts",
+    "node scripts/check-r10-native-session-host.ts",
+    "node scripts/check-r10-native-advance-summary.ts",
+    "node scripts/check-r10-native-render-bridge.ts",
+    "node scripts/check-r10-native-host-bundle.mjs"
+  ],
+  "expectations": [
+    "Only explicitly opted-in requests retain the original native JSON frame; queued requests retain their individual choice",
+    "Taking a frame consumes it once; disposal clears retained frames; native error replies reject normally",
+    "Fragmented UTF8, Unicode, negative zero and own __proto__ data survive without re-encoding; results remain ordinary immediate data properties",
+    "Summary and ordinary object replies keep their existing values and transport",
+    "Full replies require the expected operation, a successful envelope and at most 256MiB UTF8; malformed, mixed and unexpected frames reject with NATIVE_HOST_PROTOCOL",
+    "A real worker forwarding a malformed frame rejects all pending requests, does not commit its tick, and releases worker and native child",
+    "Full native advance, checkpoint, restore, render and isolated bundled execution retain their existing regression contracts"
+  ],
+  "scope": "Internal worker transport only. Native session wire, public full reply values, game SDK semantics and memory qualification budgets do not change. Throughput diagnostics do not qualify lifecycle memory or P63 frame performance."
+}

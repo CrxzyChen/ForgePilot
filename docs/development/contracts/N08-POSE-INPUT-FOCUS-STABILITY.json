@@ -1,0 +1,10 @@
+{
+  "version": "n08-pose-input-focus-stability/1",
+  "status": "FROZEN_BEFORE_METHOD_CHANGE",
+  "supersedesMethodOnly": "N08-POSE-INPUT-FOCUS-BOUNDARY.json",
+  "failuresPreserved": ["native-pose-input-CgmuAd/pose-input-iligytx8", "native-pose-input-CgmuAd/pose-input-wn62p4k8", "native-pose-input-CgmuAd/pose-input-6lplkvi7"],
+  "reason": "A foreground restoration can be refused and startup can activate the target after an early restoration. Do not force foreground or retry OS focus requests.",
+  "method": "After at least720 committed ticks, record whether the owned target is foreground. Allow either initial state, as in the original posted-input scope. Before every pixel observation require the same target focus state; any transition invalidates the entire window. Never switch focus during qualification. Keep original hold/landmark/sample/latency/lifecycle assertions.",
+  "diagnosticEvidence": "artifacts/engine-product/N08/native-pose-input-CgmuAd/pose-input-yy_t616o/focus-result.json",
+  "scope": "Software posted input to composed geometry only. Physical keyboard and photon qualification remain NOT_RUN. Failed collections are not overwritten, retried internally, or counted as passes."
+}

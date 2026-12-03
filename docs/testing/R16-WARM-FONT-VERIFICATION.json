@@ -1,0 +1,18 @@
+{
+  "identity": "r16-warm-font-verification/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "parent": "docs/architecture/0027-framework-owned-runtime-performance.md",
+  "problemEvidence": "artifacts/engine-functional/R16/studio-retained-owners-cycles-6/run-R2zf6J/result.json",
+  "hypothesis": "Current renderer caches one loaded immutable FontFace, but every new view still calls #payload for the full font. The host reader allocates expected+1 bytes and returns a subarray; IPC/contextBridge and renderer SHA processing still receive the full encoded font on every warm view. Removing repeated large transfers while retaining fresh source validation may reduce native allocation pressure. Existing RSS failure is not proof that these copies caused its growth.",
+  "requiredBehavior": [
+    "Cold font load keeps existing byte/hash/parser checks and original payload ownership/retirement semantics. Reuse only a successfully loaded face for the exact frozen profile in the same renderer document;no system fonts,fallback faces or cross-version aliases.",
+    "Warm acquisition must still validate the requesting active view token,semantic font ID,exact descriptor and current source bytes. A private read-only host verification may stream SHA256 through bounded<=64KiB scratch rather than return another full font payload. Preserve size/EOF checks,per-chunk cancellation and descriptor/hash mismatch failures.",
+    "Return an explicit versioned verification result bound to the current token and descriptor. Renderer acquires its already-validated font lease only after current verification succeeds and the view remains live. Missing,tampered,retired,wrong-profile or malformed replies fail;never fabricated success.",
+    "Keep trusted-frame/project admission,one resource-I/O lane and structured errors. No renderer-supplied file paths,no public GameSDK capability changes,no relaxed original resource tests. Cold IPC acknowledgement/detachment remains intact.",
+    "First prove a failing regression: repeated view load with one resident FontFace still requests another full encoded font. Then require one cold transfer and zero warm full-font transfers,with fresh verification for every warm owner. Actual Electron boundary evidence is required in addition to component counters.",
+    "Preserve original renderer/host/resource/cancellation tests; add warm tamper,missing,size,stale-token,concurrent/canceled acquisition and lease-retirement cases. Validate original visible text/image behavior and real Studio composition after implementation.",
+    "Only after targeted checks pass, run the existing six-cycle Studio lifecycle under the new hypothesis. Keep32MiB/2000ms budgets,actual completed frames,all process observations and failures. No forcedGC,cache flushing,window restart,sample selection or timeout increases. Reduced transfer counts alone do not establish RSS qualification. Full30cycle/repetition requirements remain separate."
+  ],
+  "scope": "Authorized R16 framework resource performance work. Source inspection only so far; warm verification is NOT_IMPLEMENTED and its failure baseline is NOT_RUN. No installation,packaging,publication or display changes.",
+  "qualification": "NOT_RUN"
+}

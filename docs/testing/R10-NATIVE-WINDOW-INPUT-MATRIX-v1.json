@@ -1,0 +1,21 @@
+{
+  "version": "native-window-input-matrix/1",
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "fixture": "Existing neutral 512 objects / 256 active; KeyD maps input:move; initially paused development Player; hold before tick120 for500ms",
+  "repetitions": 3,
+  "cases": {
+    "overload": {
+      "operations": ["Resume and observe hold-started", "Send one actual Windows batch of257 alternating D press/release events", "Observe the257th decision rejected; pause then cancel while hold is in flight", "Release the test-injected D after terminal cancellation; close normally"],
+      "expected": "At cancellation tick119, first256 inputs accepted with exact sequence1..256, queuePeak256, pending256, no submission/application/cancelled input. Only257th input rejected with NATIVE_INPUT_QUEUE_LIMIT. Cleanup release rejected with NATIVE_WORKER_CLOSED separately. Hold cancelled, all successful SendInput events and normal exit recorded."
+    },
+    "focus-step": {
+      "operations": ["Resume and observe hold-started", "D press accepted inside hold; pause inside hold", "Wait uncancelled hold commit at tick120", "One F7 step commits D at tick121", "Focus owned observer sink without releasing D to Player", "Release D only to owned observer sink; return focus to Player", "Second F7 step applies engine focus-release at tick122", "Wait100ms paused; close normally"],
+      "expected": "No authority tick skip: commits1..122, two accepted steps each advance exactly1. Input sequence1 window press applied121; sequence2 focus_release value0 applied122. accepted=submitted=applied2, pending0, rejected/cancelled0, no duplicate physical D release to Player. Final actor[2,0], tick122 remains paused. Foreground changes are acknowledged against Player and owned observer PID."
+    }
+  },
+  "measurementLimits": "These are actual OS input, capacity, focus and manual-step correctness cases. No claim of fixed10/20/30/40ms trace, visible latency, Release performance or full P59-03 qualification. Existing timed-input evidence remains bound to unchanged sources.",
+  "assertions": ["All listed hashes unchanged", "Three different normally exited Player PIDs per case", "Complete nontruncated trace and audit", "No failed SendInput, observer timeout or watchdog termination", "All accepted inputs conserved with actual application ticks"],
+  "commands": ["node scripts/run-r10-window-input-matrix.mjs <prepared-hold-launch.json> overload", "node scripts/run-r10-window-input-matrix.mjs <prepared-hold-launch.json> focus-step", "node scripts/check-r10-window-input-matrix.mjs <run-directory>"]
+}

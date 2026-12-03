@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-capability-references.ts",
+  "expectations": [
+    "Catalog reads actual schema IDs and package script names and accepts the exported Studio command list; records source hashes",
+    "Complete declarations without a trusted reference catalog are rejected",
+    "Unknown schema/command/test references reject complete declarations and remain explicit on partial declarations",
+    "Existing unresolved builtin schema identifiers are reported, not silently remapped or qualified",
+    "Duplicate schema IDs and catalog files outside engine root are rejected"
+  ],
+  "scope": "Source/build reference resolution, not packaged-resource availability, test execution or performance qualification; runtime discovery without a catalog reports NOT_CHECKED"
+}

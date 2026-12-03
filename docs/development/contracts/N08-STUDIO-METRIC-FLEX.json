@@ -1,0 +1,14 @@
+{
+  "identity": "studio-metric-flex/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "task": "N08-01",
+  "baseline": "artifacts/engine-product/N08/metric-flex-before-fp8qkpnx/result.json",
+  "failure": "artifacts/engine-product/N08/studio-startup-memory-matrix-f4zl1l1q/result.json",
+  "allocationEvidence": "artifacts/engine-product/N08/glyph-raster-owner-progress-165d5fq4/result.json",
+  "hypothesis": "The actual renderer retains variable GridSizingTrackCollection/GridItemData/layout fragments while DOM/canvas counts remain stable. Replace only each two-row metric card's internal grid with a column flex layout with equal positive free-space growth. This may avoid repeated grid-track allocation; it is not proof these four cards explain all observed growth.",
+  "selectedCss": ".runtime-summary-grid article{display:flex;flex-direction:column}.runtime-summary-grid article>*{flex:1 1 auto}",
+  "preserve": "Outer responsive auto-fit grid, spacing, padding, fonts, rectangular clipping, paint/layout containment, colors, text and runtime updates unchanged. No new compositor layer, polling throttle, skipped updates, hard-coded metric height or reduced workload.",
+  "fastRejection": "Actual installed Electron and current Studio stylesheet. Compare exact full-window pixels and every card/child rectangle across DPI1/1.5/2, widths900/430/260/120 and placeholder/normal/long values. Keep all failing comparisons. Any failure rejects this selected CSS before product adoption or numeric work.",
+  "laterAcceptance": "Only after neutral parity, verify actual ordinary Workbench three lifetimes/360 frames/audio32/40 assertions/six static pairs plus full-window RGBA and computed geometry. Measure changed layout allocation or work in the actual renderer before integration. Then build ordinary candidate, UI contract and unchanged full numerical matrix. Existing failures, 100ms observations, peak/drift budgets and listening deferral remain.",
+  "qualification": "NOT_RUN"
+}

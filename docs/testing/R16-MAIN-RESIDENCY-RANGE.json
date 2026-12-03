@@ -1,0 +1,21 @@
+{
+  "identity": "r16-main-residency-range/1",
+  "status": "FROZEN_BEFORE_SAMPLING",
+  "sourceGate": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-tWOtjZ/result.json",
+  "question": "Current record-writer build shows mainheapcapacity54.25390625->83.61328125MiB,step nearcycle14. Which allocations and naturally observedGC accompany the first18cycles? Prior six-cycle profiles predate record-writer adoption andcannot establish current attribution.",
+  "method": "Reuse exactcurrentordinarybuild; specialize only isolatedpaths,18-cycle diagnosticbound,main Nodeinspector sampling65536/32withbothcollectedobjectflags,heapspace snapshots aftereach originalclosedRSS boundary,andboundednaturalGC PerformanceObserver. Getcumulativeprofiles aftercycles5/11 andstopafter17; saveactualreferencedscripts afterfinalsampling. Keeporiginalfullmutablecallback,retainedarrays,120distinctframes,32voices,DPRchanges/geometry/retirement assertions andrecordwrites. Reconstruct fullrows afterchildterminal. Exactreversiblespecialization required.",
+  "bounds": {
+    "cycles": 18,
+    "profiles": [
+      5,
+      11,
+      17
+    ],
+    "gcEvents": 8192,
+    "scripts": 512,
+    "sourceBytes": 67108864,
+    "timeoutMs": 480000
+  },
+  "limits": "Instrumentation andprofilewrites perturballocation/timing; GCeventsarenaturallyobservedonly,notallGCproof. Neither18cyclesnorprofileestimatesconstitute30cycleRSSqualification. Do notattributeGPUorretainedleakfromV8allocation. Preserveprevious83.390625MiBFAIL; noforcedGC,heapcaps,trimming,changedbaseline,installation oruserclientrestart.",
+  "qualification": "NOT_RUN"
+}

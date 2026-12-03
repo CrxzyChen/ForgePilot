@@ -1,0 +1,23 @@
+{
+  "identity": "r17-changeset-metadata-admission/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_PRODUCT_EDITS",
+  "authority": "docs/testing/R17-CONSTRUCTION-WORK-ORDER-PROPOSAL.json",
+  "parentContract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "scope": "Independent P88-01 submitted ChangeSet text metadata admission before cloning, task transport, review persistence or source materialization. This supplemental bound does not replace the original input/diff budgets or qualify complete DTO/envelope size, latency or memory.",
+  "limitBytes": 262144,
+  "measurement": "Exact UTF-8 bytes of JSON.stringify([proposal.summary, ...proposal.operations.flatMap(operation => [operation.command, operation.description ?? ''])]). Count submitted strings before trim, including semantic command names, array punctuation, JSON escapes and non-BMP/unpaired-surrogate handling. Count every occurrence; no truncation, silent splitting, serialized aggregate copy or input retention. The aggregate text allowance uses the existing 256 KiB review budget scale; original diffPreviewBytes remains a separate unchanged allowance.",
+  "behavior": "Reject the first over-budget charge with structured CHANGESET_METADATA_BUDGET_EXCEEDED, field address and maxMetadataBytes=262144. Non-string explicit description is CHANGESET_ARGUMENT_INVALID. Admit inclusive exact byte boundaries. Existing trimming, omitted/empty description fallback, operation order, input and proposal hash semantics remain unchanged for admitted proposals.",
+  "entryPoints": [
+    "StudioChangeSetService.prepareProposal via shared assertChangeSetProposalBudget",
+    "StudioCommandRegistry.prepareChangeSetProposal before structuredClone",
+    "startChangeSetPreview before shared task admission",
+    "parseChangeSetPreview at shared service ingress",
+    "StudioChangeSetService.propose/proposeRollback through the existing preparation path"
+  ],
+  "baseline": "Own frozen source/5 neutral SDK2 2D fixture copies. Preserve three original case identities and rejection assertions: oversized summary, oversized single description, and aggregate sixteen individually smaller descriptions. Execute actual direct service and shared registry preparation before product edits; retain returned metadata byte counts, rejected/accepted outcomes and immutable source/binary bindings.",
+  "verification": "Use actual service/shared proposals for inclusive 262144-byte and one-byte-over ASCII/non-BMP/escaped/unpaired-surrogate boundaries, malformed description, trimming/fallback equality against the actual frozen before implementation, zero source/rejected review writes, and later ordinary persistence with approval still required. Exercise actual native MCP rejection and recovery. Repeat relevant original operation/input/file admission, exact diff boundary and transaction authority/recovery assertions without modifying identities or budgets.",
+  "legacyRecovery": "The new submitted metadata cap applies to new ordinary and inverse proposal labels; it does not reject an existing applied transaction for its stored historical label size. Verify a new bounded-label inverse of an actually applied old oversized-label proposal restores exact owned bytes through existing review/approval/apply. This is source-byte recovery, not solver/external-I/O rollback or old metadata qualification.",
+  "limits": "Caller/transport may already own the submitted string. This cap bounds subsequent admission/cloning/review text; it does not prove a network input allocation bound, complete command/MCP envelope bound, returned build/test/replay error bound or control/child RSS qualification.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

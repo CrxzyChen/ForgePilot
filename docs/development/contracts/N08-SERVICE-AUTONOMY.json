@@ -1,0 +1,50 @@
+{
+  "identity": "n08-service-autonomy/1",
+  "date": "2026-10-23",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": {
+    "snapshot": "artifacts/engine-product/N08/service-autonomy-e6jj8y0s/baseline.json",
+    "evidence": "artifacts/engine-product/N08/host-services-verification-be1yu7zp/direct-visual-complete-acceptance.json",
+    "sha256": "be2e5a0e7f27d7f86dd85c9189ae346b418ac5a08f401af83a3a439135f181eb"
+  },
+  "stages": [
+    {
+      "id": "audio-direct",
+      "status": "NOT_IMPLEMENTED",
+      "scope": "Simulation publishes bounded ordered audio deliveries to the existing audio service owner; window sends lifecycle controls, never polls/transfers ordinary Tick audio or advances its clock."
+    },
+    {
+      "id": "display-projection",
+      "status": "NOT_IMPLEMENTED",
+      "scope": "PresentationPreparer owns derived object/light/camera/visual-LOD caches; simulation captures owned versioned deltas, not live ECS references. Ordered delta application precedes complete-state coalescing."
+    },
+    {
+      "id": "load-preparation",
+      "status": "NOT_IMPLEMENTED",
+      "scope": "Background reads/decoding and detached preparation for load/scene replacement; simulation retains world construction/installation and ordered replacement admission where live VM/world ownership is required."
+    }
+  ],
+  "invariants": [
+    "No new per-Tick process boundary, global coordinator, whole-world copying, or simulator wait for render/audio completion.",
+    "Semantic IDs, selected SDK, VM isolation, authoritative Tick order, component validation and existing failure quarantine remain.",
+    "Audio admission validates contiguous identity and preserves existing reliable delivery receipts; no event is silently coalesced or dropped. Clock advancement follows audio-consumed Tick, never a newer window Tick.",
+    "Existing audio device owner executes audio admission outside the window and simulation callbacks. Keep bounded slots/bytes, explicit overflow/failure, device timeout and real retirement.",
+    "Pause, overload, resume, restore, projection refresh, close and cancellation have explicit fences. No late result may reactivate a retired world/device.",
+    "World replacement uses a reliable audio reset and lifecycle release; initial/reset resources are versioned and validated, never a fallback to legacy SDK.",
+    "Visual projection consumes independent versioned delta inputs including deletions and resource changes. Delta loss is an error, complete display states may coalesce.",
+    "Save format, capture/receipt Tick, same-slot order, world restore and external-I/O failure semantics remain explicit; no claim of solver or I/O rollback from component rollback.",
+    "Freeze each stage implementation detail before its edits; verify ordinary Player and Studio, input, lifecycle, audio output and frame cadence. Prior success is baseline only."
+  ],
+  "verification": {
+    "audio": "NOT_RUN",
+    "projection": "NOT_RUN",
+    "load": "NOT_RUN",
+    "ordinaryPlayerStudio": "NOT_RUN",
+    "inputAndLifecycle": "NOT_RUN",
+    "stable60Hz": "NOT_QUALIFIED",
+    "fullMatrixAndSixtyMinutes": "NOT_RUN",
+    "physicalInputToPhoton": "NOT_RUN",
+    "listening": "OWNER_DEFERRED"
+  },
+  "preservedFailures": "Prior frozen failures and ignores remain; baseline present-gap P95 18.808/18.364ms does not qualify stable60Hz. Legacy hostAdmissionMs zero is not zero UI/context CPU."
+}

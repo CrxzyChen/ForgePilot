@@ -1,0 +1,33 @@
+{
+  "identity": "n08-runtime-owner-release-credit/1",
+  "status": "FROZEN_BEFORE_FIX",
+  "createdAt": "2026-10-20T18:04:29.951987+00:00",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-owner-host.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\runtime-owner-release-before-49khw29o\\studio\\workspace\\runtime-owner-host.ts",
+      "sha256": "12ae10e4849e6aa141f2b3060d9ed6df876b7b19b371e3b7510aa9e62e3cb282"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-owner-protocol.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\runtime-owner-release-before-49khw29o\\studio\\workspace\\runtime-owner-protocol.ts",
+      "sha256": "30f5173f138b359f5e00b36ce69d87d911a3396912f42f3140c8bc3f25a40136"
+    },
+    {
+      "source": "D:\\game-creator\\scripts\\engine-product\\check-runtime-owner-worker.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\runtime-owner-release-before-49khw29o\\scripts\\engine-product\\check-runtime-owner-worker.mjs",
+      "sha256": "08924261bc8c88098d606fe30c68e67115c9dac42a056bccad3bc9788831de19"
+    }
+  ],
+  "evidence": {
+    "D:\\game-creator\\artifacts\\engine-functional\\N08\\runtime-owner-lifecycle\\run-CPp3jH\\result.json": "0ce2ea5864c2ce29df5eaa8ed70725fe7af2409be30b7337fa58d767a3ceafae"
+  },
+  "failure": "16 concurrent read commands reject physical release before native release barrier; original 7 lifecycle cases pass.",
+  "change": "Keep 16 ordinary in-flight commands. Reserve 256 physical release messages and one retirement command. Never merge/reorder releases or assign target Tick in main; full input validation and admission remain in Worker. Exhausted release reserve fails session closed and retires native owner; no silently running held input. Reserved credit is transport only, never input acceptance.",
+  "validation": [
+    "Full command mailbox admits physical release",
+    "Full native input queue retains deferred release and exact input audit",
+    "Release reserve exhaustion fails closed and native retires",
+    "Existing lifecycle and ordinary window/input checks"
+  ]
+}

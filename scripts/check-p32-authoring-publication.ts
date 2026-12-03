@@ -16,7 +16,7 @@ const evidence = mkdtempSync(
   join(tmpdir(), 'aigame-p32-authoring-publication-'),
 );
 const projectRoot = join(evidence, 'project');
-cpSync(resolve('examples/tank-arena'), projectRoot, {
+cpSync(resolve('fixtures/authoring/tank-arena'), projectRoot, {
   recursive: true,
   filter: (path) =>
     !['.git', '.aigame', 'out', 'dist'].includes(basename(path)),
@@ -73,7 +73,7 @@ const denied = mock.method(
   fs,
   'renameSync',
   (...args: Parameters<typeof fs.renameSync>) => {
-    if (!injected && resolve(String(args[1])) === resolve(target)) {
+    if (resolve(String(args[1])) === resolve(target)) {
       injected = true;
       throw Object.assign(new Error('Injected authoring replacement denied'), {
         code: 'EPERM',

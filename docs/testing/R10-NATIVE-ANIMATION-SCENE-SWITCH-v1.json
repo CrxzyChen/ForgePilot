@@ -1,0 +1,14 @@
+{
+  "version": "r10-native-animation-scene-switch/1",
+  "fixture": "Admitted camera-only entry and animated secondary scene; two actors with 1/4/8 materials",
+  "assertions": [
+    "Full native package preparation admits both authored scene definitions",
+    "Ordinary Studio start, guarded switch, restart and return switch publish the correct world",
+    "Secondary snapshots at ticks 0,3,4,20 equal existing deterministic animation fixture payloads",
+    "Actual model and animation worker preparation consumes every unique resource from the switched snapshot",
+    "Unknown scene fails without replacing the current session or payload",
+    "Previous-generation switch requests reject"
+  ],
+  "scope": "NativeStudioRuntime commands, real native worker and resource preview workers; excludes Electron shell, GPU lifecycle, physical input and performance qualification",
+  "qualification": "NOT_RUN"
+}

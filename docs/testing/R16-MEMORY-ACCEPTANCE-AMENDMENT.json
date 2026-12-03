@@ -1,0 +1,59 @@
+{
+  "identity": "r16-memory-acceptance-amendment/1",
+  "date": "2026-10-09",
+  "status": "OWNER_AUTHORIZED_METHOD_FROZEN_QUALIFICATION_NOT_RUN",
+  "ownerAuthorization": "Owner replied 同意 to separating resource retirement, fixed-warmup same-DPI growth and total memory budgets, with 32 MiB becoming an investigation alert.",
+  "precedence": {
+    "parents": ["docs/design/R16-MEASUREMENT-CONTRACT.json", "docs/testing/R16-UI-AUDIO-CYCLE-MEASUREMENT.json"],
+    "supersedes": "Only the first-closed-cycle 32 MiB aggregate process-tree RSS hard rejection and lifecycle warmup/trend interpretation for future runs under this identity.",
+    "preserves": "Original frozen files, receipt status, raw failures, source identities, 16 MiB steady-window growth budget, peak budgets, close deadline, per-cycle work and resource assertions, three repetitions and all unrelated R16 gates. Prior receipts never become new-method acceptance."
+  },
+  "sampling": {
+    "warmupCycles": 9,
+    "measuredCycles": 30,
+    "repetitions": 3,
+    "warmupRationale": "Three complete rotations of all three DPI states, fixed before new sampling. This is a reproducible warmup policy, not a claim that all allocators have converged by cycle nine.",
+    "dpis": [1, 1.5, 2],
+    "transitionFrame": 60,
+    "completedDistinctFramesPerCycle": 120,
+    "minimumCommittedTicksPerCycle": 120,
+    "voices": 32,
+    "sameParent": "PID plus creation identity remains identical through all 39 cycles; no restart, forced GC, cache flush, adaptive warmup or favorable delayed reading.",
+    "comparison": "Group by the final liveTransitionDpi. Compare ten measured samples per DPI; preserve all nine warmup and all thirty measured records. Static pixel pairs remain in the first three cycles.",
+    "availability": "Preserve original maximum three OS availability attempts, 20 ms spacing and first valid result, independent of memory values.",
+    "legacy": "Analyze all original cycles as historical diagnostics; never discard nine old samples and call the remaining twenty-one a thirty-cycle qualification."
+  },
+  "metrics": {
+    "rssBytes": "Sum of owned-process working sets, including shared pages counted per process. Not unique physical RAM or leaked bytes.",
+    "privateBytes": "Sum of PROCESS_MEMORY_COUNTERS_EX.PrivateUsage (private committed bytes), not private resident working set.",
+    "processIdentity": "Keep each PID plus birth independently; report missing/replaced process cohorts rather than splice different owners together.",
+    "heap": "Report main heapUsed and heapTotal separately. Renderer performance.memory is approximate. Capacity, live usage and cumulative allocations are not interchangeable.",
+    "trend": "For each DPI and metric, report all samples, Theil-Sen median pairwise slope per reopen cycle, first-three/last-three medians and their difference. Individual process trends accompany aggregate trends; no aggregate cancellation establishes retirement.",
+    "interpretation": "Positive slopes require investigation; noisy or zero slopes do not prove absence of leaks. No uncalibrated slope threshold can produce PASS."
+  },
+  "verdicts": {
+    "retirement": "Hard failure for observed live audio cursors/contexts, pinned session fonts, nonzero observer canvas, stale native session children, host clock or close deadline violations. Preserve original UI null/stale-token assertions in the real probe. Counters not observed by this probe remain unmeasured.",
+    "rssAlertMiB": 32,
+    "rssAlert": "Report both original first-close-relative growth and final-DPI-matched warmup growth; exceeding 32 MiB is ALERT, not a standalone FAIL or proof of leakage.",
+    "closeMaxMs": 2000,
+    "runtimePeakRssMiB": 512,
+    "playerPeakRssMiB": 1024,
+    "studioViewportPeakRssMiB": 1536,
+    "peakCoverage": "Before/after-close samples are lower bounds on run peak. Any sampled breach fails. Below-budget boundary samples alone cannot pass whole-run peak qualification; independently sampled per-process lifetime peaks must not be summed as a simultaneous tree peak.",
+    "trendCalibration": "NOT_RUN",
+    "qualification": "NOT_RUN until reference-machine calibration, complete peak/resource coverage, all three repetitions and other applicable original acceptance cases pass. Collection PASS is not memory qualification."
+  },
+  "calibration": {
+    "status": "NOT_RUN",
+    "requiredIdentity": ["source and binary hashes", "Electron/V8 version", "OS", "CPU", "GPU and driver", "power mode", "viewport and DPI", "fixture and workload", "observer method"],
+    "protocol": "Use independent control parents on the target hardware with fixed identical geometry, capture workload and phase lengths. Keep idle-shell controls and active-workload baselines distinct; idle noise alone cannot bound legitimate active allocation. Retain every scheduled repetition and failed observation. Freeze numerical tolerance and its engineering rationale in a new calibration receipt before separate qualification runs; never tune it against the qualification result.",
+    "pending": "No replacement numerical growth allowance is invented in this amendment. A run can report resource PASS and RSS ALERT while trend remains REVIEW_REQUIRED."
+  },
+  "implementation": {
+    "collector": "scripts/engine/run-r16-memory-lifecycle.py",
+    "evaluator": "scripts/engine/evaluate-r16-memory-lifecycle.py",
+    "regressions": "scripts/engine/check-r16-memory-amendment.py",
+    "originalCollector": "scripts/engine/check-r16-ui-audio-workbench-lifecycle.ts",
+    "scope": "New Workbench collection specializes the original runner with an exact patch manifest. Original source and original case assertions remain available unchanged. Runtime and Player adoption require their own versioned collectors; this implementation does not claim them."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "identity": "n08-pending-input-scope-diagnostic/1",
+  "status": "FROZEN_BEFORE_RUN",
+  "createdAt": "2026-10-20T01:16:16.087512+00:00",
+  "purpose": "Identity reset invalidates previousTick/composed baseline in probe; no requirement to preserve old session identity. Record firstGLfailure by checking exactcalls, never ignore GLerrors. Not performance run.",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-pending-input-scope-paired.mjs",
+      "sha256": "c4e4262cae0d6c8a328c295b279e5bc3dd74c4b26e7d0fbd7b9f4829195780ee"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-pending-input-scope-diagnostic.mjs",
+      "sha256": "7edab7864e5246117d933318b8587a4f91520953d896b81e1f483c956a030154"
+    }
+  ]
+}

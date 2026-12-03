@@ -1,0 +1,20 @@
+{
+  "identity": "r15-linear-frame-delivery/1",
+  "parent": "docs/design/R15-RENDER-ANIMATION-CONTRACT.json",
+  "frozen": true,
+  "remainingDecisions": [],
+  "selection": "Ordinary selected render1 Studio opaque/mask, mixed and imported blend use one owned linear composition frame; no source, SDK or public DTO change",
+  "policy": "All 3D draws write linear color into the existing sRGB multisample attachment, resolve and present with one display encode. Coverage resolves in linear space as in independent Player. Resource shaders and VAOs remain module-owned; failure and mode-switch restore state, and final unmount releases shaders as well as programs/buffers/textures/framebuffers/renderbuffers/VAOs.",
+  "failureBaseline": "artifacts/engine-functional/R15/visibility-delivery/run-DYVHut/result.json",
+  "observedFailure": "All fourteen before-cull Scene pixels matched exactly and final camera cull counts matched between hosts, but Game Tick2 foreground RMSE24.366496056815386 exceeded8: native edge coverage was95/131 while Studio gamma-space coverage was45/89. This is pre-existing color resolve behavior, not incorrect culling. Preserve the original visibility runner and its immutable failure; after this intentional color correction use a separate linear-frame runner, not a modified before-image oracle.",
+  "shaderBaseline": "artifacts/engine-functional/R15/shader-ownership-before/run-3MRqTW/result.json",
+  "thresholds": { "rmse": 8, "foregroundRmse": 8, "differenceOver32Fraction": 0.02, "silhouetteIou": 0.98 },
+  "scenario": [
+    "Fresh512 ordinary source, SDK/save/new-process/independent Player and actual Game viewport all seven camera states; original Player pixels remain exact",
+    "Tight34/512 and wide512/512 main cull counts, perspective and revisit; separate shadow retention",
+    "Strict two-host linear pixel thresholds, no masked edge pixels or reduced workload",
+    "Static GPU allocations/uploads0 and all tracked resource kinds including shaders released0"
+  ],
+  "qualification": "NOT_RUN",
+  "ownerAccepted": false
+}

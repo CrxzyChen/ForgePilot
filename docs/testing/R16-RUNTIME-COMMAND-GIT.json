@@ -1,0 +1,9 @@
+{
+  "identity": "r16-runtime-command-git/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "hypothesis": "The desktop workspace command handler refreshes Git after every runtime-only command although executeAsync already returns a current snapshot. Runtime start/pause/step/resume/stop need current runtime state, but do not invalidate authoring Git annotations. Removing only these redundant refreshes can avoid unrelated Git subprocess work without suppressing explicit or authoring refreshes.",
+  "scope": "Actual ordinary Workbench workspace.execute IPC in an isolated fresh build and neutral owned fixture. Record every Git execFile call with arguments, phase, process ID, completion and stack. No RSS qualification, helper exclusion, delayed sample or startup-baseline change.",
+  "cases": ["ordinary-runtime-command-results-and-zero-authoring-Git-refresh", "explicit-snapshot-still-refreshes-Git", "authoring-command-still-refreshes-Git-and-returns-created-file"],
+  "invariants": "Keep existing public return shape, command execution, runtime snapshot and project-switch rejection. Only explicit runtime control commands with changed=false may reuse the returned snapshot's last Git annotations. All other commands and explicit snapshots retain fresh queries. File watcher and SCM behavior remain intact. Actual Git subtree/rename/settings/cancellation regression required.",
+  "limits": "A focused IPC call count does not prove that every captured helper came from this handler, nor that whole-parent RSS meets32MiB. Preserve original full-process-tree budget and all failing runs."
+}

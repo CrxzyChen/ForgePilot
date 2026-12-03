@@ -1,0 +1,9 @@
+{
+  "identity": "n08-scalar-charge-renderer-cpu/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "baseline": "artifacts/engine-product/N08/transferred-scalar-charge-progress-kt9aeeev/result.json",
+  "finding": "Current mixed ordinary windows retain one overload failure and two4200-draw successes. Successful native commit windows are near60Hz while draw-start cadenceP95 is about49.9ms; callbackCPU P95 alone is not a full-frame measure.",
+  "method": "Reuse the existing bounded15second renderer V8 profiler with1000us interval,40000sample/32MiB cap, explicitly bound current ordinary collector and prepared app. Read actual active WebGL2 vendor/renderer/version/debug-renderer identity while paused before resume. Preserve original workload, full admission,60Hz/100ms,geometry, audio, complete ledger and normal project/window retirement. No concurrent heavy jobs.",
+  "analysis": "Validate every timeDelta before weighted attribution; any negative or invalid value rejects weighted timing. Keep raw evidence and failure. Source-map counts may be considered separately with their limited meaning; never sanitize deltas into fakeCPU time. Program/idle/native/GC samples do not uniquely identify cause.",
+  "scope": "Diagnostic only, not exact CPU time, GPU completion, OS/compositor presentation, input latency or performance acceptance. No installation/publication, forcedGC, driver/device changes, private workload fast path, automatic resume or replacement of user client."
+}

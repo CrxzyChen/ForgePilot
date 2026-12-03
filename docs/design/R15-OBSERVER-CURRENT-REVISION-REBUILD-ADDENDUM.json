@@ -1,0 +1,8 @@
+{
+  "identity": "r15-observer-current-revision-rebuild/1",
+  "parent": "P83-02",
+  "frozen": true,
+  "trigger": "The explicit native-debug-controls pose restoration changes Player main.rs. Earlier v1 artifact observers are bound to the previous main source and cannot qualify the current revision.",
+  "rebuild": "Generate v2 copies using the unchanged original source-diff preparers, rebuild the separate diagnostic executables and rerun the original shadow and surviving-process case identities with unchanged assertions. Preserve v1 source receipts and outputs in place. Only the checker-selected generated source directory changes from v1 to v2.",
+  "scope": "Test observer rebuild and current provenance only; no production rendering, SDK, workload, budget or acceptance changes. Earlier binary hashes remain historical rather than being relabeled current. Actual default Player measurements and independent full-color comparisons are refreshed separately."
+}

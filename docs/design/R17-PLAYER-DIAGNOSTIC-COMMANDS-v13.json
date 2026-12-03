@@ -1,0 +1,20 @@
+{
+  "identity":"r17-player-diagnostic-commands/13",
+  "status":"FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases":["P88-02-C1","P88-02-C3","P88-02-C4"],
+  "nativeContract":"docs/design/R17-CONTROLLER-MATERIAL-UPLOAD-v2.json",
+  "selection":"Explicit native-player-diagnostic-session/13 selects native-player-control/12 and native-player-controller-upload-events/2. Existing sessions1..12 and formats remain unchanged. Same controller-uploads command, inherited reads, source verification and witnessed close. No automatic upgrade, polling, retry or history.",
+  "admission":"Preserve all seven original CPU categories; add controller-material-settings buffer-initialize exactly16 bytes and controller-material-texture texture-write with positive safe width/height, mip0..31, srgb/linear and exact width*height*4 CPU bytes. Material records have null instance and exactly one semantic model/skin/animation dependency or explicit unavailable. Texture metadata is permitted only for texture events; private part/image/channel/material indices are rejected. Exclusion lists are version-specific. Validate original nested identities, counters, partial attribution and scalar errors identically; native metadata remains a claim, not current-file or causality authentication.",
+  "bounds":{"events":256,"dataBytes":524288,"nativeFrameBytes":540672,"hostCommandBytes":1048576,"completeMcpWireBytes":3153920,"pendingNativeRequests":1,"identityAndResourceUtf8Bytes":4096,"errorScalars":1024},
+  "sampling":"Two ordinary compiled SDK9 controller scene-byte variants, each through human registry, source MCP and private application MCP;512 explicit reads per journey25ms apart. Require actual cold material settings and hot palette/weights; retain empty reads. Scalar-material ordinary fixture does not prove textured-controller window coverage; separately admit actual textured GPU records. Observer wire bound528*3153920 covers fixed reads and lifecycle commands, not performance qualification.",
+  "acceptance":[
+    "Freeze actual human/source MCP session13 rejection for both variants before implementation, binding source dependencies and native binary.",
+    "Admit actual native events2 records; reject malformed texture/category/byte/instance/resource/exclusion/version controls and retain all original v1 assertions. Exact data/frame/host/MCP limits and one-byte-over remain unchanged.",
+    "Client fragmentation, owner/request/status/version correlation, busy/timeout/detach and no retry; current session12 still returns events1 and rejects events2 payloads.",
+    "Six real compiled journeys, semantic dependencies and file hashes, fresh/stale/closed owners, source verification while running/closed, old-version restart, inherited reads, normal witnessed teardown and source immutability.",
+    "Source/private tools/list advertises explicit session13. Types/lint and actual dependency guard pass. Private build only, no installation or active client replacement; GUI v2 delivery remains pending."
+  ],
+  "dimensions":{"functionalSafety":"NOT_RUN","workloadCapacity":"BOUNDS_FROZEN_NOT_QUALIFIED","performanceQualification":"NOT_RUN","diagnostics":"FAILURE_BASELINE_PENDING"},
+  "remaining":["Workbench events2 selection and presentation","internal/UI and other uploads","observer overhead and complete R16/R17/R18 qualification"],
+  "qualification":"NOT_RUN","formalAdmission":false
+}

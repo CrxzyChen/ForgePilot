@@ -1,0 +1,10 @@
+{
+  "identity": "r16-audio-distinct-capacity/1",
+  "formalCase": "P85-02-C2",
+  "qualification": "NOT_RUN",
+  "reason": "The original129voice/33bus rejection vectors repeat IDs. Preserve them and add independent unique-ID boundary cases so duplicate rejection cannot stand in for capacity enforcement.",
+  "source": "docs/design/R16-TARGET-SOURCE-SEMANTICS.json",
+  "cases": ["128-distinct-voices-admit-129-distinct-reject", "32-distinct-buses-admit-33-distinct-reject"],
+  "required": "Construct distinct semantic IDs and matching enabled component keys. Admitted prefix must compile with actual WAV bytes and the original state grammar. Add one well-formed unused-overflow bus or voice and require rejection before resource reads. Remove only that extra source binding and component and require exact original compiled output. Preserve input bytes in all branches.",
+  "limits": "Compiler admission only; no claim of128 simultaneous physical outputs,independent runtime capacity coverage or complete formal acceptance. No product change or new device operation."
+}

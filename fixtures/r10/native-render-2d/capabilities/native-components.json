@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "2.0.0-alpha.1",
+  "components": [
+    {
+      "type": "core:transform2d",
+      "label": "Transform 2D",
+      "fields": [
+        { "name": "position", "type": "vec2", "default": { "x": 0, "y": 0 } },
+        { "name": "rotation", "type": "number", "default": 0 },
+        { "name": "scale", "type": "vec2", "default": { "x": 1, "y": 1 } }
+      ]
+    },
+    {
+      "type": "render:shape2d",
+      "label": "Shape 2D",
+      "fields": [
+        { "name": "size", "type": "vec2", "default": { "x": 1, "y": 1 } },
+        { "name": "color", "type": "color", "default": "#ffffff" },
+        { "name": "layer", "type": "number", "default": 0 }
+      ]
+    },
+    {
+      "type": "render:camera2d",
+      "label": "Camera 2D",
+      "fields": [
+        { "name": "zoom", "type": "number", "default": 1 },
+        { "name": "primary", "type": "boolean", "default": true },
+        { "name": "clearColor", "type": "color", "default": "#101820" }
+      ]
+    }
+  ]
+}

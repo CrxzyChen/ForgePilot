@@ -1,0 +1,17 @@
+{
+  "identity": "n08-publication-input-relative-clock/1",
+  "status": "FROZEN_BEFORE_CORRECTED_ANALYSIS",
+  "createdAt": "2026-10-20T00:55:17.501814+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\analyze-publication-input-phases.py",
+      "sha256": "56ab38edb749c499b4a5d232538344b2e1d70b95ff22ec1c19c31ea1544c1423"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\analyze-publication-input-phases-relative.py",
+      "sha256": "5a78512c3ce9ede0537e29c38839f07d5d3e3c05e01c1455fc3cf0fbf418db71"
+    }
+  ],
+  "failure": "Original globalclock addition lost submicrosecond precision in summeddisjoint intervals. Preserve failure and strict1e-7ms conservation tolerance. Translate all browser/native intervals and renderer offset to trace-start origin before arithmetic; do not relax timing/coverage checks.",
+  "qualification": "NOT_RUN"
+}

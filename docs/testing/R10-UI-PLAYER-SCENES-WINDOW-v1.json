@@ -1,0 +1,7 @@
+{
+  "version":"r10-ui-player-scenes-window/1",
+  "scope":"Ordinary exported multi-scene package; actual Winit/wgpu surface and posted input. Controller and worker tests separately cover bindings, held input reset, UI removal and save restoration.",
+  "runner":"python -X utf8 scripts/check-r10-ui-player-window.py --scenes",
+  "assertions":["UI input requests scene replacement", "final active scene fixture:second", "target UI starts with zero inherited interaction counts", "120 presented frames and captured target UI", "no rejected input"],
+  "qualification":"NOT_RUN"
+}

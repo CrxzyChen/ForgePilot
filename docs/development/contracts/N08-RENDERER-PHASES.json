@@ -1,0 +1,9 @@
+{
+  "identity": "n08-renderer-phases/1",
+  "baseline": "artifacts/engine-product/N08/palette-storage-progress-rpgox8nz/result.json",
+  "method": "Current ordinary mixed Studio window with existing600tick warmup, drained pause and toolbar/menu resume,15second fence/GPU timeline. Enable the existing WebGlCpuPhaseObserver before warmup so overloads during warmup retain diagnostic rows. Its128row ring is a terminal sample, not the whole window. Read after warmup scalar observation and final pause; no running full-state query. No production code modification.",
+  "failureBaseline": "First capture run-uJjdo3 paused at Tick43 with100205386ns scheduling debt before CPU observer activation. Retain original failure; move observer activation earlier for diagnosis, not a performance retry or altered protection threshold.",
+  "bounds": "At most128completed renderer transactions. Finite nonnegative durations and counters, nondecreasing transaction ticks: a paused or changed-publication same-Tick transaction is valid, as in the existing renderer contract. Initial prose incorrectly required strict increase although capture validation already allowed equality; retain both earlier source versions. Sum phase durations must match elapsedMs within0.001ms. Subcosts overlap phases and must never be added to them. Async pause/resume excludes suspension; this is CPU submission/validation time, not GPU or full presentation.",
+  "failure": "Original ordinary-entry audio, resource geometry, ledger, no-overload and process-retirement assertions remain. Missing rows or invalid durations reject capture. Preserve actual errors. Full-frame qualification remains NOT_RUN.",
+  "next": "Use measured phase ownership to choose an implementation; never turn phase diagnostics alone into a completed performance task."
+}

@@ -1,0 +1,16 @@
+{
+  "identity": "n08-status-text-containment-trial/1",
+  "status": "FROZEN_BEFORE_TRIAL",
+  "sources": {
+    "D:\\game-creator\\studio\\electron\\renderer\\Workbench.tsx": "51799a9f35c6fa922c79dc33a23d17201b79922517a380f81a2bdad08625311a",
+    "D:\\game-creator\\studio\\electron\\renderer\\styles.css": "115c9a611d90fc703b7c8aa665c751224bb0d9ef9534b5bbceb641cde26f2886"
+  },
+  "basis": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-0rStZ0\\capture-fseC1A\\browser-layout-owners-analysis.json",
+  "candidate": "Only footer runtime status text: explicit character width using existing monospace ch, line-height height, size/layout/paint containment; same text and update frequency. No layer promotion or presenter changes.",
+  "gates": [
+    "Exact footer pixel and geometry equivalence across statuses, tick digit lengths, 100/125/150 percent scale before production edits",
+    "If equivalence passes: demonstrate reduced layout work then ordinary120input control/candidate/repeat under original100ms budget; reject regressions",
+    "Keep production unchanged if visual equivalence fails"
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,20 @@
+{
+  "identity": "r15-animation-numeric-pose-copy/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-01",
+  "frozen": true,
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "diagnosticBefore": "artifacts/engine-functional/R15/studio-idle-phase-diagnostic/run-VpLXel/result.json",
+  "ordinaryBefore": "artifacts/engine-functional/R15/studio-frame-after/run-ziCJnW/result.json",
+  "observed": "Actual idle full512/32x4 bounded diagnostic palette preparation P954.5ms. Original sampler individually structuredClone-copies each parsed node/bone numeric pose on each time miss. This is a cost candidate; improvement must be measured, not assumed.",
+  "selection": "Pure TS animation sampler on already parsed fixed AnimationPose schema. Translation3, rotation4 and scale3 numeric arrays; no arbitrary objects or guest values. Rust sampling, selected SDK/content versions and public operations unchanged.",
+  "values": "Replace only generic structuredClone of fixed rest poses with detached explicit copies of all three vectors. Preserve semantic ID/kind, channel interpolation/normalization, time/loop/clamp/errors, signed zero and every numeric value. Existing sample APIs and copyAnimationSample detached result behavior remain; no shared writable arrays, cache, static clip specialization or skipped sampling.",
+  "ownership": "Each sample owns original-size detached numeric arrays; source remains untouched. No retained memory or new version key. Parsed schema is authority; no support claim for arbitrary unparsed extra properties/prototypes/functions.",
+  "validation": [
+    "Frozen original executable sampler bundle compared exactly with current full16-bone source, every clip, independently anchored/looped/clamped states and fractional samples",
+    "STEP/LINEAR/CUBICSPLINE rotation/vector values, signed zero, detached channels, source isolation and original invalid time/unknown clip/singular rotation errors remain",
+    "Original meaningful animation sampling assertions execute unchanged; current default two-host pixels, independent1/2/4 playback and uninstrumented120warm600x3 retain all budgets and failures"
+  ],
+  "acceptance": "Partial core preparation optimization; parent functionality/completejourney/GPU/RSS/input remain unaccepted"
+}

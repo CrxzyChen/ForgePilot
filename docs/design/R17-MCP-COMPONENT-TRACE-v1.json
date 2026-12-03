@@ -1,0 +1,10 @@
+{
+  "identity": "r17-mcp-component-trace/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "originalCases": ["P89-01-C1", "P89-01-C4"],
+  "baseline": "P89-01-host-integration/run-5BHIkA: SDK and Studio return selected components, ordinary independent MCP returns an empty component list for all3presets. Local runtime.read_trace drops components; bridge forwarding exists but tools/list does not advertise the field.",
+  "contract": "Expose optional components on runtime.read_trace using existing native observation limits:0..256 exact object/component semantic-ID pairs, ASCII native-ID grammar and at most256characters perID, no extra fields. Validate before either local or connected-Studio dispatch. Forward only components to the native runtime command; keep section/pagination/expectedTraceId solely in the existing bounded report projection. Absent/empty selection retains status-only behavior. Read committed current values without ticking or writes. Existing1MiB trace and complete-wire admission remain unchanged; over-budget query or value fails structurally, never returns fabricated empty success.",
+  "nonGoals": ["No new world handles, SDK checkpoint semantics or full solver restoration", "No widening of trace response limits", "No GUI/GPU/device or full integration qualification"],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

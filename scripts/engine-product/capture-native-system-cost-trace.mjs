@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const contract=resolve('docs/development/contracts/N08-NATIVE-SYSTEM-COST-TRACE.json');
+for(const row of JSON.parse(readFileSync(contract,'utf8')).sources)assert.equal(hashFile(row.path),row.sha256,row.path);
+const source=resolve('scripts/engine-product/capture-native-roundtrip-trace.mjs');let code=readFileSync(source,'utf8');
+const a="state.initial = await command('runtime.start', { ticks: 1, continuous: false,seed:p.profile.seed,recordInputs:false });";
+const b=a.replace('recordInputs:false','recordInputs:false,costObservation:"native-cost-observation/1"');
+const anchor='const out=mkdtempSync';assert.equal(code.split(anchor).length,2);
+code=code.replace(anchor,'replace('+JSON.stringify(a)+','+JSON.stringify(b)+');\n'+anchor);
+code=code.replace("'native-roundtrip-trace','FULL120_NATIVE_WORKER_ROUNDTRIP_DIAGNOSTIC'","'native-system-cost-trace','FULL120_NATIVE_SYSTEM_COST_DIAGNOSTIC'");
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/native-system-cost-capture-adapter-')),generated=join(out,'capture.mjs');writeFileSync(generated,code);
+writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sha256:hashFile(source),contract,contractSha256:hashFile(contract),before:a,after:b,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

@@ -1,0 +1,33 @@
+{
+  "identity": "n08-alpha-uniform-location/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-XXyB1t/capture-KgEEIg/input-driver-checks-analysis.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\alpha-location-before-nwifr_nh\\webgl3d-renderer.ts",
+      "sha256": "d0c2e60d9dc2ed89e405ae5359bf8ea2632d369ff6b4a18b295b006c93b714c1"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-main-draw-state.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\alpha-location-before-nwifr_nh\\studio-main-draw-state.ts",
+      "sha256": "0a9ccc059245d01ca27bf860dd34e82761be19bc7e022c447d0ab803b588b983"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-gl-validation-ledger.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\alpha-location-before-nwifr_nh\\studio-gl-validation-ledger.ts",
+      "sha256": "7728df39fd017104651a2463a6ef689d7152a58da897ee335502890439383423"
+    }
+  ],
+  "change": "Retain the uAlphaBlend WebGLUniformLocation in the existing context-owned RendererState, alongside other locations. Query once at renderer program construction, preserving nullable GL lookup semantics. Warm draws reuse that exact owned location so the existing validation ledger can reuse its admitted signature; all scalar checks, program epoch/deletion checks, begin/finish GL checks and error paths remain. No new cache, history, GPU object, timing policy, protocol or SDK handle.",
+  "evidence": "Current complete trace observes1998 main-state getError calls for666 successful main frames. Code uniquely re-queries uAlphaBlend per pass, giving a fresh location identity that misses the WeakMap signature ledger. Actual test must demonstrate warm3to2 checks and unchanged PNG before claiming reduction.",
+  "lifecycle": "Location owned by the same RendererState/program/context as existing uniform fields. State/context destruction and recreation invalidate it; no survival across programs/devices. No independent new lifetime.",
+  "validation": [
+    "Actual frozen/current Game and Scene full pixels, pointer,5200ms idle,device recreation,async pending whole-picture andzeroGPUownership; warm errorChecks3to2 andsignature admission delta1to0",
+    "Unchanged main-draw-state16 cases and validation-ledger original checks",
+    "Targeted lint/types/architecture guard",
+    "Fresh complete ordinary120input capture preserving100ms and all workload/observer checks; sustained current-source window before acceptance"
+  ],
+  "retention": "Retain only with exact pixel/lifecycle/error parity and demonstrated ordinary renderer work reduction. Report fresh input as measured; localwork savings do not establish100ms qualification. If observed production regression appears, investigate orrestore,not hide samples.",
+  "qualification": "NOT_RUN"
+}

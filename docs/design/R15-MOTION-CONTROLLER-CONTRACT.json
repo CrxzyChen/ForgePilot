@@ -1,0 +1,13 @@
+{
+  "version": "r15-motion-controller/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Pure composition of the admitted two-state graph with controller-relative time. Fixed-authoritative-Tick locomotion remains a numerical reference. This composition does not install a runtime/SDK/controller3 capability.",
+  "state": "Strict native-animation-motion-controller/1: definitionHash,stateId,parameters,time:<ControllerTime>,clipAnchorPosition,transition:null|{id,from,to,startPosition,durationTicks,fromClipAnchorPosition}. Exact graph IDs, parameter set/ranges and source hash; controller time validates its own actor identity and saved anchor. Clip anchors and fade start are finite nonnegative normalized times no later than current controller time.",
+  "step": "Prepare one next authoritative Tick. Apply bounded numeric parameter updates and pause/resume/speed intents. Fade age uses effective controller time, so pause holds the fade and half-speed doubles its wall-Tick duration. Only after an active fade reaches1 may the current numeric condition select a new transition. New target clip anchors at previous committed effective position, with phase0 before one elapsed Tick.",
+  "streams": "Current target normalized phase=currentTime-clipAnchorPosition; during a fade, origin phase=currentTime-fromClipAnchorPosition and weight=(currentTime-startPosition)/duration. Outputs use semantic clip identities and bounded scalar phases, never pose/GPU arrays. Source-rate conversion, sampling, masks/layers/action play/seek, event epochs, sockets and solver root consumption remain separate runtime responsibilities.",
+  "restore": "Require source hash, known state, exact parameter set/ranges, valid monotonic time, known transition from/to/id/duration, target state match and active fade age<duration. A paused newly selected fade may have age0. Complete transition is removed canonically before another state change. Missing explicit transition field, malformed anchors, stale definition and foreign actor state reject.",
+  "batch": "At most32 unique actor instances at one next authoritative Tick and256 controls globally. Prepare detached results only; any invalid actor rejects without mutating inputs. Every actor makes at most one graph decision per Tick, independent of effective speed and material partitions.",
+  "qualification": "Unignored tests must cover15 effective-Tick fade with pause/half-speed,32 independent actors, scalar source/origin streams, same-callback visibility, complete-state serialization and negative revision/parameter/transition/time/budget cases. No selected controller, root-motion, host or performance acceptance is granted."
+}

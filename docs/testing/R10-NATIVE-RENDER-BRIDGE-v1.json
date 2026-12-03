@@ -1,0 +1,28 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Initial native-to-Studio render consumer: flat 2D transform, shape and camera components; not P61 rendering qualification",
+  "expectations": [
+    "Studio native playback publishes versioned render snapshots from committed native state, not the editor source scene",
+    "A moving shape follows numeric input through native SDK; static shape and camera are reused without repeated conversion",
+    "Updates to custom gameplay data do not reconvert an unchanged render object; empty Tick reconverts zero objects",
+    "Spawn/remove/destroy change renderer membership, including same component instance ID on different objects without projection ID collision",
+    "Snapshot and internal cache are immutable; session, generation and Tick identify the observed state",
+    "Unsupported render capabilities report an error and publish no misleading frame; corrected state can recover",
+    "A native session without a valid frame does not display the editor-scene fallback",
+    "Real Electron EngineViewport displays actor and static shape; ArrowRight reaches native input and shifts actor one world unit while static shape remains in place"
+  ],
+  "fixture": {
+    "space": "2d",
+    "viewport": [1280, 720],
+    "orthographicHeight": 18,
+    "actorSize": [2, 2],
+    "actorStart": [0, 0],
+    "staticPosition": [-4, 2],
+    "actorColor": "#e7b85d",
+    "staticColor": "#49cddd",
+    "expectedInputShift": 1
+  },
+  "qualification": "NOT_RUN",
+  "remaining": "3D/resources/animation, full Electron workspace journey, Player, default templates, formal performance qualification"
+}

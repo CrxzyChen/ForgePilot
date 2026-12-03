@@ -1,0 +1,20 @@
+{
+  "identity": "r17-mixed-control-memory-diagnostic/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "baseline": "artifacts/engine-functional/memory-v3-adoption/r17-evaluation-v4i2t1ej/result.json",
+  "question": "Does the mixed control restore-stage private-commit increase correspond to V8 heap capacity,used heap,external buffers or a sampled allocation path? Identify a concrete source decision; do not infer an object leak from process counters.",
+  "priorInspection": "ChangeSet preparation uses a WeakMap; review sessions have bounded ownership and retirement. Available R17 HeapProfiler scripts target Electron/Monaco rather than this MCP control. These facts do not establish the current cause.",
+  "workload": "Exactly one execution of the unchanged three-preset source memory actor,8warm+24measured forward and inverse work per preset. Only the mixed MCP control receives active diagnostics; all other preloaded processes no-op. Preserve original functional/restoration assertions. Keeping the original sequence avoids introducing a private fixture/actor variant.",
+  "observer": "Owned-child NODE_OPTIONS --import preload,guarded by exact MCP entry and mixed project path. Internal inspector Session only,no TCP debug listener. process.memoryUsage and v8 heap-space statistics every200ms,GC performance notifications without invoking GC,and64KiB heap allocation sampling. Capture profiles at measured restore begin and three ends,plus final stop. Bound rows,profile bytes/count and180s targeted observation; original collector retains its900s watchdog.",
+  "limits": {"intervalMs":200,"maximumRows":3000,"samplingIntervalBytes":65536,"maximumProfileBytes":8388608,"maximumProfiles":5,"targetObservationMs":180000},
+  "interpretation": [
+    "heapUsed includes not-yet-collected garbage; it is not an exact reachable/live-object count. HeapTotal is capacity. arrayBuffers is included in external; do not add them together.",
+    "Sampling profiles identify approximate allocation sites of sampled surviving allocations,not exact retained size or a retaining path. Startup and observer allocations remain explicitly identified.",
+    "Group observation is asynchronous and may lag a boundary; retain exact timestamps and observed marker. No delay or forcedGC,heap snapshot,cache trim,warmer workload or favorable rerun.",
+    "This diagnostic is a different observation profile. Its native or JS counters cannot replace the failed unprofiled result or qualify memory/performance.",
+    "If a named redundant allocation is found,freeze a semantic/work regression before repair. If no source path is established,report the bounded result and take the next justified action;do not rerun this unchanged diagnostic."
+  ],
+  "sources": ["https://nodejs.org/api/process.html#processmemoryusage", "https://nodejs.org/api/inspector.html"],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

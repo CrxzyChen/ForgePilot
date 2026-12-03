@@ -1,0 +1,15 @@
+{
+  "identity": "r18-player-profile-startup/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "amends": "docs/testing/R18-PLAYER-PROFILE-WINDOW-v1.json",
+  "finding": "The first initialized Tick0 presentation consumes a GPU timestamp pair but the old self.started condition excludes it from the requested presentation count. Increasing capacity alone leaves the final requested presentation without a GPU pair.",
+  "existingActualEvidence": "artifacts/engine-functional/r16-player-frame-observation-window/run-093w1u9z/dpi-2-rep-2-observed-True/stderr.jsonl",
+  "requirements": [
+    "The opt-in --profile-frames count starts with the first actual presentation, including initialized Tick0. That presentation belongs to the 600 warmup frames; there is no extra uncounted GPU presentation.",
+    "Unselected ordinary playback and --smoke retain their original self.started readiness condition and scheduler.",
+    "Preserve initialized and later committed source identities as recorded. Do not invent a committed Tick or simulation timing for initialization.",
+    "The real4200 window must retain every actual presentation, CPU row and GPU query, including initialization; raw timing scopes and incomplete/error behavior remain unchanged."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,40 @@
+{
+  "identity": "r17-ordinary-approval-phases/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC_BASELINE_AND_IMPLEMENTATION",
+  "baselineTiming": "artifacts/engine-functional/r17-ordinary-approval-remainder/full-registration-2emv5cbj/record.json",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "presets": ["2d", "3d", "mixed"],
+  "modes": ["common-with-private-phases"],
+  "warmCycles": 8,
+  "measuredCycles": 100,
+  "pilot": {"cycles": [0, 1, 2], "forwardPerSession": 24},
+  "contentSize": [1440, 920],
+  "limits": {
+    "singleReplyBytes": 134217728,
+    "compressedRepliesBytes": 8589934592,
+    "actionSeconds": 90,
+    "cellSeconds": 5400,
+    "metadataJournalBytes": 268435456,
+    "phaseJournalBytes": 67108864,
+    "approvalProcessesPerAction": 4,
+    "processEventsPerRequest": 16
+  },
+  "schedule": "One pilot per preset, preserving the original three cycles and eight operation slots. Independently verify all three pilots before one diagnostic session per preset with original8warm/100measured cycles and batching. Preserve every failed attempt; no retries, history pruning, forced GC or18-cell qualification replay. These three newly instrumented sessions investigate all presets with retained current slow samples, including late-history samples.",
+  "composition": "Separate private diagnostic main composed from the current production source and existing base application. Production source, renderer, preload, worker, ordinary spawn arguments, approval inputs and protocols remain unchanged. Preserve existing proposal caller/service/worker observers and original business assertions. Private method wrappers add prepareChangeSetApproval to existing review intervals. A private ChildProcess.send wrapper observes only changeset-approval requests inside the selected review action; it forwards the exact receiver, arguments, callback, return and thrown error.",
+  "processObservation": "Main-process timestamps for first send entry/return, existing progress/result/error messages, exit and close. Retain only request/change/proposal identity, process pid and outcome metadata, never project contents or business reply bodies. First send is after spawn, not process creation or worker execution start. Progress/result timestamps are receipt times, not internal worker clocks. A matched normal close must precede successful root retirement; pending, overflowed or retired records remain incomplete. Remove every added listener on retirement and restore the prototype on dispose.",
+  "pilotAdmission": [
+    "Original complete source/proposal/approval/transaction/undo/geometry and normal-close assertions,24forward/undo and168actions per preset, no required skips or changed inputs.",
+    "One ordinary preparation interval per approval, zero animation preparations and zero parent preview-registry creation during that approval. Existing revision validations remain.",
+    "Exactly one observed approval process per approval, input/reply identities matched, one building progress and one successful result, normal exit/close, no dropped or unfinished records.",
+    "Main caller, process events and renderer action intervals are associated by actual identity and interval; nested inclusive intervals are not added together.",
+    "Private observer controls cover inactive forwarding, exact arguments/return/error, real process close, malformed identity, missing close, overflow, concurrent roots and listener retirement."
+  ],
+  "limitsOfInference": [
+    "Selected diagnostic changes observation overhead; it is not another performance qualification or proof that historical tails are fixed.",
+    "Child module loading, handler execution, scheduling and disk costs remain unseparated for ordinary approval; do not infer them from message intervals.",
+    "Original full capture has two samples with substantial synchronous evidence persistence; no causal overhead subtraction or outlier removal.",
+    "Physical input/compositor, bounded memory, deferred GPU and second audio hardware and formal round dependencies remain separate."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

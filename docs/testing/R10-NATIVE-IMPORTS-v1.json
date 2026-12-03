@@ -1,0 +1,20 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": 1,
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Resident module dependency loading",
+  "command": "cargo test --offline -p ai-game-script-host native_execution",
+  "expected": [
+    "Relative exact/.ts/index.ts modules resolve independently of registration order",
+    "Multiple importers share one module instance per Tick; next Tick resets locals",
+    "@aigame/sdk defineSystem and defineBehavior preserve their specification objects",
+    "Modules are compiled once and instantiated at most once per Tick on successful loading",
+    "Cycles, missing/external imports and traversal above project root reject",
+    "Duplicate source paths and noncanonical registered paths reject at open",
+    "A failed dependency leaves component state and Tick unchanged",
+    "Host-owned loader is released at Tick end; require closures cannot retain its cache"
+  ],
+  "limits": { "pathBytes": 4096, "modules": 256 },
+  "report": "artifacts/r10-native-imports-v1/result.json",
+  "qualification": "NOT_RUN"
+}

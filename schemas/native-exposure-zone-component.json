@@ -1,0 +1,81 @@
+{
+  "type": "render:exposure-zone",
+  "label": "Exposure zone /1",
+  "fields": [
+    {
+      "name": "version",
+      "type": "string",
+      "default": "native-exposure-zone/1",
+      "constraints": {
+        "enum": [
+          "native-exposure-zone/1"
+        ]
+      }
+    },
+    {
+      "name": "halfExtents",
+      "type": "vec3",
+      "default": {
+        "x": 5,
+        "y": 3,
+        "z": 5
+      },
+      "constraints": {
+        "minimum": 1.1754943508222875e-38,
+        "maximum": 100000,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "blendDistance",
+      "type": "number",
+      "default": 1,
+      "constraints": {
+        "minimum": 1.1754943508222875e-38,
+        "maximum": 100000,
+        "positiveNormal": true,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "priority",
+      "type": "number",
+      "default": 0,
+      "constraints": {
+        "minimum": -128,
+        "maximum": 127,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "minEV",
+      "type": "number",
+      "default": -4,
+      "constraints": {
+        "minimum": -8,
+        "maximum": 8,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "maxEV",
+      "type": "number",
+      "default": 4,
+      "constraints": {
+        "minimum": -8,
+        "maximum": 8,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "compensationEV",
+      "type": "number",
+      "default": 0,
+      "constraints": {
+        "minimum": -8,
+        "maximum": 8,
+        "gpuFinite": true
+      }
+    }
+  ]
+}

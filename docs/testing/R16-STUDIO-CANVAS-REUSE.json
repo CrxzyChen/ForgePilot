@@ -1,0 +1,9 @@
+{
+  "identity": "r16-studio-canvas-reuse/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/testing/R16-STUDIO-STABLE-POLL.json",
+  "scope": "Original six-cycle mixed Workbench diagnostic, unchanged720 distinct composed captures and all pixel/audio/lifetime/first-warm RSS/close assertions. Count actual Game EngineViewport background fillRect calls via a transparent forwarded Canvas method; counters retain numbers only.",
+  "measurement": "Capture cumulative paint count and actual viewport renderTick with every completed row frame. Each cycle must contain at least one adjacent pair whose committed viewport renderTick advances while background paint count stays equal, with at least one observed background paint overall. This demonstrates raster reuse in the ordinary host, not merely fewer paints than simulation Ticks due to RAF coalescing.",
+  "limits": "Instrumentation is an explicit diagnostic observer. It does not establish unobserved equivalence, GPU command execution counts, allocation bytes or full30-cycle acceptance. Retain original budgets and failures; no forced GC, cache clearing or source-specific optimization.",
+  "qualification": "NOT_RUN"
+}

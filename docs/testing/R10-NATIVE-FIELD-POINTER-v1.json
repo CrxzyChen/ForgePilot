@@ -1,0 +1,14 @@
+{
+  "acceptanceId":"P59-02",
+  "fixtureRevision":"native-field-pointer/1",
+  "scope":"Resident SDK field pointer traversal; preserve serde_json 1.0.151 selection semantics",
+  "expectations":[
+    "2048 repeated nested unescaped reads and writes need zero escape-decoder delegations",
+    "Escaped tilde/slash paths delegate to the pinned implementation",
+    "Read and mutable traversal match the reference for roots, empty tokens, nesting, Unicode, invalid indices, missing fields and escapes",
+    "SDK permission, scope/version expiry, value limits and Tick rollback regressions remain passing"
+  ],
+  "measurement":"Decoder delegation counters and differential correctness, not measured allocation/CPU/memory qualification",
+  "command":"cargo test --locked -p ai-game-script-host --lib native_components",
+  "qualification":"NOT_RUN"
+}

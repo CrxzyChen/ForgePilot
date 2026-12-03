@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forgepilot.dev/schemas/animation-event-payload.schema.json",
+  "type": "object",
+  "required": [
+    "eventId",
+    "instanceId",
+    "clipId",
+    "cycle",
+    "clipTick",
+    "simulationTick",
+    "payload",
+    "objectId",
+    "componentId",
+    "eventSetId"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "instanceId": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "clipId": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "cycle": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "clipTick": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "simulationTick": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "payload": {
+      "type": "object",
+      "maxProperties": 32,
+      "propertyNames": {
+        "maxLength": 80
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "string",
+            "maxLength": 1024
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "objectId": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "componentId": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "eventSetId": {
+      "type": "string",
+      "maxLength": 240
+    }
+  }
+}

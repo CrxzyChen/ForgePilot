@@ -1,0 +1,15 @@
+{
+  "identity": "r15-controller-studio-skin-candidate/1",
+  "parent": "r15-controller-studio-skin-submission/1",
+  "task": "P82-02",
+  "frozen": true,
+  "statusAtFreeze": "NOT_IMPLEMENTED",
+  "diagnostic": "artifacts/r15-controller-phases-Pd0Uvw/diagnostic.json",
+  "priorProof": "artifacts/engine-functional/R15/controller-studio-submission-gpu/run-hxNgGw/result.json",
+  "observed": "After one saved GL scope, output acquisition P9528.5ms still fails. Instrumented call durations include isBuffer6.1ms,getBufferParameter5.5ms,getError9.1ms per frame across all renderer phases. These are overlapping per-method percentiles, not additive isolated GPU attribution or final reference qualification.",
+  "ownership": "Introduce a synchronous allocation-and-submission method whose candidate buffers are created inside that same method with exact requested storage and never exposed before dispatch finishes. A private ephemeral membership set admits only those freshly created buffers for that call; callers cannot supply it. Same actual context, finite/affine palettes, bounded weights/kernels and budgets remain checked before the first draw. Preserve original updateOwnedBatch/assertOutput for caller-supplied buffers including deleted/wrong-sized/foreign negatives.",
+  "driverValidation": "One creation scope saves/restores COPY_WRITE binding. WebGL bufferData exact-size allocation semantics plus explicit post-allocation GL error check establish storage for internally created candidates. Draw/copy/read errors are checked before any whole-batch publication; zero/silent/injected storage, removed buffers or invalid output must still fail numeric or GL validation. No fabricated readiness or numerical bounds. Checks may be consolidated across candidate submission/copy/read when no publication or asynchronous callback intervenes; retain entry pre-existing error rejection, staging size proof, actual full readback and original per-field/normal/tangent/bounds validation.",
+  "failure": "Allocation/dispatch failures delete every locally created buffer and restore GL state; the pool receives no buffer on failure and cannot double-delete. Successful method transfers candidate ownership to the existing pool transaction, which still deletes failed read/numeric candidates and preserves old committed leases. Record actual allocation and submitted deformation counts separately.",
+  "cases": "Original individual batch and shader outputs exact; allocated batch exact; all touched state restored; late invalid input emits no earlier deformation; disposed/foreign context reject; allocation/storage/deletion/mid-dispatch/copy/read failures retain old entries and free candidates. No repeated per-candidate driver existence/size round trips on the internal allocation path. Original full controller numeric/9 negatives, basic20 branches and default window/cadence/cull/device/pixels retained.16.7ms CPU and8ms main GPU120warm600x3 targets unchanged.",
+  "qualification": "COMPONENT_CONSTRUCTION_ONLY; FULL_READBACK_REMAINS; NORMAL_FRAME_AND_PARENT_ACCEPTANCE_PENDING"
+}

@@ -1,0 +1,21 @@
+{
+  "identity": "r16-cold-start-memory-coverage/1",
+  "status": "PROTOCOL_FROZEN_BEFORE_COLLECTION",
+  "parent": "docs/testing/R16-MEMORY-ACCEPTANCE-AMENDMENT.json",
+  "scope": "Cold process-local Studio startup memory coverage, separate from the completed9+30 lifecycle matrix and unresolved trend calibration. No OS disk cache purge, forced GC or allocator trimming.",
+  "matrix": {"chromiumDpi": [1, 1.5, 2], "repetitions": 3, "arms": ["off", "on"], "independentParents": 18},
+  "launch": "Create an exclusively owned Electron process with CREATE_SUSPENDED. Record its actual PID and creation time from the process handle. In the on arm, the existing coherent100ms observer must produce a valid first sample while that primary thread is still suspended; only then call ResumeThread once and require previous suspend count1. A terminal final sample must precede app exit. Do not attach to or suspend an existing user process.",
+  "geometry": "Reuse current ordinary Studio build and copied mixed public SDK fixture, logical EngineViewport1280x720 and fixed content2000x1600 times Chromium zoom. The three Chromium scales do not establish actual Player150% system DPI.",
+  "workload": "Ordinary titlebar Run opens the original200-row/32-voice game. Wait for real UI readiness,24 retained UI nodes,32 actual live audio sources,one running context and one registered pinned font. Capture the ordinary composed first view, pause through the titlebar and capture static row001 for off/on exact PNG-pixel comparison. Stop through the titlebar and verify no UI,registered font,audio context or live cursor remains. Keep all startup/close failures. This short cold-start scope does not replace120frames per lifecycle cycle or any original steady-window workload.",
+  "timing": "Record process resume to completion separately from ordinary Run dispatch to first ready composed frame. Observer startup pause is outside resume-to-ready and remains explicitly recorded; no total-launch5s claim is inferred. Keep the original5000ms cold-ready target only for the named Run-dispatch-to-composed-ready interval, and the2000ms close target for ordinary Stop-to-resource-retirement. Do not change a budget after observing a result.",
+  "memory": "Use the unchanged owned-process-native-snapshot reader and timeline Summary. All regular slots,explicit final,PID/birth ancestry and unavailable/skipped/late/overlong rejection rules remain. Any observed simultaneous owned-tree RSS above1536MiB fails. A finite100ms sampled peak is not an absolute continuous high-water; pre-thread-resume and post-retirement samples bracket the full measured startup window.",
+  "equivalence": "At each scale and repetition,off/on parents use byte-identical builds and fixture source,identical workload assertions and static row001 pixels. The off arm also begins suspended but resumes without starting a sampler. Do not infer identical startup timing or native scheduling from semantic/pixel equality.",
+  "bindings": "Current source/build/delivery/fixture hashes; Electron/V8; PID/birth; before/after OS,CPU,GPU/driver,power inventory. Inputs stay fixed during all18windows. Build and unrelated checks do not overlap sampling.",
+  "qualification": "NOT_RUN",
+  "limits": "No trend allowance,leak fix,continuous peak,Player/runtime peak,steady performance,GPU timing,physical150% or whole-round acceptance is claimed.",
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/procthread/process-creation-flags",
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-resumethread",
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocesstimes"
+  ]
+}

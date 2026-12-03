@@ -1,0 +1,15 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-native-write-parity.ts",
+  "expectations": [
+    "Default native 2D project: human commands and actual MCP ChangeSet produce equivalent objects, component data and transforms; only generated component IDs normalize",
+    "Propose and unapproved direct service apply leave source bytes unchanged",
+    "Wrong proposal hash rejects before writing; approved file hashes exactly match applied bytes",
+    "Retry cannot duplicate source edits or transactions; an already-applied rejection is allowed",
+    "A proposal with stale project baseline rejects without overwriting newer source",
+    "The authored project opens through the native runtime and renders the authored actor after ordered ticks"
+  ],
+  "scope": "Native 2D authoring and transaction slice; not all engine capability writes, actual model-driven AI journey, package or performance qualification"
+}

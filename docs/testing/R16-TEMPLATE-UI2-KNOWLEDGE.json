@@ -1,0 +1,24 @@
+{
+  "identity": "r16-template-ui2-knowledge/1",
+  "scope": "P86-01-C3 supporting current SDK template resource closure, explicit Project10 UI2 recipe and project-local rule preservation; formal dependencies and window qualification remain separate",
+  "missingBaseline": "Current author-gameplay-feature UI reference contains catalog/1-4 only; Project10 UI2 is implemented but its ordinary source recipe is missing from shared project knowledge.",
+  "resources": [
+    "templates/sdk/files/.agents/skills/author-gameplay-feature/references/ui2.md",
+    "templates/sdk/files/.agents/skills/author-gameplay-feature/SKILL.md",
+    "templates/sdk/files/.agents/skills/author-gameplay-feature/references/ui.md",
+    "templates/sdk/AGENTS.fragment.md"
+  ],
+  "cases": [
+    "source-three-presets-install-sdk-and-ui2-reference-closure",
+    "relocated-three-presets-install-identical-reference-closure",
+    "selected-project10-reopen-preserves-local-rules-and-contract",
+    "guide-json-example-ordinary-compiler-and-independent-player-admission"
+  ],
+  "invariants": [
+    "The installed Game SDK remains game-sdk/2 and the only SDK. Dimensional template defaults are unchanged and optional Project10 selection remains explicit.",
+    "Use actual runtime admission and trusted engine-owned font/decoder paths; no game-authored executable paths or compatibility fallback.",
+    "Template source and every relative Markdown knowledge link survive initialization and relocation. Local root/skill instructions survive project reopen byte-for-byte.",
+    "Guide example must compile as ordinary Project10 source and pass independent Player admission. This does not establish window input, actual DPI, endpoint, performance or formal round acceptance.",
+    "Existing pinned font lacks U+FFFD. Describe its actual replacement rejection without changing frozen font bytes or semantics. Do not use the modeling knowledge migration for this gameplay reference."
+  ]
+}

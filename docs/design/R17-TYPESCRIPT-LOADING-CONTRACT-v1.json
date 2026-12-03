@@ -1,0 +1,22 @@
+{
+  "identity": "r17-typescript-commonjs-loading-contract/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "authority": "docs/testing/R17-CONSTRUCTION-WORK-ORDER-PROPOSAL.json",
+  "parentContract": "docs/design/R17-DEFERRED-SCHEMA-CONTRACT-v1.json",
+  "preparation": {
+    "receipt": "artifacts/engine-functional/r17-typescript-loader/prepared-CXEI1s/preparation.json",
+    "receiptSha256": "f76226bb48a6df81078a0e0be824becff81999f85d52c004539bb53adf0f3067"
+  },
+  "diagnostic": "artifacts/engine-functional/r17-proposal-worker-cpu/run-fKM9jY/report.json",
+  "diagnosticSha256": "844e94705c2aa8bb748a66aecd3c5177079475fef2dd167f65e0312bd570c9c5",
+  "selectedDependency": "Existing installed TypeScript CommonJS package, same package-lock version and module object. No installation, alternate package, generated API or fallback.",
+  "change": "Load the CommonJS module with Node createRequire rather than ESM named-export discovery. Share the Node module cache in the process; preserve synchronous parser/compiler APIs, TypeScript types, compiler output, diagnostics, source hashes and callback isolation.",
+  "qualification": [
+    "Strict TS and typed lint of actual changed module closure",
+    "Current native fixture admissions and original language/compiler/installed-contract tests",
+    "Original R17 8 warm/24 measured/path/preset, seed1701, eight operations and three journeys"
+  ],
+  "limits": "No authored-source/result cache, no input retention, no validation removal. Private worker remains one-shot. Original 1000ms budget is unchanged.",
+  "formalAdmission": false,
+  "qualificationStatus": "NOT_RUN"
+}

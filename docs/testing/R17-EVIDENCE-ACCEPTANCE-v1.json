@@ -1,0 +1,26 @@
+{
+  "identity": "r17-evidence-acceptance/1",
+  "status": "FROZEN_BEFORE_CASE_EXECUTION",
+  "case": "P89-02-C3",
+  "scope": "Execute evidence integrity, original identity, failure/skip preservation and current applicability assertions. This case audits evidence; it does not certify the functional or performance results described by that evidence.",
+  "baseline": {
+    "path": "artifacts/engine-functional/r17-evidence-acceptance/baseline-6s2xlf7b/baseline.json",
+    "sha256": "30594153b01e3010c92399dc37cfd25fe62593d33637bc63573b026a16c7a473"
+  },
+  "requirements": [
+    "Preserve all24original case IDs, scenarios, expected outcomes and formal NOT_RUN identities against the frozen authoring contract and active plan.",
+    "Read all20case results in the five selected task receipts, including actual failures/skips/details, rather than accepting exitCode or a summary label.",
+    "Check every selected input binding. Retained evidence bytes must match. Changed current source/tool/binary/project inputs are individually recorded with old/current SHA256 and cannot establish current whole-scope acceptance.",
+    "Traverse registered result/record/budget-report references from the frozen current status and five task receipts. Preserve every reached raw case outcome, error, failure, skip and declared reference hash, plus all explicit preserved failure references.",
+    "Retain source, binary, SDK, fixture/project and tool binding categories; missing or unresolved inputs fail this audit. Current source hashes are an applicability inventory, not evidence of re-executed behavior.",
+    "Every original case retains its formal status. Cases requiring physical devices or performance remain NOT_RUN; no implicit exclusions and no formal task promotion.",
+    "Exercise negative controls for deleted cases, changed raw outcomes, erased failures/skips, changed hashes, missing inputs and falsely promoted source currency. Independently re-read retained raw reports before registration."
+  ],
+  "limits": [
+    "Registered evidence graph only, not a filesystem-wide search for unregistered experiments.",
+    "A successful evidence audit may report historical FAIL and source drift; neither is erased or counted as a current unresolved defect without applicable evidence.",
+    "P89-02-C1/C2/C4 and the formal R16 dependency remain separate. This is not a whole-round or current performance PASS."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

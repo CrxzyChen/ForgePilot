@@ -1,0 +1,10 @@
+{
+  "identity": "r16-resource-copy-boundaries/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "scope": "Isolated installed Electron serialization experiment; no product transport change or RSS qualification.",
+  "hypothesis": "frame.send serializes bytes before returning, and a contextBridge-proxied callback copies its arguments before returning. An explicit callback transport could retire main and isolated-world payloads without relying on GC, while the renderer owns intact bytes.",
+  "workload": "Use the exact pinned17,772,300-byte font in a hidden context-isolated sandboxed window. Compare ordinary invoke control and three sequential frame.send/callback transfers. Main detaches its exclusive bytes immediately after send; preload detaches its own copy immediately after callback. Renderer independently hashes the complete received bytes. No forced GC, source mutation, timeout-based favorable sampling or changes to the running user client.",
+  "cases": ["ordinary-invoke-control-delivers-pinned-bytes", "send-return-main-retirement-preserves-receiver-bytes", "callback-return-isolated-retirement-preserves-main-world-bytes"],
+  "limits": "Successful copy-boundary observation is not a product protocol, cancellation/trust/backpressure implementation, full Workbench validation, memory-budget pass or permission to weaken existing resource admission.",
+  "references": ["https://www.electronjs.org/docs/latest/api/web-frame-main/#framesendchannel-args", "https://github.com/electron/electron/blob/main/shell/browser/api/electron_api_web_frame_main.cc", "https://www.electronjs.org/docs/latest/api/context-bridge"]
+}

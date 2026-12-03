@@ -1,0 +1,55 @@
+{
+  "identity": "r17-deferred-static-schema-contract/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "authority": "docs/testing/R17-CONSTRUCTION-WORK-ORDER-PROPOSAL.json",
+  "parentContract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "preparation": {
+    "receipt": "artifacts/engine-functional/r17-lazy-schema-validation/prepared-am0ROQ/preparation.json",
+    "receiptSha256": "ea4854ddb56d5f73d7d10f7c860184d017f038e57b5e9c11930a71b43c4ae7fe"
+  },
+  "failureBaseline": {
+    "path": "artifacts/engine-functional/R17/P88-01-bundled-source-parity/run-pKCvEm/result.json",
+    "sha256": "a35a2f231bf36ae223fa65b92bb3ce047fa6b92c991615c7839e2fd9b745a9e9",
+    "raw": "D:\\game-creator\\artifacts\\engine-functional\\r17-bundled-authoring-parity\\prepared-1truZS\\raw-samples.json",
+    "rawSha256": "2ae1c30d9e8f721308c657a79bcdea2f16a9512d3ef0ddd7f0792170f1c0b433",
+    "failureBaseline": [
+      {
+        "preset": "2d",
+        "p95Ms": 1829.8156000000017,
+        "budgetMs": 1000,
+        "status": "FAIL"
+      },
+      {
+        "preset": "3d",
+        "p95Ms": 1934.0593999999983,
+        "budgetMs": 1000,
+        "status": "FAIL"
+      },
+      {
+        "preset": "mixed",
+        "p95Ms": 1963.9370000000054,
+        "budgetMs": 1000,
+        "status": "FAIL"
+      }
+    ]
+  },
+  "scope": {
+    "modules": 32,
+    "staticValidators": 46,
+    "commandParser": "studio/commands/domains/animation-queries.ts",
+    "beforeParserSha256": "6ea5434571d85697f2e331f8ace302c96eb93fde2bd6365f0565e9f0c9bc96e3",
+    "beforeParserSnapshot": "artifacts/engine-functional/r17-lazy-schema-validation/prepared-am0ROQ/animation-queries-before.ts"
+  },
+  "ownership": "Each static schema validator belongs to its importing module/process. Compile on its first actual use and reuse the compiled function until process exit. Each explicit schema/version has a distinct slot. No project/input/result cache; mutable diagnostics remain Ajv-owned and regenerated on each validation. No schema or validation option changes.",
+  "failure": "Unselected schemas do not compile. Selected compile failure propagates without a success result or input mutation; failed creation is not cached. The existing isolated one-shot proposal worker, deadlines, cancellation, approvals, transactions, audits and inverse restoration remain.",
+  "validation": [
+    "Module import performs zero selected-validator compilations",
+    "First validation compiles once; repeated validation reuses same function and exact diagnostics",
+    "Existing typed parser/compiler correctness and negative suites",
+    "Original 8 warm/24 measured/path/preset and 72 human/AI modifications on current source and ordinary private bundled branches"
+  ],
+  "cost": "One getter and one cached reference access per validation. Fixed static schema/command count bounds retained functions; first compile remains a cold selected-control operation. No recurring schema compilation or authored input retention.",
+  "budget": "Keep original 1000ms P95, original fixture size, seed1701, eight changes and three journeys. No performance claim from CPU sampling, counter checks or functional PASS.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

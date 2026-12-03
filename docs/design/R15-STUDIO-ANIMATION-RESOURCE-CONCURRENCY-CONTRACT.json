@@ -1,0 +1,10 @@
+{
+  "identity": "r15-studio-animation-resource-concurrency/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "remainingDecisions": [],
+  "baseline": "Actual ecSmmf cold diagnostic observes four non-overlapping normal resource owner intervals1946–2800,2845–3821,3855–4760,4792–5646ms, each853–976ms. The renderer AnimationResourceLoader uses exactly one active request while the existing owning main resource service permits two active workers/queue8. Default FC74Ma cold pixels5869–6197ms fail5000ms. Nested resource intervals are not additive OSCPU; all prior failures remain preserved.",
+  "construction": "Allow the private AnimationResourceLoader to select validated concurrency1 or2; retain its original one-request default for original callers/tests, and configure the ordinary production EngineViewport to2 matching installed owner capacity. Use a Set of actual active entries; a cancelled/removed old entry keeps its slot until its own source/load promise settles. Pump only queued entries until selected capacity, deduplicate by existing resource key, and preserve request IDs, response validation,128MiB total admission,64entry cap, cancellation and stale-reply fencing. No extra workers, persistent worker/cache or bypass of receipt/hash checks.",
+  "acceptance": "Original loader assertions/identities remain unchanged. Add concurrency2 controlled promise tests for two and only two in flight, removal/cancellation retaining slots, failed reads, late replies, retry/refresh/dispose and128MiB candidate accounting. Typecheck/actual dependency guard and normal production cold/input windows remain required. Numeric budgets and full512/32 parent workload are unchanged; parent acceptance remains pending."
+}

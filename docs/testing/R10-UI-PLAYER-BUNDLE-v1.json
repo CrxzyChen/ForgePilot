@@ -1,0 +1,10 @@
+{
+  "version": "r10-ui-player-bundle/1",
+  "runner": "node scripts/check-r10-ui-player-bundle.ts",
+  "scope": "Ordinary exporter and native Rust package admission; no Player UI window delivery",
+  "formats": ["native-player/7", "native-player/8", "native-ui-bundle/1"],
+  "limits": {"documents":64,"sourceBytes":4194304,"aggregateSourceBytes":16777216,"bindingsPerDocument":4096,"compiledSceneBytes":67108864},
+  "cases": ["export rejects source changed since admission", "exact source text and SHA-256 embedded", "single and multi-scene packages open after original project path moved", "document IDs, entry, button bindings, numeric actions and source budgets validated", "inactive UI catalog corruption rejected", "old package versions reject UI fields", "new UI package versions retain audio validation"],
+  "window": "NOT_RUN",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forgepilot.dev/schemas/shared-asset-lock.schema.json",
+  "title": "shared-asset-lock / 2 (immutable /1 reader)",
+  "description": "Authoring-only snapshot protocol. Runtime additionally enforces ownership, safe relative paths, closure integrity, version guards, exact byte budgets and immutable hashes.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "enum": ["shared-asset-lock/1", "shared-asset-lock/2"]
+    },
+    "installations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "libraryId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "assetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "releaseHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": ["model", "material", "texture", "environment"]
+          },
+          "resourceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "identities": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^(assets|models)/",
+                  "maxLength": 2048
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 268435456
+                }
+              },
+              "required": ["path", "sha256", "bytes"]
+            },
+            "maxItems": 256,
+            "minItems": 0
+          },
+          "assets": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "runtime": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "required": [
+          "libraryId",
+          "assetId",
+          "revision",
+          "releaseHash",
+          "name",
+          "kind",
+          "resourceId",
+          "identities",
+          "files",
+          "assets",
+          "runtime"
+        ]
+      },
+      "maxItems": 256,
+      "minItems": 0
+    }
+  },
+  "required": ["version", "installations"],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "const": "shared-asset-lock/1"
+          }
+        },
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "installations": {
+            "items": {
+              "properties": {
+                "kind": {
+                  "enum": ["model", "material", "texture"]
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      }
+    }
+  ]
+}

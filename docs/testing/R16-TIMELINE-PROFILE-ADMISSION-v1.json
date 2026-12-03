@@ -1,0 +1,15 @@
+{
+  "identity": "r16-timeline-profile-admission/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "policySha256": "17235509eff96614c912684c8725bfc89ac75b45ba06132bd52a8b8ae0fe4669",
+  "audit": "artifacts/engine-functional/r16-bounded-timeline/matrix-aszTsF/audit-a0m6324z/result.json",
+  "auditSha256": "3318231666a23d0c36a5fe8ce5395b0c72c3274789b864c472398ae6a7c8cb3c",
+  "matrixSha256": "8bd1dc931cfe50f6b2811aa62d6365ac8a40d530a75817a7fc3edfc2f05889e0",
+  "problem": "The existing v2 readiness adapter always emits empty profileRefs and NOT_RUN for all current profile state. It cannot consume the newly verified three current bounded sampled windows even as scoped evidence.",
+  "scope": "Current Studio mixed lifecycle sampled peak/close/growth numerical subprofile only. Preserve each independent parent and every original time slot. Compute current process sums from raw identities, never sum independent lifetime peaks. The whole rotating-DPI timeline has an explicit mixed-DPI identity; do not assign it a fabricated fixedDPI. Close samples include all39 cycles grouped by finalDPI; growth compares each of30 measured samples to thatDPI's last fixed warmup boundary. Keep ten growth and thirteen close points perDPI perparent.",
+  "admission": "Bind the exact selected audit/matrix, every declared measured source/artifact and the active policy. Recompute numeric metrics with the existing raw evaluator and validate raw full-window coverage. Missing/stale inputs reject current admission. A profile is always INCOMPLETE for the whole performance/capacity dimensions. Preserve original case/status/error/skip/dependency records; attach only to P85-02-C4,P86-01-C4,P86-02-C2. A hard numerical failure remains visible; alerts do not become functional failures.",
+  "remaining": ["Independent calibrated bounded-retention trend", "Observer timing equivalence", "Unobserved work/resource counters", "Complete frame/GPU and other required host/scenario dimensions", "Second physical endpoint remains DEFERRED_NOT_RUN"],
+  "limits": "Finite100ms coverage is the frozen method, not a demand for unattainable continuous instantaneous observation. No new windows, measurement, product mutation, budget change, formal promotion, installation or publication.",
+  "formalAdmission": false
+}

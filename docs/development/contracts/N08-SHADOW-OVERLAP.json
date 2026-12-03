@@ -1,0 +1,23 @@
+{
+  "identity": "n08-shadow-overlap/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-21T01:29:11.086626+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\shadow-overlap-before-aj67g9n7\\webgl3d-renderer.ts",
+      "sha256": "7bba0126570b53158cba861e4b60d152c46ba458f1835fd53d06b48df0de9528"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/cadence-phases-final-verification.json",
+  "mechanism": "One animation candidate only. After its original submission and before its first suspension, prepare static (non-animation) shadow caster rows from the same detached input. Keep dynamic rows after validated skin output. Merge rows in original drawable order; count and prepare each row once. No added GPU query/poll/task or earlier visible draw. Synchronous and no-shadow paths unchanged.",
+  "ownership": "One transaction-local map keyed by its own detached drawable objects, at most4096 entries and existing per-part caster rows; no global cache/history. Throw cancels the existing candidate; GPU checks, all output validation, error/timeout/device/resize/owner retirement remain unchanged. Static preparation may use original resource admission/upload but never submits shadow/main rendering or touches default framebuffer. Invalid resource failure may be detected before animation completion; either error cancels whole candidate.",
+  "checks": [
+    "Candidate full project type check; static/dynamic order, missing/culled rows, thrown preparation/cancellation and no-pending no-callback targeted assertions",
+    "Current actual Game/Scene frozen stationary pixels, pointer, resize/device,5200ms idle, original two cases and original active-fence injection checks",
+    "Full ordinary A/B1198objects4200draw600warm3600measure; actual callback occurrence, static cache reads and no animation rows cached, no added polls/tasks or main drawing during hook",
+    "Only adopt callback gain>=5percent with no fresh-picture regression, then full120input ABBA bothB P95<=100ms and<=meanA+5ms; do not resample for favorable results"
+  ],
+  "qualification": "NOT_RUN",
+  "ordinaryAdopted": false
+}

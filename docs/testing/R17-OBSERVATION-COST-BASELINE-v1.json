@@ -1,0 +1,27 @@
+{
+  "identity": "r17-observation-cost-baseline/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "originalCases": ["P87-02-C3", "P88-02-C4"],
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "presets": ["2d", "3d", "mixed"],
+  "modes": {
+    "default": {"observe": false, "observeTiming": false, "observeSdkAccess": false},
+    "counters": {"observe": false, "observeTiming": true, "observeSdkAccess": true},
+    "projection": {"observe": true, "observeTiming": false, "observeSdkAccess": false}
+  },
+  "orders": [["default", "counters", "projection"], ["counters", "projection", "default"], ["projection", "default", "counters"]],
+  "warmTicks": 8,
+  "measuredTicks": 24,
+  "seed": 1701,
+  "input": "One ordered Tick per advance; input:neutral/value = tick modulo 5, for all 32 ticks.",
+  "method": "Sequential repetitions, presets, rotated mode order. Each cell has a fresh native process and exact private source clone; the Node observer/compiler cache is shared and this is declared. Opening/closing are separate from Tick timings. Same outside timer and parent CPU bracket in every mode; persist full receipts after each cell, no per-Tick disk writes, forced GC, adaptive warmup or replacement samples.",
+  "requirements": [
+    "All three modes preserve exact authoritative checkpoint at Tick32 within each preset across all repetitions. Do not call component checkpoint equality whole solver/external-I/O rollback.",
+    "Default/projection modes expose no native timing or SDK access samples; counter mode exposes actual bounded one-record timing and SDK work. Projection ownership is absent in other modes and retired on close.",
+    "All ordered receipts commit one Tick; module compilation count remains one and no recurring source work is introduced. Original source bytes stay unchanged.",
+    "Report per-cell warm/measured P50/P95/max, all raw samples and within-repetition contrasts. This 8+24 baseline is not v2 3x100 tail qualification or proof that instrumentation overhead is negligible.",
+    "No existing R17 numeric observer-equivalence tolerance is defined; report measured cost without inventing a percentage threshold. Headless host flags do not cover GUI, MCP transcript/RSS sampling overhead, cold build, full process-tree memory or R16 devices."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

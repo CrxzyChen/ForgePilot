@@ -1,0 +1,345 @@
+{
+  "identity": "engine-framework-rebuild-baseline/1",
+  "date": "2026-10-23",
+  "plan": "engine-product-development/1",
+  "scope": "Documentation rebuild baseline; source audit hashes rechecked, no runtime behavior tests executed.",
+  "sourceBindings": [
+    {
+      "path": "crates/engine-runtime/Cargo.toml",
+      "sha256": "76b74206fc8921ef538c08c295b04d33a99b6c6cbb66e3b247eeb724ec7118c7",
+      "bytes": 821
+    },
+    {
+      "path": "crates/engine-runtime/src/native_execution.rs",
+      "sha256": "765f91195921cdfa680c06bdf28a63c200da5319df04f94280fff05f1102702d",
+      "bytes": 23992
+    },
+    {
+      "path": "crates/engine-runtime/src/native_execution/calls.rs",
+      "sha256": "8f94d7387fb0a55524401ed4e119a8ae2d5c28c2967f6c719fab54ec12d61963",
+      "bytes": 4840
+    },
+    {
+      "path": "crates/engine-runtime/src/native_execution/state.rs",
+      "sha256": "bb89bf4c268ee4a9a8cff6a1c96525622aaf74e6f23883a0d6618029cea5507d",
+      "bytes": 18680
+    },
+    {
+      "path": "crates/engine-runtime/src/native_input_schema.rs",
+      "sha256": "0b18bc1b58ce6c94db2cd15011b7c1d005288e306620a2cda6d8ebd7f2d22d39",
+      "bytes": 4004
+    },
+    {
+      "path": "crates/engine-script-quickjs/src/vm.rs",
+      "sha256": "0c98ef2c331ef77f6c6a99216ecec2211be9b49cab1280f2cd9dc077163bbeae",
+      "bytes": 6012
+    },
+    {
+      "path": "crates/engine-world/src/native_components.rs",
+      "sha256": "2dd197b26bdf7a8bae7e08a6eb8eb4dd6082064a88860fd9bd8c8c660211b229",
+      "bytes": 34752
+    },
+    {
+      "path": "crates/player/Cargo.toml",
+      "sha256": "ef855c9b517dc41f87ac927e9644c0abf6b733da657c87dd73e20658b6c4f82e",
+      "bytes": 1363
+    },
+    {
+      "path": "crates/player/src/main.rs",
+      "sha256": "6b6047f1c20cf77d2fdb2018645e56844a96b9d2a114e77e50034f3600bd9ba7",
+      "bytes": 233995
+    },
+    {
+      "path": "crates/player/src/native_audio_direct.rs",
+      "sha256": "0882063e883c068cc19448e3e552f78bb409815a886da4d1373725c7caaa898e",
+      "bytes": 14097
+    },
+    {
+      "path": "crates/player/src/native_audio_port_v2_direct.rs",
+      "sha256": "f55d93a676ea245232783638c7f0d691419b95d8bf4ef1714f0075ccfa670e74",
+      "bytes": 6137
+    },
+    {
+      "path": "crates/player/src/native_display_preparation.rs",
+      "sha256": "c41f0db1728705f021b90860015ce32fe26ac6a69c53986d09f7609efe2291cb",
+      "bytes": 9865
+    },
+    {
+      "path": "crates/player/src/native_game_host.rs",
+      "sha256": "fc3e5e175064c64a9c8fb63a303503e26620d6a448ba875ea9eaada18f1b413f",
+      "bytes": 12469
+    },
+    {
+      "path": "crates/player/src/native_host_operations.rs",
+      "sha256": "898f8d0cb663482631a97a8af0dc432029c06b7d7e75973ea0bf3b9aeb116f4c",
+      "bytes": 5402
+    },
+    {
+      "path": "crates/player/src/native_platform_window.rs",
+      "sha256": "6433048004396f4912601773541db277534ea1d51a5990f18eb9d2dd61f6a2a4",
+      "bytes": 3506
+    },
+    {
+      "path": "crates/player/src/native_player.rs",
+      "sha256": "de6200f85343ed8462e9052db71cffdeb36d692a0436ba1aff45bc30f1ad72dc",
+      "bytes": 69221
+    },
+    {
+      "path": "crates/player/src/native_player_dispatch.rs",
+      "sha256": "ab852944e502626c49f1d8e0b88e36b61673ceb84743bf038cad9f07b58cf469",
+      "bytes": 83838
+    },
+    {
+      "path": "crates/player/src/native_player_replacement_preparation.rs",
+      "sha256": "760805cbb20037a709c8b6699ac97b058186db99492eaa07afc6a22846152ca9",
+      "bytes": 18040
+    },
+    {
+      "path": "crates/player/src/native_player_worker.rs",
+      "sha256": "00aa19694cd001f7132e8feb8c104ab0c977fc280e5e1cd8ef196771cdd3d3c2",
+      "bytes": 51737
+    },
+    {
+      "path": "crates/player/src/native_pose_preparation.rs",
+      "sha256": "bd81194e2fb39b8b69780526ca8ba861925570291a472bc8b7fa184f770c8352",
+      "bytes": 7742
+    },
+    {
+      "path": "crates/player/src/native_presentation_worker.rs",
+      "sha256": "a351c5d7ccf924f63811b5a932baa08388797f8826080f13cde2a341e384f674",
+      "bytes": 4946
+    },
+    {
+      "path": "crates/player/src/native_render_service.rs",
+      "sha256": "a231267f4ab67483b1dbdf129409e8ffa1381e2bee1a04e20dc52c5d581c8d19",
+      "bytes": 84785
+    },
+    {
+      "path": "crates/player/src/native_resource_service.rs",
+      "sha256": "3e00fec1da143cf66980df4ca7a614f43350fbd0594dada7c3c87befe43c3100",
+      "bytes": 21749
+    },
+    {
+      "path": "crates/player/src/native_save_io.rs",
+      "sha256": "2a29e2a1672659769f882024ffa187ef5e3d0029eb14f88ffe5c4392c2a5a316",
+      "bytes": 5989
+    },
+    {
+      "path": "crates/player/src/native_ui_window.rs",
+      "sha256": "f8d86a8fe66948546f2991d1d2a1ea923631e84acd56c6c28e05ca06c7eac286",
+      "bytes": 29557
+    },
+    {
+      "path": "crates/player/src/native_ui_window_v2.rs",
+      "sha256": "52afe7ad6c794e0bce477921a1b689a7faf8c6c4aa74267a1a0b57e0aa5ff3d6",
+      "bytes": 22760
+    },
+    {
+      "path": "crates/player/src/native_visual_delivery.rs",
+      "sha256": "5a4cb296e50505d0d66a07619d52672a694570d95ece1ece8b1b5c487e3a6b7e",
+      "bytes": 12079
+    },
+    {
+      "path": "sdk/game-sdk/game-sdk.d.ts",
+      "sha256": "d63bfd63dab62207d9c39ceedcc98c047ba3b24d23dfe11a462876e9de3d3c9a",
+      "bytes": 18706
+    },
+    {
+      "path": "studio/workspace/native-preview-service.ts",
+      "sha256": "ed30dd8e7aa7fcb347cc6c9b8741c88575ed142ed24edb93f4672594d34b6087",
+      "bytes": 13257
+    }
+  ],
+  "previousBaseline": "artifacts/engine-framework-docs-2026-10-23-2vb7tvod/originals/docs/development/ENGINE-BASELINE.json",
+  "previousSourceReview": "artifacts/engine-product/N08/mainline-review-6ehrp196/source-audit.json",
+  "preservedAcceptance": "artifacts/engine-framework-docs-2026-10-23-2vb7tvod/preserved-acceptance.json",
+  "ordinaryEvidence": {
+    "path": "artifacts/engine-product/N08/host-services-verification-7zivz9gs/background-replacement-preparation-acceptance.json",
+    "sha256": "a9f71f1deccd76adbe075d38e7385fc92b3e28b5e080f1563a41a97d02a3108e",
+    "use": "Existing ordinary-entry evidence only; this review does not execute or extend it."
+  },
+  "priorArchitectureProgress": {
+    "date": "2026-10-22",
+    "decision": "docs/architecture/0032-asynchronous-game-host-services.md",
+    "currentTask": "N08-02",
+    "sequence": [
+      "N08-04",
+      "N08-05",
+      "N08-06",
+      "N08-07",
+      "N08-08",
+      "N08-09",
+      "N08-02",
+      "N08-03"
+    ],
+    "authorization": "Owner authorized responsibility naming and asynchronous GameHost services; move ordinary render preparation and GPU submission off the window thread first, retain validation/failure handling, then validate input/lifecycle/60Hz. Owner additionally authorized full GameHost event-loop diagnosis and evidence-led background migration, retaining validation/failure and input/lifecycle/60Hz checks.",
+    "priorEvidence": "Preserved; no performance acceptance promoted.",
+    "executionStages": [
+      {
+        "id": "owner",
+        "status": "VERIFIED_ORDINARY",
+        "deliverable": "调度与模拟同线程直接调用，移除逐 Tick 内部命令/回执；先验证",
+        "evidence": "artifacts/engine-product/N08/host-services-verification-bzrgyrhs/simulation-owner-acceptance.json"
+      },
+      {
+        "id": "presentation",
+        "status": "VERIFIED_ORDINARY",
+        "deliverable": "显示节奏独立调度，版本姿态后台准备，不阻塞窗口输入",
+        "evidence": "artifacts/engine-product/N08/host-services-verification-p_mbimx2/architecture-stage-acceptance.json"
+      },
+      {
+        "id": "audio",
+        "status": "VERIFIED_ORDINARY",
+        "deliverable": "音频控制独立分流，保留准入与失败退休",
+        "evidence": "artifacts/engine-product/N08/host-services-verification-p_mbimx2/architecture-stage-acceptance.json"
+      },
+      {
+        "id": "render-owner",
+        "status": "VERIFIED_ORDINARY",
+        "deliverable": "按职责命名；渲染准备/GPU提交独立所有者，窗口输入和音频不等待渲染",
+        "evidence": "artifacts/engine-product/N08/host-services-verification-f7nxmdsi/render-owner-acceptance.json"
+      },
+      {
+        "id": "qualification",
+        "status": "PARTIAL_ORDINARY_FULL_MATRIX_PENDING",
+        "deliverable": "两端输入/生命周期/完整帧及60分钟稳定性",
+        "evidence": "artifacts/engine-product/N08/host-services-verification-f7nxmdsi/render-owner-acceptance.json"
+      },
+      {
+        "id": "game-host-event-loop",
+        "status": "VERIFIED_ORDINARY",
+        "deliverable": "完整窗口回调/消息等待诊断；GPU实例与设备/管线后台初始化，保留窗口/Surface及必要校验同步边界，验证启动取消和输入一次性交接",
+        "evidence": "artifacts/engine-product/N08/host-services-verification-mjbofrjt/game-host-event-loop-acceptance.json"
+      }
+    ],
+    "serviceAutonomy": {
+      "authorizedAt": "2026-10-23",
+      "sequence": [
+        "audio-direct",
+        "display-projection",
+        "load-preparation"
+      ],
+      "status": "VERIFIED_ORDINARY_NOT_FULL_QUALIFICATION",
+      "evidence": "artifacts/engine-product/N08/host-services-verification-7zivz9gs/background-replacement-preparation-acceptance.json"
+    },
+    "mainlineOrganization": {
+      "date": "2026-10-23",
+      "status": "REVIEWED_PROPOSAL_IMPLEMENTATION_NOT_STARTED",
+      "document": "docs/development/ENGINE-MAINLINE-ARCHITECTURE.md",
+      "sourceAudit": {
+        "path": "artifacts/engine-product/N08/mainline-review-6ehrp196/source-audit.json",
+        "sha256": "7a6a9f327363f06af63c79253f7f314b508f1f56c328c6b0583e16bb07d5c252"
+      },
+      "scope": "Owner-requested current architecture review, state ownership, module boundaries and refactoring proposal; no runtime changes or new feature/performance acceptance.",
+      "mainline": [
+        "输入处理",
+        "控制与规则执行",
+        "Runtime演进与提交",
+        "后续计算",
+        "输出"
+      ],
+      "executionModel": "DEFERRED_BY_OWNER",
+      "steps": [
+        {
+          "id": "contracts",
+          "title": "契约与基线冻结",
+          "status": "PROPOSED_NOT_STARTED"
+        },
+        {
+          "id": "input-boundary",
+          "title": "输入与窗口边界",
+          "status": "PROPOSED_NOT_STARTED"
+        },
+        {
+          "id": "runtime-ownership",
+          "title": "控制与运行会话归属",
+          "status": "PROPOSED_NOT_STARTED"
+        },
+        {
+          "id": "commit-projection",
+          "title": "提交提取与后续计算",
+          "status": "PROPOSED_NOT_STARTED"
+        },
+        {
+          "id": "output-composition",
+          "title": "输出服务与组合入口",
+          "status": "PROPOSED_NOT_STARTED"
+        },
+        {
+          "id": "ordinary-validation",
+          "title": "业务主线普通验收",
+          "status": "PROPOSED_NOT_STARTED"
+        },
+        {
+          "id": "execution-model",
+          "title": "职责稳定后另议执行模型",
+          "status": "PROPOSED_NOT_STARTED"
+        }
+      ],
+      "qualification": "UNCHANGED_NOT_QUALIFIED",
+      "existingDecisions": "Preserve ADR 0027–0032, sole runtime, world/guest separation, original assertions, failure handling and existing evidence limits."
+    }
+  },
+  "knownFailures": "Original task implementation logs and all evidence remain in archived plan and original artifact paths; not closed by reconstruction.",
+  "incompleteTasks": [
+    "N06-01",
+    "N08-01",
+    "N08-09",
+    "N08-02",
+    "N08-03",
+    "N09-01",
+    "N09-02",
+    "N09-03"
+  ],
+  "externalConstraints": [
+    {
+      "id": "audio-device",
+      "label": "第二真实音频设备",
+      "status": "OWNER_DEFERRED",
+      "tasks": [
+        "N06-01"
+      ]
+    },
+    {
+      "id": "gpu-capture",
+      "label": "管理员 GPU 采集",
+      "status": "OWNER_DEFERRED",
+      "tasks": [
+        "N08-02"
+      ]
+    },
+    {
+      "id": "dpi",
+      "label": "原生 192 DPI 环境",
+      "status": "UNAVAILABLE",
+      "tasks": [
+        "N05-03"
+      ]
+    },
+    {
+      "id": "audio-listening",
+      "label": "N06-01-A2人工听音",
+      "status": "OWNER_DEFERRED",
+      "tasks": [
+        "N06-01",
+        "N10-06"
+      ]
+    },
+    {
+      "id": "heap-admin-environment",
+      "label": "Windows堆采样需要实际管理员执行环境；同意不等于已提升",
+      "status": "WAITING_FOR_ENVIRONMENT",
+      "tasks": [
+        "N08-01"
+      ]
+    }
+  ],
+  "qualification": {
+    "newFramework": "NOT_STARTED",
+    "stable60Hz": "NOT_QUALIFIED",
+    "fullMatrix": "NOT_RUN",
+    "longRun60Minutes": "NOT_RUN",
+    "physicalInputToPhoton": "NOT_RUN",
+    "manualListening": "OWNER_DEFERRED"
+  }
+}

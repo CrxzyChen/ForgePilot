@@ -1,0 +1,18 @@
+{
+  "identity": "r17-workbench-file-review/2",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "authority": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "scope": "Fix initial and restored Workbench text Diff views so omitted proposal content is never treated as an empty file. Add a trusted, version-bound complete-file review IPC port and execute reconstruction in the existing preview child process. This is the text-view leg of full UI review adoption; binary presentation and global UI v2 admission remain separate requirements, not silently waived.",
+  "read": "Request contains only change id, exact proposalHash, proposal path and host-managed request id. Validate fields before work. Read exact before/after evidence via existing hash-bound service, preserving null hash as absence and SHA256(empty) as an existing empty file. Each complete side uses the existing32MiB selected-file limit. Return both sides once via local IPC, not repeated whole-file reads per page; no new public MCP limit is changed.",
+  "execution": "Reuse preview-worker process and its parent-owned scratch cleanup, minimal environment, timeout and close-before-result lifecycle. Main uses existing two-slot owned preview admission and workspace/request cancellation. No main-process preview reconstruction, arbitrary executable selection, approval, apply or authoritative source write is added.",
+  "renderer": "A common loader verifies id/proposal/path/hash/absence/text completeness and final UTF8 hashes. Initial open and restored tabs use the same loader. Show existing loading/error styles, allow close and explicit retry, and cancel pending work on tab switch/close or workspace retirement. Do not let an old completion update another tab or project. Drop retained Diff text for closed tabs.",
+  "unsupported": "Binary or unavailable historical content is an explicit unavailable/error state, not blank text or fabricated review. This increment does not claim binary UI rendering, full proposal approval readiness, capacity maxima or performance qualification.",
+  "cases": [
+    "A real Electron Workbench opens a large Unicode before/after proposal with omitted inline text and displays exact Monaco model hashes and lengths; reload/restored tab yields the same evidence.",
+    "Actual empty file is distinct from unavailable binary content. Failed/stale or corrupt reconstruction never creates a misleading empty Diff or writes source.",
+    "Closing/switching during loading, retry after a failure and reopening cannot publish stale results or retain closed Diff text. Verify relevant worker/request cancellation and bound input identity.",
+    "Original file-review and transaction authority assertions remain; inspect actual Electron layout and loading/error states without changing the Studio visual language."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

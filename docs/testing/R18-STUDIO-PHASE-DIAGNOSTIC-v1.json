@@ -1,0 +1,22 @@
+{
+  "identity": "r18-studio-phase-diagnostic/1",
+  "kind": "BOUNDED_COST_DIAGNOSTIC_NOT_QUALIFICATION",
+  "originalCases": ["P91-02-C1", "P91-02-C3"],
+  "baseline": "artifacts/engine-functional/r18-studio-progress-triage/review-qphv_hva/record.json",
+  "baselineSha256": "21abd284c5bfe49886267c59b64233efc9fdb9cb397e265e100a4fdfe7596c6e",
+  "preset": "mixed",
+  "continuousSeconds": 30,
+  "maximumRetainedAdvances": 4096,
+  "phases": ["native-wait", "post-native", "ui-publication", "summary-publication", "advance-total", "inter-advance-gap"],
+  "method": "Copy the existing bound action-preflight actor with explicit diagnostic identity; add one fixed 30-second continuous interval before its existing five recovery events. Transform only private main-bundle timing statements around the ordinary advance path. Retain existing functional assertions, source equality and owner retirement. No synchronous writes during advances; flush bounded records on normal quit.",
+  "limits": [
+    "Instrumentation overhead is not calibrated. Phase values localize candidates only.",
+    "Native wait includes host transport, worker scheduling and native execution, not CPU time alone.",
+    "Summary publication includes the synchronous callback; renderer and compositor completion are excluded.",
+    "Development native binaries and actual Studio client geometry remain bound separately from Release Player evidence.",
+    "No forced GC, heap caps, content reduction, skipped Tick, changed budget, device recorder, installation or active-client replacement."
+  ],
+  "stop": "One mixed diagnostic run; stop on missing phase records, owner failure, functional failure or retention overflow. Use measured dominant phase to choose the next edit or narrower attribution. Do not repeat unchanged long runs.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

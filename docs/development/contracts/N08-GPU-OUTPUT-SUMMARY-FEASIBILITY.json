@@ -1,0 +1,41 @@
+{
+  "identity": "n08-gpu-output-summary-feasibility/1",
+  "status": "FROZEN_BEFORE_PROTOTYPE",
+  "basis": "artifacts/engine-product/N08/resource-dependency-progress-ck2p6_go/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-numeric-kernel.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-summary-before-ydvqe3i_\\skin-output-numeric-kernel.ts",
+      "sha256": "76c55e2d9c190e029e80213279a1835ab06191da511e5e3eee667c2658943ff7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-summary-before-ydvqe3i_\\selected-skin-output-pool.ts",
+      "sha256": "1ffe07dfb8b4f48637e580a91a38fe3669085beb053a1eb6c37f69ce11c813f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-summary-before-ydvqe3i_\\webgl-animation-skinner.ts",
+      "sha256": "53207f84a1105e6f4cb9e72f170fdad4d4f6e71e007050fde2a15d471edf3e27"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-summary-before-ydvqe3i_\\controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    }
+  ],
+  "scope": "Isolated actual WebGL2 feasibility only; no ordinary runtime imports or production edits. Non-morph output only. Morph remains original full binary64 CPU validation. Use actual 64B/vertex GPU output buffer, preserve every original tangent sentinel and x/y/z finite check plus first-error order. GPU unsigned-integer texture/TF reduction uses original float32 bits, not float min/max or a sampled checksum. Ordered integer keys preserve subnormals and signedzero; CPU combines every block summary in vertex order with original min/max and original errors. All source bytes remain unchanged.",
+  "limits": {
+    "vertexBytes": 64,
+    "blockVertices": 256,
+    "maxBytes": 16777216,
+    "summaryBytesPerBlock": 32,
+    "submissionDeadlineMs": 5000
+  },
+  "validation": [
+    "Actual GL output versus unchanged CPU kernel over exact bits, extremes/subnormals/signedzeros, sentinel-before-coordinate and earliest-invalid ordering, chunk boundaries/late corruptions,partial bounds,unaligned finalblock and emptyranges. Preserve original morphpath as unsupported by prototype,not relaxed.",
+    "Actual WebGlSkinner transform-feedback output and independently poisoned GPU-buffer bytes,not only CPU-uploaded fixtures. Restore all touched foreign GLstate; allocation/error/device/cancel/close ownership bounded. No samples dropped.",
+    "Separate paired full3MiB readback+CPU versus GPU copy/reduction+summary readback on sameactual buffers. Include GPU completion and all measured extra work, raw samples retained. Diagnostic only, no ordinary-input benefit claim."
+  ],
+  "qualification": "NOT_RUN. Shader equivalence and microtiming do not establish production lifecycle,ordinary input,full frame orphysical scanout. Integrate only after exactness/ownership/cost evidence; reject or retain original fallback if unmet."
+}

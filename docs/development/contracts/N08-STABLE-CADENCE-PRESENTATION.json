@@ -1,0 +1,24 @@
+{
+  "identity": "n08-stable-cadence-presentation/1",
+  "status": "FROZEN_BEFORE_ANALYSIS",
+  "task": "N08-02",
+  "method": "Keep4200callback/nativeTick collection separate. Analyze existing first8input trace by exact AnimationFrame args.id and begin_frame_id pairing to AnimationFrame::Presentation on same renderer PID/TID. Pair b/e spans by track and nest order; retain missing, boundary and no-publication frames. Map app kind14 only through alreadyvalidated renderer/trace clock, require containment in one Render span. This associates submission with the browser frame, not pixel verification orphysicalscanout.",
+  "scope": "Distinguish frame pre-render work, Render span, render-end to presentation-feedback, begin-to-feedback latency and feedback cadence. Neveraddindependentquantiles; noGPUdurationinferred. No N08 acceptance from~1s diagnostic.600warm3600callback currentordinary capture validates native60Hz separately.",
+  "reference": "https://chromium.googlesource.com/chromium/src/third_party/+/refs/heads/main/blink/renderer/core/frame/animation_frame_timing_monitor.cc",
+  "referenceLimit": "Official main-branch source shows Presentation trace timestamp sourcedfrompresentation_feedback.timestamp. Exact152.0.7977.65tag unavailable viawebtool, so this is schema interpretation, not proof of exactinstalledsource. Trace frameidentities andtimestamps are primarymeasurement.",
+  "qualification": "NOT_RUN",
+  "hashes": {
+    "D:\\game-creator\\studio\\electron\\renderer\\native-ui-surface-v2.ts": "1573ce332b3b2eac7be540a9b862164489b78fe2f4ebe7fd78c6f24f2a602ff3",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78",
+    "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-lZs7P3\\capture-hNObzJ\\result.json": "509ad55e8284ccedf4bf8c166751ee427ecb154b63446bbe06300dbd9bfb70e1",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-oJwkrH\\capture-Yc3xrF\\result.json": "270a030171eaf7bee96d5613b17f1011debdb70f5d92e5f76c54f71b4e61994c"
+  },
+  "schemaCorrection": {
+    "failedAssumption": "Requiring equal begin_frame_id on both endpoints rejects32 actual pairedtraceIDs; feedback sequence advances byone.",
+    "rule": "Official callback captures trace_id atrequest andusesit atfeedback. Join exact args.id/samePID/TID/track, retain both begin_frame_ids andtheiradvance; requirematching sourceandnonreversedsequence. Do not infer displayedgameTick fromeitherframeID.",
+    "frozenOriginal": "D:\\game-creator\\artifacts\\engine-product\\N08\\browser-feedback-before-fix-67d6i9cc",
+    "scope": "Measurement schema correction, not relaxation of product budgets or input assertions."
+  }
+}

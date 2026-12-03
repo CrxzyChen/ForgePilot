@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "2.0.0-alpha.1",
+  "id": "fixture:scene",
+  "name": "Native input fixture",
+  "space": "2d",
+  "objects": [
+    {
+      "id": "fixture:actor",
+      "name": "Actor",
+      "enabled": true,
+      "parentId": null,
+      "order": 0,
+      "components": [
+        {
+          "id": "instance:position",
+          "type": "fixture:position",
+          "enabled": true,
+          "data": { "x": 0 }
+        }
+      ]
+    },
+    {
+      "id": "fixture:empty",
+      "name": "Empty",
+      "enabled": true,
+      "parentId": null,
+      "order": 1,
+      "components": []
+    }
+  ]
+}

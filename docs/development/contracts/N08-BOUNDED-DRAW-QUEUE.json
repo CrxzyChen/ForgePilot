@@ -1,0 +1,29 @@
+{
+  "identity": "n08-bounded-draw-queue/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": {
+    "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\bounded-draw-before-3np9m__7\\webgl3d-renderer.ts",
+    "sha256": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534"
+  },
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\bounded-draw-before-3np9m__7\\webgl3d-renderer.ts",
+      "sha256": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534"
+    }
+  ],
+  "basis": [
+    "artifacts/engine-product/N08/input-capture-page-prepared-1ExaaM/capture-d9xxAu/input-publication-waits-analysis.json",
+    "artifacts/engine-product/N08/input-capture-page-prepared-YnxvvZ/capture-5cnsDG/result.json"
+  ],
+  "behavior": "At most two submitted complete main frames per viewport, plus at most one unpublished animation candidate. FIFO nonblocking completion admission; full capacity blocks new candidate start. No early drawing, altered tick, pixel quality or synchronized presentation changes. Existing whole-snapshot validation, resource scope checks, zero-timeout polls and2prep tasks retained. New evidence: main completion acknowledgement18-28ms while measured GPU sections individually below2ms P95. This differs from rejected preparation overlap, which still waited for prior main before drawing.",
+  "failure": "Known poll/device/GL failure cancels every queued fence and pending generator; cleanup attempts all owners even if one cleanup throws. No solver or external I/O rollback. Before completion notification, two submitted frames may exist; no claim that already-submitted GPU work can be recalled.",
+  "checks": [
+    "Frozen original one-slot three cases remain unchanged",
+    "FIFO slots, full-capacity backpressure, owner/resources/device/error/disposal cleanup, no leaked generator after throwing cancellation",
+    "RealGameScene complete PNGs/pointer/idle/device/retirement; forced outstanding main slots reach exactly2, animation never read before ready",
+    "Uninstrumented120input candidate/control/repeat with original100ms budget; retain only both candidate P95 improve >=5ms against control"
+  ],
+  "qualification": "NOT_RUN"
+}

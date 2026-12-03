@@ -1,0 +1,24 @@
+{
+  "identity": "r16-glyph-context-native-control/2",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "product": "studio/electron/renderer/native-ui-glyph-cache-v2.ts",
+  "baseline": "artifacts/engine-functional/r16-glyph-context-native-control/baseline.ts",
+  "baselineSha256": "33cf81470dfb70f3a4c3e643815be533f12727d348e7f6dab4618931d83390ba",
+  "candidate": "artifacts/engine-functional/r16-glyph-context-native-control/candidate.ts",
+  "candidateSha256": "d15091b70b49c8e60c7d04fe2ceb3dfe8b444e51ef3d50d115d059bffc79ec40",
+  "candidateProvenance": "Exact previously isolated empty-context candidate; maintains constructor failure reset. Pool still not adopted. Current baseline includes constructor exception cleanup.",
+  "arms": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate"
+  ],
+  "workload": "Each fresh Electron parent owns one renderer. Pinned real font,30 independent cache open/close cycles,120 rAF frames/cycle,24 text rows/frame,three raster DPI values rotating and halfway transition. Native glyph drawing to actual HTML canvas; final composed PNG per cycle, zero canvas and dispose cache before31 complete process-tree boundaries. Context observer keeps only numeric counts, never references. No forcedGC, heap snapshots, profiler, pool caps or excluded descendants. All bundles built before any arm runs.",
+  "endpoint": "For each arm record every after-close renderer RSS/privateBytes and complete process-tree sum; peak growth measured against first closed cycle. Root/renderer PID and birth identities must remain stable. Six independent parents in AB/BA/AB order; PNG/geometry/rasterization work must match between modes.",
+  "signal": "Only a diagnostic signal if baseline median renderer peak growth is positive and candidate median is at least20% and2MiB lower, with candidate lower in all3 adjacent pairs. Record all runs regardless of result. This predicate is not an engine acceptance gate.",
+  "adoption": "No product adoption in this study. Prior pool fullWorkbench32MiB FAIL remains. Diagnostic omits fullWorkbench/simulation/audio/IPC and cannot replace original qualification. Any reconsideration requires separately justified scoped adoption and full original acceptance.",
+  "qualification": "NOT_RUN",
+  "windowPrecondition": "Show the700x700 diagnostic window without activation before initial sampling. Initial hidden-window run produced one120frame cycle in about120seconds, hit180second arm deadline and aborted remaining arms; preserve0/7failed receipt. Frame/cycle counts, source variants and signal predicate unchanged. No reuse of partial arm as result."
+}

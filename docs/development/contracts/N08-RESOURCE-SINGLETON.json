@@ -1,0 +1,11 @@
+{
+  "identity": "n08-resource-singleton/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "source": "D:\\game-creator\\studio\\electron\\renderer\\viewport-resource-targets.ts",
+  "sourceSha256": "7111e0b1b455cd5355a293fafe50ea832a5a7785e90f0fbaeab7d93dd61eadac",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\resource-singleton-before-m1c8ryfn\\viewport-resource-targets.ts",
+  "basis": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-u9ZoBw\\capture-FseYIZ\\resource-selection-phases-analysis.json",
+  "behavior": "Only receiver-private drawable arrays: reuse a single function-local one-element array for no-LOD asset traversal. No cross-call retention or semantic cache. All declared LOD still goes through original nativeMeshLodResources validation and iteration. Generic/mutable/accessor/deep-frozen unowned inputs keep original helper. Same target order, deduplication, keys and serialized values; no shader, scheduler, ownership or visual changes.",
+  "retention": "Local complete content selector median improvement at least10percent over21alternating rounds/96warm/24changingframes; exact targets/errors and generic access order, original21content invalidations, GameScene2lifecycle. Only then ordinary control plus two120input candidates <=100ms and <=control+5ms. Preserve every failure; restore source exactly if local or ordinary gate fails. Diagnostic1.19million scopes added overhead, not ordinary performance comparison."
+}

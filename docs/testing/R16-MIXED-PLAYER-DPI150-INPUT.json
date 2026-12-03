@@ -1,0 +1,10 @@
+{
+  "identity": "r16-mixed-player-attached-dpi150-input/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/testing/R16-MIXED-PLAYER-INPUT-JOURNEY.json",
+  "scope": "Run the complete unchanged mixed UI200/audio32 input journey on an already attached actual144DPI monitor. Current Release, original8window cases and65phase assertions. No OS display-setting change.",
+  "selection": "Read-only EnumDisplayMonitors/GetMonitorInfo/GetDpiForMonitor. Require exactly one attached monitor with effective144x144DPI and enough work area for1920x1080client plus borders. Move only the newly launched PID-owned test window into that monitor. Wait actual GetDpiForWindow=144 and client=1920x1080 before original warmup. Subsequent resize1200x680 and restore use actual1.5 conversion once.",
+  "assertions": "All original helper body/expected vectors/assertions execute unchanged. Only a wrapper around initial window discovery positions the owned window and records actual geometry. Reject missing monitor, wrong DPI, occlusion, input mismatch, failed cursor/device retirement or original fractional wheel conversion mismatch. No screenshot retry or changed acceptance thresholds.",
+  "limits": "Posted Win32 functional input, not physical hardware input or latency qualification. Original12/24 wheel f32 precision remains explicit; this does not accept exact20row alignment. No200%DPI,scene/source/glyph-pressure/lifecycle/endpoint/performance/full-round acceptance.",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,17 @@
+{
+  "identity": "r17-changeset-list-work/1",
+  "status": "FROZEN_BEFORE_TARGETED_WORK_BASELINE",
+  "originalCases": ["P88-01-C4", "P89-02-C2"],
+  "trigger": "artifacts/engine-functional/r17-workbench-authoring-cost/changeset-list-slow-baseline-f__7z0a5/result.json",
+  "scope": "Isolated unit work counts for the real StudioChangeSetService.list implementation. Use retained actual proposals and transaction receipts in owned temporary directories, with an explicitly controlled receipt-registry test double. No GUI, native process, real transaction lock/recovery, latency or full-case qualification claim.",
+  "evidence": "artifacts/engine-functional/r17-workbench-authoring-cost/delivery-boundary-verified-w8__o2ap/verification.json",
+  "presets": ["2d", "3d", "mixed"],
+  "recordCounts": [1, 8, 24],
+  "calls": ["first full list", "unchanged repeated list", "same-length same-mtime external metadata change"],
+  "countedWork": ["stored-change directory enumerations", "stored-change file reads", "base64 Buffer.from calls and decoded bytes", "structuredClone calls", "complete public return UTF-8 bytes"],
+  "semanticRequirements": ["Keep every selected record and all public fields, including complete diffs and operation data", "Return isolated values so caller mutation cannot alter later results", "Observe the external metadata edit even when length and timestamp are unchanged", "Preserve ordinary persisted bytes except the explicitly owned test edit; preserve all original evidence"],
+  "target": "For unchanged records with no recovery transition, listing public records should not decode approvedFiles/originalFiles binary bodies that are discarded before returning. Target zero such base64 decodes; complete public return size and isolation are retained, not optimized away. File-read/enumeration/clone counts remain descriptive; this contract does not grant an unsafe cache or require zero authoritative reads.",
+  "decision": "Record the current target failure before implementation. Collection/checker success is distinct from the zero-decode work target. Never turn counts into a millisecond claim or attribute every observed tail miss to this work.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

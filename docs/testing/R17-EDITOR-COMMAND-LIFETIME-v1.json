@@ -1,0 +1,16 @@
+{
+  "identity": "r17-editor-command-lifetime/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "source": "studio/electron/renderer/SourceEditor.tsx",
+  "monaco": "0.52.2",
+  "cycles": 20,
+  "requirements": [
+    "Mount actual React SourceEditor/DiffEditor in private Electron using installed Monaco; count actual CommandsRegistry and keybinding-service registrations, never mock registration/disposal.",
+    "Each source contributes one owned save action; each diff contributes four F7/Shift-F7 actions. After unmount all owned registrations return to pre-mount counts without forced GC.",
+    "Changing diff content retires previous registrations/models. Keep source models' intentional document lifetime.",
+    "Two simultaneous source editors: Ctrl+S saves only focused owner; two simultaneous diffs: F7/Shift-F7 affect only focused owner and work from both sides.",
+    "Preserve layout/theme/read-only controls and approval gates; no list truncation or budget changes."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,13 @@
+{
+  "acceptanceId": "P59-02",
+  "revision": "native-sdk-access-wire/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "Explicit observe_sdk_access=true on native-session/6 open/restore/scene replacement enables a versioned sdk_access_work receipt; omitted selection preserves old receipt shape",
+    "Receipt counters include failed tick entries, remain unchanged on exact request retry, and exclude authoritative checkpoints",
+    "NativeProjectSession and worker-host paths validate exact diagnostic keys, version, safe nonnegative integers and overflow boolean; requested diagnostics may not silently disappear",
+    "Plain and observed 512-object/256-active ordinary SDK fixtures produce identical checkpoints with 2048 readField and 256 writeField entries per executed tick",
+    "Restore preserves selection but resets counters for the new world; three independent repetitions cover direct and worker-host paths",
+    "Evidence distinguishes host diagnostic delivery from MCP discovery and performance qualification"
+  ]
+}

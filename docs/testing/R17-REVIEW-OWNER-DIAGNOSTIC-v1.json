@@ -1,0 +1,58 @@
+{
+  "identity": "r17-review-owner-diagnostic/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "historyResult": "artifacts/engine-functional/r17-workbench-long-session-phases/diagnostic-vs4N6T/1-mixed-common/result.json",
+  "historyResultSha256": "dad46aacc173b2a0790a789f8ae73656fd5612e5b9b9276fc86da7b9977e444c",
+  "repairAudit": "docs/testing/R17-DIFF-REGISTRY-REPAIR-BINDING.json",
+  "prepared": {
+    "candidate": "artifacts/engine-functional/r17-review-owner-diagnostic/prepared-xo9duk/prepared.json"
+  },
+  "preset": "mixed",
+  "priorHistory": 864,
+  "cycles": 256,
+  "snapshotEveryCycles": 32,
+  "contentSize": [
+    1440,
+    920
+  ],
+  "limits": {
+    "singleReplyBytes": 134217728,
+    "compressedRepliesBytes": 8589934592,
+    "actionSeconds": 90,
+    "cellSeconds": 1800,
+    "metadataJournalBytes": 268435456,
+    "phaseJournalBytes": 67108864
+  },
+  "workflow": "New private bundle with the narrowly scoped diff registry ownership repair and fresh864-history clone as large-history control. One pending proposal,256ordinary full metadata/file confirmation and cancel cycles,865cards, no approval/apply. Preserve authored files, prior864changes/864receipts and audit prefix. Normal close only; fail first without retry. Additional private observer stores only weak editor/host references and scalar count receipts. Original five DOM WeakRefs and original business/phase assertions remain unchanged.",
+  "observation": "Store exactly five WeakRefs per cycle: one dialog and two Monaco DOM roots after metadata, two new Monaco DOM roots after file. Never store DOM nodes strongly in observer state. At initial and every32closed cycles, read weak liveness/connection/counts in one synchronous task, Runtime.getHeapUsage and Memory.getDOMCounters. Keep per-cycle capture receipts. Track all Runtime.evaluate returns and any objectId handles; do not add object groups or change evaluation behavior. Save actual CDP protocol. Maximum1280WeakRefs; no Debugger, HeapProfiler, heap snapshot, forcedGC, model enumeration, resource limits or delayed favorable sample selection.",
+  "methodDecision": "Installed V815.2.124.18 source already retained under r16-audio-retention-diagnostic/review shows inspector startSampling sets kSamplingForceGC and GetAllocationProfile performs it. Do not use sampling retrieval despite its allocation-attribution appeal. Runtime heap counters and weak liveness are passive diagnostics, not retained-size proof.",
+  "interpretation": "WeakRef.deref temporarily keeps a target alive only within that observation job; observations may still perturb GC scheduling. Cleared references establish collection for those particular DOM objects. Remaining references without forcedGC do not prove leaks or identify retaining owners. DOM/event counters include uncollected objects. Heap statistics are isolate-wide, not per-object/RSS. No timing comparison or performance/memory qualification from this instrumented single cell. Compare closed-dialog weak collection against the preserved baseline, without requiring every recent dialog to collect or changing GC. Registry closure is separately asserted by the component test. No formal retention-size claim.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "baselineVerification": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-review-weak-owners\\candidate-UmNawq\\verified.json",
+    "sha256": "3ea7d6f95820dd37c7f6443d3a8567b52c1aa4b9229441de8955a71ade30a72b"
+  },
+  "observerControlVerification": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-review-stable-timing-control\\candidate-HlKeGi\\verified.json",
+    "sha256": "19962275ce904a3565928c49173cd982033b26952cba0421f344d695ca8a7a4e"
+  },
+  "ownerObservation": {
+    "source": "scripts/engine/r17-diff-owner-observer.ts",
+    "sha256": "0ac859fc1fd87629667627dd6a5d5a154bd8aff125ba9bac7f2b269a49a0d308",
+    "limit": 1024,
+    "types": [
+      "metadata-diff",
+      "metadata-host",
+      "file-diff",
+      "file-host"
+    ],
+    "injection": "Import a read-only WeakRef and scalar registry observer into a private cloned renderer bundle; same production SourceEditor/owner modules, ordinary business IPC, original review and weak DOM observations. No production source hook or dependency mutation.",
+    "assertions": [
+      "One live registered diff and one connected keybinding container during each metadata/file review.",
+      "Zero registered diffs and keybinding containers after every close; replacing metadata with file must retire the former registry entry.",
+      "Record WeakRef collection for actual editor objects and their outer container separately at original32cycle snapshot boundaries; no forced GC or assumed collection threshold."
+    ]
+  }
+}

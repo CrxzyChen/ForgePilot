@@ -1,0 +1,10 @@
+{
+  "identity": "n08-transferred-scalar-charge/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "before": "artifacts/engine-product/N08/transferred-scalar-charge-before-yhooohxk/result.json",
+  "finding": "Current main playback profiles include private render freezing and publication charge walking. Both enumerate newly detached scalar arrays/records. Existing per-owner caching already handles previously measured frozen subtrees; retain it.",
+  "scope": "Compute exact scalar-only container accounting during existing trusted detached-render freeze. Replace proof WeakSet with WeakMap whose value is null for other containers or an immutable scalar charge. No new registration API, protocol, SDK, buffer ownership or runtime state.",
+  "proof": "Only fully frozen own-enumerable string-key containers whose values are null/undefined/boolean/number/string. Compute32container bytes plus16+2*key.length perfield and original scalar8 or16+2*string.length; retain exact scalar child count and height0or1. Nested objects, buffers, accessors outside the trusted structured-clone channel and unsupported scalar kinds do not get this optimization. Proofs are weakly owned and do not retain DTOs or child arrays.",
+  "admission": "After original prototype/cycle/cache checks, consume proof only if byte limit, absolute depth128 and total logical node limit131072 are all already satisfied. Otherwise use the unchanged original walk, preserving error precedence. Keep exact returned bytes and visited counts, original frozen-cache behavior, mutable backing-store accounting, proxy/accessor rejection and failed-session handling.",
+  "verification": "Original transferred proof/accounting/port-bound assertions unchanged. Differential cold/hot/partial/repeated-alias/exactlimit/depth/node-limit checks against frozen source; actual mixed native Worker through controller speed transition; measure scalar enumeration removal without claiming allocator or CPU qualification. Current full ordinary window using existing source-valid native binaries; keep60Hz/100ms. No install/publication."
+}

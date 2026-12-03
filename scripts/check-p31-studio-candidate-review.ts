@@ -52,7 +52,7 @@ function authoritativeDigest(root: string): string {
 }
 
 try {
-  cpSync(join(repository, 'examples', 'tank-arena'), projectRoot, {
+  cpSync(join(repository, 'fixtures', 'authoring', 'tank-arena'), projectRoot, {
     recursive: true,
     filter: (source) =>
       !['.git', 'out', 'dist'].includes(source.split(/[\\/]/u).at(-1) ?? ''),

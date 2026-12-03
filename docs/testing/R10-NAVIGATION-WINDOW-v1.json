@@ -1,0 +1,15 @@
+{
+  "version": "r10-navigation-window/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Development build service, ordinary 3D/mixed navigation projects, actual Player GPU surface and host render-projection parity",
+  "fixture": "Verified R10-NAVIGATION-PLAYER-v1 projects, with cyan box agent marker, gray floor, orange physical wall, fixed perspective camera; physics and navigation script unchanged",
+  "captureTicks": [1,80,202,501],
+  "checks": [
+    "Build through StudioGameBuildService development target, copy output to isolated directory, launch without Node in PATH",
+    "Host and Player render payloads exactly equal at all four capture Ticks for both 3D and mixed projects",
+    "Each actual wgpu-surface run reaches the requested Tick, presents at least three frames, captures a GPU frame, and has three drawables before wall removal and two after",
+    "At each frame cyan agent pixels exceed 50; orange wall pixels exceed 50 before removal and equal zero after; initial and final cyan centroids differ by more than 10 pixels",
+    "Inspect all eight captures; report actual pixel dimensions and do not infer input delivery or latency from smoke advancement"
+  ],
+  "qualification": "NOT_RUN; does not certify real Studio UI presentation, OS keyboard/focus, AI authoring, physics save, release or performance"
+}

@@ -1,0 +1,25 @@
+{
+  "identity": "n08-palette-inverse-scratch/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/input-native-stages-progress-kvol0ciq/result.json",
+  "sources": [
+    {
+      "path": "studio/engine-math/animation-math.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-inverse-scratch-before-nzlzdb56\\animation-math.ts",
+      "sha256": "2f4f8facf435d51ee9aebad7ec2f7afccf96dedde58d42deb2fc1863e41239b8"
+    },
+    {
+      "path": "studio/animation/native-controller-palette.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-inverse-scratch-before-nzlzdb56\\native-controller-palette.ts",
+      "sha256": "ca317a4ac5ce65e4b0f992388a0828abe8940bc655a78cdbd089e0792d109aea"
+    }
+  ],
+  "change": "Reuse one private16-lane Float64 inverse-validation scratch per NativeControllerPalettePlan.prepare invocation instead of allocating and discarding one16-number inverse perbone. Preserve original finite/affine/determinant/hypot/threshold/cofactor/translation/overflow operations and order. Public default inverse returns a fresh ordinary array. Matrix input copy and every validation remain. Scratch never enters returnedframes and is not shared between calls, so reentrancy/failure/lifetime stay isolated.",
+  "bounds": "One128byte scratch perprepare, no cache or retained history.32actors*16bones means512discarded inversearrays replaced byone scratch; allpalettebytes and errors must exactly match frozenoriginal.",
+  "checks": [
+    "Frozenoriginal/current actual32actor/4part pose samples completebytes anderrors, exact allocation counts, mutation and failure recovery",
+    "Original palette assertions plus generic inverse signedzero/overflow/singular/affine/threshold controls and scratch rejection",
+    "Targeted types/lint, actualGPU Game/Scene lifecycle",
+    "Freshordinary full120input and4200callback run; retainfailures and do notclaimqualification from allocation reduction"
+  ]
+}

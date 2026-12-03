@@ -1,0 +1,21 @@
+{
+  "version": "n08-native-presentation-coalescing/1",
+  "task": "N08-06",
+  "baseline": "artifacts/engine-product/N08/native-mesh-cache-comparison-hkn6nkus/comparison.json",
+  "observation": "Both ordinary 4200-frame samples have about 1000 adjacent same-Tick presentations; every such duplicate follows a pending controller GPU candidate. The window currently requests another full redraw after a 2ms candidate poll deadline.",
+  "change": "While authoritative simulation is running, coalesce candidate completion redraw with the next commit notification, bounded by one existing fixed Tick period. Paused, overloaded, frozen smoke Tick and initial no-output candidates retain the 2ms completion path. No busy polling, GPU wait, additional candidate or event dropping.",
+  "invariants": [
+    "Do not delay authoritative Tick admission, change input queues, skip Tick or discard reliable events.",
+    "Retain complete GPU status/bounds validation, single candidate, existing 5s failure deadline and per-presented-frame pose cadence/age rules.",
+    "Native commit notification, resize, device recovery, resource completion and explicit diagnostic redraws retain their existing behavior.",
+    "With no next Tick, pending completion is retried within one fixed period; pause, single step and initial output remain independently publishable.",
+    "No GPU or renderer handles enter public protocols. Stable Studio presentation settings remain unchanged."
+  ],
+  "acceptance": [
+    "Timing boundary cases for running, paused, overloaded, frozen and initial output; unchanged GPU expiry and lifecycle tests.",
+    "Ordinary full-load 4200 presentations, 600 warmup, paired against the immediately preceding immutable-version candidate; preserve original checks and all failures.",
+    "Fixed4200 native commit collection, three120-input software composed-pixel samples with existing100ms P95 budget, and ordinary Studio/Player lifecycle.",
+    "Report duplicate presentations, distinct-state throughput, CPU/GPU costs, queue/failure records separately. Reject if input budget or lifecycle regresses; no physical60Hz claim from submissions."
+  ],
+  "status": "FROZEN_NOT_RUN"
+}

@@ -1,0 +1,65 @@
+{
+  "identity": "r18-combined-portable-baseline/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "formalAdmission": false,
+  "qualification": "NOT_RUN",
+  "originalCriteria": [
+    "P90-02-C2",
+    "P91-01-C1",
+    "P92-01-C1"
+  ],
+  "scope": "Existing source-save/recompile and portable Player semantic baseline only. Not complete original criteria, GUI preview, full journey, performance, physical audio or render qualification. No engine implementation.",
+  "missingAssertion": "Full1024/32/4 combined source has only run in NativeProjectSession; existing small R17 Player evidence does not establish combined resource packaging or portable execution.",
+  "stopCondition": "One normal development build and144Tick standalone observation per preset, then exact selected component comparison to retained native baseline. No performance repetitions.",
+  "seed": 1801,
+  "ticks": 144,
+  "inputs": "input:neutral tick%5 everyTick includingTick0",
+  "seeds": [
+    {
+      "preset": "2d",
+      "gate": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-02-combined-baseline\\run-3e7BQY\\result.json",
+        "sha256": "cf2670643f0d191ceecd6691264d585a25c3da42a534a2458741c9a1257cbaf1"
+      },
+      "observations": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-baseline\\run-E2UkLO\\2d-observations.json",
+        "sha256": "4b0a5505236bc8a2eb23057998ef67370f0f9fffbde836dbd86cccffa7858794"
+      }
+    },
+    {
+      "preset": "3d",
+      "gate": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-02-combined-baseline\\run-PZgCch\\result.json",
+        "sha256": "5b47b319eea1f7158e5f9d041f47d7acd693bbe00152b1840109dc4471f9d95c"
+      },
+      "observations": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-baseline\\run-aTSFSC\\3d-observations.json",
+        "sha256": "db34f8c7be45a684dee637869e316050cc710f06bed4ca3edf077dcee9c8cad8"
+      }
+    },
+    {
+      "preset": "mixed",
+      "gate": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-02-combined-baseline\\run-PZgCch\\result.json",
+        "sha256": "5b47b319eea1f7158e5f9d041f47d7acd693bbe00152b1840109dc4471f9d95c"
+      },
+      "observations": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-baseline\\run-aTSFSC\\mixed-observations.json",
+        "sha256": "1cb99ade2498a70c015c955f5fc45ff3c03d1a80db838430000090b86e87346a"
+      }
+    }
+  ],
+  "nativeBuild": "artifacts/engine-functional/r17-current-native-build/prepared-lVEuxp/build.json",
+  "nativeBuildSha256": "807c10189c2d5db69004f242d5400fde4b26e7280241d65696a0c7457352c804",
+  "sourceIsolation": "Copy only hash-bound original source into owned run directory; build, copy portable output, make copied source unavailable for Player, restore in finally. Preserve original fixtures.",
+  "processLimits": {
+    "timeoutMs": 60000,
+    "stdoutBytes": 16777216
+  },
+  "scale": {
+    "gameplayObjects": 1024,
+    "animatedActors": 32,
+    "materialPartsPerActor": 4
+  },
+  "ownerBoundaries": "Component state parity only; private solver state, GPU and external audio output remain unqualified."
+}

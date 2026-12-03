@@ -1,0 +1,10 @@
+{
+  "identity": "r17-metadata-checker-correction/2",
+  "status": "FROZEN_BEFORE_CORRECTED_CHECKER_ACTOR",
+  "preservedFailure": "artifacts/engine-functional/R17/P88-01-changeset-metadata/run-HuX6RI/result.json",
+  "facts": "Eight cases passed. The last case observed actual synchronous CHANGESET_APPROVAL_REQUIRED from service.apply, but the checker passed the already-evaluated synchronous return to assert.rejects. Its exception escaped the assertion. This does not establish a product approval failure.",
+  "correction": "Preserve the original checker and immutable baseline snapshots. Copy it to check-r17-changeset-metadata-v2.ts and replace only that synchronous assertion with assert.throws(() => service.apply(stored.id), {code:'CHANGESET_APPROVAL_REQUIRED'}). Declare cases as EngineCase[] so heterogeneous evidence details are typed without changing actors or assertions. Bind this correction contract in the v2 receipt.",
+  "preserved": "All case identities, three original rejection assertions, source scale, actual direct/shared entries, exact 262144/262145 boundaries and approval error code remain unchanged. Product source does not change for this checker correction.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

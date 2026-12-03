@@ -124,13 +124,14 @@ Stopping a Goal prevents new work but retains jobs, approvals, candidates,
 costs, ChangeSets, runtime/test/build evidence, and already applied project
 changes. Removing a terminal Goal only hides its presentation.
 
-## Legacy audio migration
+## Explicit media capabilities (R9 supersedes legacy migration)
 
-The legacy `audio` capability means speech synthesis only. It resolves to
-`speechGeneration` through the named `audio-to-speech-generation-v1` migration
-and emits a visible migration diagnostic. It never silently resolves to game
-sound effects or music. New work must request `soundEffect`, `music`, or
-`speechGeneration` explicitly.
+R9 removes the `audio-to-speech-generation-v1` migration and the `audio`
+generation alias. Requests must use `soundEffect`, `music`, or
+`speechGeneration` explicitly; `audio` remains a valid media/asset type.
+Local asset-job stores use version `2.0.0`. Unsupported store versions are
+rejected without rewriting records, submitting provider work, or fabricating
+attempts. Current approval, retry, review and import recovery remain supported.
 
 ## Evidence rule
 

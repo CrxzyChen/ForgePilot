@@ -1,0 +1,21 @@
+{
+  "identity": "memory-v3-long-window-subcheck/1",
+  "status": "PROPOSED_METHOD_NOT_ACTIVE",
+  "proposal": "docs/design/ENGINE-MEMORY-ACCEPTANCE-v3-PROPOSAL.json",
+  "correction": "The existing R18 Studio and Player functional long-run profiles use30second detached process snapshots, not100ms continuous sampling. The proposal's wording 'original cadence' is incorrect for R18. A100ms native timeline would be a new measurement obligation requiring observer validation and a separately frozen collection profile, not retrospective coverage supplied by those six historical durations.",
+  "scope": "Numerical evaluator for a prospective complete60minute stream only. No actor launches, policy activation or product qualification. Existing functional long-run results remain valid in their original scope.",
+  "inputIdentity": "memory-long-window-numeric-input/1",
+  "sampling": {"durationMs": 3600000, "periodMs": 100, "slots": 36000, "binMs": 60000, "samplesPerBin": 600},
+  "method": [
+    "Caller freezes the workload, post-warmup start, persistent PID/birth identities and all60minute stratum labels before collection. This numeric module does not independently establish that chronology,600frame warmup, resource lifetime, workload or observer equivalence.",
+    "Require exactly one coherent native tree observation per100ms slot, exact PID/FILETIME100ns births, ordered timestamps inside their slots, finite nonnegative integer bytes, all persistent owners in every slot, and whole3600second duration. Missing or late slots stay INCOMPLETE; no interpolation or zero fill.",
+    "Each minute has a predeclared stratum or explicit transition label. Sample phase must match its declared minute. All samples, including transitions and finite owners, contribute to simultaneous tree peaks. The whole-window RSS/private budgets and reserve remain mandatory for the numeric envelope.",
+    "For each required comparable stratum, use all samples in each fixed one-minute bin and its arithmetic midpoint in minutes. Require at least6nonoverlapping bins spanning30minutes; compare first/last-three medians and Theil-Sen slope per actual minute times60. Apply tree and positive-persistent-owner sums separately; never pool strata or subtract idle growth.",
+    "Nonpersistent owners remain in tree samples/peaks; their lifecycle and capacity evidence is a separate unimplemented admission prerequisite, not a zero trend or ignored owner. This subcheck alone cannot admit a whole memory profile.",
+    "Original workload events and recovery phases cannot be removed to obtain a comparable stratum. If the future schedule cannot demonstrate comparable workloads across30minutes, freeze a justified comparison method first; do not repeat the same60minute run hoping it qualifies."
+  ],
+  "caseMapping": {"Studio": ["P91-01-C3", "P91-02-C3"], "Player": ["P91-01-C3", "P91-02-C3"]},
+  "attachment": "Only append an addressed numeric subcheck reference. Never change original status, failures, skips or dependencies. Numeric completion cannot close P90-02-C4 by itself.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

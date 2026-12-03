@@ -1,0 +1,36 @@
+{
+  "identity": "r16-audio-decode-context-control/1",
+  "task": "P85-01-C4",
+  "product": "studio/electron/renderer/native-audio-web-device-v2.ts",
+  "productSha256": "98612c591f8581418ceeb8a41dbf0742cd135eb7b0c1a86e71edc7254b837d12",
+  "baseline": "artifacts/engine-functional/r16-audio-decode-context-control/baseline.ts",
+  "baselineSha256": "98612c591f8581418ceeb8a41dbf0742cd135eb7b0c1a86e71edc7254b837d12",
+  "candidate": "artifacts/engine-functional/r16-audio-decode-context-control/candidate.ts",
+  "candidateSha256": "c20c5d2e272ab7b01ee5e7801bb6834bd4377463e96448f7031e5009f05f5a5f",
+  "arms": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate"
+  ],
+  "cycles": 30,
+  "clipsPerCycle": 4,
+  "nativeRate": 48000,
+  "hypothesis": "Repeated OfflineAudioContext creation for every decoded clip expands native renderer residency. Reusing one sample-rate-keyed context could remove that churn without retaining PCM or endpoint state.",
+  "requirements": [
+    "720 real native decodes across six fresh sequential parents",
+    "Every decoded channel exact SHA256 equality across all arms and cycles",
+    "No PCM/input bytes or completed promises cached",
+    "Sample-rate replacement, concurrent decodes and invalid-byte recovery preserve results",
+    "No forcedGC, memory caps, trims, changed warm point, or baseline subtraction from formal qualification"
+  ],
+  "signal": {
+    "allThreePairsLower": true,
+    "minimumMedianPeakRendererReductionMiB": 8,
+    "maximumCandidateToBaselinePeakRatio": 0.8
+  },
+  "decision": "Only pursue full Workbench candidate if predeclared renderer-residency signal and all semantic comparisons pass. Context-count reduction alone is insufficient. Product stays unchanged during this experiment.",
+  "scope": "Isolated decoding only; not device playback, full Workbench RSS or round qualification"
+}

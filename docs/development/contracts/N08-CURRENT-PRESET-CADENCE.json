@@ -1,0 +1,12 @@
+{
+  "identity": "n08-current-preset-cadence/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "basis": "artifacts/engine-product/N08/input-capture-page-prepared-lZs7P3/capture-Y5n8KO/input-publication-waits-analysis.json",
+  "finding": "120same-input publication partitions pass37negativecontrols. Meancommit-to-newcandidate10.24ms splitsoldcandidate5.10417ms andmainfence5.13333ms,unobserved0.0025ms. Commit-to-viewportframe mean0.25083ms/P950.4ms,all120sameTick; directReactsubscription isnotjustified asmainlatencyfix.",
+  "scope": "Run one current ordinary3d andone2d profile, using existing unmodified neutral fixture andoriginal600warmup/3600measured4200drawcallback/atleast4200nativecommit protocol. Existingmixedcurrentwindow remainsseparate reference. This differentiatespipelinecadence andextendscoverage,notqualificationofallthree repetitions. Keep all12clockcontrols,rawpendingattempts,simulationtimes,fullledger,pausedhold andretirement.",
+  "hardware": "artifacts/engine-product/N08/current-preset-hardware.json",
+  "build": "Current fullproductionStudio bundle, pinned currentRelease runtime/UI2/Player/native launcher receipts. Nominal720p/actualDPI1 andexisting600warmup. No CPUprofiler/native trace/driver power change,installation,publication oractiveclientrestart. Capturesequentially withoutconcurrentheavyjobs.",
+  "failure": "Stop eachwindowon originalfailure/overload/timeout,retainrawpartialresults. Do notrerun unchangedfailedwindow toselect a pass. Reportunsupportedcollector assumption separately fromproductfailure andrepaironlywhenactualentryevidencejustifiesit.",
+  "invariants": "No productsource edits. CurrentfixedUIpresenter,synchronizedpreservedWebGL,RAF-onlyvisiblepublishing,two0/4mspreparationtasks,alloriginalGPUandnumericchecks unchanged.60Hz/fullframe16.7ms/input100ms targets remain.",
+  "qualification": "NOT_RUN; do notinferGPUcompletion,physicalscreenFPS orfullframecostfromcallbackcadence. N08-02acceptance requiresitsfullscope."
+}

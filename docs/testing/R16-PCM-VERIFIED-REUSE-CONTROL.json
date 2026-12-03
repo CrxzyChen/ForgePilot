@@ -1,0 +1,29 @@
+{
+  "identity": "r16-pcm-verified-reuse-control/1",
+  "task": "P85-01-C4",
+  "reason": "Cache-private scan removed JS copies without RSS benefit. Distinguish repeated native AudioBuffer channel acquisition from copied JS views using a private cached-verification witness under the corrected byte fixture. Earlier witness experiment was masked by fixture allocation.",
+  "arms": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate"
+  ],
+  "cycles": 30,
+  "candidate": "Private-only witness: reuse finite validation established before immutable cache-handle admission. Output still checksshape/metadata/hash/project/cancellation; unknown generic decoder PCM still usesoriginal finite scan. Public channel access returnscopies. No product change is authorized from a negative signal.",
+  "requirements": [
+    "Same actual32voice WebAudio start/stop cycles and closed devices",
+    "120resource loads/cache requests and4native decodes per arm",
+    "Exact PCM hashes across all arms",
+    "46080000 JS Float32 copied bytes in baseline;zero in candidate",
+    "All process observations retained; no profiler, GC, cap, trimming or baseline movement"
+  ],
+  "signal": {
+    "allThreePairsLower": true,
+    "minimumMedianPeakRendererReductionMiB": 8,
+    "maximumCandidateToBaselinePeakRatio": 0.8
+  },
+  "decision": "Only a passing signal permits product semantic verification. Product remains unchanged during this experiment. Full Workbench retry requires a justified verified product change.",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,592 @@
+{
+  "identity": "r13-r14-rust-ignore-ledger/1",
+  "status": "FROZEN_BEFORE_CORRECTION",
+  "failure": "artifacts/engine-functional/R13/P77-02/run-yNtHYu/result.json",
+  "baseline": {
+    "path": "artifacts/r10-architecture/rust-regression/run-jye15K/result.json",
+    "sha256": "df06cc5c90eea16e393f839facf3b2e07016d13af9ec82b53ce186c2527067b7"
+  },
+  "current": {
+    "path": "artifacts/r10-architecture/rust-regression/run-2kM3Uz/result.json",
+    "sha256": "38c1c835838f0177d96ba4a0d7058e4f57e02b5a1ffeaac431335f9a48189bd5"
+  },
+  "snapshots": [
+    {
+      "source": "scripts/engine/check-p77-acceptance.ts",
+      "path": "artifacts/engine-functional/r13-r14-ignore-ledger-before/v1/check-p77-acceptance.ts",
+      "sha256": "8086f4374e7e51db8e43982aa4c68871838558ec58c4663283b16cb0fa5cf9cd"
+    },
+    {
+      "source": "scripts/engine/check-p80-acceptance.ts",
+      "path": "artifacts/engine-functional/r13-r14-ignore-ledger-before/v1/check-p80-acceptance.ts",
+      "sha256": "570402fa1c4f5a56a2c9bae5d7bb03c37bc1039d5ff8302266da8d1b679c663e"
+    }
+  ],
+  "historical": [
+    {
+      "name": "neutral_crossfades_and_skin_palettes_match_typescript",
+      "status": "ignored, requires neutral cross-language fixture",
+      "target": "engine"
+    },
+    {
+      "name": "native_process_child",
+      "status": "ignored, subprocess helper; exercised by native_process_replay",
+      "target": "engine"
+    },
+    {
+      "name": "affine_camera3d::gpu_tests::affine_camera_gpu_preserves_projected_geometry",
+      "status": "ignored, requires an actual GPU and explicit artifact directory",
+      "target": "player"
+    },
+    {
+      "name": "animation_blend_tree::tests::matches_typescript_tree",
+      "status": "ignored, requires TypeScript blend tree fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_bone_lod::tests::caches_prepared_sources",
+      "status": "ignored, requires production bone LOD viewport fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_bone_lod::tests::captures_shared_resources",
+      "status": "ignored, requires shared bone LOD runtime fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_bone_lod::tests::renders_reduced_bones",
+      "status": "ignored, requires production bone LOD viewport fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_bone_lod_derive::tests::matches_shared_reduction",
+      "status": "ignored, requires shared bone reduction fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_bone_lod_quality::tests::matches_shared_quality",
+      "status": "ignored, requires shared bone LOD quality fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_constraint_resource::tests::renders_follow",
+      "status": "ignored, requires IK follow render fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_draw::tests::frame_batch_pixels_match_uncached",
+      "status": "ignored, requires morph draw fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_draw::tests::renders_authored_project",
+      "status": "ignored, requires shared-command authored project and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_draw::tests::renders_authored_source_without_import",
+      "status": "ignored, requires authored binding fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_draw::tests::renders_constraints",
+      "status": "ignored, requires IK viewport fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_draw::tests::renders_edited_definitions",
+      "status": "ignored, requires Studio edited definition fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_draw::tests::renders_edited_skeletons",
+      "status": "ignored, requires Studio skeleton edit fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_draw::tests::renders_layer_binding",
+      "status": "ignored, requires layer draw fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_draw::tests::renders_morph",
+      "status": "ignored, requires morph WebGL fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_draw::tests::renders_morph_machine",
+      "status": "ignored, requires morph machine viewport fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_draw::tests::renders_retarget",
+      "status": "ignored, requires retarget WebGL fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_draw::tests::renders_scene_animation",
+      "status": "ignored, requires animated project fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_draw::tests::root_motion_world_pose_matches",
+      "status": "ignored, requires root-motion WebGL snapshot and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_elbow_test::continuous_elbow",
+      "status": "ignored, requires continuous elbow fixture and hardware GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_event_resource::tests::saved_project_matches_mcp",
+      "status": "ignored, requires saved event project fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_events::tests::matches_typescript",
+      "status": "ignored",
+      "target": "player"
+    },
+    {
+      "name": "animation_frame_batch::tests::mesh_reuse_keeps_hash_content_and_budget_checks",
+      "status": "ignored, requires frame batch GLB fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_frame_hierarchy::tests::neutral_material_frames_reuse_hierarchy_without_pixel_changes",
+      "status": "ignored, requires frozen R10 neutral fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_frame_io::pressure_tests::frame_read_pressure_and_inventory_are_fail_closed",
+      "status": "ignored, requires isolated pressure fixture output directory",
+      "target": "player"
+    },
+    {
+      "name": "animation_frame_playback::tests::neutral_machine_layer_frames_match_reference_and_reuse",
+      "status": "ignored, requires R10 machine/layer fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_gpu_cache::tests::animation_gpu_cache_textures_budget_and_isolation",
+      "status": "ignored, requires actual GPU and neutral GLB fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_hierarchy::tests::matches_typescript_hierarchy",
+      "status": "ignored, requires cross-language fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_ik::tests::shared_parity",
+      "status": "ignored, requires shared IK fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_instance::tests::matches_typescript_crossfade",
+      "status": "ignored, requires shared crossfade fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_instance::tests::matches_typescript_instance",
+      "status": "ignored, requires cross-language fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_layer_instance::tests::matches_typescript_instances",
+      "status": "ignored, requires TypeScript layer instance fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_layer_resource::tests::binds_published_layer_mesh",
+      "status": "ignored, requires published mesh layer fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_layer_root_motion::tests::matches_typescript",
+      "status": "ignored, requires layer motion and rebase fixtures",
+      "target": "player"
+    },
+    {
+      "name": "animation_layer_stack::tests::matches_typescript_stack",
+      "status": "ignored, requires TypeScript layer stack fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_lifecycle_test::animation_lifecycle_frozen_trace",
+      "status": "ignored, explicit release GPU lifecycle: 100 cycles, five-second settles, 60-second memory windows",
+      "target": "player"
+    },
+    {
+      "name": "animation_lod::tests::captures_shared_resources",
+      "status": "ignored, requires shared LOD runtime fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_lod::tests::matches_shared_schedule_and_pose",
+      "status": "ignored, requires shared LOD fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_lod::tests::renders_held_clip",
+      "status": "ignored, requires isolated LOD project fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_machine::tests::matches_typescript_machine_history",
+      "status": "ignored, requires shared machine history",
+      "target": "player"
+    },
+    {
+      "name": "animation_machine_resource::tests::binds_published_machine_mesh",
+      "status": "ignored, requires published mesh machine fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_mesh::tests::binds_current_model_weights",
+      "status": "ignored, requires exported mapped GLB and cross-language weights",
+      "target": "player"
+    },
+    {
+      "name": "animation_model_cache::tests::animation_model_cache_hash_capacity_and_release",
+      "status": "ignored, requires neutral GLB fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_morph::tests::morph_corner_gpu_parity",
+      "status": "ignored, requires generated morph fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_morph::tests::morph_part_transform_parity",
+      "status": "ignored, requires generated part-transform fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_morph_resource::tests::captures_shared_morph_resources",
+      "status": "ignored, requires shared morph runtime fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_morph_resource::tests::matches_morph_layers",
+      "status": "ignored, requires shared morph layers fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_morph_resource::tests::matches_morph_machine",
+      "status": "ignored, requires shared morph machine fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_morph_resource::tests::matches_shared_morph_sampling",
+      "status": "ignored, requires shared morph sampling fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_morph_retarget::tests::expression_retarget_parity",
+      "status": "ignored, requires generated expression retarget fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_morph_retarget_resource::tests::resource_and_native_draw",
+      "status": "ignored, requires expression retarget resource fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_node_capture::tests::shared_catalog",
+      "status": "ignored, requires shared node capture fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_node_mesh::tests::shared_unskinned_source",
+      "status": "ignored, requires shared unskinned source fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_node_residency_test::node_dependency_revision_verified_before_submit",
+      "status": "ignored, requires copied neutral node fixtures and actual GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_node_residency_test::node_residency_pixels_work_and_validation",
+      "status": "ignored, requires copied neutral node fixtures and actual GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_nonblocking_test::opaque_draws_do_not_map_or_wait_and_keep_exact_pixels",
+      "status": "ignored, requires R10 animation frames and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_pose_layers::tests::matches_typescript_layers",
+      "status": "ignored, requires TypeScript layer fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_render_identity_test::native_animation_binding_hash_preserves_pixels_and_rejects_changed_source",
+      "status": "ignored, requires neutral animation fixtures and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_resource::tests::attaches_layer_script_resources",
+      "status": "ignored, requires layer script resource fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_resource::tests::batch_matches_shared_samples",
+      "status": "ignored, requires generated batch fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_retarget::tests::shared_parity",
+      "status": "ignored, requires shared retarget fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_revision_test::animation_revision_closure_preserves_unaffected_resources",
+      "status": "ignored, requires neutral GLB fixture and actual GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_root_motion::tests::consumption_matches_typescript",
+      "status": "ignored, requires generated root motion consumption fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_root_motion::tests::machine_matches_typescript",
+      "status": "ignored, requires machine root fixtures",
+      "target": "player"
+    },
+    {
+      "name": "animation_root_motion::tests::matches_typescript",
+      "status": "ignored, requires generated TypeScript root motion fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_sampling::tests::matches_typescript_reference",
+      "status": "ignored, requires cross-language generated fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_skinning::benchmarks::measures_native_skinning_gpu_timestamps",
+      "status": "ignored, requires hardware GPU with timestamp queries; writes performance evidence",
+      "target": "player"
+    },
+    {
+      "name": "animation_skinning::tests::gpu_skin_consumes_source_packet",
+      "status": "ignored, requires generated semantic packet fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_skinning::tests::gpu_skin_positions_match_analytic_reference",
+      "status": "ignored, requires real GPU",
+      "target": "player"
+    },
+    {
+      "name": "animation_skinning::tests::gpu_skin_renders_through_native_mesh_pipeline",
+      "status": "ignored, requires real GPU and offscreen rendering",
+      "target": "player"
+    },
+    {
+      "name": "animation_snapshot::tests::verifies_persisted_snapshot",
+      "status": "ignored, requires owned imported snapshot fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_socket_resource::tests::ik_combinations",
+      "status": "ignored, requires IK combination fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_socket_resource::tests::loads_saved_socket_project",
+      "status": "ignored, requires saved socket project",
+      "target": "player"
+    },
+    {
+      "name": "animation_socket_resource::tests::machine_root_socket_matches_mcp",
+      "status": "ignored, requires machine root socket fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_sockets::tests::matches_typescript_sockets",
+      "status": "ignored, requires shared socket fixture",
+      "target": "player"
+    },
+    {
+      "name": "animation_source_cache::tests::animation_source_cache_neutral_pixels_and_validation",
+      "status": "ignored, requires neutral two-actor four-material fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "device_recovery::tests::device_recovery_close_prunes_pending_creation",
+      "status": "ignored, requires actual GPU and explicit artifact directory",
+      "target": "player"
+    },
+    {
+      "name": "material_data_binding::tests::native_occlusion_affects_only_ambient",
+      "status": "ignored, local GPU; verifies AO in final color",
+      "target": "player"
+    },
+    {
+      "name": "multisample_tests::multisample_resize_capture_and_mixed_pipelines",
+      "status": "ignored, requires local GPU; run explicitly for render-target changes",
+      "target": "player"
+    },
+    {
+      "name": "native_animation_projection_test::ordinary_animation_clocks_project_identically_in_studio_and_player",
+      "status": "ignored, requires ordinary-project animation fixture and GPU",
+      "target": "player"
+    },
+    {
+      "name": "native_audio_host::tests::native_audio_output_device_probe",
+      "status": "ignored, Explicit default-device probe; does not establish captured signal or listening quality",
+      "target": "player"
+    },
+    {
+      "name": "native_audio_validation::tests::native_audio_decode_real_package_verifier",
+      "status": "ignored, requires ordinary native audio-resource exports; set AIGAME_AUDIO_RESOURCE_PACKAGES",
+      "target": "player"
+    },
+    {
+      "name": "native_player::scenes::tests::player_scenes_exported_package_actor",
+      "status": "ignored, requires an exported package; executed by check-r10-native-player-scenes.ts",
+      "target": "player"
+    },
+    {
+      "name": "native_player_worker::save_tests::scene_restore_tests::exported_scene_save_actor",
+      "status": "ignored, requires ordinary exported package, isolated storage and GPU",
+      "target": "player"
+    },
+    {
+      "name": "native_resources::tests::native_audio_catalog_consumes_ordinary_packages",
+      "status": "ignored, requires ordinary exported audio-metadata projects; set AIGAME_AUDIO_RESOURCE_PACKAGES",
+      "target": "player"
+    },
+    {
+      "name": "native_scene_resource_tests::native_scene_resource_commit_cancels_and_retains_across_100_switches",
+      "status": "ignored, requires exported scene package and actual GPU; run check-r10-native-scene-resources.ts",
+      "target": "player"
+    },
+    {
+      "name": "native_scene_resource_tests::native_scene_resource_identical_key_discards_old_error",
+      "status": "ignored, requires actual GPU and explicit artifact directory",
+      "target": "player"
+    },
+    {
+      "name": "native_ui_bundle::tests::ordinary_export_opens_without_source_checkout",
+      "status": "ignored, requires ordinary exported project; set AIGAME_UI_BUNDLE_PROJECT",
+      "target": "player"
+    },
+    {
+      "name": "r12_resource_tests::shared_catalog_hot_ticks_release_cycles_and_device_generations",
+      "status": "ignored, requires the R12 1024-object exported fixture and actual GPU; set AIGAME_R12_RESOURCE_PACKAGE",
+      "target": "player"
+    },
+    {
+      "name": "r13_scene_tests::exported_neutral_scene_journey",
+      "status": "ignored, requires the frozen R13 exported neutral package; run check-p76-scene/check-p77-integration",
+      "target": "player"
+    },
+    {
+      "name": "shadow_depth::tests::native_shadow_depth_mask_culling_and_mirror",
+      "status": "ignored, requires local GPU; explicit shadow-depth acceptance",
+      "target": "player"
+    },
+    {
+      "name": "shadow_depth::tests::native_shadow_receiver_direct_light_only",
+      "status": "ignored, requires local GPU; explicit final-color shadow acceptance",
+      "target": "player"
+    },
+    {
+      "name": "static_glb::tests::embedded_image_gpu_residency",
+      "status": "ignored, requires actual GPU and explicit artifact directory",
+      "target": "player"
+    },
+    {
+      "name": "static_glb::tests::reads_semantic_vertex_mapping",
+      "status": "ignored, requires exported current model fixture",
+      "target": "player"
+    },
+    {
+      "name": "static_resource_tests::device_recovery_recreates_gpu_and_rejects_old_generation",
+      "status": "ignored, requires actual GPU and explicit artifact directory",
+      "target": "player"
+    },
+    {
+      "name": "static_resource_tests::static_resource_background_read_and_presentation",
+      "status": "ignored, requires actual GPU and explicit artifact directory",
+      "target": "player"
+    },
+    {
+      "name": "static_resource_tests::static_resource_gpu_aggregate_budget",
+      "status": "ignored, requires actual GPU and explicit artifact directory",
+      "target": "player"
+    },
+    {
+      "name": "static_resource_tests::static_resource_gpu_mesh_and_texture_budget",
+      "status": "ignored, requires actual GPU and explicit artifact directory",
+      "target": "player"
+    },
+    {
+      "name": "static_resource_tests::static_resource_gpu_residency_invalidation_and_release",
+      "status": "ignored, requires actual GPU and explicit artifact directory",
+      "target": "player"
+    },
+    {
+      "name": "static_resource_tests::static_resource_texture_hash_before_gpu_publication",
+      "status": "ignored, requires actual GPU and explicit artifact directory",
+      "target": "player"
+    },
+    {
+      "name": "static_texture_async_tests::static_resource_texture_background_budget_and_cancellation",
+      "status": "ignored, requires actual GPU and explicit artifact directory",
+      "target": "player"
+    }
+  ],
+  "added": [
+    {
+      "name": "animation_frame_binding::tests::exact_verified_binding_reuse_pose_identity_pressure_and_frame_release",
+      "status": "ignored, requires fresh selected mapped mesh/source fixture; no GPU device",
+      "target": "player"
+    },
+    {
+      "name": "animation_selected_residency_test::selected_residency_cadence_validation_generation_release_budget_and_device",
+      "status": "ignored, requires fresh selected full-animation snapshot and actual GPU",
+      "target": "player"
+    },
+    {
+      "name": "native_material_images::tests::actual_source_data_images_sample_linear_and_scalar_updates_reuse_material_bindings",
+      "status": "ignored, local GPU and explicit fresh source image fixture; actual sampled channels/cache/disposal",
+      "target": "player"
+    },
+    {
+      "name": "native_mesh_instances::tests::unchanged_mesh_output_has_zero_hot_uploads_and_shared_shadow_buffer",
+      "status": "ignored, local GPU; actual private mesh instance allocations, updates and release",
+      "target": "player"
+    },
+    {
+      "name": "native_primitive_instances::tests::rectangle_cache_real_gpu_static_partial_updates_budgets_release_and_new_device",
+      "status": "ignored, requires GPU adapter; executed explicitly by R15 primitive cache gate",
+      "target": "player"
+    },
+    {
+      "name": "native_render_lighting_gpu_test::actual_point_light_pixels_changes_cache_shadow_resize_and_device_recreation",
+      "status": "ignored, requires actual GPU; run explicitly for R15 point-light partial evidence",
+      "target": "player"
+    },
+    {
+      "name": "native_sprite_gpu_tests::explicit_pixel_atlas_and_affine_use_actual_ordinary_sprite_pipeline",
+      "status": "ignored, requires local GPU; run explicitly for selected sprite pixel/affine changes",
+      "target": "player"
+    },
+    {
+      "name": "native_sprite_gpu_tests::sixty_four_sprite_instances_reuse_changed_output_release_and_rebuild",
+      "status": "ignored, requires local GPU; run explicitly for selected sprite instance cache",
+      "target": "player"
+    }
+  ],
+  "correction": "Keep original104 historical ignored identity assertion, every other original assertion and case identity. Replace only its actual expression with an exact historical projection. Independently require the complete current ignored set to equal those104 original identities plus exactly8 named later tests, including target and ignored reason. Reject missing, unexpected, duplicate or status-changed identities. Record all112 current ignores as unaccepted, with separate historical/added lists. No ignored result becomes PASS and no device case is excluded from its owning round.",
+  "scope": "Evidence ledger compatibility only. No Rust source/binary changes, no relaxed runtime or performance gates. verifiedRustRegression still checks current full source and binaries before partitioning.",
+  "qualification": "NOT_RUN"
+}

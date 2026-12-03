@@ -1,0 +1,16 @@
+{
+  "identity": "r17-mcp-media-chunks/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "maxTransportChunkBytes": 65536,
+  "maxNonImageSerializationBytes": 3153920,
+  "contract": "Already-admitted selected media replies must preserve exact compact JSONRPC+LF bytes without JSON.stringify of the complete Base64 frame. Keep raw20MiB\u00d75/model and32MiB/package capacities and current full-frame admission. Transport writes at most64KiB per chunk and waits for each write callback before next chunk. One logical frame owns its full declared byte reservation until final LF callback. Other frames cannot interleave; existing16pending-frame/16MiB policy and single-idle-large-frame exception remain. Fatal errors abort queued frames and never fabricate review delivery. Ordinary non-media output retains its current behavior.",
+  "baseline": "Actual private Rust/Electron32MiB archive reply instrumented with forwarding JSON.stringify and fd1 WriteStream observers. Whole-frame serialization exceeds3153920bytes and write exceeds65536bytes. Original uninstrumented archive actor remains a separate byte-integrity regression.",
+  "constraints": [
+    "No forcedGC, smaller image, altered wire or weakened original output-owner assertions",
+    "Full decoded image/Base64 source string remains resident; this is bounded transport copying, not full streaming-file or RSS qualification",
+    "Partial JSON frame after output failure requires failed-session handling; no automatic replay or rollback",
+    "Performance/retention claims require original uninstrumented96request/3cohort profile on the new ordinary bundle"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

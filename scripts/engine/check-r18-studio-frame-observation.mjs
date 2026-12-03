@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {existsSync,mkdirSync,mkdtempSync,writeFileSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {build} from 'esbuild';
+import {mikktspaceBundlePlugin} from '../mikktspace-bundle-plugin.mjs';
+import {runEngineGate,readJson} from './evidence.ts';
+const fixturePath=process.argv[2];assert(fixturePath,'Supply current ordinary control observations.json');
+const fixture=readJson(fixturePath);assert.equal(fixture.finals[0].status,'COMPLETE');
+const base=resolve('artifacts/engine-functional/r18-studio-frame-observation');mkdirSync(base,{recursive:true});const out=mkdtempSync(join(base,'run-'));
+const plugin=mikktspaceBundlePlugin();
+const bundle=await build({entryPoints:['scripts/engine/r18-studio-frame-observation-probe.tsx'],outfile:join(out,'renderer.js'),bundle:true,platform:'browser',format:'esm',jsx:'automatic',metafile:true,define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'embedded-mikktspace',setup(b){b.onResolve({filter:/^mikktspace$/},()=>({path:'mikktspace',namespace:'embedded'}));b.onLoad({filter:/.*/,namespace:'embedded'},()=>({contents:plugin.load(plugin.resolveId('mikktspace')),loader:'js'}));}}],logLevel:'silent'});
+const html=join(out,'index.html'),main=join(out,'main.mjs'),receipt=join(out,'result.json'),screenshot=join(out,'viewport.png');
+writeFileSync(html,'<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#090b10}.engine-viewport{position:relative;width:1280px;height:720px}.engine-viewport-surface{position:absolute;width:100%;height:100%;left:0;top:0}.engine-viewport-overlay{z-index:1}</style><div id="root"></div><script type="module" src="renderer.js"></script>');
+writeFileSync(main,`import {app,BrowserWindow} from 'electron';import {writeFileSync} from 'node:fs';app.setPath('userData',${JSON.stringify(join(out,'profile'))});void(async()=>{await app.whenReady();const w=new BrowserWindow({show:true,width:1300,height:760,webPreferences:{backgroundThrottling:false,contextIsolation:true,nodeIntegration:false}});let r;try{await w.loadFile(${JSON.stringify(html)});r=await w.webContents.executeJavaScript('(async()=>{try{return await window.probe('+${JSON.stringify(JSON.stringify(fixture))} +')}catch(e){return {status:"FAIL",error:String(e.stack??e)}}})()');r.versions=process.versions;writeFileSync(${JSON.stringify(screenshot)},(await w.webContents.capturePage()).toPNG());if(r.status==='PASS')r.retirement=await w.webContents.executeJavaScript('window.finishObservation()');}catch(e){r={status:'FAIL',error:String(e.stack??e)};}writeFileSync(${JSON.stringify(receipt)},JSON.stringify(r,null,2));w.destroy();app.exit(r.status==='PASS'?0:1);})();`);
+const electron=createRequire(import.meta.url)('electron'),artifacts=[html,main,join(out,'renderer.js'),join(out,'renderer.css')];
+await runEngineGate('R18','r18-engine-qualification/1','studio-frame-observation','ACTUAL_ELECTRON_VIEWPORT_DRAW_NOT_PRESENTATION_QUALIFICATION',[{id:'ordinary-component-publication-draw-and-retirement',async run(){
+ const env={...process.env};delete env.ELECTRON_RUN_AS_NODE;delete env.NODE_OPTIONS;
+ const child=spawn(electron,[main],{windowsHide:true,env,stdio:['ignore','pipe','pipe']});let stdout='',stderr='',timedOut=false;child.stdout.on('data',b=>stdout+=b);child.stderr.on('data',b=>stderr+=b);const timer=setTimeout(()=>{timedOut=true;child.kill();},45000);const exit=await new Promise((yes,no)=>{child.once('close',yes);child.once('error',no);}).finally(()=>clearTimeout(timer));
+ const log=join(out,'process.json');writeFileSync(log,JSON.stringify({pid:child.pid,exit,timedOut,stdout,stderr},null,2));artifacts.push(log,...[receipt,screenshot].filter(existsSync));assert(!timedOut,'Electron observation timed out');const row=readJson(receipt);assert.equal(exit,0,JSON.stringify(row));assert.equal(row.status,'PASS');return {receipt,controls:row.controls.length,draws:row.actual.frames.length};
+}}],[process.argv[1],fixturePath,'docs/testing/R18-STUDIO-FRAME-COMMIT-ASSOCIATION-v1.json','schemas/studio-commit-observation.schema.json',electron,'package-lock.json',...Object.keys(bundle.metafile.inputs).filter(p=>!p.startsWith('embedded:'))],()=>artifacts);
+console.log(JSON.stringify({raw:out}));

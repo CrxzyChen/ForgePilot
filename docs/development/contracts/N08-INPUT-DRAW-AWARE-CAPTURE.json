@@ -1,0 +1,54 @@
+{
+  "identity": "n08-input-draw-aware-capture/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "createdAt": "2026-10-18T19:23:13.828499+00:00",
+  "basis": "artifacts/engine-product/N08/input-queue-progress-ezjnubzl/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts",
+      "sha256": "cfc12c8f1b9d6d612b07f8d6fe6f24ba4acaf30ca925b9436c8afff41c6550e0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\runtime-host\\native-host-scheduler.ts",
+      "sha256": "bfac719fd33c065ab47ad25a9a7148430396cb35d07f317449e7261131ad476d"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\runtime-host\\native-studio-input-audit.ts",
+      "sha256": "a40bdc081405fef65f91faa3175b56c2b63984378d0861f5a944356c78826560"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\runtime-host\\native-session-host.ts",
+      "sha256": "6e0741d37077ba3e42f78102851b21e7e0caae728abd0af22ab067639b854d1a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\committed-publication-owner.ts",
+      "sha256": "25ae0014104d2cf17a7a157e735e3d9ce044dbc059b073b0fcfb2ffd39612f3d"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "4213fb4a2c07c9dd6000e2439404905f3eabed99fbd0368a154456fc430e65b7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    }
+  ],
+  "baseline": {
+    "raw": "artifacts/engine-product/N08/input-capture-page-prepared-UqUqJE/capture-WhYSQp/result.json",
+    "inputP95Ms": 142.9505,
+    "rendererFrameToDrawP95Ms": 63.8,
+    "animationGpuP95Ms": 1.547264,
+    "animationFirstValidationP95Ms": 37.5
+  },
+  "change": "Collector only: before first capturePage attempt, use one bounded MutationObserver to wait for renderTick>input application tick and renderPending false. Metadata only schedules the first image; every sample still requires original independently decoded actual composited PNG. Keep original retry loop and all assertions.",
+  "invariants": [
+    "No production source or scheduling modification, no installation, no user client restart.",
+    "Same ordinary source, fixture,720p,600warmup,120inputs,100msupperbound and all lifecycle checks.",
+    "Start upperbound before input; include all readiness wait,CDP,capture,transfer,decode time. Never subtract observer costs or synthesize pixels.",
+    "One MutationObserver and at most one2000msdeadline timer; disconnect on success,timeout,stopped/removed failure.",
+    "Original128attempt bound and overall2second input deadline retained.",
+    "No parallel workloads during captures; use same prepared build for new and adjacent original collector.",
+    "Preserve original failed baselines. Observer changes are explicitly versioned, not production speedup or automatic whole-profile qualification.",
+    "Negative controls reject missing/mismatched readiness,early image readback,invalid timing,wrong realpixel and false budget/retirement."
+  ]
+}

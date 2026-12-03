@@ -1,0 +1,19 @@
+[package]
+name = "r15-native-pose-deflate-probe"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+ai-game-core = { path = "../../../crates/engine-core" }
+base64 = "0.22.1"
+flate2 = { version = "=1.1.10", default-features = false, features = ["zlib-rs"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

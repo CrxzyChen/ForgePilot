@@ -1,0 +1,20 @@
+{
+  "identity": "r16-studio-audio-host/1",
+  "parent": "docs/design/R16-DELIVERY-CONTRACT.json",
+  "date": "2026-10-06",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Wire validated audio2 publications into Studio project-view ownership and semantic device controls. Public Project10 and Player15/16 audio2 source admission remain separately unavailable.",
+  "ownership": "One renderer-wide owner serializes project, audio family and React effect lease replacements. Stop old intent immediately; acknowledge actual device retirement before constructing the successor. Failed or timed-out retirement stays owned, blocks successors, and requires explicit retry. Late callbacks and stale leases cannot restore old voices.",
+  "startup": "Validate publication before native I/O. Inventory then explicitly select its single available concrete default. No label identity, implicit endpoint, automatic recovery or silent fallback. User operation cancels pending automatic selection.",
+  "commands": "Use exact native-audio-device/1 requests and replies. Preserve one active/four queued operations, five-second total deadlines and semantic device/session/revision identity. State changes and loss notify subscribers even while simulation is paused. Never subscribe the cold Workbench shell to audio Tick payloads.",
+  "legacy": "Retain original audio1 behavior and assertions. Its close acknowledgment must become observable for cross-family ownership; rejected close retains the actual context for explicit retry.",
+  "ui": "Preserve Studio Midnight Workshop tokens. Compact output control exposes labels, textual status, inventory refresh, selection/recovery and retirement retry. Keyboard focus, busy, disabled and error states must be observable.",
+  "acceptance": [
+    "Capture missing host-entry baseline and immutable affected source snapshots before construction.",
+    "Exercise real output/controller with injected native operations: default/no-default, explicit selection, loss while paused, late activation, failed and pending retirement across roots and audio families, stale lease, invalid publication and stable state subscription.",
+    "Retain original audio1 regression assertions; run audio2 output/device regressions, full TypeScript, targeted lint and actual dependency guard.",
+    "Exercise actual React hook and toolbar in isolated Electron with interactions and geometry at representative DPI. Injected publications do not establish ordinary project admission or physical endpoint loopback.",
+    "Keep distinct physical endpoint switching, source admission, full Workbench audible delivery and combined-load qualification explicit and separate."
+  ],
+  "qualification": "NOT_RUN"
+}

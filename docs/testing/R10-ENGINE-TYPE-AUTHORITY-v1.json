@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-engine-type-authority/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Versioned engine-managed component type admission needed by ordinary physical scene compilation; does not implement dynamic physical spawning",
+  "contract": "native-engine-write-policy/2 declares components and component_types. Type IDs are unique semantic IDs, at most 256. Every existing record of a reserved type, including disabled records, must appear in components. Generic runtime add/spawn/prefab structural creation of reserved types rejects SDK_ENGINE_WRITE_DENIED before any structural state publishes. Existing instance writes, flags and removals remain protected by the component ownership policy. Empty types preserve /1 semantics and revision. Nonempty type policy is canonical and bound to execution identity; restore requires the same trusted source selection, never checkpoint-granted permissions.",
+  "expectations": [
+    "Typed add, typed spawn and prefab creation of reserved types reject atomically while ordinary custom component creation continues",
+    "A mixed structural batch containing a reserved type publishes none of its objects or components",
+    "Missing ownership coverage, duplicate/invalid/over-limit type IDs and unknown version/fields reject cold admission",
+    "Changing reserved types changes revision; reordering does not; plain checkpoints restore and continue under the same type policy but reject a changed/dropped policy",
+    "Process and Player use the shared versioned policy in open/restore/scene paths; /1 callers never silently discard a nonempty type reservation",
+    "Cold coverage validation is O(component count); runtime checks are O(log reserved types) per candidate component, with no whole-world scan or copy"
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,25 @@
+{
+  "identity": "r16-gpu-info-policy/1",
+  "status": "FROZEN_BEFORE_CANDIDATE",
+  "sourceGate": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-MQFY4w/result.json",
+  "sourceManifest": "D:\\game-creator\\artifacts\\engine-functional\\r16-delayed-gpu-info\\sources-watmys0_\\manifest.json",
+  "historicalProcess": {
+    "pid": 30224,
+    "birth": "134358973135699919",
+    "rootBirth": "134358971929310358",
+    "offsetSeconds": 120.6389561,
+    "role": "UNCONFIRMED_NO_COMMAND_LINE"
+  },
+  "hypothesis": "Disable only optional Windows Chromium DirectX/DirectML telemetry info collection. Preserve ordinary GPU rendering and adapter admission; no product consumers of complete GPUInfo were found.",
+  "procedure": "Isolated unchanged current Studio build plus disable-gpu-process-for-dx12-info-collection before ready. Same 112–136 second owned PID/birth command-line sampling and 140-second normal exit. Require baseline full GPU feature map equality, ordinary GPU child present, no info child in observed window, then actual WebGL/WebGL2 red pixel and WebGPU compute readback after sampling. Gaps are explicit, absence limited to observed window. If adopted, original 30-cycle workload and full memory budget still apply.",
+  "qualification": "NOT_RUN",
+  "productChange": false,
+  "baselineGate": "artifacts/engine-functional/R16/delayed-gpu-info/run-Q7yluf/result.json",
+  "baselineMain": "D:\\game-creator\\artifacts\\engine-functional\\r16-gpu-info-policy\\baseline-auoeiqqp\\main.ts",
+  "baselineMainSha256": "646bc32e2a7dfe0cce8931cd8bb22bf58c63037c29e6aae2587d6c17bb3e79fb",
+  "limitations": [
+    "Chromium-version-sensitive switch; revalidate on upgrades.",
+    "Complete getGPUInfo DirectX/DirectML/device-performance metadata may be unavailable; no current product dependency.",
+    "Does not fix residual Browser/GPU/renderer growth or prove memory qualification."
+  ]
+}

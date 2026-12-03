@@ -1,0 +1,49 @@
+{
+  "identity": "n08-inverse-assert/1",
+  "status": "FROZEN_BEFORE_TRIAL",
+  "source": "D:\\game-creator\\studio\\engine-math\\animation-math.ts",
+  "sourceSha256": "e187aceaa97008e65780c570958567e79e3ee1b3d6f0f711fc9acd12a71b878d",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\inverse-assert-before-062xeb7n\\animation-math.ts",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\electron\\renderer\\WorkbenchRuntimeEffects.tsx": "d2a5c745d956d1dc61be5596f9cb7bc2b4fa828caa304aa85f359a9ee870b654",
+    "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-effects-source.ts": "7abf45ca299ae60f4a2e818e2af46d6e4d8948ec5ecf4e1bc5de269eceff6966",
+    "D:\\game-creator\\studio\\electron\\renderer\\native-ui-surface-v2.ts": "1573ce332b3b2eac7be540a9b862164489b78fe2f4ebe7fd78c6f24f2a602ff3",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78",
+    "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0",
+    "D:\\game-creator\\studio\\electron\\renderer\\runtime-publication-port.ts": "11f6f90fb745dbc01206612121cfe0db8a52fc3ce066f625a4e65f1164f83362",
+    "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-store.ts": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-gpu-pass-observer.ts": "1db63629531933518828aa681005d35c9b3570d07c0f07335093dc1068c892f7",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-cpu-phase-observer.ts": "039251181dbb059b6e91ec4bb1de420a36be082558a427df06e8274ba2c0dded",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-draw-observation.ts": "84cd468502d61a4769c032a19f009c99aace820d12a1a6379d68be43723566c1",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-controller-model-resource.ts": "b6991cc172c7caf499f8e58f2ae3a69ac9258a8b70d999b14805f5e9c8f93ada",
+    "D:\\game-creator\\studio\\electron\\renderer\\controller-frame-bounds-cache.ts": "2b8eb459c786fcf0c44b3c9ced57e8785774dd18d4baab9e504b162fb0ad4336",
+    "D:\\game-creator\\studio\\animation\\native-controller-palette.ts": "57d0ace6a802f73a4a6cba29e344577002ba70327a3e505803002ac54e6dacaa",
+    "D:\\game-creator\\studio\\animation\\native-controller-bounds.ts": "2366d25c2163470b65102b9e03c43623c12345aeac2831b6252ef981d8c45760"
+  },
+  "basis": "artifacts/engine-product/N08/studio-engine-profile-prepared-UGlkzP/capture-daREYa/palette-visibility-part-analysis.json",
+  "target": "Dedicated pure inverse-validity assertion computes original coefficients and translations with identical numeric/input-read order but never materializes unused inverse storage. Keep original invert function unchanged; only palette warm matrix admission calls new assertion. Preserve finite/affine/singular/overflow failures and detached frame outputs.",
+  "localRetention": "All numeric/error/read-order cases and1280palette bytes must match. Complete palette preparation paired median at least10percent lower in Electron; otherwise reject.",
+  "ordinaryRetention": "After local PASS, two diagnostics-off120input runs must each have P95<=100ms and <=adjacent control+5ms; original palette/lifecycle checks required. Otherwise archive candidate and exactly restore both sources.",
+  "invariants": [
+    "fixed visible UI presenter",
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "RAF-only publication",
+    "0/4ms preparation schedule",
+    "all resource/instance budgets and validation remain"
+  ],
+  "qualification": "NOT_RUN",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\engine-math\\animation-math.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\inverse-assert-before-062xeb7n\\animation-math.ts",
+      "sha256": "e187aceaa97008e65780c570958567e79e3ee1b3d6f0f711fc9acd12a71b878d"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\animation\\native-controller-palette.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\inverse-assert-before-062xeb7n\\native-controller-palette.ts",
+      "sha256": "57d0ace6a802f73a4a6cba29e344577002ba70327a3e505803002ac54e6dacaa"
+    }
+  ]
+}

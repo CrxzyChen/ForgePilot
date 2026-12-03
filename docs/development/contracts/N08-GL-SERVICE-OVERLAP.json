@@ -1,0 +1,19 @@
+{
+  "identity": "n08-gl-service-overlap/1",
+  "status": "FROZEN_BEFORE_ANALYSIS",
+  "createdAt": "2026-10-20T00:27:27.166743+00:00",
+  "raw": "artifacts/engine-product/N08/input-capture-page-prepared-XGfMjn/capture-nl8MN5",
+  "method": "UniqueCrGpuMain/rendererIO/gpuIO thread identity; nativegetError/activity spans against disjointGPUtasks. GPUcommand_service sourceprefix vs otherGPUtasks vs noobservedtask. Fullycontainedtask CPUonly; no prorating. GpuChannel message presence only; ipc_hash ismethod notrequestID. Preserveclockanomalies; no GPUexecution/driver/causality inference.",
+  "negativeControls": [
+    "missing-gpu-thread",
+    "negative-gpu-duration",
+    "missing-thread-duration",
+    "duplicate-gpu-task",
+    "missing-source",
+    "duplicate-native-pair",
+    "missing-channel-messages"
+  ],
+  "sources": {
+    "D:\\game-creator\\scripts\\engine-product\\analyze-gl-service-overlap.py": "550c667e30ca77c6902b0e50a92355772c380414bbaa7be40856d91832f68367"
+  }
+}

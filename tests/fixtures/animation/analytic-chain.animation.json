@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "1.0.0",
+  "animationId": "animation:analytic-chain",
+  "ticksPerSecond": 60,
+  "nodes": [
+    {
+      "id": "node:marker",
+      "parentId": null,
+      "pose": {
+        "translation": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "scale": [1, 1, 1]
+      }
+    }
+  ],
+  "skeletons": [
+    {
+      "id": "skeleton:chain",
+      "bones": [
+        {
+          "id": "bone:root",
+          "parentId": null,
+          "pose": {
+            "translation": [0, 0, 0],
+            "rotation": [0, 0, 0, 1],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "id": "bone:arm",
+          "parentId": "bone:root",
+          "pose": {
+            "translation": [0, 0, 0],
+            "rotation": [0, 0, 0, 1],
+            "scale": [1, 1, 1]
+          }
+        }
+      ]
+    }
+  ],
+  "skins": [
+    {
+      "id": "skin:chain",
+      "skeletonId": "skeleton:chain",
+      "meshResourceId": "model:analytic-triangle",
+      "bindMatrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+      "bindings": [
+        {
+          "boneId": "bone:root",
+          "inverseBindMatrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+        },
+        {
+          "boneId": "bone:arm",
+          "inverseBindMatrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+        }
+      ],
+      "vertices": [
+        {
+          "vertexId": "vertex:origin",
+          "influences": [
+            {
+              "boneId": "bone:root",
+              "weight": 0.25
+            },
+            {
+              "boneId": "bone:arm",
+              "weight": 0.75
+            }
+          ]
+        }
+      ],
+      "meshPartId": "part:strip"
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip:exercise",
+      "durationTicks": 60,
+      "tracks": [
+        {
+          "id": "track:move",
+          "target": {
+            "kind": "bone",
+            "id": "bone:root"
+          },
+          "path": "translation",
+          "interpolation": "LINEAR",
+          "keys": [
+            {
+              "id": "key:move-start",
+              "tick": 0,
+              "value": [0, 0, 0]
+            },
+            {
+              "id": "key:move-end",
+              "tick": 60,
+              "value": [2, 0, 0]
+            }
+          ]
+        },
+        {
+          "id": "track:turn",
+          "target": {
+            "kind": "bone",
+            "id": "bone:arm"
+          },
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": [
+            {
+              "id": "key:turn-start",
+              "tick": 0,
+              "value": [0, 0, 0, 1]
+            },
+            {
+              "id": "key:turn-end",
+              "tick": 60,
+              "value": [0, 0, 1, 0]
+            }
+          ]
+        },
+        {
+          "id": "track:step",
+          "target": {
+            "kind": "node",
+            "id": "node:marker"
+          },
+          "path": "scale",
+          "interpolation": "STEP",
+          "keys": [
+            {
+              "id": "key:step-start",
+              "tick": 0,
+              "value": [1, 1, 1]
+            },
+            {
+              "id": "key:step-end",
+              "tick": 60,
+              "value": [2, 2, 2]
+            }
+          ]
+        },
+        {
+          "id": "track:curve",
+          "target": {
+            "kind": "node",
+            "id": "node:marker"
+          },
+          "path": "translation",
+          "interpolation": "CUBICSPLINE",
+          "keys": [
+            {
+              "id": "key:curve-start",
+              "tick": 0,
+              "value": [0, 0, 0],
+              "inTangent": [0, 0, 0],
+              "outTangent": [0.03333333333333333, 0, 0]
+            },
+            {
+              "id": "key:curve-end",
+              "tick": 60,
+              "value": [0, 0, 0],
+              "inTangent": [-0.03333333333333333, 0, 0],
+              "outTangent": [0, 0, 0]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

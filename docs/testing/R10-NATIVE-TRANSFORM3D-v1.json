@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P60-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Explicit resident 3D affine transform construction and transactions; 3D spatial/render/product integration remains required",
+  "semantics": [
+    "core:transform3d uses degree Euler angles, local T*Rz*Ry*Rx*S, column-major 3x4 affine world matrices",
+    "Full parent*local composition preserves shear and reflection; missing/disabled local transforms are identity",
+    "Duplicate local transform components and nonfinite composition reject before publication; failed transaction can roll back",
+    "Incremental dirty propagation uses the shared 2D/3D cache algorithm; unchanged writes and independent static branches do no matrix composition",
+    "Initial load and explicit source reconstruction may rebuild all; internal world cache is never authority"
+  ],
+  "fixtures": [
+    "Three-level transformed hierarchy plus independent static branch; compare against independent point-by-point TRS composition at tolerance 1e-10",
+    "Parent move, reparent, component disable and subtree destroy; count affected matrices, compare incremental with fresh source rebuild",
+    "Deep 1024-node hierarchy is iterative; overflow rejects atomically; duplicate transforms reject; 2D/3D transaction staging publishes neither if either fails"
+  ],
+  "command": "cargo test -p ai-game-script-host --lib --offline"
+}

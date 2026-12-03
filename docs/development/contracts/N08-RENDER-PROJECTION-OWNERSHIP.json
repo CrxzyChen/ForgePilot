@@ -1,0 +1,11 @@
+{
+  "identity": "n08-render-projection-ownership/1",
+  "task": "N08-02",
+  "scope": "NativeRenderProjection reuses prior deeply immutable mesh leaves and stable drawable order. No native state, SDK, controller, numeric or transport contract change.",
+  "ownership": "The existing admitted single-mesh fast path may shallow-freeze its newly constructed row and container only after freezing every fresh world/transform numeric array and the admitted animation binding. All borrowed fields come from the preceding deeply immutable private part. native3dTransform and all original matrix gates remain unchanged.",
+  "ordering": "Reuse existing ordered indices only if object ordering is unchanged and each changed part keeps exactly the same drawable count, ordered semantic IDs and Object.is-equal layer values, and every old row matches its cached base-array slot by identity. Otherwise retain original flatten-and-sort behavior.",
+  "capacity": "One semantic-ID-to-slot map referencing the current base drawable array, at most4096entries. Duplicate IDs or a larger array disable the optimization. No frame history. Full rebuild replaces the map; recreate constructs a new owner.",
+  "failures": "Original full conversion, source invalidation, missing/invalid matrices, camera/light/LOD gates, failed snapshot suppression and dirty-object recovery remain. No caching raw inputs or bypassing numerical admission.",
+  "validation": ["frozen-before/current450Tick actual neutral32actor mixed project complete state/render/audio/UI equality", "stable membership work counters", "layer/ID/order/count changes, removal, duplicate IDs, capacity fallback and recreation", "original targeted render recovery and animation assertions", "ordinary unchanged continuous input warmup"],
+  "qualification": "NOT_RUN; headless counters and profiles do not establish frame, input, GPU or sustained60Hz acceptance."
+}

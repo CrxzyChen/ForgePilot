@@ -1,0 +1,11 @@
+{
+  "identity": "r16-player-ui-replacement-retirement/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "parent": "docs/design/R16-GAME-UI-AUDIO-CONTRACT.json",
+  "problem": "The ordinary window persistence commit installs a newly admitted UI by assignment. It drops the previous owner without the existing explicit UI2 close/lease check and does not attach its retirement receipt. Window close already rejects live external glyph leases terminally; scene replacement must preserve that boundary too.",
+  "requiredBehavior": "Stage and validate replacement UI before retiring old UI2. Use the existing retire_native_ui owner path before installing replacement. Attach a current retirement receipt to the persistence result and expose it only in already opt-in window trace. If old leases prevent proven retirement, propagate the same terminal failure and do not install replacement UI; later close preserves failed retirement. Invalid new UI leaves old owner available for terminal cleanup and does not report old-owner retirement success. UI1 legacy behavior is unchanged.",
+  "cases": ["Ordinary actual-worker SDK scene request releases all prior weak glyph owners,records completed zero-residency retirement and leaves new UI usable in same live worker", "Held external old-frame glyph lease rejects replacement and stays terminal through subsequent close", "New UI glyph admission failure does not prematurely retire old UI and ordinary terminal cleanup still releases it"],
+  "validation": "Run new focused Rust cases as a failure baseline, preserve original test identities/assertions, then rerun targeted tests and actual TS/Cargo guard. Because window persistence/retirement changes, run current Rust regression and rebuild Release before current mixed100/150%DPI scene and image-failure journeys. Inspect raw persistence retirement evidence independently; do not infer GPU-driver or external-I/O rollback from CPU owner cleanup.",
+  "limits": "This closes a replacement ownership and observation gap. It is not30cycle lifecycle,allDPI,source export/reopen,RSS/performance or fullR16acceptance. No installation/publication.",
+  "qualification": "NOT_RUN"
+}

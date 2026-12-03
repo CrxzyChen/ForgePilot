@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P61-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "fixture": "Ordinary /7 scene with cyan resource capsule, orange wall child mesh, gray floor and camera. Public SDK destroys capsule at Tick index 4, wall subtree at index 6.",
+  "assertions": [
+    "Strict guest TypeScript passes and normal development build exports an isolated executable/package.",
+    "Fresh host and Node-free independent Player produce equal final render payload at completed Tick 8; removed objects no longer appear in components or physics queries.",
+    "Actual wgpu-surface captures at completed Ticks 1, 5 and 8 present at least three frames each and drawable counts 3, 2 and 1.",
+    "Cyan pixels exceed 50 before deletion and equal zero afterward. Orange pixels exceed 50 while wall exists and equal zero after its subtree deletion.",
+    "Inspect captured images independently: capsule and wall disappear in order while the floor and camera framing remain. Automated pixel masks alone do not establish visual review."
+  ],
+  "boundary": "A 3D destruction/rendering slice, not physical birth, nested physical-body support, physical saves, input latency, device recovery or performance qualification."
+}

@@ -1,0 +1,16 @@
+{
+  "fixtureRevision": "native-audio-output/1",
+  "acceptanceId": "P62-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "Player ordinary initial/commit/restore paths consume independent audio projection; host simulation pause, resume and close reach output lifecycle",
+    "Native output owns device creation and sinks on a separate thread; bounded single-entry mailbox plus one pending latest presentation snapshot never blocks window input or drops simulation Ticks",
+    "Consumer checks session/revision/tick/source/voice/resource identity atomically, and actual resident PCM frame count and sample rate before starting a source",
+    "Stable playback and equivalent gain/bus clock materialization do not restart or decode; gain uses selected configured bus",
+    "Pause releases cursors; resume rebuilds from current fixed-Tick position using resident PCM; seek, one-shot completion, scene reset and close stop old instances",
+    "Blocked device preparation discards stale desired state; 512 incoming controls coalesce to latest output state while simulation state remains intact",
+    "Close request does not join a deliberately blocked device call; completion waits until output worker has released voices",
+    "This freezes device-adapter and production PlayerApp method tests with an injected device; real device capture, real window and Studio output remain distinct acceptance requirements"
+  ],
+  "qualification": "NOT_RUN"
+}

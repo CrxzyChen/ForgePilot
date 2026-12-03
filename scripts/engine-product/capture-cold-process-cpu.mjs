@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('artifacts/engine-product/N08/cold-native-capture-adapter-JZmrAh/capture.mjs'),priorPath=resolve('artifacts/engine-functional/N08/cold-native-stages/run-EoIQjg/result.json');
+const prior=JSON.parse(readFileSync(priorPath,'utf8'));assert.equal(prior.status,'FAIL');assert.equal(hashFile(source),prior.hashes[source]);assert.deepEqual(prior.changedInputs,[]);
+const sampler=resolve('scripts/engine-product/sample-owned-process-cpu.py'),contract=resolve('docs/development/contracts/N08-COLD-PROCESS-CPU.json');
+let code=readFileSync(source,'utf8');const edits=[];
+function replace(before,after){assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});}
+replace("'cold-native-stages','ORDINARY_COLD_NATIVE_STAGES_OVERLOADS_RETAINED'","'cold-process-cpu','ORDINARY_COLD_PROCESS_CPU_ACCOUNTING_NOT_QUALIFICATION'");
+replace('exitPromise, cdp, normal = false;','exitPromise, cdp, samplerChild, samplerExit, samplerStopped=false, normal = false;');
+replace('function saveState() {',`async function stopSampler(){if(!samplerChild||samplerStopped)return;samplerStopped=true;writeFileSync(join(out,'cpu-stop.json'),JSON.stringify({version:'n08-owned-process-cpu-stop/1'}));const exit=await Promise.race([samplerExit,delay(5000).then(()=>{throw Error('CPU_SAMPLER_STOP_TIMEOUT');})]);state.cpuSamplerExit=exit;assert.deepEqual(exit,{code:0,signal:null});for(const name of ['cpu-ready.json','cpu-stop.json','process-cpu.json']){const path=join(out,name);assert(existsSync(path));artifacts.push(path);}const result=read(join(out,'process-cpu.json'));assert.equal(result.status,'COMPLETE');assert.deepEqual(result.errors,[]);state.cpuSampler={rows:result.rows.length,processes:result.headers.length};saveState();}\nfunction saveState() {`);
+replace("    state.warmupResumed=await command('runtime.resume'",`    state.cpuProcesses=snapshot();const requestPath=save('cpu-request',{version:'n08-owned-process-cpu-request/1',processes:state.cpuProcesses.processes.filter(r=>r.status==='MEASURED').map(r=>({pid:r.pid,birth:r.birth}))});
+    samplerChild=spawn('python',[${JSON.stringify(sampler)},requestPath,out],{windowsHide:true,stdio:['ignore','ignore','pipe']});let samplerError='';samplerChild.stderr.on('data',chunk=>{if(samplerError.length<8192)samplerError+=chunk.toString();});samplerExit=new Promise((yes,no)=>{samplerChild.once('error',no);samplerChild.once('exit',(code,signal)=>{state.cpuSamplerStderr=samplerError;yes({code,signal});});});
+    const readyDeadline=performance.now()+5000;while(!existsSync(join(out,'cpu-ready.json'))&&performance.now()<readyDeadline&&samplerChild.exitCode===null)await delay(20);assert(existsSync(join(out,'cpu-ready.json')),'CPU_SAMPLER_NOT_READY');state.cpuSamplerReady=read(join(out,'cpu-ready.json'));saveState();
+    state.warmupResumed=await command('runtime.resume'`);
+replace("saveState();assert.equal(state.warmupRuntime.status,'running',","await stopSampler();saveState();assert.equal(state.warmupRuntime.status,'running',");
+replace('    try{state.diagnosticFailure=',"    try{await stopSampler();}catch(error){state.cpuSamplerFailure=String(error);}\n    try{state.diagnosticFailure=");
+replace('[process.argv[1],import.meta.filename,','[process.argv[1],import.meta.filename,'+[import.meta.filename,source,priorPath,contract,sampler].map(p=>JSON.stringify(p)).join(',')+',');
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/cold-process-cpu-capture-adapter-')),generated=join(out,'capture.mjs');writeFileSync(generated,code);
+writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),contract,contractSha256:hashFile(contract),sampler,samplerSha256:hashFile(sampler),edits,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

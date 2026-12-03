@@ -1,0 +1,21 @@
+{
+  "identity": "n08-render-worker-input/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "implementation": "docs/development/contracts/N08-RENDER-WORKER-CHANNEL.json",
+  "baseline": "artifacts/engine-product/N08/private-patch-index-progress-guq9x7et/result.json",
+  "method": "Full ordinary Vite build. Candidate uses default controller Worker entry; control overrides only EngineViewport with its pre-channel snapshot while sharing current renderer/serializer code. Original120alternating semantic inputs,600warmup,1198objects/32actors/4parts,mixed1280x720DPI1 and original composed PNG marker,100ms upper-bound,2s deadline,commit ordering,audio/process retirement and5analyser negative controls are unchanged.",
+  "observation": "The original geometry and WebGL attribute assertions read the actual Worker context report when the canvas uses bitmaprenderer; direct control reads its DOM WebGL context. This is read-only context provenance, not a substitute context or GPU mock. Optional stage profilers stay absent. Source/build bindings include Vite Worker dependencies.",
+  "order": [
+    "candidate",
+    "control",
+    "candidate-repeat"
+  ],
+  "retention": "Retain the Worker default only if both candidate input P95 values improve at least5ms over the intervening direct control. Budget qualification is separate: both candidates must meet100ms; full engine qualification remainsNOT_RUN until other required profiles/frame/DPI/lifecycle gates pass. Keep actual failures and do not subtract observer costs.",
+  "invariants": [
+    "No quality/workload/simulation changes",
+    "Preserved context and desynchronized false",
+    "No concurrent work during timed capture; poll only confirmed live capture handle",
+    "No installation,publication or active-client replacement"
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,20 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-tick-timing/1",
+  "scope": "Opt-in host diagnostics; not CPU or frame qualification",
+  "commands": [
+    "cargo test -p ai-game-script-host --lib native_session --offline",
+    "cargo test -p ai-game-script-host --test native_transport --offline",
+    "node scripts/check-r10-native-timing.ts"
+  ],
+  "measurement": "Rust Instant elapsed milliseconds surrounding input clone and step_with_input, including commit/rollback and context teardown. Excludes request prevalidation, serialization, IPC and projection; includes OS descheduling.",
+  "assertions": [
+    "Default off: no timing field, no Instant calls or timing vector allocation",
+    "Enabled receipt contains native-tick-timing/1 and one finite nonnegative duration per attempted tick, at most eight",
+    "Records preserve tick order and committed status; failed tail is measured once",
+    "Exact retry returns the original receipt without reexecution or new measurements",
+    "Enabled and disabled checkpoints and execution work are equal",
+    "Open and restore explicitly select diagnostic mode; mode never enters checkpoint or guest state"
+  ],
+  "performanceQualification": "NOT_RUN"
+}

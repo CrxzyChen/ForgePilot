@@ -1,0 +1,15 @@
+{
+  "identity": "r16-ui-validation-allocation/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "parent": "docs/design/R16-GAME-UI-AUDIO-CONTRACT.json",
+  "attribution": "Existing source-mapped cumulative renderer allocation sampling attributes20726192 bytes to native-ui-publication-v2.ts; this is historical allocation attribution, not retained memory or a current RSS explanation. Current source still constructs full descriptor maps and UTF8 output buffers only to validate/count values.",
+  "change": "Keep exact own-field, data-descriptor, enumerable, prototype, dense-array, string/Unicode and capacity checks; inspect individual expected descriptors without constructing an intermediate full descriptor map. Count UTF8 bytes directly without encoding a temporary buffer, including standard three-byte replacement semantics for lone surrogates in the standalone byte counter; string admission continues to reject surrogates.",
+  "cases": [
+    "UTF8 byte count agrees with independent Node Buffer.byteLength for every single UTF16 code unit, astral boundaries, deterministic mixed strings and capacity boundaries",
+    "Reject accessor/nonenumerable/inherited/extra/symbol/array-hole/custom-prototype inputs without invoking getters; valid null-prototype records and dense arrays remain accepted",
+    "600 one-leaf publication copies preserve exact values, immutable detached ownership, input identity and declared capacity failures",
+    "Same600 copies use zero TextEncoder output buffers and zero bulk property-descriptor maps; record raw baseline work before asserting"
+  ],
+  "scope": "Product UI validation allocation work only. Preserve original publication/host/resource regression identities. No skipped validation, input-size reduction, caches of untrusted mutable values or protocol changes. Freeze original source and failed work counts before editing. Browser lifecycle/RSS must be measured separately on a fresh current build; zero intermediate allocation counters do not qualify RSS or R16.",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,24 @@
+{
+  "identity": "n08-native-run-loop-io-budget/1",
+  "status": "FROZEN_BEFORE_REPAIR",
+  "createdAt": "2026-10-20T19:04:42.969523+00:00",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\native-runtime\\run_loop.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-io-before-f588vf8w\\crates\\engine-runtime\\src\\bin\\native-runtime\\run_loop.rs",
+      "sha256": "0b8f6d86682bf17542367c8d2ba34a8025b014209c10d32dfa1aa77fdfb01a77"
+    },
+    {
+      "source": "D:\\game-creator\\scripts\\engine-product\\build-native-run-loop.py",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-io-before-f588vf8w\\scripts\\engine-product\\build-native-run-loop.py",
+      "sha256": "01ec78e35505b083019c9eef2631b560b15e23f7cbbe35300788d8cfcdb07b08"
+    }
+  ],
+  "evidence": {
+    "D:\\game-creator\\artifacts\\engine-functional\\N08\\native-run-loop\\run-UCmA7R\\result.json": "306290d8944558b7482d257d63aff0c3ab1591707020329941b13e4cb62322b2",
+    "D:\\game-creator\\artifacts\\engine-functional\\N08\\native-run-loop-mixed\\run-WHQylX\\result.json": "17610cfb6ad46e1680242f11c962b22ae6bc32898125aeb436248ceffc57a484"
+  },
+  "change": "Reserve the incoming read budget before buffering the next command; count the reader staging frame within the 256MiB queued-byte budget. Fatal transport exits also emit a structured versioned stderr record with unconfirmed-delivery status.",
+  "invariant": "Unchanged per-Tick execution, shared wait, one-way cumulative credits, input target assignment and no ordinary adoption.",
+  "qualification": "NOT_RUN"
+}

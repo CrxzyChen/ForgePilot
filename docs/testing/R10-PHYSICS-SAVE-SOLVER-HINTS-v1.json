@@ -1,0 +1,18 @@
+{
+  "version": "r10-physics-save-solver-hints/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Current-epoch active manifold selection cannot be erased by changing its hint; color ownership refers to actual collider parents",
+  "policy": {
+    "activeSelection": "When solver graph and island/multibody epochs are current, qualifying manifolds with an active dynamic side must have the dynamic hint bit, the exact qualified count capped at 0x7fff, and bucket membership",
+    "pending": "Do not reconstruct or discard caches after epoch invalidation; preserve existing bounded pending semantics and explicit remaining audit boundary",
+    "colors": "For colored pairs whose colliders are both live, owner slots equal the non-Fixed collider-parent body slots, independent of owner ordering; no unrelated slot ownership",
+    "unchangedWorld": "Read-only value preflight only; no native selection or collision recomputation"
+  },
+  "checks": [
+    "2D/3D active contacts reject simultaneous erasure of hint, bucket entries and manifold graph_pos",
+    "2D/3D active contacts reject clearing only the dynamic bit while maintaining a nonzero count",
+    "Changing color owners and masks consistently to unrelated existing slots rejects",
+    "Existing inactive, sleep/wake, pending removal/reuse, fixed/dynamic and dynamic/dynamic states remain accepted"
+  ],
+  "notProven": "Complete historical authenticity or all invalidated-epoch cache semantics; external restoration remains disabled pending remaining state/schema audit"
+}

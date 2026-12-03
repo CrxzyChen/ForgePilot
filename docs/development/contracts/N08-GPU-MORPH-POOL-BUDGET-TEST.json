@@ -1,0 +1,10 @@
+{
+  "identity": "n08-gpu-morph-pool-budget-test/1",
+  "status": "FROZEN_AFTER_ACTUAL_FAILURE_BEFORE_VERSIONED_TEST",
+  "basis": "artifacts/engine-functional/N08/morph-ordinary-original-pool/run-sSDgVt/result.json",
+  "unchangedOriginal": "scripts/engine-product/check-instanced-output.mjs",
+  "originalFailure": "artifacts/engine-functional/N08/controller-instanced-output/run-M4AWyX/result.json",
+  "reason": "The old offered allowance was residentGpuPayloadBytes-1. New optional certificate cache is counted in residentGpuPayloadBytes and can be reclaimed before CPU fallback; that allowance now legitimately fits the same live+new output workload after eviction. Original unadjusted test and actual failures remain unchanged. The versioned test subtracts residentCertificateGpuBytes when constructing the underfunded allowance, preserving rejection and no-mutation assertions for the same mandatory live+new output workload.",
+  "change": "Only underfunded budget fixture argument becomes residentGpuPayloadBytes-residentCertificateGpuBytes-1; no original predicate/assertion/case/field comparison removed. Add separate positive cache-reclaim+CPU-fallback and exact accounting tests.",
+  "qualification": "NOT_RUN; this adaptation is not evidence that the unadjusted original gate passed."
+}

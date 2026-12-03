@@ -1,0 +1,16 @@
+{
+  "identity": "r17-diff-owner-roots/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/testing/R17-DIFF-REGISTRY-LIFETIME-v1.json",
+  "cycles": 20,
+  "requirements": [
+    "Keep the actual SourceEditor/DiffEditor mount, replace, dispose, focused save/navigation and surviving-editor scenarios unchanged in private Electron.",
+    "Record only WeakRefs and IDs for each newly observed diff editor, and inspect global installed standalone service state before and after20cycles. No production edits, dependency mutations, forcedGC or HeapProfiler.",
+    "Traverse only own data properties and native Map/Set entries from the actual global instantiation service, ObservableCodeEditor map and command registry. Never invoke accessors or walk DOM/window/function/WeakMap/WeakSet internals. Stop traversal when a captured target is found.",
+    "Bound traversal to20000objects,100000edges and depth20. Report coverage and every truncated/opaque boundary. Return scalar counts and path strings only; discard traversal references before the measurement job returns.",
+    "A discovered path is evidence for that concrete strong reference; no path is not proof of absence because closures, native DOM and omitted boundaries remain opaque. Listener/collection growth is a lead, not a retaining-path proof.",
+    "Preserve the prior256cycle full-workflow records. Use this bounded source-backed diagnostic to select the next control rather than rerunning unchanged full sessions."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

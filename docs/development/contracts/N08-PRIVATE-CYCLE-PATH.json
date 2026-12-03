@@ -1,0 +1,27 @@
+{
+  "identity": "n08-private-cycle-path/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\native-runtime-publication.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\private-cycle-path-before-6l8hj6qw\\native-runtime-publication.ts",
+      "sha256": "24f880a2d07e8e8ef3dcf9d0d1ed19af92a3d21c62f5d5d14d651c40a5fbe333"
+    }
+  ],
+  "evidence": [
+    "artifacts/engine-product/N08/input-capture-page-prepared-1ExaaM/capture-zA3lPe/cache-task-cpu-analysis.json",
+    "artifacts/engine-functional/N08/cache-task-ownership-census/run-jszwhG/result.json"
+  ],
+  "change": "Only private synchronous deep owner cycle guard replaces WeakSet has/add/delete with an active recursion path array includes/push/pop. Original eager Object.values, child filter, global weak ownership proof, prototype checks, freeze-before-proof and all generic copier behavior unchanged. This removes transient weak hash insertion/removal for each newly owned object; it does not skip any traversal or validation.",
+  "cost": "Cycle search becomes O(current depth) instead of expected O(1); first measure actual shallow-graph complete receiver work. The path retains only active ancestors and releases all on success/failure; no cross-frame cache or ownership shortcut. Deep/adversarial graphs require failure recovery tests.",
+  "validation": [
+    "Current frozen differential136actualWorkerTicks/137snapshots; private/generic failures, eager capture, shared/sparse/named arrays and failed root recovery.",
+    "Separate complete apply+own alternating uninstrumented replay timings, clone excluded. Reject before ordinary capture if no repeatable >=10% median phase improvement.",
+    "Only if receiver benefit passes, unchanged ordinary candidate/control/candidate120input captures; both must beat control P95 by5ms, plus Game/Scene pixels and lifecycle checks before adoption."
+  ],
+  "invariants": [
+    "RAF-only publication,desynchronized:false,preserveDrawingBuffer:true,2preparation tasks0/4ms",
+    "No protocol,SDK,rendering,budget,load or validation changes"
+  ],
+  "qualification": "NOT_RUN"
+}

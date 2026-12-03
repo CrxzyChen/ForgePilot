@@ -1,0 +1,31 @@
+{
+  "identity": "native-burst3d/4",
+  "status": "IMPLEMENTED_SCOPED",
+  "scope": "Reusable detached, bounded overlapping emissions",
+  "baseline": "v3 local smoke follows the current emitter affine; explicit worldSpace only fixes an authored origin, and retrigger replaces the prior burst.",
+  "contract": {
+    "migration": "Exact /4 descriptor. Explicitly add detachOnTrigger:false and maxBursts:1 to /3 content. No fallback.",
+    "capture": "detachOnTrigger captures the committed emitter affine and complete burst parameters once per new startTick, before render coalescing. Velocity/spread use captured local axes; gravity uses world axes. Camera facing remains a presentation operation.",
+    "overlap": "maxBursts is 1..16; count*maxBursts <=16, total reserved particles <=256 across <=16 emitters. New triggers retain live emissions; oldest is recycled at capacity. No per-particle ECS objects or script loops.",
+    "ownership": "Ordered visual scene projection owns derived emission records inside versioned Parts. Copies are bounded, charged by existing output budgets and only changed with dirty emitter input. Renderer samples committed age, never detects triggers from skipped displayed frames.",
+    "lifecycle": "startTick=-1, disable, hide, deletion, mesh change and scene/session recreation cancel retained emissions. Restoration does not reconstruct old transient emissions from a newer emitter position. Capturing an unseen past startTick is forbidden. Pause freezes committed time; stop retires the Scene.",
+    "constraints": "detachOnTrigger requires worldSpace:false and no co-located light. Non-detached emitters require maxBursts:1. Nonfinite, malformed or over-budget snapshots reject through existing failed-session handling.",
+    "retirement": "Replace attached smoke configuration and same-emitter replacement for detached mode; ordinary local/world effects retain explicit single-burst behavior. No game IDs or shader branches."
+  },
+  "validation": [
+    "neutral moving emitter and overlapping triggers",
+    "source Studio/native Player parity",
+    "malformed/version/budget rejection",
+    "single/held/turning ordinary game-camera captures",
+    "bounded GPU/window performance and lifecycle"
+  ],
+  "limitations": [
+    "Transient emissions are not persistent gameplay state",
+    "Existing approximate sprite lighting, no volumetric simulation",
+    "Stable60Hz qualification remains open"
+  ],
+  "evidence": [
+    "artifacts/burst3d-v4-20261027/acceptance.json"
+  ],
+  "performance": "Offscreen same-game-scene GPU/CPU comparison only; presentation qualification remains incomplete, stable60Hz not qualified."
+}

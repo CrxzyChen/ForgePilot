@@ -1,0 +1,35 @@
+{
+  "identity": "n08-gpu-summary-poll-isolation/1",
+  "status": "FROZEN_BEFORE_ISOLATED_PROTOTYPE_CHANGE",
+  "basis": "artifacts/engine-product/N08/gpu-summary-progress-c9upiczn/result.json",
+  "controls": [
+    "artifacts/engine-functional/N08/feedback-device-baseline/run-kXvvtR/result.json",
+    "artifacts/engine-functional/N08/feedback-read-isolation/run-EtFnaa/result.json",
+    "artifacts/engine-functional/N08/feedback-shadow-controls/run-iIut8G/result.json",
+    "artifacts/engine-functional/N08/feedback-binding-controls/run-nOGfet/result.json"
+  ],
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\gpu-output-summary-prototype.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-poll-isolation-before-n16hn2p8\\gpu-output-summary-prototype.ts",
+      "sha256": "b6b23fc6f76d0c50107815e42e04dd6051c27046da75ae8585f5ea5ee52d8984"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\gpu-output-raster-summary-prototype.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-poll-isolation-before-n16hn2p8\\gpu-output-raster-summary-prototype.ts",
+      "sha256": "5ff34672cc94ccbc3ff3f599977cd02946b173e9eec441dc755f0a3d008f77fc"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\gpu-output-summary-probe.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-poll-isolation-before-n16hn2p8\\gpu-output-summary-probe.mjs",
+      "sha256": "7c3f5a8f27c2e733b563475ddb0731ce39b4e199b6710f15ca2f0a87f821c419"
+    }
+  ],
+  "change": "Wrap each existing ControllerGpuCandidate.poll in a private empty transform-feedback binding and restore the exact foreign object and generic binding in finally before returning pending/ready/error. Do not leave foreign state detached across tasks; no blocking wait, READ-hint changes, removed GL checks, timeout changes or private buffer mutation. Reject/cancel if a foreign TF has become active. Prototype-only subclass; unchanged original candidate identity/deadline/fence/publication/cleanup rules.",
+  "validation": [
+    "Run original complete state/numeric/raw paired-cost probe unchanged, preserving source byte and foreign state assertions and all historical failures.",
+    "Exercise default TF object with indexed READ-buffer binding as well as named objects, pending/ready/error boundaries, active foreign rejection, allocation faults, pending loss and close/rebuild.",
+    "No production integration until source parity, allocation/cancel/device ownership and budget accounting are established."
+  ],
+  "qualification": "NOT_RUN; no ordinary input claim"
+}

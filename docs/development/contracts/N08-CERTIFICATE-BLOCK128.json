@@ -1,0 +1,25 @@
+{
+  "identity": "n08-certificate-block128/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-20T03:33:33.255069+00:00",
+  "behavior": "Distinct isolated128vertex block with2048block capacity. Source texture packing remains256vertices/row; descriptor/output unchanged1/2columns with2048rows. Full original integer proof andCPUfallback unchanged. GPU +81920bytes,CPU +49152bytes vs original; constants and pool eligibility divisor updated together. Not restoration of rejected64vertex4096block candidate.",
+  "required": [
+    "All360original numerical/CPU comparisons,6faultcontrols with tail index adapted to128vertex partition,foreignstate/resource retirement.",
+    "30alternating original/candidate full128parts49152vertices submit/fence/read pairs after4warmups, GPU query non-disjoint. Median improvement>=10percent andP95 no regression, else stop; no repeated performance sampling.",
+    "If eligible: exact current pool/lifecycle/budget fault cases and GameScene pixels, ordinary current control plus two candidate full120inputs eachP95<=100ms and<=control+5ms, sustained full-frame measurement before any performance qualification."
+  ],
+  "invariants": [
+    "Production unchanged until full correctness and ordinary guards pass.",
+    "preserveDrawingBuffer=true,desynchronized=false,RAF-only,0/4ms,oneinputreplacement,cancelcachefix.",
+    "No reduced workload, skipped numeric validation, relaxed budgets or failure erasure."
+  ],
+  "qualification": "NOT_RUN",
+  "hashes": {
+    "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4",
+    "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts": "fd0abeac94563887cf22716d2b221170638bab039702d32c5d66d14db481e5d3",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593",
+    "D:\\game-creator\\scripts\\engine-product\\check-certificate-block128-parity-cost.mjs": "8549f7ae73aae69cf20bcabfe7e59cf765a66150806124f19312b9603d58e6b5",
+    "D:\\game-creator\\scripts\\engine-product\\certificate-block64-probe.mjs": "7fe5d122dc4f78262d8d2fd56ee608c8a3ccecde2e7194cf42010310fa0f2559",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-KJodM4\\capture-UHXnpJ\\output-submission-analysis.json": "64a5f90f1d26150ab705a9e7c380da3178d82289745622dfb5df4ad89d590926"
+  }
+}

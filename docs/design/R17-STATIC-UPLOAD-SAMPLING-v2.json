@@ -1,0 +1,19 @@
+{
+  "identity": "r17-static-upload-sampling/2",
+  "status": "FROZEN_BEFORE_REVISED_PROBE_RUN",
+  "parent": "docs/design/R17-PLAYER-DIAGNOSTIC-COMMANDS-v10.json",
+  "fixture": "docs/design/R17-STATIC-UPLOAD-HOST-FIXTURE-v1.json",
+  "preservedPartialAudit": "artifacts/engine-functional/r17-player-diagnostic-commands-v10/host-partial-audit-yk3be2mu/audit.json",
+  "diagnostic": "artifacts/engine-functional/r17-player-diagnostic-commands-v10/sampling-diagnostic-5vybhW/result.json",
+  "diagnosis": "Next-attempt reads do not cover intervening attempts. Prior64-read traces had3..7 attempts between most samples and all Tick modulo5 phases. Fixed25/0/0/25ms diagnostic blocks each64reads captured2/2/0/1 events; cancelling spacing did not eliminate empty batches. Request median about2..2.7ms while repeated whole-transcript flush median0.66..5.80ms, max28.44ms; cumulative upload counters show work outside captured attempts, never used to reconstruct events. These are diagnostic timings, not observer qualification or isolated causal proof.",
+  "probe": {
+    "readsPerJourney": 512,
+    "spacingMs": 25,
+    "journeys": "Two unchanged source variants, each human service/source MCP/private application MCP. Execute each exactly once under this revision; no adaptive stopping, retry until event, or cherry-picking journeys from failed batches.",
+    "journal": "Append each returned operation once to synchronous JSONL, preserving request, response and monotonic request times. Build the human-readable aggregate once per finished journey including cleanup. Bind both outputs; reconcile every journal row with the aggregate. Avoid repeated full-history serialization during sampling.",
+    "assertions": "Keep every existing version, owner, source/raw asset hash, complete/zero dropped, data/host size, monotonic attempt, real nonempty event, stale/closed owner, inherited operation, older-session rejection and two normal witnessed closes. GPU deferred is admitted only under the separately frozen outcome case; no invented timing. Native one-pending, next-attempt scope and all byte/event/time limits unchanged.",
+    "failureHandling": "Retain all64-read failures and their forced cleanup explicitly. A revised failure stays failed with raw journal and cleanup; do not reconstruct or backfill events from cumulative counters. A passing revised batch proves scoped event delivery only."
+  },
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

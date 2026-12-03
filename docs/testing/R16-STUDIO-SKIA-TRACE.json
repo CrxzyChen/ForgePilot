@@ -1,0 +1,16 @@
+{
+  "identity": "r16-studio-skia-trace/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "qualification": "NOT_RUN",
+  "parent": "docs/testing/R16-STUDIO-STEADY-TRACE.json",
+  "question": "Do the installed Skia/ANGLE trace categories provide device timestamp intervals for the actual Viz compositing pass, with an exact association to the presented surface/display IDs?",
+  "protocol": "Reuse hash-verified current ordinary Workbench and exact public fixture/runtime receipts. One DPR1 run,120warmTicks/callbacks and600measuredTicks/callbacks with200rows,20visible,32voices. Preserve original steady observer and all assertions. Add only installed skia,disabled-by-default-skia,disabled-by-default-skia.gpu,gpu.angle and disabled-by-default-gpu_cmd_queue categories. No product source, startup policy or workload change. Freeze all inputs; no overlapping checks/builds.",
+  "analysis": "Retain raw trace, reported data loss, complete event counts by category/name/phase/thread, actual scope arguments and timestamps. Skia/ANGLE CPU scopes are not GPU timestamps. A category being available, a GPU process/thread name, flush/submit duration or presentation latency does not establish GPU execution time. Missing device scopes or unresolved pass association remains NOT_RUN, never zero or PASS. Frame/GPU performance qualification is not this availability gate.",
+  "decision": "Run this bounded additional-category probe once. If no main-pass timestamps are exposed, record the specific missing adapter instead of repeating identical traces or changing product rendering for instrumentation. Any new native/system profiler path requires its own scope and baseline.",
+  "references": [
+    "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.65/components/viz/service/display_embedder/skia_output_device.cc",
+    "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.65/components/viz/service/display_embedder/skia_output_surface_impl_on_gpu.cc",
+    "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.65/DEPS",
+    "https://raw.githubusercontent.com/google/skia/b6d106297ff9ef2ff8094033695d045e87775581/src/gpu/ganesh/gl/GrGLGpu.cpp"
+  ]
+}

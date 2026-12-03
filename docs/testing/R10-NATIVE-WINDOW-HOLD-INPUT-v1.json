@@ -1,0 +1,23 @@
+{
+  "acceptanceId": "P59-03",
+  "version": "native-window-hold-input/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Real Windows key integration while the simulation worker is held. Does not replace the reference profile's separately timed press/release at +10/+20ms, pause at +30ms and cancel at +40ms, or release performance qualification.",
+  "fixture": "Existing 512 objects / 256 active window-input fixture, debug Player, hold before Tick 120, initially paused",
+  "sequence": [
+    "Select and inspect the isolated test window",
+    "Execute a predetermined keyboard sequence: F6 resumes, wait at most 30 seconds for hold-started in stderr, press/release D, then F8 cancels",
+    "Inspect the cancelled window and preserve its screenshot",
+    "Alt+F4 closes the test window normally"
+  ],
+  "assertions": [
+    "Exactly one hold starts for Tick 120 and finishes with cancelled=true",
+    "Both KeyD events and both accepted input decisions occur strictly inside the hold interval",
+    "Inputs have sequence 1,2, values 1,0 and remain pending after cancellation; committed Tick remains 119",
+    "No accepted input disappears: accepted=2, pending=2, submitted=applied=cancelled=rejected=0; audit is not truncated",
+    "Cancellation reports inFlight=true then completed; worker closes without failure; final scene position remains [0,0]",
+    "Trace sequences and monotonic timestamps are complete; normal window exit code is 0"
+  ],
+  "measurementLimits": "Computer-use call timing is not OS injection timing. Only Player's shared monotonic reception/decision/hold timestamps establish overlap; no latency budget is qualified. Pending inputs remain explicit and inspectable under the current terminal-world cancellation contract."
+}

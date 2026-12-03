@@ -1,0 +1,20 @@
+{
+  "identity": "r17-native-cache-probe-checker-correction/1",
+  "status": "FROZEN_BEFORE_V2_CHECKER_AND_ACTORS",
+  "originalDiagnostic": {
+    "receipt": "artifacts/engine-functional/R17/P88-01-native-compile-cache-probe/run-m3EbYD/result.json",
+    "receiptSha256": "7c22c73899e822c6f6f33ba14019580bc493513282155c8c4180ba6a930551d0"
+  },
+  "originalTypeLintFailure": {
+    "receipt": "artifacts/engine-functional/r17-native-cache-probe-verification/run-BGiofo/result.json",
+    "receiptSha256": "347513b83d9084aadb36182f2c1b719e6807d974904b84048d1ee2a8149fb65d"
+  },
+  "changes": [
+    "Remove the unused existsSync import.",
+    "Replace close-handler call ternary with equivalent if/else for no-unused-expressions.",
+    "Express owned-cache containment using relative path plus isAbsolute; allow the owned base itself. Original installed Node observed version subdirectories already remain valid."
+  ],
+  "invariants": "Original probe and raw timing observations stay immutable. V2 retains all case IDs, actual worker, source/5 fixtures, two primers/four interleaved pairs per preset, exact proposal checks and 128 MiB/4096-entry diagnostic guards. Both complete probe results will be retained; no favorable timing selection or production edits.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

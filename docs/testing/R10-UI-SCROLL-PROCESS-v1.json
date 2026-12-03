@@ -1,0 +1,7 @@
+{
+  "revision": "r10-ui-scroll-process/1",
+  "protocol": "native-ui-session/1 additive scroll command",
+  "cases": ["Real pipe process scrolls 100-row source to last row and activates it", "Negative offset is rejected without revision change", "Explicit repeated clamped offset leaves revision unchanged", "Scroll session closes normally"],
+  "rendererWheelIntegration": false,
+  "qualification": "NOT_RUN"
+}

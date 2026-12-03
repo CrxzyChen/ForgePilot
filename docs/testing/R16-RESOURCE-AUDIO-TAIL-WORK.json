@@ -1,0 +1,67 @@
+{
+  "identity": "r16-resource-audio-tail-work/1",
+  "date": "2026-10-10",
+  "status": "FROZEN_BEFORE_FIRST_EXECUTION",
+  "receipts": {
+    "build": {
+      "path": "artifacts/engine-functional/R16/release-player-build/run-tLtCKl/result.json",
+      "sha256": "3543598a8fe00a5f855904d0f2c2cfc11ffac9188d7e7f0559f4b4fec414b5db",
+      "status": "PASS",
+      "caseIds": [
+        "locked-current-release-player"
+      ]
+    },
+    "player150": {
+      "path": "artifacts/engine-functional/R16/player-composed-performance-dpi150/run-u5YVqH/result.json",
+      "sha256": "10c3b423be80bd5c77e66e4edc2a2b9adc9314751c4b6828a25870db1093b41d",
+      "status": "PASS",
+      "caseIds": [
+        "current-system-dpi-full-neutral-window-repetition-0",
+        "current-system-dpi-full-neutral-window-repetition-1",
+        "current-system-dpi-full-neutral-window-repetition-2"
+      ]
+    },
+    "work": {
+      "path": "artifacts/engine-functional/r16-closing-work-counters/run-2dhyrcp8/result.json",
+      "sha256": "b4a35a56867aef09998f962a2bd39a92ba9f4a5d602c65390610002dcec91665",
+      "status": "PASS_SCOPED_WORK_COUNTER_ASSEMBLY",
+      "caseIds": [
+        "studio-complete39-cycle-raw-publication-and-owner-costs",
+        "native-complete30-cycle-raw-present-and-owner-costs",
+        "actual-native-and-scheduled-Studio-audio-costs",
+        "runtime18-session-hot-module-and-world-work",
+        "original-work-budgets-scoped-mapping-with-unmeasured-values"
+      ]
+    },
+    "scroll": {
+      "path": "artifacts/engine-functional/r16-native-ui-scroll-work/audit-11jkl602/result.json",
+      "sha256": "3bfc4686009ac60e8a477c9fbd8fbf6091b13669a345a11d6b718def5f98b7b8",
+      "status": "PASS",
+      "caseIds": [
+        "original-wheel-0-with-native-work-raw-wire-and-markers",
+        "original-wheel-12-with-native-work-raw-wire-and-markers",
+        "original-wheel-24-with-native-work-raw-wire-and-markers",
+        "original-wheel-120-with-native-work-raw-wire-and-markers",
+        "original-wheel-4320-with-native-work-raw-wire-and-markers",
+        "original-wheel-10000-with-native-work-raw-wire-and-markers",
+        "original-wheel--24-with-native-work-raw-wire-and-markers"
+      ]
+    }
+  },
+  "inputs": {
+    "scripts/engine/check-r16-resource-audio-tail-work.py": "b1626e5fc3ebc53789596cabc43a5e8ec7059bf2be2f3e72f0bb04553cb550f5",
+    "scripts/engine/check-r16-retired-device-callbacks.ts": "32507c6e0cc0a20d11d1dbcf4df9868e2170cc3d3512407494437f8fd298d126",
+    "docs/design/R16-MEASUREMENT-CONTRACT.json": "dc61d451dbb996761ea794d16ab1ac71857181b489c6001053daae4ff2beb77b",
+    "docs/testing/ROUND-16-CRITERIA.md": "23fd1f2f6ef4b567baa4f2e8eecddc1f48116c442f87ed91a505c90eca4f0cf2",
+    "artifacts/engine-functional/r16-mixed-player-dpi150-input-journey/run-BzCdwy/fixture/neutral-ui-audio/input.player.json": "47d0b7e700e5dcadbbafae03f3f9cebdb26badde7f57235baf81c00c25d454b0",
+    "target/release/ai-game-player.exe": "a1ba344b1492d74c3ccaff8ec1c1914f81f862c557e0224481040be238c8ef9c",
+    "artifacts\\engine-functional\\r16-mixed-player-dpi150-input-journey\\run-BzCdwy\\fixture\\neutral-ui-audio\\assets\\neutral-ui.png": "7f24263fdefece8bc39eb63084bfb588767d00cb88b714ab83c04b24209b448e"
+  },
+  "package": "artifacts/engine-functional/r16-mixed-player-dpi150-input-journey/run-BzCdwy/fixture/neutral-ui-audio/input.player.json",
+  "binary": "target/release/ai-game-player.exe",
+  "callbackRunner": "scripts/engine/check-r16-retired-device-callbacks.ts",
+  "criteriaSha256": "23fd1f2f6ef4b567baa4f2e8eecddc1f48116c442f87ed91a505c90eca4f0cf2",
+  "scope": "Supplement only: three current-source actual144DPI Player semantic32-looping-cursor steady windows from original raw journals; installed ordinary real-GPU unchanged-raster diagnostic at1/1.5/2DPI; actual product callback functions with controlled delivery and pending enumeration/failed retirement. The raster arm is offscreen, the callback arm injects events; neither is whole live-window GPU timing or physical device-loss qualification. Internal live sessions remain unknown. Original formal acceptance/failures/skips/source admission, memory trend and numeric neutrality are preserved. No admin/system change/restart/install/publication/R17 exception is authorized.",
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

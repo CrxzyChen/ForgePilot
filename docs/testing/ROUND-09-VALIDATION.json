@@ -1,0 +1,1232 @@
+{
+  "schemaVersion": "1.0.0",
+  "round": "R9",
+  "fixedAcceptanceCount": 30,
+  "description": "Baseline PASS is not closure. Null commands/evidence are explicitly NOT_RUN or MISSING. Subsequent phases implement them without changing the acceptance denominator.",
+  "checks": [
+    {
+      "id": "copilot-attachment-resource-lifecycle",
+      "command": [
+        "node",
+        "scripts/check-copilot-attachments-ui.ts"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 90000
+    },
+    {
+      "id": "four-ui-slice-lifecycle",
+      "command": [
+        "node",
+        "scripts/check-r9-ui-lifecycle.ts"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 30000
+    },
+    {
+      "id": "settings-session-lifecycle",
+      "command": [
+        "node",
+        "scripts/check-r9-settings-session.ts"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 30000
+    },
+    {
+      "id": "asset-jobs-session-lifecycle",
+      "command": [
+        "node",
+        "scripts/check-r9-asset-jobs-session.ts"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 30000
+    },
+    {
+      "id": "copilot-authenticated-panel-ui",
+      "command": [
+        "node",
+        "scripts/check-r9-copilot-panel-ui.ts"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 90000
+    },
+    {
+      "id": "copilot-session-and-conversation-binding",
+      "command": [
+        "node",
+        "scripts/check-r9-copilot-session.ts"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 30000
+    },
+    {
+      "id": "document-session-synchronization",
+      "command": [
+        "node",
+        "scripts/check-r9-document-synchronization.ts"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 30000
+    },
+    {
+      "id": "actual-electron-document-session",
+      "command": [
+        "node",
+        "scripts/check-r9-document-ui.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 180000
+    },
+    {
+      "id": "document-session-lifecycle",
+      "command": [
+        "node",
+        "scripts/check-r9-document-session.ts"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 30000
+    },
+    {
+      "id": "actual-electron-four-chain-lifecycle",
+      "command": [
+        "node",
+        "scripts/check-r9-electron-scheduling.mjs",
+        "--lifecycle"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 600000
+    },
+    {
+      "id": "actual-electron-four-chain-responsiveness",
+      "command": [
+        "node",
+        "scripts/check-r9-electron-scheduling.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 600000
+    },
+    {
+      "id": "workspace-timed-four-chain-cancel",
+      "command": [
+        "node",
+        "scripts/check-r9-workspace-switch.mjs",
+        "--cancel"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 90000
+    },
+    {
+      "id": "runtime-workspace-owner-lifetime",
+      "command": [
+        "node",
+        "scripts/check-r9-runtime-workspace-lifetime.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "workspace-timed-four-chain-switch",
+      "command": [
+        "node",
+        "scripts/check-r9-workspace-switch.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 90000
+    },
+    {
+      "id": "model-workspace-owner-lifetime",
+      "command": [
+        "node",
+        "scripts/check-r9-model-workspace-lifetime.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "changeset-current-ownership-regressions",
+      "command": [
+        "node",
+        "scripts/check-r9-changeset-migration.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 600000
+    },
+    {
+      "id": "preview-process-lifecycle",
+      "command": [
+        "node",
+        "scripts/check-r9-preview-process.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 30000
+    },
+    {
+      "id": "runtime-shared-compilation",
+      "command": [
+        "node",
+        "scripts/check-r9-runtime-compilation.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "runtime-session-preparation",
+      "command": [
+        "node",
+        "scripts/check-r9-runtime-preparation.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "compute-scratch-ownership-recovery",
+      "command": [
+        "node",
+        "scripts/check-r9-compute-scratch.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 30000
+    },
+    {
+      "id": "compute-process-guard-windows",
+      "command": [
+        "node",
+        "scripts/check-r9-compute-process-guard.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 30000
+    },
+    {
+      "id": "compute-service-crash-windows",
+      "command": [
+        "node",
+        "scripts/check-r9-compute-service-crash.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "workspace-query-nonblocking",
+      "command": [
+        "node",
+        "scripts/check-r9-workspace-query.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "scheduling-frozen-responsiveness",
+      "command": [
+        "node",
+        "scripts/check-r9-scheduling-performance.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 180000
+    },
+    {
+      "id": "asset-selection-async-review",
+      "command": [
+        "node",
+        "scripts/check-r9-asset-selection.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "changeset-shared-preview",
+      "command": [
+        "node",
+        "scripts/check-r9-changeset-preview.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "runtime-registered-computation",
+      "command": [
+        "node",
+        "scripts/check-r9-runtime-computation.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "runtime-bundled-caller",
+      "command": [
+        "node",
+        "scripts/check-r9-model-job-bundle.mjs",
+        "--runtime"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 120000
+    },
+    {
+      "id": "runtime-async-callers",
+      "command": [
+        "node",
+        "scripts/check-r9-runtime-migration.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 360000
+    },
+    {
+      "id": "script-host-process-lifecycle",
+      "command": [
+        "node",
+        "scripts/check-r9-script-host.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 30000
+    },
+    {
+      "id": "animation-query-shared-service",
+      "command": [
+        "node",
+        "scripts/check-r9-animation-query-service.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 180000
+    },
+    {
+      "id": "animation-query-bundled-caller",
+      "command": [
+        "node",
+        "scripts/check-r9-animation-query-service.mjs",
+        "--bundle"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 180000
+    },
+    {
+      "id": "model-job-bundled-caller",
+      "command": [
+        "node",
+        "scripts/check-r9-model-job-bundle.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 120000
+    },
+    {
+      "id": "model-job-shared-service",
+      "command": [
+        "node",
+        "scripts/check-r9-model-job-service.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "compute-model-adapter",
+      "command": [
+        "node",
+        "scripts/check-r9-compute-model.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "compute-service-host",
+      "command": [
+        "node",
+        "scripts/check-r9-compute-service-host.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "task-service-discovery",
+      "command": [
+        "node",
+        "scripts/check-r9-task-discovery.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "task-client-protocol",
+      "command": [
+        "node",
+        "scripts/check-r9-task-client.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "task-coordinator-lifecycle",
+      "command": [
+        "node",
+        "scripts/check-r9-task-coordinator.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "task-shared-transport",
+      "command": [
+        "node",
+        "scripts/check-r9-task-transport.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "task-admission-policy",
+      "command": [
+        "node",
+        "scripts/check-r9-task-admission.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "defects-reproduced",
+      "command": [
+        "node",
+        "scripts/check-r9-defects.mjs",
+        "--baseline"
+      ],
+      "baseline": true,
+      "closure": false,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "module-inventory",
+      "command": [
+        "node",
+        "scripts/check-r9-module-baseline.mjs"
+      ],
+      "baseline": true,
+      "closure": false,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "root-host",
+      "command": [
+        "node",
+        "scripts/check-r9-root-host.mjs"
+      ],
+      "baseline": true,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "docs",
+      "command": [
+        "node",
+        "scripts/check-round09-docs.ts"
+      ],
+      "baseline": true,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "types",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "baseline": true,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "workspace-lock",
+      "command": [
+        "node",
+        "scripts/check-p35-workspace-lock.ts"
+      ],
+      "baseline": true,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "history-recovery",
+      "command": [
+        "node",
+        "scripts/check-p35-history-recovery.ts"
+      ],
+      "baseline": true,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "model-history-recovery",
+      "command": [
+        "node",
+        "scripts/check-p36-model-history-recovery.ts"
+      ],
+      "baseline": true,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "editor-save",
+      "command": [
+        "node",
+        "scripts/check-p36-editor-save-state.ts"
+      ],
+      "baseline": true,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "native-sampling",
+      "command": [
+        "node",
+        "scripts/check-p48-native-sampling.ts"
+      ],
+      "baseline": true,
+      "closure": true,
+      "timeoutMs": 180000
+    },
+    {
+      "id": "defects-fixed",
+      "command": [
+        "node",
+        "scripts/check-r9-defects.mjs",
+        "--verify"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "dependency-boundaries",
+      "command": [
+        "node",
+        "scripts/check-r9-dependency-boundaries.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "scheduler-scenarios",
+      "command": [
+        "node",
+        "scripts/check-r9-production-scheduling.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "extension-command",
+      "command": [
+        "node",
+        "scripts/check-r9-command-extension.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "extension-panel",
+      "command": [
+        "node",
+        "scripts/check-r9-panel-extension.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "extension-backend",
+      "command": [
+        "node",
+        "scripts/check-r9-backend-extension.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "clean-workspace",
+      "command": [
+        "node",
+        "scripts/check-r9-clean-workspace.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "cleanup-inventory",
+      "command": [
+        "node",
+        "scripts/check-r9-cleanup.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "changed-file-quality",
+      "command": [
+        "node",
+        "scripts/check-r9-changed-quality.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "history-conflicts",
+      "command": [
+        "node",
+        "scripts/check-r9-history-conflicts.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "changeset-baseline",
+      "command": [
+        "node",
+        "scripts/check-r9-changeset-baseline.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "transaction-compensation",
+      "command": [
+        "node",
+        "scripts/check-r9-compensation.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "changeset-recovery",
+      "command": [
+        "node",
+        "scripts/check-r9-changeset-recovery.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "asset-attempts",
+      "command": [
+        "node",
+        "scripts/check-r9-asset-attempts.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "animation-input-contracts",
+      "command": [
+        "node",
+        "scripts/check-r9-animation-contracts.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "command-contract-maps",
+      "command": [
+        "node",
+        "scripts/check-r9-command-maps.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "changeset-domain",
+      "command": [
+        "node",
+        "scripts/check-r9-changeset-domain.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "asset-domain",
+      "command": [
+        "node",
+        "scripts/check-r9-asset-domain.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "transaction-domain",
+      "command": [
+        "node",
+        "scripts/check-r9-transaction-domain.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "command-errors",
+      "command": [
+        "node",
+        "scripts/check-r9-command-errors.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "host-boundaries",
+      "command": [
+        "node",
+        "scripts/check-r9-host-boundaries.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "dependency-cycles",
+      "command": [
+        "node",
+        "scripts/check-r9-dependency-cycles.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "p32-current-bundled-protocol",
+      "command": [
+        "node",
+        "scripts/check-r9-p32-bridge.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "generated-source-quality",
+      "command": [
+        "node",
+        "scripts/check-r9-generated-quality.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "command-domain-parity",
+      "command": [
+        "node",
+        "scripts/check-r9-command-domains.mjs"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "asset-native-tool-authority",
+      "command": [
+        "node",
+        "scripts/check-p26-agent-asset-bridge.ts",
+        "--source"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "model-goal-authority",
+      "command": [
+        "node",
+        "scripts/check-p38-model-goal-mcp.ts"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "proposal-goal-identity",
+      "command": [
+        "node",
+        "scripts/check-p38-proposal-goal-identity.ts"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "generated-material-chain",
+      "command": [
+        "node",
+        "scripts/check-p43-generated-material-chain.ts"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "animation-mcp-parity",
+      "command": [
+        "node",
+        "scripts/check-p47-animation-mcp.ts"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "media-current-format",
+      "command": [
+        "node",
+        "scripts/check-p29-media-jobs.ts"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "media-reviewed-import",
+      "command": [
+        "node",
+        "scripts/check-p29-reviewed-import.ts"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "media-queued-prompt",
+      "command": [
+        "node",
+        "scripts/check-p29-queued-prompt.ts"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "media-audio-master",
+      "command": [
+        "node",
+        "scripts/check-r9-p32-bridge.mjs",
+        "--audio-master"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "command-parity",
+      "command": [
+        "node",
+        "scripts/check-r9-aggregate.mjs",
+        "command-parity"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000,
+      "dependsOn": [
+        "command-domain-parity",
+        "host-boundaries",
+        "command-errors",
+        "changeset-domain",
+        "asset-domain",
+        "history-conflicts",
+        "transaction-domain",
+        "changeset-recovery",
+        "asset-native-tool-authority",
+        "model-goal-authority",
+        "proposal-goal-identity",
+        "generated-material-chain",
+        "animation-mcp-parity",
+        "animation-query-shared-service",
+        "p32-current-bundled-protocol"
+      ]
+    },
+    {
+      "id": "ui-lifecycle",
+      "command": [
+        "node",
+        "scripts/check-r9-aggregate.mjs",
+        "ui-lifecycle"
+      ],
+      "baseline": false,
+      "closure": true,
+      "timeoutMs": 60000,
+      "dependsOn": [
+        "copilot-attachment-resource-lifecycle",
+        "four-ui-slice-lifecycle",
+        "settings-session-lifecycle",
+        "asset-jobs-session-lifecycle",
+        "copilot-authenticated-panel-ui",
+        "copilot-session-and-conversation-binding",
+        "document-session-synchronization",
+        "actual-electron-document-session",
+        "document-session-lifecycle"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "P53-01",
+      "evidence": "artifacts/r9-defects-nRt1Vv/result.json"
+    },
+    {
+      "id": "P53-02",
+      "evidence": "artifacts/r9-module-baseline-m0pwNY/result.json"
+    },
+    {
+      "id": "P53-03",
+      "evidence": "artifacts/r9-root-host-A2CtS0/result.json"
+    },
+    {
+      "id": "P53-04",
+      "evidence": "artifacts/r9-check-h51rKS/result.json"
+    },
+    {
+      "id": "P53-05",
+      "evidence": "artifacts/r9-scheduling-baseline-RwsB74/result.json"
+    },
+    {
+      "id": "P54-01",
+      "evidence": "artifacts/r9-history-conflicts-WXKw5R/result.json"
+    },
+    {
+      "id": "P54-02",
+      "evidence": "artifacts/r9-changeset-baseline-8TBKOL/result.json"
+    },
+    {
+      "id": "P54-03",
+      "evidence": "artifacts/r9-compensation-0iAbhi/result.json"
+    },
+    {
+      "id": "P54-04",
+      "evidence": "artifacts/r9-changeset-recovery-bpcZSN/result.json"
+    },
+    {
+      "id": "P54-05",
+      "evidence": "artifacts/r9-asset-attempts-usu4TE/result.json"
+    },
+    {
+      "id": "P55-01",
+      "evidence": "artifacts/r9-p55-command-contracts.json"
+    },
+    {
+      "id": "P55-02",
+      "evidence": "artifacts/r9-p55-domain-migration.json"
+    },
+    {
+      "id": "P55-03",
+      "evidence": "artifacts/r9-p55-command-parity.json"
+    },
+    {
+      "id": "P55-04",
+      "evidence": "artifacts/r9-p55-cycle-removal.json"
+    },
+    {
+      "id": "P55-05",
+      "evidence": "artifacts/r9-p55-boundaries.json"
+    },
+    {
+      "id": "P56-01",
+      "evidence": "artifacts/r9-p56-shared-scheduler.json"
+    },
+    {
+      "id": "P56-02",
+      "evidence": "artifacts/r9-p56-runtime-isolation.json"
+    },
+    {
+      "id": "P56-03",
+      "evidence": "artifacts/r9-p56-changeset-isolation.json"
+    },
+    {
+      "id": "P56-04",
+      "evidence": "artifacts/r9-p56-model-animation-isolation.json"
+    },
+    {
+      "id": "P56-05",
+      "evidence": "artifacts/r9-p56-lifecycle-acceptance.json"
+    },
+    {
+      "id": "P57-01",
+      "evidence": "artifacts/r9-p57-document-session-acceptance.json"
+    },
+    {
+      "id": "P57-02",
+      "evidence": "artifacts/r9-p57-copilot-acceptance.json"
+    },
+    {
+      "id": "P57-03",
+      "evidence": "artifacts/r9-p57-assets-settings-acceptance.json"
+    },
+    {
+      "id": "P57-04",
+      "evidence": "artifacts/r9-p57-ui-lifecycle-acceptance.json"
+    },
+    {
+      "id": "P57-05",
+      "evidence": "artifacts/r9-p57-project-switch-acceptance.json"
+    },
+    {
+      "id": "P58-01",
+      "evidence": "artifacts/r9-p58-command-extension-acceptance.json"
+    },
+    {
+      "id": "P58-02",
+      "evidence": "artifacts/r9-p58-panel-extension-acceptance.json"
+    },
+    {
+      "id": "P58-03",
+      "evidence": "artifacts/r9-p58-backend-extension-acceptance.json"
+    },
+    {
+      "id": "P58-04",
+      "evidence": "artifacts/r9-p58-final-regression-acceptance.json"
+    },
+    {
+      "id": "P58-05",
+      "evidence": "docs/rounds/ROUND-09-ACCEPTANCE.json"
+    }
+  ],
+  "knownFailures": [
+    {
+      "id": "p32-packaged-change-protocol",
+      "scope": "packaged-regression-protocol",
+      "status": "fixed",
+      "evidence": "artifacts/r9-p32-bridge-x9AYrl/result.json",
+      "reason": "Current isolated bundle accepts exact proposalHash, rejects missing/mismatched hashes and duplicate application; approval and transaction assertions retained.",
+      "waivesClosure": false
+    },
+    {
+      "id": "A01",
+      "scope": "in-scope",
+      "status": "fixed",
+      "evidence": "artifacts/r9-asset-attempts-usu4TE/result.json",
+      "waivesClosure": false
+    },
+    {
+      "id": "root-host-drift",
+      "scope": "in-scope",
+      "status": "fixed",
+      "evidence": "artifacts/r9-animation-root-baseline/result.json",
+      "waivesClosure": false
+    },
+    {
+      "id": "historical-format",
+      "scope": "historical-unrelated-files-only",
+      "status": "recorded-not-rerun",
+      "evidence": "artifacts/maintainability-review-2026-09-20/format-check.log",
+      "waivesClosure": false
+    },
+    {
+      "id": "historical-rust-format",
+      "scope": "historical-unrelated-files-only",
+      "status": "recorded-not-rerun",
+      "evidence": "artifacts/maintainability-review-2026-09-20/rust-format-check.log",
+      "waivesClosure": false
+    },
+    {
+      "id": "generated-host-lint",
+      "scope": "generated-output",
+      "status": "fixed",
+      "evidence": "artifacts/r9-generated-quality-9rGMwF/result.json",
+      "diagnosticCount": 24,
+      "file": "studio/animation/animation-root-host.generated.js",
+      "reason": "Exact generated JS file uses producer parity, VM syntax, all handwritten input lint and root-host semantic regression; no blanket generated-file exemption.",
+      "waivesClosure": false
+    },
+    {
+      "id": "I01",
+      "scope": "in-scope",
+      "status": "fixed",
+      "evidence": "artifacts/r9-history-conflicts-WXKw5R/result.json",
+      "waivesClosure": false
+    },
+    {
+      "id": "I02",
+      "scope": "in-scope",
+      "status": "fixed",
+      "evidence": "artifacts/r9-changeset-baseline-8TBKOL/result.json",
+      "waivesClosure": false
+    },
+    {
+      "id": "I03",
+      "scope": "in-scope",
+      "status": "fixed",
+      "evidence": "artifacts/r9-compensation-0iAbhi/result.json",
+      "waivesClosure": false
+    },
+    {
+      "id": "I04",
+      "scope": "in-scope",
+      "status": "fixed",
+      "evidence": "artifacts/r9-changeset-recovery-bpcZSN/result.json",
+      "waivesClosure": false
+    },
+    {
+      "id": "late-goal-activity-rebind",
+      "scope": "in-scope",
+      "status": "fixed",
+      "evidence": "artifacts/p38-proposal-identity-DUvAm3/result.json",
+      "reason": "latestForThread now orders Goal creation identity rather than mutable activity time. Real MCP proposal replacement and deterministic late-old-run update both pass; final full rerun remains required.",
+      "waivesClosure": false
+    }
+  ],
+  "performance": {
+    "status": "frozen-P53-05",
+    "baselineEvidence": "artifacts/r9-scheduling-baseline-RwsB74/result.json",
+    "runner": [
+      "node",
+      "scripts/r9/scheduling-baseline.mjs"
+    ],
+    "runnerSha256": "87defb3571decb14829005498e4dacadd909ff1cbf2b6e1aea8d3cd2bfc42d14",
+    "fixtureRoot": "artifacts/r9-scheduling-baseline-RwsB74",
+    "reuseRule": "P56 copies *-project-backup folders and model.json/animation.json from this frozen root, verifies recorded hashes; do not regenerate lighter fixtures.",
+    "environment": {
+      "node": "v24.11.1",
+      "platform": "win32",
+      "arch": "x64",
+      "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+      "logicalCpus": 20,
+      "totalMemory": 33956696064,
+      "nativeHostSha256": "c614b59dfb2dc6b4bb19c3f3152f67cffe52568fa3736b2667526ef6be12bedc"
+    },
+    "fixtureHashes": {
+      "model": "f5650c40de0689289fb3692449ffa2bcb2d54b1be2b7eb08c0e08ac9aa6e78da",
+      "animation": "585489c143de6b73b225d598a4fbd9e9a494d157922145ed8eea330043b21ffe"
+    },
+    "scenarios": [
+      {
+        "id": "runtime",
+        "input": "empty-3d project; fixed tickRate 60 seed 42; advance 1 tick sequentially",
+        "executionTimeoutMs": 30000
+      },
+      {
+        "id": "changeset",
+        "input": "128 text files x 65536 bytes; one review.txt write proposal; no approval or application",
+        "executionTimeoutMs": 30000
+      },
+      {
+        "id": "model",
+        "input": "200 box parts, one material; startModelBuild",
+        "executionTimeoutMs": 15000
+      },
+      {
+        "id": "animation",
+        "input": "128 nodes, 128 LINEAR translation tracks, 2 keys each; animation.preview",
+        "executionTimeoutMs": 30000
+      }
+    ],
+    "measurement": {
+      "warmups": 1,
+      "reads": 100,
+      "intervalMs": 20,
+      "minimumSustainedWorkMs": 2000,
+      "fastQuery": "StudioCommandRegistry.snapshot() via current workspace query bridge; same semantic snapshot after refactor",
+      "responseClock": "monotonic performance.now; response end minus scheduled dispatch time includes event-loop queue delay",
+      "queryP95LimitMs": 100,
+      "queryMaxLimitMs": 250,
+      "cancelAckLimitMs": 100,
+      "cooperativeStopLimitMs": 1000,
+      "queueWaitTimeoutMs": 10000,
+      "taskTimeoutIncludesQueue": true,
+      "sharedPerProjectHeavyConcurrency": 2,
+      "pendingLimit": 16,
+      "schedulerFairness": "interactive queries outside heavy queue; queued interactive preview before batch, at most four interactive starts before an already waiting batch; FIFO within class; no tick dropping or reordering",
+      "cancelAtMs": 500,
+      "projectSwitchAtMs": 750,
+      "saturation": "2 running + 16 waiting; next request rejected with structured busy; all slots eventually released",
+      "oldResultRule": "late completion cannot affect new project/generation/attempt",
+      "actorRule": "runtime ticks ordered by session and never treated as replaceable preview"
+    },
+    "baselineSamples": [
+      {
+        "id": "runtime",
+        "p95Ms": 6427.097900000001,
+        "maxMs": 6645.1095000000005,
+        "targetMet": false
+      },
+      {
+        "id": "changeset",
+        "p95Ms": 6678.645399999998,
+        "maxMs": 6908.566799999997,
+        "targetMet": false
+      },
+      {
+        "id": "model",
+        "p95Ms": 4353.557499999999,
+        "maxMs": 4585.339100000001,
+        "targetMet": false
+      },
+      {
+        "id": "animation",
+        "p95Ms": 4488.0792,
+        "maxMs": 4701.662799999998,
+        "targetMet": false
+      }
+    ],
+    "pendingP56Validation": [],
+    "validatedP56Evidence": "artifacts/r9-p56-lifecycle-acceptance.json"
+  },
+  "rollback": {
+    "status": "frozen-P53-05",
+    "snapshot": "artifacts/r9-rollback-tkvz2s26/result.json",
+    "sourceRestoreHashVerification": "passed",
+    "applicationDataRestore": "artifacts/r9-scheduling-baseline-RwsB74/result.json",
+    "instructions": "docs/refactoring/ROUND-09-ROLLBACK.md",
+    "scope": "Target source recovery plus four isolated current project fixtures; exclusions explicit, no user project overwrite"
+  },
+  "ownerClosure": {
+    "decision": "accepted",
+    "source": "docs/rounds/ROUND-09-ACCEPTANCE.json",
+    "date": "2026-09-21"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "identity": "r17-controller-texture-window/1",
+  "status": "FROZEN_BEFORE_FIXTURE_AND_BASELINE",
+  "originalCases": ["P88-02-C1", "P88-02-C3", "P88-02-C4"],
+  "scope": "Close the ordinary compiled controller texture window coverage gap without replacing scalar or controlled GPU evidence. SDK9, current session13/control12/events2 and normal compiler/worker/presentation paths only; no fabricated context or bypass of content admission.",
+  "fixture": "Fresh original512 static mesh/32 actor/four controller part topology. Each controller model has one embedded4x4 RGBA PNG shared by base-color, emissive, normal, occlusion and metallic-roughness uses; preserve original geometry/corner IDs, add valid tangents, and update authored resource/base/controller hash closure. Two pixel variants have distinct actual GLB hashes. No private image/material index exposed in public events.",
+  "baseline": "Run the same texture requirement against a fresh scalar fixture, preserving actual absence of texture events and its normal close. Missing coverage is not labeled a production regression.",
+  "acceptance": [
+    "Both texture variants pass ordinary compilation and512 explicit session13 reads via human registry and source MCP; private application MCP also covers both variants. Preserve empty reads, increasing attempts, exact scene/session/hash attribution and no source mutation.",
+    "Each of four model resources records six texture writes: srgb and linear mip0/1/2 at4x4/2x2/1x1,64/16/4bytes, plus one16-byte material-settings initialization. Five shared texture uses deduplicate within each actual model upload; do not claim cross-model or global deduplication.",
+    "Verify every texture model source target while RUNNING and CLOSED, reject changed model bytes and replaced session owners. Retain dynamic palette/weights, inherited diagnostics, original session12/events1 compatibility and witnessed normal closes.",
+    "Current Workbench displays live texture rows and opens their verified parent models, rejects changed files, preserves dirty drafts and retires owned sessions on project close. Texture metadata/semantic resource association checked from actual live data, not a controlled reply.",
+    "Types/lint and actual dependency guards, evidence source hashes, original case/status preservation. Scope excludes renderer pixel parity, performance, memory/observer overhead and full round acceptance; existing controlled GPU parity remains separately labeled."
+  ],
+  "bounds": {"readsPerJourney":512,"readIntervalMs":25,"events":256,"dataBytes":524288,"hostCommandBytes":1048576,"completeMcpWireBytes":3153920},
+  "qualification":"NOT_RUN",
+  "formalAdmission":false
+}

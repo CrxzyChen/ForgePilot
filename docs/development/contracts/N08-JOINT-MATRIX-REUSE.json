@@ -1,0 +1,20 @@
+{
+  "identity": "n08-joint-matrix-reuse/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\joint-matrix-reuse-before-k068thbv\\webgl-animation-skinner.ts",
+      "sha256": "fee693d2ee054bff5e314b06c883168d3affe62b55c2d60d9d491750c348957d"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/input-gpu-timing-progress-kz49ab25/result.json",
+  "change": "Cache bone(joints0.x) in one shader-local mat4. Each of the original8influence reads selects that same matrix only for an exactly equal joint index, otherwise performs the original bone texture fetch. Both base/morph shaders keep all8weighted terms and their order; no zero-weight arithmetic skipped, no extra influences, no CPU copy/cache/GL resource/SDK or scheduling changes.",
+  "bounds": "One per-vertex matrix; texture lookup count1+number of other7indices different from first, range1..8. No growing GPU storage. GLSL branch/compiler cost requires actual measurement; lower theoretical lookup count alone is not adoption.",
+  "checks": [
+    "Frozen/current actualGPU output parity for repeated/sparse/dense/mixed indices, signedzero/finite extremes/singular transforms and both morph states",
+    "Original async pool full fields/multichunk/failures and ordinary viewport PNG/pointer/idle/device/retirement",
+    "Unchanged100ms120input measurement; preserve shader compiler/driver and timing failures. Revert if output changes or no useful ordinary benefit."
+  ],
+  "qualification": "NOT_RUN; prior animationGPU queryP95=10.15808ms is interval attribution, not pure shader time or fullframe qualification."
+}

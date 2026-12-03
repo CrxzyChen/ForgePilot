@@ -1,0 +1,18 @@
+{
+  "identity": "r16-passive-gc-trace/1",
+  "task": "P85-01-C4",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-wBBkEx/result.json",
+  "hypothesis": "Main V8 capacity growth may reflect allocation pressure and GC survival/promotion rather than an accumulating retained owner. Inspect actually emitted natural GC events and capacities alongside original fixed close boundaries.",
+  "method": "Preserve all30original cycles/3600distinct captures/960voice pairs and DPI/static-pixel/retirement assertions. Add Chromium Tracing with installed v8/cppgc categories only. After each original cycle record is written, record Node getHeapSpaceStatistics and a CDP clock-sync marker; these are additional diagnostic observations, not substituted close samples. Drain trace only after all original measured work, require no data loss and <=128MiB. Bind process roles and original exact probe reversal.",
+  "forbidden": [
+    "HeapProfiler sampling/snapshots",
+    "forced GC",
+    "GC flags/heap limits",
+    "cache clearing",
+    "artificial idle",
+    "baseline or32MiB budget change",
+    "product changes or screenshot substitution"
+  ],
+  "limits": "Tracing buffers and new metadata incur diagnostic overhead. Original84.30859375MiBFAIL remains authoritative. Category availability is not event coverage. Main-process events may include multiple isolates/worker threads; do not assign all same-PID events to the main isolate without thread/isolate evidence. GC memory values must be interpreted by their actual fields, not RSS. Missing statistics remain unavailable, not zero.",
+  "qualification": "NOT_RUN"
+}

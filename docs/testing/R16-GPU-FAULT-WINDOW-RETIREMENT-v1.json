@@ -1,0 +1,14 @@
+{
+  "identity": "r16-gpu-fault-window-retirement/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "parent": "docs/testing/R16-PLAYER-GPU-CLOSE-PROFILE-v1.json",
+  "fixture": "Original neutral UI/audio input-latency package, unchanged bytes.",
+  "entry": "Owned native Player window with native-window-input-trace, native-audio-cursor-trace and profile-frames120. Set the existing development-only AIGAME_PLAYER_SMOKE_DEVICE_LOSS_AT_FRAME=120. The device is destroyed at the final selected presentation and the bounded frame limit ends the window loop before recovery can start.",
+  "runs": ["Preserved pre-error-scope private Release binary as failure baseline", "Current error-scope private Release binary"],
+  "expectedBaseline": "Nonzero process exit and original wgpu map_async validation panic after native retirement, retained verbatim.",
+  "expectedCurrent": "Natural exit0; explicit non-MEASURED GPU FAIL with captured validation error,120selected presentations,no recovery attempts; structured window-loop-ended and smoke receipts agree; UI closed/zero live glyph entries and32audio start/stop pairs fully retired. GPU observation failure is never accepted as a successful timing measurement.",
+  "timing": "Record process exit minus final present-submitted UTC bracket and require at most2000ms, while checking parent UTC/monotonic elapsed agreement. This is a diagnostic automatic-limit-to-exit bound, separate from original user-close/cancel budgets proven by their own journeys.",
+  "scope": "Deliberate terminal-device-loss control only; not an ordinary input journey, original20actions, compositor/scanout measurement, full memory retention or performance qualification. The original ordinary input/pixel cases remain unchanged and separate.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

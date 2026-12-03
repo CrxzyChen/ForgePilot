@@ -1,0 +1,18 @@
+{
+  "identity": "r16-viewport-image-retirement/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "parent": "docs/architecture/0027-framework-owned-runtime-performance.md",
+  "evidence": "artifacts/engine-functional/r16-image-retirement-probe/run-0M30jN/result.json",
+  "problem": "Actual Electron44.1.1/Chromium152 keeps five cleared off-DOM viewport images per lifecycle cycle through Blink MediaQueryMatcher/ViewportChangeListener. The isolated current-cache experiment reproduces40detached images/245DOMnodes after8batches; fragment removal and connected-container removal each leave0detached images/5DOMnodes.",
+  "change": "After clearing callbacks and src, give each privately owned image a real removal notification using an unattached owner-document fragment. No insertion into the visible document, runtime switch, browser flag or forced GC in production.",
+  "invariants": [
+    "Original P37 image callback/rebind/retry/replacement/disposal assertions preserved",
+    "Loaded images draw and current callbacks fire before retirement",
+    "Retired images have no src, callback or pending redraw ownership",
+    "Eight batches of five real decoded images leave zero detached images after diagnostic GC and do not grow the DOM node count",
+    "No game, shell or public protocol changes"
+  ],
+  "measurement": "Separate installed-Electron ownership regression uses actual transpiled production cache. GC only proves absence of persistent native ownership; it cannot qualify RSS, CPU, frame timing or the unchanged full30cycle32MiB budget.",
+  "upstreamReference": "https://chromium.googlesource.com/chromium/src/+/HEAD/third_party/blink/renderer/core/html/html_image_element.cc",
+  "referenceLimit": "Upstream source suggests the removal notification mechanism; actual pinned installed-binary experiment is the evidence. HEAD is not claimed to equal the installed binary."
+}

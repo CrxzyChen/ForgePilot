@@ -1,0 +1,26 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-structure-budget/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Incremental structural admission accounting shared by ordinary and trusted engine lifecycle operations",
+  "fixture": {"objects":128,"componentsPerObject":4,"individualCallsPerCallback":128},
+  "expectations": [
+    "Record before/after actual budget-entry and conflict-entry visits for 128 separate spawn calls and 128 separate destruction calls, including callback commit.",
+    "Optimized budget-entry visits equal 640 per callback (each new object/component once), independent of how many prior requests are queued; commit does not rescan pending entries.",
+    "Destruction conflict admission uses ordered component-key lookup; absent conflicts do not visit unrelated pending component entries.",
+    "Cached reservations match a full recomputation from authoritative records and pending changes after each accepted request and successful component write.",
+    "Single and batch writes after queued removal update byte credits, including growing and shrinking payloads; the same total-byte changes on removed and surviving records cannot conceal a wrong credit.",
+    "Invalid requests, invalid write batches and failed graph updates change neither reservations nor authoritative data; rollback and next callback reset accounting.",
+    "Object/component/world byte capacity rejections and error precedence remain unchanged; commit still rejects a previously admitted spawn if later writes consume its reserved capacity.",
+    "Representative 512-object/256-active ordinary SDK work, three consumer modes, batches 1/8 and three repetitions retain exact state and wire budgets; composed new-process restoration and physical Prefab lifecycle remain valid."
+  ],
+  "commands": [
+    "cargo test -p ai-game-script-host --lib structure_budget -- --nocapture",
+    "node scripts/check-r10-native-access-consumers.ts --release",
+    "node scripts/check-r10-native-composed.ts",
+    "node scripts/check-r10-physics-project.ts"
+  ],
+  "report": "artifacts/r10-native-structure-budget-v1/run-*/result.json",
+  "qualification": "NOT_RUN",
+  "boundary": "Work counts and correctness; no CPU, steady memory, GPU, window latency or full R10 acceptance claim."
+}

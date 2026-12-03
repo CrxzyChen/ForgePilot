@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P59-02",
+  "revision": "r10-performance-preflight/1",
+  "status": "FROZEN_DIAGNOSTIC",
+  "qualification": "NOT_RUN",
+  "profile": "docs/testing/R10-REFERENCE-PROFILE-v1.json",
+  "intervalMs": 1000,
+  "windows": 20,
+  "command": "node scripts/measure-r10-performance-preflight.ts",
+  "rules": [
+    "Observe AC power and aggregate unattributed CPU using the existing Windows sampler, without a game benchmark or concurrent build.",
+    "Track only this runner and its sampler; preserve every raw sample and adjacent interval, including rejected windows.",
+    "READY_FOR_MEASUREMENT requires every interval and the aggregate to meet the reference profile CPU threshold and AC requirement.",
+    "An invalid interval returns INVALID_ENVIRONMENT with exit code 2; observation errors return ERROR with exit code 1 and retain partial evidence.",
+    "Hash the descriptor, reference profile, runner and sampler sources before and after observation; changed identity is ERROR.",
+    "Readiness applies only to the observed interval, not to hardware identity, power-plan identity, per-Tick CPU, subsequent benchmark windows or performance qualification.",
+    "Do not stop other processes or change power plan, priority, affinity or security settings."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "identity": "r17-review-tail-phases/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC_BUILD_AND_PILOT",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "presets": [
+    "3d"
+  ],
+  "modes": [
+    "common-with-private-phases"
+  ],
+  "warmCycles": 8,
+  "measuredCycles": 100,
+  "pilot": {
+    "cycles": [
+      0,
+      1,
+      2
+    ],
+    "forwardPerSession": 24
+  },
+  "contentSize": [
+    1440,
+    920
+  ],
+  "limits": {
+    "singleReplyBytes": 134217728,
+    "compressedRepliesBytes": 8589934592,
+    "actionSeconds": 90,
+    "cellSeconds": 5400,
+    "metadataJournalBytes": 268435456,
+    "phaseJournalBytes": 67108864
+  },
+  "baseline": "artifacts/engine-functional/r17-current-capture-qualification/tail-analysis-o56hyv2f/record.json",
+  "schedule": "First a fresh 3d pilot with the original three cycles and all eight operation slots (24 forward/approval/apply/undo pairs). Only after independent pilot verification may a single fresh 8 warm + 100 measured 3d session run with original three-cycle batching. No 18-cell qualification rerun, selective slot removal, retries, forced GC or history pruning.",
+  "composition": "Build a separate private diagnostic main entry from unchanged current production source and export its same-instance review/service/registry classes and existing observers. Keep the production main, renderer, preload and installed native files unchanged. Wrap public prototype methods only in this explicit diagnostic process, preserving receivers, arguments, result/error identity and ordinary approval/validation paths. No public protocol or default observation activation.",
+  "observation": "Keep original propose/list/undo observation and real GUI review/apply/undo. Add separate bounded metadata journal for readFile, complete and approve IPC. Record nested verifyReviewSnapshot, readChangeSetFileReview, prepareAnimationApproval, approveAsync, preview registry creation and execution. Existing caller v3 observes readFile worker phases only. Record exact method begin/end timestamps, root association and zero-drop completeness. No file content, arguments or business values in stage records. Main-process inclusive wall intervals may overlap and are not additive; uninstrumented gaps remain unexplained.",
+  "pilotAdmission": "Require all 24 forward/undo pairs and 168 actions, original source/approval/transaction/geometry checks, unchanged binding hashes, clean close, exact one readFile/complete/approve triplet per proposal, two revision validations and one registry reader per readFile, one revision validation and one domain approval per approve, complete caller phase records and zero dropped/pending records. Independently inspect originals, not just PASS labels.",
+  "limitsOfInference": [
+    "Instrumented fresh common mode cannot prove the cause of historical full-capture tails or qualify latency.",
+    "Keep all measurements and point outliers, even when percentile references pass.",
+    "Do not remove revision checks, consent, approval re-materialization or descriptor drains; no cache or budget changes without further evidence.",
+    "No GPU capture, second audio-device request, active-client replacement, installation or publication."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "listRefreshAdmission": "Exactly two ordinary full-list reads: mount and source-control activity initialization. Current ChangeSetRefreshQueue notifications use readSelected thereafter. Preserve all proposal/receipt/source/undo and phase assertions. The historical mixed-session verifier remains unchanged; its lists >= proposals assumption does not describe this current revision."
+}

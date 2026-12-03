@@ -1,0 +1,9 @@
+{
+  "version":"r10-ui-player-window/1",
+  "scope":"Single-scene ordinary UI export in Winit/wgpu; posted Win32 keys and pointer messages, no physical input latency or complete DPI qualification",
+  "runner":"python -X utf8 scripts/check-r10-ui-player-window.py",
+  "assertions":["120 GPU surface frames", "one Tab traversal and one Enter activation", "six consumed UI key/pointer events", "two UI activations plus one game key press/release, actor x=3", "no input rejection", "at most three paint rebuilds", "captured PNG inspected separately"],
+  "limits":{"paintPrimitives":262144},
+  "sceneReplacement":"See R10-UI-PLAYER-SCENES-WINDOW-v1.json",
+  "qualification":"NOT_RUN"
+}

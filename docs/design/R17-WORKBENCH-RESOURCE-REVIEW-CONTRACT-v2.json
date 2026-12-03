@@ -1,0 +1,18 @@
+{
+  "identity": "r17-workbench-resource-review/2",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "authority": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "scope": "Deliver exact before/after binary proposal evidence to Workbench. Display decoded PNG/JPEG and offer explicit WAV/MP3/Vorbis OGG audition. Static GLB receives its exact bytes and native inspection with an explicit shape-preview-unavailable state; its actual geometry/material visualization remains unfinished work, not equivalent to metadata review. Global UI v2 admission remains a subsequent requirement.",
+  "transport": "A separate trusted local readResourceReview port accepts only id, proposalHash, proposal path and a host-managed request id. Reuse existing 32MiB selected-side and 25MiB audio bounds, two owned preview slots and cancellation. No executable, decoder flag, offset, arbitrary source path, approval or write is accepted.",
+  "execution": "Hash-bound bytes are read/reconstructed in the existing preview child. Once it closes, the owning registry asynchronously invokes the same trusted native inspector used by MCP. The native process is owned directly by the cancellable host request, with close-before-return; do not orphan a nested inspector by killing its parent worker. Share inspector implementation in workspace control, preserve all original decoder/budget assertions.",
+  "renderer": "Independently verify proposal id/hash/path, side identity, absence, complete byte size and SHA256 before making object URLs. Display absent sides explicitly. Invalid extension/content, stale hash, corrupt cache, decoder or browser failures remain errors. Native decode, image display, playback and unavailable 3D shape are distinct states; none grants approval.",
+  "lifetime": "Only the active resource review retains bytes. Close/switch/reload cancels work, pauses media and revokes object URLs; asynchronous completions cannot update a different review. No autoplay. Keep existing Studio tokens and compact two-side layout; allow narrow-pane stacking and visible overflow controls.",
+  "cases": [
+    "Real isolated ordinary Electron: exact imported PNG appears with native dimensions and browser pixel evidence; WAV loads and explicit audition reaches the media playback state; GLB reports native geometry counts and explicitly lacks shape presentation.",
+    "Deletion displays the exact original image and an absent after-side. Restored tabs re-read exact evidence. Close/switch revokes URLs and stops playing media.",
+    "Native and renderer controls reject wrong bytes, stale/path/extra input, unsupported content, tampering and cancellation without source writes or approval. Preserve existing text-review, decoder and transaction assertions.",
+    "Inspect actual images and narrow/150-percent layout; distinguish automated muted playback/decode from physical audibility or subjective human approval."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,20 @@
+{
+  "identity": "r17-package-bounded-read/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "scope": "All existing readBounded callers in game-package-verification; unchanged 1MiB receipt, 8MiB metadata, 32MiB frame and 256MiB archive/file capacities",
+  "contract": "After existing path/link checks and early size rejection, open one owned descriptor, validate its identity/type/size, and bound actual reads and returned storage. Read at most the admitted descriptor size plus one EOF probe byte, with each request at most64KiB. Never use an unbounded readFileSync for these paths. Handle short reads; close the descriptor on success and all failures. Oversize before/during reading remains PACKAGE_FILE_BUDGET; observable replacement/size/metadata change or unexpected EOF is PACKAGE_FILE_CHANGED. Existing receipt/hash validation still applies. Stable bytes and public API shapes stay identical; no persistent cache.",
+  "baseline": "Forward actual Node fs calls and mutate only owned fixture files after the final path stat or immediately before the data read. Existing reader allocates/returns an over-budget file; growing a valid receipt with trailing whitespace can still succeed. Preserve original assertions and snapshots.",
+  "instrumentationAdaptation": "Original single-read observations count logical whole-file reads. The new implementation uses descriptor chunks: adapt only the observer to aggregate actual readSync returned bytes from open through close as one logical file read, retaining original case IDs and assertions and old observer/results. Do not count EOF probe requests as returned data.",
+  "limits": {
+    "readRequestBytes": 65536,
+    "probeBytes": 1
+  },
+  "limitations": [
+    "This is bounded acquisition with observable-change rejection, not an atomic global filesystem transaction or proof against ancestor-directory replacement.",
+    "Stable source data and its Base64 still reside in memory; no RSS or latency qualification.",
+    "Trusted installed runtime executable read is outside existing readBounded and unchanged.",
+    "Synthetic archived receipts do not qualify native package execution."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

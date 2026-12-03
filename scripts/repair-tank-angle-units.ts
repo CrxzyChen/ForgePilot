@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
-import { StudioChangeSetService } from '../studio/workspace/studio-change-set-service.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
 
 // Default: isolated verification only. Original writes require an explicit apply invocation.
 assert(
@@ -83,7 +83,7 @@ try {
       content: JSON.stringify(test, null, 2) + '\n',
     },
   });
-  const proposal = changes.propose({
+  const proposal = await changes.propose({
     summary:
       'Fix Tank radians/degrees mismatch; preserve engine degree contract and projectile spawn direction',
     operations,
@@ -102,7 +102,9 @@ try {
   for (const testFile of readdirSync(join(projectRoot, 'tests')).filter(
     (name) => name.endsWith('.test.json'),
   )) {
-    const result = registry.execute('test.run', { test: `tests/${testFile}` });
+    const result = await registry.executeAsync('test.run', {
+      test: `tests/${testFile}`,
+    });
     const data = result.data as { status?: string; diagnostics?: unknown };
     assert.equal(
       data.status,

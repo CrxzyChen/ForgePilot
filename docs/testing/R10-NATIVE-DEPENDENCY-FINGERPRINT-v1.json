@@ -1,0 +1,12 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Definition reuse still hashes every dependency in two passes and checks canonical targets; same-length same-mtime changes invalidate",
+    "Fingerprint-only validation uses one reusable buffer capped at 65536 bytes instead of allocating each entire file",
+    "Initial parsing still owns full source bytes; public definition output and checkpoint ownership remain unchanged",
+    "Missing, non-file, oversized and escaped dependencies reject; file descriptors close on failure",
+    "Existing native definition cache correctness and restore checks continue to pass; allocation counters do not claim lifecycle memory qualification"
+  ]
+}

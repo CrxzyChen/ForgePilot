@@ -1,0 +1,22 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "animation-dependency-closure/1",
+  "fixtures": ["p51-node-scene-0HBSps", "p51-node-layer-runtime-31T5Jq", "p51-node-machine-runtime-gxCs0Y"],
+  "scope": "Synchronous Player node draw preparation and its actual pre-submit FrameReads verification; not a simulated OS race, all dependency formats, or full lifecycle qualification",
+  "trace": "Warm actual GPU renderer for each two-actor fixture. Prepare both draws using the production node path inside FrameReads. Change each protected file or temporarily remove it before verify. Restore original bytes, then render and compare exact pixels. Release renderer resources.",
+  "dependencies": ["animation source", "published GLB", "asset manifest", "authored model", "morph definition", "layer definition when present", "machine definition when present"],
+  "assertions": {
+    "cases": 3,
+    "dependencyOccurrences": 17,
+    "faults": 34,
+    "allFaultsRejectedBeforeSubmit": true,
+    "restoredPixelDifference": 0,
+    "restoredAdditionalStaticUploads": 0,
+    "sourceAndModelOwnersReleased": true,
+    "staticAllocationReleased": true,
+    "releasePayload": 0
+  },
+  "limits": {"sourceBytes": 4194304, "layerBytes": 4194304, "machineBytes": 2097152},
+  "command": "python -X utf8 scripts/check-r10-animation-node-residency.py --dependency-closure",
+  "performanceQualification": "NOT_RUN"
+}

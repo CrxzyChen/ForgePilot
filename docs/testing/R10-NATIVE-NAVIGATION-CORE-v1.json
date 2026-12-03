@@ -1,0 +1,27 @@
+{
+  "version": "r10-native-navigation-core/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "basis": ["R10-NAVIGATION-BACKEND-PROBE-v1.json", "R10-NAVIGATION-DETOUR-PROBE-v1.json"],
+  "scope": "Resident native generated navigation mesh and deterministic bounded request lifecycle; SDK, physical following and full P61-02 remain required subsequent consumers",
+  "backend": "Rerecast 0.4.0 generation and locally fixed recastnavigation-rs 0.1.0 Detour queries",
+  "limits": {"agents": 128, "nodesPerQuery": 128, "iterationsPerAdvance": 64, "iterationsPerRequest": 4096, "pathPoints": 128, "sourceVertices": 4096, "sourceTriangles": 8192, "gridCells": 262144, "rasterWorkUpperBound": 16777216, "polygons": 4096},
+  "semantics": [
+    "Source geometry and semantic mesh ID are authoritative; cooked mesh/handles are private and rebuildable",
+    "Declared semantic agent IDs bound request ownership and memory; request and mesh generations reject stale results",
+    "Queued queries use a shared deterministic iteration budget; nodes exhausted, outside mesh, unreachable and output budget are distinct outcomes",
+    "Retarget/cancel/mesh replacement destroys obsolete query state; no obsolete path can become ready",
+    "No seeded or unseeded random calls, wall-clock input, GPU or window dependency in simulation decisions",
+    "Queries reuse one resident mesh; idle advancement does not recook, sample, allocate queries or search",
+    "Queries carry filters whose storage and resident mesh outlive native query state; all outputs are detached semantic values"
+  ],
+  "checks": [
+    "Generate/load real frozen geometry; route around obstacle and refuse disconnected destination",
+    "One-node native binding rejects before allocation; a valid undersized node pool preserves OUT_OF_NODES even with DT_SUCCESS",
+    "Sliced query counts never exceed supplied iteration budget; repeated fresh worlds return identical states and paths",
+    "Retarget and cancellation reject old request tokens, including a query already in progress",
+    "Replacing mesh invalidates queued/searching/ready paths; failed replacement preserves the old world",
+    "Invalid IDs, source indices, nonfinite/degenerate/oversized geometry and invalid configuration reject without native access",
+    "Idle and repeated observations leave cook/search counters unchanged; warm requests do not regenerate geometry"
+  ],
+  "qualification": "NOT_RUN; correctness/work-count evidence cannot certify P61-02 or performance"
+}

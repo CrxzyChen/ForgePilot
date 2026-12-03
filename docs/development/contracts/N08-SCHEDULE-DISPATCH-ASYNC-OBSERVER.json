@@ -1,0 +1,8 @@
+{
+  "identity": "n08-schedule-dispatch-async-observer/1",
+  "status": "FROZEN_BEFORE_CORRECTION",
+  "parent": "n08-schedule-dispatch-jitter/1",
+  "failure": "artifacts/engine-functional/N08/schedule-dispatch-jitter/run-yBjUpt/result.json",
+  "baseline": "One callback, followed by OVERLOAD:109316133. The observer called execFileSync to read PID/birth immediately after scheduler resume, preventing its Node event loop from dispatching received permits during that external process call. The failed run is retained, with source snapshot check-at-failure.mjs beside its raw.json.",
+  "correction": "Use asynchronous execFile for live PID/birth observation. Preserve unchanged native binary, adapter, callback count, fixed window, overload threshold and all assertions. Retirement observation may remain synchronous after scheduler close. Collect once under corrected observer; record every failure. No product or qualification change."
+}

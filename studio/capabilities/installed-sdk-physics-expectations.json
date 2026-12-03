@@ -1,0 +1,8 @@
+{
+  "version": "n12-compound-joint-sdk-expectations/1",
+  "contract": "N12-07",
+  "operations": [
+    {"name": "ctx.commandPhysicsJoints", "minManifest": 6, "requiredCapability": "native-scene-physics/3"},
+    {"name": "ctx.isPhysicsJointConnected", "minManifest": 6, "requiredCapability": "native-scene-physics/3"}
+  ]
+}

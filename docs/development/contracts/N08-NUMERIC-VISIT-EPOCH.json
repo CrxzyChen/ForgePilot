@@ -1,0 +1,22 @@
+{
+  "identity": "n08-numeric-visit-epoch/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-presentation-numeric-cache.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\numeric-visit-epoch-before-d6aed_bf\\studio-presentation-numeric-cache.ts",
+      "sha256": "d6287165e2d2b8a8e2c27136b10b711602160d8e11353f04c281e3c507b33801"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/private-ownership-proof-progress-gqa7evhk/result.json",
+  "behavior": "Replace separate per-frame seen Sets in matrix/frustum caches with an identity token on each existing bounded row. begin and finish change the cache-owned visit token; every successful cached resolve/hit stamps its row; version is available only when the row matches the current token. finish removes all unstamped rows and invalidates all per-frame version visibility, exactly matching Set.clear semantics. clear drops rows and tokens. No numeric counters/validation/oracle/error ordering, capacity or source ownership changes.",
+  "bounds": "Tokens contain no payload, callback, resource or GL handle. At most one current token plus tokens retained by existing bounded rows; no numeric epoch overflow. One row reference replaces its separate seen-Set key membership, inside existing conservative row overhead and unchanged4096matrix/8192frustum/4MiB limits. No global frame history.",
+  "checks": [
+    "Differential mixed begin/resolve/version/finish/clear including before-begin and after-finish calls; exact values/errors/reports",
+    "Private/generic matrix mutations, projection/model token validity, scalar bounds/depth/outline, signedzero and rejected inputs preserve invalidation",
+    "Row/byte caps and failed oversized replacement retirement; count removed Set.add/has operations with no output change",
+    "Original numeric/frustum/private-borrow/bounds checks, actual frozen/current GPU PNG/picking/device/disposal, types/lint",
+    "Ordinary120input budget and source-bound analysis"
+  ],
+  "qualification": "NOT_RUN until scoped evidence; local work or timing never establishes frame/input qualification."
+}

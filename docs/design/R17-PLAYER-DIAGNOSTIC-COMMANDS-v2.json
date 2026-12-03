@@ -1,0 +1,20 @@
+{
+  "identity": "r17-player-diagnostic-commands/2",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "selection": "player.diagnostics.start explicitly selects native-player-diagnostic-session/2. Version 1 stays accepted with its original readonly transport and explicitly forced stop. Version 2 exclusively selects native-player-control/1 plus existing live decoder observation. Trusted executable, worker compilation, source-revision binding and private scratch ownership remain unchanged.",
+  "commands": {
+    "player.diagnostics.start": {"version": "native-player-diagnostic-session/1 | native-player-diagnostic-session/2"},
+    "player.diagnostics.status": {},
+    "player.diagnostics.read": {"sessionId": "exact current host session"},
+    "player.diagnostics.audio": {"sessionId": "exact current v2 host session", "request": "optional original strict native-audio-device/1 request; omitted returns detached attach audio snapshot for discovery; callers explicitly refresh inventory using the returned revision"},
+    "player.diagnostics.stop": {"sessionId": "exact current host session", "mode": "optional graceful | force; v2 default graceful, v1 default force and rejects explicit graceful"}
+  },
+  "wire": "Strict bounded native-player-control/1 parser reuses the CPU decoder schema and validates original typed audio request/reply, owner and outer/inner request identities. One pending request including handshake; no queue, automatic retries or transcript history. 4096-byte outgoing frame, 540672-byte incoming frame, 8s request/attach deadline (testable 1..30000ms), same 1MiB command data and existing MCP envelope admission. Audio failures remain actual inner device replies; AUDIO never means success.",
+  "close": "request-close success yields a strict all-released teardown witness. The client detaches after that final reply and ignores subsequent legacy terminal reporting. Host reports graceful=true only after both verified final witness and actual process close with code0/no signal, never before and never after forced termination. Failed/malformed/timeout close preserves owned STOPPING process and scratch; explicit mode=force may end it with forced=true/graceful=false. Repeated stop observes the same in-flight close attempt. No replacement until actual retirement. Natural exit without a requested valid witness is not claimed graceful.",
+  "disposal": "Workspace disposal owns cleanup of its diagnostic worker/window. For v2, attempt the same graceful close, then explicitly record forced=true and disposal fallback if it fails while the owned process is still live; v1 retains force cleanup. No unrelated process is touched. Preparation cancellation awaits worker exit, has no Player witness and reports graceful=false. Retire scratch only after actual child/worker exit.",
+  "acceptance": ["Immutable two-project actor before/after: human registry and source MCP select v2, read, discover audio and issue typed inventory with explicit stale-revision retry, reject wrong session and invalid schema, graceful stop and restart with fresh owner; optionally isolated packaged MCP through rebuilt bundles", "Strict parser and lifecycle controls: malformed/oversized/fragmented frames, invalid audio and witness, wrong owner/request, pre-handshake busy, failure/timeout, late output, coalesced legacy terminal after CLOSED, no process kill from client; stop cannot be graceful without exit0", "Actual registry disposal/preparation cancellation and HTTP Studio bridge share the same owner; old v1 actor remains unchanged and passes; strict TS/lint and actual dependency guard"],
+  "limitations": "Not GUI acceptance, audio selection/switch or signal qualification, second physical endpoint, save or solver/external-I/O rollback, complete file/field/Tick or GPU/backend attribution, observer overhead, memory or performance qualification. Source checks do not establish packaged delivery until independently rebuilt and tested.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

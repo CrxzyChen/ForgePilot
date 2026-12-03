@@ -1,0 +1,14 @@
+{
+  "identity": "studio-disabled-action-layer/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "task": "N08-01",
+  "baseline": "artifacts/engine-product/N08/studio-observer-async-workbench-5NiqmY/paint-path-analysis.json",
+  "allocationEvidence": "artifacts/engine-product/N08/studio-metric-flow-gpu-heap-L9MCLS/native-heap-analysis.json",
+  "rejectedAlternative": "artifacts/engine-functional/N08/studio-button-border-paint/run-ZVDrTq/result.json",
+  "selectedCss": ".player-diagnostic-actions>button:disabled{will-change:transform}",
+  "hypothesis": "Keep original rounded border, background and text paint, but let disabled diagnostic actions reuse compositor contents rather than participate in the changing document paint record. Current opacity .5 already groups disabled painting; independent physical pixel validation is still mandatory. This is not proof of a complete memory fix.",
+  "acceptance": "Actual shown-inactive Electron neutral window, original CSS, three actual zoom/content-size DPI values with exact PNG physical dimensions, six normal/hover/active/focus-visible/disabled/disabled-hover states and normal/danger/long labels. Require exact RGBA and original geometry. Require rounded drawPath removal from document layer for disabled arms; retain original commands and all failures.",
+  "integration": "Only after neutral parity, perform unchanged ordinary three-lifetime original workload with full-window CSS-on/off parity, real disabled/enabled geometry and resource-layer accounting. Account for additional layers in later original full numeric qualification. No source adoption based only on neutral test.",
+  "bounds": "No hidden content, disabled control changes, visual redesign, capacity/budget adjustment, GC, purge or unchanged numeric retry. Product files unchanged in experiment.",
+  "qualification": "DIAGNOSTIC_ONLY"
+}

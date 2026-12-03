@@ -1,0 +1,16 @@
+{
+  "identity": "r17-trace-return/1",
+  "round": "r17-studio-ai-delivery/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "authority": "R17-AUTHORING-CONTRACT-v1.json runtime.read_trace sizeBytes; existing runtime-test-report-view.ts 2 MiB test-result contract",
+  "runtimeTraceBytes": 1048576,
+  "testResultBytes": 2097152,
+  "measurement": "Complete returned compact JSON payload including identity and summary fields, UTF-8. Complete MCP transport duplication is separate.",
+  "runtime": "Native runtime.read_trace rejects oversized complete component observation with RUNTIME_TRACE_RESPONSE_LIMIT and does not mutate the session or advance a Tick. Caller may request fewer components. Projection preserves explicit auto summary and paged views, unchanged trace identity checking, and rejects explicit oversized all/item views. No silently truncated full result.",
+  "test": "Keep existing 2 MiB and existing summaries/pagination; admit complete summaries and page identities as well as item content. Durable evidence is not truncated, migrated or rerun.",
+  "cases": ["native-component-observation-boundary", "trace-all-exact", "trace-all-plus-one", "trace-auto-summary", "trace-paged-reconstruction", "trace-large-item", "trace-summary-identity", "test-summary-identity", "test-all-exact", "trace-stale-identity"],
+  "fixtures": "Actual byte-bound target/debug/game-runtime.exe native session, neutral 2d project with 160 ordinary custom components each containing 8 KiB ASCII data (within the SDK six-times string charge). The first 32 x 48 KiB attempt failed existing SDK value admission before observation and is not a trace-budget failure baseline. Separate plain DTO projection fixtures provide exact byte boundaries and oversized identities; those are not native-session evidence or current Rust source qualification.",
+  "limitations": ["No source parsing, trace hashing, native reply construction or durable report read RSS qualification.", "No complete MCP envelope, installed distribution, GPU/window timing or R17 formal acceptance.", "Replay already has a durable report cap; it is not relabelled unimplemented. Other error-detail bounds remain separate."],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

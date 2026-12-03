@@ -1,0 +1,38 @@
+{
+  "identity": "n08-native-system-cost-trace/1",
+  "createdAt": "2026-10-20T01:53:00.104537+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\native-system-cost-trace-transform.mjs",
+      "sha256": "64f908c3c47077d39763d0db39e2002626771d57146d15b72ffced1ebb78ab3e"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-native-system-cost-trace.mjs",
+      "sha256": "5aa8cd8cee71b2b15ccf25f507ff41f09630fffe587cc4a31631765881e21c65"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-native-system-cost-trace.mjs",
+      "sha256": "1dd810fd8608d4331e5357f4d74d29c6ceedd2d4fb361b5c263694c8b08d17ad"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\native-roundtrip-trace-transform.mjs",
+      "sha256": "08b47691454d3b7486489e82d40f734d52deab24bfed563c540aa41c64f8d59c"
+    },
+    {
+      "path": "D:\\game-creator\\crates\\engine-runtime\\src\\native_execution.rs",
+      "sha256": "b1c01ba4051786b291cab50c10a28db31d5e70cb672a25574bd66b4995ed611f"
+    },
+    {
+      "path": "D:\\game-creator\\crates\\engine-runtime\\src\\native_execution\\system_cost.rs",
+      "sha256": "a65e6eb3cde032413e6544e84c6971dc05b6e5eed7bb93eb761a258bccdde9e7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\runtime-host\\native-project-session.ts",
+      "sha256": "50df7389a749d66fb9b65bcece5bc7a7664cf6187883a6ccf4b007e11043e5b5"
+    }
+  ],
+  "mode": "Existing public runtime.start costObservation=native-cost-observation/1; both system/resource timing enabled by ordinary contract. No protocol bypass.",
+  "bounds": "Native system cost existing256records/512KiB per advance; copy selected input result only into bounded worker trace. Full120 pixels,13 retired,original100msP95 retained.",
+  "interpretation": "System callback wall costs do not cover the complete simulation Tick; aggregate only exact matching Tick/request. Observed overhead not subtracted from measured latency.",
+  "qualification": "NOT_RUN"
+}

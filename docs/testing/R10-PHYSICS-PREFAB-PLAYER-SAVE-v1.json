@@ -1,0 +1,15 @@
+{
+  "version": "r10-physics-prefab-player-save/1",
+  "fixtureSource": "R10-PHYSICS-PREFAB-HOST-SAVE-v1.json",
+  "dimensions": ["2d", "3d"],
+  "saveTicks": [1, 2, 3],
+  "continueTicks": 9,
+  "expectations": [
+    "Compile the same ordinary project sources used by Studio through prepareNativePlayerPackage.",
+    "For each dimension and save boundary a writer test process saves and records nine uninterrupted ticks, then exits before a reader process starts.",
+    "Reader restores complete physical state; each continued tick has the same full checkpoint hash, components and presentation as writer.",
+    "Final complete checkpoint bytes equal both writer and Studio reference for the same ordinary authored source.",
+    "Archive compiled fixtures, process IDs, exits, slot bytes and result hashes; no missing case may pass."
+  ],
+  "boundary": "Embedded Player test executable, no real window, installed release, exported asset closure or performance qualification."
+}

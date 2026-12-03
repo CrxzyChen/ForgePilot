@@ -1,0 +1,5 @@
+# Retain source and fixture bytes used by versioned verification hashes on every OS.
+* -text
+/.gitattributes text eol=lf
+/.github/workflows/*.yml text eol=lf
+/CONTRIBUTING.md text eol=lf

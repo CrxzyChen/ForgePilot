@@ -1,0 +1,16 @@
+{
+  "identity": "r18-actual-viewport-geometry/1",
+  "status": "FROZEN_BEFORE_GEOMETRY_IMPLEMENTATION",
+  "originalCases": ["P90-02-C4", "P91-02-C1", "P92-01-C4"],
+  "contract": "docs/design/R18-COMBINED-CONTRACT-v1.json",
+  "candidate": "artifacts/engine-functional/r18-ik-candidate-windows/prepared-dwtdyeto/delivery.json",
+  "baseline": "artifacts/engine-functional/r18-ik-candidate-windows/preflight-UWpveU/observations.json",
+  "baselineFinding": "The recorded ordinary game canvas is623x260 atDPR1 inside a1280x720client. The previous diagnostic correctly did not qualify720p rendering; client dimensions alone cannot satisfy viewport geometry.",
+  "target": {"width": 1280, "height": 720, "devicePixelRatio": 1, "presets": ["2d", "3d", "mixed"]},
+  "method": "Use an isolated copy of each frozen ordinary source fixture and the existing verified current desktop/native candidate. Change only the private native window content size, with at most4 deterministic corrections from measured canvas size. No CSS override, viewport emulation, zoom, panel removal, device-scale override or product/source change. Require actual display work-area containment, full renderer visibility, canvas backing and WebGL drawing-buffer dimensions, and an exact1280x720compositor capture. Preserve ordinary semantic state through geometry changes and advance ordered ticks afterward.",
+  "failure": "Unavailable display space, inability to reach the target through ordinary layout, clipping, incorrect backing storage, missing rendered Tick, source drift, forced exit or live observed children fails this scope. Never substitute a window-size label.",
+  "validation": "Reject the real historical623x260baseline, wrong backing storage, oversized/undersized drawing buffer, changed DPR, clipping and missing visible state. Check actual three-preset windows, screenshots, source hashes, native executable identity and normal retirement.",
+  "limits": "Geometry admission only. Existing private desktop contains phase observers and is not a default-versus-observed performance pair. No4200frame run, GPU present association, physical input latency, memory tolerance, device qualification or original whole-case completion follows.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,36 @@
+{
+  "identity": "n08-gpu-submit-attribution/1",
+  "date": "2026-10-22",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "baseline": "artifacts/engine-product/N08/gpu-submit-diagnosis-6kd451so/baseline.json",
+  "scope": "Ordinary shared Player/Studio GPU main pass regression and acquire/submit wall tails on the same neutral mixed load.",
+  "initialComparison": {
+    "order": ["before", "current", "current", "before"],
+    "frames": 4200,
+    "warmup": 600,
+    "beforeBuild": "artifacts/engine-product/N08/host-services-verification-mjbofrjt/after/build-binding.json",
+    "currentBuild": "artifacts/engine-product/N08/host-services-verification-3mv7x9g4/after/build-binding.json",
+    "telemetry": "Existing nvidia-smi read-only 500ms samples: timestamps, clocks, power, temperature, utilization. No power policy, clock, affinity or priority changes. All windows serial; no concurrent compilation or heavy analysis.",
+    "sourceBinding": "Verify preserved source archives and binary before launching; use the same package hash. Preserve every run, failure and tail, no retry-to-green."
+  },
+  "attribution": [
+    "GPU pass timestamps are hardware elapsed intervals, not CPU submit duration or proof of uninterrupted GPU execution.",
+    "GPU before/after regression must be compared with clocks, work counts and sample phase; telemetry alone is correlation, not proof of cause.",
+    "Break CPU acquire/encode/finish/submit/present wall spans from GPU work and completion callback dispatch. Thread CPU counters/cycles remain distinct from wall time and cannot be converted to time using advertised CPU frequency.",
+    "Use bounded opt-in diagnostics only; preserve default disabled cost and original ordinary performance assertions.",
+    "Current process is not elevated. Do not claim driver-vs-ready-thread scheduling attribution without actual measurements. Any inaccessible or unseparated portion remains explicit."
+  ],
+  "isolatedAttribution": {
+    "source": "Copy Player and installed wgpu-hal 30.0.1 into an owned artifact workspace; retain all source hashes and exact patches. Ordinary workspace, Cargo lock, registry sources and binary remain unchanged.",
+    "gpu": "Opt-in inside-pass timestamps after clear, after 3D, and before pass end. Original start/end remain intact; resolve/store is the final interval. Extra markers may perturb overlap and are not ordinary qualification evidence.",
+    "cpu": "One isolated safe wrapper records GetThreadTimes and raw QueryThreadCycleTime around existing render phases and Vulkan reuse-fence, acquire, fence-wait, submit and present calls. Bounded thread-local records flush only at retirement; no per-frame logging or waiting.",
+    "limits": "Thread accounting is quantized; low raw cycles plus large wall spans indicate little thread execution but do not distinguish a blocked thread from a runnable thread denied CPU. Vulkan pass intervals also include possible GPU preemption. Preserve these attribution limits.",
+    "noPolicyChange": true
+  },
+  "correctionRule": "Freeze measured bottleneck and correction before behavior changes. Retain ordered authoritative ticks, bounded render credit and one pose candidate, semantic identity/version validation, GPU numeric/bounds checks, deadlines, device loss and failed-session retirement.",
+  "validation": [
+    "Actual GPU phase/callback attribution with source/binary/method bindings and invalid-evidence controls.",
+    "Original ordinary Player/Studio frame, input, image/device and lifecycle assertions; actual audio retirement when relevant.",
+    "Window event-loop latency remains measured separately. Full matrix, 60-minute and physical scanout qualification stay unclaimed until run."
+  ]
+}

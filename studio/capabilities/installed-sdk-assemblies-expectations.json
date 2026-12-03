@@ -1,0 +1,22 @@
+{
+  "operations": [
+    {
+      "name": "ctx.commandPhysicsAssemblies",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-physics/4",
+      "requiredPhysicsDimension": "3d"
+    },
+    {
+      "name": "ctx.getPhysicsAssemblyMode",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-physics/4",
+      "requiredPhysicsDimension": "3d"
+    },
+    {
+      "name": "ctx.destroyPhysicsAssembly",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-physics/4",
+      "requiredPhysicsDimension": "3d"
+    }
+  ]
+}

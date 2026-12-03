@@ -1,0 +1,16 @@
+{
+  "identity":"r17-frame-upload-workbench/1",
+  "status":"FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase":"P88-02-C1",
+  "contract":"docs/design/R17-PLAYER-DIAGNOSTIC-COMMANDS-v14.json",
+  "delivery":"Workbench explicitly starts session14 and offers one manual frame-uploads read. Retain one bounded snapshot per project/session across tab remount and witnessed close; clear on read failure, new owner, incompatible version or project retirement. No automatic sampling, retained history stream or forced GPU uploads. Older sessions keep inherited controls and cannot request frame events.",
+  "presentation":"Reuse Studio tokens and diagnostic table grammar. Show ten actual categories, operation and exact bytes, image/font semantic ID and content hash, shared engine roles, dimensions and sRGB, committed source context, failed/deferred/empty/incomplete and unknown identity states, CPU-not-GPU meaning and all exclusions. IDs/hashes are detached claims and not file verification; do not invent engine/font/image paths or causal draw attribution. Current-file verified UI image navigation remains separate pending work.",
+  "acceptance":[
+    "Preserve actual missing-control/session baseline before UI edits and existing test identities/assertions.",
+    "Controlled real Electron with actual preload and production component: manual-only start/read,256 records/all10categories, inherited actions, empty/failed/deferred/truncated/unavailable state, failed read clearing, busy protection, late reply/project retirement, close history, tab remount, incompatible cache and versions1-13 rejection. Inspect 260px minimum content and150% scale with actual screenshots and overflow geometry.",
+    "Build a private current application without installation or touching user clients. Human Workbench navigation, real Player start/read/close, tab retention and project retirement on ordinary controller and SDK10/UI2 projects; retain actual samples and process witnesses. Private application MCP must advertise session14 and exercise the same frame reads and old-session rejection.",
+    "Targeted type/lint, UI contract and actual dependency guard. Preserve formal33/48, original48tasks192cases, R17 mappings and R16 dependency. Diagnostic/functional delivery does not establish overhead, performance, capacity or whole-round acceptance."
+  ],
+  "qualification":"NOT_RUN",
+  "formalAdmission":false
+}

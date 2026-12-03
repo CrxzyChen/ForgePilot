@@ -1,10 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import {
-  activityText,
-  projectActivity,
-  reduceFeedback,
-} from '../studio/electron/copilot-activity.ts';
+import { activityText, projectActivity, reduceFeedback } from '../studio/electron/copilot-activity.ts';
 let state = reduceFeedback(
   undefined,
   'item/started',
@@ -18,6 +14,50 @@ let state = reduceFeedback(
     },
   },
   100,
+);
+let ordered = reduceFeedback(
+  undefined,
+  'item/agentMessage/delta',
+  { itemId: 'message:1', delta: '开始' },
+  1,
+);
+ordered = reduceFeedback(
+  ordered,
+  'item/started',
+  { item: { id: 'tool:1', type: 'commandExecution', command: 'test' } },
+  2,
+);
+ordered = reduceFeedback(
+  ordered,
+  'item/agentMessage/delta',
+  { itemId: 'message:2', delta: '完成' },
+  3,
+);
+ordered = reduceFeedback(
+  ordered,
+  'item/completed',
+  { item: { id: 'message:1', type: 'agentMessage', text: '开始检查' } },
+  4,
+);
+assert.deepEqual(
+  ordered.timeline?.map((entry) => entry.id),
+  ['message:1', 'tool:1', 'message:2'],
+);
+assert.equal(ordered.timeline?.[0].text, '开始检查');
+const copilot = readFileSync(
+  new URL(
+    '../studio/electron/renderer/features/copilot/CopilotPanel.tsx',
+    import.meta.url,
+  ),
+  'utf8',
+);
+assert(copilot.includes('codex.activeTurn.feedback.timeline.map'));
+assert(copilot.includes('<div className="copilot-composer">'));
+assert(
+  !copilot
+    .slice(copilot.indexOf('<div className="copilot-composer">'))
+    .split('</textarea>')[0]
+    .includes('<CopilotExecutionStatus'),
 );
 assert.equal(state.items[0].label, 'engine.runtime.capture');
 assert(!JSON.stringify(state).includes('never-show'));
@@ -81,7 +121,7 @@ console.log(
   'Copilot activity projection passed: lifecycle, progress, failure, bounds, redaction, no private reasoning',
 );
 const capability = readFileSync(
-  new URL('../studio/capabilities/capability-registry.ts', import.meta.url),
+  new URL('../studio/contracts/component-definitions.ts', import.meta.url),
   'utf8',
 );
 assert.match(capability, /name: 'rotation',[\s\S]{0,100}unit: 'degrees'/);

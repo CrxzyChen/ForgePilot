@@ -1,0 +1,42 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-lifecycle/8",
+  "status": "FROZEN_EXPECTATIONS",
+  "previousRevision": "R10-NATIVE-LIFECYCLE-v7.json",
+  "fixture": {
+    "objects": 512,
+    "active": 256,
+    "cycles": 100,
+    "repetitions": 3,
+    "settleSeconds": 5,
+    "steadyWindowSeconds": 60,
+    "sampleIntervalMs": 500,
+    "retention": "Closed session wrappers retained for each trial to detect payload retention; no forced GC",
+    "warmupSeconds": 10,
+    "build": "release",
+    "idleWorkerPolicy": "R10-NATIVE-WORKER-IDLE-v1.json: 30000ms idle timeout. Observe natural expiration and wait five seconds before each 60-second steady window. Record 500ms memory observations during expiration; no forced cache drain.",
+    "diagnostics": "observeSdkAccess=true; presentation-components/4; current Studio component/diagnostic selection, no game UI or render surface instantiated"
+  },
+  "budgets": {
+    "privatePeakMiB": 1024,
+    "privateSteadyMiB": 768,
+    "privateGrowthMiB": 16
+  },
+  "expectations": [
+    "Each cycle opens an observed /5 project with presentation-components/4 with observeSdkAccess=true, runs 8 ticks, checkpoints/restores and runs 8 more, then queries active and static custom components through bounded native observation and closes",
+    "Restore keeps authoritative state and changes session identity; final active updates=16",
+    "After close plus five seconds, session worker lease released, native child exited, parent requests empty, transport/observer disposed and presentation cleared; one bounded idle worker normally remains during short cycles. Timeout policy applies to all sessions, not just the final cycle.",
+    "Three independent Node trials each run100 cycles; all recorded native PIDs have exited",
+    "Windows parent and native child private memory sampled while resident; parent first/last60-second steady-window median growth <=16MiB; peak <=1024MiB and final steady <=768MiB",
+    "No GPU path is instantiated; GPU counters N/A for this headless world/session test; QuickJS process memory included in native private bytes, not separately claimed VM-heap qualification",
+    "Before BOTH baseline and final steady windows, observe natural idle expiration plus five-second settle. Every steady sample asserts idle=0 and retiring=0; native and parent peaks include all resident and expiration samples. Keep 100 closed wrappers. Explicit pool shutdown only after final measurement or on failure.",
+    "Before and after checkpoint restore, each eight-Tick advance reports native-sdk-access-counters/1 with 16384 readField and 2048 writeField entries, no batch/view entries and no overflow; restored world counters reset instead of accumulating the prior eight ticks"
+  ],
+  "commands": [
+    "node scripts/check-r10-native-idle-memory.ts"
+  ],
+  "report": "artifacts/r10-native-lifecycle-v8/run-*/result.json",
+  "qualification": "NOT_RUN",
+  "scope": "P59-02 host/world/observer lifecycle; not Player/GPU/resource/audio/UI lifecycle or30-minute P63 soak",
+  "change": "Exercise current Studio diagnostic/presentation selection and assert SDK access counters across restore. Preserve 512/256 workload, three independent 100-cycle trials, retained wrappers, five-second per-cycle settle, natural idle retirement, 60-second endpoint windows, no forced GC and every v7 memory budget. This is host/world/observer lifecycle, not a Studio-window or GPU qualification."
+}

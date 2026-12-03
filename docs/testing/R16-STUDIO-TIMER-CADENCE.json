@@ -1,0 +1,9 @@
+{
+  "identity": "r16-studio-timer-cadence/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "qualification": "NOT_RUN",
+  "baseline": "Current ordinary trace run-PzPHUl: warm120Ticks/222callbacks before tracing; measured600Ticks/1105callbacks over18.412s. Slow cadence therefore exists before global tracing, but renderer observations alone cannot locate the cause.",
+  "protocol": "Reuse the exact hash-verified current ordinary Workbench build, public mixed fixture and binaries. Default product timer/V8/GPU policy. ChromiumDPR1/logical1280x720. Warm120Ticks/120callbacks then600Ticks/600callbacks. No global Chromium trace or CPU profiler. Record public runtime durationMs and per-Tick publication arrival alongside original32voice/text observations. In main process only, wrap setTimeout for requested delays1..17ms; record requested delay,schedule/fire/return monotonic time and callback source identity, bounded12000records. Return original timer handle, retain callback this/arguments, exceptions, cancellation and unref behavior. Wrapper instrumentation is diagnostic overhead, not qualification.",
+  "interpretation": "Separate scheduler requested wait, actual timer delivery, native advance duration and renderer publication cadence. Preserve all samples/cancellations/overflow. Do not infer an OS timer cause from renderer cadence alone or change scheduler semantics without a frozen failure baseline. R15 deadline contract still requires minimum1000/60ms between dispatches, serial advancement, no skipped/catch-up Ticks, bounded timers and stale-callback invalidation.",
+  "constraints": "No product edits, forcedGC, OS timer-resolution call, OS DPI change, user-client restart, install/publication, shortened fixture or changed budgets. No overlapping build/check or qualification run. This is one diagnostic run, not600 completed-frame proof or3 repetitions."
+}

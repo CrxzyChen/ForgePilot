@@ -1,0 +1,22 @@
+{
+  "version": "r10-physics-save-contact-cache/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "backend": "rapier/0.36.0;parry/0.31.1;f32",
+  "scope": "Rigid primitive contact manifold and recycle-cache structural/numeric preflight, before backend deserialization",
+  "policy": {
+    "shapes": "Only the already admitted Ball/Cuboid/Capsule: subshape IDs zero, no subshape poses or composite contact workspace",
+    "normals": "Dimension-sized finite f32 vectors; unit squared norm tolerance 0.0001 when contacts exist, zero or unit for empty manifolds",
+    "points": "2D at most two tracked/solver contacts; 3D bounded by the existing CBOR container budget; packed feature IDs are u32",
+    "solverContactIds": "One u32 per contact; low 31 bits index a tracked point, high bit is new-contact metadata; selected indices unique",
+    "material": "Finite friction/restitution within engine range 0..1; flags only COMPUTE_RIGID_IMPULSES, user data zero without hooks",
+    "warmstart": "Dimension-correct finite f32 scalars/vectors; preserve impulse and anchor values, do not rebuild contacts to pass validation",
+    "recycle": "Finite f32 relative translation, unit rotations with squared norm tolerance 0.0001, nonnegative extent and drift",
+    "identity": "Nonempty manifolds retain live collider-parent correspondence; removed bodies may retain bounded prior-generation handles pending cleanup"
+  },
+  "checks": [
+    "Real primitive contact states in both dimensions, including box and 3D capsule, evolving contacts and sleep/wake, pass without changing the source world",
+    "Resealed out-of-range/duplicate solver contact IDs, malformed dimensions, unsupported workspace/subshape, flags/material/user data and recycle rotations reject",
+    "Existing pending deletion/reuse and 160-cycle color release regressions continue to pass"
+  ],
+  "notProven": "Exact geometric authenticity of arbitrary finite warm-start data, hint provenance, complete broad-phase/CCD admission, external restore, host persistence and performance qualification"
+}

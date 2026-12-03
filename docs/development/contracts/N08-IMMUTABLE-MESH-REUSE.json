@@ -1,0 +1,27 @@
+{
+  "version": "n08-immutable-mesh-reuse/1",
+  "task": "N08-06",
+  "baseline": "artifacts/engine-product/N08/drawable-admission-observer-903dabf0/analysis.json",
+  "rejectedCandidate": "artifacts/engine-product/N08/native-mesh-cache-comparison-8r29a5_i/rejection.json",
+  "measuredCost": { "staticMeshMeanMs": 2.0021405, "animatedMeshMeanMs": 0.4184432, "staticDrawsPerFrame": 1024 },
+  "change": "Preserve private immutable detached Part identity through committed snapshot materialization; reuse only pure static MeshDraw conversion for the same semantic ID and Part version.",
+  "ownership": [
+    "Weak Part identity is internal and cannot be supplied by JSON, guest SDK or editor protocols; no live world, pointer or array index is exposed.",
+    "Only Packet expansion creates provenance paired with its output. Every snapshot replacement installs matching provenance or clears it; header-only committed Tick stamping may retain it.",
+    "Weak identity does not retain source JSON and prevents ABA while cached. No value comparison or serialization occurs on cache hits.",
+    "Attachment projected rows and animated rows never use static reuse. All controller identity, private-binding, resource and GPU admission checks remain in place."
+  ],
+  "bounds": { "versionEntries": 2048, "versionMetadataBytes": 524288, "parsedEntries": 2048, "parsedRetainedBytes": 2097152 },
+  "failureHandling": [
+    "Duplicate drawable semantic IDs disable provenance for the whole packet; bounds exhaustion falls back to the unchanged parser without omitting draws.",
+    "A parse failure clears cached entries; invisible/deleted rows retire unused entries; scene, restore and projection replacement cannot revive obsolete versions.",
+    "Transport reserves version metadata before expansion, retains existing queue limits, and preserves materialized-charge <= admitted-charge assertions."
+  ],
+  "acceptance": [
+    "Equivalent draws and errors against original parser, changed material/matrix/resource, deletion and same-ID replacement, animation Tick, attachments, duplicate IDs, bounded fallback and original delivery-budget tests.",
+    "Ordinary release Player same neutral 4200-frame workload before/after with no concurrent workload; separate commit-clock validity from presentation validity.",
+    "Fresh native Player and ordinary Studio lifecycle, owned software input-to-visible samples; retain all failures and skips. No physical input-to-photon claim.",
+    "Reject candidate if no measured gain. Stable 60Hz remains a separate qualification with existing budgets and failures."
+  ],
+  "qualification": "NOT_RUN"
+}

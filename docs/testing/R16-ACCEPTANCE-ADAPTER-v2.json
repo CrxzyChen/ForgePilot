@@ -1,0 +1,36 @@
+{
+  "identity": "r16-acceptance-adapter/2",
+  "status": "FROZEN_BEFORE_ADAPTER_IMPLEMENTATION",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "baseline": "artifacts/engine-functional/r16-acceptance-v2/baseline-t7wei888/result.json",
+  "baselineSha256": "48b4a9e53e48d4c46904a9a7fd92a7de160590f9249b93142dee63595ae544c7",
+  "selected": {
+    "P85-02": {
+      "path": "artifacts/engine-functional/R16/P85-02/current-05sspfgl/result.json",
+      "sha256": "18c269dbbc373cf8fb77f61b92391490cbc4f25a671fc04c2a4813634060de94",
+      "caseIds": ["P85-02-C1", "P85-02-C2", "P85-02-C3", "P85-02-C4"]
+    },
+    "P86-01": {
+      "path": "artifacts/engine-functional/R16/P86-01/run-v4-dbfj7vm5/result.json",
+      "sha256": "d3a2ce46ef0f6ea3d8fce455acb89bad8025d5a8c4640284bf3f7db6801ddd95",
+      "caseIds": ["P86-01-C1", "P86-01-C2", "P86-01-C3", "P86-01-C4"]
+    },
+    "P86-02": {
+      "path": "artifacts/engine-functional/R16/P86-02/run-bu0j6lpg/result.json",
+      "sha256": "9c8a509e1d1507386c9f9537e72e7414fa031dbe4fe3f7da91def435d8a97278",
+      "caseIds": ["P86-02-C1", "P86-02-C2", "P86-02-C3", "P86-02-C4"]
+    }
+  },
+  "rules": [
+    "Validate exact selected receipt bytes and original case identities before interpreting evidence.",
+    "Verify every declared source/artifact binding; classify metadata separately for next-action routing, never exempt changed files by extension or silently rewrite hashes.",
+    "A retained FAIL stays FAIL; deferred physical observation stays DEFERRED_NOT_RUN and never produces task PASS.",
+    "An old functional PASS with source drift is NOT_RUN for current scope; immutable original status remains visible.",
+    "All performance/capacity dimensions without an actual current v2 profile remain NOT_RUN. Numeric observation classification alone never qualifies a profile.",
+    "Reinterpret original numeric observations under the active metric categories without editing original numbers or receipts; nonfinite/boolean values are invalid, unknown metrics reject.",
+    "Artifacts and sources changed during inspection invalidate current admission.",
+    "Do not run windows, change system settings, edit formal task status or erase failure/skip records."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

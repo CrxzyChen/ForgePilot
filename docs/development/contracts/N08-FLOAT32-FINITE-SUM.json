@@ -1,0 +1,16 @@
+{
+  "identity": "n08-float32-finite-sum/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-numeric-kernel.ts",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\finite-sum-before-lxnlfvmg\\skin-output-numeric-kernel.ts",
+  "sha256": "7c20fdc9330a97bea2e849d7007eeaff4e3b9b5dee05e9f5e35676a52c86abba",
+  "evidence": "artifacts/engine-product/N08/input-capture-page-prepared-eleIOZ/capture-tz9Jzq/result.json",
+  "behavior": "Replace only16 scalar Number.isFinite checks inside morph validation with one finite check of their binary64 sum. Inputs are actual Float32Array readback lanes: any finite16-lane sum has magnitude<=16*Float32Max, far below Float64Max; NaN/Infinity always propagate to a nonfinite sum, including mixed infinities. Preserve tangent sentinel first, all direction/orthogonality thresholds, coordinate checks and per-axis partial-bound writes. No caching, skipped lanes, bounds rewrite, GPU/readback/cadence/queue change.",
+  "checks": [
+    "Original numeric kernel and full scalar threshold/poison suites unchanged",
+    "Frozen immediate original comparison: max finite/subnormal/signed zero/all16 poison lanes/mixed infinities/aliased bounds/ranges/partial mutation",
+    "Paired representative128output49152vertex CPU batches; no qualification from benchmark",
+    "Original realGPU async pool with normal/multichunk full-field and failure/lifecycle checks",
+    "Ordinary120-input composed visibility100ms budget"
+  ]
+}

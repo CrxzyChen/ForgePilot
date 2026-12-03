@@ -1,0 +1,19 @@
+{
+  "identity": "platform-backend-isolation/1",
+  "task": "N08-09",
+  "status": "FROZEN_NOT_RUN",
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\platform-backend-baseline-3n3wr6wy\\baseline.json",
+  "ownership": [
+    "Graphics backend owns actual instance/window-surface/device/queue/configuration, device health and generation. Render service owns pipelines, preparation and visual resources; no world or scheduler is moved into platform.",
+    "Platform window adapter creates attributes/window and translates device coordinates/key codes only; gameplay/UI routing, release fences and input admission remain host responsibilities.",
+    "Extract actual Rodio adapter behind the existing Device interface; retain bounded audio owner and failure handling. Device hearing deferral unchanged.",
+    "Extract save file operations from envelope/SDK semantics, preserving path validation, size limits, exclusive temporary create, full write, sync, revalidation, rename, cleanup and all original failure injections. Encoding/hash/receipt identity remain in player_save."
+  ],
+  "invariants": [
+    "No new thread/process, per-Tick JSON, extra World copy, SDK handle, presentation mode change or fallback bypass.",
+    "Keep ordinary Mailbox support check/FIFO fallback, queue latency, automated focus, size constraints, recoverable surface states, device-generation fences and actual close behavior.",
+    "Preserve frame CPU/GPU observation boundaries, original timestamps, error labels and assertions. Platform backend injection is private; no public protocol expansion.",
+    "Current candidate must pass ordinary input/lifecycle/CPU/GPU/commit/presentation checks, actual device destruction and byte-identical image recovery, existing failure paths and real dependencies. No inherited service-stage performance acceptance."
+  ],
+  "remainingQualification": "N08-02 and N08-03 remain after platform acceptance; physical scanout, hearing and administrator heap deferrals remain explicit."
+}

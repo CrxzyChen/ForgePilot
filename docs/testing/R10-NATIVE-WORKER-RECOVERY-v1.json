@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P60-03",
+  "version": "r10-native-worker-recovery/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Production native Worker host recovery after a failed guest Tick; no automatic retry or window recovery UI",
+  "expectations": [
+    "A failed Tick reports its original diagnostic and retains rolled-back world on its owner thread",
+    "Further Tick and SDK dispatch are rejected with SDK_SESSION_FAILED without running callbacks or filesystem operations",
+    "Host save remains available for the rolled-back checkpoint; missing or corrupt load does not clear the failure state",
+    "Successful host load constructs a new VM/session, updates cancellation ownership, and re-enables sequential simulation",
+    "Recovered complete checkpoint and continuation match an uninterrupted control with the same successful inputs",
+    "Cancelling or closing a failed worker terminates it; no automatic replay of failed inputs or source edits"
+  ],
+  "command": "node scripts/check-r10-native-worker-recovery.ts",
+  "qualification": "NOT_RUN"
+}

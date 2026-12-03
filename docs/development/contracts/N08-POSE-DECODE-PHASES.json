@@ -1,0 +1,8 @@
+{
+  "identity": "n08-pose-decode-phases/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "before": "artifacts/engine-product/N08/query-copy-progress-m7cpdqxq/result.json",
+  "finding": "Actual ordinary mixed trace has41worker commits: worker advance median9.3921ms, native advance request3.0223ms, projection2.1424ms and pose completion4.1122ms. Pose request starts before synchronous projection, so its completion wait is not the whole request and the stages cannot be summed as CPU time.",
+  "method": "Add scalar wall-time measurements for the complete committed pose request, installed deflate decoder, bounded inflate, and full numeric admission to the existing isolated Worker receive trace. Do not alter production code, native command, decoder validation, exception behavior or data ownership. Reuse64pending worker rows/65536main rows/drop detection and explicit worker timeOrigin conversion. One ordinary1198object32actor mixed window, original4200capture and100ms guard, no additional runtime requests or CPU profiler.",
+  "scope": "Diagnostic timing only. Preserve original failures and source snapshot of prior instrumentation. Inclusive stages overlap; cold initialization/paused ticks are separated from scheduled ticks. Failed window cannot qualify throughput, frame latency, input or GPU presentation."
+}

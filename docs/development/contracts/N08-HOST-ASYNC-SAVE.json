@@ -1,0 +1,32 @@
+{
+  "identity": "native-host-async-save/1",
+  "status": "FROZEN_NOT_RUN",
+  "task": "N08-07",
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\async-save-baseline-t923fraj\\baseline.json",
+  "ownership": [
+    "Simulation owner captures complete owned checkpoint and projects already-known outcomes plus this save success at captureTick, exactly as synchronous format. No VM/live world handles leave owner.",
+    "One lazy per-host IO thread, one job or completion outstanding. It owns captured state, serialization and existing bounded atomic persistence implementation; no per-Tick work or new process.",
+    "Shared host dispatch continues ordered Ticks and input admission while write IO runs. No scheduler clock exemption. Only one persistence operation active; subsequent save/load/scene controls stay ordered until completion admission."
+  ],
+  "receipt": [
+    "captureTick identifies stored state; Saved.tick remains captureTick. receiptTick and commit identity use the current simulation Tick when completion is admitted between Ticks. Successful outcome only after existing sync and replacement succeed.",
+    "SDK result is validated once and becomes an explicit input to the next Tick following completion admission, preserving replay trace and once-only consumption. No promise of immediately following capture Tick.",
+    "Origin session and execution revision must match; stale completion cannot mutate a replacement world. Failed simulation stays failed; durable IO outcome is reported but not injected into a failed VM."
+  ],
+  "lifecycle": [
+    "Writes allow bounded queued input during capture/completion and IO; load/scene replacement still rejects transition input and preserves restore ACK barrier.",
+    "Pause/single-step do not wait for IO to complete; busy/close state still reports outstanding persistence.",
+    "Cancellation before IO admission retires captured job without writing. Cancellation after IO admission drains actual IO completion; close joins the IO thread before terminal retirement, never claims timeout as retirement.",
+    "A completed IO result that cannot enter the cancelled VM is included in bounded terminal saveOutcomes; no claim of rolling back durable external IO.",
+    "IO thread failure reports structured failure, retains existing temporary-file cleanup behavior and permits no unbounded retry or queue."
+  ],
+  "limits": [
+    "Existing save envelope 4MiB, metadata/solver format limits and all path/integrity checks unchanged. One captured snapshot plus at most one encoded job; memory qualification remains required, no claim of a new hard heap cap.",
+    "Host delivery/terminal bytes include reserved pending receipt and bounded cancel outcome. Diagnostic reports stay below existing envelope; opt-in phase records distinguish capture/io/synchronous roles."
+  ],
+  "checks": [
+    "Preserve original save/load/failure/scene tests and assertions.",
+    "Controlled IO latch proves Tick and input progress before IO finishes, pause/step, same-slot save/load ordering, SDK receipt delayed then once-only, stale generation, cancellation before/after publish and thread retirement.",
+    "Actual ordinary Studio/Player save load scene failure/close and same-load posted input/frame/commit observations. Prior failures and unmeasured long-duration qualification remain open."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": "r15-controller-palette/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "boundary": "Private presentation adapter consumes the actual owned Core native-animation-pose-snapshot/2 and cold verified compiler resource pins. It never samples clips, executes graph/retarget/IK, mutates a world or reads resources in a frame. Does not establish a viewport or Player host installation.",
+  "cold": "Exactly four admitted skin parts with16semantic receiver bones and finite nonsingular affine bind/inverse-bind matrices. Copy matrices and metadata privately. Group compatible skin palettes once by exact bind mode, bind matrix and ordered semantic inverse-bind mapping; at most4groups. Bind pose/constraint/morph/base64hex hashes and the two named morph target IDs. The caller verifies actual source bytes; packing must not claim hash verification.",
+  "frame": "At most32unique owned actor pose DTOs for one exact committed Tick. Check every actor identity, all16semantic matrices and deformation/resource pins before exposing any frame. Exactly two finite weights[-1,1]. Derive inverseMesh*receiverBoneWorld*inverseBind*(bindMatrix for rest-pose only) and pack finite affine f32 matrices. Compatible four-part consumers share one prepared palette per actor. Returned packed arrays are detached; one frame owns bounded actor/group palettes and no unbounded history.",
+  "failure": "Reject wrong actor/Tick/hash/receiver bone sets, malformed/singular/nonfinite matrices, numeric f32 overflow and late input errors atomically. Never return partial prepared output or overwrite a previously held frame.",
+  "qualification": "Freeze actual current basic-clock palette against trusted constrained pose output; mismatch establishes absence of a full-controller consumer. Then compare real32actor600Tick/restore snapshots with the unchanged legacy CPU skin palette supplied with committed receiver local poses; cover bind modes, part compatibility, detached ownership and late negatives. Assert zero sampling/source reads and one compatible group. Actual selected model GPU transaction, viewport cadence, Player and frozen parent frame budgets stay NOT_RUN until independently qualified."
+}

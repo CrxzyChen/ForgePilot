@@ -1,0 +1,47 @@
+{
+  "identity": "r18-runtime-revision-integration/2",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "originalCases": [
+    "P91-01-C2",
+    "P91-01-C3",
+    "P92-01-C2",
+    "P92-01-C3",
+    "P92-01-C4"
+  ],
+  "fixture": "D:\\game-creator\\artifacts\\engine-functional\\r18-runtime-revision-integration\\prepared-uctx4rts\\fixture.json",
+  "fixtureSha256": "75dc2199a01a97fdb1747489905d729607e0faf0f9ff7acb321c42c722cdb623",
+  "preparedDelivery": "D:\\game-creator\\artifacts\\engine-functional\\r17-ordinary-approval-isolation\\delivery-hstDfb\\prepared.json",
+  "seed": 1801,
+  "presets": [
+    "3d",
+    "mixed",
+    "2d"
+  ],
+  "hosts": [
+    "Studio ordinary command registry/native worker",
+    "ordinary private Rust/Electron MCP"
+  ],
+  "reuseActor": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-runtime-revision-integration\\prepared-uctx4rts\\check-r17-runtime-revision-integration.mjs",
+    "sha256": "e3fc0cb6bbcbc34025159cc187c177f8b4bcdfdebc6c88aed618e372d3873ef6"
+  },
+  "scope": "Full-size authored combined sources,1024 static objects/32 actors/4 parts. Source/resource corruption, record/replay identity, preserved paused state on recording preflight failure, failed owner retirement without recording, stale guard rejection, source restoration. This does not cover GPU, physical devices, cancellation/queue overload or all original criteria.",
+  "sourceChange": "Change the authored audio bus volume to0.5; the combined SDK deliberately overwrites UI text at Tick0, so a static UI text edit cannot be an observation oracle. All original failure/recovery assertions retained.",
+  "reasonExistingEvidenceInsufficient": "R17 revision checks did not include the full R18 controller/UI/audio/navigation composition or these authored changes. Reuse the existing test mechanism, execute missing combination once per host/preset.",
+  "stopCondition": "Three MCP cells and normal launcher cleanup. Combine with previously passed Studio cells only after raw assertion and source applicability review; no full original-case qualification.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "preparedDeliverySha256": "381abf952454768fe326a35270d923593fabf3572ff3902be3e7afa564467c52",
+  "hostSelection": [
+    "mcp"
+  ],
+  "priorProfile": {
+    "path": "docs\\testing\\R18-RUNTIME-REVISION-INTEGRATION-v1.json",
+    "sha256": "24cd1ce6c90b66fb7a1dc3cd25e1c5c37074273f4ba718d11a57692f8e1775cb"
+  },
+  "preservedFailure": {
+    "path": "artifacts/engine-functional/R18/P91-01-runtime-revision-integration/run-KA5tkH/result.json",
+    "sha256": "9b17a20ab37dbc3c3d5b24800ce4f2fe3f1a0e2f269677d9c2154d286ec47254"
+  },
+  "correction": "Use explicit bounded MCP section=observation; preserve source/resource/owner assertions. Also verify explicit summary stays summary, oversized all rejects, and stale trace identity rejects. Repeat only3failed MCP cells; Studio3passed cells retained with projection-only source applicability review."
+}

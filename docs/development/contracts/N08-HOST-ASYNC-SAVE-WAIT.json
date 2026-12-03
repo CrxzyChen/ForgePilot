@@ -1,0 +1,11 @@
+{
+  "identity": "native-host-async-save-wait/1",
+  "status": "FROZEN_NOT_RUN",
+  "parent": "N08-HOST-ASYNC-SAVE.json",
+  "changes": [
+    "native-host-wait/2 counts actual simulation-owner commands; a successful asynchronous write has capture and completion flights (two persistence commands), a synchronous load has one. Three fixed counter rows remain.",
+    "A separate fixed asyncSave report records outstanding identity, captureTick, stage, completed IO count and inclusive IO dispatch-to-receipt total/max. These spans may overlap Tick work and must not be summed as exclusive CPU time.",
+    "Original persistence save/load counter assertions become two/three actual commands with additional one IO completion assertion; no removed behavioral, boundedness or failure assertion.",
+    "Cancelled terminal records have at most one saveOutcomes descriptor for accepted IO not injected into VM; it counts against the existing terminal byte reserve."
+  ]
+}

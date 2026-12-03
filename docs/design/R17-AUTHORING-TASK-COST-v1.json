@@ -1,0 +1,19 @@
+{
+  "identity": "r17-authoring-task-cost/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases": ["P87-02-C3", "P89-02-C2"],
+  "selection": "A caller-owned internal WorkspaceTaskCostObserver explicitly selects workspace-task-cost/1 around one change.propose action. The ordinary shared computation entry requests task-lifecycle-cost/2 only for changeset tasks in that active async context. No automatic public UI/MCP/SDK activation. Existing workspace-command-cost versions remain unchanged and can be composed independently.",
+  "compatibility": "No observer means no collector, task cost selection, clock read, additional diagnostic promise or task result change. Explicit caller selections remain authoritative: v2 can be captured; v1 is not overridden and records an explicit EXPLICIT_SELECTION unavailability. Unsupported chains remain untouched. Original values, errors, cancellation, deadlines and resource-release semantics remain.",
+  "record": "One record per selected request: numeric index, bounded requestId, state PENDING/AVAILABLE/UNAVAILABLE, nullable strictly parsed task-lifecycle-cost/2 snapshot and nullable fixed diagnostic reason. No task payload, result, source content or error objects are retained. Caller, service and worker clocks remain separate; this observer adds no clock or synthesized elapsed time.",
+  "lifetime": "Observe each task cost promise without awaiting it or delaying business completion. The root action retires its shared async-context handle; later callbacks retain only that handle and numeric index, cannot mutate final snapshots or keep the collector alive. A pending record stays PENDING and complete=false. Rejected/missing/invalid observations are explicit unavailability, never fabricated success.",
+  "bounds": {"records": 4, "singleTaskBytes": 4096, "returnedBytes": 32768, "requestIdCharacters": 128, "overflow": "Increment droppedRecords, do not implicitly enable further task diagnostics, and keep complete=false. The business task still runs."},
+  "validation": [
+    "Freeze absent entry/module baseline before implementation.",
+    "Test original values/errors, concurrent and nested context isolation, retirement, pending and rejected promises, strict data/request identity, explicit v1 priority, overflow and detached snapshots.",
+    "Use ordinary StudioChangeSetService.propose across three neutral presets, compare complete proposal files and source invariance with observation off, preserve approval and business failures, and compose with workspace-command-cost/3.",
+    "Exercise pre-admission cancellation at the shared computation entry and run existing task v1/v2, async authoring and capacity regressions plus lint/type and actual dependency guards."
+  ],
+  "limits": ["Functional diagnostic delivery only; observer overhead/memory/performance qualification remains NOT_RUN.", "No inferred fix of historical mutex or timeout failures, no full qualification retry, and no R16 dependency relaxation."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

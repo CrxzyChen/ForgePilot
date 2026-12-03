@@ -1,0 +1,27 @@
+{
+  "identity": "n08-current-fence-stages/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78",
+    "D:\\game-creator\\studio\\presentation\\native-render-projection.ts": "8f11a178d55e682a3349ea2ff67b42eefd2f43cac6a50319b2331619d448b816",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-input-candidate-gap.mjs": "6d52e04b18f865487f80aea27bcac8f49713b1c258a2ac6838144666cd96dace",
+    "D:\\game-creator\\scripts\\engine-product\\capture-input-candidate-gap.mjs": "cc938e8cebfdec978a3759306d233297484865a4f0f9997438d63f8c6f1d43dc",
+    "D:\\game-creator\\scripts\\engine-product\\input-candidate-gap-observer.mjs": "d5391fd6c74815efc689febf63b6a4b63894de39880f96f00791b04aa868fbb1",
+    "D:\\game-creator\\scripts\\engine-product\\input-candidate-gap-hooks.mjs": "bede4cb07c338adcdc37c81792a1539a8659102b740ba1e29ce8c8024a393499"
+  },
+  "scope": "Isolated current ordinarymixed120input build, existing renderer milestones/scheduler/mainfence observers plus bounded scalar observation inside the original ControllerGpuCandidate. Observe originalclientWaitSync callstart/result, actualvalidateAndPublishstart/end andcancel; no extraGLcalls,schedulingchanges orproductionedits.",
+  "events": {
+    "1": "submittedafteroriginalflush",
+    "2": "originalclientWaitSyncstart",
+    "3": "originalclientWaitSyncend:1pending2ready3other",
+    "4": "validateAndPublishstart",
+    "5": "validateAndPublishsuccessfulend",
+    "6": "cancelbeforeexistingcleanup"
+  },
+  "bounds": "Selectedcanvas only; inactive/foreign calls do not readclock.65536rows,4096fenceIDs,1MiBtotalidentitycharacters. Weakkeys; reportleftcensoredadoption andendboundaries,retirecanvas/weakkeys. Identities internal evidence only, no publicprotocol.",
+  "analysis": "Join exact finalsequence/tick of privateidentity to existing candidate milestones; mainfence suffix/draw separate. For eachcompletecandidate partitionstart-to-ready into prefirstfencesubmit, eachfencewait interval and validation. Knownpending ends atlastpending pollentry; readiness betweenlastpending/submit andfirstready pollreturn remainsunknown, notpureGPUtime. Classifyunknownexposure againstsameclockselectedcallbacks/timerdeadline/RAFwait. Originalinput100ms budget andnegativecontrols retained; diagnosticcapture notordinaryqualification.",
+  "verification": "Original4fenceidlecases oninstrumentedclass unchanged; activeobserver GLcall/result/error differential plus inactive/bounds/retirement controls. Preserve original120pixel/5input,6milestone,6gap controls and13retirements. Do not optimize based onobserverwalltime untilmeasured, and do not rerunpreviouslyrejectedtimer/overlap variants unchanged."
+}

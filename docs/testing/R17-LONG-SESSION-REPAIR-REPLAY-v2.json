@@ -1,0 +1,36 @@
+{
+  "identity": "r17-long-session-repair-replay/2",
+  "status": "FROZEN_BEFORE_PILOT",
+  "profile": "docs/testing/R17-WORKBENCH-LONG-SESSION-PHASES-v1.json",
+  "prepared": "artifacts/engine-functional/r17-workbench-long-session-phases/prepared-BoFaoa/prepared.json",
+  "productionRepair": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-diff-context-lifetime\\audit-lii4lx\\audit.json",
+    "sha256": "8a3587ee90ff7ba096b6de891ac125467a85cf2950d0eda7ea84279fa8a56119"
+  },
+  "priorActor": {
+    "path": "scripts/engine/measure-r17-workbench-long-session-phases.mjs",
+    "sha256": "ecda3ba09900bbc242308884a435778395c4b4a40ca97b2d9416fa1f37fab26a"
+  },
+  "actor": {
+    "path": "D:\\game-creator\\scripts\\engine\\measure-r17-workbench-long-session-repaired.mjs",
+    "sha256": "26fa7c61dedea435ee45f723369e67d9a230c35d5745bf251234ad576af157a6"
+  },
+  "closeCorrection": "docs/testing/R17-HISTORY-REFRESH-CLOSE-CORRECTION.json",
+  "allowedActorChanges": [
+    "Separate output directory",
+    "Extend the already evidenced normal-window-close acknowledgement/exit race to this new pilot and long replay; keep original actor and historical failures unchanged."
+  ],
+  "businessChanges": 0,
+  "required": "Unchanged24/24/168pilot then864/864/6048mixed long replay, exact matching pilot/build/profile/actor, original independent verifier, full source/approval/receipt/undo/phase checks and normal exit0without forced termination. Current includes action, registry, explicit view-model and parent-after-child context ownership repairs. Run alone; no forced GC, history trimming, production observation hooks, new budgets or qualification claim.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "preparedBinding": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-workbench-long-session-phases\\prepared-BoFaoa\\prepared.json",
+    "sha256": "806d6eb53a78a75c82f78b047f824c7620e10181879a3c04fd408ba4ec7b24c5"
+  },
+  "priorModelRepair": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-diff-model-lifetime\\audit-37StB0\\audit.json",
+    "sha256": "3f9adf689b8ecc42de36b267e78a1e0d571aabddac42a34d45138e3ce0bdea23"
+  },
+  "originalOwnerScope": "docs/testing/R17-LONG-SESSION-REPAIR-REPLAY-v1.json"
+}

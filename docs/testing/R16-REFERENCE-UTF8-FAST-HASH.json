@@ -1,0 +1,18 @@
+{
+  "identity": "r16-reference-utf8-fast-hash/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": "studio/workspace/reference-source-hash.ts",
+  "snapshot": "artifacts/engine-functional/r16-reference-utf8-fast-hash/original.ts",
+  "sha256": "d85694840491b939bb7763e043b99899d9f8aeec333b3592c9157850380d9bdd",
+  "baselineProfile": "artifacts/engine-functional/r16-main-residency-range/run-hZanxq/main-residency-analysis.json",
+  "finding": "Current18cycle main profile estimates55272848cumulativebytes atStringDecoder.write calledbyreferenceSourceFileHash. ThisisnotretainedRSSorleakcausality.",
+  "implementation": "ForvalidUTF8 hash originalbytes directly afterNodeisUtf8 admission. Keep atmost4-byte boundarycarry,includingone/two/three-byte scratchsizes. Ifmalformed bytes appear,finishwithoriginalStringDecoder normalization preserving exactSHA256(readFileSync(path,utf8));checkallbytes,do notcachemtime/contents/results. Fileownership/finallycloseandreaderrorsunchanged.",
+  "verification": [
+    "Originalsnapshot baseline showsnonzerodecodedbytes forvalidmultibytechunkedtext;newvalidpath0",
+    "NativeBuffer.toString utf8hash oracleforvalid/split/incomplete/invalid/overlong/surrogate/>U+10FFFF andrandombytes",
+    "Original33UTF8comparisons/shortread/closeerrorsand30warmqueries/originalreferencecachecases",
+    "Sixindependentallocationarms beforeclaimingmaterialbenefit;currentlifecycleonlyifjustified"
+  ],
+  "qualification": "NOT_RUN",
+  "limits": "No change tolanguagecacheinvalidation,encodingsemantics,resourcepermissions,baseline/budgets orformalprogress. Main/GPURSSfailureunresolveduntilmeasured."
+}

@@ -1,0 +1,103 @@
+{
+  "identity": "n08-gl-query-scopes/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "qualification": "NOT_RUN",
+  "targets": [
+    {
+      "path": "studio/electron/renderer/webgl-animation-skinner.ts",
+      "functions": [
+        "#submitContiguous",
+        "#dispatchOwnedBatch"
+      ]
+    },
+    {
+      "path": "studio/electron/renderer/skin-output-certificate.ts",
+      "functions": [
+        "enqueue",
+        "state",
+        "check"
+      ]
+    }
+  ],
+  "extraScopes": [
+    "webgl-animation-skinner.ts:gl:getParameter",
+    "webgl-animation-skinner.ts:gl:isEnabled",
+    "webgl-animation-skinner.ts:gl:getBufferParameter",
+    "webgl-animation-skinner.ts:gl:getUniformLocation",
+    "webgl-animation-skinner.ts:gl:getError",
+    "webgl-animation-skinner.ts:gl:isContextLost",
+    "webgl-animation-skinner.ts:gl:feedback-active-query",
+    "webgl-animation-skinner.ts:gl:readback-submit",
+    "webgl-animation-skinner.ts:gl:copy-upload",
+    "webgl-animation-skinner.ts:gl:draw-submit",
+    "webgl-animation-skinner.ts:gl:state-write",
+    "skin-output-certificate.ts:gl:getParameter",
+    "skin-output-certificate.ts:gl:isEnabled",
+    "skin-output-certificate.ts:gl:getBufferParameter",
+    "skin-output-certificate.ts:gl:getUniformLocation",
+    "skin-output-certificate.ts:gl:getError",
+    "skin-output-certificate.ts:gl:isContextLost",
+    "skin-output-certificate.ts:gl:feedback-active-query",
+    "skin-output-certificate.ts:gl:readback-submit",
+    "skin-output-certificate.ts:gl:copy-upload",
+    "skin-output-certificate.ts:gl:draw-submit",
+    "skin-output-certificate.ts:gl:state-write"
+  ],
+  "categories": {
+    "getParameter": [
+      "getParameter"
+    ],
+    "isEnabled": [
+      "isEnabled"
+    ],
+    "getBufferParameter": [
+      "getBufferParameter"
+    ],
+    "getUniformLocation": [
+      "getUniformLocation"
+    ],
+    "getError": [
+      "getError"
+    ],
+    "isContextLost": [
+      "isContextLost"
+    ],
+    "feedback-active-query": [],
+    "readback-submit": [
+      "readPixels"
+    ],
+    "copy-upload": [
+      "copyBufferSubData",
+      "texSubImage2D",
+      "bufferSubData",
+      "bufferData"
+    ],
+    "draw-submit": [
+      "drawArrays",
+      "drawArraysInstanced",
+      "beginTransformFeedback",
+      "endTransformFeedback"
+    ],
+    "state-write": []
+  },
+  "sourceHashes": {
+    "D:\\game-creator\\node_modules\\react-dom\\cjs\\react-dom-client.production.js": "e7e8275ddedd11991183aec736095ba33e90fd4ce04a8dbb413efce1dae6050b",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-content-source.ts": "23a93a2b0cdb14a56989580e82f398b8ddf1173d72f89b03dfa3ad0832d554a8",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-resource-targets.ts": "7111e0b1b455cd5355a293fafe50ea832a5a7785e90f0fbaeab7d93dd61eadac",
+    "D:\\game-creator\\studio\\electron\\renderer\\workbench-panel-runtime-source.ts": "f81216eed66551c851c96440d4c57d615f445e8463a798088cce62e2d89b7cc5",
+    "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-effects-source.ts": "7abf45ca299ae60f4a2e818e2af46d6e4d8948ec5ecf4e1bc5de269eceff6966",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee",
+    "D:\\game-creator\\studio\\electron\\renderer\\Workbench.tsx": "51799a9f35c6fa922c79dc33a23d17201b79922517a380f81a2bdad08625311a",
+    "D:\\game-creator\\studio\\electron\\renderer\\WorkbenchRuntimeView.tsx": "6e003ebe9e4eb790856a71e8b4edcc9bd00bab427b2ca8693edfadbb1f207af8",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78",
+    "D:\\game-creator\\studio\\electron\\renderer\\native-ui-surface-v2.ts": "1573ce332b3b2eac7be540a9b862164489b78fe2f4ebe7fd78c6f24f2a602ff3",
+    "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534",
+    "D:\\game-creator\\scripts\\engine-product\\react-update-phases.ts": "2af642d62f7decc61741da7839a64a6f62c289dd34c3388ba23e3bc59df87e6f",
+    "D:\\game-creator\\package-lock.json": "0c0743b8482347ae6f23e23321d5751cd1c528f97c1684d0d2bf0b1b2804072d",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593",
+    "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+  },
+  "basis": "artifacts/engine-product/N08/input-capture-page-prepared-YNqwwa/capture-A09NPE/gl-submission-scopes-analysis.json",
+  "method": "Only isolated copies of five synchronous submission/certificate methods and their lexical gl/this.gl call expressions. Group native API expressions into state-query/readback-submit/copy-upload/draw-submit/state-write; expression wall includes argument evaluation and wrapper overhead, not pure native-driver time. Original begin/end nested observer32names64depth2millioncalls,120input after600warmup,5input6conservationcontrols,13retirement. No WebGL prototype patch, additional poll, GPUquery, CPU/browser/heap profiler, production edit or validation relaxation. State/check entries used by other certificate operations remain explicit. Refine only state-query labels into each API and exact TRANSFORM_FEEDBACK_ACTIVE reads.27allowedscopes; no new calls, state, scheduling or production edits. Preserve the initial grouped104.644ms diagnosticFAIL."
+}

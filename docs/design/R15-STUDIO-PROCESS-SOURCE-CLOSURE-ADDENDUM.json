@@ -1,0 +1,19 @@
+{
+  "identity": "r15-process-source-closure/1",
+  "status": "FROZEN_BEFORE_CORRECTION",
+  "source": "scripts/engine/check-r15-studio-process-counter-window.ts",
+  "baseline": "artifacts/engine-functional/r15-process-source-closure-before/v1/check-r15-studio-process-counter-window.ts",
+  "baselineSha256": "feea87d9baf80bdca8d2078990dcbcc9470a34106c74c3eed52b3f8a4f8b2b56",
+  "failure": {
+    "outer": "artifacts/engine-functional/R15/studio-process-counter-window/run-mIv4vt/result.json",
+    "nested": "D:\\game-creator\\artifacts\\engine-functional\\R15\\controller-process-only-studio-window\\run-n3SpbD\\result.json",
+    "omittedSource": "studio/workspace/native-runtime-publication.ts",
+    "nestedHash": "143dfa7e8ce6ad47f57dbf35529e3dabfa81752cda9e512bc42e15de713f3514",
+    "currentHash": "98178dc599617b66049aa198894b8bb62ed7e3a98b03f59b65ca378115a32cd4",
+    "classification": "STALE_NESTED_SOURCE_NOT_CURRENT_QUALIFICATION",
+    "incorrectReuse": "artifacts/engine-functional/r15-parent-revalidation/run-CJ2jAS/result.json"
+  },
+  "correction": "Precompute and bind the same full UI/registry/Worker/compiler source dependency graph as the original nested checker, its explicit non-imported contracts and executables. After execution require every nested input to be in the outer addressable input set and still match its recorded hash. Preserve all original case IDs, assertions, measurement transforms, samples and numeric budgets.",
+  "acceptance": "Actual original three-run process measurement must be rerun under this corrected closure. Confirm current publication hash in both reports. Current unrelated measurement receipts remain reusable. No favorable resampling or product behavior changes.",
+  "qualification": "NOT_RUN"
+}

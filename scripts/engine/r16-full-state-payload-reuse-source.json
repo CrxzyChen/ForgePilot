@@ -1,0 +1,25 @@
+{
+  "status": "EXPERIMENT_ONLY",
+  "edits": [
+    {
+      "before": "  let active = true, port: MessagePort | undefined, serial = 0;",
+      "after": "  let active = true, port: MessagePort | undefined, serial = 0;\n  const payloads:Record<string,unknown>={};\n  function expand(wire:any){\n    const runtime=wire.runtime;\n    for(const name of ['renderSnapshot','nativeAudioSnapshot']){\n      const update=wire.updates[name];\n      if(!update){delete payloads[name];continue;}\n      if(Object.hasOwn(update,'replace'))payloads[name]=update.replace;\n      runtime[name].payload=payloads[name];\n    }\n    // Cache values stay private; each callback receives a complete mutable copy.\n    return structuredClone(runtime);\n  }\n"
+    },
+    {
+      "before": "try { consumer!(data.value); }",
+      "after": "try { consumer!(expand(data.value)); }"
+    },
+    {
+      "before": "    active = false; consumer = undefined;",
+      "after": "    active = false; consumer = undefined; delete payloads.renderSnapshot; delete payloads.nativeAudioSnapshot;"
+    },
+    {
+      "before": "  let unsubscribe = () => {}, cancelReceiver = () => {};",
+      "after": "\n  const payloads: Record<string, unknown> = {}, proven = new WeakSet<object>();\n  function deeplyFrozen(value: any, visiting = new Set<object>()): boolean {\n    if (!value || typeof value !== 'object') return true;\n    if (proven.has(value)) return true;\n    if (visiting.has(value) || !Object.isFrozen(value)) return false;\n    const array=Array.isArray(value), prototype=Object.getPrototypeOf(value);\n    if (prototype !== (array ? Array.prototype : Object.prototype) && prototype !== null) return false;\n    visiting.add(value);\n    for(const key of Reflect.ownKeys(value)) {\n      if(typeof key!=='string')return false;\n      const descriptor=Object.getOwnPropertyDescriptor(value,key)!;\n      if(!Object.hasOwn(descriptor,'value') || (!descriptor.enumerable && !(array && key==='length')) || !deeplyFrozen(descriptor.value,visiting))return false;\n    }\n    visiting.delete(value);proven.add(value);return true;\n  }\n  const nativePost=channel.port1.postMessage.bind(channel.port1);\n  channel.port1.postMessage=(message: any)=>{\n    if(message.kind!=='state'){nativePost(message);return;}\n    const runtime={...message.value}, updates:Record<string,unknown>={};\n    for(const name of ['renderSnapshot','nativeAudioSnapshot']){\n      const snapshot=runtime[name];\n      if(!snapshot || !deeplyFrozen(snapshot.payload)){delete payloads[name];continue;}\n      updates[name]=payloads[name]===snapshot.payload?{reuse:true}:{replace:snapshot.payload};\n      payloads[name]=snapshot.payload;runtime[name]={...snapshot,payload:undefined};\n    }\n    nativePost({...message,value:{runtime,updates}});\n  };\n  let unsubscribe = () => {}, cancelReceiver = () => {};"
+    },
+    {
+      "before": "    unsubscribe(); cancelReceiver();",
+      "after": "    unsubscribe(); cancelReceiver(); delete payloads.renderSnapshot; delete payloads.nativeAudioSnapshot;"
+    }
+  ]
+}

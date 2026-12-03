@@ -1,15 +1,40 @@
 [package]
 name = "ai-game-player"
+default-run = "ai-game-player"
 description = "Generic native player for exported AI Game Studio projects"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
 
+[lib]
+path = "src/lib.rs"
+test = false
+doctest = false
+
 [dependencies]
-ai-game-script-host = { path = "../script-host" }
+ai-game-application = { path = "../engine-application" }
+ai-game-presentation = { path = "../engine-presentation" }
+ai-game-storage = { path = "../servers/storage" }
+ai-game-audio = { path = "../servers/audio" }
+ai-game-media = { path = "../servers/media" }
+ai-game-text = { path = "../servers/text" }
+ai-game-rendering = { path = "../servers/rendering" }
+ai-game-resources = { path = "../servers/resources" }
+ai-game-platform-api = { path = "../platform/api" }
+ai-game-platform-drivers = { path = "../platform/drivers" }
+ai-game-platform-wait = { path = "../platform/drivers/wait" }
+ai-game-interaction = { path = "../engine-interaction" }
+ai-game-core = { path = "../engine-core" }
+ai-game-animation = { path = "../servers/animation" }
+ai-game-ui = { path = "../ui" }
+ai-game-runtime = { path = "../engine-runtime" }
 bytemuck = { version = "1.24.0", features = ["derive"] }
-glam = { version = "=0.33.6", features = ["bytemuck"] }
+glam = { version = "=0.33.11", features = ["bytemuck"] }
+gltf = { version = "=1.4.1", default-features = false, features = [
+  "utils",
+  "names",
+] }
 image = { version = "=0.25.8", default-features = false, features = [
   "jpeg",
   "png",
@@ -17,23 +42,31 @@ image = { version = "=0.25.8", default-features = false, features = [
 ] }
 pollster = "0.4.0"
 resvg = { version = "=0.45.1", default-features = false }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "=0.10.9"
+wgpu = "30.0.1"
+winit = "0.30.13"
+
+[dev-dependencies]
+ai-game-application = { path = "../engine-application", features = ["inspection"] }
+ai-game-presentation = { path = "../engine-presentation", features = ["inspection"] }
+ai-game-storage = { path = "../servers/storage", features = ["inspection"] }
 rodio = { version = "=0.21.1", default-features = false, features = [
   "playback",
   "mp3",
   "wav",
   "vorbis",
 ] }
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
-symphonia = { version = "=0.5.5", default-features = false, features = [
-  "mp3",
-  "pcm",
-  "wav",
-  "ogg",
-  "vorbis",
-] }
-wgpu = "30.0.1"
-winit = "0.30.13"
+
+ai-game-audio = { path = "../servers/audio", features = ["inspection"] }
+ai-game-rendering = { path = "../servers/rendering", features = ["inspection"] }
+ai-game-resources = { path = "../servers/resources", features = ["inspection"] }
+ai-game-physics = { path = "../servers/physics" }
+base64 = "0.22.1"
 
 [lints]
 workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+winit = { version = "0.30.13", features = ["android-native-activity"] }

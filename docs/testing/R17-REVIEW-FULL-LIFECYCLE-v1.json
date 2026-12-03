@@ -1,0 +1,21 @@
+{
+  "identity": "r17-review-full-lifecycle/1",
+  "status": "FROZEN_BEFORE_PRIVATE_BUILD_AND_PILOT",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "presets": ["3d"],
+  "modes": ["full-with-private-phases-and-worker-cost"],
+  "warmCycles": 8,
+  "measuredCycles": 100,
+  "pilot": {"cycles": [0, 1, 2], "forwardPerSession": 24},
+  "contentSize": [1440, 920],
+  "limits": {"singleReplyBytes": 134217728, "compressedRepliesBytes": 8589934592, "actionSeconds": 90, "cellSeconds": 5400, "metadataJournalBytes": 268435456, "phaseJournalBytes": 67108864},
+  "baseline": "artifacts/engine-functional/r17-current-capture-qualification/tail-analysis-o56hyv2f/record.json",
+  "commonDiagnostic": "artifacts/engine-functional/r17-review-tail-phases/registration-biygs0v2/record.json",
+  "schedule": "One fresh full-capture 3d pilot, three cycles/all eight original slots, 24 forward/undo pairs. After independent verification, one fresh 3d long session with 8 warm and 100 measured cycles and original three-cycle batching. No complete18-cell retry, subset selection or history pruning. All earlier failures and samples remain intact.",
+  "composition": "Keep the existing full IPC capture adapter body, real renderer, public protocols, native binaries and ordinary review/approval semantics. In a separate source-bound diagnostic main bundle only, project exact single-match timing wrappers around source fingerprint/copy/candidate snapshot/selected reads/preview removal, plus the existing file-review Worker factory. The trusted worker option selects the already implemented preview-worker-cost/1 contract. Save original/projected source bytes and literal edit map. Do not write production source, remove security checks, cache reviewed content, move work or change budgets.",
+  "observation": "Compose the previous caller and public-method phase observers with a bounded private detail observer (128 records,64KiB per request). Record worker requestId, result/close settlement and validated independent worker-clock module/handler intervals. Record parent-side scratch cleanup separately. Preserve receiver/arguments/business result/error identity; unselected paths return the original task/promise and never select worker cost. Late or missing records remain incomplete. Main-process intervals are inclusive and nested, never additive; worker times have a separate origin. Full payload persistence retains original capacity and SHA256/gzip checks.",
+  "pilotAdmission": "Require 24 proposals/applies/undos,168 real UI actions,72 exact review call joins,24 complete detail Worker records and24 matching scratch cleanup spans,24 approval source-copy/candidate/selected-read/cleanup sets,full response payload hash/content verification,exact two initial lists,current selected-refresh behavior,all original source/approval/transaction/geometry assertions,zero dropped/pending records and normal close. Record observer default/selected/error/overflow controls first. Stop on failure; retain failed attempts.",
+  "limitsOfInference": ["One instrumented full session is not full performance qualification and does not clear the original18 violations.", "Observation itself can affect timing. No CPU, disk, antivirus or scheduler attribution without evidence.", "Do not reuse common-mode success as full-mode proof or infer solver/external I/O rollback from source restoration.", "GPU capture and second audio device remain owner-deferred; no install, publication, user-client replacement or subagents."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

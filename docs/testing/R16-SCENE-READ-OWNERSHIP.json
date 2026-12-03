@@ -1,0 +1,11 @@
+{
+  "identity": "r16-scene-read-ownership/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "parent": "docs/architecture/0027-framework-owned-runtime-performance.md",
+  "evidence": "Current-source allocation profile run-v3bD5C attributes repeated main-process allocations to SceneAuthoringService.readScene: fresh file text is JSON-parsed and then structuredClone duplicates the complete parsed scene. The profiler estimated11.83MB at one readScene clone callsite. This is cumulative sampling, not retained memory or RSS causation.",
+  "hypothesis": "JSON.parse already creates an independently owned JSON tree for each read. Returning that freshly parsed tree after unchanged validation can remove the redundant second full copy without caching or sharing caller-visible mutable state.",
+  "baseline": "100 reads of the neutral current Project10 mixed UI/audio scene, instrumenting structuredClone only during each synchronous read. Preserve full value parity and100 distinct top-level/nested trees. Require zero full-scene clone calls; expected original failure records100. Freeze original service/test sources before editing.",
+  "semantics": "Keep fresh disk reads, path checks, JSON/schema validation and error behavior. Mutating returned nested data must not affect another read or file bytes. Same-size content replacement with restored mtime must be observed immediately. Preserve JSON special-key ownership. Scene mutation proposals must leave live files unchanged until ordinary approval/apply; retain existing public authoring/approval/audit tests.",
+  "scope": "Only remove readScene's second copy; do not cache parsed files, use mtime identity, change other structuredClone sites, alter validation or modify SDK/public protocols. Run targeted types/lint, scene-proposal identity and current public authoring checks, then applicable Studio diagnostic.",
+  "limits": "Reduced copy count is not a memory acceptance pass. Preserve current32.98828125MiB six-cycle failure and141.28515625MiB/137.765625MiB long failures. No forcedGC, increased budgets, installation or publication."
+}

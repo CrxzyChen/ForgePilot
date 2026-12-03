@@ -1,0 +1,74 @@
+{
+  "identity": "n08-host-permit-trace/1",
+  "createdAt": "2026-10-20T02:42:08.047633+00:00",
+  "productionChanged": false,
+  "qualification": "NOT_RUN",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\build-host-permit-probe.py",
+      "sha256": "e5c63a66ee9103f6b2bff11d32466a19d91b6d85cc46ecfbde40f54d46ffc5de"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\host-permit-trace-transform.mjs",
+      "sha256": "bd4e38d62ee257384875448557a82d3cd0d0c46631723124c888ee7962b8ab83"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-host-permit-trace.mjs",
+      "sha256": "ecf77799ea9e044e7a45a962dba8a2f3cc86abea0946466396754a43181b48c5"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-host-permit-trace.mjs",
+      "sha256": "2e0d4f5e4d0239f7d9019d112e21307bb357e52e667429bdf5d1245ecbecb6f6"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\analyze-host-permit-trace.py",
+      "sha256": "a4b99fb1513b3624d2acb5e53a1a6c0c636ef1f95ca56f92b744d81cc3841058"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-host-permit-protocol.mjs",
+      "sha256": "672c026b113f6f48b6223c89af024aa37033ae4ba649efc0bb43eeea9d4934c4"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-host-permit-lifecycle.mjs",
+      "sha256": "3af61e2b51cb2b627a9c835bafee63ef5630452c32a18370b8e428b5e6d6190e"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\runtime-host\\native-host-scheduler.ts",
+      "sha256": "bfac719fd33c065ab47ad25a9a7148430396cb35d07f317449e7261131ad476d"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts",
+      "sha256": "cfc12c8f1b9d6d612b07f8d6fe6f24ba4acaf30ca925b9436c8afff41c6550e0"
+    },
+    {
+      "path": "D:\\game-creator\\crates\\engine-runtime\\src\\host_schedule.rs",
+      "sha256": "3a23ebbb354f4fc88107ff142932e7a3ff999f8e38f1bc962888b9654e004a81"
+    },
+    {
+      "path": "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\native-runtime\\host_schedule_port.rs",
+      "sha256": "d3f1fad1e6e90b1c8d69c25c1f58fdd14fee05eb63995b1d0b84a9a3ad8745a3"
+    },
+    {
+      "path": "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\native-runtime\\host_schedule_port\\wait.rs",
+      "sha256": "1bd71cd009cce87c762b4b225c0f617e9d868a6109828b9434bea019b89aacd6"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\host-permit-probe-502d559m\\result.json",
+      "sha256": "e97a5ff8084f1b7209b82c8fc5ff5fdda6d40d3b0c878ad84b67d46308ba9203"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\host-permit-protocol-HyQdeu\\result.json",
+      "sha256": "20742c42f692214ec42843c531b9472c59cb6ab1dcce3fde39ff5558f8c75d49"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\host-permit-lifecycle-G96Tgz\\result.json",
+      "sha256": "a3c77a8e6599281e4a1779c2d1dd5dcb5dc38ac1c09f427f9cc090d7a7112b4a"
+    }
+  ],
+  "contract": "Isolated existing Rust core+Windows wait+native port; read-only due getter and opt-in timestamp envelope only. Original game runtime and all UI/rendering paths unchanged. Retain original framing, core tests8, protocol checks7, lifecycle checks6 including retired overlap distinct from single-session concurrency.",
+  "capture": "Exactly original full120 inputs and decodedPNG gate,100msP95,13birth-identified process retirements. Explicit separate diagnostic scheduler exe/hash/args, ordinary game exe/hash/args preserved; no reduced workload/deadline/capture budget. Main trace bound16384 rows,overflow0.",
+  "analysis": "Exact input/audit/sequence/Tick\u2192runtime dispatch\u2192scheduler owner/pid/epoch/permit. Native origin aligned only via intersection of every observed command-send/nativeACK/main-arrival bracket plus emission-before-arrival bound; reject inconsistent bounds, report interval not midpoint. Partition queue-return\u2192advance into eligibility wait, eligible\u2192native decision, decision\u2192emit,emit\u2192main callback,callback\u2192parse,parse\u2192dispatch,dispatch\u2192advance. Native wait kind retains completion-limited vs timed sleep. No crossclock uncalibrated subtraction, no early fixedTick.",
+  "negativeControls": 11,
+  "noFlicker": "RAF-only, preserveDrawingBuffer=true,desynchronized=false,existing one-input replacement and1198objects32actors unchanged",
+  "limitations": "Diagnostic scheduler executable is source-equivalent core/port with observations; not qualification of a production binary or physical input/scanout. Pipe/OS/main scheduling residual is not pure CPU/browser work; preceding completion and normal eligibility wait must remain distinct."
+}

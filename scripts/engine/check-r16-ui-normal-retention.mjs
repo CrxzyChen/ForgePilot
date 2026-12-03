@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { build } from 'esbuild';
+import { hashFile, runEngineGate } from './evidence.ts';
+
+const profilePath='docs/testing/R16-UI-NORMAL-RETENTION-v1.json';
+const profile=JSON.parse(readFileSync(profilePath,'utf8'));
+const original='artifacts/engine-functional/r16-ui2-electron-resources/run-IdBp6s/electron-result.json';
+const imagePath='artifacts/engine-functional/r16-ui2-electron-resources/run-IdBp6s/project/assets/neutral-ui.png';
+const fontPath='third-party/ai-game-sans-sc/AIGameSansSC.ttf';
+const old=JSON.parse(readFileSync(original,'utf8'));
+assert.equal(old.status,'PASS');
+const publication=old.sent[0];
+assert.equal(publication.updates.length,24);
+const image={id:'image:neutral',sha256:hashFile(imagePath),width:16,height:16,encodedBytes:readFileSync(imagePath).length,decodedBytes:1024};
+const fixture={publication,image};
+mkdirSync('artifacts/engine-functional/r16-ui-normal-retention',{recursive:true});
+const out=mkdtempSync(resolve('artifacts/engine-functional/r16-ui-normal-retention/run-'));
+const electron=createRequire(import.meta.url)('electron');
+const inputs=new Set([profilePath,original,imagePath,fontPath,electron,'package-lock.json','scripts/engine/check-r16-ui-normal-retention.mjs','scripts/engine/evidence.ts']);
+const artifacts=[];
+const result=await build({entryPoints:['scripts/engine/r16-ui-normal-retention-probe.mjs'],outfile:join(out,'renderer.js'),bundle:true,metafile:true,platform:'browser',logLevel:'silent'});
+for(const p of Object.keys(result.metafile.inputs))inputs.add(p);
+for(const name of ['renderer.js','renderer.css'])artifacts.push(join(out,name));
+copyFileSync(fontPath,join(out,'font.ttf'));copyFileSync(imagePath,join(out,'image.png'));
+writeFileSync(join(out,'fixture.json'),JSON.stringify(fixture));
+writeFileSync(join(out,'index.html'),'<!doctype html><html><head><link rel="stylesheet" href="renderer.css"></head><body><div id="view" style="position:relative;width:1280px;height:720px"></div><script src="renderer.js"></script></body></html>');
+const main=join(out,'main.mjs');
+writeFileSync(main,`
+import {app,BrowserWindow} from 'electron';
+import {readFileSync,writeFileSync} from 'node:fs';
+const out=${JSON.stringify(out)},kind=process.argv[2],cycles=[];
+app.setPath('userData',out+'/user-'+kind);app.on('window-all-closed',()=>{});
+app.commandLine.appendSwitch('disable-gpu-process-for-dx12-info-collection');
+app.whenReady().then(async()=>{let win,result;
+try{win=new BrowserWindow({show:false,width:1280,height:720,webPreferences:{contextIsolation:true,nodeIntegration:false,backgroundThrottling:false}});
+await win.loadFile(out+'/index.html');win.showInactive();
+const fixture=JSON.parse(readFileSync(out+'/fixture.json','utf8'));
+await win.webContents.executeJavaScript('window.retentionInit('+JSON.stringify(fixture)+')');
+win.webContents.debugger.attach('1.3');
+for(let cycle=0;cycle<39;cycle++){
+ win.webContents.setZoomFactor([1,1.5,2][cycle%3]);
+ const row=await win.webContents.executeJavaScript('window.retentionCycle('+cycle+')');
+ row.weak=await win.webContents.executeJavaScript('window.retentionSnapshot()');
+ row.heap=await win.webContents.debugger.sendCommand('Runtime.getHeapUsage');
+ row.dom=await win.webContents.debugger.sendCommand('Memory.getDOMCounters');
+ row.processes=app.getAppMetrics();cycles.push(row);
+ writeFileSync(out+'/'+kind+'-cycles.json',JSON.stringify(cycles,null,2));
+ if(cycle===0||cycle===38)writeFileSync(out+'/'+kind+'-closed-'+cycle+'.png',(await win.webContents.capturePage()).toPNG());
+}
+result={kind,status:'PASS',versions:process.versions,cycles:39,publications:468,weak:cycles.at(-1).weak,scope:'Controlled actual renderer owners; no Workbench/native-host retirement or memory qualification'};
+}catch(error){result={kind,status:'FAIL',cycles:cycles.length,error:String(error.stack??error)};}
+finally{win?.destroy();writeFileSync(out+'/'+kind+'.json',JSON.stringify(result,null,2));app.exit(result.status==='PASS'?0:1);}});
+`);
+for(const name of ['font.ttf','image.png','fixture.json','index.html','main.mjs'])artifacts.push(join(out,name));
+writeFileSync(join(out,'metafile.json'),JSON.stringify(result.metafile,null,2));artifacts.push(join(out,'metafile.json'));
+await runEngineGate('R16','r16-game-ui-audio/1','ui-normal-retention','BASELINE',['parent-1','parent-2','parent-3'].map(kind=>({id:kind,async run(){
+  const env={...process.env};delete env.ELECTRON_RUN_AS_NODE;delete env.NODE_OPTIONS;delete env.NODE_PATH;
+  const child=spawn(electron,[main,kind],{env,windowsHide:true,stdio:['ignore','pipe','pipe']});
+  let stdout='',stderr='',timedOut=false;
+  child.stdout.on('data',b=>{stdout+=b;});child.stderr.on('data',b=>{stderr+=b;});
+  const timer=setTimeout(()=>{timedOut=true;child.kill();},180000);
+  const exit=await new Promise((yes,no)=>{child.once('close',yes);child.once('error',no);}).finally(()=>clearTimeout(timer));
+  const log=join(out,kind+'-process.json');writeFileSync(log,JSON.stringify({kind,exit,timedOut,stdout,stderr},null,2));artifacts.push(log);
+  const path=join(out,kind+'.json');const row=JSON.parse(readFileSync(path,'utf8'));artifacts.push(path);
+  assert(!timedOut,'Electron cleanup deadline exceeded');
+  assert.equal(exit,0,JSON.stringify(row));assert.equal(row.status,'PASS',JSON.stringify(row));
+  assert.equal(row.cycles,39);assert.equal(row.publications,468);const cyclesPath=join(out,kind+'-cycles.json');artifacts.push(cyclesPath,join(out,kind+'-closed-0.png'),join(out,kind+'-closed-38.png'));const cycles=JSON.parse(readFileSync(cyclesPath,'utf8'));assert.equal(cycles.length,39);for(const [i,c] of cycles.entries()){assert.equal(c.cycle,i);assert.equal(c.status,'PASS');assert.equal(c.dpi,[1,1.5,2][i%3]);assert.equal(c.closeCalls,1);for(const group of Object.values(c.weak)){assert.equal(group.created,group.alive+group.collected);assert.equal(group.closedStorageBytes,0);}assert.equal(c.weak.sentinel.alive,1);}return {receipt:path,cycles:39,publications:468,scope:row.scope};
+}})),[...inputs],()=>artifacts);
+console.log(JSON.stringify({raw:out}));

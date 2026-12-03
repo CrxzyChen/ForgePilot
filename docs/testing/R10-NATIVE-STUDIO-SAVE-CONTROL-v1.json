@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Default StudioCommandRegistry runtime commands select automatic dispatch only when the opened runtime declares persistence",
+    "Storage root and game ID come from Studio composition, never runtime.input or guest code",
+    "Successful load advances generation and session identity, preserves pause, cancels future and in-flight-era queued inputs with trace evidence",
+    "Mapped scalar physical actions resample current accepted input state, including release during load; automation/replay future events are not carried into the restored world",
+    "Old session/generation advancement rejects and next valid step uses synchronized physical state",
+    "Existing non-persistence control, timer, cancellation and MCP routes retain their behavior"
+  ],
+  "limitations": "Actual Studio registry, Worker and native process; synthetic runtime.input calls labelled by source, no Electron or real OS keyboard input, no performance or full P60-03 qualification"
+}

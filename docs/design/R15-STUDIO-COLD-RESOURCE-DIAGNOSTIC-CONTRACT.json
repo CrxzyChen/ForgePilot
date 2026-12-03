@@ -1,0 +1,9 @@
+{
+  "identity": "r15-studio-cold-resource-diagnostic/1",
+  "parent": "r15-studio-live-cost-diagnostic/1",
+  "frozen": true,
+  "remainingDecisions": [],
+  "baseline": "Default post-delta FC74Ma has three cold actual pixels at6197/5869/6014ms and still six numeric failures. frzah4 measured host open483.7ms and worker native open177.1ms but did not measure the four normal animation resource ports or their queue/worker intervals. Source inspection finds each resource uses an ordinary isolated one-shot preview process and compiler admission; those facts do not establish a cost percentage.",
+  "construction": "Extend only opt-in passive main diagnostic wrappers to ModelImportPreviewRequests.animationResource and StudioCommandRegistry.readAnimationResourcePreview, retaining original receiver/arguments/return/error and scheduler/resource worker controls. Record startedAtMs/endedAtMs in each clock domain and four startup rows for each port. Main queued-resource intervals and nested owner worker intervals are async elapsed, not CPU and not additive. No alternative admission/cache or product optimization in this diagnostic.",
+  "acceptance": "Preserve all existing600hot-stage assertions, actual source720/full workload/120realinput pixels and release0; add four completed resource intervals per named stage and preserve raw timelines/failures. A later resource implementation requires separate frozen scope and failure baseline. Default numeric qualification remains NOT_RUN for this instrumented mode."
+}

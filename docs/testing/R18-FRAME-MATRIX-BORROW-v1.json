@@ -1,0 +1,17 @@
+{
+  "identity": "r18-frame-matrix-borrow/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "basis": "artifacts/engine-functional/r18-current-host-path/prepared-ud6ilR/renderer-review.json",
+  "finding": "Current ordinary renderer nested model_matrix interval averages2.004ms with thousands of repeated cached matrix reads per completed presentation. Existing numeric cache still compares/copies all lanes per read.",
+  "scope": "Reuse one copied matrix inside a single renderer presentation, only for private MessagePort-owned deeply immutable drawable objects. Use the existing frame cache4096entry/4MiB bound. No cross-frame or cross-device borrow.",
+  "requirements": [
+    "Generic frame get/getInto and unproven mutable/frozen/accessor inputs retain original value checking and detached output contracts.",
+    "Only internal synchronous renderer consumers may borrow read-only matrices; no returned protocol or external callback receives borrowed storage. Preparation callback identity must match; changed values/objects/new frames/failed preparation cannot hit old data.",
+    "Every first private read still calls the existing numeric admission/cache and copies its scratch output once. Later consumers may read the stable frame copy without additional lane comparison/output copying.",
+    "Use existing frame-cache capacity/accounting; clear by frame/generator lifetime. Explicit oversize bypass remains correct; no global or unbounded graph retention.",
+    "Preserve original full-pose/main-shadow/culling/hit-region pixels and transaction cancellation; run original generic frame/numeric regressions and actual Electron before/after pixels/lifetime.",
+    "Measure work counts before editing, then whole local cost and ordinary window. Phase timers and draw callbacks remain diagnostics, not full-frame or GPU qualification."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

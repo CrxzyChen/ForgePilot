@@ -1,0 +1,20 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-overlay-records/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Every intermediate tick and value remains validated",
+    "Private overlay records may be reused within a batch; committed records must never be mutated before publication",
+    "Eight writes to each of 256 existing components stage 256 records instead of 2048",
+    "Component membership counters change only on actual insertions/deletions",
+    "Late invalid rows preserve world state and work counters",
+    "Full receipt, transfer, delete/recreate and observation isolation semantics remain unchanged"
+  ],
+  "commands": [
+    "node scripts/check-r10-native-overlay-records.ts",
+    "node scripts/check-r10-native-advance-ownership.ts",
+    "node scripts/check-r10-native-component-records.ts"
+  ],
+  "report": "artifacts/r10-native-overlay-records-v1/run-*/result.json"
+}

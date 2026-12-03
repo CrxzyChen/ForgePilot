@@ -1,0 +1,23 @@
+{
+  "identity": "n08-current-input-three-runs/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "source": {
+    "path": "studio\\electron\\renderer\\skin-output-certificate.ts",
+    "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+  },
+  "builder": {
+    "path": "scripts\\engine-product\\prepare-studio-window-clock.mjs",
+    "sha256": "01b32fcdcbc9b024557586bc7fad73b6a84ad04598e12801c30e2b4ae018e9e6"
+  },
+  "change": "Admit current verified n08-commit-endpoint-player-build/1 receipt in ordinary Studio builder; retain all status, run, source and binary hash checks. Player is not an input measurement target.",
+  "runs": 3,
+  "inputsPerRun": 120,
+  "warmup": 600,
+  "upperBoundP95BudgetMs": 100,
+  "preset": "mixed",
+  "dpi": 1,
+  "diagnostics": "OFF",
+  "measurement": "Existing capturePage composed pixel upper bound, not physical display latency. Preserve all input order, exact pixel, ledger, audio and13process retirement checks plus5negative controls. Do not aggregate percentiles to hide individual failures.",
+  "isolation": "Sequential runs only; no concurrent build or analysis during capture.",
+  "qualification": "NOT_RUN"
+}

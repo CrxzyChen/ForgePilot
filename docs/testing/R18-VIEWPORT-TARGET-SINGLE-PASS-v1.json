@@ -1,0 +1,22 @@
+{
+  "identity": "r18-viewport-target-single-pass/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "authority": "docs/architecture/0027-framework-owned-runtime-performance.md",
+  "source": "D:\\game-creator\\studio\\electron\\renderer\\viewport-resource-targets.ts",
+  "before": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-viewport-target-single-pass\\prepared-q5g2rafh\\viewport-resource-targets.ts",
+    "sha256": "10f8bb9dc34b19100d56e08bdb4a95ca280fe5e690ddf161708033d4d0b47a81"
+  },
+  "work": "For a deeply immutable replacement drawable array, select OBJ/animation/model targets in one drawable traversal without filter/map intermediate arrays. Same-array warm cache remains zero work. Mutable, accessor or hidden-reference input retains the old computation path.",
+  "semantics": "Exact serialized string equality with the saved original implementation, including property/order, insertion-order Map overwrite, model sorting, full animation binding/controller/constraints/morph/LOD fields, case-insensitive extensions, hidden objects and derived/source hash precedence. Preserve resource/project/session/generation invalidation and serialization rejection.",
+  "ownership": "No new resident cache or resource ownership; existing single-entry viewport cache and hidden-view retirement unchanged.",
+  "verification": [
+    "Freeze real before implementation and expected work failure",
+    "Independent old-code oracle for full-scale frozen and mutable fixtures",
+    "Original four selector cases and existing actual Electron component lifecycle gate",
+    "Targeted TypeScript/lint and actual TS/Cargo dependency guard"
+  ],
+  "limits": "Work/allocation-path repair, not memory-growth, frame-time or overall performance qualification. No forcedGC, workload reduction, SDK change, publication or active-client replacement.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

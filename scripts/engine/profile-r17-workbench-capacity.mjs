@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { cpSync,mkdirSync,mkdtempSync,readdirSync,readFileSync,writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join,resolve } from 'node:path';
+import { hashFile,readJson,runEngineGate } from './evidence.ts';
+import { workspaceFingerprint } from '../../studio/workspace/workspace-fingerprint.ts';
+const baselinePath=process.argv[3]??'artifacts/engine-functional/R17/P88-01-workbench-capacity/run-lNrsRJ/result.json';
+const sourcePath=process.argv[2];assert(sourcePath,'Provide exact resource build receipt from capacity baseline');
+const baseline=readJson(baselinePath),source=readJson(sourcePath);assert.equal(baseline.status,'PASS');assert.equal(source.status,'PASS');
+assert.equal(hashFile(sourcePath),baseline.hashes[sourcePath]);
+for(const [p,h] of Object.entries({...source.hashes,...source.artifactHashes}))assert.equal(hashFile(p),h,p);
+const originalProbe=resolve('scripts/engine/r17-workbench-capacity-probe.mjs');assert.equal(hashFile(originalProbe),baseline.hashes[originalProbe]);
+const fixture=readJson(Object.keys(source.artifactHashes).find(p=>p.endsWith('config.json')));
+const profilePath='docs/testing/R17-WORKBENCH-CAPACITY-PROFILE-v2.json',profile=readJson(profilePath);
+const diagnosticPath='docs/testing/R17-WORKBENCH-CAPACITY-CPU-DIAGNOSTIC-v1.json';
+const parent=resolve('artifacts/engine-functional/r17-workbench-capacity-cpu');mkdirSync(parent,{recursive:true});
+const out=mkdtempSync(join(parent,'run-')),root=join(out,'project');cpSync(fixture.root,root,{recursive:true});
+const config=join(out,'config.json');writeFileSync(config,JSON.stringify({...fixture,out,root,profile},null,2));
+let code=readFileSync(originalProbe,'utf8');
+code="import { Session } from 'node:inspector';\nconst inspector=new Session();inspector.connect();\nconst post=(method,params={})=>new Promise((resolve,reject)=>inspector.post(method,params,(error,result)=>error?reject(error):resolve(result)));\n"+code;
+assert.equal(code.split("sampling=setInterval").length,2);
+code=code.replace("sampling=setInterval", "await post('Profiler.enable');await post('Profiler.setSamplingInterval',{interval:1000});await post('Profiler.start');\n sampling=setInterval");
+assert.equal(code.split("clearInterval(sampling);sample('final');loop.disable();").length,2);
+code=code.replace("clearInterval(sampling);sample('final');loop.disable();", "clearInterval(sampling);sample('final');loop.disable();const captured=await post('Profiler.stop');inspector.disconnect();writeFileSync(out+'/main.cpuprofile',JSON.stringify(captured.profile));");
+const probe=join(out,'probe.mjs');writeFileSync(probe,code);
+const fingerprint=workspaceFingerprint(root),electron=createRequire(import.meta.url)('electron'),artifacts=[config,probe];
+await runEngineGate('R17','r17-studio-ai-delivery/1','P88-01-workbench-capacity-cpu','ACTUAL_MAIN_CPU_DIAGNOSTIC',[
+ {id:'three-unchanged-capacity-journeys-with-main-cpu-profile',async run(){
+  const env={...process.env};delete env.ELECTRON_RUN_AS_NODE;for(const k of Object.keys(env))if(k.startsWith('AIGAME_STUDIO_')&&k.includes('GATE'))delete env[k];
+  const child=spawn(electron,[probe,config],{env,windowsHide:true,stdio:['ignore','pipe','pipe']});let stdout='',stderr='',watchdogExpired=false;
+  child.stdout.on('data',b=>stdout+=b);child.stderr.on('data',b=>stderr+=b);
+  const timer=setTimeout(()=>{watchdogExpired=true;child.kill();},profile.limits.outerWatchdogMs);
+  const exitCode=await new Promise((r,j)=>{child.once('close',r);child.once('error',j);}).finally(()=>clearTimeout(timer));
+  writeFileSync(join(out,'process.json'),JSON.stringify({exitCode,watchdogExpired,stdout,stderr},null,2));
+  artifacts.push(...readdirSync(out).filter(p=>/\.(json|png|txt|cpuprofile)$/u.test(p)&&p!=='config.json').map(p=>join(out,p)));
+  const ui=readJson(join(out,'ui-result.json'));assert.equal(watchdogExpired,false);assert.deepEqual(ui.errors,[]);assert.deepEqual(ui.cases.map(c=>c.id),profile.scenarios.map(s=>s.id));assert(ui.cases.every(c=>c.status==='PASS'),JSON.stringify(ui.cases));assert.equal(exitCode,0);assert.equal(workspaceFingerprint(root),fingerprint);
+  const cpu=readJson(join(out,'main.cpuprofile'));assert(cpu.nodes.length>0&&cpu.samples.length>0);assert.equal(cpu.samples.length,cpu.timeDeltas.length);
+  return {...ui,sourceRestored:true,cpuProfile:join(out,'main.cpuprofile'),samples:cpu.samples.length,qualification:'DIAGNOSTIC_ONLY'};
+ }},
+],[process.argv[1],originalProbe,probe,baselinePath,profilePath,diagnosticPath,sourcePath,config,electron,process.execPath,...Object.keys(source.hashes),...Object.keys(source.artifactHashes).filter(p=>p.startsWith(fixture.appRoot))],()=>artifacts);

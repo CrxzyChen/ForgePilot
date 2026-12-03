@@ -4,19 +4,21 @@ import {
   copyFileSync,
   cpSync,
   mkdirSync,
-  mkdtempSync,
+  linkSync,
+  existsSync,
   readFileSync,
   readdirSync,
-  renameSync,
   rmSync,
   statSync,
   writeFileSync,
 } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { createScratch, removeScratch } from '../studio/workspace/workspace-storage.mjs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 
 import { resolveBuildEnvironment } from './msvc-environment.mjs';
 import { copyStudioLicenses } from './studio-license-files.mjs';
+import { includeInstalledAndroidPlatform } from './install-android-player-platform.mjs';
+import { prepareStudioBootstrap, STUDIO_STARTUP_FILES } from './studio-startup-layout.mjs';
 import {
   assertReleaseSourceUnchanged,
   captureReleaseSource,
@@ -44,8 +46,9 @@ const archivePath = join(artifactRoot, `${releaseName}.zip`);
 const archiveChecksumPath = `${archivePath}.sha256`;
 const resourcesRoot = join(bundleRoot, 'resources');
 const appRoot = join(resourcesRoot, 'app');
-const executable = join(bundleRoot, 'AI Game Studio.exe');
-const temporary = mkdtempSync(join(tmpdir(), 'aigame-studio-package-'));
+const executable = join(bundleRoot, STUDIO_STARTUP_FILES.launcher);
+const runtimeExecutable = join(bundleRoot, STUDIO_STARTUP_FILES.runtime);
+const temporary = createScratch('studio-package');
 
 for (const target of [artifactRoot, bundleRoot]) {
   const fromWorkspace = relative(root, resolve(target));
@@ -75,7 +78,7 @@ function run(command, args, options = {}) {
   if (result.error) throw result.error;
   if (result.status !== 0) {
     throw new Error(
-      `${command} ${args.join(' ')} failed (${result.status})\n${result.stderr ?? ''}`,
+      `${command} ${args.join(' ')} failed (${result.status})\nstdout:\n${result.stdout ?? ''}\nstderr:\n${result.stderr ?? ''}`,
     );
   }
   return result;
@@ -117,13 +120,14 @@ function assertTargetNotRunning() {
       '-NoProfile',
       '-NonInteractive',
       '-Command',
-      "$ErrorActionPreference = 'Stop'; $target = $env:AIGAME_PACKAGE_TARGET; $running = @(Get-Process | Where-Object { $_.Path -eq $target }); if ($running.Count -gt 0) { exit 9 }",
+      "$ErrorActionPreference = 'Stop'; $targets = @($env:AIGAME_PACKAGE_TARGET, $env:AIGAME_PACKAGE_RUNTIME); $running = @(Get-Process | Where-Object { $targets -contains $_.Path }); if ($running.Count -gt 0) { exit 9 }",
     ],
     {
       env: {
         SystemRoot: windowsRoot,
         WINDIR: windowsRoot,
         AIGAME_PACKAGE_TARGET: executable,
+        AIGAME_PACKAGE_RUNTIME: runtimeExecutable,
       },
       windowsHide: true,
       encoding: 'utf8',
@@ -155,7 +159,15 @@ try {
     '-p',
     'ai-game-engine-mcp',
     '-p',
-    'ai-game-script-host',
+    'ai-game-runtime',
+    '-p',
+    'studio-compute-guard',
+    '-p',
+    'studio-host-clock',
+    '-p',
+    'studio-launcher',
+    '-p',
+    'ai-game-ui',
   ]);
 
   mkdirSync(artifactRoot, { recursive: true });
@@ -165,7 +177,19 @@ try {
     recursive: true,
   });
   rmSync(join(resourcesRoot, 'default_app.asar'), { force: true });
-  renameSync(join(bundleRoot, 'electron.exe'), executable);
+  prepareStudioBootstrap(bundleRoot, join(root, 'target', 'release', 'studio-launcher.exe'));
+  for (const targetExecutable of [executable, runtimeExecutable]) {
+    run('powershell.exe', [
+      '-NoProfile',
+      '-NonInteractive',
+      '-File',
+      join(root, 'scripts', 'set-studio-icon.ps1'),
+      '-Executable',
+      targetExecutable,
+      '-Icon',
+      join(root, 'assets', 'brand', 'forgepilot.ico'),
+    ]);
+  }
 
   mkdirSync(appRoot, { recursive: true });
   writeFileSync(
@@ -184,8 +208,21 @@ try {
       2,
     )}\n`,
   );
-  copy(join(root, 'dist', 'electron'), join(appRoot, 'dist', 'electron'));
+  const electronOutput=join(root,'dist','electron');
+  cpSync(electronOutput,join(appRoot,'dist','electron'),{
+    recursive:true,filter:path=>path!==join(electronOutput,'platforms','android-arm64'),
+  });
+  includeInstalledAndroidPlatform(electronOutput,appRoot);
   copy(join(root, 'templates'), join(appRoot, 'templates'));
+  copy(join(root, 'sdk'), join(appRoot, 'sdk'));
+  copy(
+    join(root, 'third-party/noto-sans-sc/NotoSansSC.ttf'),
+    join(appRoot, 'third-party/noto-sans-sc/NotoSansSC.ttf'),
+  );
+  copy(
+    join(root, 'third-party/ai-game-sans-sc/AIGameSansSC.ttf'),
+    join(appRoot, 'third-party/ai-game-sans-sc/AIGameSansSC.ttf'),
+  );
   copy(
     join(root, 'docs', `RELEASE_LIMITATIONS-${workspacePackage.version}.md`),
     join(bundleRoot, 'RELEASE-LIMITATIONS.md'),
@@ -203,8 +240,22 @@ try {
     join(appRoot, 'bin', 'ai-game-player.exe'),
   );
   copy(
-    join(root, 'target', 'release', 'project-script-host.exe'),
-    join(appRoot, 'bin', 'project-script-host.exe'),
+    join(root, 'target', 'release', 'game-runtime.exe'),
+    join(appRoot, 'bin', 'game-runtime.exe'),
+  );
+  for (const uiRuntime of ['ui-runtime.exe', 'ui-runtime-v2.exe']) {
+    copy(
+      join(root, 'target', 'release', uiRuntime),
+      join(appRoot, 'bin', uiRuntime),
+    );
+  }
+  copy(
+    join(root, 'target', 'release', 'studio-compute-guard.exe'),
+    join(appRoot, 'bin', 'studio-compute-guard.exe'),
+  );
+  copy(
+    join(root, 'target', 'release', 'studio-host-clock.exe'),
+    join(appRoot, 'bin', 'studio-host-clock.exe'),
   );
 
   const codexSource = join(root, 'node_modules', '@openai', 'codex');
@@ -264,7 +315,7 @@ try {
     target: 'x86_64-pc-windows-msvc',
     source: buildSource,
     electron: readFileSync(join(bundleRoot, 'version'), 'utf8').trim(),
-    codex: '0.152.1',
+    codex: workspacePackage.dependencies['@openai/codex'],
     requiresGlobalNode: false,
     requiresGlobalCodex: false,
     cleanGate: gateResult,
@@ -281,6 +332,16 @@ try {
     timeout: 300_000,
   });
   const archiveSha256 = sha256(archivePath);
+  const releaseStore = join(root,'artifacts','releases','studio',archiveSha256);
+  mkdirSync(releaseStore,{recursive:true});
+  const retained = join(releaseStore,basename(archivePath));
+  if (!existsSync(retained)) {
+    try { linkSync(archivePath,retained); }
+    catch (error) { if (error.code!=='EEXIST') throw error; }
+  }
+  if (sha256(retained)!==archiveSha256) throw Error('Stored release hash mismatch');
+  writeFileSync(retained+'.sha256',archiveSha256+'  '+basename(retained)+'\n');
+
   writeFileSync(
     archiveChecksumPath,
     `${archiveSha256}  ${basename(archivePath)}\n`,
@@ -291,11 +352,12 @@ try {
       bundleRoot,
       archivePath,
       archiveSha256,
+      retainedArchive: retained,
       executable: basename(executable),
       fileCount: Object.keys(fileHashes).length + 1,
       cleanGate: gateResult,
     }),
   );
 } finally {
-  rmSync(temporary, { recursive: true, force: true });
+  removeScratch(temporary, 'studio-package');
 }

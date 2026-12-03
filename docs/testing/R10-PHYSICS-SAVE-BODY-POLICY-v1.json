@@ -1,0 +1,29 @@
+{
+  "version": "r10-physics-save-body-policy/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "CCD and sleep state under the installed primitive-body contract, plus BVH live collider coverage",
+  "policy": {
+    "ccdWorkspace": "PhysicsWorld does not serialize CCDSolver; reject injected top-level workspace fields rather than inventing persisted CCD state",
+    "ccdThickness": "Exactly the thickness derived when attaching the validated primitive collider to a fresh body; no file-selected tunnelling threshold",
+    "ccdPolicy": "Current engine does not expose bullet CCD, soft prediction or fast-rotation overrides: require false, zero, false respectively; active may be true only for Dynamic bodies",
+    "sleepPolicy": "Default backend thresholds and time-until-sleep; nonnegative finite timer, boolean sleeping, dimension-correct finite unit previous pose",
+    "bodyPolicy": "Current engine bodies remain enabled with zero dominance/user data; do not admit unexposed policy overrides from files",
+    "worldFields": "Exact PhysicsWorld serialized field set; runtime pipelines and CCD target cache are derived workspaces",
+    "bvhCoverage": "Every live collider already receives an immediate set_aabb on insertion; all live collider slots must be represented by a leaf, including before the next step"
+  },
+  "checks": [
+    "Resealed CCD thickness/policy, sleep threshold/timer/pose, body policy and injected workspace fields reject",
+    "Coherently erased BVH with live colliders rejects",
+    "2D/3D fast dynamic balls cross a thin wall path under automatic CCD: checkpoints before/after impact pass; internal checkpoint restore continues exactly with uninterrupted simulation",
+    "Existing shape matrix, sleep/wake, pending deletion/reuse and churn regressions remain valid"
+  ],
+  "fastBodyFixture": {
+    "dimensions": [2, 3],
+    "gravity": "zero",
+    "wall": "Fixed box at origin, half extent 0.05 on X and 3 on other axes",
+    "body": "Dynamic ball radius 0.2 at X=-2, other coordinates zero, X velocity 400",
+    "expectation": "After first Tick, ball center X <= -0.19 (0.01 tolerance around near contact), with at least one checkpoint reporting ccd_active=true; both before and after-impact checkpoints pass preflight",
+    "continuation": "Restore the engine-issued in-memory checkpoint after first Tick; next 32 Ticks match event outputs, body states and final serialized checkpoint exactly. This is not external restore."
+  },
+  "notProven": "External bytes are still not admitted for restore; complete hint provenance and full schema/state audit precede that API; host persistence and performance qualification remain separate"
+}

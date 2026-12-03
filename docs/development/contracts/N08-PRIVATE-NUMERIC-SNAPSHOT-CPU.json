@@ -1,0 +1,12 @@
+{
+  "identity": "n08-private-numeric-snapshot-cpu/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "prepared": "artifacts/engine-product/N08/input-capture-page-prepared-Of9vRI/prepared.json",
+  "ordinaryFailure": "artifacts/engine-product/N08/input-capture-page-prepared-Of9vRI/capture-HfpP1W/input-latency-analysis.json",
+  "source": {
+    "path": "studio/electron/renderer/studio-presentation-numeric-cache.ts",
+    "sha256": "0b4d2d510118f7c763518c2f73582aa54eb53d686b6ffde52578e3f9f89e820c"
+  },
+  "method": "Reuse unmodified bounded1000us renderer CPU observer profile-input-diagnostics-off.mjs and source-map attribution. Same ordinary120inputs,1198objects32actors,unchanged100msbudget. No optional GPU/stage profiling or concurrent jobs. Enforce40000samples32MiB; preserve negative/reversed deltas rather than clipping. Diagnostic only, not input qualification.",
+  "question": "Attribute current renderer work after private numeric snapshot change. Determine whether structural cold admission or cache resolution is a substantial remaining sample owner before further small CPU changes. Sampling weights are not precise duration or causal input-tail timing."
+}

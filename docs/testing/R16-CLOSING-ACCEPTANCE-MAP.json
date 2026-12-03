@@ -1,0 +1,231 @@
+{
+  "identity": "r16-closing-acceptance-map/1",
+  "date": "2026-10-10",
+  "status": "FROZEN_BEFORE_FIRST_EXECUTION",
+  "plan": "docs/design/ENGINE-FUNCTIONAL-PLAN.json",
+  "statusSource": "docs/design/R16-IMPLEMENTATION-STATUS.json",
+  "criteria": "docs/testing/ROUND-16-CRITERIA.md",
+  "criteriaSha256": "23fd1f2f6ef4b567baa4f2e8eecddc1f48116c442f87ed91a505c90eca4f0cf2",
+  "measurement": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+  "memoryAmendment": "docs/testing/R16-MEMORY-ACCEPTANCE-AMENDMENT.json",
+  "physicalDeferral": "docs/testing/R16-SECOND-OUTPUT-DEFERRAL.json",
+  "caseIds": [
+    "P86-02-C1",
+    "P86-02-C2",
+    "P86-02-C3",
+    "P86-02-C4"
+  ],
+  "runner": "python -X utf8 scripts/engine/check-p86-acceptance.py",
+  "receipts": {
+    "contract": {
+      "path": "artifacts/engine-functional/R16/P84-01/run-6CquLm/result.json",
+      "sha256": "49ae4439764ecfdf7af102c5282eab875de846556a4dda9373a4763a0d726016",
+      "status": "PASS",
+      "caseIds": [
+        "P84-01-C1",
+        "P84-01-C2",
+        "P84-01-C3",
+        "P84-01-C4"
+      ],
+      "scope": "Frozen contract acceptance retained as historical construction evidence; current implementation source changes are not silently readmitted."
+    },
+    "baseline": {
+      "path": "artifacts/engine-functional/R16/P84-02/run-AMj5fv/result.json",
+      "sha256": "796429ecd2811baf35e1bf35f74e5f6caed0e632575abea132af3422f76834e8",
+      "status": "PASS",
+      "caseIds": [
+        "P84-02-C1",
+        "P84-02-C2",
+        "P84-02-C3",
+        "P84-02-C4"
+      ],
+      "scope": "Failure baseline provenance only. Verify stored source snapshots, never treat its negative observations as qualification."
+    },
+    "ui": {
+      "path": "artifacts/engine-functional/R16/P85-01/run-gm2ra3_j/result.json",
+      "sha256": "ad54057d754241a0b32bac479ec0781d7510df2902b77ab79805bf793870fd6a",
+      "status": "PASS",
+      "caseIds": [
+        "P85-01-C1",
+        "P85-01-C2",
+        "P85-01-C3",
+        "P85-01-C4"
+      ],
+      "scope": "Owner-approved UI functional acceptance; preserves its explicit C2 scope and limitations, not complete numeric qualification."
+    },
+    "audio": {
+      "path": "D:/game-creator/artifacts/engine-functional/R16/P85-02/current-05sspfgl/result.json",
+      "sha256": "18c269dbbc373cf8fb77f61b92391490cbc4f25a671fc04c2a4813634060de94",
+      "status": "FAIL",
+      "caseIds": [
+        "P85-02-C1",
+        "P85-02-C2",
+        "P85-02-C3",
+        "P85-02-C4"
+      ],
+      "scope": "Current selected four-case audio assembly; physical C3 remains FAIL/deferred."
+    },
+    "integration": {
+      "path": "artifacts/engine-functional/R16/P86-01/run-v4-dbfj7vm5/result.json",
+      "sha256": "d3a2ce46ef0f6ea3d8fce455acb89bad8025d5a8c4640284bf3f7db6801ddd95",
+      "status": "PASS",
+      "caseIds": [
+        "P86-01-C1",
+        "P86-01-C2",
+        "P86-01-C3",
+        "P86-01-C4"
+      ],
+      "scope": "Current exact one-preload-source functional readmission. Whole numeric neutrality remains INCOMPLETE."
+    },
+    "runtime": {
+      "path": "artifacts/engine-functional/R16/runtime-process/run-N1rgXB/result.json",
+      "sha256": "80502f28e5920376f2bf3e686f654e935daf3797e9557967747ec802c364920d",
+      "status": "PASS",
+      "caseIds": [
+        "batch-1-repetition-0-observed-false",
+        "batch-1-repetition-0-observed-true",
+        "batch-1-repetition-1-observed-false",
+        "batch-1-repetition-1-observed-true",
+        "batch-1-repetition-2-observed-false",
+        "batch-1-repetition-2-observed-true",
+        "batch-4-repetition-0-observed-false",
+        "batch-4-repetition-0-observed-true",
+        "batch-4-repetition-1-observed-false",
+        "batch-4-repetition-1-observed-true",
+        "batch-4-repetition-2-observed-false",
+        "batch-4-repetition-2-observed-true",
+        "batch-8-repetition-0-observed-false",
+        "batch-8-repetition-0-observed-true",
+        "batch-8-repetition-1-observed-false",
+        "batch-8-repetition-1-observed-true",
+        "batch-8-repetition-2-observed-false",
+        "batch-8-repetition-2-observed-true"
+      ],
+      "scope": "Recorded 18 ordinary runtime sessions and numeric samples; current source drift prevents whole-report qualification."
+    },
+    "player100": {
+      "path": "artifacts/engine-functional/R16/player-composed-performance/run-TjREKj/result.json",
+      "sha256": "e6f4a1e97ed914963377f265723e36f694bea909cd664c568e29998f47e290d7",
+      "status": "PASS",
+      "caseIds": [
+        "current-system-dpi-full-neutral-window-repetition-0",
+        "current-system-dpi-full-neutral-window-repetition-1",
+        "current-system-dpi-full-neutral-window-repetition-2"
+      ],
+      "scope": "Recorded three actual100% composed/native timing scopes; no unproved cross-layer identity."
+    },
+    "player150": {
+      "path": "artifacts/engine-functional/R16/player-composed-performance-dpi150/run-u5YVqH/result.json",
+      "sha256": "10c3b423be80bd5c77e66e4edc2a2b9adc9314751c4b6828a25870db1093b41d",
+      "status": "PASS",
+      "caseIds": [
+        "current-system-dpi-full-neutral-window-repetition-0",
+        "current-system-dpi-full-neutral-window-repetition-1",
+        "current-system-dpi-full-neutral-window-repetition-2"
+      ],
+      "scope": "Recorded three actual150% composed/native timing scopes."
+    },
+    "player200": {
+      "path": "artifacts/engine-functional/R16/player-composed-performance-dpi200/run-6Yap6Y/result.json",
+      "sha256": "286b12e0985052200c3e89b0ce9b9c9fb29086d5068899b931e73340d7efe03c",
+      "status": "PASS",
+      "caseIds": [
+        "current-system-dpi-full-neutral-window-repetition-0",
+        "current-system-dpi-full-neutral-window-repetition-1",
+        "current-system-dpi-full-neutral-window-repetition-2"
+      ],
+      "scope": "Recorded three actual200% composed/native timing scopes."
+    },
+    "memoryTimeline": {
+      "path": "artifacts/engine-functional/r16-memory-timeline-lifecycle/matrix-q_kwp9yu/result.json",
+      "sha256": "ab1bdf7010d69645cd0eac8a3348b449271cf1f6c10baa1f931f8c840d90e0ba",
+      "status": "THREE_SAMPLED_LIFECYCLE_WINDOWS_PASS_TREND_REVIEW_REQUIRED",
+      "caseIds": [],
+      "scope": "Complete9warm+30measured/three-repetition finite100ms timeline. Alert is not a leak finding or numeric tolerance."
+    },
+    "memoryCalibration": {
+      "path": "artifacts/engine-functional/r16-memory-trend-calibration/matrix-0zn_44yg/calibration-decision.json",
+      "sha256": "8d88969b6a9a88432b98a6973679f447c6d6d80f8b5b2e0e9abcba3533b801cc",
+      "status": "REFERENCE_DRIFT_UNRESOLVED_NO_NUMERIC_TOLERANCE",
+      "caseIds": [],
+      "scope": "Unresolved zero-centred calibration, numericTolerance:null. Preserve all original diagnostic data."
+    },
+    "studioGpu": {
+      "path": "artifacts/engine-functional/r16-gpu-lifecycle/run-3NaAYB/counter-review-7u_j6xnv/result.json",
+      "sha256": "8632a75188fb58e6c55c26e3ad6935aa2a82244ebbd9c6e045f53e277bc844de",
+      "status": "PASS",
+      "caseIds": [
+        "current-schema-proven-pid-filter-and-complete-counted-replay",
+        "all-emitted-typed-fields-reconstruct-exact-raw-bytes",
+        "per-adapter-continuity-and-conservative-thirty-observation-brackets"
+      ],
+      "scope": "Typed GPU allocation/counter integrity only; no default Studio per-frame GPU timing qualification."
+    },
+    "rust": {
+      "path": "artifacts/r10-architecture/rust-regression/run-oojHWI/result.json",
+      "sha256": "c2abc2a2c1f0db9b7fd58f220c473c4f4a36d1adb33388ec8d3b58a84f82a6d8",
+      "status": "PASS",
+      "caseIds": [],
+      "scope": "Original executable Rust regression identities and112ignored cases remain explicit, with no automatic applicability exclusion."
+    },
+    "historicalWindow": {
+      "path": "artifacts/engine-functional/r16-player-ui-observation150-window/run-3f29w2o4/result.json",
+      "sha256": "bb827dcba74c730c4b97a5c9674bee541bb21376de3a1954f9bc5c277bb72254",
+      "status": "FAIL",
+      "caseIds": [
+        "dpi-1.5-rep-0-observed-False",
+        "dpi-1.5-rep-0-observed-True",
+        "dpi-1.5-rep-1-observed-False",
+        "dpi-1.5-rep-1-observed-True",
+        "dpi-1.5-rep-2-observed-False",
+        "dpi-1.5-rep-2-observed-True"
+      ],
+      "scope": "Original uninterrupted counter-option latency window FAIL retained; new semantic parity does not replace it."
+    },
+    "planningFailure": {
+      "path": "artifacts/engine-functional-planning/run-Za4mUl/result.json",
+      "sha256": "149293b1c1066d3c5f678411b36b9129f0050b2c05e13e2e43aadafab8817ccf",
+      "status": "FAIL",
+      "caseIds": [],
+      "scope": "Full planning checker SDK declaration staleness retained; zero planning cases completed."
+    }
+  },
+  "requiredCurrentReceipts": [
+    "contract",
+    "ui",
+    "audio",
+    "integration",
+    "runtime",
+    "player100",
+    "player150",
+    "player200",
+    "rust"
+  ],
+  "applicableFpRules": [
+    "FP-01",
+    "FP-02",
+    "FP-03",
+    "FP-05",
+    "FP-06",
+    "FP-07",
+    "FP-08"
+  ],
+  "retainedFailures": [
+    "D:/game-creator/artifacts/engine-functional/R16/P85-02/current-05sspfgl/result.json",
+    "artifacts/engine-functional/r16-player-ui-observation150-window/run-3f29w2o4/result.json",
+    "artifacts/engine-functional-planning/run-Za4mUl/result.json"
+  ],
+  "scope": "First executable original four-case R16 closing assembly. Recompute every selected binding and available frozen runtime/Player/timeline numeric sample. Explicitly incomplete whole-host/work/FP coverage remains failed; no complete qualification is implemented or claimed by a partial numeric table.",
+  "exclusions": [
+    "FP-04 animation sharing is owned and qualified in R15; this UI/audio delta does not newly qualify animation. Other FP rows remain explicitly incomplete."
+  ],
+  "safeguards": [
+    "No original criteria/assertion/workload/numeric budget changes.",
+    "Second output deferral is not device acceptance.",
+    "Historical numeric passes and ownership diagnostics do not admit a changed-source whole report.",
+    "No roadmap, formal case, acceptance count, dependency or owner confirmation mutation.",
+    "No device/window execution, system setting change, installation/publication or active client replacement."
+  ],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

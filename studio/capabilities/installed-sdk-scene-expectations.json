@@ -1,0 +1,36 @@
+{
+  "version": "n11-scene-behavior-sdk-expectations/1",
+  "contract": "N11-08",
+  "operations": [
+    {
+      "name": "ctx.scene.instantiate",
+      "minManifest": 5,
+      "requiredCapability": "native-scene-composition/1"
+    },
+    {
+      "name": "ctx.scene.describe",
+      "minManifest": 5,
+      "requiredCapability": "native-scene-composition/1"
+    },
+    {
+      "name": "ctx.scene.reference",
+      "minManifest": 5,
+      "requiredCapability": "native-scene-composition/1"
+    },
+    {
+      "name": "ctx.scene.resolve",
+      "minManifest": 5,
+      "requiredCapability": "native-scene-composition/1"
+    },
+    {
+      "name": "ctx.scene.unload",
+      "minManifest": 5,
+      "requiredCapability": "native-scene-composition/1"
+    },
+    {
+      "name": "ctx.behavior",
+      "minManifest": 5,
+      "requiredCapability": "native-object-behavior/1"
+    }
+  ]
+}

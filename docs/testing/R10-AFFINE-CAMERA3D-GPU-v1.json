@@ -1,0 +1,11 @@
+{
+  "acceptanceId": "P61-04",
+  "fixtureRevision": "affine-camera3d-gpu/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Actual Player offscreen GPU camera/mesh affine equivalence; not native scene loading or Studio WebGL pixel qualification",
+  "input": "256x256 cube at local z=-5; baseline identity camera; second camera has reflected/nonuniform/sheared world basis and translation, mesh transformed by the same matrix",
+  "expectations": "Both masks contain at least 400 pixels; foreground mask intersection/union >= 0.995 using summed RGB distance from top-left background > 24. No exact shading comparison because world-space lighting differs.",
+  "commands": ["cargo test -p ai-game-player --bin ai-game-player affine_camera_gpu --offline -- --ignored --nocapture"],
+  "qualification": "NOT_RUN",
+  "report": "AIGAME_AFFINE_CAMERA_ARTIFACTS/{reference.png,affine.png,gpu-result.json}"
+}

@@ -1,0 +1,78 @@
+{
+  "identity": "n08-renderer-receive-phases/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "sha256": "53207f84a1105e6f4cb9e72f170fdad4d4f6e71e007050fde2a15d471edf3e27"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "sha256": "1ffe07dfb8b4f48637e580a91a38fe3669085beb053a1eb6c37f69ce11c813f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-model-resource.ts",
+      "sha256": "8bebe5b7ad62117a758eed6701a8945c856c612d74bd6d6b4f8414a87112b1c4"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-model-resource.ts",
+      "sha256": "7e5a7709c41b5a05254b701b47069d1df583e1713aacc54c540f04ad07ca2b4e"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "4213fb4a2c07c9dd6000e2439404905f3eabed99fbd0368a154456fc430e65b7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\model-shadow-pass.ts",
+      "sha256": "690c09d74aed182c5ab9dd46b74eed7e3e2d5cacc55ca26ae8b0b780f658ea5f"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animated-model-resource.ts",
+      "sha256": "7d7f14c16d2f68513f0d845e6f90974c42d5a05f87c2bf3b50b3661e67e8ff9b"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-main-draw-state.ts",
+      "sha256": "0a9ccc059245d01ca27bf860dd34e82761be19bc7e022c447d0ab803b588b983"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "sha256": "6069c0786511489788cc120326c539669b0ae3288ea53ae4b6a2320bd99c0bc7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl2d-sprites.ts",
+      "sha256": "42d35521a94753cb296369c615b6b18cf27a1b0b0ac9a47e1723e7ab55774304"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-frame-matrix-cache.ts",
+      "sha256": "388c5a359e2a88769faa50c3dc2b3676b170fe7dfff3ada611946464f8681e91"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-presentation-numeric-cache.ts",
+      "sha256": "205b0c9c3fe5b5f9433847516583e9e8038db1325a975aa3e10fc2fb29f0c4a0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\runtime-publication-port.ts",
+      "sha256": "11f6f90fb745dbc01206612121cfe0db8a52fc3ce066f625a4e65f1164f83362"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\runtime-publication-subscription.ts",
+      "sha256": "be2c5e0f9d1cb1008b7fcc258690e14101481e06d858b4d33e4fcad049b196e0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\runtime-controller-port-layout.ts",
+      "sha256": "b2511c0057e5feb030ea71fc4d1eebfa8f3c1f3f59d70a11ef6aac8e1fc67263"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\native-runtime-publication.ts",
+      "sha256": "f32093ea6cb3f5be215eb8a4ae89a17b73a2f718a7bf631d41c805b70890da06"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/main-scalar-profile-progress-p64iu03o/result.json",
+  "method": "Isolated ordinary build instruments existing renderer publication receive synchronously: full callback elapsed and disjoint expand/apply/own/commit/publish/ack, with remainder reported as other. Uses current renderer and ordinary input harness, no production edits or extra GPU polls. Start afterwarmup, collect atmost2048publicationrows during120inputs; reject overflow. Phasecalls overlap total by definition, but disjoint inner intervals never sum withtotal. Include serial andtick only, no payload/history storage.",
+  "limits": "Event deserialization andeventloop waiting before JS callback entry are excluded. A small receive callback cannot prove transport or queue delay is small. Added clock/wrapper/allocation overhead means instrumented input is not performance qualification. Keep original admission errors/order/ack/refresh behavior, normal composition,fullfieldvalidation andprocessretirement.",
+  "checks": [
+    "All120inputstage/pixel/ledger/source/audio invariants and13processretirement.",
+    "Everyrow monotonicserial,nonnegativeelapsed/disjointphases sumwithother toelapsed; cap2048; no observer start twice or reentry.",
+    "Report distribution andtotal sample work for subphases, distinguish successfulpublished rows andrefresh/errors; no actor-specific fastpath."
+  ]
+}

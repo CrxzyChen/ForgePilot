@@ -1,0 +1,13 @@
+[package]
+name = "ai-game-media"
+description = "Bounded CPU video and camera frame generations; no device or GPU ownership"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+[dependencies]
+ai-game-core = { path = "../../engine-core" }
+ai-game-platform-api = { path = "../../platform/api" }
+image = { version = "=0.25.8", default-features = false, features = ["jpeg"] }
+[lints]
+workspace = true

@@ -1,0 +1,20 @@
+{
+  "identity": "n08-input-command-refresh/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "task": "N08-02",
+  "baseline": "artifacts/engine-functional/N08/input-composed-marker/run-SDvU1q/result.json",
+  "sources": [
+    {
+      "path": "studio/electron/workspace-command-bridge.ts",
+      "snapshot": "D:/game-creator/artifacts/engine-product/N08/input-refresh-before-p3tbrfdo/studio/electron/workspace-command-bridge.ts",
+      "sha256": "9554ae845b07741fddc88d07fcc7b5dc0f9cd8d9d7879781036b1be3d4a0568b"
+    }
+  ],
+  "change": "runtime.input changes derived runtime/input audit only. On unchanged command result, preserve its existing fresh runtime-bearing WorkspaceSnapshot without calling querySnapshot a second time or refreshing SCM. Preserve changed authoring command refresh, project-lifetime validation and original return shape.",
+  "validation": [
+    "Existing command bridge regression including authoring, history, changed flag and project lifetime",
+    "Real registry input route without querySnapshot; same input receipt and fresh runtime state",
+    "Unchanged original composed-input collector with600warmup120inputs and100msP95, plus separately labeled existing Workbench runtimeInput entry; no observer-time subtraction"
+  ],
+  "qualification": "NOT_RUN; all previous overloaded/partial and latency failures retained."
+}

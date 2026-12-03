@@ -1,0 +1,22 @@
+{
+  "identity": "n08-native-thread-cost-reproduction/1",
+  "frozenAt": "2026-10-20T15:49:43.041646+00:00",
+  "purpose": "The first traced window did not reproduce the prior overload. Capture at most two further sequential windows to seek a temporally matched CPU/wall failure record; retain ALL outcomes, no qualification or optimization promotion.",
+  "additionalWindows": 2,
+  "stopRule": "Exactly two attempts unless a collection or lifecycle failure requires repair; no extra run selected for favorable results.",
+  "unchanged": [
+    "prepared source/binary/project",
+    "600 warm and3600 measured plus4200 full draws",
+    "1198 objects/32actors",
+    "100ms overload protection",
+    "preserveDrawingBuffer true/desynchronized false",
+    "no concurrent builds, tests or bulk evidence hashing"
+  ],
+  "sources": {
+    "D:\\game-creator\\docs\\development\\contracts\\N08-NATIVE-THREAD-COST.json": "eb8221fb7e7b4bfd7b0eab86e3007f500515ad1ca4b4827c2a3d2ca8b8a24dbc",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-qn2hgI\\prepared.json": "f22e95e2a93831dd0dbeff11cbab870ab5eb1c255fec237ace5ec566de4da1a8",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-qn2hgI\\capture-Fbu0Mf\\thread-cost-analysis.json": "2bcc14286a4769c8cffdfe77f556e002d38167a888b328dcf8332caf8854d960"
+  },
+  "failureBaseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-gRN920\\capture-fjurVi\\result.json",
+  "decision": "If no overload is reproduced, its CPU/scheduling cause remains UNRESOLVED. Repeated diagnostic passes do not erase earlier failure."
+}

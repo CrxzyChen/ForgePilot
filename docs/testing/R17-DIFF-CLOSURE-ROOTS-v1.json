@@ -1,0 +1,19 @@
+{
+  "identity": "r17-diff-closure-roots/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/testing/R17-DIFF-OWNER-ROOTS-v1.json",
+  "cycles": 20,
+  "warmup": "One source and one diff mount/disposal before the20unchangedcycles to separate one-time standalone service initialization.",
+  "inspection": "Only after all component lifecycle/keyboard scenarios finish, inspect WeakRef function frontiers from the actual service graph using Runtime.getProperties [[Scopes]]. Inspect Closure/Block/Local scopes only; Global/Module/Script and native internals remain opaque. Compare binding objects by identity to captured WeakRefs, with no getter or editor method invocation. No HeapProfiler, Debugger.enable or forcedGC. Temporary inspector references are explicitly released per function and at final cleanup; no natural-GC qualification inference from this terminal phase.",
+  "limits": {
+    "objects": 20000,
+    "edges": 100000,
+    "depth": 20,
+    "functions": 1200,
+    "scopes": 2400,
+    "objectBindings": 10000
+  },
+  "required": "Original component assertions, zero live registry/listener containers, normal exit; no injected failures or ignored errors. Report exact paths or scope-coverage limitation. Keep previous raw evidence unchanged.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

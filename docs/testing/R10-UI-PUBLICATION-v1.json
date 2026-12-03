@@ -1,0 +1,20 @@
+{
+  "version": "r10-ui-publication/1",
+  "scope": "Owning Studio UI publication and Game/document subscription; no guest SDK or Player dynamic state",
+  "bounds": {
+    "inFlight": 1,
+    "pendingNodes": 4096,
+    "startupNodes": 4096
+  },
+  "assertions": [
+    "no notifications when idle or token not watched",
+    "coalesce only state per node, preserve individual operation sequence",
+    "wrong/stale ACK does not release current flight",
+    "old unsubscribe does not remove replacement watch",
+    "out-of-order state updates apply per node; focus ordered separately",
+    "initial snapshot supersedes earlier buffered updates",
+    "external command updates mounted Game view without remount or workspace snapshot",
+    "close revokes subscription and stale token rejects"
+  ],
+  "qualification": "NOT_RUN"
+}

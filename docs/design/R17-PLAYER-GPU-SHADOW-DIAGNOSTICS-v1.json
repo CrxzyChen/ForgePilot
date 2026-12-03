@@ -1,0 +1,17 @@
+{
+  "identity": "r17-player-gpu-shadow-diagnostics/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "selection": "Explicit native-player-control/4 retains existing operations, and read-renderer-gpu returns native-player-gpu-observation/2. Control/1, /2 and /3 behavior stays unchanged; control/3 continues observation/1. No Studio or SDK registration is established by native support alone.",
+  "scope": "The next drawable ordinary Player frame's actual main and optional shadow depth render passes. No resource upload, compute, queue wait, presentation/compositor or scanout measurement is inferred.",
+  "ownership": "One existing two-second request slot. Allocate four timestamp queries and two 32-byte buffers only for selected v4 requests. Shadow writes bracket the actual ShadowDepth pass; resolve only written queries, leaving absent shadow explicitly NOT_EXECUTED with null raw data. Main/shadow data share frame/source/device identity. Asynchronous readback and existing cancellation/device-loss/deferred-frame behavior remain; no window wait and no default history.",
+  "data": "Keep v1 main-pass fields with format /2; add shadowRenderPass with status MEASURED or NOT_EXECUTED, rawStart/rawEnd decimal strings or null, and durationMs or null. Integer timestamp differences precede floating conversion. Do not add per-pass percentiles to infer a frame total.",
+  "validation": [
+    "Preserve actual previous binary's control/4 rejection before implementation.",
+    "Real GPU tests exercise shadow executed and absent, raw time arithmetic, readback, cancellation and loss; preserve original tests.",
+    "Ordinary native windows through control/4 read main/shadow data and close with complete resource retirement; control/3 remains regression-covered.",
+    "Current native build and source hashes, exact test counts and failures/skips remain addressable."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

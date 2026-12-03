@@ -1,0 +1,13 @@
+{
+  "identity": "r16-player-gpu-close-dpi150/1",
+  "status": "FROZEN_BEFORE_DPI150_MEASUREMENT",
+  "parent": "docs/testing/R16-PLAYER-GPU-CLOSE-PROFILE-v1.json",
+  "environmentEvidence": "artifacts/engine-functional/r16-player-gpu-close/run-vjo_i894/dpi-2-rep-0-observed-False/process.json",
+  "observedDisplays": [96, 144],
+  "reason": "The original192DPI observer rejected current attached96/144DPI displays before spawning any Player. All six192DPI attempts remain failed preflights. No system display configuration will be changed.",
+  "selection": "Three fixed profile-off/on pairs on the actual attached144DPI display. Reuse unchanged current96DPI results only after exact input/build/raw artifact checks. These144DPI results do not replace missing current192DPI evidence.",
+  "observer": "Keep the complete original20-action input/pixel/audio/retirement journey. Specialize only owned-window geometry and144DPI assertions from the existing192DPI adapter; verify actual window DPI and visible panel bounds. Opt-in still adds only --profile-frames3600.",
+  "requirements": "Original100ms input P95,2000ms full close, exact off/on UI/input/RGB projections, complete CPU accounting, explicit GPU identities/raw timestamps and no omitted query segments remain unchanged.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,12 @@
+{
+  "revision": "r10-ui-resize-projection/1",
+  "scope": "Framework native resize/projection queue and renderer geometry refresh; not automatic Workbench resize or OS DPI acceptance",
+  "cases": [
+    "Changed viewport produces snapshot at the committed revision before queued input",
+    "Unchanged viewport dispatches only resize, no snapshot",
+    "Renderer updates layout preserving all node identities and focus",
+    "Malformed or reordered full layout is rejected before any DOM mutation",
+    "Dispose while resize pending suppresses late layout and closes once"
+  ],
+  "maxLayoutNodes": 4096
+}

@@ -1,0 +1,17 @@
+{
+  "identity": "r17-player-diagnostic-commands/3",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "scope": "Explicit native-player-diagnostic-session/3 selects native-player-control/2. Add player.diagnostics.renderer to the owned host service, ordinary human/MCP routes and existing trusted diagnostic GUI. Preserve version1/2 behavior and require explicit version3 for renderer resources; no fallback or probing other processes.",
+  "admission": "Strict exact bounded renderer snapshot schema, safe integer counters, valid source paths and hashes, exact accounting and truncation semantics. Preserve native errors, owner/request identity and 540672-byte framing. 1MiB ordinary command return cap. Stale project/session/late replies cannot be applied. Native 2-second timeout or busy rejection remains explicit; no automatic retry/poll/history or gameplay changes.",
+  "ui": "Use existing Studio tokens, manual Read resource residency action, latest snapshot only. Show observed/source Tick, frame/device generation, tracked payload and static-loader counters. Static per-resource portion and aggregate dynamic groups are distinct; zero static bytes do not mean zero total resource cost. Unknown sources, incomplete snapshots and excluded categories remain visible. Source buttons open current project documents, not historical files. Old sessions show unavailability. Newly started GUI sessions use version3; normal teardown, explicit force confirmation and project lifetime ownership stay intact.",
+  "acceptance": [
+    "Same two immutable fixtures through ordinary human and source MCP: freeze version3 admission failure before implementation, then start/read decoder/read renderer/audio/normal close/restart/stale owner and unchanged source files.",
+    "Strict parser/transport negatives for wrong version, identities, schema, byte/count limits, accounting and malformed data; version1/2 regressions retain original assertions.",
+    "Actual full App/Workbench/main/preload/registry GUI reads the new snapshot, opens a corresponding real resource document, returns to same session and closes/reopens project cleanly. Inspect layout and narrow/zoom states; controlled late replies do not overwrite changed sessions.",
+    "Relevant TS/lint/UI/dependency checks and evidence source/binary identities; no installation, publication or replacement of active client."
+  ],
+  "limitations": "Native resource-budget payload and static-loader work are not physical VRAM, whole renderer residency, GPU execution timing, upload Tick or complete file/field/Tick attribution. Native unaccounted categories remain unaccepted. Three-preset authoring, observer overhead, memory/performance and physical input/DPI qualification remain pending. Second physical audio stays deferred.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

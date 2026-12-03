@@ -1,0 +1,22 @@
+{
+  "identity": "r17-ordinary-approval-capacity/1",
+  "status": "FROZEN_BEFORE_REGRESSION_EXECUTION",
+  "authority": [
+    "docs/design/R17-ORDINARY-APPROVAL-ISOLATION-v1.json",
+    "docs/testing/R17-LARGE-ASSET-SMALL-EDIT-PROFILE-v2.json",
+    "docs/testing/R17-WORKBENCH-CAPACITY-PROFILE-v2.json"
+  ],
+  "reason": "Ordinary approval preparation now executes in a Worker. Historical proposal admission or policy-based MCP application does not alone establish this approval path at the original capacity profiles.",
+  "desktop": "Run the unchanged original three-profile desktop actor against the current verified complete-review build. Preserve every original file, complete review, approval, application, inverse, fingerprint, watchdog and RSS assertion.",
+  "largeAsset": "Reuse the immutable original 41952063-byte legal PNG fixture, verifying its complete authoritative fingerprint and asset hash. On current source, propose the original small text edit, approve asynchronously through the actual Worker, apply and perform an addressed inverse with the same asynchronous approval. Check current compiler/image admission, exact review content, unchanged source at approval, asset hash at every boundary, final fingerprint, Worker progress and scratch cleanup.",
+  "expected": {
+    "desktopProfiles": 3,
+    "largeAssetJourneys": 1,
+    "largeAssetActualApprovalWorkers": 2,
+    "largeAssetParentPreviewRegistryCreationsDuringApproval": 0,
+    "requiredSkips": 0
+  },
+  "limits": "Existing budgets remain unchanged. This is scoped capacity and functional regression evidence, not peak memory, latency, physical input, maximum capacity or full-round qualification.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,31 @@
+{
+  "identity": "n08-same-load-comparison/1",
+  "task": "N08-04",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "decision": "docs/architecture/0030-shared-native-game-host.md",
+  "fixture": {
+    "contract": "docs/development/contracts/N08-ENGINE-PROFILE-WINDOW.json",
+    "preset": "mixed",
+    "seed": 1801,
+    "sceneObjects": 1198,
+    "animatedActors": 32,
+    "partsPerActor": 4,
+    "viewport": [1280, 720],
+    "dpi": 1,
+    "input": "Unmodified neutral script, same seed, no external input during throughput baseline. Input response qualification is a separate phase."
+  },
+  "method": {
+    "build": "Current Release Player and native runtime, current ordinary Studio bundles. Source hashes, exact compiled payload and hardware identity recorded before runs. No candidate pose lead or worker render override.",
+    "sequence": ["Player 4200 presentation callbacks", "Studio 4200 draw callbacks and native commits", "Player independent 4200 native commits"],
+    "sampling": "600 warmup and 3600 measured intervals. Presentation count and commit count are independent: faster presentation may complete before tick4200, which is measured separately without shortening the fixed commit window.",
+    "repetitions": "One sequential diagnostic block determines architecture work; qualification repetitions and long duration requirements remain unchanged. Retain every attempted run, do not rerun an unchanged failed candidate to select a pass.",
+    "isolation": "No simultaneous game test windows, builds or analysis during timing. Owned processes only; do not replace the user's client or modify driver/power settings.",
+    "comparison": "Compare source and actual delivery coverage first: camera, geometry, materials, lighting/shadows, controller parts/pose, UI/audio and simulation. Record unavailable coverage and do not infer equivalent visual work from identical source counts alone.",
+    "coverageCapture": "Separate untimed Player --smoke 1 --smoke-capture with native debug output (no injected controls) supplies actual image and committed render payload. Compare static camera/light/material/resource semantics with Studio committed snapshot; animation ticks may differ and are reported. Ordinary counters prove actual part and shadow consumption. This capture is not throughput or input qualification.",
+    "metrics": "Native commit intervals, fresh-state rate, callback intervals/cost, GPU measured scope and submission rate separately. Browser draw and wgpu Present call are not physical display scanout. No physical input latency claim from this no-input baseline.",
+    "failure": "Stop on overload, timeout or invalid observations, retain partial/raw evidence and verify owned cleanup. A failed performance baseline may support implementation; missing functional comparability must be repaired before a speed comparison is accepted."
+  },
+  "budgets": "Existing complete-frame P95<=16.7ms, input-to-visible P95<=100ms, 60Hz profile and long-duration/memory budgets remain unchanged.",
+  "qualification": "NOT_RUN",
+  "ordinaryAdopted": false
+}

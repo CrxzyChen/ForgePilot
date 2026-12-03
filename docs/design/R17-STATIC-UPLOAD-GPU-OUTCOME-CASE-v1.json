@@ -1,0 +1,9 @@
+{
+  "identity": "r17-static-upload-inherited-gpu-case/1",
+  "status": "FROZEN_BEFORE_CORRECTED_PROBE_RUN",
+  "parent": "docs/design/R17-PLAYER-DIAGNOSTIC-COMMANDS-v10.json",
+  "originalFailure": "artifacts/engine-functional/R17/player-diagnostic-commands-v10/run-PM20Bc/result.json",
+  "correction": "Only the new v10 inherited GPU check accepts the existing native PLAYER_CONTROL_GPU_FRAME_DEFERRED error as explicit unavailable timing when static preparation defers the sampled attempt. Otherwise it still requires actual GPU observation/2. No retry, no zero timing, no GPU measurement/qualification claim for deferred results. All original v9 assertions remain unchanged. Every v10 journey still requires64 reads, at least one real static call, exact source/resource hashes and normal close; its no-event failures remain failures.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

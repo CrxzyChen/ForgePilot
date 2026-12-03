@@ -1,0 +1,20 @@
+{
+  "identity": "r17-native-replay-construction-contract/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "authority": "docs/testing/R17-CONSTRUCTION-WORK-ORDER-PROPOSAL.json",
+  "parentContract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "baseline": "artifacts/engine-functional/R17/P88-02-port-baseline/run-cLD2rD/result.json",
+  "version": "native-project-replay/1",
+  "port": "runtime.run_replay",
+  "mcpPort": "replay.run",
+  "selection": "Explicit native replay source under replays/*.input.json; sole installed game-sdk/2 and selected native content. Legacy replay definitions require explicit migration.",
+  "sourceBinding": "Exact replay source SHA and compiler-selected project_revision before and after execution. Authored source revisions differ from native execution revisions; both are reported.",
+  "world": "Independent ordinary NativeProjectSession with observe=false/render=false. Does not start, stop, restore or replace the user's preview.",
+  "hash": "native-committed-tick/1 SHA256 of canonical recursively sorted object keys in each native committed Tick record. Arrays retain order. Includes committed delta and deterministic SDK state; not a complete solver checkpoint hash.",
+  "limits": { "sourceBytes": 4194304, "ticks": 3600, "inputs": 4096, "inputsPerTick": 256, "reportBytes": 1048576, "queue": 1 },
+  "failures": ["Invalid fields, semantic actions, values, phase, bounds or hash coverage reject before startup.", "Source changes during execution reject the evidence.", "Script failure records exact source/system/Tick and stops the failed independent session.", "Persistence, scene transitions and external I/O replay remain unavailable in version 1; reject selected persistence before startup.", "Mismatched expected hashes produce failed output; absent hashes mean executed with comparison NOT_RUN, never qualified or passed."],
+  "verticalSlice": { "case": "P88-02-C1/native-source-replay", "fixture": "neutral-authoring-journey-v1", "presets": ["2d", "3d", "mixed"], "seed": 1701, "ticks": 24, "inputs": "One semantic value input at each ordered Tick, value=tick%5", "controls": ["Human/MCP exact Tick hashes", "Repeated execution equivalence", "Unknown version/field", "Wrong hash", "Undeclared input", "Script failure", "Cancellation", "Source conflict", "Preview unaffected"] },
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "unimplemented": ["runtime.export_input_log", "Live session input recording", "Complete solver save/reopen", "Independent Player replay port", "Window/GPU/device qualification"]
+}

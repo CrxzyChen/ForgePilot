@@ -1,0 +1,9 @@
+{
+  "identity": "r16-mixed-player-attached-dpi150-glyph-pressure/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parents": ["docs/testing/R16-MIXED-PLAYER-GLYPH-PRESSURE.json", "docs/testing/R16-MIXED-PLAYER-DPI150-INPUT.json"],
+  "scope": "Exact unchanged current ordinary Release mixed glyph-pressure fixture and cold/pressure helper on an already attached144DPI monitor. Same3072successive scalars,120identical warm writes,UI200/audio32 and all original bounds. Reuse only the owned-window initial placement wrapper from the DPI150 input gate; no system display change.",
+  "assertions": "Require actual GetDpiForWindow144,1920x1080client and monitor-contained outer bounds. All parent pressure aggregate work/retirement/complete-trace/composed-image assertions remain. Current frozen font cmap gives3091unique cache keys including one empty-outline space,3090rasterizations,1043evictions,2048final entries; payload bytes vary with actual DPI but remain<=32MiB. No missed scheduled glyph paint or extra work from120identical writes.",
+  "limits": "Actual150%DPI aggregate functional pressure only. No per-frame residency oracle,active-set capacity rejection,200%DPI,RSS,timing,endpoint or full-round qualification.",
+  "qualification": "NOT_RUN"
+}

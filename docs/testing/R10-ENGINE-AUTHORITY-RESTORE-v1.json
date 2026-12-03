@@ -1,0 +1,16 @@
+{
+  "version": "r10-engine-authority-restore/1",
+  "acceptanceId": "P61-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Host-only restore with source-supplied engine ownership; not a physics solver save format",
+  "expectations": [
+    "Restore receives immutable engine-owned keys from the trusted source caller, never from checkpoint-controlled ownership metadata",
+    "The same ownership policy restores a fresh execution at the saved tick and preserves guest rejection on continued ticks",
+    "Missing or changed source policy rejects with a revision conflict; missing protected components also reject before constructing a live execution",
+    "Ownership installs after hierarchy, transform and spatial models, before restoring the clock; later model installation cannot change its revision ordering",
+    "Empty policy preserves legacy checkpoint identity and behavior",
+    "2D hierarchy and 3D spatial checkpoint paths preserve policy and deterministic continuation without changing existing checkpoint version numbers",
+    "All state, schema, module and source revision validation remains active; no arbitrary backend-byte decoder or public game capability is added"
+  ],
+  "qualification": "NOT_RUN"
+}

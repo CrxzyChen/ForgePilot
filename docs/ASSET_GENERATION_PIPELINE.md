@@ -101,10 +101,13 @@ The executable Engine MCP tools are:
 
 Candidate acceptance is deliberately not an agent tool. Codex can compare and
 recommend by stable candidate ID, but a human or configured selection policy
-records the review decision in Studio. That decision proposes an
-`asset.generated.import` ChangeSet; normal ChangeSet approval applies or rolls
-back the file, manifest, provenance, import settings, and owned Scene/Prefab
-references together.
+records the review decision in Studio. The candidate dialog prepares an exact
+`asset.generated.import` ChangeSet and shows the complete additions, replacements
+and deletions before **确认导入**. That single confirmation selects the candidate
+and approves/applies that exact transaction; it does not open a second approval.
+ChangeSet still owns validation, project-baseline checks, audit and rollback of
+the files, manifest and provenance. Additional Scene/Prefab edits outside this
+import require their own normal ChangeSet review.
 
 A generation request includes:
 
@@ -159,17 +162,65 @@ separate permissions and are not implied by generation approval.
 4. Studio submits and displays durable progress, retry, and cancellation state.
 5. Candidate files enter a quarantine/source area and are scanned and decoded
    with size and format limits.
-6. Studio shows side-by-side candidates with the brief and current in-game
-   preview context.
-7. The user selects, rejects, or requests a controlled variation.
-8. Deterministic processors crop, resize, slice, compress, normalize, or
-   transcode the selection.
-9. The importer writes the engine-ready asset and manifest update as one
-   validated ChangeSet.
-10. Relevant scene, visual, audio, and package tests run before commit.
+6. Studio shows candidate previews with the brief. Model review opens the actual
+   GLB beside its verified generation reference; in-game validation follows
+   reviewed import.
+7. Studio prepares and validates the exact import, including deterministic
+   transformations, dependencies, manifest and provenance changes. Preparation
+   does not select the candidate or persist a project ChangeSet.
+8. The user inspects that file scope and confirms import once, or closes,
+   rejects or requests a controlled variation. Confirmation binds the candidate
+   bytes, proposal, project baseline and file scope to a bounded desktop review.
+9. Studio approves and applies that exact ChangeSet, then displays the imported
+   result. A changed candidate, scope or project baseline invalidates the review;
+   Studio must prepare and display a new review before another confirmation.
+10. Relevant scene, visual, audio, and package acceptance follows import; a model
+    preview alone does not qualify gameplay or runtime behavior.
 
 AI may rank or explain candidates, but selection remains human-controlled in
 this round.
+
+For model candidates, open **资源 → 审阅模型候选**, or **打开模型审阅** on
+a candidate card. The single-candidate viewer supports orbit, zoom, camera reset
+and previous/next navigation. Supplier thumbnails are labelled separately from
+actual GLB rendering. Opening, switching or closing a preview does not select,
+import, regenerate or call the provider. The same dialog shows the target files
+and offers **确认导入**, including for an earlier selected-but-not-imported
+candidate. A legacy proposal is reusable only when it contains exactly the
+matching generated import; unrelated operations retain normal ChangeSet review.
+Opening Studio never resumes confirmation or imports pending candidates.
+
+The prepare/confirm/cancel APIs are trusted native desktop actions, not MCP
+candidate-selection or approval tools. Closing or switching cancels outstanding
+preparation; cancellation before commit prevents import. Once the transaction
+commits, the UI reports the actual imported result even if a subsequent list
+refresh fails. Generation payment and reference-upload authorization remain
+separate from candidate import confirmation.
+
+Preview preparation reuses the model worker, binds the current workspace, job,
+candidate and source SHA-256, and preserves path, byte and import-format limits.
+Closing or switching cancels preparation and releases GPU objects and decoded
+images. Reference-image failures are shown separately without hiding a valid
+model. Rig candidates display their bind pose; files without embedded clips are
+labelled accordingly. Supported embedded skeletal and node-transform clips can
+be selected, played, paused, reset and scrubbed. Animation preparation uses the
+existing admitted GLB source and GPU skinning; immutable geometry, weights and
+textures stay resident while only the sampled pose changes. Playback is local
+to the viewport, suspends while hidden, and releases its resources on close or
+replacement. Unsupported deformation features and invalid data remain explicit
+failures. A thumbnail or candidate animation preview does not qualify ordinary
+gameplay, controller bindings or runtime animation behavior.
+
+`asset.register_model_revision` registers a locally prepared static GLB as a
+separate, unselected candidate under its original generation job. Pass the job
+and original candidate IDs, original SHA-256, a project-relative GLB path under
+`.aigame/local/asset-candidates/`, derived SHA-256, and the revision reason.
+Both files are bounded and hash checked; the revised model must pass the same
+strict model-worker admission used for preview. This operation does not repair
+geometry itself, overwrite the original, call a provider, select or import.
+Registration is idempotent for the same original/derived version pair, and
+selection carries the original hash and local-revision record into import
+provenance. Use the original candidate as the parent for subsequent alternatives.
 
 ## Provenance manifest
 

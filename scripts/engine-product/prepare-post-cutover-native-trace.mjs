@@ -1,0 +1,20 @@
+/** Compose proven scalar publication observation with existing native-call marks. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const contract=resolve('docs/development/contracts/N08-POST-CUTOVER-NATIVE-TRACE.json');
+const spec=JSON.parse(readFileSync(contract,'utf8'));
+for(const row of spec.sources)assert.equal(hashFile(row.path),row.sha256,row.path);
+const source=resolve('scripts/engine-product/prepare-post-cutover-gl-state.mjs');
+const scalar=JSON.parse(readFileSync(spec.publicationBuildDerivation,'utf8'));
+let code=readFileSync(source,'utf8');
+const anchor="let code=readFileSync(source,'utf8');";
+assert.equal(code.split(anchor).length,2);
+code=code.replace(anchor,anchor+'\n'+`assert.equal(code.split(${JSON.stringify(scalar.before)}).length,2);code=code.replace(${JSON.stringify(scalar.before)},${JSON.stringify(scalar.after)});`);
+code=code.replaceAll('N08-GL-STATE-QUERIES.json','N08-POST-CUTOVER-NATIVE-TRACE.json');
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/post-cutover-native-build-adapter-')),generated=join(out,'prepare.mjs');
+writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sha256:hashFile(source),contract,contractSha256:hashFile(contract),scalar,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

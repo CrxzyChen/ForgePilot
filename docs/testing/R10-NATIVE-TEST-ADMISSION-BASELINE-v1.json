@@ -1,0 +1,13 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_FAILURE_BASELINE",
+  "command": "node scripts/check-r10-native-test-admission-baseline.mjs",
+  "expectations": [
+    "A normal native project exposes a discovered .test.json and test.run in actual stdio MCP discovery",
+    "Current human shared-command and MCP test.run paths reject NATIVE_STUDIO_COMMAND_UNSUPPORTED instead of executing a legacy backend and reporting a false pass",
+    "A positive native runtime control runs the same scene for two Ticks; the rejected test preserves its live identity, Tick, component state and SDK work sample",
+    "Project and source hashes stay unchanged; BASELINE_CONFIRMED means the missing native project-test executor was reproduced, never acceptance PASS"
+  ],
+  "scope": "Project-test execution gap and noninterference. Distinct from the eight missing installed engine acceptance recipes; solving either alone does not satisfy P59-04 or P63.",
+  "qualification": "NOT_RUN"
+}

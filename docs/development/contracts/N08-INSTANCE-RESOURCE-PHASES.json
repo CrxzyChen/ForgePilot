@@ -1,0 +1,116 @@
+{
+  "identity": "n08-instance-resource-phases/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "createdAt": "2026-10-19T23:49:09.370993+00:00",
+  "qualification": "NOT_RUN",
+  "baseline": "artifacts/engine-product/N08/presentation-instances-progress-iwc9iv2b/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-render-projection.ts",
+      "sha256": "38b3590361508d5e147498c85a39fcaec5a78c3735a2c73267794dfb01fa46a7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-static-leaf-pool.ts",
+      "sha256": "3ca7064927fe38bfc3b57a76da676cf78c5a41fb4720c7bbc272ef2c85ea99ca"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-store.ts",
+      "sha256": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-animation-state-pool.ts",
+      "sha256": "be6acddd999a30d48ee7a4dd9cbdc2add27ab0d9edc3e333a47be26785cf6cad"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\diagnostic-presentation-instance-trace.ts",
+      "sha256": "a630091a9d86afd8e0c9548540a0c49bd3082b9d1ef8c62331a1d5041da648b5"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-presentation-instance-trace.mjs",
+      "sha256": "f183699f7f2126a4676ec56955d654d38cbf9ecf466263d7ba2a7a56e28bcedd"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-instance-resource-phases.mjs",
+      "sha256": "6712c892473e0521474c350977fd70cf4881a7dce5ecd654b6eab4123266a9ef"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-instance-resource-phases.mjs",
+      "sha256": "425245118c51632891decd3b98f81468a07a80566edcc2942dbce030043c5ff4"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-cpu-phase-observer.ts",
+      "sha256": "039251181dbb059b6e91ec4bb1de420a36be082558a427df06e8274ba2c0dded"
+    }
+  ],
+  "scope": "Current unchanged production. Unique preparation instance IDs plus existing bounded128 CPUphase observer, with11 sequential resource-stage boundaries. Full120 original inputs. No browser/CPU profiler/GPUqueries or extra polling.",
+  "bounds": {
+    "scalarRows": 32768,
+    "instanceRows": 32768,
+    "cpuSamples": 128
+  },
+  "analysis": "Match terminal CPU samples to exact instance IDs; reject tick-only matching. Preserve retained-picture/no-ID and incomplete boundary samples explicitly. Stage boundaries are disjoint within resources_camera; nested model_matrix/animation costs overlap and are not added. Generator wall spans and CPUphase elapsed compared only on same instance, excluding yields.",
+  "invariants": [
+    "Production source unchanged. Full admission/ownership and candidate lifecycle retained; instrumentation is isolated in ordinary diagnostic bundles.",
+    "Native UI2,preserveDrawingBuffer true,desynchronized false,RAF-only publication and two0/4ms preparation tasks unchanged.",
+    "Original120input pixel/ledger/lifecycle/retirement assertions and budgets remain.",
+    "Current snapshot+presentationEpoch return shape preserved in observer source anchors."
+  ],
+  "checks": [
+    "Full120input original checks, explicit diagnostic budget result",
+    "Clock mapping/trace loss/capacity controls",
+    "Queue IDs/terminal types/monotonic clock and capture boundaries",
+    "Exclusive interval partition conservation and negative controls"
+  ],
+  "eventSchema": {
+    "rows": [
+      "kind",
+      "rendererTimeMs",
+      "instanceId",
+      "a",
+      "b",
+      "c"
+    ],
+    "kinds": {
+      "1": "start: a=tick,b=sequence,c=origin0task1RAF",
+      "2": "generator step entered",
+      "3": "step exited: a=0GPU-pending1draw-ready2done3error",
+      "4": "cancel",
+      "5": "publish",
+      "6": "fence association: a=fenceId,b=role0controller1main"
+    },
+    "untracked": "A pending instance created before begin has no assigned ID; its step count remains explicit."
+  },
+  "resourceStages": [
+    "resource_indexes",
+    "camera",
+    "actor_controls",
+    "projection_setup",
+    "resource_budget",
+    "shadow_setup",
+    "request_build",
+    "demand_and_cadence",
+    "animation_budget",
+    "animation_prepare",
+    "closure_setup"
+  ]
+}

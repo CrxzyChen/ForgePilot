@@ -1,0 +1,25 @@
+{
+  "identity": "n08-pending-input-scope-checked/1",
+  "status": "FROZEN_BEFORE_RUN",
+  "createdAt": "2026-10-20T01:13:43.318947+00:00",
+  "originalFailure": "artifacts/engine-functional/N08/pending-input-scope/run-ceJfsS/result.json",
+  "corrections": [
+    "Session identity must also update controller observation.session; original mismatched fixture correctlyrejected",
+    "Generated nestedWindows path uses forwardslashes so projectowner receives actual directory"
+  ],
+  "assertions": "All original assertions and candidate unchanged",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-pending-input-scope.mjs",
+      "sha256": "22537913dedd175d5fc593121686d5c3bd001efcec059fc398f36486523d0f08"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-pending-input-scope-checked.mjs",
+      "sha256": "0231e0fce1c95c30fc68ca0ce22f6dc1669a8c931987779b0d467ad26a2e4785"
+    },
+    {
+      "path": "D:\\game-creator\\docs\\development\\contracts\\N08-PENDING-INPUT-SCOPE.json",
+      "sha256": "7fd903ad82eb3fda6fec107a1690257958291b5429df5b723ce1c7e9673c4e3a"
+    }
+  ]
+}

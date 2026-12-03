@@ -1,0 +1,15 @@
+{
+  "version": "r10-native-ui-recovery-close/1",
+  "scope": "Committed disk recovery receipt remains unconsumed when Player close is requested",
+  "cases": { "priorScheduling": ["paused", "running"], "slot": ["valid", "corrupt"] },
+  "assertions": [
+    "Wait for the actual worker wake after recovery, then request close before polling the receipt",
+    "Drain exactly one recovery outcome and close the worker without an extra tick or new input",
+    "Valid recovery installs saved UI and clears old focus and modifiers; corrupt recovery preserves committed UI",
+    "A terminal close keeps scheduling paused, including when recovery would normally resume play",
+    "Slot bytes remain unchanged and repeated close is safe"
+  ],
+  "command": "node scripts/check-r10-native-ui-player-state.ts",
+  "qualification": "NOT_RUN",
+  "notCovered": ["physical OS close input", "GPU rendering", "cancellation before disk recovery commits", "performance qualification"]
+}

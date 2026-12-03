@@ -1,0 +1,13 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Runtime reference catalog derives Schema IDs from the compiled bundled validator closure and commands from the host dispatcher registry, never project files or source directory scans",
+    "Development test recipes are not treated as installed executable tests; absent tests remain unresolved and cannot complete admission",
+    "Studio snapshot and actual MCP capabilities.list return the same admission results and explicit bundled-runtime reference scope",
+    "Mutating a caller-owned catalog does not affect later catalogs; missing registered commands reject complete metadata",
+    "The bundled catalog works in a new process outside the repository with no source Schema files or package.json"
+  ],
+  "scope": "Installed bundle resource availability, not artifact authenticity or execution/performance qualification"
+}

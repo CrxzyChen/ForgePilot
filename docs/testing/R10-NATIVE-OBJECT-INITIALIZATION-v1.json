@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-object-initialization/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Direct initial object projection equals the previous staged initialization for empty, flat and hierarchical metadata and affine matrices",
+    "Missing or extra records/matrices, invalid metadata/matrices, absent parents, cycles and inconsistent inherited flags reject before publication",
+    "Initial counters count each copied record and matrix once; source and observation mutation cannot modify stored state",
+    "Subsequent staged updates retain existing validation, atomic publication and children-index behavior"
+  ],
+  "fixture": { "objects": [0, 1, 8, 512], "performanceObjects": 512 },
+  "commands": ["node scripts/check-r10-native-object-initialization.ts"],
+  "report": "artifacts/r10-native-object-init-v1/run-*/result.json",
+  "scope": "Initialization allocation/correctness only; no changed lifecycle budgets or qualification claim"
+}

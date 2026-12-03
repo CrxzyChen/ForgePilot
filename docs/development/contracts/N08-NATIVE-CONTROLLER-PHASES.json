@@ -1,0 +1,32 @@
+{
+  "identity": "n08-native-controller-phases/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC_BUILD",
+  "hypothesis": "Resolve measured 2.36069ms non-simulation execution into preflight, advance, committed selection, pose sampling, binary conversion before reducing duplicate work.",
+  "stages": [
+    "preflight",
+    "advance",
+    "selection",
+    "pose",
+    "binary"
+  ],
+  "rowLayout": [
+    "stage",
+    "expectedTick",
+    "wallNs",
+    "cpu100ns",
+    "cycles"
+  ],
+  "rowLimit": 4096,
+  "productionChanged": false,
+  "qualification": "NOT_RUN",
+  "sources": {
+    "D:\\game-creator\\scripts\\engine-product\\build-native-run-loop-stages-flush.py": "cfcf940ad6255c770a67d49a22e61575aec5e41a4909e6920343f89386aac12a",
+    "D:\\game-creator\\scripts\\engine-product\\build-native-controller-phases.py": "dccc710a702278870dbbc318a5353649648f7de2276d0fa15237476c65ff55fc",
+    "D:\\game-creator\\scripts\\engine-product\\native-controller-phases.rs": "a1dd4614773c173f3537e85fcaa1ebd4b5f7728b6567209cabdfe96bf719dc4f",
+    "D:\\game-creator\\scripts\\engine-product\\native-run-loop-stages.rs": "04a30f9637515c968050d3233ac8444f6f0db8b1da3c293e609c94e8594b4b4e",
+    "D:\\game-creator\\crates\\engine-runtime\\src\\native_session\\advance_controller.rs": "784c2e4409b1ce110050a709cf73bb335a91ea2bfb8fccc03950462900940fc5",
+    "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\game-runtime.rs": "4a4d5832e9be05a6c29b07c269d05e1b802ba09b938396055432cf5d5f52944f",
+    "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\native-runtime\\run_loop.rs": "cbb54ccc88367a471c5c253ea975126bbf3577998e53eab8c91bc79a6a3282f1",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-stages-analysis.json": "c94a609c67a157201402e864608d45ab80cd193c246b515d1a3fe6e56bee6ca4"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "identity": "n08-input-publication-gate/1",
+  "status": "FROZEN_BEFORE_BUILD_AND_COLLECTION",
+  "createdAt": "2026-10-20T00:43:27.837913+00:00",
+  "baseline": "artifacts/engine-product/N08/screenshot-observer-control-progress-wzajk_b8/result.json",
+  "order": [
+    "ungated",
+    "gated",
+    "gated",
+    "ungated"
+  ],
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-render-projection.ts",
+      "sha256": "38b3590361508d5e147498c85a39fcaec5a78c3735a2c73267794dfb01fa46a7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-static-leaf-pool.ts",
+      "sha256": "3ca7064927fe38bfc3b57a76da676cf78c5a41fb4720c7bbc272ef2c85ea99ca"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-store.ts",
+      "sha256": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-animation-state-pool.ts",
+      "sha256": "be6acddd999a30d48ee7a4dd9cbdc2add27ab0d9edc3e333a47be26785cf6cad"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts",
+      "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "sha256": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-main-draw-state.ts",
+      "sha256": "0a9ccc059245d01ca27bf860dd34e82761be19bc7e022c447d0ab803b588b983"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "sha256": "fd0abeac94563887cf22716d2b221170638bab039702d32c5d66d14db481e5d3"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-gl-validation-ledger.ts",
+      "sha256": "7728df39fd017104651a2463a6ef689d7152a58da897ee335502890439383423"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\input-publication-gate.mjs",
+      "sha256": "ca48bb457a1e8e9f3d8ea6df7fcb5061046a8ea689171150eb1af94db06e8f8b"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-input-publication-gate.mjs",
+      "sha256": "c9ed8750c7a779856400b244b5e570631f61a262b49a777506be23a3a0a1d618"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-input-publication-gate.mjs",
+      "sha256": "d3929aee1cc1b81ee2c860748ea1c93e86698b734c95710b4b53a2a52fd15592"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-input-publication-gate.mjs",
+      "sha256": "00ff6a1f73d9507381c80bccb679d5444e22fb855e7c299a567fb023c8ae4df6"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-studio-engine-profile.mjs",
+      "sha256": "a333128280a58a1013c44db7096c1747690d37f67999536983b361d22604b0d0"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-input-diagnostics-off.mjs",
+      "sha256": "3693456d5f159fb47842e91b5d724275c9cf830d48998d691dc7b13c9deab3cc"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-input-composed-marker.mjs",
+      "sha256": "185d9696c0afce4dc5aeb03b4369a553a88a597acbcc8d34a6718552c3dc0d7f"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-input-capture-page.mjs",
+      "sha256": "4b1dca68db5b02f8601d2506d058c70ef32da1ac569fae1e01074facf037b6e6"
+    }
+  ],
+  "method": "Fresh fullordinarybuild withonly existing3diagnostic editfiles. Workbenchstore adds current session/generation andonebounded lastcommittedinput record at existing inputCommitted boundary; clearsrecord on identity/audit change. No new GPUcalls, CPUprofiler, fence/stage/native trace, timers or product sourcechanges. GatefirstcapturePage until matching session/generation/auditId/inputsequence hascommitTick>ackTick andexistingvisiblecanvas renderTick>=commitTick. Metadata only admitsanattempt; actualPNGcolor remains authoritative.",
+  "preserved": "Original1198object/32actor/4part mixedfixture,600tickwarmup,120identitycheckedalternatinginputs,allactualPNGdecode andeveryattempt,originalrow.startedAt andupperBoundMs,100msP95,2secondactiondeadline,128PNGattemptcap,completeorderedledger,audiobalance,sourcepreservation,normal13processretirement. Missing/stale/future/invalid/error metadatacannotadmitcapture. No timing subtraction.",
+  "bounds": {
+    "inputCount": 120,
+    "maxGatePollsPerInput": 256,
+    "gatePollDelayMs": 2,
+    "actionDeadlineMs": 2000,
+    "retainedCommitRecords": 1,
+    "pngAttempts": 128
+  },
+  "checks": [
+    "23pure admission/identity/failure/metadata/no-mutation checks",
+    "Originalactual120PNG analyser and5negativecontrols unchanged",
+    "Newgate receipt timing/identity/frame-tag/firstPNG-order corruptions",
+    "FullABBA order on samefreshpreparedbuild, retainallbudgets/failures; no singlefavorable replacement"
+  ],
+  "qualification": "Measurement-methodrefinement only. Neither scalarpublication nor reducedobserver overhead proves productionrenderer speedup,physicalscanout,16.7msframe orfullN08acceptance."
+}

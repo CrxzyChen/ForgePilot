@@ -1,0 +1,44 @@
+{
+  "identity": "n08-raf-shadow-preparation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\raf-shadow-before-t_nogtvq\\webgl3d-renderer.ts",
+      "sha256": "4213fb4a2c07c9dd6000e2439404905f3eabed99fbd0368a154456fc430e65b7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\model-shadow-pass.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\raf-shadow-before-t_nogtvq\\model-shadow-pass.ts",
+      "sha256": "690c09d74aed182c5ab9dd46b74eed7e3e2d5cacc55ca26ae8b0b780f658ea5f"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\raf-shadow-before-t_nogtvq\\EngineViewport.tsx",
+      "sha256": "6069c0786511489788cc120326c539669b0ae3288ea53ae4b6a2320bd99c0bc7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\raf-shadow-before-t_nogtvq\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    }
+  ],
+  "observation": {
+    "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-AYdkm4\\capture-x7xggZ\\raf-preparation-analysis.json",
+    "sha256": "501490b6fb81585871eef44c39bb2565cb4058543f0cd99c3fb235e1cf9e8f19"
+  },
+  "change": "For asynchronous controller transactions, build the existing shadow caster list before draw-ready. Retain synchronous ordering. Do not move main visibility/order or shadow pass creation/submission. No new persistent cache; list belongs to original transaction and is dropped by generator return.",
+  "sideEffects": "Preparation can upload missing mesh/model/texture resources and update private visibility/numeric caches. It is not pure CPU. Default framebuffer clear, shadow/main draw, composite and publication remain after draw-ready. Same resource allocation order and allowances.",
+  "invariants": [
+    "Original snapshot/scope/resource/owner cancellation, retained complete picture, normal composition.",
+    "Numeric validation, GL checks, GPU fences, READ output usage, timeouts, two preparation checks, resolution/load/quality unchanged.",
+    "100ms input and16.7ms frame budgets unchanged; measured phase residual is not all movable CPU."
+  ],
+  "checks": [
+    "typecheck and targeted lint",
+    "exact pre-change versus candidate complete PNGs, pending picture, input, resize/device recovery and resource retirement",
+    "actual draw-ready cancellation and original candidate ownership at barrier",
+    "ordinary120input candidate and exact restored control; keep candidate only with justified evidence"
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,8 @@
+{
+  "identity": "n08-cadence-phases-active-fence-probe/1",
+  "status": "FROZEN_BEFORE_CORRECTED_FUNCTIONAL_RUN",
+  "failure": "artifacts/engine-functional/N08/cadence-phases-picture/run-q1zPhY/result.json",
+  "finding": "Forcing TIMEOUT_EXPIRED on a main sync first polled after the required5200ms idle correctly triggers the existing5000ms pending timeout. This synthetic hang must not be used for the idle-success scenario. Production timeout behavior is unchanged and the failure is preserved.",
+  "change": "Tag only test-marked main syncs with creation time. Inject three pending polls only while their age<=250ms; older main syncs use the actual driver result. Original animation-fence injection remains unchanged. Preserve mainDrawWaits>0, idle recovery and all original assertions; no added polls or scheduling.",
+  "qualification": "NOT_RUN"
+}

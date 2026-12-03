@@ -1,0 +1,15 @@
+{
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-native-immutable-projection.ts",
+  "expectations": [
+    "A 512-component recursively frozen JSON-data definition is validated and reused without component deep copies",
+    "Repeated immutable objects reuse a weak identity proof without repeating property-descriptor scans; value validation is still performed",
+    "Mutable and shallow-frozen nested values retain independent copies; accessors, symbols and non-enumerable data do not qualify for reuse",
+    "Returned observations remain independently mutable; normal updates never mutate shared source definitions or other projections",
+    "Invalid intermediate values and invalid later ticks reject the entire batch without publishing values, tick or copy/reuse counters",
+    "Real session opening from the immutable definition cache reuses 512 values; native ticks, checkpoint and restore remain exact",
+    "Reuse is counted separately from actual component copies; no allocation timing or memory qualification inferred from counts"
+  ],
+  "scope": "Derived observation data only. Authoritative Rust world, direct mutable-return contracts, validation budgets and formal lifecycle fixture remain unchanged."
+}

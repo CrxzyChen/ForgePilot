@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "fixture": "release-multi/2 with a second scene retaining all 256 action declarations",
+  "expectations": [
+    "Hold all 256 actions, fill 256 queued inputs and defer all 256 releases",
+    "Manual scene switch changes session and generation, cancels the old control barrier and old accepted queue; latest physical zero intents enter the existing restore-sync path",
+    "New scene has exactly 256 zero inputs, never above queue capacity; first step reports zero held actions",
+    "Input using old session/generation is rejected without changing new-world input accounting",
+    "Repeat three independent native Studio sessions"
+  ],
+  "command": "node scripts/check-r10-native-studio-release-multi.ts",
+  "qualification": "NOT_RUN: manual scene replacement correctness only, not automatic save/load or changed action catalogs"
+}

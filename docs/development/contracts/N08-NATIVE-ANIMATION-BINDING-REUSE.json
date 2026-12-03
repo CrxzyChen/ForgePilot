@@ -1,0 +1,8 @@
+{
+  "identity": "n08-native-animation-binding-reuse/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/worker-render-field-index-progress-hd4idxk5/result.json",
+  "diagnostic": "artifacts/engine-product/N08/studio-engine-profile-prepared-y6r8Jf/capture-UTClCl/direct-worker-timeline-analysis.json",
+  "contract": "In the existing admitted single-mesh transform update path, reuse the previous immutable native animation binding when the existing complete sameNativeAnimation comparison succeeds, including while the world transform changes. Continue the original binding parser/admission on every call and exact Object.is comparison of all native1.8/1.9 binding/playback/speed fields. Changed state/resources/invalid inputs retain original full admission and invalidation. No new cache, history, SDK, wire or simulation behavior; previous per-object drawables already own lifetime. Full-conversion and unsupported paths remain unchanged.",
+  "verification": "Compare current complete render/controller/audio/UI against pre-change projection with actual32actor mixed native sessions for450ticks, covering speed120, play240, pause300/resume330, speed360 and seek420 controls. Require moving drawables with semantically unchanged bindings keep identity, changed bindings remain distinct, prior frozen frames stay unchanged. Reuse current real Worker137frame/full numeric and bad-receipt tests; preserve original projection assertions and failures. Run fresh ordinary Studio window and retain actual failures; byte or identity reduction is not performance qualification."
+}

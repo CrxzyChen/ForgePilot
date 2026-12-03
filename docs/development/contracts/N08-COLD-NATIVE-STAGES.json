@@ -1,0 +1,7 @@
+{
+  "identity":"n08-cold-native-stages/1",
+  "status":"FROZEN_BEFORE_CAPTURE",
+  "baseline":"artifacts/engine-product/N08/studio-engine-profile-prepared-srVuDV/capture-uy1L1P/cold-worker-analysis.json",
+  "method":"Enable existing --trace-compound-cost on the isolated ordinary Windows pipe child. Retain all current Worker stages. Capture stderr at its actual Worker pipe endpoint, piggyback bounded text on existing replies and retain65536byte limit, original client stderr admission and original forwarding. Existing native64handler/64frame cap, release executable and all collector assertions unchanged. No Rust or product source change.",
+  "interpretation":"Pair structured native sequence/Tick and native elapsed durations with observed Worker request identity. Native stderr can perturb timing. Early overload may produce fewer than64 pairs; exact observed coverage must be retained, never fabricate the missing tail. Do not cross-subtract native and JS clock origins or equate wall time with CPU. No N08-02 qualification."
+}

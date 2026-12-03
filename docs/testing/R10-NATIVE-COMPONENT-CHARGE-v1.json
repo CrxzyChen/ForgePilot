@@ -1,0 +1,15 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-component-charge/1",
+  "fixture": { "objects": 512, "active": 256, "ticks": 8 },
+  "expectations": [
+    "Ownership-transferred checkpoint and tick values undergo the same component charge validation without allocating Object.keys arrays for those value records",
+    "Public caller-owned values retain existing key snapshot traversal and independent copies",
+    "Transferred and public paths agree on nested values, UTF-8 charging, safe numbers, depth32, node4096, component65536 and observation1048576 byte limits",
+    "All intermediate ticks are validated; a malformed last tick leaves committed state and work counters unchanged",
+    "Enumerable inherited properties are excluded and own __proto__ data remains ordinary data; returned observations are isolated"
+  ],
+  "command": "node scripts/check-r10-native-component-charge.ts",
+  "qualification": "NOT_RUN",
+  "limitations": "Exact temporary key-array counts and validation behavior only. Sampled allocation findings motivate the change; no claim of lifecycle memory qualification. Internal ownership transfer forbids concurrent mutation or accessors retained from public callers."
+}

@@ -1,0 +1,37 @@
+{
+  "identity": "n08-raf-visibility-preparation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\raf-visibility-before-27vu2jx2\\webgl3d-renderer.ts",
+      "sha256": "3503fbb638b449b694c9c97a60ae1a4b484fbaa168bf4973bad4abc977e9da4c"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\raf-visibility-before-27vu2jx2\\EngineViewport.tsx",
+      "sha256": "6069c0786511489788cc120326c539669b0ae3288ea53ae4b6a2320bd99c0bc7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\raf-visibility-before-27vu2jx2\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/raf-shadow-progress-e9winl2o/result.json",
+  "change": "Prepare main visibility/order before draw-ready only for async selected animation with default weights and a complete shadow preparation. Shadow preparation visits the identical visible3d set, populating all model bindings and source-matching OBJ meshes before culling. Therefore main lookup hits already allocated resources, preserving allocation/budget order. No extra scan/cache or eligibility traversal.",
+  "invariants": [
+    "Clear/target begin/shadow/main GPU submission/composite/publication stay after barrier.",
+    "Same detached snapshot/order/visibility/counters/error checks. One list per transaction, cancelled with generator.",
+    "No-shadow/sync/weight-debug paths keep original order.",
+    "Normal composition,READusage,full numeric/GLvalidation,fences,timeouts,two prechecks,1198objects/32actors/128parts/720p and100ms budget unchanged."
+  ],
+  "checks": [
+    "types/lint",
+    "exact before/candidate PNG/pointer/Scene/idle/resize/device/retirement",
+    "real ready barrier retention/cancel/rebuild",
+    "verify early-list phase makes no GL writes/uploads and no fallback to uncached resource for actual ordinary frames",
+    "ordinary120input contrast; reject regression without hiding failures"
+  ],
+  "qualification": "NOT_RUN"
+}

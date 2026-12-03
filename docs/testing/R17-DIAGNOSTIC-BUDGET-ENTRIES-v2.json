@@ -1,0 +1,46 @@
+{
+  "identity": "r17-diagnostic-budget-entries/2",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "originalCases": [
+    "P88-02-C1",
+    "P88-02-C2"
+  ],
+  "contracts": [
+    "docs/design/R17-DIAGNOSTIC-RETURN-CONTRACT-v1.json",
+    "docs/design/R17-DIAGNOSTIC-MCP-SELECTION-v1.json"
+  ],
+  "originalActor": "scripts/engine/check-r17-diagnostic-mcp-errors.ts",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "preparedDelivery": "artifacts/engine-functional/r17-ordinary-approval-isolation/delivery-P8lgLs/prepared.json",
+  "presets": [
+    "2d",
+    "3d",
+    "mixed"
+  ],
+  "entries": [
+    "human-service",
+    "source-mcp",
+    "packaged-mcp"
+  ],
+  "largePath": "scripts/diagnostic-large.ts",
+  "smallPath": "scripts/diagnostic-small.ts",
+  "sourceUnit": "const = 1;\n",
+  "largeRepetitions": 8000,
+  "smallRepetitions": 1000,
+  "expectedSmallRows": 2000,
+  "maxReturnedDiagnosticBytes": 1048576,
+  "observerRequestTimeoutMs": 90000,
+  "observerWireBytesPerProcess": 16777216,
+  "scope": "Extend the original aggregate/selected overflow, exact path, invalid MCP argument and subsequent fresh-query assertions to three presets and direct registry/source MCP/ordinary private Rust-Electron MCP. Retain complete wire replies. This does not change the original actor or product, or establish full parser/GUI/cost attribution/performance qualification.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "previousProfile": {
+    "path": "docs\\testing\\R17-DIAGNOSTIC-BUDGET-ENTRIES-v1.json",
+    "sha256": "f3ff7566eb03e65cbc0ec4e3e2487e820a5439df07694e992696b1afefd1319c"
+  },
+  "originalActorSnapshot": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-diagnostic-budget-entries\\current-prepared-5967ga5t\\check-r17-diagnostic-budget-entries.mjs",
+    "sha256": "ab70d322aa8bb86518cf45b762e742e9cc2ae2e44ab4e29b0ef14f6074a72047"
+  },
+  "adaptation": "Only optional profile selection; original cases, diagnostic byte/row limits, large/small fixtures and assertions unchanged."
+}

@@ -1,0 +1,17 @@
+{
+  "identity": "r16-two-device-player-journey/2",
+  "status": "FROZEN_BEFORE_PHYSICAL_COLLECTION",
+  "inherits": "docs/testing/R16-TWO-DEVICE-PLAYER-JOURNEY.json",
+  "previousPreparation": "artifacts/engine-functional/r16-two-device-player/prepared-_yjc09jj/result.json",
+  "previousGuard": "artifacts/engine-functional/r16-two-device-player/prepared-_yjc09jj/attempt-8hx1y1gj/result.json",
+  "previousValidation": "artifacts/engine-functional/r16-two-device-player/prepared-_yjc09jj/validation-gjr9u4_0/result.json",
+  "previousOutcome": "Only source/syntax and negative controls ran. Actual inventory has one endpoint; ordinary Player and observer streams never started. V1 analyzer correctly refused the missing capture. No positive source or acoustic two-device case executed. V1 preparation and its actual hardware FAIL remain immutable.",
+  "correction": "Inspection found v1 selecting the next boundary after the window's delayed target. That could skip a real next action already crossed by a delayed window. V2 selects the next boundary after the current action itself, and requires the full quarter-second window to end before it. Keep all original signal IDs, rates, references, gains, 1ms alignment bounds, source assertions and physical workload. No threshold or assertion is relaxed.",
+  "sourceMapping": "Generated collector changes only the version identity. Generated checker changes only the version identity, adds one fail-closed boundary predicate, and replaces the one stable-stage boundary assertion with that predicate. Both generated files reverse exactly to unchanged v1 sources. Original methods, reports and Root product remain unchanged.",
+  "validation": "Reuse exact unchanged v1 protocol/packet/source negative controls and the actual one-device preflight. Verify generated transforms and bindings, syntax, and a new late-window rejection. Reusing the real one-device guard is diagnostic evidence only; future physical execution must perform a fresh real inventory preflight.",
+  "actualAToBToA": "NOT_RUN",
+  "newPositiveSourceAndAcousticChecks": "NOT_RUN",
+  "productSdkCriteriaBudgetsOrWorkloadChanged": false,
+  "qualification": "NOT_RUN",
+  "formalProgress": "33/48;R16accepted3/6;P85-02ACTIVE;fourAudioPlanCasesNOT_RUN"
+}

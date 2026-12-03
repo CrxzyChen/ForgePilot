@@ -1,0 +1,162 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "build",
+    "platform",
+    "backend",
+    "deviceObservation",
+    "capabilities"
+  ],
+  "properties": {
+    "version": {
+      "const": "engine-capability-profile/1"
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engineVersion",
+        "sourceSha256",
+        "target",
+        "configuration"
+      ],
+      "properties": {
+        "engineVersion": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "sourceSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "target": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "configuration": {
+          "type": "string",
+          "maxLength": 64
+        }
+      }
+    },
+    "platform": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "backend": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "deviceObservation": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "capabilities": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "contract",
+          "provider",
+          "scope",
+          "available",
+          "unavailableReason",
+          "requires",
+          "support"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "contract": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "provider": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "scope": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "available": {
+            "type": "boolean"
+          },
+          "unavailableReason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 96
+          },
+          "requires": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "string",
+                  "maxLength": 96
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 65535
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "support": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "implementation",
+              "admission",
+              "sdk",
+              "ordinaryValidation",
+              "performance",
+              "deviceValidation"
+            ],
+            "properties": {
+              "implementation": {
+                "const": "LIMITED"
+              },
+              "admission": {
+                "const": "SUPPORTED_CONTRACT"
+              },
+              "sdk": {
+                "enum": [
+                  "ENGINE_CONSUMED",
+                  "EXPOSED"
+                ]
+              },
+              "ordinaryValidation": {
+                "const": "NOT_RUN"
+              },
+              "performance": {
+                "const": "NOT_QUALIFIED"
+              },
+              "deviceValidation": {
+                "const": "NOT_QUALIFIED"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aigame.local/schemas/engine-capability-profile.json",
+  "description": "Engine-produced observation. Not an authored project input or qualification certificate."
+}

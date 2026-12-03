@@ -1,0 +1,68 @@
+{
+  "identity": "memory-v3-long-window-implementation/1",
+  "status": "IMPLEMENTED_NUMERIC_SUBCHECK_NOT_ACTIVE",
+  "priorR16Implementation": {
+    "path": "D:\\game-creator\\docs\\testing\\MEMORY-v3-NUMERIC-IMPLEMENTATION.json",
+    "sha256": "a78fa7ab90c43bdd971b760def0842280d63e286acb33ddcb3ae62183a63f82b"
+  },
+  "method": {
+    "path": "D:\\game-creator\\docs\\testing\\MEMORY-v3-LONG-WINDOW-SUBCHECK.json",
+    "sha256": "76df4723cdb590a3e39c910329add30f8362dbb6b3e39ce864e6c8a2aa8790ba"
+  },
+  "implementation": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine\\memory_long_window_v3.py",
+      "sha256": "cfefbd3ce6309b42a6e4d53c397daaac4ae33e11c4dc17b0fe793b2bdf8158c1"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine\\check-memory-long-window-v3.py",
+      "sha256": "7c4084e71c6bafb92a3f1724377820526b6b933e835c5171e7fa41b983dcab8c"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine\\evaluate-memory-long-window-v3.py",
+      "sha256": "e72ca0b2e42140713b1f1078dc89e8e28c4d88f8dd22ca988f5aa5d0b9b34505"
+    }
+  ],
+  "commands": [
+    "python -X utf8 scripts/engine/check-memory-long-window-v3.py",
+    "python -X utf8 scripts/engine/evaluate-memory-long-window-v3.py --legacy-matrix artifacts/engine-functional/r18-long-run-matrix/run-rbsj5rdf/record.json",
+    "python -X utf8 scripts/engine/evaluate-memory-long-window-v3.py --manifest <hash-bound-prospective-input.json>"
+  ],
+  "controls": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\memory-v3-proposal\\long-controls-d20jmiq0\\result.json",
+    "sha256": "37690592035a0f6f1cb2fc68c5b100873509bf26f451ce0e1d4283a6546c33c8"
+  },
+  "controlCounts": {
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0
+  },
+  "existingDurationCompatibility": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\memory-v3-proposal\\long-evaluation-o9x5dykb\\result.json",
+    "sha256": "be53ddcf47791c1b3e0bd42151762cbdc533f1c53d36c429a2760edba363ffcf"
+  },
+  "implemented": [
+    "Raw36000slot coverage and coherent PID/native-birth sums",
+    "Fixed60one-minute medians and predeclared comparable strata",
+    "Actual elapsed-minute slope times60 and positive-owner anti-cancellation",
+    "All transition and nonpersistent-owner bytes retained in sampled peaks",
+    "Observed peak failures survive insufficient phase coverage",
+    "Scoped non-admitting references for P91-01-C3 and P91-02-C3",
+    "Hash-bound command-line inputs and offline existing-duration compatibility report"
+  ],
+  "correction": "Existing R18 cadence is30seconds.100ms is a proposed additional numerical observation obligation, not already present original sampling. No100ms samples or exact FILETIME births can be reconstructed from those snapshots.",
+  "notImplemented": [
+    "New long-run native timeline collector integration and observer-equivalence validation",
+    "Prospective stratum schedule and original600frame warmup binding; comparability must be demonstrated before a run",
+    "R17 control-process scoped adapter",
+    "Whole profile admission of source/runtime/hardware identity, frozen chronology, resource lifetime, repetitions and all original assertions",
+    "Policy adoption and product memory repair"
+  ],
+  "nextExecutableWork": "Complete remaining host-specific adapters and evidence composition. Reuse the existing native100ms observer for a future collector integration, validate overhead in a bounded preflight, and prove the complete event schedule supports comparable strata before any60minute numeric run. Do not schedule a replacement six-hour matrix merely because historical coverage is insufficient.",
+  "previousGoalTurnClassification": "PROGRESS: R16 numerical evaluator and42negative/boundary controls were implemented; current turn extends executable raw-window decisions to R18 and establishes exact legacy-data incompatibilities.",
+  "newWorkloadRuns": 0,
+  "policyActivated": false,
+  "formalProgress": "33/48",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

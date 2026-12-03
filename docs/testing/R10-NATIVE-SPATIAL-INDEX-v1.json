@@ -1,0 +1,21 @@
+{
+  "acceptanceId": "P60-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Engine-owned 3D AABB broad-phase index; 2D uses degenerate Z bounds. SDK, transform consumption and Player integration are still required for complete P60-01.",
+  "limits": { "objects": 65536, "queryResults": 256, "absoluteCoordinate": 1000000000 },
+  "semantics": [
+    "Inclusive finite AABBs, stable semantic object IDs, layer-mask and enabled/visible filters",
+    "Region returns lexically ordered IDs; nearest uses squared point-to-box distance then ID; ray returns box entry distance along a normalized direction then ID",
+    "Ray directions must have norm greater than 1e-12; ray length is finite and nonnegative; no exact triangle or physics hit is implied",
+    "Unchanged updates do no refit; changed leaves update only their ancestry; removal leaves no query result; internal node indices never escape",
+    "Invalid updates leave the index unchanged; count and numeric bounds are validated before mutation"
+  ],
+  "fixtures": [
+    "Three-level translated hierarchy plus independent static branch, supplied as changed world bounds, compared to a full rebuilt index",
+    "Equal-distance objects, 2D and 3D regions, ray start inside a box, parallel rays, zero ray, filtering and deletion",
+    "Seeded 512-object mutation sequence compared with an independent linear query oracle",
+    "Monotonic 4096-object insertion must keep tree height below 32; local region must visit fewer than 256 nodes"
+  ],
+  "command": "cargo test -p ai-game-script-host --lib native_spatial --offline"
+}

@@ -1,0 +1,12 @@
+{
+  "identity": "r17-mcp-output-native-ownership/2",
+  "status": "FROZEN_BEFORE_RECOLLECTION",
+  "functionalProfile": "docs/testing/R17-MCP-OUTPUT-NATIVE-v1.json",
+  "actualFailure": "artifacts/engine-functional/r17-mcp-output-native/run-hhy591j4/result.json",
+  "originalObserver": "artifacts/engine-functional/r17-mcp-output-native/run-hhy591j4/observer-original.py",
+  "finding": "All three actual Rust/Electron functional cases passed. Original observer incorrectly counted the test actor's own pre-existing conhost.exe as a product descendant and failed retirement after15seconds. Raw final sample binds actor11360/conhost25112; no launcher/Electron remains in that sample.",
+  "correction": "Admit product roots only by recorded launcher PID plus creation-time interval. Recursively admit observed descendants through PID/birth-ordered parent identities, retain admitted keys for later orphan observations. Exclude no executable by name. Only this observed product ownership set must become absent for five consecutive measured samples. Harness ownership is recorded separately.",
+  "unchanged": "Original three functional case identities/assertions, report bytes, fixed timings, actual production launch contract, private binaries/bundles and all raw failures.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,9 @@
+{
+  "identity": "n08-frustum-version-hit/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "before": "artifacts/engine-product/N08/frustum-version-hit-before-82pztvqo/result.json",
+  "evidence": "Current ordinary control-renderer-cpu/run-9ElTJp source-mapped sample attribution still identifies visibleProjected as a hot method. Source performs two versionMatrices WeakMap lookups before checking an existing exact validated row, including every unchanged hit.",
+  "change": "First compare the existing row's validated projection/model token identities, depth, outline and six exact bound values. On this exact hit, return its prior result and update the original seen/reused counters. Only misses resolve both private version tokens and verify multiply before the original oracle/copy/insertion path. No new cache or retained object, capacity/byte-accounting change, broader identity shortcut or numeric-validation skip.",
+  "proof": "A projected row can only be installed after both tokens resolve and the visibility oracle succeeds. Its strong token references keep their WeakMap associations live. A matching token identity therefore reuses that row's prior admission. Foreign/stale-to-row tokens, changed bound/depth/outline, absent rows and legacy rows still take the original validation path. Version tokens and copied matrices are not public engine handles.",
+  "validation": "Preserve original projected-frustum oracle/invalidation/negative/capacity assertions. Compare current and frozen previous classes with actual1024static fixture transforms, main/shadow versions,60warm frames; count only token-keyed WeakMap.get calls, with original callback/output isolation. Invalid tokens must still fail after a hot hit. Validate pruning/clear and bounded counts, plus a paired isolated hit-path timing diagnostic. Rebuild and run actual ordinary window; do not infer full16.7ms/60Hz/100ms qualification or GPU speedup from hit work alone."
+}

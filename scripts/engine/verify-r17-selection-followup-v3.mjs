@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import ts from 'typescript';
+
+const base = resolve('artifacts/engine-functional/r17-selection-followup-verification'); mkdirSync(base, { recursive: true }); const out = mkdtempSync(join(base, 'run-'));
+const roots = ['studio/workspace/runtime-control-service.ts', 'scripts/engine/check-r17-recording-selection-v2.ts', 'scripts/engine/diagnose-r17-bundled-authoring-stages-v2.ts', 'scripts/engine/diagnose-r17-proposal-worker-cpu-v3.ts'];
+const config = ts.readConfigFile('tsconfig.json', ts.sys.readFile); assert(!config.error);
+const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, process.cwd());
+const program = ts.createProgram(roots, { ...parsed.options, incremental: false, composite: false, noEmit: true });
+const diagnostics = ts.getPreEmitDiagnostics(program);
+const diagnosticText = ts.formatDiagnostics(diagnostics, { getCanonicalFileName: f => f, getCurrentDirectory: () => process.cwd(), getNewLine: () => '\n' });
+writeFileSync(join(out, 'typecheck.txt'), diagnosticText);
+const lint = spawnSync(process.execPath, [resolve('node_modules/oxlint/bin/oxlint'), ...roots], { encoding: 'utf8', windowsHide: true });
+writeFileSync(join(out, 'lint.txt'), lint.error ? String(lint.error) : `${lint.stdout ?? ''}${lint.stderr ?? ''}`);
+const sha = path => createHash('sha256').update(readFileSync(path)).digest('hex');
+const files = [...new Set([...roots, process.argv[1], 'tsconfig.json', 'package-lock.json', ...program.getSourceFiles().map(f => f.fileName).filter(f => !f.includes('node_modules') && !f.includes('typescript/lib'))])];
+const report = { identity: 'r17-selection-followup-verification/1', status: diagnostics.length === 0 && lint.status === 0 ? 'PASS' : 'FAIL', roots, diagnostics: diagnostics.length, lintExitCode: lint.status, inputs: Object.fromEntries(files.map(p => [p, sha(p)])), artifacts: { 'typecheck.txt': sha(join(out, 'typecheck.txt')), 'lint.txt': sha(join(out, 'lint.txt')) }, initialProfileScriptTypeDiagnostic: { file: 'scripts/engine/diagnose-r17-proposal-worker-cpu.ts', sha256: sha('scripts/engine/diagnose-r17-proposal-worker-cpu.ts'), code: 18047, line: 16, message: "'child.stderr' is possibly 'null'.", correction: 'Versioned type-only assertion; executed diagnostic and profile remain unchanged.' }, qualification: 'NOT_RUN', formalAdmission: false };
+writeFileSync(join(out, 'result.json'), JSON.stringify(report, null, 2) + '\n'); console.log(JSON.stringify({ result: join(out, 'result.json'), status: report.status, diagnostics: diagnostics.length, lintExitCode: lint.status }));
+if (report.status !== 'PASS') process.exitCode = 1;

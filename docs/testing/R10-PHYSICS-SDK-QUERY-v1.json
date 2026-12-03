@@ -1,0 +1,25 @@
+{
+  "acceptanceId": "P61-01",
+  "fixtureRevision": "native-physics-query/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "contract": "ctx.queryPhysicsSnapshot is installed only for a selected resident physical world. A strict dimension 2d/3d and ray/overlap discriminated request queries the last committed solver snapshot for every callback in a Tick. The function is callback-scoped; results are independent values. No handles, writable solver objects, JSON text transport, cloned solver or full-world serialization enter this path.",
+  "requests": {
+    "ray": "{kind:'ray',dimension,origin:number[N],direction:number[N],distance:number,limit:1..256,filter?}",
+    "overlap": "{kind:'overlap',dimension,position:number[N],shape:{kind:'ball',radius}|{kind:'box',halfExtents:number[N]},limit:1..256,filter?}. Box overlap is axis-aligned; rotation is not accepted.",
+    "filter": "{memberships?:u32,mask?:u32,includeSensors?:boolean,exclude?:bodySemanticId}. Defaults: all memberships/mask, sensors excluded, no exclusion. Unknown exclusion rejects, never silently ignored.",
+    "bounds": "Validate finite JS f64 before f32 conversion: coordinates/direction +/-10000, distance 0..10000, radius/half extents .001..1000. Direction squared length after f32 conversion must be at least 1e-12. Strict keys and exact dimension lengths. Unknown fields and wrong dimension reject SDK_PHYSICS_QUERY_INVALID. Backend hit overflow returns PHYSICS_QUERY_HIT_LIMIT, never truncates."
+  },
+  "output": "{snapshotTick,hits:[{body,transform:{object,component},distance?,point?,normal?}]}. Ray hits sort by distance then semantic body ID, overlap by body ID. Maximum256; no work counters or internal handles in guest output.",
+  "cost": "Resident BVH query with worst-case O(B) candidates, O(H log H) ordering and O(H log B) binding lookup, H<=256. Work counters expose query requests/returned hits on the host. Existing insertion and pose leaf counters demonstrate queries reuse resident acceleration data. Output allocation proportional to bounded hits; no persistent query cache or physics snapshot clone.",
+  "expectations": [
+    "Both 2D and 3D ray geometry, overlap, layer/sensor/exclusion filtering and stable tie ordering match frozen backend examples; distance absolute tolerance .00001",
+    "Multiple callbacks observe the same solver snapshot; a moving body appears at its advanced pose on the next Tick; input result mutation cannot change solver state",
+    "Expired captured function rejects SDK_VIEW_EXPIRED before evaluating request getters; wrong dimension, nonfinite/out-of-range values, unknown fields, invalid limit, unknown exclusion and hit overflow reject",
+    "Guest query failure before engine phase rolls back component/state writes and does not advance solver; caught malformed requests do not change authority or future query results",
+    "Queries do not reconstruct bodies/BVH or capture solver checkpoints; query work counters rise while cold checkpoint and insertion counters remain unchanged",
+    "Ordinary /6 and /7 project scripts type-check and run in fresh native processes and independent development Player; declaration and capability discovery agree, while manifests without physics report capability selection required",
+    "Motion commands, character API, physical persistence, real-window and performance qualification remain separate incomplete work"
+  ],
+  "command": "cargo test --locked -p ai-game-script-host --lib physics_sdk_query; node scripts/check-r10-physics-project.ts",
+  "qualification": "NOT_RUN"
+}

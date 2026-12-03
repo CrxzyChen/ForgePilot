@@ -1,0 +1,49 @@
+{
+  "identity": "n08-commit-gap-tail/1",
+  "status": "FROZEN_BEFORE_INSTRUMENTATION",
+  "createdAt": "2026-10-20T16:39:53.077815+00:00",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\runtime-host\\native-host-scheduler.ts": "bfac719fd33c065ab47ad25a9a7148430396cb35d07f317449e7261131ad476d",
+    "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts": "afc3fb9182f3fb1a75b152ac5b7ab0cbff34853407c94792b100d56c7ae3aa3a",
+    "D:\\game-creator\\studio\\runtime-host\\native-commit-ledger.ts": "3e9076864dc754b27fbae8bfd5dc8599c4a1b31307044531cc9c3ee1d6ac58b8",
+    "D:\\game-creator\\crates\\engine-runtime\\src\\host_schedule.rs": "3a23ebbb354f4fc88107ff142932e7a3ff999f8e38f1bc962888b9654e004a81",
+    "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\native-runtime\\host_schedule_port.rs": "d3f1fad1e6e90b1c8d69c25c1f58fdd14fee05eb63995b1d0b84a9a3ad8745a3",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-studio-engine-profile.mjs": "a333128280a58a1013c44db7096c1747690d37f67999536983b361d22604b0d0",
+    "D:\\game-creator\\scripts\\engine-product\\check-studio-engine-profile.mjs": "6503180f3dd2811dd14f97295fa41e389891de27d69c078e2ddc3c7b8b71e2d7"
+  },
+  "scope": "Isolated ordinary Studio mixed1198; existing4200 callback/600warm/3600measured gate and full ledger. No performance candidate or production source edits.",
+  "collector": "Two isolated main-process TS hooks only. Preallocated131072 rows of sixFloat64 fields, <=6MiB numeric storage; GC2048x5 fields via node:perf_hooks PerformanceObserver, no forcedGC, CPU profiler or renderer/GPU tracing. Seal once on app will-quit; no per-tick file writes.",
+  "schema": [
+    "nodePerformanceMs",
+    "event",
+    "schedulerOwner",
+    "epoch",
+    "permit",
+    "value"
+  ],
+  "events": {
+    "1": "permit received before advance",
+    "2": "advance promise resolved",
+    "3": "before complete send",
+    "4": "complete enqueued",
+    "5": "complete stdin write (value request id)",
+    "6": "ack received (value request id, epoch/permit zero)",
+    "7": "complete promise resolved",
+    "9": "overload (value debtNs)",
+    "10": "chunk begin (value beforeTick)",
+    "11": "advance RPC posted",
+    "12": "publication flush/input submit finished before await",
+    "13": "advance receipt resolved",
+    "14": "accounting/UI publication done",
+    "15": "runtime emit returned",
+    "16": "chunk finally"
+  },
+  "analysis": "Use the unchanged phase collector on the current binary-pose production source. Join exact owner/epoch/permit and Tick, then analyze consecutive native completion gaps. Native gap minus current step duration includes prior post-step work, intended pacing, transfers and pre-step work, not pure overhead. Infer start spacing only with explicit unmeasured gap between elapsed sampling and completion-clock sampling. For each pair, main previous receipt-resolution -> next RPC posting is causally inside the two native completions; report its phase and same-main GC intersections. Outside that interval remains unassigned; do not subtract absolute native/Node clocks or claim GC causality from total-window percentages. Preserve signed differences and the fixed600warm/3600 window.",
+  "validation": "One fixed complete4200draw diagnostic window; no favorable retries. Check complete exact Tick/permit joins, same-owner/epoch adjacency, nonfinite/order/capacity/failure rejection and partition conservation; negative controls. Original budgets, overload failure and device deferrals remain. No production change is accepted from a diagnostic run alone.",
+  "invariants": "preserveDrawingBuffer true/desynchronized false,RAF-only,mainfence,ordinary0/4ms max2tasks,fullvalidation/fixedTick/100ms debt guard unchanged",
+  "qualification": "NOT_RUN",
+  "previous": "D:\\game-creator\\artifacts\\engine-product\\N08\\binary-pose-final-verification.json",
+  "previousSha256": "f9474746413fd1af7d7b1a75ed28a40b60c42cc4dd597e5f61af13e540d18d9b",
+  "ordinaryBaseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-Q2LIHk\\capture-0pI801\\result.json",
+  "ordinaryBaselineSha256": "4a557df8ab94dd088a14304ebe2cfc15fff52fe4a9c1132030b6c33613b96441"
+}

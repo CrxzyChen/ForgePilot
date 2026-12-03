@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const gatePath=resolve('artifacts/engine-functional/N08/ordinary-input-entry/run-oQfGgU/result.json'),gate=JSON.parse(readFileSync(gatePath,'utf8'));
+const source=Object.keys(gate.hashes).find(p=>p.includes('ordinary-input-capture-adapter-')&&p.endsWith('capture.mjs'));assert(source);assert.equal(hashFile(source),gate.hashes[source]);
+const contract=resolve('docs/development/contracts/N08-INPUT-CAPTURE-PAGE.json');let code=readFileSync(source,'utf8');const edits=[];
+function replace(before,after){assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});}
+replace("'ordinary-input-entry','WORKBENCH_INPUT_BRIDGE_COMPOSED_PIXEL_NOT_PHYSICAL_QUALIFICATION'","'input-capture-page','WORKBENCH_INPUT_COMPOSITED_PAGE_PIXEL_NOT_PHYSICAL_QUALIFICATION'");
+replace('exitPromise, cdp, normal = false;','exitPromise, cdp, mainCdp, normal = false;');
+replace("p.entry, '--remote-debugging-address=127.0.0.1'","p.entry, '--inspect=127.0.0.1:0', '--remote-debugging-address=127.0.0.1'");
+replace("state.sharpVersions=sharp.versions;",`state.sharpVersions=sharp.versions;
+    const inspector=readFileSync(join(out,'stderr.log'),'utf8').match(/Debugger listening on (ws:\\/\\/127\\.0\\.0\\.1:\\d+\\/[^\\s]+)/u);assert(inspector);mainCdp=await connect(inspector[1]);
+    const invalid=await mainCdp.call('Runtime.evaluate',{expression:'globalThis.__n08CapturePagePixel({x:-1,y:0,width:1,height:1})',awaitPromise:true,returnByValue:true});assert(invalid.exceptionDetails);state.captureBoundsRejected=true;
+    const capturePixel=async()=>{const {x,y,width,height}=state.pixelClip;const r=await mainCdp.call('Runtime.evaluate',{expression:'globalThis.__n08CapturePagePixel('+JSON.stringify({x,y,width,height})+')',awaitPromise:true,returnByValue:true});assert(!r.exceptionDetails,JSON.stringify(r.exceptionDetails));return r.result.value;};`);
+replace("response=await cdp.call('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false,clip:state.pixelClip})",'response=await capturePixel()');
+replace("    if(state.inputMode==='continuous')await command('runtime.pause');","    mainCdp.close();mainCdp=undefined;\n    if(state.inputMode==='continuous')await command('runtime.pause');");
+replace('cdp?.close(); saveState();','mainCdp?.close();cdp?.close(); saveState();');
+replace('Semantic automation command through ordinary Tick and renderer to verified composited PNG receipt/decode; not physical keyboard, OS scanout or photons.','Identity-checked Workbench input through ordinary Tick and renderer to Electron capturePage composed PNG receipt/decode, including all observation time; not physical keyboard, OS scanout or photons.');
+replace('[process.argv[1],import.meta.filename,','[process.argv[1],import.meta.filename,'+[import.meta.filename,source,gatePath,contract,resolve('scripts/engine-product/prepare-input-capture-page.mjs')].map(p=>JSON.stringify(p)).join(',')+',');
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/input-page-capture-adapter-')),generated=join(out,'capture.mjs');writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),contract,contractSha256:hashFile(contract),edits,generated,generatedSha256:hashFile(generated)},null,2));await import(pathToFileURL(generated).href);

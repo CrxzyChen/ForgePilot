@@ -1,0 +1,22 @@
+{
+  "identity": "r16-audio-fixture-allocation-control/1",
+  "task": "P85-01-C4",
+  "hypothesis": "The isolated probe reconstructs each WAV through atob plus Uint8Array.from per scene. Quantify fixture-only transient allocation before attributing its RSS growth to product WebAudio.",
+  "arms": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate"
+  ],
+  "cycles": 30,
+  "candidate": "Only private fixture loader conversion changes to native Uint8Array.fromBase64. Same bytes, hashes, calls, immutable PCM copies, native decodes and32voice start/stop workload. Product unchanged.",
+  "signal": {
+    "allThreePairsLower": true,
+    "minimumMedianPeakRendererReductionMiB": 8,
+    "maximumCandidateToBaselinePeakRatio": 0.8
+  },
+  "decision": "A signal attributes isolated reproducer growth to its fixture loader; it does not fix or explain the actual Workbench process tree. No full Workbench retry.",
+  "qualification": "NOT_RUN"
+}

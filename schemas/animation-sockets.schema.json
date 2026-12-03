@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "sockets"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "id": {
+      "type": "string",
+      "pattern": "^socket-set:[a-z0-9][a-z0-9_./-]*$",
+      "maxLength": 160
+    },
+    "sockets": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "skeletonId", "boneId", "offset"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^socket:[a-z0-9][a-z0-9_./-]*$",
+            "maxLength": 160
+          },
+          "skeletonId": {
+            "type": "string",
+            "pattern": "^skeleton:[a-z0-9][a-z0-9_./-]*$",
+            "maxLength": 160
+          },
+          "boneId": {
+            "type": "string",
+            "pattern": "^bone:[a-z0-9][a-z0-9_./-]*$",
+            "maxLength": 160
+          },
+          "offset": {
+            "type": "array",
+            "minItems": 16,
+            "maxItems": 16,
+            "items": { "type": "number" }
+          }
+        }
+      }
+    }
+  }
+}

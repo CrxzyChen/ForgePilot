@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
+const paths=['scripts/check-p47-animation-instance.ts','scripts/check-p48-animation-source11.ts','scripts/check-p51-constraints.ts','scripts/check-p51-morph.ts','scripts/check-p51-morph-retarget.ts','scripts/check-p52-bone-lod.ts','scripts/check-r10-capability-schemas.ts'];
+const preparations=['artifacts/engine-functional/r17-lazy-schema-validation/prepared-am0ROQ/preparation.json','artifacts/engine-functional/r17-typescript-loader/prepared-CXEI1s/preparation.json'];
+const source=[...new Set([process.argv[1],...paths,...preparations,...preparations.flatMap(p=>JSON.parse(readFileSync(p,'utf8')).changes.map(c=>c.path)),'studio/commands/domains/animation-queries.ts','studio/resource-validation/deferred-schema-validator.ts','studio/compiler/installed-typescript.ts','package-lock.json','target/debug/game-runtime.exe','target/debug/kernelctl.exe','target/debug/ai-game-player.exe'])];
+const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');const hashes=Object.fromEntries(source.map(p=>[p,sha(p)]));
+const base=resolve('artifacts/engine-functional/r17-original-cold-checks');mkdirSync(base,{recursive:true});const out=mkdtempSync(join(base,'run-'));const cases=[];
+for(const [i,path]of paths.entries()){const child=spawnSync(process.execPath,[path],{encoding:'utf8',windowsHide:true,timeout:30000});const stdout=join(out,`${i}-stdout.txt`),stderr=join(out,`${i}-stderr.txt`);writeFileSync(stdout,child.stdout??'');writeFileSync(stderr,`${child.stderr??''}${child.error??''}`);cases.push({id:path,status:child.status===0?'PASS':'FAIL',exitCode:child.status,stdout,stdoutSha256:sha(stdout),stderr,stderrSha256:sha(stderr),originalAssertionsChanged:false,scope:'Original source parser/CPU controls/capability-schema checks; no whole round or window/device admission.'});}
+for(const [p,h]of Object.entries(hashes))assert.equal(sha(p),h,p);
+const result={identity:'r17-original-cold-source-regression/1',status:cases.every(c=>c.status==='PASS')?'PASS':'FAIL',cases,failures:cases.filter(c=>c.status!=='PASS'),skips:[],hashes,qualification:'NOT_RUN',formalAdmission:false};const resultPath=join(out,'result.json');writeFileSync(resultPath,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({result:resultPath,status:result.status,cases:cases.map(c=>({id:c.id,status:c.status}))}));if(result.status!=='PASS')process.exitCode=1;

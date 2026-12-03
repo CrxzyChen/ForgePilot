@@ -1,7 +1,9 @@
+import { assertGameSdkProject } from '../compiler/game-sdk-contract.ts';
 import { randomUUID, createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import {
   closeSync,
+  unlinkSync,
   existsSync,
   mkdirSync,
   openSync,
@@ -13,18 +15,10 @@ import {
 import { hostname } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 
-import {
-  runProjectDoctor,
-  type ProjectDoctorOptions,
-} from './project-doctor.ts';
+import { runProjectDoctor, type ProjectDoctorOptions } from './project-doctor.ts';
 import { readProjectManifest } from './project-schema.ts';
 import { composeProject } from './template-composer.ts';
-import {
-  ProjectError,
-  type CreateProjectRequest,
-  type DoctorReport,
-  type ProjectSummary,
-} from './project-types.ts';
+import { ProjectError, type CreateProjectRequest, type DoctorReport, type ProjectSummary } from '../contracts/project.ts';
 
 type ProjectManagerOptions = {
   templateRoot: string;
@@ -62,7 +56,8 @@ function projectNamespace(name: string): string {
     .replace(/[^a-z0-9_-]+/gu, '-')
     .replace(/^-+|-+$/gu, '')
     .slice(0, 48);
-  if (ascii) return ascii;
+  // Native admission requires scene namespaces to start with a lowercase letter.
+  if (ascii) return /^[a-z]/u.test(ascii) ? ascii : `game-${ascii}`.slice(0, 48);
   return `game-${createHash('sha256').update(name).digest('hex').slice(0, 10)}`;
 }
 
@@ -121,6 +116,11 @@ export class ProjectManager {
         '请先关闭当前项目再创建新项目。',
       );
     }
+    if (request.runtimeSdk !== undefined && request.runtimeSdk !== 'game-sdk')
+      throw new ProjectError(
+        'PROJECT_SDK_UNSUPPORTED',
+        'Only Game SDK creation is supported.',
+      );
     const name = request.name.trim();
     if (!name || name.length > 80) {
       throw new ProjectError(
@@ -161,8 +161,10 @@ export class ProjectManager {
         templateRoot: this.#options.templateRoot,
         name,
         namespace,
+        projectScope: `local-${randomUUID().replaceAll('-', '')}`,
         engineVersion: this.#options.engineVersion,
         preset: request.preset,
+        runtimeSdk: request.runtimeSdk,
       });
       renameSync(temporary, target);
     } catch (error) {
@@ -193,6 +195,7 @@ export class ProjectManager {
     }
     const root = resolve(projectRoot);
     const manifest = readProjectManifest(join(root, 'project.aigame.json'));
+    assertGameSdkProject(root);
     this.#acquire(root);
     this.#remember(root);
     return {
@@ -207,7 +210,7 @@ export class ProjectManager {
     const { lockPath, lock } = this.#active;
     try {
       const current = JSON.parse(readFileSync(lockPath, 'utf8')) as LockRecord;
-      if (current.token === lock.token) rmSync(lockPath, { force: true });
+      if (current.token === lock.token) unlinkSync(lockPath);
     } finally {
       this.#active = null;
     }

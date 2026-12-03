@@ -1,0 +1,42 @@
+{
+  "identity": "n08-render-worker-feasibility/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "baseline": "artifacts/engine-product/N08/private-patch-index-progress-guq9x7et/result.json",
+  "sources": [
+    {
+      "path": "studio/electron/renderer/webgl3d-renderer.ts",
+      "sha256": "4fba4f95d8e2b994522efd74e819bf7b764cf678ffc533125a78772be5b9c398"
+    },
+    {
+      "path": "studio/electron/renderer/webgl-controller-model-resource.ts",
+      "sha256": "b6991cc172c7caf499f8e58f2ae3a69ac9258a8b70d999b14805f5e9c8f93ada"
+    },
+    {
+      "path": "studio/electron/renderer/selected-skin-output-pool.ts",
+      "sha256": "fd0abeac94563887cf22716d2b221170638bab039702d32c5d66d14db481e5d3"
+    },
+    {
+      "path": "studio/electron/renderer/linear-composite-target.ts",
+      "sha256": "dbe37f03c8e1368cd43abc8825178ded5cf721f057ee881df281837875df4f03"
+    },
+    {
+      "path": "studio/electron/renderer/model-shadow-pass.ts",
+      "sha256": "690c09d74aed182c5ab9dd46b74eed7e3e2d5cacc55ca26ae8b0b780f658ea5f"
+    },
+    {
+      "path": "scripts/fixtures/controller-viewport-capture.ts",
+      "sha256": "c85cbd872b4274b32c4420811bd574778edbb566d56005a41e608a442bd95e8b"
+    }
+  ],
+  "scope": "Isolated actual Electron dedicated Worker runs unchanged production WebGL3D renderer on an OffscreenCanvas. Capture admitted inputs/resources from actual EngineViewport fixture at0,121,135. Compare complete raw3D RGBA pixels against an isolated main-thread invocation of the same renderer using identical cloned inputs. Preserve32actors/128parts, controller GPU certificate/full validation,shadow/main/composite,1280x720 and actual resource data. Not ordinary-entry performance or full mixed-frame acceptance.",
+  "boundary": "Only3D pass feasibility; explicitly record omitted drawSelected2dOverlay callback and images. Reject nonempty HTMLImageElement map rather than silently ignoring content. Model textures use cloned ImageBitmap bindings; remove only resource close callbacks. Main thread source resources remain untouched. No production changes, scheduling policy changes, SDK/protocol changes or automatic active-client replacement.",
+  "ownership": "One outstanding request per Worker, bounded3snapshots, copied source resources per request explicitly accounted as prototype cost; no hidden zero-copy claim. Worker retains one canvas/context across snapshots, stable owner and fresh content epoch. Readback only after ready; transfer fresh complete output buffer to main, assert detached. All GPU objects and cloned bitmaps disposed on explicit close, worker acknowledges then host terminates; errors/timeouts fail and preserve artifacts.",
+  "checks": [
+    "All3D pixel bytes equal at3source snapshots; descriptor/count/viewport identity retained",
+    "Real GPU certified output/pending count and normal cleanup zero GL owners",
+    "Worker own clock draw/callback timing and main roundtrip distinct; no timing qualification",
+    "Current architecture guard and explicit unimplemented production boundaries"
+  ],
+  "qualification": "NOT_RUN",
+  "driver": "Symmetric bounded16ms timer polling in both realms solely for feasibility; not production RAF/two-task scheduling or a timing comparison to ordinary entry. Worker OffscreenCanvas has diagnostic empty dataset for disposal only. Rebuild controller presentation plans from actual cloned source data; record cold cost separately."
+}

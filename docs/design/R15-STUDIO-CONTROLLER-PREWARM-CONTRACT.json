@@ -1,0 +1,10 @@
+{
+  "identity": "r15-studio-controller-prewarm/1",
+  "parent": "r15-controller-studio-async-candidate/1",
+  "task": "P83-02",
+  "frozen": true,
+  "remainingDecisions": [],
+  "baseline": "Current3QBEGU keeps120 inputs and600hot rows: renderer admitted-publication to actual draw mean35.97/P9558ms, complete diagnostic input P95136.99ms; cold4832ms is instrumented and not default qualification. The ordinary renderer finishes an older retained candidate, marks nextPresentation, then waits another RAF before submitting the latest candidate. No proportion is attributed to unmeasured GPU work.",
+  "construction": "After a completed old frame, if its source identity differs from the current same-scope input, immediately prepare and submit exactly one latest candidate in the same callback. Keep that candidate suspended before clearing, shadow/main rendering or composing a new visible frame. An explicit private mayPresent barrier guarantees that a no-GPU-work candidate also yields; arm the barrier only after its first step has returned. Later ordinary RAF callbacks resume it, preserve original zero-timeout fence/full numeric validation, and publish only its exact retained snapshot. At most one pending transaction and one latest callback input. New submission costs remain in the actual ordinary callback budget, never omitted from measurements. No extra actual frame, Tick advance, busy polling, reduced readback, mixed old/new matrices/materials or new SDK/API.",
+  "acceptance": "Freeze original source and original asynchronous actual-component assertions/PNGs before edits. Preserve all original delayed-fence/composed-frame/paused-completion/input-dispatch/context-retention/numeric/failure/release identities and assertions. Add an actual overlapping-snapshot scenario: input changes while the prior GPU candidate is pending, require actual old and latest whole frame Ticks, compare every composed old/latest reference frame against frozen original captures, and count one actual presentation per callback. Current-source default complete-frame/input/cold/window qualification remains required, all original budgets unchanged."
+}

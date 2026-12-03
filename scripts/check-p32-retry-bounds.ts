@@ -3,8 +3,8 @@ import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-import { ProjectError } from '../studio/project/project-types.ts';
-import { StudioAssetJobBroker } from '../studio/workspace/studio-asset-job-broker.ts';
+import { ProjectError } from '../studio/contracts/project.ts';
+import { StudioAssetJobBroker } from '../studio/workspace/asset-jobs/index.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
 
 const repository = resolve(process.cwd());
@@ -12,7 +12,7 @@ const temporary = mkdtempSync(join(tmpdir(), 'aigame-p32-retry-'));
 const projectRoot = join(temporary, 'project');
 
 try {
-  cpSync(join(repository, 'examples', 'tank-arena'), projectRoot, {
+  cpSync(join(repository, 'fixtures', 'authoring', 'tank-arena'), projectRoot, {
     recursive: true,
     filter: (source) =>
       !['.git', '.aigame', 'out', 'dist'].includes(

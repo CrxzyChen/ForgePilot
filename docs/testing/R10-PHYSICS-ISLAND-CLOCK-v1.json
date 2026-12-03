@@ -1,0 +1,13 @@
+{
+  "version": "r10-physics-island-clock/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "fixture": "2D/3D contacting dynamic pair; internal checkpoint sets sleep scan stamp to u32::MAX-7 and schedules an island split; compare 32 ticks against stamp 100 reference",
+  "expectations": [
+    "Split deadline addition never overflows and preserves exactly 16 scan increments of cooldown",
+    "Before clock overflow, rebase live deadlines to remaining durations and reset skipped scan workspace stamps",
+    "Expired deadlines remain expired; pending cooldowns retain their remaining durations",
+    "State/events match the ordinary-clock reference; checkpoint preflight remains valid"
+  ],
+  "cost": "O(island slot capacity + scan workspace) only at clock rebase, at most once per u32::MAX-16 scans in ordinary execution; not recurring per-tick world traversal",
+  "boundary": "Internal test capture only, not external restore or complete checkpoint admission; invalidated solver epochs remain outstanding"
+}

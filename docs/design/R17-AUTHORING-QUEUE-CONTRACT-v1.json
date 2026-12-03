@@ -1,0 +1,14 @@
+{
+  "identity": "r17-authoring-queue-observation-contract/1",
+  "status": "FROZEN_BEFORE_ACTOR",
+  "authority": "docs/testing/R17-CONSTRUCTION-WORK-ORDER-PROPOSAL.json",
+  "parentContract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "scope": "Actual shared compute service and private source-mode changeset preview workers on an owned byte-identical neutral 2D project. No local scheduler simulation or custom executor. No source writes are applied.",
+  "inputs": "Frozen source/5 neutral fixture, seed1701. Warm one real proposal, then submit 19 identical addressed transform proposals concurrently. Existing TASK_BUDGET concurrency=2 and waiting=16 remain unchanged.",
+  "queueOutcome": "Exactly one TASK_BUSY rejection when 2 running plus 16 queued proposals occupy admission. Upon that actual rejection, cancel all remaining proposals and await every actual closed/cleanup path through the ordinary preview result wrapper. Never fabricate resource release from a cancel acknowledgement.",
+  "cancelBudgetMs": 2000,
+  "sourceOutcome": "Workspace fingerprint and source bytes unchanged, zero persisted review records or approved writes. A fresh later proposal succeeds with awaitingApproval status and still performs no source commit. Pre-cancelled requests fail with the ordinary cancellation code.",
+  "measurement": "Raw performance.now at first TASK_BUSY/cancel and confirmed completion. Exact error codes and per-request results retained. This observes queue rejection and cancellation; it does not directly sample internal queue depth, child RSS, window input or GPU performance.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

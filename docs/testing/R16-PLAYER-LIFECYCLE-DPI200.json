@@ -1,0 +1,12 @@
+{
+  "identity": "r16-player-lifecycle-attached-dpi200/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parents": ["docs/testing/R16-PLAYER-LIFECYCLE-OBSERVATION.json", "docs/testing/R16-PLAYER-LIFECYCLE-WINDOW-TRACE.json", "docs/design/R16-MEASUREMENT-CONTRACT.json", "docs/testing/R16-MIXED-PLAYER-DPI200-INPUT.json"],
+  "fontProfile": "docs/design/R16-FONT-PROFILE-2.json",
+  "scope": "Three sequential fresh ordinary current Release Player parents on the owner's attached192DPI monitor. Each parent performs30live/closed SDK scene cycles with UI200/audio32,120committed ticks and120distinct completed composed frames per cycle. Keep every original assertion,first closed RSS baseline,32MiB growth limit,2000ms close budget and unavailable observations.",
+  "specialization": "Reuse original Python definitions/body. Replace exactly one each: DPI1 assertion with2,1280x720physical client with2560x1440,and initial topmost placement with no-move after existing192DPI owned-panel placement. Record initial/verified window DPI and monitor inventory. Test panel remains inside work area; decorated window may extend beyond monitor. No OS setting changes or claim of whole-window fit/warm DPI rotation.",
+  "repetitions": "Exactly3sequential designated parents. Do not overlap builds,checks or other test windows during sampling. Preserve every failure and execute all designated repetitions; never select successful replacements. Each parent retains one PID+birth for all30cycles and uses its own first warm closed RSS baseline. No forcedGC,cache clearing or process restart within a repetition.",
+  "audit": "Reuse all5original independent lifecycle cases with only actualDPI and scaled capture geometry specializations. Add actual192DPI/monitor/source identity and exact original fixture/body checks. Decode10800row PNGs,90zero-glyph retirements and2880matched audio cursor pairs. Bind current Release/Rust and complete helper dependencies.",
+  "limits": "Fixed200% lifecycle evidence only. Does not satisfy rotating1/1.5/2DPI,source export/reopen,600frame performance,audible continuity,distinct physical endpoints,StudioRSS or fullR16acceptance. Qualification staysNOT_RUN;formal32/48,R16accepted2/6,P85-01ACTIVE.",
+  "qualification": "NOT_RUN"
+}

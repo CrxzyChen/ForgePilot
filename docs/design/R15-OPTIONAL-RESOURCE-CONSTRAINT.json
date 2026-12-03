@@ -1,0 +1,9 @@
+{
+ "identity":"r15-optional-resource-constraint/1","parent":"docs/design/R15-MATERIAL-SOURCE-CONTRACT.json","frozen":true,"remainingDecisions":[],
+ "selection":"native-registry/4","rule":"resourceCatalog","kind":"resource",
+ "declaration":"Explicit array of0..64 distinct admitted semantic resource IDs, each1..256bytes and existing semantic type_id grammar. Empty array is allowed and admits only the empty/unbound resource value. Cannot combine with enum. Reject on every other field kind. Unknown/null/scalar/duplicate/overcapacity entries reject.",
+ "value":"Exact empty string or exact catalog member. Default and each ordinary SDK write use the same compiled world validator. No hash/file/device access in world; compiler owns actual admitted hash-image membership. Derived renderer separately validates image kind, hash and supported slot delivery.",
+ "existingRules":"Frozen r15-component-value-constraints/1 rules remain unchanged, including enum1..64 NONEMPTY values. This explicit additive material content contract is not permission to loosen enum or create a generic allow-invalid flag. Rule-free schema revisions retain prior canonical serialization.",
+ "evidence":"Retain actual material baseline SDK_FIELD_MISSING and material-delivery/JrrQoJ constraint failure; add strict declaration/value tests and actual source SDK delivery. Headless source evidence cannot grant GPU/full-workload qualification.",
+ "qualification":"NOT_RUN","ownerAccepted":false
+}

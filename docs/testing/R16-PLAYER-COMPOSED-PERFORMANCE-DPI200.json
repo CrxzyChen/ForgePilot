@@ -1,0 +1,49 @@
+{
+  "identity": "r16-player-composed-performance-dpi200/1",
+  "status": "FROZEN_BEFORE_OBSERVER_BUILD_AND_MEASUREMENT",
+  "parents": [
+    "docs/testing/R16-PLAYER-COMPOSED-PERFORMANCE.json",
+    "docs/design/R16-MEASUREMENT-CONTRACT.json"
+  ],
+  "fixture": "Unchanged current Project10/GameSDK2 mixedUI200/audio32,original1320nativepresentations,120warm/600measured native andcompositorframes,three sequentialparents,fiveOSboundaries160/400/640/880/1200,alloriginalbudgets. No overlappingbuild/check/samplejobs.",
+  "geometry": "Move only ownedPID/birth/HWND toexisting192DPI. Preserve logical1280x720/client2560x1440. Decoratedwindow mayextendbeyondscreencorner;all1280x1160UIpanel andcapturedrow/inputpoints mustfitworkarea andremainowned. Explicitlynotwholedecoratedwindow-fitqualification. Same panelvisibilityscope asexisting200%input/lifecycle. Startup96DPI allowedonlybeforefirst120nativepresentations;allfollowingnativeandallcapturedframes192DPI. NoOSscalechanges.",
+  "rustSpecialization": [
+    [
+      "dpi != 96 || client.right != 1280 || client.bottom != 720",
+      "dpi != 192 || client.right != 2560 || client.bottom != 1440"
+    ],
+    [
+      "EXPECTED_ACTUAL_DPI100_CLIENT1280X720",
+      "EXPECTED_ACTUAL_DPI200_CLIENT2560X1440"
+    ],
+    [
+      "[(40,40),(679,40),(40,619),(679,619)]",
+      "[(80,80),(1359,80),(80,1239),(1359,1239)]"
+    ],
+    [
+      "origin.x-bounds.left+40",
+      "origin.x-bounds.left+80"
+    ],
+    [
+      "origin.y-bounds.top+40",
+      "origin.y-bounds.top+80"
+    ],
+    [
+      "64..88",
+      "128..176"
+    ],
+    [
+      "y*640+16",
+      "y*640+32"
+    ]
+  ],
+  "physicalLiteralSubstitutions": {
+    "640": 1280,
+    "580": 1160,
+    "608": 1216,
+    "rowHeight24": 48
+  },
+  "observer": "Separatebinaryauto-discoveredunderexistingCargo manifest/lock,offline cachedwindows0.62.2. Original100/150sourcesandbinaries unchanged. Twoframepoolbuffers,one1280x1160stagingtexture;alloriginalHRESULT/nullframe/ownership/timestamp/dispose/errorassertionsretained.",
+  "audit": "Recompute all2160PNG hashes,pixels,strictcompositortimestamps,independentGDIstaticrow001andfourquadrants,all3960nativeCPU/GPUrowsand1800selectedGPU-IDpairs,15OSboundaries,budgets and96cursorpairs. Checkexactsource geometryspecialization. Current100evidenceverifiedviaitscurrent scopedclosure;preservehistoricalauditorFAIL.",
+  "limits": "Separate100/200nativeandcompositorlayers,notexactcross-layerframeassociation orstableFPS. Not150DPI,warmDPIrotation,windowon-offequivalence,acoustic/secondendpoint,StudioRSSorwholeR16qualification."
+}

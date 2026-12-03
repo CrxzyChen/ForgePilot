@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P60-02",
+  "revision": "glb-image-gpu/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "fixture": "One triangle GLB with UV0 and two-pixel solid green embedded PNG, real offscreen GPU at 256x256",
+  "expectations": [
+    "Ordinary content-hashed Renderer load decodes and uploads the GLB once, including one texture binding.",
+    "Rendered image contains more than 100 green-dominant pixels; retain PNG artifact.",
+    "Eight unchanged draws do not increase model reads, decodes or uploads.",
+    "Removing all drawables releases the mesh binding. Run existing asynchronous resource/texture cancellation tests separately.",
+    "Not a complete window, device-loss, whole-process memory or performance qualification."
+  ],
+  "qualification": "NOT_RUN"
+}

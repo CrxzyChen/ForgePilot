@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "session",
+    "revision",
+    "committedThrough",
+    "status",
+    "cutId"
+  ],
+  "properties": {
+    "version": {
+      "const": "studio-commit-observation/1"
+    },
+    "session": {
+      "type": "string",
+      "pattern": "^session:.+$"
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "committedThrough": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "cutId": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "COMPLETE",
+        "TRUNCATED",
+        "INVALID"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "studio-commit-observation/1"
+}

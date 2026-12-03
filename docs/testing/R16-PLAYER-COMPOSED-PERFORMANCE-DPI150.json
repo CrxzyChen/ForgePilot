@@ -1,0 +1,49 @@
+{
+  "identity": "r16-player-composed-performance-dpi150/1",
+  "status": "FROZEN_BEFORE_OBSERVER_BUILD_AND_MEASUREMENT",
+  "parents": [
+    "docs/testing/R16-PLAYER-COMPOSED-PERFORMANCE.json",
+    "docs/design/R16-MEASUREMENT-CONTRACT.json"
+  ],
+  "fixture": "Same unchanged publicProject10/GameSDK2 UI200/audio32 every60Tick steadytext,resource hashes and1320 native presentations. Three sequential ordinaryRelease windows. Alloriginal budgets,120warm/600measured windows,fiveprocess boundaries160/400/640/880/1200 and>=600conservativeCPU Ticks unchanged. Nooverlapping builds/checks during sampling.",
+  "geometry": "Only move the newly ownedPID+birth+HWND to an alreadyattached144DPI monitor. NoOSsetting changes. Actualclient1920x1080,logical1280x720,panel960x870,firstrow912x36,staticrow001crop[24,132,936,168]. Capture validates actual144DPI andfixedgeometry onall720frames. Native startup may present96DPI before ownedmonitorplacement;the transition must finish before nativewarmup120 ends. Every submittedframe afterfirst120 must be1920x1080 andselectednative600 must retain deviceGeneration1. Initialplacement is not warmthree-scale rotation.",
+  "observer": "Separateadditional binary from same cached dependency manifest/lock;original100%DPI observer/source/binary remainunchanged. Byte-equivalent source exceptfrozen physicalgeometry substitutions. Reuse existing ownership/monotonicWGCtimestamps/boundednullpoll/dispose/hash logic. Twoframebuffers,one960x870readbacktexture.",
+  "rustSpecialization": [
+    [
+      "dpi != 96 || client.right != 1280 || client.bottom != 720",
+      "dpi != 144 || client.right != 1920 || client.bottom != 1080"
+    ],
+    [
+      "EXPECTED_ACTUAL_DPI100_CLIENT1280X720",
+      "EXPECTED_ACTUAL_DPI150_CLIENT1920X1080"
+    ],
+    [
+      "[(40,40),(679,40),(40,619),(679,619)]",
+      "[(60,60),(1019,60),(60,929),(1019,929)]"
+    ],
+    [
+      "origin.x-bounds.left+40",
+      "origin.x-bounds.left+60"
+    ],
+    [
+      "origin.y-bounds.top+40",
+      "origin.y-bounds.top+60"
+    ],
+    [
+      "64..88",
+      "96..132"
+    ],
+    [
+      "y*640+16",
+      "y*640+24"
+    ]
+  ],
+  "physicalLiteralSubstitutions": {
+    "640": 960,
+    "580": 870,
+    "608": 912,
+    "rowHeight24": 36
+  },
+  "verification": "Threecomplete720WGCcaptures,independentGDIstaticpixel equality,all1320nativeCPU/GPU samples,original600selectedsamples,realdeviceinventory andall32cursorretirements/zeroGlyphCache perrun. IndependentdecodedPNGs,recomputedbudgets,currentRelease/sourcehashes andexactspecializationmapping. Preserveallfailedattempts.",
+  "scope": "Actual150%DPI compositor andseparatecallback/GPU/process layers only;noexactnative/compositorpairing,photons,observation-offequivalence,200%DPI,fullDPIrotation,audiooutputformat/acoustic/dropoutqualification,StudioRSS orfullR16acceptance."
+}

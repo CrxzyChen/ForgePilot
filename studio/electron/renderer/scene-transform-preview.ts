@@ -1,4 +1,5 @@
-import type { SceneDocument } from '../../workspace/scene-authoring-service.ts';
+import type { SceneDocument } from '../../contracts/scene-documents.ts';
+import { findSceneTransform } from '../../commands/scene-transform-target.ts';
 
 export type SceneTransformTool = 'move' | 'rotate' | 'scale';
 export type ViewportTransformDelta = Readonly<{ x: number; y: number }>;
@@ -9,13 +10,14 @@ export type SceneTransformDelta =
 export type SceneTransformPreview = Readonly<{
   scenePath: string;
   objectId: string;
+  componentId?: string;
   tool: SceneTransformTool;
   delta: SceneTransformDelta;
 }>;
 
 export function sceneTransformDeltaFromPointer(
   tool: SceneTransformTool,
-  space: SceneDocument['space'],
+  space: Exclude<SceneDocument['space'], 'mixed'>,
   delta: ViewportTransformDelta,
 ): SceneTransformDelta {
   if (tool === 'move') {
@@ -50,11 +52,7 @@ export function applySceneTransformPreview(
     (candidate) => candidate.id === preview.objectId,
   );
   if (!object) return source;
-  const transform = object.components.find((component) =>
-    ['core:transform2d', 'core:transform3d', 'core:ui-transform'].includes(
-      component.type,
-    ),
-  );
+  const transform = findSceneTransform(object, preview.componentId);
   if (!transform) return source;
   const field =
     preview.tool === 'move'

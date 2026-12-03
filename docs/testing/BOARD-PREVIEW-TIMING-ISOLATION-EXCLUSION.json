@@ -1,0 +1,56 @@
+{
+  "identity": "board-preview-timing-exclusion/1",
+  "userRequest": "把工程进度面板拉起来",
+  "preview": {
+    "pid": 71904,
+    "url": "http://localhost:5174/",
+    "startedAt": "2026-10-05T15:35:29.4400123+08:00",
+    "logs": "artifacts/board-preview/df4498f582004fc98544f9b6c4ffbb05",
+    "httpStatus": 200
+  },
+  "interrupted": {
+    "ownedRootPid": 73400,
+    "at": "2026-10-05T15:37:43.8126991+08:00",
+    "run": "artifacts/engine-functional/borrowed-snapshot-current-revalidation/run-V3qKIY",
+    "scope": "Owned validation tree only; preview and other user processes preserved"
+  },
+  "selection": "Conservatively exclude all newly completed R14 receipts at/after preview launch; earlier completion cannot overlap. Incomplete P79-01 receives no fresh acceptance.",
+  "excluded": [
+    {
+      "task": "physics-lifecycle",
+      "receipt": "artifacts/engine-functional/R14/physics-lifecycle/run-CGUeGR/result.json",
+      "reason": "User requested progress panel; initial development-server startup/page compilation overlapped this validation interval. Exclude regardless of measured outcome; preserve samples and repeat after server is quiescent.",
+      "qualification": "NOT_QUALIFIED_USER_REQUESTED_PREVIEW_STARTUP_OVERLAP",
+      "allSamples": "PRESERVED"
+    },
+    {
+      "task": "physics-window",
+      "receipt": "artifacts/engine-functional/R14/physics-window/run-V313wN/result.json",
+      "reason": "User requested progress panel; initial development-server startup/page compilation overlapped this validation interval. Exclude regardless of measured outcome; preserve samples and repeat after server is quiescent.",
+      "qualification": "NOT_QUALIFIED_USER_REQUESTED_PREVIEW_STARTUP_OVERLAP",
+      "allSamples": "PRESERVED"
+    },
+    {
+      "task": "content-v2-hot",
+      "receipt": "artifacts/engine-functional/R14/content-v2-hot/run-9ghxHj/result.json",
+      "reason": "User requested progress panel; initial development-server startup/page compilation overlapped this validation interval. Exclude regardless of measured outcome; preserve samples and repeat after server is quiescent.",
+      "qualification": "NOT_QUALIFIED_USER_REQUESTED_PREVIEW_STARTUP_OVERLAP",
+      "allSamples": "PRESERVED"
+    },
+    {
+      "task": "player-motion-work",
+      "receipt": "artifacts/engine-functional/R14/player-motion-work/run-BRNQfY/result.json",
+      "reason": "User requested progress panel; initial development-server startup/page compilation overlapped this validation interval. Exclude regardless of measured outcome; preserve samples and repeat after server is quiescent.",
+      "qualification": "NOT_QUALIFIED_USER_REQUESTED_PREVIEW_STARTUP_OVERLAP",
+      "allSamples": "PRESERVED"
+    },
+    {
+      "task": "player-process-work",
+      "receipt": "artifacts/engine-functional/R14/player-process-work/run-QHeNgM/result.json",
+      "reason": "User requested progress panel; initial development-server startup/page compilation overlapped this validation interval. Exclude regardless of measured outcome; preserve samples and repeat after server is quiescent.",
+      "qualification": "NOT_QUALIFIED_USER_REQUESTED_PREVIEW_STARTUP_OVERLAP",
+      "allSamples": "PRESERVED"
+    }
+  ],
+  "correction": "Keep current panel open. Before resumed commands, await two one-second intervals with no more than50ms preview-process CPU growth per interval (bounded15s); record observations. All original sampling sizes, warmups, budgets and failures unchanged."
+}

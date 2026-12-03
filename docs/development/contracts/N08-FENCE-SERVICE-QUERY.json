@@ -1,0 +1,26 @@
+{
+  "identity": "n08-fence-service-query/1",
+  "status": "FROZEN_BEFORE_INTERVENTION",
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb",
+    "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593",
+    "D:\\game-creator\\scripts\\engine-product\\certificate-owned-batch-probe.mjs": "a8d84b440faaead4a1d4aa91cd278162f77023ae8c65da7612683549f5e6f73e",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-surface.ts": "0491641ae85b654b8405fd6d4fa332d726694a4edf06f79f6b3713829cdce2aa",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-context-lifecycle.ts": "4b5577ebd220d53b9a73beeafbde71d8bf525671af1796d1bc15ee1c89bb79a8",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-sync-source-dv5pkvx1\\gles2_implementation.cc": "3e92d94ab9e502a5a4795c3c919d877d52ab4c9eab50e3e123d7b900f5715c63",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\activity-query-drain-retraction.json": "2b5efccad621597b89bd1db7a6aac057bba278cba221e9e790646cd8caa3380a",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\webgl-finish-source-xgwub0n4\\source.json": "68c032772e002d86361a2fc9fb707bc1f8beac95f64164ec1aff8b33b8cc6bc4",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\webgl-finish-source-xgwub0n4\\webgl_rendering_context_base.cc": "827dff02aea992745dc541f2b0affed49c92d41b2178e1574f0b53e9df019c26",
+    "D:\\game-creator\\scripts\\engine-product\\check-activity-query-drain.mjs": "7c41bdcef3caf399c04051c00df9c28542cf117f432bd2639a7311100c41b7c4",
+    "D:\\game-creator\\scripts\\engine-product\\check-activity-fence-drain.mjs": "a5f741865bee7fc730159bffaba4d3fbb341433b6b49802a19fa9c03dc75297a",
+    "D:\\game-creator\\artifacts\\engine-functional\\N08\\activity-fence-drain\\run-B1TJVs\\result.json": "13b1d270adeb7bf3dadc9bb6f9446a82cf1c001d2e4bca73c8ac18a6f65e3f07"
+  },
+  "productionChanged": false,
+  "basis": "Prior actual mid-skin fence readiness median194.5ms despite final certificate transaction15.7ms baseline. Need distinguish command-service progress from work before adopting any extra query.",
+  "method": "Same baseline and neutral workload,8warmup/31triples: no extra fence, mid-skin actual fence only, identical mid-skin actual fence followed once by getError checkedNO_ERROR. Original two activity queries and final certificate fence/read remain. Record post-fence query wall, drain wall/poll counts and full transaction; compare exact outputs and retirement. No gl.finish. The extra query is diagnostic, not automatically eligible for ordinary deployment.",
+  "decision": "If the post-fence service query reduces mid-fence delay, evaluate an isolated constructor candidate with original lifecycle/errors and current ordinary paths before any adoption. Otherwise reject this intervention. Never infer pure hardwareGPU time from readiness or retain an extra mid-frame fence in production.",
+  "ownershipConstraint": "Do not activate a context-wide inactivity cache from ownedContexts or rememberWebGlContext. Public borrowed surfaces can return the same GL context; any future owner path must create/own the context, revoke on raw access, and validate lifetime/context loss/restoration. Generic callers retain original authoritative query, including active-after-delete."
+}

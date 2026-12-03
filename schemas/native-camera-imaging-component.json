@@ -1,0 +1,8 @@
+{
+  "type": "render:camera-imaging",
+  "label": "3D camera imaging /1",
+  "fields": [
+    { "name": "exposureEV", "type": "number", "default": 0, "constraints": { "minimum": -8, "maximum": 8, "gpuFinite": true } },
+    { "name": "toneMapping", "type": "string", "default": "linear", "constraints": { "enum": ["linear", "reinhard"] } }
+  ]
+}

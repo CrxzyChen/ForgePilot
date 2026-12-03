@@ -1,0 +1,7 @@
+{
+  "identity":"n08-cold-process-cpu/1",
+  "status":"FROZEN_BEFORE_CAPTURE",
+  "finding":"Frozen-old/current headless paired native advance-plus-pose medians4.44..4.66ms differ from ordinary-window9.0611ms. This is a cross-workload observation, not a causal comparison.",
+  "method":"Use current Release and existing cold Worker/native observer. Before continuous warmup, enumerate only the owned process tree while paused and pin each PID/birth. An independent Python/psutil reader samples cumulative user/system CPU at requested10ms intervals, records actual read brackets and process priority/affinity, max32processes/4000samples/45seconds. Start/stop rendezvous and errors are explicit. No priority/affinity/system changes, profiling privilege, installation or messages to another application. Stop immediately after warmup status arrives, including failed warmup. Original600Tick/15second collector assertions remain.",
+  "interpretation":"CPU accounting is process-wide and OS-quantized; native runtime has separate identity from scheduler. Samples include bounded paused margins and observer overhead. Native handler wall totals and process CPU deltas have different boundaries; report coverage and uncertainty without subtracting them as exact per-function wait. CPU active time can change with frequency/cache pressure and is not proof of instruction count or unique scheduling cause. Original overload and performance qualification remain explicit."
+}

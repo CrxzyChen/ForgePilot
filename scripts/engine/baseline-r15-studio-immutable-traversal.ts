@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runEngineGate} from './evidence.ts';
+await runEngineGate('R15','r15-render-animation/1','studio-immutable-traversal-before','BASELINE',[{id:'original-immutable-recursive-entries-and-second-mapped-tuples',run(){const source=readFileSync('studio/workspace/native-runtime-publication.ts','utf8');assert(source.includes('children=entries.map'));return{originalEntryCapture:true,secondBookkeepingArray:true,latestDefaultInputNumericFailures:3};}}],['studio/workspace/native-runtime-publication.ts','studio/resource-validation/native-controller-render.ts','studio/presentation/native-render-bridge.ts','studio/workspace/native-runtime-controller-transport.ts','docs/design/R15-STUDIO-IMMUTABLE-TRAVERSAL-CONTRACT.json','artifacts/engine-functional/R15/controller-studio-input-pixel/run-JMJNKw/result.json']);

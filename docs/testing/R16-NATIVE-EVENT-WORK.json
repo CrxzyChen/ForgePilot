@@ -1,0 +1,11 @@
+{
+  "identity": "r16-native-event-work/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "qualification": "NOT_RUN",
+  "baseline": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-2SQOPR/result.json",
+  "reason": "Current long native attribution shows stable DOM/old-generation use but growing Blink/V8 capacity and fluctuating native event-listener counters. Identify recurring main-world native event registration work before changing product effects or callbacks.",
+  "protocol": "Run six original complete Workbench mixed UI200/audio32 lifetimes from the exact current baseline build. Preserve120distinct composed frames,120+committedTicks,three DPRs and in-session scale changes,all input/audio/font/ownership assertions. Observe addEventListener/removeEventListener and configurable native on* setters in the main world. Record call stacks and per-target numeric identities held only in WeakMap; never retain application targets, callback arguments or event objects. Flush after startup, before in-session scale transition, after scale transition, before pause, and after closed RSS. Restore all descriptors after final observation.",
+  "semantics": "Forward original arguments/this exactly once. Do not inspect or coerce options, listener values or non-string event types. Count successful method calls and handler assignments, not live registrations: duplicate adds,once,AbortSignal retirement and listeners in isolated worlds are not fully represented. Bound unique callsite groups; any overflow fails collection instead of silently sampling. Attribute generated source stacks using exact bound source maps.",
+  "constraints": "Diagnostic instrumentation and stack capture perturb allocation/timing; observed RSS is not qualification. No forced GC,heap snapshot,flags,cache clearing,product edits or shortened per-cycle workload. No claim that event churn is the sole cause. Preserve original long RSS failure and formal32/48 progress.",
+  "decision": "If steady registrations/assignments scale with committedTicks, map the actual callsite and establish a separate focused baseline before implementation. If they remain bounded per lifetime/transition, reject that hypothesis and retain the zero/bounded findings. Verify descriptor restoration and original pixels before using results."
+}

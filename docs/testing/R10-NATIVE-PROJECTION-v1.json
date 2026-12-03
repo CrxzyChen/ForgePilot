@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "purpose": "Consume native committed deltas for Studio observation without requesting a full checkpoint each Tick",
+  "expectations": [
+    "Load an initial derived projection once; apply only committed component/object changes in Tick order",
+    "After any valid sequence of create/update/remove/destroy deltas, selected observations equal the native checkpoint at the same Tick",
+    "An invalid late delta rejects the complete response without partially updating the local projection",
+    "Duplicate entries, mismatched component/type changes, missing object membership, dangling component after destroy and nonconsecutive Tick are rejected",
+    "Changed component values are copied independently; mutation of receipts or observations cannot change the resident projection",
+    "For a 512-object world with one changed component, update copy counter increases by one; an empty Tick increases it by zero",
+    "At most 256 components and 1MiB conservative component payload charge are observed per request; unsupported sizes fail explicitly",
+    "Session open, advance, committed failure prefix, restore and close maintain matching identity/Tick/projection; observation requires no native IPC",
+    "Projection remains derived and read-only; gameplay and authoritative state continue to run in Rust"
+  ],
+  "qualification": "NOT_RUN"
+}

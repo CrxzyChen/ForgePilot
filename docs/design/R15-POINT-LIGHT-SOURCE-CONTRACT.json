@@ -1,0 +1,20 @@
+{
+  "identity":"r15-point-light-source/1",
+  "parent":"docs/design/R15-RENDER-ANIMATION-CONTRACT.json",
+  "frozen":true,
+  "remainingDecisions":[],
+  "selection":{"manifest":"game-project/9","rendering":{"version":"native-scene-render/1"},"status":"INTERNAL_ADAPTER_ONLY_PUBLIC_ADMISSION_UNAVAILABLE"},
+  "component":{"type":"render:point-light","fields":[
+    {"name":"color","type":"color","default":"#ffffff","constraints":{"opaqueColor":true}},
+    {"name":"intensity","type":"number","default":1,"constraints":{"minimum":0,"maximum":16,"gpuFinite":true}},
+    {"name":"radius","type":"number","default":10,"constraints":{"maximum":100,"positiveNormal":true}}
+  ]},
+  "data":"Exactly the three declared fields, no nested renderer/GPU handles. Ambient0 and kind point are engine constants. The semantic instance ID is hashed with its object ID into the existing render namespace; objectId remains the semantic object.",
+  "transform":"Position is the translation of the committed detached native3D world affine, including hierarchy/solver results. Validate all12 affine values for finite f32 conversion. Missing transform rejects. Local direction/shadow are not point fields.",
+  "budget":"At most4 enabled points and1 directional per selected projection. Bounded light catalog changes only for dirty light objects, transform changes, object visibility/enabled/structural changes, restore or source recreation. Unchanged updates reuse immutable light arrays; GPU uploads occur only for changed values/device generation.",
+  "visibility":"Disabled component/effectively disabled object and visible=false contribute no local light. Removing a light removes its derived entry. Recreate uses the current committed world and same explicit selection.",
+  "admission":"Compiler ownership of builtin descriptor is distinct from editor registration. New registry4 constraints must accompany selected fields. Old projection/source contracts reject point components. Internal adapter tests do not establish project9/source selection, selected Player package, SDK/Studio/Player parity or P82 acceptance.",
+  "failure":"Validate the candidate bounded light catalog before installing derived parts. Invalid projection reports structured terminal/error state with no partially changed display list. Component write validation is separate from derived transform/render errors and does not establish solver/external-I/O rollback.",
+  "qualification":"NOT_RUN",
+  "ownerAccepted":false
+}

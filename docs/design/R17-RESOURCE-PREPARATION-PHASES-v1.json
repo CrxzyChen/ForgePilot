@@ -1,0 +1,37 @@
+{
+  "identity": "r17-resource-preparation-phases/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "scope": "Optional caller-owned observations at existing compiler preparation boundaries. This is a partial path toward complete resource decode attribution, not a substitute for Player decoder/residency coverage.",
+  "phases": {
+    "audio-pcm-decode": "Actual TS bounded full PCM conversion only; excludes file read/hash, earlier header metadata and later source validation. Output bytes are Float32Array byteLength.",
+    "sprite-image-inspection": "Installed Player inspection round trip including process startup/IPC/decode/metadata validation. Explicitly not internal codec time.",
+    "ui-image-inspection": "Installed Player UI2 inspection round trip including process startup/IPC/decode/metadata validation. Excludes independent whole UI bundle admission.",
+    "controller-glb-corner-admission": "Actual bounded semantic corner parser and validation. Not full mesh/material/texture decode; returned semantic corner count, outputBytes=null."
+  },
+  "address": "Each record labels actual input path, input byte length, and declared semantic references {id,path,expectedHash}. Shared audio/image hash/MIME decodes have all applicable declared owners in one row, without duplicating measured work. Declared ownership does not prove each alias was admitted.",
+  "bounds": {
+    "maxRecords": 256,
+    "maxReturnedBytes": 524288,
+    "maxReferences": 1024,
+    "admission": "Conservative escaped metadata charge before cloning/clocks; reserve before nested callbacks; saturated recorder stops clocks/metadata yet always executes original action. Separate from the existing fingerprint observer/report budgets."
+  },
+  "errors": "Preserve exact thrown object; measured failed operation records outputBytes/elementCount=null, succeeded=false and bounded own error code or null. Metadata/header failure before an instrumented operation creates no fabricated decode row.",
+  "lifecycle": "Default omitted observer allocates no collector or clock. Only caller owns report. Do not cache observer, change definition keys/revisions, or force hot-cache re-decode. Independent snapshot; compiler warm hit yields no preparation-phase operations.",
+  "acceptance": [
+    "Same before/after actor on three source/5 presets full cold/warm/default definition preparation",
+    "Real installed UI image decoding with shared content aliases",
+    "Real four-part GLB semantic corner admission",
+    "Production collector failure, output/alias/caller isolation and bounded continuation controls",
+    "Original relevant audio/controller regressions and actual TS/Cargo dependency guard"
+  ],
+  "delivery": "This compiler stage does not enable resource-decode in native-cost-observation/1. Ordinary command exposure requires a subsequent versioned contract and full report coverage labels. Existing UNAVAILABLE behavior remains.",
+  "remaining": [
+    "Player internal audio/image/full mesh decode timings",
+    "GPU residency and backend phases",
+    "Ordinary versioned delivery and GUI interaction",
+    "Observer, memory and performance qualification"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

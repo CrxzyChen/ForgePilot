@@ -1,0 +1,52 @@
+{
+  "identity": "n08-gpu-morph-ordinary-integration/1",
+  "status": "FROZEN_BEFORE_PRODUCTION_IMPLEMENTATION",
+  "parent": "docs/development/contracts/N08-GPU-MORPH-CERTIFICATE.json",
+  "prototypeEvidence": [
+    "artifacts/engine-functional/N08/gpu-morph-certificate/run-1nzARX/result.json",
+    "artifacts/engine-functional/N08/gpu-certificate-integrity/run-iF5nvG/result.json",
+    "artifacts/engine-functional/N08/gpu-morph-lifetime/run-JzoGPw/result.json"
+  ],
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-morph-before-wrx5zkgv\\selected-skin-output-pool.ts",
+      "sha256": "1ffe07dfb8b4f48637e580a91a38fe3669085beb053a1eb6c37f69ce11c813f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-morph-before-wrx5zkgv\\controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-numeric-kernel.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-morph-before-wrx5zkgv\\skin-output-numeric-kernel.ts",
+      "sha256": "76c55e2d9c190e029e80213279a1835ab06191da511e5e3eee667c2658943ff7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-morph-before-wrx5zkgv\\webgl-animation-skinner.ts",
+      "sha256": "53207f84a1105e6f4cb9e72f170fdad4d4f6e71e007050fde2a15d471edf3e27"
+    }
+  ],
+  "scope": "Integrate actual morph certificates into ordinary SelectedSkinOutputPool beginAsyncContiguousBatch/beginAsyncInstancedBatch, preserving CPU-only admission, immutable published rows, original ordered publication and rollback. No prototype source imports in production. Non-contiguous/synchronous/non-morph and unsupported capacity use original full CPU path.",
+  "mechanism": [
+    "Production resource owner separates GPU enqueue from post-fence read: pool existing ControllerGpuCandidate fence covers deformation, source copy, integer raster certificate and pack read. No extra fence, timer, scheduling loop or alternate publication owner.",
+    "Only bounded supported contiguous whole-candidate shape can opt in. Conservative capacity65536vertices/1024blocks/256rows is an optimization limit; larger admitted requests retain original complete CPU chunk path, never newly reject valid content because of optimization capacity.",
+    "Inspect every block before applying any bounds. Any genuine uncertified block uses unchanged complete CPU validation in original chunk/row order; malformed/incomplete proof fails the candidate before publishing. GPU framebuffer, pack output and CPU scratch invalidation retained; all original GL/error/identity/deadline/device checks retained.",
+    "Reuse one private context-local certificate resource set, with explicit idle/close/device disposal and pending-use ownership. Do not free it when the last old lease is released while a candidate still uses it. Rollback freshly allocated resources on failure; retain only correctly charged existing resources.",
+    "Keep DYNAMIC_READ and composition/precheck settings unchanged. READ usage can trigger Chromium automatic shadow copies even if JavaScript only reads8KiB; do not equate explicit read bytes with eliminated driver/GPU transfer. Actual ordinary timing decides adoption."
+  ],
+  "budgets": [
+    "Reserve all persistent certificate GPU staging/sourceTexture/descriptorTexture/outputTexture/packBuffer bytes inside original256MiB GPU allowance before allocation. Prototype size8470528bytes is not an extra allowance. Pending and resident counts must not double count.",
+    "Charge retained CPU descriptor/scratch/invalidation arrays and pending segment/bounds/result scratch inside original64MiB CPU and16MiB staging/scratch budget as applicable. Original full CPU fallback must still fit alongside resident certificate scratch; no threshold/budget weakening.",
+    "Admission that cannot afford optimization must use the original path without new allocation; cold existing certificate capacity cannot silently push subsequent admitted requests over budget. Define reclaim/fallback before allocating."
+  ],
+  "validation": [
+    "Freeze pool source and compare current production transaction against frozen original on all row/lease/output/bounds/error behavior. Exercise actual128-output instanced morph, successful certificates, valid uncertain fallback and invalid fallback, same-identity cache, stale/cancel/timeout/device/close/pending-old-lease-release and zero resources.",
+    "Inject silent/partial read/draw/pack failures and all allocation failures; prove no invalid certificate publication and existing GL state restoration. Preserve pending external READ-shadow/TF failure as platform baseline; normal engine outputs detach TF before fences.",
+    "Prove exact GPU/CPU/scratch accounting at boundaries, including fallback and failed/new/reused resource lifetime; preserve original assertions and all historical failures.",
+    "Run relevant original actual Game/Scene output/picking/idle/resize/device lifecycle gates. Then unchanged ordinary diagnostics-off600warmup120input paired candidate/control measurement with all pixels/sequence/ledger/audio/retirement and negative controls. No ordinary benefit from prototype microtiming alone."
+  ],
+  "qualification": "NOT_RUN; original plan acceptance remains unchanged. No install/package/publish authorized."
+}

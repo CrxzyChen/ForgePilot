@@ -1,0 +1,50 @@
+{
+  "identity": "n08-worker-input-trace/1",
+  "createdAt": "2026-10-20T01:43:48.287416+00:00",
+  "parent": "D:\\game-creator\\docs\\development\\contracts\\N08-HOST-INPUT-TRACE.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\worker-input-trace-transform.mjs",
+      "sha256": "8460f28026cb7b184f4648357af84e8639999083c3ac73afe14601f1234202c4"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-worker-input-trace.mjs",
+      "sha256": "071d94bed40e15945f66b537d4f70ee09d2e9074b2a5b365d030bde94a65ec4b"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-worker-input-trace.mjs",
+      "sha256": "35fd0ff479d389d6725e42a9015efe5db00f87a2af543441f1b99f5175ac6b70"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\runtime-host\\native-project-session.ts",
+      "sha256": "50df7389a749d66fb9b65bcece5bc7a7664cf6187883a6ccf4b007e11043e5b5"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\runtime-host\\adapters\\native-runtime-client.ts",
+      "sha256": "0a50eb2873bbf3e6d40f42c7335642d3d07eb2f3e4f6074aad52f07f01686a83"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\runtime-session-worker.ts",
+      "sha256": "7245804c1706e561412e91a83df45ed504cc0cad32104a84b65c2f12008732da"
+    }
+  ],
+  "limit": 128,
+  "scope": "Input-containing advance only; full120 unchanged PNG/lifecycle and100ms P95 assertions",
+  "clock": "Worker performance durations only; no absolute main-worker subtraction. Exact host owner/request id joins nested stages.",
+  "phases": [
+    "session entry",
+    "native request",
+    "JSON serialization",
+    "native wait until complete UTF8 frame",
+    "UTF8 decode and scan",
+    "JSON parse",
+    "result validation",
+    "projection",
+    "render adaptation",
+    "pose admission",
+    "presentation",
+    "encoding"
+  ],
+  "productionChanged": false,
+  "qualification": "NOT_RUN"
+}

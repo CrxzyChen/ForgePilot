@@ -1,0 +1,22 @@
+{
+  "identity": "r17-mcp-active-retirement/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "priorDelivery": "artifacts/engine-functional/r17-native-launcher-tail/prepared-hl_8n5vl/prepared.json",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "cases": [
+    "cancel-active-native-test",
+    "stdin-close-active-native-test",
+    "output-failure-active-native-test"
+  ],
+  "ticks": 3600,
+  "trigger": "Observe a real advance request with expected_tick>=1, then wait300ms to capture OS ownership; require test reply still absent at trigger. No fabricated world, response, callback or child exit.",
+  "observation": "Test-only child_process spawn/stdin observer records actual native advance metadata before forwarding unchanged. Native OS PID/birth ancestry sampled100ms. Ordinary installed worker bundle, production launcher/Electron, neutral2d project.",
+  "limits": {
+    "startMs": 30000,
+    "caseMs": 45000,
+    "retirementMs": 15000
+  },
+  "expected": "Cancel notification suppresses original result and permits one fresh1tick native test on the same connection after original native child close plus100ms. Input close exits0. Output failure uses eight existing2MiB report reads while stdout unread and exits1 before draining; one structured terminal diagnostic. Cancelled3600tick test never persists a completed report. Source and original report hash unchanged. Every observed product child retires; test actor conhost excluded by exact ancestry. No active mutation/rollback claim.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

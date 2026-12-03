@@ -1,0 +1,11 @@
+{
+  "identity": "n08-feedback-flush-guard/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "source": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\feedback-flush-guard-before-5z0_2swg\\controller-gpu-candidate.ts",
+  "sourceSha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb",
+  "basis": "artifacts/engine-functional/N08/foreign-feedback-flush/run-W83uH4/result.json",
+  "change": "ControllerGpuCandidate isolates explicit flush from inactive foreign feedback bindings. No-binding ordinary path creates no object and does not query active. A foreign feedback object or any default indexed buffer triggers active check. Active feedback retains original flush without interruption. Inactive branch creates an empty feedback object, flushes, restores exact object/generic binding and deletes the temporary object even on errors. No output checks, queue, presentation, context flags or deadlines changed.",
+  "retention": "Preserve original candidate/lifecycle tests. New real-GL original failing indexed/named/default/cold foreign scenarios must pass, both active and inactive state preservation, allocation/flush exception cleanup and zero temporary resources. Diagnostic stage comparison is correctness only. Then uninstrumented ordinary control and two candidate120input each<=100ms and <=control+5ms plus relevant real window/picture lifecycle check. Do not install/publish or call a diagnostic PASS full N08 qualification."
+}

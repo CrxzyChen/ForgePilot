@@ -1,0 +1,14 @@
+{
+  "fixtureRevision": "native-audio-decode/1",
+  "acceptanceId": "P62-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "Native Player verification reads and fully decodes all declared audio resources, including inactive scene catalogs; missing, escaped, stale-hash, malformed or unsupported audio fails verification",
+    "Native audio uses RIFF/WAVE containers with the installed PCM decoder, mono/stereo at 8-192 kHz and at most the existing 601 second codec-padding duration limit",
+    "Each encoded file is bounded to the existing 25 MiB codec input limit; decoded interleaved f32 samples are limited to 64 MiB per resource before observer accumulation, and 256 MiB total per verification",
+    "Identical path plus artifact hash is validated once across scene catalogs; conflicting identity for a path rejects; count reports distinct validated audio paths",
+    "Signal fixtures check exact PCM sample conversion, the decoded-byte boundary and rejection before a visitor receives samples beyond its budget",
+    "No audio device is opened; this does not establish audible playback, runtime residency, real-time scheduling or P62 qualification"
+  ],
+  "qualification": "NOT_RUN"
+}

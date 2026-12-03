@@ -1,0 +1,11 @@
+{
+  "type": "render:directional-light",
+  "label": "Directional light",
+  "fields": [
+    { "name": "color", "type": "color", "default": "#ffffff", "constraints": { "opaqueColor": true } },
+    { "name": "intensity", "type": "number", "default": 1, "constraints": { "minimum": 0, "maximum": 16, "gpuFinite": true } },
+    { "name": "ambientIntensity", "type": "number", "default": 0.22, "constraints": { "minimum": 0, "maximum": 1, "gpuFinite": true } },
+    { "name": "direction", "type": "vec3", "default": { "x": 1, "y": -2, "z": 1 }, "constraints": { "minimum": -100, "maximum": 100, "gpuFinite": true, "nonzeroVector": true } },
+    { "name": "shadowEnabled", "type": "boolean", "default": false }
+  ]
+}

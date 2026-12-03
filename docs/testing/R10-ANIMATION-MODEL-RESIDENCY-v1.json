@@ -1,0 +1,23 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "animation-model-residency/1",
+  "scope": "Renderer-owned decoded GLB cache for animation scene bindings 1.0 through 1.4",
+  "ownership": "Immutable Arc<StaticModel>, separate from per-frame poses and device resources",
+  "key": "Exact GLB bytes with validated published SHA256; existing confined reads and frame verification remain active",
+  "capacity": { "entries": 64, "sourceBytes": 67108864, "decodedAllocationBytes": 134217728 },
+  "accounting": "Decoded struct sizes plus Vec and String capacities, image backing capacities and Arc counters; excludes allocator bookkeeping, temporary decoder memory, GPU resources and frame-held references",
+  "pressure": "Evict unused entries; if all entries are active or a single asset exceeds admission budgets, return validated uncached output",
+  "invalidation": "Changed bytes decode anew after hash validation; successful frame removes unused entries; explicit presentation release and new Renderer/device generation clear residency",
+  "assertions": [
+    "Same bytes and hash return the same immutable model across frames without another decode",
+    "Wrong or malformed expected hashes reject even on a content hit",
+    "Changed invalid GLB rejects even when its hash matches",
+    "Admission pressure returns correct independent decoded output and preserves capacity limits",
+    "Neutral two-actor four-material fixture: nine frames each at tick 0 and 30 match uncached pixels exactly, with no warm model decodes",
+    "Frame instance state remains independent and source/model changes are rejected by existing validation",
+    "Presentation release returns retained source and decoded allocation counters to zero"
+  ],
+  "command": "python -X utf8 scripts/check-r10-animation-model-residency.py",
+  "pixelTolerance": 0,
+  "performanceQualification": "NOT_RUN"
+}

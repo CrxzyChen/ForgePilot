@@ -1,0 +1,56 @@
+{
+  "type": "audio:voice",
+  "label": "Native audio voice",
+  "fields": [
+    {
+      "name": "schemaVersion",
+      "type": "string",
+      "default": "native-audio-voice/1"
+    },
+    {
+      "name": "voiceId",
+      "type": "string",
+      "default": "voice:a"
+    },
+    {
+      "name": "clipId",
+      "type": "string",
+      "default": "clip:tone"
+    },
+    {
+      "name": "busId",
+      "type": "string",
+      "default": "bus:master"
+    },
+    {
+      "name": "anchorTick",
+      "type": "number",
+      "default": 0
+    },
+    {
+      "name": "positionUnits",
+      "type": "number",
+      "default": 0
+    },
+    {
+      "name": "playSequence",
+      "type": "number",
+      "default": 0
+    },
+    {
+      "name": "playing",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "volume",
+      "type": "number",
+      "default": 1
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "acceptanceId": "P61-01",
+  "revision": "native-physics-character-project/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-physics-project.ts",
+  "fixture": {
+    "authoring": "Ordinary /7 scene and TypeScript SDK; 3 bodies, zero world gravity, kinematic Y capsule half-height .5 and radius .25, collision offset .01, floor and wall. No internal program edits.",
+    "duration": "120 fixed Ticks, separate native host processes with batch sizes 1 and 8, independently compiled package in a Player process without Node on PATH",
+    "cases": [
+      "Idle: position (0,.76,0), null movement result, unchanged within .00001.",
+      "Wall slide: wall x=1 half-width .1; intent (.02,-.1,.01) every Tick. Grounded from Tick 1, wall contact after Tick 80; final x in (.5,.67], y in (.7,.8), z in (1,1.3).",
+      "Jump: intent (0,1,0) only at Tick 0; next result ungrounded with y correction >.9; final (0,1.76,0) within .00001.",
+      "Climb: 20-degree floor, capsule starts x=-1, y=-tan(angle)+.5+.36/cos(angle), intent (1,-.05,0) only at Tick 0; contact with slope and correction x>=.5, y>=.15.",
+      "Steep: same geometry at 60 degrees, same intent; contact with slope and corrected x<=.05. No inferred support for autostep."
+    ]
+  },
+  "assertions": [
+    "Guest source passes strict TypeScript using the installed declaration.",
+    "No failed Tick; actual bound transform is checked, not merely successful command admission.",
+    "All transform observations exactly match between both host batches and independently packaged Player.",
+    "Archive authored scene/script, compiled payload, observations and hashes; original scratch project sources restored after each helper.",
+    "Development headless Player evidence does not establish rendered window, OS input, release performance, physical saves or complete P61-01 acceptance."
+  ]
+}

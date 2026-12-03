@@ -1,0 +1,23 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-reply-buffer/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "replyBufferBytes": 65536,
+  "expectations": [
+    "Use one 64KiB writer per native connection, reused across replies; never buffer the complete response just to reduce writes",
+    "Serialized success/error JSON and final newline are byte-identical to direct serialization, including Unicode and escaped strings",
+    "Each reply is explicitly flushed before waiting for the next request; write and flush failures propagate",
+    "For the frozen 512-object response with small records, underlying writes stay within ceil(serializedBytes/65536)+1",
+    "Same 512/256 full lifecycle retains exact checkpoints, restoration identity, observation, errors, close semantics and all detailed advance receipts",
+    "Fresh allocation diagnosis counts fewer pipe fragments at unchanged response byte totals; sampling estimates do not substitute for memory qualification"
+  ],
+  "commands": [
+    "cargo test -p ai-game-script-host --bin native-runtime --offline",
+    "node scripts/check-r10-native-client.ts",
+    "node scripts/check-r10-native-session-host.ts",
+    "node scripts/check-r10-native-reply-frame.ts"
+  ],
+  "baseline": "artifacts/r10-native-reply-allocation-v1/result.json",
+  "qualification": "NOT_RUN",
+  "limitations": "OS pipe chunk boundaries remain implementation-dependent. Hardware-independent write count and real process fragment counts are reported separately. Formal v5 memory budget stays unchanged and requires a new qualifying run."
+}

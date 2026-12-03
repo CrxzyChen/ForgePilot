@@ -1,0 +1,21 @@
+{
+  "identity": "r17-deferred-command-runners/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_PRODUCT_EDITS",
+  "authority": "docs/testing/R17-CONSTRUCTION-WORK-ORDER-PROPOSAL.json",
+  "parentContract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "failureBudget": "artifacts/engine-functional/r17-current-control-record/record-hbncwz5u/budget-report.json",
+  "scope": "Independent P88-01/02 loading cost: defer only the existing async native replay, native project test and installed capability test executor modules until their corresponding executeAsync branches. No command/catalog/SDK/schema/function implementation or support change.",
+  "modules": [
+    "studio/workspace/native-project-replay-service.ts",
+    "studio/workspace/runtime-project-test-service.ts",
+    "studio/capabilities/installed-capability-test-runner.ts"
+  ],
+  "work": "Fresh actual source registry import, construction, source component edit, text search, SDK description and installed-test discovery must load zero of these unused executor modules. Observe actual Node load hooks, returning the native loader result unchanged. First matching async invocation loads the same module and subsequent calls use normal process module caching; no custom result/input cache or retained worlds.",
+  "behavior": "Retain public async API, argument/selection/schema errors, native test busy ownership and finally reset, exact input/seed/tick/replay semantics, durable actual reports, approval/audit/OS mutex paths and fresh native execution. Aggregate the current lifetime/request signal before importing; reject an already cancelled request and recheck after the new import boundary before executor invocation. Dispose or cancellation while awaiting import must not start native execution or fabricate/persist a successful report.",
+  "sourceAndDelivery": "Use literal await import of the existing source modules so ordinary source and esbuild delivery resolve the same actual implementation. Preserve one-shot preview isolation. Do not substitute a faster private bundle for the original source-mode performance gate.",
+  "baseline": "Own an unchanged source/5 neutral SDK2 2D clone. Freeze the executed checker, actual source/compiler/binary inputs and observations before edits. One original case identity requires zero executor loads during ordinary source/discovery operations; current eager loading must remain a recorded failure, with raw per-module counters preserved.",
+  "verification": "Repeat the original cold assertion. Exercise actual first use, busy/abort/dispose/failure recovery, native replay/project test/installed test outcomes, original source replay and input recording guards and ordinary command discovery. Run actual source and private ordinary esbuild worker paths; retain each tested scope. Recheck original 72 authoring changes, 8 warm/24 measured per path/preset, seed1701 and 1000ms P95; all latency failures remain FAIL.",
+  "limits": "Zero unused runner loads proves demand loading, not complete startup/RSS qualification. NativeStudioRuntime and synchronous authoring dependencies are outside this change. Dynamic import is process-local module caching, not solver checkpoint persistence or external-I/O rollback. Existing invalid-input versus simultaneous-cancellation scheduling priority is not claimed unchanged; the added import boundary explicitly prioritizes stopping native work.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

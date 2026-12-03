@@ -1,0 +1,11 @@
+{
+ "identity":"r18-current-720p-cpu-profile/1",
+ "status":"FROZEN_BEFORE_EXECUTION",
+ "originalCases":["P91-02-C1","P91-02-C3"],
+ "baseline":"artifacts/engine-functional/r18-studio-720p-collection/verified-tp6k4hfk/record.json",
+ "finding":"Existing4200draw recordings show3d/mixed native simulation P95 about3.51ms and successful draw-callback P95 about13.7ms; committed throughput about36Ticks/s. These are distinct quantities, not complete frame latency. Older renderer CPU samples used623x260 geometry and predate native/renderer changes.",
+ "missingAssertion":"Identify current720p renderer CPU hot functions and source locations before choosing a further product repair. Do not infer the cause of host latency from a renderer quantile or change the frozen scheduler semantics.",
+ "method":"One private ordinary mixed project on the existing verified current candidate. Ordinary expanded preview at actual1280x720/DPR1. Resume continuously, fixed10seconds before profiler, then10seconds CDP V8 sampling at1000microseconds. Retain entire profile, source maps, partial selected draw records and complete native ledger, source preservation and normal retirement. At most30000samples and32MiB serialized profile. No new build, forcedGC, OS settings, device capture, extra repetitions or shortened qualification claim.",
+ "stop":"Stop this diagnostic after the single complete profile. Attribute samples using the exact built source map, retain idle/program/GC, and use findings only to select a concrete failure/work baseline. Never treat sample weights as exact function duration or whole CPU/GPU frames.",
+ "qualification":"NOT_RUN","formalAdmission":false
+}

@@ -1,0 +1,16 @@
+{
+  "identity": "r16-mixed-player-glyph-pressure/2",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+  "scope": "Current Release ordinary Player, fresh public Project10/GameSDK2 UI200/audio32, actual system window DPI. Existing opt-in UI work counters and ordinary input trace; no product change.",
+  "trace": "Same immutable exported package in independent cold and pressure windows. Cold closes after120ticks before pressure starts. SDK writeField updates row0 once every2ticks from tick240 through6382 inclusive with3072successive scalars U+4E00..U+59FF. Ticks6384..6503 repeat the final identical text120times. Pressure closes after submitted tick6505.32voices loop throughout.",
+  "assertions": "Both windows have24retained nodes/20rows. Compare exact terminal layout except row0 text, exactly3072additional paint nodes built, exact pinned-font cmap unique cache-key union (including aliases), outlined keys alone count rasterizations,2048final cache entries, total unique cache keys minus2048 incremental evictions, payload<=32MiB and active leases>0. No extra paint or raster work from unchanged warm writes is inferred only with exact aggregate expected work and no dropped scheduled paint. Both windows release all glyph entries/bytes/leases and32audio cursors on close. Original input/scene tests unchanged.",
+  "observation": "Current Release build/source/fixture hashes, complete bounded raw trace, actual PID birth, actual device inventory before/after, composed milestone PNGs, close counters. Record current fontTools implementation used for independent cmap expected keys. Reject trace truncation, missing ticks, counter mismatch, wrong terminal text, window occlusion or failed close. No screenshot retry or metric-based rerun.",
+  "limits": "Aggregate functional pressure and sampled composed pixels, not a per-frame residency or pixel oracle. Existing cache unit tests separately establish per-request lease/capacity guards. No physical input, other OS DPI, endpoint continuity, timing/RSS or full R16 qualification.",
+  "qualification": "NOT_RUN",
+  "preservedCorrection": {
+    "firstCapture": "artifacts/engine-functional/R16/mixed-player-glyph-pressure/run-ELh8mL/result.json",
+    "firstAudit": "artifacts/engine-functional/r16-mixed-player-glyph-evidence/run-dsbkdpot/result.json",
+    "reason": "Empty space glyph is cached but has no rasterized bitmap. This is exact accounting, not a relaxed bound. Native audio observer supplies unixBeforeNs/unixAfterNs; input trace atMicros is a different schema."
+  }
+}

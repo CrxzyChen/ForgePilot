@@ -1,0 +1,20 @@
+{
+  "identity": "r18-renderer-controller-ownership/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "originalCases": ["P91-01-C3", "P91-02-C1", "P92-01-C4"],
+  "authority": "ADR0027 FP03/FP05/FP07; existing private MessagePort ownership and complete controller numeric admission",
+  "problem": "The private renderer MessagePort subscriber owns an already detached message graph, but controller numeric admission still allocates and copies the full numeric buffer. The existing native Worker receiver can consume a fixed transferred buffer while retaining all validation.",
+  "change": "Only the existing message-port-transfer/1 selection may consume the controller buffer through the same complete numeric validator. Preserve presentation-specific lazy actor materialization. Generic apply/unpack/bridge callers keep copying and caller isolation. No SDK/public wire version or limits change.",
+  "ownership": "Receiver admission transfers the fixed ArrayBuffer again into its private owner, detaching every input alias. No new cache, queue, retained capacity or direct backing-buffer accessor. Existing numeric limits, lifecycle and rejection behavior remain. Resizable/shared/detached buffers cannot enter the private transfer path.",
+  "baseline": "Before product edits, execute the actual private subscription using Node MessageChannel and the existing six full32actor captured frames. Preserve the expected failure proving that the incoming numeric buffer is not consumed and copied bytes are nonzero.",
+  "acceptance": [
+    "Full frame, delta, reuse, reset and stop produce the original complete runtime values, including all controller fields and signed zero.",
+    "Actual MessageChannel sender detaches only a fresh wire buffer; private subscription detaches the received buffer and performs zero Uint8Array.set numeric-copy bytes. Public/default subscription keeps its incoming buffer intact and cannot be poisoned by later caller mutations.",
+    "Late numeric/actor/resource/session/generation/sequence corruption preserves prior accepted state and existing single-flight refresh; invalid ownership selection rejects.",
+    "Real isolated Electron MessagePort exercises the installed receiver selection, complete semantic values, malformed payload rejection and normal exit.",
+    "Run existing affected controller transport, immutable subscription and refresh/retirement controls without weakening their original assertions."
+  ],
+  "measurement": "Exact numeric-buffer copy work only; timings are not required to prove removed allocation. No claim that this change alone resolves the measured34Tick/s host path or fullframe/input/memory qualification. Reuse the completed18window baseline; no unchanged matrix rerun.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

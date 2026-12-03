@@ -1,0 +1,31 @@
+{
+  "identity": "n08-late-surface-acquire/1",
+  "date": "2026-10-22",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/gpu-submit-diagnosis-6kd451so/probe-popnst5z/measurement-cm4enu05/result.json",
+  "measured": {
+    "presentation": 4149,
+    "tick": 4162,
+    "acquireWallMs": 25.4624,
+    "acquireCycles": 141657,
+    "reuseFenceMs": 0.0166,
+    "vkAcquireNextImageMs": 0.0034,
+    "previousGpuPassMs": 29.039616,
+    "interpretation": "Mostly wait, outside the measured reuse fence and acquire API. Installed Windows Vulkan HAL also waits on the newly acquired image fence. Instrument that separate wait before assigning it a cause; OS versus GPU-preemption attribution remains limited."
+  },
+  "change": "Prepare the command encoder, shadow commands, visibility/order and primitive instance uploads before acquiring the surface. Acquire only when the main render pass needs its target view. This overlaps independent CPU preparation with prior GPU/presentation work, retaining every surface-ready and reuse fence.",
+  "preserve": [
+    "Main pass attachment store operations; the discarded-attachment experiment was rejected without a consistent benefit",
+    "Surface timeout/occlusion skip, outdated/suboptimal reconfigure, lost-surface asynchronous recreation, validation failure and failed-session retirement",
+    "Single render credit, ordered authoritative ticks and validated pose publication; no new unbounded queue or GPU wait on the window thread",
+    "Draw order, resolution, 4x MSAA, shadow contents, all shader and resource checks, present mode and power policy",
+    "Complete CPU accounting includes preparation even on a skipped or failed acquisition; abandoned encoders are dropped without submission"
+  ],
+  "diagnostic": "Use one isolated binary with an early-acquire switch only in its copied source to compare the original and late acquisition ordering. Record complete HAL acquire, Windows ready-fence wait, texture-view creation and native submit CPU wall/cycles alongside original GPU timestamps. No new environment switch in the ordinary Player.",
+  "validation": [
+    "Fixed serial early/late/late/early measured windows, full raw evidence and unchanged load; no retry-to-green",
+    "Ordinary Player/Studio frame and input gates, actual image/device and lifecycle checks, window event-loop latency",
+    "Targeted failure/skip accounting and exact existing GPU MSAA resize/capture test",
+    "No claim of stable 60 Hz, complete driver/OS separation or physical photon qualification without their own measurements"
+  ]
+}

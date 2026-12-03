@@ -10,15 +10,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { BrowserWindow } from 'electron';
 import { StudioCommandRegistry } from '../workspace/studio-command-registry.ts';
-import type { SceneDocument } from '../workspace/scene-authoring-service.ts';
-import type { ProjectRuntimeResult } from '../runtime/project-script-runtime.ts';
+import type { SceneDocument } from '../contracts/scene-documents.ts';
+import type { ProjectRuntimeResult } from '../contracts/runtime-observation-types.ts';
 
 // Instrumented development gate only; never touches the owner project/profile.
 export async function verifyTestFeedback(
   window: BrowserWindow,
   root: string,
   repository: string,
-  toolchain: { kernelCliPath: string; scriptHostPath: string },
+  toolchain: { kernelCliPath: string; worldRuntimePath: string },
 ) {
   window.setBounds({ x: 80, y: 80, width: 960, height: 640 });
   const evidenceParent = existsSync(
@@ -83,7 +83,7 @@ export async function verifyTestFeedback(
   const author = new StudioCommandRegistry({
     projectRoot: root,
     kernelCliPath: toolchain.kernelCliPath,
-    scriptHostPath: toolchain.scriptHostPath,
+    worldRuntimePath: toolchain.worldRuntimePath,
   });
   try {
     author.execute('scene.object.create', {
@@ -125,7 +125,7 @@ export async function verifyTestFeedback(
         ],
       }),
     );
-    const passed = author.execute('test.run', { test: path })
+    const passed = (await author.executeAsync('test.run', { test: path }))
       .data as ProjectRuntimeResult;
     assert.equal(passed.status, 'completed');
     const select = () =>
@@ -145,8 +145,9 @@ export async function verifyTestFeedback(
     await select();
     await wait('passed');
     // Only a report changes: prove the internal-record watcher reaches the renderer.
-    const failed = author.execute('test.run', { test: path, ticks: 1 })
-      .data as ProjectRuntimeResult;
+    const failed = (
+      await author.executeAsync('test.run', { test: path, ticks: 1 })
+    ).data as ProjectRuntimeResult;
     assert.equal(failed.status, 'failed');
     await wait('failed');
     const failedFrame = join(evidence, 'failed-960-150.png');
@@ -184,12 +185,15 @@ export async function verifyTestFeedback(
     await window.webContents.executeJavaScript(
       `document.querySelector('.activity-bar button[aria-label="构建"]')?.click()`,
     );
+    console.log('[p31-test-feedback-stage] package-panel-open');
     const waitPackage = async (status: string) => {
       for (let i = 0; i < 600; i++) {
-        const found = await window.webContents.executeJavaScript(
-          `document.querySelector('.package-verification-feedback')?.getAttribute('data-status') === '${status}'`,
+        const feedback = await window.webContents.executeJavaScript(
+          `(() => { const node = document.querySelector('.package-verification-feedback'); return { status: node?.getAttribute('data-status'), text: node?.textContent }; })()`,
         );
-        if (found) return;
+        if (feedback.status === status) return;
+        if (status === 'passed' && feedback.status === 'failed')
+          throw new Error(`Package verification failed: ${feedback.text}`);
         await new Promise((resolve) => setTimeout(resolve, 100));
       }
       throw new Error(`Package UI did not reach ${status}`);
@@ -198,20 +202,24 @@ export async function verifyTestFeedback(
       `document.querySelector('[data-verify-package="release"]').click()`,
     );
     await waitPackage('failed');
+    console.log('[p31-test-feedback-stage] missing-package-rejected');
     // Build through the real desktop API, then verify using the visible button.
     const build = await window.webContents.executeJavaScript(
       `window.aiGameStudio.workspace.builds.run('release')`,
     );
     assert.equal(build.ok, true, JSON.stringify(build));
+    console.log('[p31-test-feedback-stage] package-build-completed');
     await window.webContents.executeJavaScript(
       `document.querySelector('[data-verify-package="release"]').click()`,
     );
     await waitPackage('running');
+    console.log('[p31-test-feedback-stage] package-verification-running');
     const busy = await window.webContents.executeJavaScript(
       `document.querySelector('[data-verify-package="release"]').disabled`,
     );
     assert.equal(busy, true);
     await waitPackage('passed');
+    console.log('[p31-test-feedback-stage] package-verification-passed');
     const packageUi = await window.webContents.executeJavaScript(`(() => {
       const button=document.querySelector('[data-verify-package="release"]'), style=getComputedStyle(button);
       const b=button.getBoundingClientRect(), d=document.querySelector('.left-dock').getBoundingClientRect();

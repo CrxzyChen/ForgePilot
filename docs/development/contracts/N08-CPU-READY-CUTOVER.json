@@ -1,0 +1,48 @@
+{
+  "identity": "n08-cpu-ready-input-cutover/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\cpu-ready-cutover-before-pbpq0lkb\\webgl3d-renderer.ts",
+      "sha256": "4213fb4a2c07c9dd6000e2439404905f3eabed99fbd0368a154456fc430e65b7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\cpu-ready-cutover-before-pbpq0lkb\\EngineViewport.tsx",
+      "sha256": "6069c0786511489788cc120326c539669b0ae3288ea53ae4b6a2320bd99c0bc7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\cpu-ready-cutover-before-pbpq0lkb\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\Workbench.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\cpu-ready-cutover-before-pbpq0lkb\\Workbench.tsx",
+      "sha256": "51799a9f35c6fa922c79dc33a23d17201b79922517a380f81a2bdad08625311a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\cpu-ready-cutover-before-pbpq0lkb\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\cpu-ready-cutover-before-pbpq0lkb\\selected-skin-output-pool.ts",
+      "sha256": "1ffe07dfb8b4f48637e580a91a38fe3669085beb053a1eb6c37f69ce11c813f0"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/input-capture-page-prepared-n73UlD/capture-vOxbJd/candidate-latency-analysis.json",
+  "priorRejected": "docs/development/contracts/N08-DRAW-READY-CUTOVER.json",
+  "reason": "New full120candidate trace finds57oldpublications,31withoutanimationGPUsubmission and43alreadyready atinputframearrival. Restrict replacement toready candidates that never yieldedGPU-pending, rather than repeating priorall-ready replacement.",
+  "behavior": "New committed applied-input revision may replace atmostone obsolete ready candidate ONLY if it never entered asynchronousanimationGPU waiting. A candidate that everwaitedGPU is preserved even afterready. Whole latest snapshot and originalsameowner/scope/resources required; no speculative inputhint. Generalabort cacheclearing remains. Two prechecks andnormalcomposition unchanged.",
+  "checks": [
+    "Monotonic ever-waited-GPU proof excludesready-after-GPU andcurrentlyGPU-pending candidates",
+    "Once-only replacement,newinput identity,scope/owner/resource isolation,cancel failure propagation",
+    "Actualnormalviewport no-GPU-ready supersession plusnegative actualGPU-ready-after-wait path",
+    "WholePNG/pointer/Scene/idle/device/unmount/originalsynchronousGPU assertion preservation",
+    "Ordinary120input compare baseline107.06ms andobservedactualcutover count; reject no benefit"
+  ],
+  "limits": "No GPUvalidation skipped, noTickreordered, nohalf-frame publishing; noresource orlatencybudget relaxed."
+}

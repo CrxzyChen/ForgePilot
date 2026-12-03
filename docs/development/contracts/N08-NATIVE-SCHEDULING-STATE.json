@@ -1,0 +1,17 @@
+{
+  "identity":"n08-native-scheduling-state/1",
+  "status":"FROZEN_BEFORE_CAPTURE",
+  "baseline":"artifacts/engine-product/N08/presentation-load-analysis-chatphxz/result.json",
+  "scope":"Read-only Windows metadata for PID/birth-pinned native processes in a separate draw-enabled diagnostic window. Capture before continuous resume and after pause, outside timed work. Reuse the same prepared Release build and bounded native cost observer. Never set affinity, priority, power, system policy, or thread state.",
+  "bounds":"At most4 processes,64threads per process,1MiB CPU-set metadata,20second helper watchdog, two paused reads per window; close every native handle. Reject identity drift. No administrator request, installation or ETW configuration.",
+  "meaning":"GetThreadIdealProcessorEx reports an ideal processor, not actual execution placement. GetProcessInformation power ControlMask/StateMask is policy metadata, not CPU frequency or proof of effective throttling. Process/thread CPU counters are cumulative and OS-quantized. CPU-set efficiency classes describe topology; neither ideal processor nor class proves time spent on a core. Errors and unsupported queries remain explicit.",
+  "sources":[
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadidealprocessorex",
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessinformation",
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/ne-processthreadsapi-process_information_class",
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/ns-processthreadsapi-process_power_throttling_state",
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getsystemcpusetinformation",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-system_cpu_set_information"
+  ],
+  "qualification":"NOT_RUN. Keep original100ms overload guard, all Tick records and actual overshoot beyond64; neither this metadata nor diagnostic completion qualifies frame, input or sustained60Hz performance."
+}

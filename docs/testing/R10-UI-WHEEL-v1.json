@@ -1,0 +1,17 @@
+{
+  "revision": "r10-ui-wheel/1",
+  "scope": "Native wheel routing and retained UI projection; not physical OS input or Workbench/Player acceptance",
+  "units": {
+    "0": "logical CSS pixels",
+    "1": "40 logical pixels per line",
+    "2": "target panel logical height per page"
+  },
+  "routing": "Topmost visible enabled hit node, then ancestors; first scrollable clipping panel consumes including boundaries. Outside/non-scrollable input remains unconsumed.",
+  "cases": [
+    "Pixel, line and page deltas route in native session",
+    "Boundary wheel does no layout and does not bubble",
+    "Outside and malformed wheel do not mutate",
+    "Real Electron wheel reaches both ends of 100-row list",
+    "Changed wheel projects geometry before subsequent click; no-op wheel transports no layout"
+  ]
+}

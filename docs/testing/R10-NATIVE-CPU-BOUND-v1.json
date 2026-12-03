@@ -1,0 +1,19 @@
+{
+  "version": "r10-native-cpu-upper-bound/1",
+  "scope": "Supplementary one-sided CPU budget evidence for the frozen component-access synchronous calling-thread simulation; not direct CPU measurement or complete qualification",
+  "profile": "R10-REFERENCE-PROFILE-v1.json",
+  "durationRunner": "scripts/measure-r10-native-environment-duration.ts",
+  "preserve": {"objects": 512, "activeObjects": 256, "readsPerActivePerTick": 8, "writesPerActivePerTick": 1, "seed": 7, "warmupSeconds": 10, "sampleSeconds": 60, "repetitions": 3, "simulationCpuP95Ms": 4},
+  "proof": "For the reviewed synchronous single-thread step, consumed CPU duration C_i is at most elapsed duration W_i. Thus nearest-rank P95(C) <= P95(W + clock allowance). This is a one-sided bound, not equality. No asynchronous or parallel engine work is selected in this fixture.",
+  "clockAllowanceMs": "2 * 1000 / recorded QPC frequency + 0.001; reject frequency below 1 MHz and zero/non-finite durations",
+  "reviewLock": "R10-NATIVE-CPU-BOUND-v1.lock.json",
+  "review": [
+    "native_session.rs brackets input cloning and synchronous step_with_input including commit and context cleanup; excludes protocol request prevalidation, serialization, IPC and presentation.",
+    "native_execution.rs executes ordered synchronous QuickJS callbacks and component transactions; pending VM jobs reject. Frozen fixture selects no physics, navigation or asynchronous resource work.",
+    "The fixture uses only ordinary readField/writeField on custom component state; no system callback dispatches work to another thread.",
+    "Reviewed source, dependency, fixture and method hashes must match before and after fresh measurement. Source changes invalidate this method record until reviewed again."
+  ],
+  "decisions": {"BOUND_SATISFIED": "All three trial upper P95 values <= 4 ms, AC/noise/hardware/source checks valid", "INCONCLUSIVE": "An upper bound exceeds 4 ms; this does not establish actual CPU failure", "INVALID_ENVIRONMENT": "Any AC/background CPU window or <=10% median-spread rule fails", "INVALID_METHOD": "Source, hardware, clock, duration or contiguous-sample requirements fail"},
+  "qualification": "NOT_RUN: does not replace whole R10 acceptance or directly measured CPU attribution",
+  "sources": ["https://doc.rust-lang.org/std/time/struct.Instant.html", "https://learn.microsoft.com/en-us/windows/win32/sysinfo/acquiring-high-resolution-time-stamps", "https://learn.microsoft.com/en-us/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter"]
+}

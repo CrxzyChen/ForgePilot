@@ -1,0 +1,9 @@
+{
+  "identity": "r17-navigation-source-paste-actor/3",
+  "parent": "docs/design/R17-NAVIGATION-MATERIAL-WORKBENCH-v1.json",
+  "reason": "CDP Input.insertText goes through Monaco's typing interceptors: multiline auto-indent and one-line auto-closing characters prevent exact JSON paste semantics. The v2 real alert exposed COMMAND_EXECUTION_FAILED syntax rejection, not the intended navigation selection rejection. Preserve both prior actors/results; do not classify malformed actor input as navigation admission evidence.",
+  "change": "Keep native Ctrl+A and Inspector text/key events. Replace only source insertion with a DOM ClipboardEvent carrying text/plain, handled by production Monaco's ordinary paste listener; no editor model API, bridge write or direct source mutation. Use native Undo to restore the rejected draft. Require exact saved bytes against ordinary semantic command reference, actual NATIVE_AUTHORING_SELECTION_INVALID for the 2D selection, and zero writes for rejection.",
+  "limits": "DOM paste is an automated renderer event, not physical OS clipboard or keyboard qualification. Functional production editor/save path evidence only.",
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

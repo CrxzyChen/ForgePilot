@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-game.local/schemas/animation-retarget.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "sourceAnimationId",
+    "targetAnimationId",
+    "sourceSkeletonId",
+    "targetSkeletonId",
+    "mapping"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "id": {
+      "type": "string",
+      "pattern": "^retarget:[A-Za-z0-9_.:/-]+$",
+      "maxLength": 160
+    },
+    "sourceAnimationId": { "$ref": "#/$defs/animationId" },
+    "targetAnimationId": { "$ref": "#/$defs/animationId" },
+    "sourceSkeletonId": { "$ref": "#/$defs/skeletonId" },
+    "targetSkeletonId": { "$ref": "#/$defs/skeletonId" },
+    "mapping": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 512,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sourceBoneId", "targetBoneId", "translationScale"],
+        "properties": {
+          "sourceBoneId": { "$ref": "#/$defs/boneId" },
+          "targetBoneId": { "$ref": "#/$defs/boneId" },
+          "translationScale": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "animationId": {
+      "type": "string",
+      "pattern": "^animation:[A-Za-z0-9_.:/-]+$",
+      "maxLength": 160
+    },
+    "skeletonId": {
+      "type": "string",
+      "pattern": "^skeleton:[A-Za-z0-9_.:/-]+$",
+      "maxLength": 160
+    },
+    "boneId": {
+      "type": "string",
+      "pattern": "^bone:[A-Za-z0-9_.:/-]+$",
+      "maxLength": 160
+    }
+  }
+}

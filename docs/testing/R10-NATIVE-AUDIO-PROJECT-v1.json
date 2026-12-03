@@ -1,0 +1,12 @@
+{
+  "fixtureRevision": "native-audio-project/1",
+  "acceptanceId": "P62-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "Ordinary empty-2d migrated to /6, empty-3d /7 and mixed /8 admit explicit native-scene-audio/1 bindings with engine-owned voice schema",
+    "WAV header metadata matches hash-verified content; malformed, hash-stale, duplicate binding and missing selection reject",
+    "Tick 8 checkpoint restored through ordinary project session continues to Tick 16 identically",
+    "Export retains compiled audio metadata and resources; no claim of audible output or performance qualification"
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,13 @@
+{
+  "identity": "r18-animation-resource-notifications/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "originalCases": ["P91-02-C1", "P92-01-C4"],
+  "baseline": "artifacts/engine-functional/r18-current-720p-profile/verified-vcMTAI/record.json",
+  "finding": "Current ordinary720p CPU profile includes617.9ms sampled EngineViewportContent and546.3ms resource selection; actual337Tick bracket changes128animation bindings while resource fields/catalog remain equal. AnimationResourceLoader.setTargets currently notifies on every same-key binding update. EngineViewport receives a fresh animationResources array and reinstalls its draw effect. This is a critical-path work hypothesis, not a proven cause of total33Tick/s throughput.",
+  "change": "Add explicit resource-state notification selection for the ordinary EngineViewport. Keep default all-update notifications for existing other callers. Continue consuming the latest binding internally on every setTargets, including pending source reads, retries and refresh. Only omit notifications when membership/resource state did not change; live playback remains read from the current drawable by the renderer.",
+  "ownership": "One loader, existing64entry/128MiB capacity and bounded active requests; no new cache or retained payload history. Removal, source revision, error, retry, refresh and disposal preserve existing behavior.",
+  "validation": "Freeze failing same-resource work baseline before edits; assert latest asynchronous binding use, changed-resource/error notifications, stale cancellation, default-caller behavior and invalid selection rejection. Run original loader concurrency/capacity tests unchanged and actual current ordinary720p component path after change. Any timing comparison is diagnostic, not frozen qualification.",
+  "limits": "Does not remove resource validation, change playback/tick/GPU scheduling, add a benchmark-only runtime path, establish60Hz or close formal cases. No long-run matrix repeat.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

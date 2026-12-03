@@ -1,0 +1,8 @@
+{
+  "identity": "n08-direct-worker-timeline/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "baseline": "artifacts/engine-product/N08/worker-render-field-index-progress-hd4idxk5/result.json",
+  "question": "Determine current complete Tick service time after the Tick120 dynamic transition, including native request/parse, Worker projection/pose/presentation/field encoding, owner receipt/publication and scheduler completion acknowledgement.",
+  "method": "Source-bound isolated ordinary Windows build. Reuse fixed4096x6 scalar ring frozen at overload and64Worker phase records piggybacked on existing replies. Replace obsolete main-thread stdio hooks with actual Worker private-pipe write/arrival hooks. Preserve main/Worker phase nesting; pair native ordinals and committed ticks. No product source edits, extra runtime messages, altered budgets, tick/input ordering or native behavior. One ordinary4200draw collector window with all actual errors and cleanup retained.",
+  "interpretation": "Durations are elapsed wall time including scheduling and diagnostic observer overhead, not thread CPU. Pipe arrival excludes synchronous parsing and cannot isolate native compute from OS waiting. Same-host timeOrigin conversion is not independent hardware calibration. Prefix overwrite is explicit; only complete paired ticks contribute statistics. Diagnostic data and local cost reductions do not qualify throughput, full frame, input or memory."
+}

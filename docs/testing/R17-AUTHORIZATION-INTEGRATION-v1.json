@@ -1,0 +1,20 @@
+{
+  "identity": "r17-authorization-integration/1",
+  "originalCase": "P89-01-C2",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "preparedDelivery": "artifacts/engine-functional/r17-mcp-output-native/prepared-hSm0EL/prepared.json",
+  "presets": ["2d", "3d", "mixed"],
+  "journeyCycles": 3,
+  "changesPerCycle": 8,
+  "seed": 1701,
+  "paths": ["ordinary human command registry", "human reviewed ChangeSet service", "ordinary private Rust/Electron MCP"],
+  "checks": [
+    "Use the original frozen 72 operations and source hashes. At every step require exact source fingerprint equality across the three paths, changed source, preview without source writes, approved proposal identity, one successful apply audit and correct human/Codex authority.",
+    "Per preset reject unapproved service apply, wrong MCP proposal hash, source conflict after an intervening human edit, and revoked project-policy grant. Preserve exact source and durable proposal bytes; require exactly one structured apply-validation rejection with original proposalHash and expected errorCode and no successful apply.",
+    "Also reject reapplication of an applied proposal and retain its original successful transaction, with no duplicate source mutation or success audit.",
+    "Capture full raw source manifests, operation inputs, audit events and MCP replies; check source/build bindings before actors; close each owned MCP process normally. Do not weaken assertions after a failure."
+  ],
+  "dimensions": {"functional": "SCOPED_APPROVAL_AND_SOURCE_TRANSACTION_INTEGRATION", "workloadCapacity": "ORIGINAL_72_CHANGE_JOURNEY_ONLY", "performance": "NOT_RUN", "diagnostic": "RECORDED"},
+  "limitations": ["Host-side human command/review service is not GUI click or native permission-dialog coverage.", "Codex transport admission is exercised within this authorized local test; no adversarial authentication or arbitrary host compromise claim.", "These rejection classes do not cover every invalid protocol request, asynchronous stale task, preview failure or review-delivery case.", "No new runtime/device/performance qualification, publication, installation or user-client restart. Formal 33/48 and R17 0/6 remain unchanged."],
+  "formalAdmission": false
+}

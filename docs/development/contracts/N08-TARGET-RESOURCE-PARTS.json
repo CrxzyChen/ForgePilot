@@ -1,0 +1,276 @@
+{
+  "identity": "n08-target-resource-parts/1",
+  "status": "FROZEN_BEFORE_BUILD_AND_COLLECTION",
+  "createdAt": "2026-10-20T02:58:51.150255+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-publication-build-adapter-SfaWsE\\derivation.json",
+      "sha256": "b70ee0638b562d3690f9888a976b9dede0a67918244760c2dcc721193164bf9e"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-publication-capture-adapter-2FJ6hG\\derivation.json",
+      "sha256": "c3e829c946e7ae2b648c548cbd35c6bf19391b9648007d9079388b0717754656"
+    },
+    {
+      "path": "D:\\game-creator\\node_modules\\electron\\dist\\electron.exe",
+      "sha256": "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\browser-gl-thread-trace-observer.mjs",
+      "sha256": "b7d7af30275d2266282876e4453484cc3d61f10000dcbf30f571bfca3250dc31"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\browser-message-trace-observer.mjs",
+      "sha256": "7900c06f619761860caca6655fa071c23ebd473c6a2f8691935cb40c4cab2f59"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\browser-task-trace-observer.mjs",
+      "sha256": "7967d6ff12a55665dd986816e8ae2b200ef08f5724066cdd714c327d2752f834"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-browser-message-deserialization.mjs",
+      "sha256": "d35f962f4d99dd3b96ff736ac95a8453eac63a5fdd8fe110ec9c88b4403b34ad"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-current-presentation-queue.mjs",
+      "sha256": "8e828c8e8cf095d7e4083a6c45d6008d1f0e0a16125b486811ac4b39816c2c57"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-gl-native-thread-clock-bound.mjs",
+      "sha256": "5b1d88335a5a94615f59fc6009eb97063ff864ac59cf34f8b3cf0b762ccf8441"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-gl-native-thread-clock-linked.mjs",
+      "sha256": "a24cc7e5026fc20deaea39bee7ab74683389226b90c17b3b542eee4666043d58"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-gl-native-thread-clock.mjs",
+      "sha256": "c3d921f4d1d66856c50155269edabbffd2c9870b46235815b7b7d7e9c38f7022"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-gl-service-focused.mjs",
+      "sha256": "c2e34812cfd402852d328fb8bb432b339747d1d50d8a50cecfba71ac3c949134"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-gl-state-queries.mjs",
+      "sha256": "0689f6b1323afa839da757a91d551c5afa24fb2b05741eee953993730065ce45"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-input-diagnostics-off.mjs",
+      "sha256": "3693456d5f159fb47842e91b5d724275c9cf830d48998d691dc7b13c9deab3cc"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-input-publication-gate.mjs",
+      "sha256": "00ff6a1f73d9507381c80bccb679d5444e22fb855e7c299a567fb023c8ae4df6"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-presentation-instances.mjs",
+      "sha256": "91c46467f1fd00a9def674a5d9191c9ac849a0d619d5218dc4c32446a90406a8"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-publication-native-trace.mjs",
+      "sha256": "e860cfbba57524303ecc46cd766dca5b4851f7a9b12d01f1876cce9bec97add1"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-gl-native-thread-marks-linked.mjs",
+      "sha256": "973033923f4a826c661af0a89fcbd8756aecf41dfce90b283114b7c234663423"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-gl-native-thread-marks.mjs",
+      "sha256": "48d7e4a8fe8abd97cc31505ef65a6df8ee56d2a256c92c1fca6e0a7b050ef5b4"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-gl-state-query-marks.mjs",
+      "sha256": "b9ff5c0aafafa83c6f4ba78f8f02bacbc5f18f53f583d9f01c4d60c12c9e7e97"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-input-publication-gate.mjs",
+      "sha256": "c9ed8750c7a779856400b244b5e570631f61a262b49a777506be23a3a0a1d618"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-presentation-instance-trace.mjs",
+      "sha256": "f183699f7f2126a4676ec56955d654d38cbf9ecf466263d7ba2a7a56e28bcedd"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\diagnostic-presentation-instance-trace.ts",
+      "sha256": "a630091a9d86afd8e0c9548540a0c49bd3082b9d1ef8c62331a1d5041da648b5"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\gl-native-thread-marks.mjs",
+      "sha256": "46f89f86147d6c3ab5a0598df23aaa64bdb2981836b3fd6a467c185dd4deb0e3"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\gl-state-query-marks.mjs",
+      "sha256": "9d537b0115fee74e05d45d6c196a9de09dd8ab52574a121c55929c59ae9154f4"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\input-publication-gate.mjs",
+      "sha256": "ca48bb457a1e8e9f3d8ea6df7fcb5061046a8ea689171150eb1af94db06e8f8b"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\instrument-gl-native-calls.mjs",
+      "sha256": "d85cff38b7fa56e7f52b20e2b6df527894db9f25fe62e058ca59430317086ce5"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\instrument-gl-state-queries.mjs",
+      "sha256": "30cb855e1496305b4b296213dd92615dfd58b22b975f12dc16bf573cc6ec2396"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-gl-native-thread-clock-bound.mjs",
+      "sha256": "b9d67c4cb44f57d704cdb03c87ef771827b9d3b4a9f77838cd8708aed74f4287"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-gl-native-thread-clock-linked.mjs",
+      "sha256": "da6a701a17266e17e838a00d0cdaca422112677e56432194ccb6899f823103ed"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-gl-native-thread-clock.mjs",
+      "sha256": "6ac4d3a93eb4a41f771eabfabeb6fe134fcbf581f1f90c983d82f24cf8445079"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-gl-state-queries.mjs",
+      "sha256": "3b948d0831e65d3b199627ec7abf7e5218c372fe6db976f77752a60998f15edd"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-input-capture-page.mjs",
+      "sha256": "4b1dca68db5b02f8601d2506d058c70ef32da1ac569fae1e01074facf037b6e6"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-input-composed-marker.mjs",
+      "sha256": "185d9696c0afce4dc5aeb03b4369a553a88a597acbcc8d34a6718552c3dc0d7f"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-input-publication-gate.mjs",
+      "sha256": "d3929aee1cc1b81ee2c860748ea1c93e86698b734c95710b4b53a2a52fd15592"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-presentation-instances.mjs",
+      "sha256": "3dc8c7935c1234dd1f65bdb165518e52fe164058803a303bb3f648092eecf83a"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-publication-native-trace.mjs",
+      "sha256": "7cc72564e2a994be7f641e0fd7b874b0c94f779be8ce08713689ab267854e347"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-studio-engine-profile.mjs",
+      "sha256": "a333128280a58a1013c44db7096c1747690d37f67999536983b361d22604b0d0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "sha256": "924cab24935117c5b5ca08a948f13231fcd0e8207dc5b592636672d8e7447c99"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "sha256": "fd0abeac94563887cf22716d2b221170638bab039702d32c5d66d14db481e5d3"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts",
+      "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-gl-validation-ledger.ts",
+      "sha256": "7728df39fd017104651a2463a6ef689d7152a58da897ee335502890439383423"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-main-draw-state.ts",
+      "sha256": "0a9ccc059245d01ca27bf860dd34e82761be19bc7e022c447d0ab803b588b983"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "sha256": "8ecb2518cc17ad6ac36dc4c7a7a274bbcf945a3470a151dc15342c5b8514b21e"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "sha256": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "643cdf17f055e71eb2615f7474bf8c5b10124b24525ddc0c33e2777e9d3022e0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-store.ts",
+      "sha256": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-animation-state-pool.ts",
+      "sha256": "be6acddd999a30d48ee7a4dd9cbdc2add27ab0d9edc3e333a47be26785cf6cad"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-render-projection.ts",
+      "sha256": "38b3590361508d5e147498c85a39fcaec5a78c3735a2c73267794dfb01fa46a7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-static-leaf-pool.ts",
+      "sha256": "3ca7064927fe38bfc3b57a76da676cf78c5a41fb4720c7bbc272ef2c85ea99ca"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-post-cutover-gl-state.mjs",
+      "sha256": "3f059f73999f53e926c24c7902a97a100751602424e8065028a4e15f3a8a29ce"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-post-cutover-native-trace.mjs",
+      "sha256": "78f04e73d5951813aefe05099ed377e852c09b81ce7cc0cd59f48a823bcc76cf"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-post-cutover-native-trace.mjs",
+      "sha256": "239b7345e927417f42cc124d0fe2aea277ac23676bd055587cd95f6921e9ddba"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-target-preparation-costs.mjs",
+      "sha256": "9e29a45f22cd86d159b5abd78030821d92b91b63be3e9d170044cce740e91bcf"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-target-preparation-costs.mjs",
+      "sha256": "968a13e0af790586659cb570a1f7290b4db3e28585e5eef952fbba97c55130bc"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-cpu-phase-observer.ts",
+      "sha256": "039251181dbb059b6e91ec4bb1de420a36be082558a427df06e8274ba2c0dded"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-target-resource-parts.mjs",
+      "sha256": "93eab60de855daa329e70a6fd5922ec5df705bdfb52e3c14680dcdd29436ed75"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-target-resource-parts.mjs",
+      "sha256": "67756c0b600d00a5f56df058c730301f14a80a2ba96963f14e7380012ac646e1"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\diagnostic-presentation-instance-trace.ts",
+      "sha256": "a630091a9d86afd8e0c9548540a0c49bd3082b9d1ef8c62331a1d5041da648b5"
+    }
+  ],
+  "publicationBuildDerivation": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-publication-build-adapter-SfaWsE\\derivation.json",
+  "publicationCaptureDerivation": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-publication-capture-adapter-2FJ6hG\\derivation.json",
+  "baseline": "artifacts/engine-product/N08/pending-input-production-progress-qqsmlowi/result.json",
+  "scope": "Original full120 pixels and budgets, no browser/native mark activation/CPU sampler. First20 existing bounded96-or-other<=128 completed-frame observer with presentation instance ID. Partition resources_camera into sequential resource subphases using activeNow to exclude yields. Preserve exact original algorithms and validation. Original production unchanged.",
+  "bounds": {
+    "rows": 128,
+    "readAfterInput": 20,
+    "totalInputs": 120
+  },
+  "checks": [
+    "Original5pixel/8publicationgate/6scalar+8queue/10instance controls",
+    "Target phase accounting, exact tick join, explicit unmatched completed rows, nonnegative and conservation controls"
+  ],
+  "interpretation": "Fresh cohort only. No CPU/GPU/observer subtraction across runs. Negative thread-clock anomalies retained. Trace may fail capacity; no threshold relaxation. Budget failures remain failures. No production speedup orN08qualification.",
+  "qualification": "NOT_RUN",
+  "newTraceSemantics": [
+    "Costs joined by actual presentation instance ID, tick also verified; duplicate tick does not create ambiguous attribution.",
+    "Subphase sum must match resources_camera within bounded timestamp precision, and all original phase conservation retained.",
+    "Original first20 target rows all required; no favorable resampling or dropping samples."
+  ],
+  "preCollectionCorrection": {
+    "previous": "D:\\game-creator\\artifacts\\engine-product\\N08\\target-resource-contract-before-anchor.json",
+    "sha256": "5a1d37bdec89e03847e99aab3f0d01c0c4e086e961382fdba966bb33462ed654",
+    "reason": "Disambiguate resource allowance anchor from main draw allowance; preserve failed build and lint before capture."
+  }
+}

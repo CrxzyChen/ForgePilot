@@ -1,0 +1,9 @@
+{
+  "identity": "r16-studio-audio-control-clocks/1",
+  "status": "FROZEN_BEFORE_ASSERTION_IMPLEMENTATION",
+  "parent": "docs/testing/R16-STUDIO-AUDIO-JOURNEY.json",
+  "publication": "Exact32 semantic voices at observed publications1/481/511/541/661 in one session/generation. Source rates48000. SDK action ticks0/480/510/540/660 respectively produce anchorTicks0/480/510/540/660, positionUnits0/0/0/720000/0, playing true/false/true/true/false and unchanged playSequence1. Each identity/clip/bus must match the frozen fixture. A delta contains all32 changed rows; do not substitute a later snapshot.",
+  "sourceCalls": "Transparent actual AudioBufferSource.start/stop events:32initial starts before reference publication61,32pause stops at observed481,32resume starts at511,32interleaved seek stops/starts at541,32final stops at661. Require no other source calls. Each start offset equals ((positionUnits + (observedTick-anchorTick)*48000) modulo2880000)/(60*48000) within one sample. One context,4decodes; all sources retired before context close.",
+  "negativeChecks": ["wrong seek frame", "duplicated source call", "missing semantic voice", "wrong publication generation", "incorrect play sequence", "source offset from wrong tick"],
+  "scope": "Observed publication payload clocks and aggregate real source call order/offsets. Source-node calls do not expose semantic voice IDs, so per-voice physical cursor identity and Player host counters remain separate. No acoustic seek-phase or transition-latency claim."
+}

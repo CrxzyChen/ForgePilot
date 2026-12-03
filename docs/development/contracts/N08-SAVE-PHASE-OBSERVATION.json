@@ -1,0 +1,14 @@
+{
+  "identity": "native-save-phase-observation/1",
+  "status": "FROZEN_NOT_RUN",
+  "task": "N08-07",
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\save-phases-baseline-z_x_tq4h\\baseline.json",
+  "semantics": [
+    "No save format, tick ordering, capture tick, receipt tick, generation, cancellation, scheduler clock or failure behavior change.",
+    "Opt-in AI_GAME_SAVE_PROFILE=1 observes ordinary host save path. Fixed ten stage accumulators per active thread-local operation; no world traversal or periodic sampling.",
+    "Exclusive wall-time stages: validation, checkpoint-capture, checkpoint-encoding, path-validation, envelope-encoding, file-open, file-write, file-sync, file-rename, receipt. Capture includes projecting known persistence outcomes.",
+    "One structured stderr record emitted on scope exit including failures. Observer emission and upstream/downstream dispatch time excluded from measured total, included in existing inclusive host wait. No CPU-only or performance qualification claim.",
+    "Measure three sequential unchanged neutral mixed-load SDK saves; record failures without weakening original overload checks."
+  ],
+  "asyncStatus": "NOT_IMPLEMENTED; asynchronous completion semantics require a separate frozen contract before implementation"
+}

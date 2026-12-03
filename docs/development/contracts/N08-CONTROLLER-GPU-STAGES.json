@@ -1,0 +1,26 @@
+{
+  "identity": "n08-controller-gpu-stages/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "baseline": "artifacts/engine-product/N08/skinning-static-lanes-progress-s7xz6ecg/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "sha256": "fee693d2ee054bff5e314b06c883168d3affe62b55c2d60d9d491750c348957d"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "sha256": "bc8c296445174d28adfd09c8ace56775d92f9d3dfda432b87ecf71b715265e0c"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\controller-gpu-timeline-observer.ts",
+      "sha256": "9f12fc4ef847831507d4232c0b57911a4a38df115ab35f53c846c7dc3c8a0ae5"
+    }
+  ],
+  "method": "Isolated ordinary build uses two existing bounded elapsed-query observers sequentially: deformation dispatch then first gather. Both map to the same actual production fence. No nested queries, added timer/fence poll/blocking wait, production edits, shader or scheduling changes. Host begin/end intervals are separate from GPU elapsed; do not subtract clock domains or quantiles. Each stage retains16live/1024rows limits; combined32live/2048rows, all retired onstop.",
+  "coverage": "All120ordinary inputs at unchanged32actors/4parts/1198objects/1280x720,600warmupticks,normalcomposition. Query segment counts,work,order,fence association anddisposal validated. Observe stage overhead; not fullframe/defaultinput/physicalscanout qualification.",
+  "failure": "Keep unavailable,disjoint,lost,canceled,pending explicit; no assertion replacement or invented completed timings."
+}

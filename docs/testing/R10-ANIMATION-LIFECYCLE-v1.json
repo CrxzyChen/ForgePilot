@@ -1,0 +1,36 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "animation-lifecycle/1",
+  "profile": "docs/testing/R10-REFERENCE-PROFILE-v1.json",
+  "scope": "Actual Player Renderer offscreen lifecycle for frozen two-actor/four-material imported animation; does not cover native SDK animation admission, window responsiveness or asynchronous import cancellation",
+  "build": "release test executable, no mocks, same Renderer implementation",
+  "resolution": [1280, 720],
+  "cycles": 100,
+  "warmupSeconds": 10,
+  "steadyWindowSeconds": 60,
+  "settleSeconds": 5,
+  "repetitions": 3,
+  "memorySampleIntervalMs": 250,
+  "cycleTrace": [
+    "render tick 30 then unchanged frame; assert no additional parse/decode/static upload",
+    "change valid published GLB generator metadata under old hash; reject without output",
+    "change owned imported GLB generator metadata; reject without output",
+    "remove referenced mesh; reject without output; restore",
+    "modify unrelated file; render restored data and compare reference pixels exactly",
+    "release presentation resources, poll completed GPU work, verify owned counters and weak references zero",
+    "settle five seconds"
+  ],
+  "assertions": {
+    "pixelDifference": 0,
+    "releasedOwnerCount": 0,
+    "resourceCounterDelta": 0,
+    "privateBytesPeakMiB": 1024,
+    "steadyPrivateBytesMiB": 768,
+    "finalMinusBaselineMedianPrivateBytesMiB": 16,
+    "unattributedCpuPercentMax": 10
+  },
+  "memoryMeaning": "Windows process PrivateUsage sampled externally; tracked GPU counter is static payload only, not full GPU allocation or driver memory. Source cache wire bytes exclude parsed allocation size. Missing full GPU/VM accounting remains NOT_RUN.",
+  "command": "python -X utf8 scripts/check-r10-animation-lifecycle.py",
+  "onFailure": "Keep every failed result and stop later repetitions; never shorten cycles, idle windows, scale or increase budgets to pass",
+  "fullPerformanceQualification": "NOT_RUN"
+}

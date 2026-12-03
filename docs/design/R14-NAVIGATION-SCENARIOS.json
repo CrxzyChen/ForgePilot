@@ -1,0 +1,19 @@
+{
+  "identity": "r14-navigation-scenarios/1",
+  "status": "FROZEN_BEFORE_FULL_SCALE_QUALIFICATION",
+  "parent": "r14-physics-navigation/1",
+  "selection": "game-sdk/2, native-scene-physics/2 -> native-physics/4, native-navigation/1; selected3D only",
+  "scale": "Original256 physical bodies,32 separately controlled characters,64 navigation agents,16 fixed physical obstacles and the40x40 source grid. Original initial poses, capsule sizes, speed2, arrival.15, seed1401 and obstacle edits at0/30/90/120 remain. No crowd avoidance capability is inferred.",
+  "variants": {
+    "adjacent": "Original64 targets x+1.5.720 steps; all64 must be Arrived at the final guest observation.",
+    "cross": "All64 targets [12+column,.1,-16+3*row], with original8x8 starting positions. Column order is preserved; destinations are distinct and within the original mesh.1200 correctness steps allow the longest28-unit route at speed2 plus bounded scheduling/replanning. This is not a600-step performance substitution.",
+    "retargetCancel": "All64 cancel after arrival, then independently retarget on the next Tick; cancelled/Stopped receipts and increased destination versions are checked. Old tokens/results cannot overwrite the new target.",
+    "negative": "Unknown agent, nonfinite/out-of-area target, stale mesh edit, unauthorized writer, over16 edits, invalid source/config and guest failure; retain error attribution and reject without applying failed intents.",
+    "lifecycle": "Real complete selected solver/navigation save and continuation, dynamic obstacle removal/restoration, removed physical agent and scene exit. Cold restore is reported separately; unchanged source must not rerasterize on ordinary hot updates."
+  },
+  "physicalWallObservation": "At every guest observation all64 actual body transforms are finite. For each fixed box centered [10,1,-15+2*wall] with horizontal half-size.25, use the capsule horizontal radius.25 and the exact rounded-box distance max(abs(x-10)-.25,0)^2+max(abs(z-center)-.25,0)^2. A distance below(.25-.005)^2 is penetration beyond the frozen.005 positional tolerance. Do not use an overconservative expanded rectangular corner or remove physical walls when only the navigation overlay changes.",
+  "performance": "The parent120 warm+600 measured, three-repeat original adjacent workload and all frozen CPU/RSS/search/queue/rebuild budgets remain unchanged. The1200-step crossing run is correctness evidence only.",
+  "baseline": "Before any navigation fix, record actual full-scale variants and Player matching or attributable failure with immutable source/binary snapshots. Existing small tests and physics acceptance do not establish64-agent navigation qualification.",
+  "remainingDecisions": [],
+  "qualification": "NOT_RUN"
+}

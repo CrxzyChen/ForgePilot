@@ -1,0 +1,14 @@
+{
+  "identity": "n08-gpu-output-raster-summary/1",
+  "status": "FROZEN_BEFORE_RASTER_PROTOTYPE",
+  "parent": "docs/development/contracts/N08-GPU-OUTPUT-SUMMARY-FEASIBILITY.json",
+  "failedTransformFeedback": "artifacts/engine-functional/N08/gpu-summary-state/run-sgeogz/result.json",
+  "previousPrototype": {
+    "path": "D:\\game-creator\\scripts\\engine-product\\gpu-output-summary-prototype.ts",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-summary-before-ydvqe3i_\\prototype-read-isolation.ts",
+    "sha256": "b6b23fc6f76d0c50107815e42e04dd6051c27046da75ae8585f5ea5ee52d8984"
+  },
+  "scope": "Keep complete original integer-bit non-morph validation and unchanged CPU oracle. Replace only summary transport: render an integer RGBA32UI two-column framebuffer, one fragment for each lower/upper tuple, and readPixels into a private pack buffer before the fence. No transform-feedback summary object. Test every original full-probe assertion plus framebuffer/pack state. Each fragment checks all256vertices in its block; no sampling or threshold approximation. Morph remains original CPU path. Ordinary production remains unchanged.",
+  "bounds": "Fixed65536vertices/1024blocks; account source staging/texture, descriptor texture, result framebuffer texture and packbuffer. Restore all touched GL framebuffer,viewport,enable,color,pack/unpack,sampler/texture/buffer state. Record extra copy/raster/readPixels and fence/completion costs; neither prototype is performance qualification.",
+  "qualification": "NOT_RUN"
+}

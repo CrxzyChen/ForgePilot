@@ -1,15 +1,8 @@
+import type { AudioMasterSpec } from '../contracts/commands/asset-jobs.ts';
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { ProjectError } from '../project/project-types.ts';
+import { ProjectError } from '../contracts/project.ts';
 import { inspectAudioCandidate } from './audio-candidate-inspection.ts';
-
-export type AudioMasterSpec = {
-  startMs: number;
-  endMs: number;
-  fadeInMs: number;
-  fadeOutMs: number;
-  gainDb: number;
-};
 
 export function audioMasterSpec(value: unknown): AudioMasterSpec {
   const fail = () => {

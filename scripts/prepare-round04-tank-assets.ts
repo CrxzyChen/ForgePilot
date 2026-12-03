@@ -1,12 +1,12 @@
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-import { StudioAssetJobBroker } from '../studio/workspace/studio-asset-job-broker.ts';
-import { StudioChangeSetService } from '../studio/workspace/studio-change-set-service.ts';
+import { StudioAssetJobBroker } from '../studio/workspace/asset-jobs/index.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
 
 const repository = resolve(import.meta.dirname, '..');
-const projectRoot = join(repository, 'examples', 'tank-arena');
+const projectRoot = join(repository, 'fixtures', 'authoring', 'tank-arena');
 const registry = new StudioCommandRegistry({
   projectRoot,
   kernelCliPath: join(repository, 'target', 'debug', 'kernelctl.exe'),
@@ -32,19 +32,19 @@ const definitions = [
   },
   {
     id: 'tank-arena-example:asset/fire-v1',
-    kind: 'audio' as const,
+    kind: 'soundEffect' as const,
     prompt: 'short dry arcade cannon shot with a rapid decay',
     outputName: 'fire.wav',
   },
   {
     id: 'tank-arena-example:asset/hit-v1',
-    kind: 'audio' as const,
+    kind: 'soundEffect' as const,
     prompt: 'short bright arcade impact cue with a rapid decay',
     outputName: 'hit.wav',
   },
   {
     id: 'tank-arena-example:asset/result-v1',
-    kind: 'audio' as const,
+    kind: 'soundEffect' as const,
     prompt: 'short arcade result cue with a confident pulse',
     outputName: 'result.wav',
   },
@@ -66,7 +66,7 @@ for (const definition of definitions) {
   if (!candidate || !existsSync(join(projectRoot, candidate.path))) {
     throw new Error(`Generation job ${submitted.id} produced no candidate`);
   }
-  const imported = broker.select(submitted.id, candidate.id, 'human');
+  const imported = await broker.select(submitted.id, candidate.id, 'human');
   changes.approve(imported.importChangeSetId!);
   changes.apply(imported.importChangeSetId!);
   const completed = broker.list().find((job) => job.id === submitted.id);

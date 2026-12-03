@@ -1,0 +1,8 @@
+{
+  "identity": "r15-studio-process-counter-bracket/1",
+  "parent": "r15-studio-live-window-measurement/1",
+  "frozen": true,
+  "baseline": "qlrzfs retains three full live runs. Runtime CPU upper bounds7.9953/7.1605 pass8; third conservative interval[6.9793,8.1204] spans8 and remains NOT_RUN_OBSERVATION_BRACKET. The original sampler brackets the entire detached PowerShell plus GPU allocation Get-Counter call, although Runtime CPU is read before GPU counters.",
+  "measurement": "Generate an artifact-only copy of the unchanged original live fixture and change only observeWindowProcesses(identities) to observeWindowProcesses(identities,false). All five milestones, three repetitions, PID birth checks, full live source journey, ordinary publication/renderer/resource paths, original frame/callback/RSS/close assertions and conservative source-tick interval arithmetic stay unchanged. Omit only detached driver allocation reads in this CPU/RSS qualification. Driver allocation is NOT_RUN in this new receipt, and existing separate actual driver measurements remain separate; no invented observer subtraction or point estimate. Keep default fixture unchanged so existing frozen same-host cycle provenance remains valid.",
+  "acceptance": "All three complete-frame CPU16.7, Runtime process meanCPU8, whole-group RSS1536, warm-growth16 and close2000 budgets must actually PASS. A bracket crossing a limit remains NOT_RUN and rejects this qualification. Persist every original run and failed/unresolved result. No changed engine code, scheduler, workload, resource path, hardware or budget. Parent and later physical GPU/scanout qualifications remain separate."
+}

@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import { build } from 'esbuild';
+import { createRequire } from 'node:module';
+import { readdirSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { hashFile, runEngineGate } from '../engine/evidence.ts';
+const contract='docs/development/contracts/N08-UI-STABLE-PRESENTER.json';
+const spec=JSON.parse(readFileSync(contract,'utf8'));
+assert.equal(hashFile(spec.source.snapshot),spec.source.sha256);
+const original=readFileSync(spec.source.snapshot,'utf8');
+const candidate=readFileSync(spec.source.path,'utf8');
+const base = resolve('artifacts/engine-functional/N08/ui-stable-presenter'); mkdirSync(base, { recursive: true });
+const out = mkdtempSync(join(base, 'run-')); writeFileSync(join(out, 'candidate.ts'), candidate);
+const bundle = await build({ entryPoints: ['scripts/engine-product/ui-stable-presenter-probe.ts'], outfile: join(out, 'renderer.js'), bundle: true, platform: 'browser', format: 'esm', metafile: true, logLevel: 'silent', plugins: [{ name: 'isolated-surface', setup(api) {
+  api.onResolve({ filter: /^r16-original-surface$/ }, () => ({ path: resolve(spec.source.snapshot), namespace: 'original-surface' }));
+  api.onLoad({ filter: /.*/, namespace: 'original-surface' }, () => ({ contents: original, loader: 'ts', resolveDir: resolve('studio/electron/renderer') }));
+  api.onLoad({ filter: /[\\/]native-ui-surface-v2\.ts$/ }, () => ({ contents: candidate, loader: 'ts', resolveDir: resolve('studio/electron/renderer') }));
+} }] });
+const font = resolve('third-party/ai-game-sans-sc/AIGameSansSC.ttf'), receipt = join(out, 'result.json');
+writeFileSync(join(out, 'index.html'), '<style>'+readFileSync('studio/electron/renderer/native-ui-surface-v2.css','utf8')+'</style><script type="module" src="renderer.js"></script>');
+writeFileSync(join(out, 'preload.cjs'), `require('electron').contextBridge.exposeInMainWorld('styleProbe',{snapshot:()=>require('electron').ipcRenderer.invoke('stable-capture'),font:()=>new Uint8Array(require('node:fs').readFileSync(${JSON.stringify(font)}))});`);
+writeFileSync(join(out, 'main.cjs'), `const{app,BrowserWindow}=require('electron'),fs=require('node:fs');app.setPath('userData',${JSON.stringify(join(out, 'user-data'))});app.whenReady().then(async()=>{const w=new BrowserWindow({show:false,webPreferences:{sandbox:false,preload:${JSON.stringify(join(out, 'preload.cjs'))}}});let serial=0;require('electron').ipcMain.handle('stable-capture',async()=>{await new Promise(r=>setTimeout(r,35));const png=(await w.webContents.capturePage()).toPNG();fs.writeFileSync(${JSON.stringify(out)}+'/composed-'+serial+++'.png',png);return png.toString('base64')});let result;try{await w.loadFile(${JSON.stringify(join(out, 'index.html'))});for(let i=0;i<200;i++){if(await w.webContents.executeJavaScript('typeof window.probe==="function"'))break;await new Promise(r=>setTimeout(r,25));}result={status:'PASS',...await w.webContents.executeJavaScript('(()=>{try{return window.probe()}catch(e){return {status:"FAIL",error:String(e.stack??e)}}})()')}}catch(e){result={status:'FAIL',error:String(e.stack??e)}}fs.writeFileSync(${JSON.stringify(receipt)},JSON.stringify(result,null,2));w.destroy();app.exit(result.status==='PASS'?0:1)});`);
+const electron = createRequire(import.meta.url)('electron') as string, env = { ...process.env }; delete env.ELECTRON_RUN_AS_NODE;
+const ran = spawnSync(electron, [join(out, 'main.cjs')], { env, windowsHide: true, encoding: 'utf8', timeout: 60000 });
+writeFileSync(join(out, 'process.json'), JSON.stringify({ exit: ran.status, error: ran.error?.message, stdout: ran.stdout, stderr: ran.stderr }));
+const result = JSON.parse(readFileSync(receipt, 'utf8'));
+await runEngineGate('N08','engine-product-development/1','ui-stable-presenter','ACTUAL_ELECTRON_COMPONENT_PIXELS_AND_FAILURE_ROLLBACK',[{id:'three-dpi-steady-transitions-and-second-copy-failure',run(){assert.equal(ran.status,0,JSON.stringify(result));assert.equal(result.status,'PASS');assert.equal(result.rows.length,3);return result;}}],[process.argv[1]!,contract,spec.source.snapshot,spec.source.path,'studio/electron/renderer/native-ui-surface-v2.css',electron,font,...Object.keys(bundle.metafile!.inputs).filter(p=>!p.startsWith('original-surface:'))],()=>['renderer.js','candidate.ts','index.html','preload.cjs','main.cjs','process.json','result.json',...readdirSync(out).filter(p=>/^composed-\d+\.png$/.test(p))].filter(p=>existsSync(join(out,p))).map(p=>join(out,p)));

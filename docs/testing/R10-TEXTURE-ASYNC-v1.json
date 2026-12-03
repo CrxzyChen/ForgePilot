@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "texture-async/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "command": "cargo test -p ai-game-player --bin ai-game-player static_resource --offline -- --include-ignored --nocapture",
+  "artifactEnvironment": "AIGAME_STATIC_RESOURCE_ARTIFACTS",
+  "expectations": [
+    "Window textures use one bounded background read/decode lane, separate from the single mesh lane; no per-instance duplicate job",
+    "A cold 8x4 PNG submits without publishing a GPU binding, then completion wakes the consumer",
+    "Two sprite instances and eight warm frames share one content-version read, decode and upload",
+    "If mesh residency grows during texture decode, GPU admission rechecks the current combined budget before publication",
+    "Replacing or clearing references cancels old delivery; a completed obsolete version cannot publish into the new version",
+    "Cancellation immediately drops queued decoded payloads while retaining an unfinished worker slot until completion",
+    "Hash mismatch returns a structured error without GPU publication; release returns combined static payload to zero",
+    "Existing mesh async, texture identity, sampler separation and static budget regressions remain correct"
+  ],
+  "qualification": "NOT_RUN",
+  "limitations": "Cancellation discards delivery, not physical interruption of filesystem/decoder work. At most two jobs per renderer; cross-renderer lifecycle and total CPU budget remain pending. GPU upload and animation are not made asynchronous by this fixture. Offscreen tests explicitly select the same CPU lane as windows; they do not measure OS input latency."
+}

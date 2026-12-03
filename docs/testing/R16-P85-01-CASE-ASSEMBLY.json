@@ -1,0 +1,309 @@
+{
+  "identity": "r16-p85-01-case-assembly/3",
+  "status": "FROZEN_BEFORE_FORMAL_ASSEMBLY",
+  "authority": [
+    "docs/testing/ROUND-16-CRITERIA.md",
+    "docs/design/R16-GAME-UI-AUDIO-CONTRACT.json",
+    "docs/design/ENGINE-FUNCTIONAL-PLAN.json"
+  ],
+  "task": "P85-01",
+  "caseIds": ["P85-01-C1", "P85-01-C2", "P85-01-C3", "P85-01-C4"],
+  "scope": "Assemble actual UI function/resource evidence. Never infer a case from labels alone. Complete older parent scopes remain historical where only explicit native-input/source projections apply. No new windows or long memory run.",
+  "boundaries": {
+    "P85-01": "Font/layout/input/state/source/resize and declared bounded work/resource retirement",
+    "P85-02": "Real acoustic delivery and distinct audio endpoints",
+    "P86-01-C4": "Default/measurement path parity, with relevant input failures also retained in P85-01-C2",
+    "P86-02-C2": "Complete reference GPU/CPU/memory qualification. Uncalibrated RSS trend remains open; do not use it as a replacement P85 UI resource assertion."
+  },
+  "nativeExternalHostChanges": [
+    "studio/compiler/native-ui-font-v2.ts",
+    "studio/runtime-host/adapters/native-runtime-client.ts",
+    "studio/runtime-host/native-session-host.ts"
+  ],
+  "nativeReuse": "Every generated fixture byte, native executable/font and other scope inputs must match. Exact current compiler readmission required for input100 and all scene packages; allow only named external TS producer/Studio-host changes, never a changed native source or observer. Retain each historical full-parent closure.",
+  "expectedNativeInputGateIds": [
+    "owned-ordinary-window-UI-game-input-focus-capture-and-retirement",
+    "ordinary-window-wheel-0-clipping-and-retirement",
+    "ordinary-window-wheel-12-clipping-and-retirement",
+    "ordinary-window-wheel-24-clipping-and-retirement",
+    "ordinary-window-wheel-120-clipping-and-retirement",
+    "ordinary-window-wheel-4320-clipping-and-retirement",
+    "ordinary-window-wheel-10000-clipping-and-retirement",
+    "ordinary-window-wheel--24-clipping-and-retirement"
+  ],
+  "expectedNativeInputCaseIds": [
+    "row0-center-ui-consumes-game-pointer",
+    "half-open-row1-boundary",
+    "half-open-list-right-game-pointer",
+    "half-open-list-bottom-game-pointer",
+    "tab-navigation-consumed",
+    "enter-activation-consumes-game-enter",
+    "space-activation-consumes-game-space",
+    "focus-row0",
+    "capture-then-hide",
+    "hidden-capture-release-no-game-leak",
+    "show-row0",
+    "focus-row0-again",
+    "space-held-disable",
+    "disabled-space-release-no-game-leak",
+    "enable-row0",
+    "game-key-repeat-deduplicated",
+    "synthetic-focus-loss-fence-no-ordinary-input",
+    "late-keyup-after-blur-does-not-release-twice",
+    "focus-row0-before-enter-blur",
+    "synthetic-focus-gain",
+    "enter-held-before-blur",
+    "blur-cancels-held-UI-enter",
+    "late-UI-enter-release-no-game-leak",
+    "pointer-held-before-resize",
+    "resize-keeps-eligible-pointer-capture",
+    "resized-pointer-up-activates-once",
+    "restore-client-size",
+    "fresh-game-key-pair-after-blur",
+    "orphan-game-keyup-is-inert",
+    "SDK-commits-eight-activations-and-two-distinct-key-releases-before-retirement"
+  ],
+  "expectedNativeWheelCaseIds": [
+    "posted-wheel-no-game-input",
+    "scrolled-half-open-bottom-is-game-input",
+    "scrolled-clipped-top-is-ui-input",
+    "scrolled-last-physical-pixel-is-ui-input",
+    "actual-wheel-retained-range-and-half-open-clips"
+  ],
+  "expectedStudioCaseIds": {
+    "input": [
+      "actual-current-mixed-Workbench-UI200-audio32",
+      "actual-pointer-half-open-and-clipped-list-boundaries",
+      "actual-wheel-offsets-and-both-clamps-retain20-or21-clipped-rows",
+      "Tab-ShiftTab-wrap-scroll-and-Enter-Space-exactly-once-SDK-activation",
+      "SDK-hidden-captured-focused-button-cancels-release-without-game-click",
+      "SDK-disabled-captured-focused-button-cancels-release-without-game-click",
+      "window-blur-pointercancel-and-held-game-key-retire-without-duplicate-release",
+      "real-ResizeObserver-viewport-change-with-inflight-pointer",
+      "ordinary-stop-retires-native-UI-audio-and-processes"
+    ],
+    "scenes": [
+      "actual-full-Workbench-ordinary-scene-fixture",
+      "ordinary-Workbench-SDK-scene-pointer-main-to-next",
+      "old-captured-pointer-release-does-not-reach-new-scene",
+      "ordinary-Workbench-SDK-scene-enter-next-to-main",
+      "old-held-enter-release-does-not-reach-new-scene",
+      "ordinary-Workbench-SDK-scene-space-main-to-next",
+      "old-held-space-release-does-not-reach-new-scene",
+      "new-owner-Tab-ShiftTab-Enter-activates-once",
+      "ordinary-Workbench-SDK-scene-return-main",
+      "ordinary-stop-retires-last-owner-and-font-registration",
+      "mixed32voice-scene-and-final-audio-native-retirement"
+    ],
+    "source": [
+      "actual-full-Workbench-ordinary-source-fixture",
+      "ordinary-tab-reopen-rejects-NATIVE_UI_SOURCE_CHANGED",
+      "restored-source-ordinary-tab-reopen-0",
+      "ordinary-tab-reopen-rejects-NATIVE_UI_IMAGE_HASH_MISMATCH",
+      "restored-source-ordinary-tab-reopen-1",
+      "ordinary-restart-compiles-source-and-paints-new-image",
+      "ordinary-restart-restores-original-source-and-image-identity",
+      "ordinary-stop-retires-source-owner-and-font-registration",
+      "mixed-source-reopen-final-audio-and-native-retirement"
+    ]
+  },
+  "expectedNativeSceneCaseIds": [
+    "main-click",
+    "hold-pointer-in-main",
+    "pointer-main-to-next-request",
+    "pointer-main-to-next-old-trigger-release",
+    "old-pointer-release-cannot-activate-next",
+    "next-click",
+    "hold-enter-in-next",
+    "enter-next-to-main-request",
+    "enter-next-to-main-old-trigger-release",
+    "old-enter-release-cannot-activate-main",
+    "new-main-click",
+    "hold-space-in-main",
+    "space-main-to-next-request",
+    "space-main-to-next-old-trigger-release",
+    "old-space-release-cannot-activate-next",
+    "new-next-tab",
+    "new-next-enter",
+    "return-main-request",
+    "return-main-old-trigger-release",
+    "returned-main-tab",
+    "returned-main-space",
+    "fresh-returned-main-source-SDK-counter-and-terminal-retirement"
+  ],
+  "receipts": {
+    "nativeBuild": "artifacts/engine-functional/R16/release-player-build/run-tLtCKl/result.json",
+    "inputReadmission": "artifacts/engine-functional/R16/input-package-readmission/run-KVMlvj/result.json",
+    "sceneReadmission": "artifacts/engine-functional/R16/p85-scene-readmission/run-A7h7l3/result.json",
+    "fontCorrection": "D:\\game-creator\\artifacts\\engine-functional\\r16-text-em-metrics\\closure-wb5mgoor\\result.json",
+    "fontMetrology": "D:\\game-creator\\artifacts\\engine-functional\\r16-text-pixel-metrology\\closure-rxg4cbcp\\result.json",
+    "studioJourney": "artifacts/engine-functional/r16-text-em-journeys/run-vq4ny923/result.json",
+    "studioReplacement": "artifacts/engine-functional/R16/font-profile-renderer/run-p7lQeF/result.json",
+    "negativeSeed": "artifacts/engine-functional/r16-current-ui-negative-coverage/run-fym44kd4/result.json",
+    "nativeInputs": {
+      "1": "artifacts/engine-functional/R16/mixed-player-input-journey/run-oGM01H/result.json",
+      "1.5": "artifacts/engine-functional/R16/mixed-player-dpi150-input-journey/run-NLqe2L/result.json",
+      "2": "artifacts/engine-functional/R16/mixed-player-dpi200-input-journey/run-j75XVS/result.json"
+    },
+    "nativeScenes": {
+      "1": "artifacts/engine-functional/R16/mixed-player-scene-journey/run-XLVi5y/result.json",
+      "1.5": "artifacts/engine-functional/R16/mixed-player-dpi150-scene-journey/run-nqBVYT/result.json",
+      "2": "artifacts/engine-functional/R16/mixed-player-dpi200-scene-journey/run-9OYMUL/result.json"
+    },
+    "uiOptionFailure": "artifacts/engine-functional/r16-player-ui-observation150-window/run-3f29w2o4/result.json",
+    "startupFailure": "artifacts/engine-functional/R16/mixed-workbench-input-trace-dpi-1/run-uZ1EmK/result.json",
+    "nativeResourceApplicability": "artifacts/engine-functional/r16-player-measured-applicability/run-_gfwhinz/result.json",
+    "studioLifecycleMatrix": "artifacts/engine-functional/r16-memory-timeline-lifecycle/matrix-q_kwp9yu/result.json",
+    "studioMetrics": "artifacts/engine-functional/R16/text-em-metrics-current/run-NZGCJd/result.json",
+    "nativeMetrics": "artifacts/engine-functional/r16-player-font-metrics/run-29pycsok/result.json",
+    "pixelMetrology": "artifacts/engine-functional/r16-text-pixel-metrology/run-5fw_k06n/result.json",
+    "rustRegression": "artifacts/r10-architecture/rust-regression/run-9IUEbP/result.json",
+    "fontResources": {
+      "profile": "D:\\game-creator\\artifacts\\engine-functional\\R16\\font-profile-v2\\run-KJ1xWu\\result.json",
+      "resources": "D:\\game-creator\\artifacts\\engine-functional\\R16\\ui-resources-v2\\run-sUIIS9\\result.json",
+      "host": "D:\\game-creator\\artifacts\\engine-functional\\R16\\ui-resource-host-v2\\run-3znxzX\\result.json"
+    },
+    "currentStudioResourceAudit": "artifacts/engine-functional/r16-p85-ui-resource-cycles/audit-w9_dderp/result.json",
+    "currentNativeResourceAudit": "artifacts/engine-functional/r16-native-ui-resource-frames/audit-ja6ukhn0/result.json"
+  },
+  "knownIncomplete": {
+    "P85-01-C2": "Retain unexplained150%UI-observation focus/geometry failures and first currentStudio startupwait failure; later PASS does not prove their causes or repairs."
+  },
+  "caseIdentityPolicy": "Freeze original complete inner case vectors/counts before formal assembly, including every wheel offset. Verify unique IDs and every status, not aggregate exit alone.",
+  "planRegistration": "Runner registration changes only P85-01.runner metadata; compare every other plan field exactly against a frozen before snapshot. This administrative difference does not relabel an old full report current.",
+  "qualification": "NOT_RUN",
+  "expectedInternalCaseIds": [
+    "document::tests::source_menu_resolves_and_routes_at_two_sizes",
+    "document::tests::parent_state_suppresses_descendant_interaction",
+    "document::tests::malformed_source_and_order_reject",
+    "interaction::delta_tests::incremental_matches_rebuild_and_cancels_disabled_capture",
+    "interaction::delta_tests::invalid_batches_are_atomic_and_replacement_rebuilds_index",
+    "document_v2::tests::ancestor_clip_beyond_short_content_does_not_reintroduce_rows",
+    "document_v2::tests::fractional_clipped_rows_match_independent_full_geometry_reference",
+    "interaction::tests::focus_lifecycle_cancels_keyboard_activation",
+    "interaction::tests::focus_order_and_disabled_removal",
+    "document_v2::retained::tests::safe_counter_exhaustion_rejects_without_committing_source_or_capture",
+    "document_v2::tests::rejected_offsets_do_not_mutate_source_or_previous_view",
+    "interaction::tests::keyboard_repeat_release_and_reverse_navigation",
+    "document_v2::tests::batch_invalid_late_fields_preserve_source_capture_counters_and_text_reservations",
+    "document_v2::tests::invisible_slots_do_not_collapse_and_descendants_keep_authored_paint_order",
+    "interaction::tests::paint_order_capture_and_single_activation",
+    "interaction::tests::pointer_ownership_survives_close_but_never_steals_game_press",
+    "interaction::delta_tests::one_record_update_preserves_collection_and_unrelated_capture",
+    "session::patch::tests::batch_failure_preserves_source_focus_and_pending_activation",
+    "interaction::tests::rejected_revision_preserves_live_interaction",
+    "document_v2::tests::retained_scroll_delta_and_text_leaf_reuse_preserve_capture_ownership",
+    "session::patch::tests::batch_text_budget_uses_final_state_and_rejects_overflow",
+    "document_v2::tests::two_hundred_rows_select_twenty_or_twenty_one_and_clamp_without_scan",
+    "session::patch::tests::parent_patch_matches_rebuild_and_preserves_release_ownership",
+    "session::patch::tests::batch_parent_child_order_and_local_work_match_rebuild",
+    "document_v2::tests::source_order_focus_ignores_disabled_hidden_and_unreachable_overflow_buttons",
+    "session::patch::tests::rejected_patch_and_source_replacement_keep_index_consistent",
+    "session::patch::tests::text_patch_is_local_and_persists_through_resize",
+    "session::tests::idle_reuses_layout_and_resize_preserves_focus_without_parsing",
+    "document_v2::tests::retained_measurement_toggle_and_rejected_text_are_state_equivalent",
+    "session::tests::rejected_source_and_resize_preserve_live_menu",
+    "session::tests::new_source_removes_capture_without_leaking_release",
+    "tests::clipping_and_half_open_hit_boundaries",
+    "tests::anchored_menu_scales_without_scaling_margins",
+    "tests::hundred_row_list_reaches_both_ends_and_partial_rows",
+    "tests::invalid_values_do_not_enter_layout",
+    "document_v2::tests::atomic_state_subtrees_match_full_rebuild_and_release_hidden_list_focus",
+    "interaction::tests::keyboard_ownership_and_atomic_capacity_admission",
+    "session::scroll::tests::nested_wheel_consumes_inner_boundary_without_bubbling",
+    "document_v2::tests::resize_and_wheel_preserve_patched_state_and_reject_bad_viewports_atomically",
+    "session::scroll::tests::nested_scroll_ranges_remain_independent",
+    "session::scroll::tests::hundred_rows_scroll_hit_clip_resize_and_no_parse",
+    "document_v2::tests::hidden_rows_are_geometry_validated_before_any_projection",
+    "session::scroll::tests::wheel_routes_units_boundaries_and_outside",
+    "session::scroll::tests::rejected_scroll_preserves_capture_and_geometry",
+    "document_v2::tests::semantic_tab_visits_all_two_hundred_rows_reverse_wraps_and_repeats_do_not_scroll",
+    "document_v2::tests::measured_and_unmeasured_focus_state_resize_journeys_are_equivalent",
+    "document_v2::tests::v2_topology_utf8_and_list_extent_are_cold_admission_rules",
+    "document_v2::tests::exact_v2_shapes_require_nullable_fields_and_reject_wrong_kinds",
+    "document_v2::tests::state_batch_and_document_capacity_are_distinct_and_rejections_are_atomic",
+    "session::scroll::tests::tab_reveals_every_row_and_reverse_wraps",
+    "session::patch::tests::batch_capacity_and_unrelated_nodes_are_bounded",
+    "document_v2::tests::deep_non_recursive_tree_and_source_capacity_remain_bounded",
+    "protocol::tests::safe_revision_exhaustion_preserves_state_and_still_allows_close",
+    "tests::byte_framing_is_bounded_and_oversized_suffix_never_dispatches",
+    "tests::ordered_mutations_observation_and_offscreen_state_are_atomic",
+    "tests::input_capture_invalid_points_blur_close_and_fresh_tokens",
+    "tests::exact_protocol_source_and_request_rejections_leave_session_unopened",
+    "tests::semantic_tab_two_hundred_rows_and_observation_modes_match"
+  ],
+  "planBeforeRunner": {
+    "path": "artifacts/engine-functional/r16-p85-01-assembly/plan-before-runner.json",
+    "sha256": "5be78b0f72e958bcaa18bc66e5ce4372dff74e9af152137407602752a6357425"
+  },
+  "expectedStudioMetricCaseIds": [
+    "pinned-em-font-metrics-and-composed-ink-at-three-dpi",
+    "six-constructor-errors-preserve-identity-and-original-code",
+    "all-failed-constructor-contexts-zero-and-default-font",
+    "six-concurrent-owner-isolations-and-constructor-recoveries",
+    "original-metrics-pixels-errors-and-lifetimes-at-three-dpi",
+    "600-repeated-and-600-changing-warmed-text-zero-native-measurements",
+    "bounded-512-pairs-fifo-miss-and-disposal",
+    "3072-glyph-context-work-bound-and-warm-hits",
+    "held-lease-eviction-and-never-revived-old-source",
+    "2048-pinned-capacity-and-independent-concurrent-owner",
+    "native-raster-transfer-failures-release-and-recover",
+    "all-retained-owner-surfaces-zero-after-disposal"
+  ],
+  "expectedNativeSceneGateIds": [
+    "ordinary-Player16-scene-replacement-normal",
+    "ordinary-Player16-scene-replacement-image-changed",
+    "ordinary-Player16-scene-replacement-image-missing"
+  ],
+  "expectedFontResourceCaseIds": {
+    "profile": [
+      "both-parsers-full-scalar-parity-and-stale-font-rejection",
+      "derived-text-preserves-policy-and-diagnostic-capacity",
+      "actual-studio-host-replacement-atomicity-and-original-text"
+    ],
+    "resources": [
+      "pinned-font-full-unicode-native-parity-and-owned-coverage",
+      "supported-text-face-policy-and-explicit-frozen-replacement-conflict",
+      "actual-player-decoding-target-dimensions-and-exact-budget",
+      "semantic-image-closure-verifies-physical-aliases-and-source-changes",
+      "unique-image-aggregate-capacity-and-alias-reuse"
+    ],
+    "host": [
+      "resource-preflight-and-single-source-fallback-diagnostic",
+      "font-policy-rejects-before-native-write-and-keeps-batch-atomic",
+      "resource-owner-replacement-validates-before-retiring-live-token"
+    ]
+  },
+  "resourceEvidenceSupplement": {
+    "scope": "Add currentStudio resource evidence only; case identities, original assertions, limits, dependencies and formal acceptance unchanged.",
+    "previousFormal": "artifacts\\engine-functional\\R16\\P85-01\\run-vqsnkb9d\\result.json",
+    "previousSources": [
+      {
+        "original": "scripts/engine/check-p85-ui.py",
+        "snapshot": "artifacts\\engine-functional\\R16\\P85-01\\run-vqsnkb9d\\assembler-before-ui-resource-integration.py",
+        "sha256": "2c61c4ea68c395191c536fc692dbc324024de9ac18a7b68fc248c295d2391000"
+      },
+      {
+        "original": "docs/testing/R16-P85-01-CASE-ASSEMBLY.json",
+        "snapshot": "artifacts\\engine-functional\\R16\\P85-01\\run-vqsnkb9d\\assembly-before-ui-resource-integration.json",
+        "sha256": "8aa847f5ee3e3e92cfcb8a5d8e57b68ed557d6f03aa678bc6561aff5a74f059b"
+      }
+    ]
+  },
+  "nativeResourceEvidenceSupplement": {
+    "scope": "Add actual144DPI native all-present resource measurements only. Original criteria/limits/case IDs/dependencies unchanged. Earlier96/192DPI lifecycle/glyph scopes explicit; C2 failures retained.",
+    "previousFormal": "artifacts/engine-functional/R16/P85-01/run-qtrblc00/result.json",
+    "previousSources": [
+      {
+        "original": "scripts/engine/check-p85-ui.py",
+        "snapshot": "artifacts/engine-functional/R16/P85-01/run-qtrblc00/assembler-before-native-resource-integration.py",
+        "sha256": "aedcad77b9992b6e38c1ad96f47e76db248c1825727542070a85d40311ad7281"
+      },
+      {
+        "original": "docs/testing/R16-P85-01-CASE-ASSEMBLY.json",
+        "snapshot": "artifacts/engine-functional/R16/P85-01/run-qtrblc00/assembly-before-native-resource-integration.json",
+        "sha256": "13d795e4fa8d2815053f6043febb1e2f85f237d50f8ea1e379c2911b0b790ea7"
+      }
+    ]
+  }
+}

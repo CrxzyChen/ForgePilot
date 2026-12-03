@@ -1,0 +1,9 @@
+{
+  "identity":"n08-presentation-load-control/1",
+  "status":"FROZEN_BEFORE_CAPTURE",
+  "baseline":"artifacts/engine-product/N08/owned-constraint-paired-progress-hxev4lox/result.json",
+  "question":"Does viewport preparation/drawing contribute to the native ordinary-window cost gap when current Release, fixture, ordinary flags, ports and scheduler are held fixed?",
+  "method":"One source-bound diagnostic build, two fresh ordinary windows with explicit draw/suppress mode. Render initialTick1 fully and drain before control. Instrument only mounted presentation owner draw/canPrepare/prepare callbacks; suppress mode skips their work and counts skipped calls, leaving runtime, renderer data admission, UI/audio delivery, input and authoritative Tick scheduling intact. Resume via existing toolbar untilTick64 or genuine overload, then pause, record full state, stop/close through original controls and verify PID/birth retirement. Native64handler/frame and bounded Worker stages unchanged. No CPU sampler or profiler. Products sources are unchanged.",
+  "acceptanceBoundary":"This is a new controlled diagnostic collector, not a relaxed ordinary performance gate. It records genuine runtime overload even when diagnostic collection succeeds. Suppressed viewport deliberately remains atTick1 and cannot satisfy600warmup,15second draw, frame throughput or input/present qualification. Original collectors and their assertions are untouched. Compare only common measured native ticks; retain partial, pending and failed states and all observer effects.",
+  "bounds":"One boolean mode and four scalar counters limited to1e6,64target ticks with30second watchdog, native128records/65536stderr bytes, stage4096x6ring with explicit overwrite/freeze. No publication, install, priority, affinity or system setting changes."
+}

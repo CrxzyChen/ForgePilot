@@ -1,0 +1,13 @@
+{
+  "identity": "r18-mcp-native-observation-view/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-functional/R18/P91-01-runtime-revision-integration/run-KA5tkH/result.json",
+  "problem": "All three full-scale Studio revision/recovery journeys passed. MCP auto trace projection returns summary because the full render snapshot exceeds its budget, dropping the requested native observation. Existing paged collections cannot address the singular native observation. Do not increase limits or shrink the scene.",
+  "selection": "Add section=observation only to runtime.read_trace transport views. Existing components selection remains semantic IDs, maximum256, copied and validated before native dispatch. No new guest SDK operation or native handle.",
+  "response": "Return status, tick, traceId, sessionId, generation, view=observation, paged=false and detached observation. Preserve explicit null for failed/no live native observation; missing observation field rejects with RUNTIME_TRACE_OBSERVATION_UNAVAILABLE. No renderSnapshot or unrelated trace content.",
+  "admission": "Keep complete returned JSON at1MiB, including identity, and unchanged full MCP envelope budget. Oversized selection rejects with RUNTIME_TRACE_RESPONSE_LIMIT; caller selects fewer components. expectedTraceId retains complete trace identity checks. offset/limit/tick/objectId are rejected for this non-paged view. Existing auto/summary/all/collection behavior unchanged.",
+  "verification": "Targeted projection tests cover large unrelated payload, exact/over byte boundary, missing/null, stale identity, detachment, invalid filters and discovery. Repeat only the three failed full-scale MCP revision/recovery cells against current bundled host; reuse the passed Studio cells with an explicit projection-only applicability review. No numeric qualification.",
+  "originalCases": ["P91-01-C2", "P92-01-C2", "P92-01-C3", "P92-01-C4"],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

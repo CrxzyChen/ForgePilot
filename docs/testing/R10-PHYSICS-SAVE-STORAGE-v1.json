@@ -1,0 +1,17 @@
+{
+  "version": "r10-physics-save-storage/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "backend": "rapier/0.36.0",
+  "scope": "Cold external checkpoint body/collider storage preflight before backend deserialization; no promotion to a trusted solver checkpoint",
+  "limits": {"arenaSlots":8192,"bodyCount":8192,"payloadBytes":33554432},
+  "checks": [
+    "Real 2D/3D checkpoints with active contacts and removed/reused slots pass without changing the live world",
+    "Arena free lists are acyclic, in range, contain every and only free slot, and agree with occupied count",
+    "Stable body IDs form a bijection with occupied generational body handles and motion types agree",
+    "Each body has exactly its one supported collider; collider parent and body back-reference agree",
+    "Live and retired collider identities partition the collider name map; retired handles do not alias live handles",
+    "Well-checksummed tampering of counts, free links, generations, semantic identity, parent links and duplicate fields rejects",
+    "Preflight never deserializes Rapier structures, repairs corrupted data or enables host save/load"
+  ],
+  "qualification": "NOT_RUN; solver graphs/caches, physical numeric invariants, source permissions and full cross-process continuation remain required"
+}

@@ -1,0 +1,21 @@
+{
+  "identity": "r17-build-resource-diagnostics/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": ["P88-02-C1", "P88-02-C2"],
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "baselineDelivery": "artifacts/engine-functional/r17-mcp-output-native/prepared-dYJUZm/prepared.json",
+  "presets": ["2d", "3d", "mixed"],
+  "entries": ["human-service", "source-mcp", "packaged-mcp"],
+  "requirements": [
+    "Each entry in each preset rejects malformed development build JSON with BUILD_CONFIG_INVALID, operation/profile/project-relative config path and original parser cause; absent development and fallback configs reject BUILD_CONFIG_READ_FAILED with ENOENT cause and fallback path.",
+    "Content mismatch retains NATIVE_RESOURCE_HASH_MISMATCH and supplies semantic resource ID, project-relative content and catalog paths, selected sourceHash/derivedHash field and expected/actual hashes. Both selected hash branches are exercised by a real PCM byte mutation.",
+    "Every failure occurs before output publication. No successful build report or ZIP is produced. Following restoration all source bytes match originals and source diagnostics remain usable in the same process. Preserve complete MCP wire replies.",
+    "Use identical baseline and repaired actors, immutable baseline input snapshots, private current ordinary packaged delivery and original successful build/return-budget regression checks. No new budget or success semantics.",
+    "Scope is these real config/resource rejection paths, not every compiler error, full GUI journeys or performance qualification."
+  ],
+  "productPaths": ["studio/workspace/studio-game-build-service.ts", "studio/compiler/native-resource-catalog.ts"],
+  "observerRequestTimeoutMs": 90000,
+  "observerWireBytesPerProcess": 16777216,
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

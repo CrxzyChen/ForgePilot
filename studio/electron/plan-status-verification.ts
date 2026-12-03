@@ -6,12 +6,32 @@ import type { BrowserWindow } from 'electron';
 import type { CodexStudioState } from './codex-process-manager.ts';
 import { IPC_CHANNELS } from './contracts.ts';
 import { CompletionRunService } from '../workspace/completion-run-service.ts';
+import { verifyComposerPermission, type DevelopmentPolicyRequest } from './composer-permission-verification.ts';
+import { verifyGoalStopButton } from './goal-stop-button-verification.ts';
+import { verifyCopilotDraftRecovery } from './copilot-draft-recovery-verification.ts';
+import { verifyGoalResumeButton } from './goal-resume-button-verification.ts';
 
 // Only invoked by the isolated P15 gate. Never attaches to an owner conversation.
 export async function verifyPlanStatus(
   window: BrowserWindow,
   root: string,
   repository: string,
+  installStopFixture: (
+    operation: () => Promise<CodexStudioState>,
+  ) => () => void,
+  installSendFixture: (
+    operation: (
+      mode: string,
+      prompt: string,
+      attachments: unknown[],
+    ) => Promise<CodexStudioState>,
+  ) => () => void,
+  installResumeFixture: (
+    operation: () => Promise<CodexStudioState>,
+  ) => () => void,
+  installPermissionFixture: (
+    operation: (input: DevelopmentPolicyRequest) => Promise<CodexStudioState>,
+  ) => () => void,
 ) {
   const parent = existsSync(join(repository, 'scripts/check-p15-ui-quality.ts'))
     ? join(repository, 'artifacts')
@@ -88,6 +108,28 @@ export async function verifyPlanStatus(
     label: string;
   }> = [
     {
+      name: 'goal-authorized',
+      state: {
+        ...base,
+        developmentPolicy: {
+          schemaVersion: '1.0.0',
+          projectRoot: base.projectRoot!,
+          policyId: 'development-policy:fixture',
+          revision: 1,
+          mode: 'project-auto',
+        },
+        goal: { ...goal, status: 'active' },
+        completionRun: {
+          ...run,
+          authority: {
+            ...run.authority,
+            changeSetApprovalMode: 'project-policy',
+          },
+        },
+      },
+      label: '等待候选资源审核',
+    },
+    {
       name: 'completed-turn-waiting-review',
       state: base,
       label: '等待候选资源审核',
@@ -96,6 +138,15 @@ export async function verifyPlanStatus(
       name: 'idle-incomplete',
       state: { ...base, goal: null, completionRun: null },
       label: '待继续',
+    },
+    {
+      name: 'paused-server-still-stopping-workers',
+      state: {
+        ...base,
+        goal: { ...goal, status: 'paused' },
+        completionRun: { ...run, status: 'stopping' },
+      },
+      label: '正在停止',
     },
     {
       name: 'running',
@@ -263,9 +314,9 @@ export async function verifyPlanStatus(
     const actions = [...details.querySelectorAll('.copilot-progress-actions button')];
     const bounds = details.getBoundingClientRect();
     return { open: details.dataset.expanded === 'true', height: bounds.height,
-      aboveComposer: details.nextElementSibling === composer && bounds.bottom <= composer.getBoundingClientRect().top,
+      aboveComposer: (details.nextElementSibling === composer || details.nextElementSibling?.classList.contains('copilot-approval-queue')) && bounds.bottom <= composer.getBoundingClientRect().top,
       summary: details.querySelector('.copilot-progress-summary').textContent,
-      actionsVisible: actions.length === 2 && actions.every(button => { const rect = button.getBoundingClientRect(); return rect.width > 0 && rect.left >= bounds.left && rect.right <= bounds.right && rect.bottom <= bounds.bottom; }),
+      actionsVisible: actions.length === 3 && !!details.querySelector('[data-development-permission-open]') && actions.every(button => { const rect = button.getBoundingClientRect(); return rect.width > 0 && rect.left >= bounds.left && rect.right <= bounds.right && rect.bottom <= bounds.bottom; }),
       duplicatePlan: !!document.querySelector('.copilot-transcript ol') };
   })()`);
   assert.equal(collapsed.open, false);
@@ -370,7 +421,7 @@ export async function verifyPlanStatus(
     const probe = document.createElement('div');
     probe.className = 'asset-workflow';
     probe.style.width = '180px';
-    probe.innerHTML = '<article class="asset-job-card"><header><strong>' + 'long-path'.repeat(40) + '</strong></header><div class="asset-candidates"><div><audio controls></audio><small>' + 'candidate-path'.repeat(50) + '</small><button>选择并提议导入</button></div></div><div class="asset-generation-form"><label>模型<select><option>' + 'long-model'.repeat(30) + '</option></select></label></div></article>';
+    probe.innerHTML = '<article class="asset-job-card"><header><strong>' + 'long-path'.repeat(40) + '</strong></header><div class="asset-candidates"><div><audio controls></audio><small>' + 'candidate-path'.repeat(50) + '</small><button>审阅并导入</button></div></div><div class="asset-generation-form"><label>模型<select><option>' + 'long-model'.repeat(30) + '</option></select></label></div></article>';
     document.body.append(probe);
     const bounds = probe.getBoundingClientRect();
     const result = { width: probe.clientWidth, scroll: probe.scrollWidth,
@@ -427,6 +478,65 @@ export async function verifyPlanStatus(
         scale: devicePixelRatio };
     })()`);
     observations.push({ name: scenario.name, ...actual });
+    if (scenario.name === 'goal-authorized') {
+      const authorization = await window.webContents.executeJavaScript(`(() => {
+        const label = document.querySelector('[data-goal-authorization-status]');
+        const button = document.querySelector('[data-development-permission-details]');
+        const bounds = button.getBoundingClientRect();
+        const dock = document.querySelector('.copilot-content').getBoundingClientRect();
+        return { label: label.textContent, button: button.textContent,
+          legacyGrantAbsent: !document.querySelector('[data-goal-authorization-toggle], [data-goal-authorization-revoke]'),
+          timeUnlimited: button.parentElement.textContent.includes('不设时间期限'),
+          font: parseFloat(getComputedStyle(button).fontSize),
+          contained: bounds.left >= dock.left && bounds.right <= dock.right };
+      })()`);
+      assert(authorization.label.includes('项目内自动'));
+      assert(authorization.button.includes('开发权限设置'));
+      assert(authorization.legacyGrantAbsent);
+      const permissionControl = await window.webContents
+        .executeJavaScript(`(() => {
+        document.querySelector('[data-development-permission-details]').click();
+      })()`);
+      void permissionControl;
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      const permissionGeometry = await window.webContents
+        .executeJavaScript(`(() => {
+        const control = document.querySelector('.settings-editor [data-development-permission-controls] select');
+        const bounds = control.getBoundingClientRect();
+        const dock = document.querySelector('.settings-editor').getBoundingClientRect();
+        return { value: control.value, disabled: control.disabled,
+          count: document.querySelectorAll('.settings-editor [data-development-permission-controls]').length,
+          font: parseFloat(getComputedStyle(control).fontSize),
+          contained: bounds.left >= dock.left && bounds.right <= dock.right };
+      })()`);
+      assert.equal(permissionGeometry.value, 'project-auto');
+      assert.equal(
+        permissionGeometry.count,
+        1,
+        'one settings permission editor alongside the shared composer control',
+      );
+      assert(
+        permissionGeometry.disabled,
+        'running Goal cannot silently change its execution policy',
+      );
+      assert(permissionGeometry.font <= 12 && permissionGeometry.contained);
+      assert(
+        authorization.timeUnlimited,
+        'Goal authorization must not advertise a time limit',
+      );
+      assert(
+        authorization.font >= 8 &&
+          authorization.font <= 12 &&
+          authorization.contained,
+      );
+      const screenshot = await window.webContents.capturePage(undefined, {
+        stayAwake: true,
+      });
+      writeFileSync(
+        join(evidence, 'goal-authorization.png'),
+        screenshot.toPNG(),
+      );
+    }
     assert(
       actual.disclosureOpen && actual.disclosureHeight > 60,
       `Progress disclosure must actually expand: ${JSON.stringify(actual)}`,
@@ -502,7 +612,21 @@ export async function verifyPlanStatus(
   };
   const resizeWindow = async (width: number) => {
     window.setBounds({ width });
-    await new Promise((resolve) => setTimeout(resolve, 180));
+    const deadline = Date.now() + 3000;
+    let viewportWidth = 0;
+    do {
+      viewportWidth = await window.webContents.executeJavaScript('innerWidth');
+      if (viewportWidth === width) {
+        await window.webContents.executeJavaScript(
+          'new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))',
+        );
+        return;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    } while (Date.now() < deadline);
+    assert.fail(
+      `Window resize not observed: ${JSON.stringify({ requestedWidth: width, viewportWidth, bounds: window.getBounds(), maximized: window.isMaximized(), minimized: window.isMinimized() })}`,
+    );
   };
   const keyResize = async (side: string, keyCode: string) => {
     window.focus();
@@ -535,8 +659,67 @@ export async function verifyPlanStatus(
   await keyResize('right', 'Left');
   const afterKeys = await measureLayout('minimum-keyboard-from-visible-width');
   assert(afterKeys.rightWidth < afterLeftKey.rightWidth);
+  const stopButton = await verifyGoalStopButton(
+    window,
+    base,
+    publish,
+    installStopFixture,
+    evidence,
+  );
+  const modelControls = await window.webContents.executeJavaScript(`(() => {
+    const panel = document.querySelector('[data-copilot-model-controls]');
+    if (!panel) return null;
+    const bounds = panel.getBoundingClientRect();
+    return Array.from(panel.querySelectorAll('select')).map(control => {
+      const rect = control.getBoundingClientRect();
+      return { iconVisible: getComputedStyle(control.parentElement.querySelector('svg')).display !== 'none', font: parseFloat(getComputedStyle(control).fontSize), inside: rect.left >= bounds.left && rect.right <= bounds.right + 1, height: rect.height };
+    });
+  })()`);
+  assert.equal(modelControls?.length, 2);
+  for (const control of modelControls) {
+    assert(
+      (control.font === 0 && control.iconVisible) ||
+        (control.font >= 9 && control.font <= 12),
+    );
+    assert(control.inside && control.height >= 24);
+  }
+  const modelDisclosureAbsent = await window.webContents.executeJavaScript(
+    `!document.querySelector('[data-copilot-model-controls] details')`,
+  );
+  assert(modelDisclosureAbsent);
+  writeFileSync(
+    join(evidence, 'model-controls.json'),
+    JSON.stringify({ modelControls, modelDisclosureAbsent }, null, 2),
+  );
+  writeFileSync(
+    join(evidence, 'model-controls.png'),
+    (await window.webContents.capturePage()).toPNG(),
+  );
+  const draftRecovery = await verifyCopilotDraftRecovery(
+    window,
+    base,
+    publish,
+    installSendFixture,
+    evidence,
+  );
   const summary = {
     ok: true,
+    goalResume: await verifyGoalResumeButton(
+      window,
+      base,
+      publish,
+      installResumeFixture,
+      evidence,
+    ),
+    composerPermissions: await verifyComposerPermission(
+      window,
+      base,
+      publish,
+      installPermissionFixture,
+      evidence,
+    ),
+    draftRecovery,
+    stopButton,
     scenarios: observations,
     layout,
     evidence,

@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P59-04",
+  "revision": "native-sdk-spatial-diagnostics/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "command": "node scripts/check-r10-live-runtime-bridge.ts",
+  "expectations": [
+    "Studio owner selects spatial observation; bounded latest sample identifies world session, revision, sequence, sampled Tick and failed Tick",
+    "Real stdio MCP full and summary trace return the same counters as the human owner command, without additional native transport or Tick advancement",
+    "A manifest/6 ordinary project calls one valid and one rejected query each reached Tick; two committed Ticks count four entries and one failed Tick counts two",
+    "NO_SESSION and NOT_SAMPLED are explicit; stop, restart and scene replacement cannot expose old-world samples",
+    "Returned counter mutation cannot affect subsequent reads; malformed public diagnostics reject before projection",
+    "Counts remain NOT_EVALUATED performance evidence; capability counter mapping and installed delivery are separate acceptance work"
+  ]
+}

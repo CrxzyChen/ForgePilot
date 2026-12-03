@@ -1,0 +1,13 @@
+{
+  "version": "r10-animation-sdk-discovery/1",
+  "assertions": [
+    "Installed SDK declaration names equal operation discovery names",
+    "Clock methods are optional in TypeScript and only selected for valid animation version and manifest combinations",
+    "Project /2 through /8 and animation /1 through /2 matrix rejects invalid combinations; absent capability never claims methods available",
+    "Unknown version, null, escaping source path and missing skin path return invalid-configuration",
+    "Selected animation /2 via actual MCP returns the same structured description as direct discovery",
+    "Bundled schema and discovery run outside checkout; qualification remains NOT_EVALUATED"
+  ],
+  "scope": "Selection, metadata and tool parity; source admission and executable runtime behavior have separate evidence",
+  "qualification": "NOT_RUN"
+}

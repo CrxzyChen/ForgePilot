@@ -1,0 +1,27 @@
+{
+  "identity": "r16-resource-reply-capacity/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": ["P86-02-C2", "P91-02-C3"],
+  "problem": "Retiring a frame clears the logical IPC reply owner while its asynchronous read may still own encoded bytes and IO. Repeated navigation can start arbitrarily many unresolved reads despite the one-active-reply invariant.",
+  "capacity": {
+    "activeReplySlots": 1,
+    "maximumUnsettledReads": 2,
+    "rationale": "Preserve the existing original replacement test: one retired predecessor may drain while one replacement starts. A third unresolved read must reject before invoking its callback. Retirement alone does not release a physical in-flight read reservation; completion or failure does.",
+    "overload": "Existing NATIVE_UI_RESOURCE_BUSY structured rejection, no added queue or retry loop.",
+    "bytesScope": "Each production UI read already admits at most25MiB plus1 sentinel before allocation. This change bounds unresolved callbacks to2; it does not claim complete IPC clone/browser/native allocation or process RSS bounds."
+  },
+  "preserves": [
+    "Original5owner cases and7actual Electron cases, their identities and assertions",
+    "Newer reply remains independent of a retired predecessor; only matching acknowledgment or owner retirement detaches returned backing storage",
+    "Stale successful read detaches late bytes; original read failures preserve their identity",
+    "Default trusted preload/IPC routes, same-document navigation and unrelated-frame behavior"
+  ],
+  "validation": [
+    "Freeze actual deferred-read churn failure before implementation; all held operations are settled even on failure",
+    "Verify bounded callback entry, capacity recovery on late success/failure and replacement ownership",
+    "Run unchanged original owner and real Electron navigation/crash/trust cases",
+    "Actual Electron main/preload repeated navigation permits2held reads, rejects excess before callback, then recovers after settlement with exact bytes and zero retained buffers"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

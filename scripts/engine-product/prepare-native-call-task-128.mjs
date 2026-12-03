@@ -1,0 +1,21 @@
+/** Shorter bounded observation of the same full ordinary workload. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const contract=resolve('docs/development/contracts/N08-NATIVE-CALL-TASK-128.json'),spec=JSON.parse(readFileSync(contract,'utf8'));
+for(const[p,h]of Object.entries(spec.sourceHashes))assert.equal(hashFile(p),h,p);
+const derivation=resolve('artifacts/engine-product/N08/cadence-build-adapter-pkGrw8/derivation.json'),prior=JSON.parse(readFileSync(derivation,'utf8'));
+assert.equal(hashFile(prior.generated),prior.generatedSha256);
+const source=resolve('scripts/engine-product/prepare-studio-engine-profile.mjs');let code=readFileSync(source,'utf8');
+const patches=prior.patches,append=prior.append.replace('++frames===256','++frames===128');
+assert.notEqual(append,prior.append);
+const hook=`const diagnosticPatches=${JSON.stringify(patches)}[file.split(String.fromCharCode(92)).join('/').split('/').at(-1)];if(diagnosticPatches){for(const[before,after]of diagnosticPatches){assert.equal(code.split(before).length,2,before);edits.push({path:resolve(file),before,after});code=code.replace(before,()=>after);}return code;}\n`;
+const anchor='code = code.replace(/';assert.equal(code.split(anchor).length,2);
+const extra=`replace('  if (resolve(file) === main) {',${JSON.stringify(hook+'  if (resolve(file) === main) {')});\nreplace('return code + append;',${JSON.stringify('return code + append + '+JSON.stringify(append)+';')});\nreplace('const edits = [];',${JSON.stringify('const edits = [];'+[import.meta.filename,derivation,prior.generated,contract].map(p=>`bindings[${JSON.stringify(p)}]=hashFile(${JSON.stringify(p)});`).join(''))});\n`;
+code=code.replace(anchor,()=>extra+anchor);
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/native-call-task128-build-adapter-')),generated=join(out,'prepare.mjs');
+writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),prior:derivation,priorSha256:hashFile(derivation),patches,append,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

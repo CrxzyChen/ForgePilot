@@ -1,0 +1,13 @@
+{
+  "identity": "r15-controller-frame-bounds-reuse/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "statusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "scope": "Reuse original conservative transformed bounds only for the exact framework-owned immutable palette frame and immutable cold NativeControllerBounds instance plus semantic actor/skin IDs. Different presentation cadence frames currently recompute the same committed source frame bounds. Full current request, resource, catalog, actor and Tick validation and current main/shadow visibility callbacks remain mandatory.",
+  "ownership": "One context/generation owns one cache and at most one current owned palette frame,128 rows/128KiB numeric estimate. New frame, session/generation/scene, context loss/disposal, disabled route or failed presentation clears/replaces ownership. Store detached six-number bounds, return a fresh detached result on every hit. Caller/callback mutations cannot alter future results. Pressure calls the original algorithm; no hash, approximate match or cross-frame reuse.",
+  "numeric": "Original NativeControllerBounds.transformed, all16 palette matrix admission including unused joints, joint-corner algorithm, floating-point allowance and GPU bound checks remain unchanged. Reuse only a prior complete successful result under owned immutable tokens. Fabricated frame/cold plan and unknown actor/skin fail. Do not reuse a current visibility mask or publish an unvalidated deformation.",
+  "measurement": "Report actual transforms and reused-bound counts separately; a hit has zero new jointCornerTransforms. CDP diagnostic v03wnT attributes344349us self-time to transformed plus nested matrix decoding and term arithmetic over64 source/252 presentation frames; nonminified/cold/profiled, not a default-path budget measurement. Latest default short3T4H2z totalCPU P9523.8ms remains over16.7ms.",
+  "acceptance": "Actual owned32actor/four-skin frames versus original transformed bounds, ten source epochs, cloned output mutation, frame and cold-plan changes, foreign/unknown tokens, pressure128/129 and explicit clear. Normal source7 cull/forced-full-reference, cadence/device/resize, pending old composed frame and full actual GPU numeric/error assertions retained. Original120warm600frame x3 and parent budgets unchanged; pure cache and short diagnostics cannot accept parent performance."
+}

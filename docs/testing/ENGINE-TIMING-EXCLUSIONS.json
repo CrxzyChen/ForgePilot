@@ -1,0 +1,58 @@
+{
+  "version": "engine-timing-exclusions/1",
+  "scope": "Known recorded measurements whose isolation was not established; preserve all samples and prohibit qualification regardless of numerical outcome. This registry does not infer isolation for other measurements.",
+  "excluded": [
+    {
+      "receipt": "artifacts/engine-functional/R15/controller-studio-input-pixel/run-cGKuTy/result.json",
+      "reason": "Typecheck PTY84399 had not been confirmed exited when the measurement started.",
+      "contract": "docs/design/R15-TIMING-ISOLATION-EXCLUSION.json"
+    },
+    {
+      "receipt": "artifacts/engine-functional/R15/controller-studio-input-pixel/run-GszXYb/result.json",
+      "reason": "Final typecheck PTY93990 wait still returned a running session immediately before measurement PTY2782 started. Its actual exit0 was confirmed only during the measurement. Timing isolation was not established; do not infer actual CPU overlap from unknown completion time.",
+      "qualification": "NOT_QUALIFIED_UNCONFIRMED_CHECK_COMPLETION",
+      "allSamples": "PRESERVED",
+      "correction": "All checks/builds must have terminal exit results before a new independent default measurement. Exclude this entire receipt even if all numerical budgets pass."
+    },
+    {
+      "task": "physics-lifecycle",
+      "receipt": "artifacts/engine-functional/R14/physics-lifecycle/run-CGUeGR/result.json",
+      "reason": "User requested progress panel; initial development-server startup/page compilation overlapped this validation interval. Exclude regardless of measured outcome; preserve samples and repeat after server is quiescent.",
+      "qualification": "NOT_QUALIFIED_USER_REQUESTED_PREVIEW_STARTUP_OVERLAP",
+      "allSamples": "PRESERVED",
+      "contract": "docs/testing/BOARD-PREVIEW-TIMING-ISOLATION-EXCLUSION.json"
+    },
+    {
+      "task": "physics-window",
+      "receipt": "artifacts/engine-functional/R14/physics-window/run-V313wN/result.json",
+      "reason": "User requested progress panel; initial development-server startup/page compilation overlapped this validation interval. Exclude regardless of measured outcome; preserve samples and repeat after server is quiescent.",
+      "qualification": "NOT_QUALIFIED_USER_REQUESTED_PREVIEW_STARTUP_OVERLAP",
+      "allSamples": "PRESERVED",
+      "contract": "docs/testing/BOARD-PREVIEW-TIMING-ISOLATION-EXCLUSION.json"
+    },
+    {
+      "task": "content-v2-hot",
+      "receipt": "artifacts/engine-functional/R14/content-v2-hot/run-9ghxHj/result.json",
+      "reason": "User requested progress panel; initial development-server startup/page compilation overlapped this validation interval. Exclude regardless of measured outcome; preserve samples and repeat after server is quiescent.",
+      "qualification": "NOT_QUALIFIED_USER_REQUESTED_PREVIEW_STARTUP_OVERLAP",
+      "allSamples": "PRESERVED",
+      "contract": "docs/testing/BOARD-PREVIEW-TIMING-ISOLATION-EXCLUSION.json"
+    },
+    {
+      "task": "player-motion-work",
+      "receipt": "artifacts/engine-functional/R14/player-motion-work/run-BRNQfY/result.json",
+      "reason": "User requested progress panel; initial development-server startup/page compilation overlapped this validation interval. Exclude regardless of measured outcome; preserve samples and repeat after server is quiescent.",
+      "qualification": "NOT_QUALIFIED_USER_REQUESTED_PREVIEW_STARTUP_OVERLAP",
+      "allSamples": "PRESERVED",
+      "contract": "docs/testing/BOARD-PREVIEW-TIMING-ISOLATION-EXCLUSION.json"
+    },
+    {
+      "task": "player-process-work",
+      "receipt": "artifacts/engine-functional/R14/player-process-work/run-QHeNgM/result.json",
+      "reason": "User requested progress panel; initial development-server startup/page compilation overlapped this validation interval. Exclude regardless of measured outcome; preserve samples and repeat after server is quiescent.",
+      "qualification": "NOT_QUALIFIED_USER_REQUESTED_PREVIEW_STARTUP_OVERLAP",
+      "allSamples": "PRESERVED",
+      "contract": "docs/testing/BOARD-PREVIEW-TIMING-ISOLATION-EXCLUSION.json"
+    }
+  ]
+}

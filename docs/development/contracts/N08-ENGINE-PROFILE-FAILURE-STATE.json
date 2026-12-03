@@ -1,0 +1,8 @@
+{
+  "identity": "n08-engine-profile-failure-state/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "baseline": "artifacts/engine-functional/N08/studio-engine-profile-window/run-2aL0PT/result.json",
+  "finding": "Corrected scalar observer run failed at 163 draw callbacks and paused tick240. Final native ledger has240 complete commits and normal cleanup exit0. The collected progress does not contain pause reason; do not infer overload or animation failure from tick number alone.",
+  "change": "Only on an observed non-running status, before the original assertion fails, request runtime.read_state once and save the current partial draw report and screenshot. This occurs after failure observation, not during successful measured capture. No auto-resume, budget change, fixture change, extra progress subscription or product-source change.",
+  "preserved": "Original failed gate, immutable collector and helper snapshot; full4200 requirement,180second deadline, all assertions and ordinary lifecycle. Next capture remains FAIL if runtime pauses; missing qualification remains NOT_RUN."
+}

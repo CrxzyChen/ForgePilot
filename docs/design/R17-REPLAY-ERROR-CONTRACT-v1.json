@@ -1,0 +1,14 @@
+{
+  "identity": "r17-replay-error/1",
+  "round": "r17-studio-ai-delivery/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "authority": "R17-AUTHORING-CONTRACT-v1.json runtime.run_replay returned-data budget and R17-NATIVE-REPLAY-CONTRACT-v1.json",
+  "maxErrorBytes": 1048576,
+  "measurement": "UTF-8 compact JSON of {ok:false,code,message,details}, before MCP text/structured duplication. Includes all schema paths, params and messages.",
+  "behavior": "Keep NATIVE_REPLAY_DEFINITION_INVALID and exact existing message/details when within budget. Before cloning aggregate schema errors, incrementally admit the error DTO. On overflow keep that invalid-definition code, return a fixed message and details.diagnosticsStatus=OMITTED_OVER_BUDGET plus maxErrorBytes. Do not return successful validation, partial rows or imply that all diagnostics were delivered. Oversized details are not retained by this return path.",
+  "cases": ["many-schema-errors", "one-large-schema-parameter", "ordinary-schema-error-parity-and-isolation", "native-replay-after-invalid-admission"],
+  "fixtures": "Actual neutral 2d source/5 project. 4096 empty input objects (within item-count/source-byte limits) produce four missing-field diagnostics each. A separate oversized unknown property name produces a single large schema parameter within 4 MiB source admission. Exercise parser, shared registry and real MCP replay.run. Compare admitted errors to the same installed AJV/schema and verify later actual native replay/hash checks.",
+  "limits": ["This bounds error return construction and avoids the oversized aggregate clone; AJV still creates its own error array. No schema CPU/RSS claim.", "Other compiler/test/build exceptions and complete transport envelopes remain separate.", "Byte-bound native binary execution is scoped control/replay evidence, not current Rust source, installed distribution or full R17 qualification."],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

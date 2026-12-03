@@ -1,0 +1,32 @@
+{
+  "identity": "r16-pcm-encoded-retirement-control/1",
+  "task": "P85-01-C4",
+  "reason": "Production warm cache transfers caller input into an exclusive owned WAV buffer and hashes it, but cache-hit return leaves that verified encoded buffer awaitingGC. Historical successful private warm-cache prototype explicitly transferred hit buffers to zero. Test restoring this proven ownership endpoint, with fixture-onlybase64 transient allocation removed in BOTH arms.",
+  "arms": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate"
+  ],
+  "cycles": 30,
+  "candidate": "Only warm-hit owned bytes.transfer(0) after successful SHA/current/project verification. No rawPCM access, skippedvalidation, changeddecoder, cachebound, externalcallerbuffer detachment or workload change.",
+  "encodedBytesPerCycle": 768176,
+  "expectedHitRetiredBuffers": 116,
+  "expectedHitRetiredBytes": 22277104,
+  "requirements": [
+    "Same actual32voice WebAudio start/stop andclose percycle",
+    "120ordinaryloads/cache requests,4native decodes,116warmhits perarm",
+    "Identical PCM hashes, same46080000 JS copied PCM bytes inbotharms",
+    "Observe actual encoded buffer retirement independently; candidate116zero-byte transfers andexpectedbytes, baselinezero",
+    "All process observations retained; no GC/profiling/caps/trimming/baseline shift"
+  ],
+  "signal": {
+    "allThreePairsLower": true,
+    "minimumMedianPeakRendererReductionMiB": 8,
+    "maximumCandidateToBaselinePeakRatio": 0.8
+  },
+  "decision": "Signal permits product integration with explicit input ownership, hash/error/cancellation/immutablePCM verification. Not proof of wholeWorkbench root cause or qualification.",
+  "qualification": "NOT_RUN"
+}

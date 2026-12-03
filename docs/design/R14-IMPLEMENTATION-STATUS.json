@@ -1,0 +1,317 @@
+{
+  "identity": "r14-implementation-status/1",
+  "plan": "r14-physics-navigation/1",
+  "date": "2026-10-01",
+  "accepted": 6,
+  "fixedTaskCount": 6,
+  "currentTask": null,
+  "scope": "SELECTED_ROUND_ACCEPTED_REFERENCE_CPU_MOTION_LIFECYCLE_ONLY",
+  "qualification": "PER_CASE_SCOPE_ONLY",
+  "baseline": "artifacts/engine-functional/R14/P78-02/run-65mU0k/result.json",
+  "frozenExtension": "docs/design/R14-PHYSICS-CONTENT-V2.json",
+  "frozenWorkExtension": "docs/design/R14-CONTACT-WORK-CONTRACT.json",
+  "frozenPlayerWorkExtension": "docs/design/R14-PLAYER-MOTION-WORK-CONTRACT.json",
+  "playerMotionWorkPreImplementationBaseline": "artifacts/engine-functional/R14/player-motion-preflight/run-YUfIC0/result.json",
+  "currentEvidenceState": "SELECTED_ACCEPTANCE_RECORDED_R15_PLAYER_SOURCE_CHANGED_SHARED_REVALIDATION_PENDING",
+  "currentStrictPlanning": "artifacts/engine-functional-planning/run-D1UYpD/result.json",
+  "sharedRevalidation": "artifacts/engine-functional/refresh-r14-shared-inputs-result.json",
+  "sharedRevalidationIncidents": [
+    {
+      "report": "artifacts/engine-functional/R11/P71-02/run-1bRJ4X/result.json",
+      "failure": "C4 consistency child returned null at its configured30-second deadline; all other cases passed. Standalone same-scope validation completed in5.7seconds, and the unchanged gate subsequently passed at run-w4QuuR. Preserve the failed report; no budget or assertion changed."
+    },
+    {
+      "report": "artifacts/engine-functional/R12/P74-02/run-SExJgL/result.json",
+      "failure": "Actual ordinary window frame handler P95 was16.7674ms, exceeding16.7ms. Preserve all failed samples. An unchanged subsequent full gate passed at run-9DLZ3t; that is per-case current evidence, not proof that every run or physical input/photon timing passed."
+    },
+    {
+      "report": "artifacts/engine-functional/r14-resource-cold-compile-incident.json",
+      "failure": "P73-02 first Release test compilation exceeded its existing180-second subprocess bound before any selected test executed. Preserve raw rust-2.json and stopped incomplete gate directory; separately build current Release tests, then resume the unchanged gate. No budget or assertion changed."
+    },
+    {
+      "report": "artifacts/engine-functional/R12/P74-02/run-JpB3Z0/result.json",
+      "failure": "Actual ordinary Release window frame handler P95 18.0457ms exceeded16.7ms. Original scales, samples and failed receipt retained. No window qualification or stable FPS PASS; repeat in isolation after integration/template edits are stable.",
+      "unchangedIsolatedRevalidation": "artifacts/engine-functional/R12/P74-02/run-O4VPMj/result.json",
+      "resolutionScope": "Unchanged full four-case budget gate passed in isolation. Preserve earlier failures; does not qualify stable60FPS, physical input or every future run."
+    }
+  ],
+  "characterRegression": {
+    "failedFullScaleReport": "artifacts/engine-functional/R14/character-variants/run-ElkMXl/result.json",
+    "reducedDiagnostic": "artifacts/engine-functional/r14-slope-probe/run-rITmh6/result.json",
+    "directShapeFailure": "artifacts/engine-functional/r14-slope-direct-before.log",
+    "instrumentedUpstreamFailure": "artifacts/engine-functional/r14-slope-gjk-branches-before.log",
+    "rootCause": "Initial GJK simplex stall can clip against a projection point instead of a genuine shape support point, returning no collision for a capsule approaching a20-degree cuboid slope.",
+    "patch": "third-party/parry3d/LOCAL-CHANGES.md",
+    "targetedLibraryLog": "artifacts/engine-functional/r14-physics-library-after-slope.log",
+    "targetedLibraryResult": {
+      "passed": 89,
+      "failed": 0,
+      "ignored": 0
+    },
+    "currentRustRegression": "artifacts\\r10-architecture\\rust-regression\\run-vtj6WF\\result.json",
+    "rustResult": {
+      "total": 712,
+      "passed": 608,
+      "failed": 0,
+      "ignored": 104,
+      "originalLibraryCoverage": 261
+    },
+    "fullSdkPlayerCharacterVariants": "artifacts/engine-functional/R14/character-variants/run-6qkVj1/result.json",
+    "characterScope": "Five120-Tick variants,32 characters and256 bodies retained, actual Release SDK batch1/8 and Player matching transforms. No full P79 acceptance or timing qualification.",
+    "qualification": "NOT_RUN"
+  },
+  "contactWorkPreImplementationBaseline": "artifacts/engine-functional/R14/contact-work-preflight/run-ZSIDPn/result.json",
+  "continuedContactRestoreFailureBaseline": "artifacts/engine-functional/r14-stay-restore-authority-before.log",
+  "continuedContactRestoreRegression": {
+    "log": "artifacts/engine-functional/r14-stay-restore-authority-after.log",
+    "actualRustCase": "selected_contact_stay_restore_rejects_ghost_pairs_wrong_sensor_and_duplicates",
+    "scope": "Actual resealed external full solver saves; reject ghost pairs, wrong sensor flags and duplicate stay events in both dimensions. Valid complete restore and continuation retained. Cold admission reads the restored resident graph once; no ordinary-Tick scan added.",
+    "qualification": "NOT_RUN"
+  },
+  "contactWorkImplementation": {
+    "report": "artifacts/engine-functional/R14/contact-work/run-9ncuUq/result.json",
+    "status": "PARTIAL_IMPLEMENTATION_NOT_ACCEPTED",
+    "scope": "Actual Release SDK 120-Tick full-scale2D/3D, batch1/8, default-off and unselected-source absence, exact repeated request receipt and complete encoded save parity.62 malformed scalar DTOs and3 unsolicited selections rejected;4 actual native replies mutated and rejected at the real host boundary. Physics tests cover sleeping pairs, overflow attempts and reset. No Player work delivery or whole P79 qualification.",
+    "physicsLog": "artifacts/engine-functional/r14-contact-work-physics.log",
+    "runtimeLog": "artifacts/engine-functional/r14-contact-work-runtime.log"
+  },
+  "physicsNegatives": {
+    "report": "artifacts/engine-functional/R14/physics-negatives/run-xP7oo0/result.json",
+    "scope": "Actual256-body ray/ball/box/layer/sensor/exclude SDK queries in both dimensions,8 compiler rejection cases,20 guest failure variants including3D shared command budgets and character conflicts. Every guest failure preserves all256 bound transforms, applies no solver commands and cannot continue. Native errors retain SDK_SYSTEM_FAILED envelope and attributable detail/source/system.",
+    "harnessAuthoringFailures": [
+      "artifacts/engine-functional/R14/physics-negatives/run-DoG66M/result.json",
+      "artifacts/engine-functional/R14/physics-negatives/run-zV2ilR/result.json",
+      "artifacts/engine-functional/R14/physics-negatives/run-nL7DaJ/result.json"
+    ],
+    "harnessCorrections": "Query limit is a hard collection bound, not truncation; failure envelope is SDK_SYSTEM_FAILED with underlying error in detail; failed-session observation changes failed=true while preserving transforms; nonfinite guest values fail base JSON conversion before motion validation. Keep initial failed reports, no engine behavior or frozen criteria changed.",
+    "qualification": "NOT_RUN"
+  },
+  "physicsLifecycle": {
+    "report": "artifacts/engine-functional/R14/physics-lifecycle/run-gzt6R5/result.json",
+    "scope": "Actual full256-body source in both dimensions; destroy one body before birth, preserve the32-character/64-agent3D source, destroy and recreate the spawned body, assert exact body counts and no ghost stay/query identities. Full solver saves at Tick8 and Tick20 agree after restore and12-Tick continuation. Actual Release Player20-Tick transforms match the SDK. Actual Studio control pause/resume preserves poses; SDK velocity consumes keyboard press then release=0 and stops movement.",
+    "initialHarnessFailure": "artifacts/engine-functional/R14/physics-lifecycle/run-kHtLW2/result.json",
+    "harnessCorrection": "Use a runtime-valued selection in the authored script rather than a literal false branch, so TypeScript retains the prior optional-SDK narrowing. Engine behavior and assertions unchanged.",
+    "realWindowFocus": "POSTED_REAL_WINIT_FOCUS_TRANSITION_PASS_BOTH_DIMENSIONS_PHYSICAL_FOREGROUND_NOT_RUN",
+    "qualification": "NOT_RUN"
+  },
+  "frozenDocumentStatus": "Contract status records its pre-implementation freeze. Current implementation evidence is tracked here; the old baseline is never rewritten.",
+  "partialEvidence": [
+    {
+      "report": "artifacts/engine-functional/R14/content-v2/run-BOy2GV/result.json",
+      "currentSource": "CURRENT_NATIVE_SOURCE",
+      "scope": "Actual current Debug SDK/Player behavior: 256 bodies per dimension, authored restitution, start/stay/sensor exit, finite coefficient/version/selection negatives, matching transforms, complete solver save and32-Tick continuation. Five actual Rust contact/overflow/restore tests. Not full P79 acceptance.",
+      "historicalReport": "artifacts/engine-functional/R14/content-v2/run-BOy2GV/result.json"
+    },
+    {
+      "report": "artifacts/engine-functional/R14/content-v2-hot/run-lnAY9f/result.json",
+      "currentSource": "CURRENT_NATIVE_SOURCE",
+      "historicalReport": "artifacts/engine-functional/R14/content-v2-hot/run-lnAY9f/result.json",
+      "scope": "14 actual Release runs at the original256/256-body layout;32 manual characters,64 admitted navigation agents and16 obstacles retained in3D. Each run120 warm plus600 measured Ticks. Three repetitions per dimension and1/4/8-batch/diagnostics-off complete encoded save equality. All measured CPU/RSS/solver-capture budgets passed; actual candidate/returned/emitted contact work recorded with monotonic counters and720 scans. No Player timing, window/input or whole R14 qualification.",
+      "threeRepeatMax": {
+        "2d": {
+          "p95Ms": 3.7203000000000004,
+          "p99Ms": 4.0158,
+          "cpuMsPerTick": 3.2291666666666665,
+          "peakRssBytes": 28499968
+        },
+        "3d": {
+          "p95Ms": 5.3568,
+          "p99Ms": 6.225,
+          "cpuMsPerTick": 4.791666666666667,
+          "peakRssBytes": 36327424
+        }
+      }
+    }
+  ],
+  "remaining": [
+    "P79-02 cross-obstacle64-agent following, stale-result cancellation, source invalidation and full navigation scenarios.",
+    "P80 actual human/AI/SDK/template integration and whole-round qualification.",
+    "Physical keyboard/foreground/input-to-photon and whole-frame/FPS qualification remain outside these diagnostic cases."
+  ],
+  "goal": "Existing engine-functional-r11-r18/1 Goal is active, verified by get_goal on2026-10-01. Continue authorized implementation;48-task completion remains outstanding.",
+  "frozenPlayerProcessExtension": "docs/design/R14-PLAYER-PROCESS-WORK-CONTRACT.json",
+  "playerProcessWorkPreImplementationBaseline": "artifacts/engine-functional/R14/player-process-preflight/run-E3NDZK/result.json",
+  "playerMotionWorkImplementation": {
+    "report": "artifacts/engine-functional/R14/player-motion-work/run-SjukM8/result.json",
+    "debugReport": "artifacts/engine-functional/R14/player-motion-work/run-UH3iLA/result.json",
+    "scope": "Actual full-scale current Debug/Release Player120 steps; exact source-scoped work, default parity, and complete solver/script/world save continuation. No standalone window FPS claim.",
+    "fixtureCorrectionFailure": "artifacts/engine-functional/r14-player-motion-after.log",
+    "targetedLog": "artifacts/engine-functional/r14-player-motion-after-fixture-correction.log",
+    "qualification": "NOT_RUN"
+  },
+  "playerProcessWorkImplementation": {
+    "report": "artifacts/engine-functional/R14/player-process-work/run-pnL6m5/result.json",
+    "targetedLog": "artifacts/engine-functional/r14-player-process-after-import.log",
+    "initialTestCompileFailure": "artifacts/engine-functional/r14-player-process-first.log",
+    "scope": "Actual full-scale Release Player,120 warm plus600 measured steps, three repetitions per dimension; exact real CPU/working-set/lifetime-peak snapshots; default authoritative output and complete save equivalence; no ordinary-window/input/FPS claim.",
+    "threeRepeatMax": {
+      "2d": {
+        "p95": 3.9505,
+        "p99": 4.1632,
+        "cpuMsPerTick": 3.203125,
+        "peakRssBytes": 36995072,
+        "warmRssGrowthBytes": 200704
+      },
+      "3d": {
+        "p95": 5.1594,
+        "p99": 5.841200000000001,
+        "cpuMsPerTick": 4.166666666666667,
+        "peakRssBytes": 42958848,
+        "warmRssGrowthBytes": 2174976
+      }
+    },
+    "qualification": "NOT_RUN",
+    "historicalDebugReport": "artifacts/engine-functional/R14/player-process-work/run-0fjbgQ/result.json",
+    "releaseTestLog": "artifacts/engine-functional/r14-player-process-release-tests.log",
+    "releaseTests": {
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "scope": "Selected diagnostic cases only;272 unrelated cases filtered, not all Release tests"
+    }
+  },
+  "physicsWindow": {
+    "report": "artifacts/engine-functional/R14/physics-window/run-MrdJUV/result.json",
+    "scope": "Both actual Winit/wgpu windows retain256 physical bodies and3D32 characters/64 agents/16 obstacles.120 posted key transitions and one posted focus release per window; exact once-only zero release and applied audit. Two presentation-only objects, actual selected physics velocity. No OS foreground takeover, physical keyboard or photon claim.",
+    "harnessFailures": [
+      "artifacts/engine-functional/R14/physics-window/run-jkYd6n/result.json",
+      "artifacts/engine-functional/R14/physics-window/run-W9c8ld/result.json",
+      "artifacts/engine-functional/R14/physics-window/run-6141g3/result.json",
+      "artifacts/engine-functional/R14/physics-window/run-WMzKNZ/result.json",
+      "artifacts/engine-functional/R14/physics-window/run-GkjOb4/result.json"
+    ],
+    "harnessCorrections": "Use the installed batch physics-command shape and explicit writable transform permission.3D requires existing mesh/material/camera rather than2D shape. The shaded3D indicator uses a separate hue/ambient brightness predicate; original2D predicate and all timing/scale budgets are unchanged. Preserve all failures.",
+    "qualification": "NOT_RUN"
+  },
+  "physicsAcceptance": {
+    "report": "artifacts/engine-functional/R14/P79-01/run-45RK5z/result.json",
+    "cases": 4,
+    "failed": 0,
+    "skips": 0,
+    "scope": "Frozen physics/controller implementation only; not full R14, navigation64-agent scenarios, stable FPS or physical-device qualification"
+  },
+  "currentBoardEvidence": "artifacts/engine-functional-board/run-HzlrIh/result.json",
+  "navigationProgress": {
+    "task": "P79-02",
+    "acceptance": "FOUR_SELECTED_CASES_ACCEPTED",
+    "frozenScenarios": "docs/design/R14-NAVIGATION-SCENARIOS.json",
+    "preImplementationBaseline": "artifacts/engine-functional/R14/navigation-preflight/run-SJWl6K/result.json",
+    "baselineMeaning": "Two BASELINE cases passed evidence recording, not navigation qualification. Adjacent actual64 agents arrived and matched Player; cross actual1200-step SDK/Player failed with9 arrivals and8 outside destinations. All256 bodies,32 manual characters,64 agents,16 physical walls retained.",
+    "harnessFailures": [
+      "artifacts/engine-functional/R14/navigation-preflight/run-4DaPXV/result.json",
+      "artifacts/engine-functional/R14/navigation-preflight/run-9RDVB7/result.json",
+      "artifacts/engine-functional/R14/navigation-exit/run-CAXcWo/result.json"
+    ],
+    "independentProbe": "artifacts/engine-functional/r14-navigation-probe/before.jsonl",
+    "probeScope": "Actual resident navigation and ideal steering without physics/crowd. No-overlay56 ready/8 outside/56 arrivals; overlay56 ready/8 outside/50 arrivals at1200. Longest actual generated route45.56196 units exceeds40 units traversable in1200 steps at speed2. This does not prove crowd cause or physical-host arrival.",
+    "boundaryFailure": "artifacts/engine-functional/r14-navigation-boundary-before-actual.log",
+    "boundaryFix": "Single complete mesh removes radius+3 tiled-region border padding; radius erosion retained. Returned nearest points must remain within the existing query extents, including quantized BV candidates. Internal cook identity/3 prevents old derived-source save acceptance.",
+    "boundaryIntermediateFailure": "artifacts/engine-functional/r14-navigation-library-after-boundary.log",
+    "targetedCurrentLibrary": {
+      "log": "artifacts/engine-functional/r14-navigation-library-after-admission.log",
+      "passed": 24,
+      "failed": 0,
+      "ignored": 0
+    },
+    "sharedEvidence": "Previously accepted reports remain historical source-bound receipts. Updated Rust/Release builds and shared accepted gates must pass before current acceptance is claimed.",
+    "durationDiagnostic": "An explicit3000-step diagnostic may distinguish insufficient path duration from physical blockage; it cannot accept or replace the frozen1200-step case. Original600-step performance qualification remains unchanged.",
+    "afterBoundaryDurationDiagnostic": {
+      "report": "artifacts/engine-functional/R14/navigation-duration-diagnostic/run-lgySWk/result.json",
+      "status": "ATTRIBUTABLE_FULL_SCALE_FAILURE",
+      "ticks": 3000,
+      "arrived": 15,
+      "outside": 0,
+      "remainingReadyMoving": 49,
+      "qualification": "NOT_RUN"
+    },
+    "obsoleteStartFailure": "artifacts/engine-functional/r14-navigation-old-start-before.log",
+    "obsoleteStartFix": "The captured request start is not a waypoint. After a resident sliced query completes, follow begins at the next corner instead of steering an already-progressed body back into its obsolete anchor. No guest API, crowd avoidance, collision-mask override or budget change.",
+    "targetedCurrentFollowing": {
+      "log": "artifacts/engine-functional/r14-navigation-library-after-start.log",
+      "passed": 25,
+      "failed": 0,
+      "ignored": 0
+    },
+    "lifecycleAfterBoundary": {
+      "report": "artifacts/engine-functional/R14/navigation-lifecycle/run-P7hzwd/result.json",
+      "scope": "64 cancellations/retargets, destinationVersion2, complete solver save/restore175-step continuation parity and Player256 transforms matching. Before following-start change; refresh required."
+    },
+    "fullRoundQualification": "NOT_RUN",
+    "blockedFollow": {
+      "contract": "docs/design/R14-NAVIGATION-FOLLOW-CONTRACT.json",
+      "baseline": "artifacts/engine-functional/r14-navigation-blocked-before.log",
+      "library": "artifacts/engine-functional/r14-navigation-blocked-complete-tests.log",
+      "libraryPassed": 28,
+      "libraryFailed": 0,
+      "libraryIgnored": 0,
+      "report": "artifacts/engine-functional/R14/navigation-follow/run-Y9GxdZ/result.json",
+      "counts": "artifacts/engine-functional/r14-navigation-follow-counts.json",
+      "arrived": 15,
+      "blocked": 49,
+      "nonterminal": 0,
+      "scope": "Partial SDK/Player full-scale correctness and complete save continuation; original all64 crossing arrival NOT_ACCEPTED; contract Tick wording clarified after this receipt, refresh required"
+    },
+    "actualObstruction": {
+      "save": "artifacts/engine-functional/r14-navigation-preflight/run-39zO3t/diagnostic-save-2968.json",
+      "body0CollidesWith": [
+        149,
+        180
+      ],
+      "cause": "Dynamic bodies fall into paths but are not registered in the explicit16-wall navigation catalog; actor collision disabling did not eliminate blockage",
+      "scope": "No inferred crowd root cause; no automatic obstacle registration implemented"
+    },
+    "persistence": "native-navigation-save/2; exact progress and terminal failure; old schemas and invalid progress/future solver Tick rejected",
+    "currentPartialReports": {
+      "states": "artifacts/engine-functional/R14/navigation-states/run-pkKArU/result.json",
+      "negative": "artifacts/engine-functional/R14/navigation-negatives/run-LAAVyi/result.json",
+      "lifecycle": "artifacts/engine-functional/R14/navigation-lifecycle/run-alPtaH/result.json",
+      "exit": "artifacts/engine-functional/R14/navigation-exit/run-Mj25E3/result.json",
+      "follow": "artifacts/engine-functional/R14/navigation-follow/run-zbBpCv/result.json",
+      "preflight": "artifacts/engine-functional/R14/navigation-preflight/run-a56JFl/result.json"
+    },
+    "futureTickHarnessCorrection": "Preserve canonical Rust metadata numeric spelling/field order; JS JSON reserialization was rejected at the outer save envelope before the navigation guard. Corrected same-scope fixture proves future Tick rejection and unchanged live full save."
+  },
+  "navigationCurrentRustRegression": {
+    "report": "artifacts/r10-architecture/rust-regression/run-jye15K/result.json",
+    "total": 717,
+    "passed": 613,
+    "failed": 0,
+    "ignored": 104,
+    "originalLibraryCoverage": 261
+  },
+  "navigationAcceptance": {
+    "report": "artifacts/engine-functional/R14/P79-02/run-cZ1fXD/result.json",
+    "cases": 4,
+    "failures": 0,
+    "skips": 0,
+    "scope": "64 ordinary adjacent arrivals; outside/unreachable, explicit obstacle replanning or bounded blocked task failure, cancellation/retarget, complete save, reference Release workload. Original all64 cross arrival FAILED_NOT_ACCEPTED; no crowd/automatic collider catalog/whole-frame claim"
+  },
+  "integrationAcceptance": {
+    "report": "artifacts/engine-functional/R14/P80-01/run-H2cq2j/result.json",
+    "cases": 4,
+    "failures": 0,
+    "skips": 0,
+    "scope": "Actual SDK/Worker/Release Player full256 body parity, approved human/MCP authoring, new project resources/local rules and actual 2D/3D Electron render snapshots plus shared runtime broker"
+  },
+  "integrationHarnessFailures": [
+    "artifacts/engine-functional/R14/P80-01/run-xkbyz4/result.json",
+    "artifacts/engine-functional/R14/authoring-parity/run-xDq9DC/result.json"
+  ],
+  "integrationHarnessCorrections": "Authoring executable trio shares actual Debug installation directory required by production preview admission; template source lookup includes3D skills; lit gold/blue fixture uses chromatic hue rather than brightness ratios. No production admission guard or renderer weakened.",
+  "roundAcceptance": {
+    "report": "artifacts/engine-functional/R14/P80-02/run-Joqszx/result.json",
+    "cases": 4,
+    "failures": 0,
+    "skips": 0,
+    "referenceQualification": {
+      "identity": "r14-reference-cpu-motion-lifecycle/1",
+      "status": "PASSED",
+      "scope": "Selected physics/navigation CPU/work/residency and two native host cold/save/restore/input/close budgets. Original all64 cross arrival FAILED_NOT_ACCEPTED; crowd, automatic collision catalog, stable FPS, physical keyboard and photon qualification excluded.",
+      "evidence": "artifacts/engine-functional/R14/P80-02/run-Joqszx/result.json"
+    },
+    "lifecycleCycles": 120,
+    "wholeFrameQualification": "R18_NOT_RUN",
+    "ownerAccepted": false
+  },
+  "currentStrictScope": "26 recorded tasks before R15 Player helper source change; not current native-source acceptance"
+}

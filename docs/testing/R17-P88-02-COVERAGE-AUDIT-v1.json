@@ -1,0 +1,18 @@
+{
+  "identity": "r17-p88-02-coverage-audit/1",
+  "status": "FROZEN_BEFORE_AUDIT",
+  "originalCases": ["P88-02-C1", "P88-02-C2", "P88-02-C3", "P88-02-C4"],
+  "authority": ["docs/design/ENGINE-FUNCTIONAL-PLAN.json", "docs/design/R17-AUTHORING-CONTRACT-v1.json", "docs/architecture/0027-framework-owned-runtime-performance.md"],
+  "method": "Read original case requirements and registered scoped receipts. Verify receipt and selected raw-artifact hashes, actual assertions/data and relevant current production-source currency. Do not rerun unchanged long matrices or recursively claim all transitive bindings have been reaccepted.",
+  "distinctions": {
+    "addressedError": "An actual error identifies its system/resource/file/field/Tick where applicable. A structured omission or unavailable location is not a fabricated address.",
+    "costAttribution": "Costs identify the system or resource doing the work. Whole-Tick elapsed wall time, aggregate work counters and addressed errors do not by themselves establish this requirement.",
+    "headlessJourney": "Three completed 24-change source journeys, replay and standalone Player component equality retain their tested scope. This does not establish GUI/device behavior or full solver-state equality.",
+    "sourceCurrency": "An unchanged historical receipt remains valid historical evidence. Current mismatches must be listed and cannot be silently converted into a whole-current-source PASS.",
+    "missingEvidence": "Absent expected replay hashes and unavailable assertions must remain non-passing; this is selected evidence handling, not proof that every mandatory engine qualification has run."
+  },
+  "expectedOpenItems": ["system-resource-cost-attribution", "diagnostic-budget-entry-coverage", "cold-build-replay-timing", "observer-qualification"],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "productModified": false
+}

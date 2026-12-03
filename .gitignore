@@ -35,9 +35,22 @@ yarn-error.log*
 next-env.d.ts
 *.tsbuildinfo
 /dist/
+/platforms/android-arm64/
 /.wrangler/
 /outputs/
 /work/
 /artifacts/
 /.tmp/
+/.local/
 /.tmp-*/
+/tools/external-art/
+
+# Local release packages, review materials, and tool caches
+/output/
+/tmp/
+/C/
+/NVIDIA Corporation/
+/.openai/
+__pycache__/
+*.py[cod]
+/crates/player/artifacts/

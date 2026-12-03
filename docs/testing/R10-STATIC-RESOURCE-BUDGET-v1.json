@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "static-resource-budget/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "defaultGpuPayloadBudgetBytes": 402653184,
+  "command": "cargo test -p ai-game-player --bin ai-game-player static_resource --offline -- --include-ignored --nocapture",
+  "artifactEnvironment": "AIGAME_STATIC_RESOURCE_ARTIFACTS",
+  "expectations": [
+    "Payload counts vertices, per-part material uniforms, and exact mip dimensions for each unique image/sampler/color-space allocation",
+    "Same color-space texture and sampler share allocation; a linear/sRGB split counts separate storage",
+    "At an injected budget one byte below two actual mesh bindings, the second mesh rejects before GPU upload/publication; first binding survives",
+    "At the exact two-binding budget both fit; release resets resident storage and permits reloading",
+    "Existing actual GPU warm reuse, version invalidation and reference release remain correct"
+  ],
+  "qualification": "NOT_RUN",
+  "limitations": "Static mesh payload only; animation, texture overrides, render targets, drivers and total process/device memory excluded. Low injected budget is correctness evidence, not default-scale memory qualification."
+}

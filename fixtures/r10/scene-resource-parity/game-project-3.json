@@ -1,0 +1,22 @@
+{
+  "version": "game-project/3",
+  "scene": "scenes/main.game.json",
+  "registry": "capabilities/components.json",
+  "builtin_components": [
+    "core:metadata",
+    "core:prefab-instance",
+    "core:transform2d",
+    "render:camera2d",
+    "render:shape2d"
+  ],
+  "modules": [],
+  "systems": [],
+  "seed": 7,
+  "input_actions": {
+    "input:move-up": "number",
+    "input:move-down": "number",
+    "input:move-left": "number",
+    "input:move-right": "number",
+    "input:primary-action": "number"
+  }
+}

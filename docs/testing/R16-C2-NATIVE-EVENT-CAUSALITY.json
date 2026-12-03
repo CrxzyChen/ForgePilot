@@ -1,0 +1,27 @@
+{
+  "identity": "r16-c2-native-event-causality/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "formalCase": "P85-01-C2",
+  "authority": [
+    "docs/testing/ROUND-16-CRITERIA.md",
+    "docs/design/R16-GAME-UI-AUDIO-CONTRACT.json",
+    "docs/architecture/0027-framework-owned-runtime-performance.md"
+  ],
+  "originalBuild": "artifacts/engine-functional/R16/release-player-build/run-tLtCKl/result.json",
+  "originalBinarySha256": "a1ba344b1492d74c3ccaff8ec1c1914f81f862c557e0224481040be238c8ef9c",
+  "rootLockSha256": "5803a9b3720b43737aa51b1042c69f7fae9744cc244ba177db4d494b5eb753b7",
+  "failedParent": "artifacts/engine-functional/r16-player-ui-observation150-window/run-3f29w2o4/result.json",
+  "trigger": "The historical first parent has two game:space decisions after17successful UI activations; both failed parents retain1920x1080presentation dimensions, but neither records application focus/OS geometry events. Existing asynchronousWinEvent sidecar cannot prove internal UI input ownership at dispatch. New event-level measurement addresses this exact missing link, not another unchanged retry forPASS.",
+  "build": "Reuse the accepted complete-workspace isolated build procedure, root lock and unchanged dependency/features. Different explicit binary nameai-game-player-input-state-observer. Only copiedmain.rs andnative_ui_window.rs receive pure diagnostic trace projections. Original product sources andai-game-player.exe stayunchanged; no installation/publication.",
+  "observation": "Beforeandafter the existing viewport sync, emit received Focused/Resized/ScaleFactorChanged event scalars and copiedUI focus/source/DPI/viewport/closed state. Around the existing ui.input(input) call, record normalizedinput, UI focus before/after, consumed/activated/action outcome. Keep original mutation call, returns, errors, enqueue order and trace65536cap unchanged. No pointer/HWND/internalindex is published. No claim of measurement/default complete performance parity.",
+  "controls": "On owned current144DPI Player windows only: after17successful measured activations, post a focus-loss event with the existing owned synthetic activation/focus setup; require recorded Blur and exact old game:space1/0 signature. Separately resize the owned window immediately before action3; require the unchanged original client-size assertion to fail and recorded geometry cause. These are explicit expected-failure instrument controls, not original casePASS, retries, or proof of historical external cause. No global foreground/display/audio setting changes.",
+  "ordinary": "After controls: one original default/on144DPI pair, preserving exact20actions plus1setup,120warmticks,200rows/20visible/32voices/fourWAVs, complete original assertions and100msupper-bound. New instrument overhead stays explicit and failure is retained. Read-onlyWinEvent sidecar and new internaltrace must agree on owned scope and event ordering; exact static/action pixel and semantic projections use the original comparison. This finite pair is a diagnostic, not full3-repetition parity or C2acceptance.",
+  "required": [
+    "Compile/input/patch/lock/feature lineage and immutable product hashes verified.",
+    "Both deliberately injected causes produce the required recorded causal chain and original assertion failures, without fabricated zero or leaked owned processes.",
+    "Ordinarypair keeps original assertions and every observed UI input gets exactly one route record; raw stderr and terminal audio/close records are independently reread.",
+    "Preserve all historical and new failures. Non-reproduction doesnot explain the past; no automatic formalC2promotion."
+  ],
+  "qualification": "NOT_RUN",
+  "scope": "Bounded read-only causal diagnostics on actual144DPI owned windows; excludes original historical cause, physicalinput, fullparity, GPUcompletion, memorytrend and laterround acceptance."
+}

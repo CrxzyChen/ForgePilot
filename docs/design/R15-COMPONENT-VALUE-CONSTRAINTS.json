@@ -1,0 +1,27 @@
+{
+  "identity": "r15-component-value-constraints/1",
+  "parent": "docs/design/R15-RENDER-ANIMATION-CONTRACT.json",
+  "frozen": true,
+  "remainingDecisions": [],
+  "date": "2026-10-01",
+  "selection": "native-registry/4",
+  "delivery": "INTERNAL_WORLD_ADMISSION_ONLY_GAME_PROJECT_9_UNAVAILABLE",
+  "purpose": "Compile bounded field rules once into the resident world so selected render numeric/color/resource values reject through ordinary SDK component validation before mutation. Presentation remains a second finite GPU conversion boundary, not the only place that notices an invalid gameplay write.",
+  "ownership": "World owns pure scalar/component validation, with no VM, GPU, backend or host dependency. Compiler emits the admitted rules; generic existing Game SDK writes use the same validator. No new SDK operation.",
+  "rules": {
+    "minimum": "Optional finite inclusive f64 lower bound on number or each vec2/vec3 axis.",
+    "maximum": "Optional finite inclusive f64 upper bound on number or each vec2/vec3 axis. Both present require minimum<=maximum.",
+    "gpuFinite": "Optional enabled check on number or each vector axis: checked cast to f32 must remain finite.",
+    "positiveNormal": "Optional enabled number-only check: cast f32 is positive and normal. Tiny values which become zero/subnormal reject.",
+    "nonzeroVector": "Optional enabled vec2/vec3-only check: finite squared norm exceeds1e-24, matching the selected local direction minimum length1e-12.",
+    "opaqueColor": "Optional enabled string/color-only check: six ASCII hexadecimal RGB digits with optional hexadecimal FF alpha; no arbitrary strings or translucent alpha.",
+    "enum": "Optional bounded exact strings for string/color/resource fields.1..64 distinct nonempty strings, each<=256 UTF8 bytes. No inferred or GPU/index identities. The compiler owns admitted resource membership."
+  },
+  "bounds": {"components": 4096, "fieldsPerComponent": 256, "enumValues": 64, "enumValueBytes": 256},
+  "invalidDeclarations": "Unknown rules, all-disabled/empty rules, rules incompatible with field kind, nonfinite/inverted ranges, duplicate/empty/oversized enums and a default which violates the declared rules reject registry admission. Older registry selections may not carry these rules.",
+  "lifecycle": "Rules are immutable for one schema/project revision and included in canonical revision hashes. No per-write schema compilation, source I/O, global scan or device access. Old rule-free fields retain their original serialization/revision and validation semantics. UI binding selection3 remains explicit; selection4 may include its already-supported bindings.",
+  "failure": "Validation reports semantic component type and field with SDK_COMPONENT_VALUE_CONSTRAINT before a value is installed. This component-write rule does not establish solver/external-I/O rollback; unrelated derived transform or render faults still require the existing failed-session handling when continuation cannot be guaranteed.",
+  "acceptance": "World declaration/value negatives and actual ordinary guest SDK rejection/atomic component state are partial construction evidence. Source9 admission, both hosts, full workload and P82 qualification remain separate mandatory cases.",
+  "qualification": "NOT_RUN",
+  "ownerAccepted": false
+}

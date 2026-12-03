@@ -1,0 +1,27 @@
+{
+  "identity": "r16-owned-memory-timeline/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "parent": "docs/testing/R16-MEMORY-ACCEPTANCE-AMENDMENT.json",
+  "purpose": "Close the boundary-only observation gap with a full-duration sampled RSS/private-commit trace; this instrumentation alone cannot confer memory qualification.",
+  "scope": "Read-only observer of an explicitly supplied owned PID plus birth. A separate process runs the byte-identical original ownership reader in-process each slot; no per-sample child startup. Original boundary reader and earlier receipts remain unchanged.",
+  "intervalMs": 100,
+  "maximumStartLatenessMs": 100,
+  "maximumObservationDurationMs": 100,
+  "maximumDurationSeconds": 1200,
+  "coverage": "Record every scheduled slot, skipped slot, read failure and start/end timestamp. Do not retry based on values, interpolate holes, extend the window or replace a failed run. Missing/unavailable/late/overlong slots make coverage NOT_RUN. A fixed final sample on explicit stop is separate from regular slots. Root identity mismatch, unexpected exit, malformed stop and source drift fail the observer.",
+  "completion": "First successful sample writes ready.json. The controller starts workload only after that fence and requests stop while the root is still alive after the final lifecycle boundary. Stop JSON must bind the same identity/PID/birth; final.json records terminal status. A timeout or missing final receipt never counts as coverage.",
+  "metrics": "Peak of complete simultaneous sampled process-tree RSS sums and private committed-byte sums. Keep each process PID/birth and its sampled and OS lifetime high-water values separately. Never sum individual lifetime peaks into a simultaneous process-tree peak. Sum RSS retains shared-page double counting. Sub-100ms spikes and processes entirely between samples remain unmeasured; the trace is not an absolute continuous peak proof.",
+  "budgets": "Retain original Studio1536/Player1024/runtime512MiB budgets. A complete sampled breach is adverse evidence even if another slot is missing. No below-budget qualification until application scope, timing coverage, observer equivalence and repetition requirements are independently verified.",
+  "instrumentationChecks": [
+    "A real owned Win32 fixture allocates and touches64MiB between low before/after boundaries; timeline must see at least48MiB excess and a child owner, then observe child retirement.",
+    "Mismatched root birth must produce no valid peak/coverage; normal explicit stop must bind identity and retain final sample.",
+    "Unavailable, skipped, late and overlong synthetic slots must never become complete coverage; no interpolation or retry-based peak selection.",
+    "Separate-process lifetime maxima must not be added; aggregate cancellation must not hide per-process observations.",
+    "A short ordinary Workbench integration must retain original per-cycle frame/audio/retirement assertions before any longer memory qualification uses the observer."
+  ],
+  "qualification": "NOT_RUN",
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-process_memory_counters_ex",
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocesstimes"
+  ]
+}

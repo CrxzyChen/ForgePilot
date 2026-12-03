@@ -1,0 +1,11 @@
+{
+  "identity": "r16-glyph-metrics/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "source": "artifacts/engine-functional/r16-glyph-metrics/original-glyph-cache.ts",
+  "sha256": "b03ffd97b246eb6d1cc67aacee69f922b5ec7ca3472b8358e97048375f28097b",
+  "work": "600 repeated warmed text layouts and600 changing digit texts with prewarmed pairs must perform zero native measureText calls, while retaining ordinary raster lease ownership and producing exactly the original metrics and pixels.",
+  "ownership": "One metric context per NativeUiGlyphCacheV2 owner: logical size, physical DPI and generation; family and verified font belong to the immutable owner. Retain only numeric baseline/lineHeight and at most512 two-Unicode-scalar pair-width entries, FIFO replacement. No TextMetrics or extra canvases retained. Context changes clear metric entries; disposal clears all. Raster LRU and lease behavior unchanged.",
+  "semantics": "Keep original character coverage, UTF8 limit, surrogate rejection, glyph identity, kerning arithmetic, alignments, CRLF/multiline, size/DPI validation and error behavior. Compare against exact frozen class using the same real pinned font and native Chromium text implementation, not a rewritten oracle.",
+  "evidence": "Actual Electron native measureText wrapper preserves receiver/arguments/result; exact positions/dimensions and composed pixels atDPR1/1.5/2; size/DPI/generation changes, bounded pair pressure and retirement; original Studio paint/glyph regression and current full200%Workbench, then current six-cycle diagnostic before any long rerun.",
+  "limits": "Work reduction is not RSS qualification. Preserve current104.49609375MiB original30-cycle FAIL. No font change, OS scaling change, forcedGC, installation or publication."
+}

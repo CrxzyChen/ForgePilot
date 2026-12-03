@@ -1,0 +1,41 @@
+[package]
+name = "ai-game-rendering"
+description = "Rendering domain selection, material, pass and GPU lifetime implementation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ai-game-text = { path = "../text" }
+ai-game-core = { path = "../../engine-core" }
+ai-game-animation = { path = "../animation" }
+ai-game-resources = { path = "../resources" }
+ai-game-platform-api = { path = "../../platform/api" }
+# Preserve the original Player numerical backend, previously inherited from
+# Physics feature unification. Rendering must produce the same pixels standalone.
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "=0.10.9"
+
+[features]
+browser = []
+inspection = ["ai-game-resources/inspection"]
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+ai-game-resources = { path = "../resources", features = ["inspection"] }
+
+[target.'cfg(not(target_os = "wasi"))'.dependencies]
+ai-game-platform-drivers = { path = "../../platform/drivers" }
+ai-game-platform-wait = { path = "../../platform/drivers/wait" }
+gltf = { version = "=1.4.1", default-features = false, features = ["utils", "names"] }
+image = { version = "=0.25.8", default-features = false, features = ["jpeg", "png", "webp"] }
+pollster = { version = "0.4.0" }
+resvg = { version = "=0.45.1", default-features = false }
+winit = { version = "0.30.13" }
+bytemuck = { version = "1.24.0", features = ["derive"] }
+glam = { version = "=0.33.11", features = ["bytemuck", "libm", "scalar-math"] }
+wgpu = { version = "=30.0.1" }

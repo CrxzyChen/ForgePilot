@@ -1,0 +1,23 @@
+{
+  "acceptanceId": "P61-01",
+  "revision": "native-physics-destroy/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "contract": {
+    "entry": "Optional ctx.destroyPhysicsObject(objectId), selected native-scene-physics/1 in /6 or /7",
+    "authority": "Root object has a bound body; object_namespace authorizes every descendant. Body IDs and object IDs need not match.",
+    "visibility": "Whole-subtree component, graph and ownership deletion at callback exit; solver queries keep prior committed snapshot until all guests succeed. Deferred removal precedes motion, character solving and engine write scope.",
+    "limits": "At most 256 subtree objects, and 256 total physical commands per Tick including each removed body. Conflict with ordinary motion or character intent on any removed body rejects in either order.",
+    "failure": "Invalid/unauthorized/conflicting/over-budget request is atomic. Failed guest restores component/graph/ownership and discards solver removals. Solver-phase failure quarantines; no complete solver rollback or physical saves.",
+    "cost": "Bounded subtree walk, resident object-to-body and body-to-transform indexes, changed-key ownership undo; no full-world binding scan, ownership snapshot or repeated cold checkpoint.",
+    "boundary": "Physical birth remains pending; this increment is not complete dynamic lifecycle or P61-01 acceptance. Window/input and performance qualification are separate."
+  },
+  "assertions": [
+    "Both 2D and 3D guest SDK paths preserve callback visibility and old solver snapshot, then remove colliders and all bound moving writes.",
+    "Fresh hosts agree; removed semantic object ID can be reused by ordinary data without stale solver authority.",
+    "Later guest failure restores the component checkpoint with zero solver steps/removals and counts discarded commands.",
+    "Namespace, foreign child, subtree overflow, motion/character conflicts and shared 256-command limit reject atomically.",
+    "Multiple descendant bodies retire through explicit bindings even when body and object IDs differ.",
+    "Ordinary /6 and /7 scene-authored projects type-check, delete through the public SDK, agree across batch sizes and produce identical surviving transforms in standalone Player without Node on PATH."
+  ]
+}

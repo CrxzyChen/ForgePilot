@@ -1,0 +1,20 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Single full-component replacement through the ordinary SDK write path",
+  "expectations": [
+    "A single root write stages the already owned replacement directly without cloning the superseded component value",
+    "Reuse the replacement's admission byte charge instead of recursively charging the same value twice; schema validation remains mandatory",
+    "Preserve enabled/type/version metadata, authority checks, diagnostic order and details, value/world budgets, view invalidation and first-original rollback journal",
+    "Compare valid repeated replacements and rejected root writes with the unchanged staged batch implementation; snapshots, byte charges, errors and rollback agree",
+    "Non-root writes retain their existing independent candidate and validation; no SDK or checkpoint semantic version change",
+    "Run native and QuickJS regressions, rebuild debug runtime and verify representative 512/256 fixture across 18 consumer/batch/process combinations; no CPU or lifecycle qualification inferred"
+  ],
+  "commands": [
+    "cargo test -p ai-game-script-host --lib native_ --offline",
+    "cargo test -p ai-game-script-host --lib quickjs_ --offline",
+    "cargo build -p ai-game-script-host --bin native-runtime --offline",
+    "node scripts/check-r10-native-access-consumers.ts"
+  ],
+  "qualification": "NOT_RUN"
+}

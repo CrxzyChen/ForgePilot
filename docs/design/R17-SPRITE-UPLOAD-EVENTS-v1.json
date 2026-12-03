@@ -1,0 +1,39 @@
+{
+  "identity": "r17-sprite-upload-events/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "scope": "First actual upload-event category in the full resource attribution work: native sprite instance and affine buffer initialization/writes. This does not close full upload attribution, GPU transfer/completion timing, host delivery, navigation or original-case acceptance.",
+  "selection": "Explicit native-player-control/8 introduces read-renderer-uploads, returning UPLOADS_OBSERVED with native-player-sprite-upload-events/1. Keep versions1 through7 and their existing replies unchanged. Earlier versions reject the new operation. The process selection makes detached provenance available; only an active read request records upload events. Default rendering allocates no event history. Missing source_index is explicitly unavailable provenance, not a reason to invent a source path or change ordinary rendering.",
+  "capture": "Arm a bounded observation before the next renderer preparation attempt. Record at actual device.create_buffer_init and queue.write_buffer calls for sprite instance/affine output, after complete candidate validation. Preserve each call even if a later renderer stage fails or surface presentation defers; report the attempt outcome separately. A stable frame with no writes returns an empty complete event list. Never derive events by subtracting cumulative counters or walking current resources after the fact. Cancelled/expired requests stop capture and release retained records; no old request or device-generation events may leak into another request.",
+  "eventFields": {
+    "operation": "buffer-initialize or buffer-write; these are CPU API invocations, not measured GPU completion",
+    "category": "sprite-instance or sprite-affine",
+    "payloadBytes": "Exact contents passed at the call site:64 or16 for these layouts; not allocation size or driver memory",
+    "renderId": "Stable semantic draw ID; never a slot, pointer, ECS or GPU handle",
+    "objectId": "Stable authored object ID when available; explicit unavailable otherwise",
+    "componentId": "Exact selected sprite component instance key when available; never reconstructed from render hashes",
+    "source": "Immutable native-scene-source-address/1 binding for the committed presentation being uploaded, or an explicit unavailable reason",
+    "sourceTick": "Tick of the committed snapshot consumed by this call; retain session, generation, source revision and device generation",
+    "renderAttempt": "Owner-local monotonic render attempt identity, including deferred/failed attempts; cannot be confused with presented-frame count",
+    "changedOutputFields": "Field names of actual changed GPU output values, or all output fields for initialization. These are derived values, not proof of which authored field caused a change",
+    "sourceDependencies": "Exact known semantic component/field contributors only. Describe dependencies separately from changed fields and causal claims. World affine output may depend on ancestors, constraints and attachment projection; unresolved contributors remain explicit rather than attributing everything to the sprite object's transform"
+  },
+  "provenance": "Carry detached semantic identity and source binding through the normal native worker, scene/save replacement and renderer conversion without exposing live world storage. Do not look up component identities by private slot, infer file locations from Scene IDs, or reread original source in the renderer. Source address and draw identity must come from the same committed presentation. Failed scene/load keeps the current binding; successful replacement invalidates prior attribution. Default render snapshot schemas and full-observer semantics remain unchanged unless explicitly versioned.",
+  "bounds": {
+    "maxEventsPerRequest": 256,
+    "maxReturnedBytes": 524288,
+    "maxPendingRequests": 1,
+    "deadlineMs": 2000,
+    "overflow": "Continue ordinary rendering; report dropped event count and complete=false. Charge escaped string worst-case before copying; never allocate unbounded events first then truncate serialization. Missing attribution is counted separately from dropped events. Preserve the existing control reply bound540672.",
+    "cost": "No per-frame unconsumed event serialization, source reads or full source-index traversal. At most bounded explicit-request metadata retention; reuse immutable source bindings and existing semantic conversion. Collection must not change simulation ticks, upload work, ordering or rendered pixels. Numeric observer-overhead qualification remains separate."
+  },
+  "acceptance": [
+    {"id":"native-selection-and-live-delivery","requirement":"Freeze actual current binary selection rejection before implementation; then actual ordinary Player window control/8 attachment, bounded live upload read and normal teardown. Preserve control/7 behavior and malformed/stale-owner/duplicate/timeout controls."},
+    {"id":"actual-sprite-buffer-calls","requirement":"Real GPU cold initialization, stable no-write frame, separate instance/affine changes, reorder, last-reference release and device recreation. Match event byte totals to actual call counters, verify semantic IDs survive draw sorting, compare observer on/off captured pixels and work. Include unindexed provenance explicitly."},
+    {"id":"source-field-and-tick-binding","requirement":"Actual compiler-indexed selected-sprite fixture and committed worker snapshots: exact raw source hash/path, object/component IDs, changed output fields versus known source dependencies, different scene selectors sharing Scene ID, successful/failed scene/save replacement, and no stale Tick association."},
+    {"id":"bounded-lifecycle-and-failure","requirement":"Event/escaped-byte bounds, dropped/unattributed counters, single request slot, expiry/cancellation, deferred or failed render after actual writes, and device/source generation replacement. Never report an empty successful observation merely because the collector was unavailable."}
+  ],
+  "remainingFullAttribution": ["static textures and meshes", "mesh instances and material outputs", "controller palettes and dynamic geometry", "other upload categories with explicit coverage", "host/MCP and current-source hash-checked GUI navigation", "observer overhead and full functional/performance qualification"],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

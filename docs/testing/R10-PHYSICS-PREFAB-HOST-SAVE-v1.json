@@ -1,0 +1,22 @@
+{
+  "version": "r10-physics-prefab-host-save/1",
+  "scope": "Ordinary authored 2D/3D physical prefab saves through Studio project sessions and Worker host",
+  "fixture": {
+    "dimensions": ["2d", "3d"],
+    "hosts": ["direct", "worker"],
+    "saveTicks": [1, 2, 3],
+    "continueTicks": 9,
+    "cycle": ["birth", "impulse", "destroy"],
+    "instanceId": "fixture:born"
+  },
+  "assertions": [
+    "A source prefab absent from the initial world is born with a remapped ordinary child.",
+    "Guest snapshot queries agree with the prior committed birth/removal boundary.",
+    "Save after birth, motion and removal; close the writer before opening the restoring session.",
+    "Restore observation and complete solver transfer equal a separately uninterrupted reference.",
+    "Nine continued ticks cross repeated ID reuse, impulse and removal; full transfer remains identical at every tick.",
+    "No duplicate mailbox requests or unexpected persistence outcomes occur.",
+    "Archive fixture and implementation hashes; reject source changes during evidence collection."
+  ],
+  "boundary": "No actual Electron/window input, Player package, navigation, performance or release qualification."
+}

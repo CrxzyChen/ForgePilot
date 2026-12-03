@@ -1,0 +1,99 @@
+{
+  "identity": "native-pose-input-landmarks/1",
+  "status": "FROZEN_NOT_RUN",
+  "calibration": "artifacts\\engine-product\\N08\\native-pose-input-qoIk8l\\calibration-hmq739og\\result.json",
+  "calibrationSha256": "cdf766879445e1e271d5f9f72a317f5d708d16abd0e6e1ccb63e55c0c471ede5",
+  "points": [
+    [
+      [
+        498,
+        333
+      ],
+      [
+        499,
+        333
+      ],
+      [
+        499,
+        334
+      ],
+      [
+        500,
+        334
+      ],
+      [
+        496,
+        335
+      ]
+    ],
+    [
+      [
+        500,
+        324
+      ],
+      [
+        497,
+        325
+      ],
+      [
+        494,
+        326
+      ],
+      [
+        500,
+        328
+      ],
+      [
+        499,
+        329
+      ],
+      [
+        500,
+        329
+      ],
+      [
+        498,
+        330
+      ],
+      [
+        499,
+        330
+      ],
+      [
+        496,
+        331
+      ],
+      [
+        498,
+        331
+      ],
+      [
+        495,
+        332
+      ],
+      [
+        494,
+        333
+      ],
+      [
+        495,
+        333
+      ],
+      [
+        496,
+        333
+      ],
+      [
+        495,
+        334
+      ]
+    ]
+  ],
+  "predicate": "r>25 and b>40 and g<r*.5 and g<b*.5",
+  "requiredCorrect": 17,
+  "pointCount": 20,
+  "observation": "Expected foreground at own-state points and background at the other-state points; >=17/20 matches. At most one state can qualify.",
+  "negativeControls": "Hold each posted input for4seconds after300ms settling. Require >=100observations perhold, >=90%recognized as intended, zero observations recognized as opposite. Failure forbids latency qualification.",
+  "transitions": "120alternating posted transitions after warmup>=720ticks and holds. Verify old state before each post. Record first new-state composed observation including observer costs.3independent repetitions,P95<=100ms.",
+  "scope": "Full IK-to-skinned-geometry path, ordinary copied fixture with followingcamera. No shader marker, input-dependent material/transform, physical keyboard or photon claim."
+}

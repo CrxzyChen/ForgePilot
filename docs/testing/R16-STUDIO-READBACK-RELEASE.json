@@ -1,0 +1,16 @@
+{
+  "identity": "r16-studio-readback-release/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/testing/R16-STUDIO-CAPTURE-ORDER.json",
+  "baseline": "artifacts/engine-functional/R16/studio-capture-order-repetition-1/run-CyCkvW/result.json",
+  "build": "artifacts/engine-functional/R16/studio-heap-state-repetition-1/run-Dm3Bme/result.json",
+  "question": "Does immediate disposal of exclusively measurement-owned per-frame ImageData backing buffers reduce observer allocation retention? The existing observer uses an independent willReadFrequently canvas but each getImageData returns new backing storage previously left for natural GC. Counters are not retained-owner proof.",
+  "change": "After counting identical alpha ink over the complete original ImageData.data, transfer its exclusive ArrayBuffer to length0 and assert detached data length0. Keep only numeric cumulative read/byte counters. No product canvas or other resource touched. Canvas backing storage and readback options remain unchanged.",
+  "unchanged": [
+    "Current build and inputs; original UI200/audio32 workload,120 distinct dynamic composed captures each cycle, same compact telemetry, liveDPR1/1.5/2 and static Electron-before-CDP pairs.",
+    "All six cycles, natural GC, original immediate OS process-tree boundaries, first-warm32MiB and close2000ms budgets; every failed observation retained.",
+    "All audio/native/font/session lifetime assertions; source and authoritative Tick behavior."
+  ],
+  "limits": "Measurement resource ownership control only. No forced GC, pressure signal, cache clear, product fix, content reduction, pass-selected retry or memory qualification from a six-cycle diagnostic. Historical failures remain. A lower result in one run alone does not prove the cause or qualify30cycles/three repetitions.",
+  "qualification": "NOT_RUN"
+}

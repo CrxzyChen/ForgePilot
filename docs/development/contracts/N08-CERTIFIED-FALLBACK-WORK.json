@@ -1,0 +1,41 @@
+{
+  "identity": "n08-certified-fallback-work/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/current-renderer-review-6p7q43i2/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certified-fallback-before-8hvwh9a6\\selected-skin-output-pool.ts",
+      "sha256": "3bbf7f7463dc63164d9f987b3ad207b8d79594d1692f815e962bd7f19f904fc6"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certified-fallback-before-8hvwh9a6\\skin-output-certificate.ts",
+      "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certified-fallback-before-8hvwh9a6\\webgl-animation-skinner.ts",
+      "sha256": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593"
+    }
+  ],
+  "change": "Defer CPU readback segment-object construction for contiguous arenas until complete certificate validation does not certify the batch. On certified batches skip the empty fallback COPY_READ/COPY_WRITE save/restore scope. Noncontiguous eager gather planning and all numeric/capacity/palette/ownership/fence/GL/certificate/fallback checks remain. No shared GL state cache, new lifetime, polling policy or quality change.",
+  "proof": "Contiguous needed staging is always zero. Chunk metadata only feeds CPU fallback reads. Its row references point at the same private pending rows; no range computation validates additional input. Preserve exact loop order, limit, offsets and numeric validation for fallback. A successful certificate already restores its own changed read binding.",
+  "bounds": "Same16MiB scratch/palette/pin limits and64MiB CPU256MiB GPU admission. Same segment construction on fallback, no retained history; successful128part certified batch constructs zero fallback segments instead of128.",
+  "validation": [
+    "Actual frozen/current GPU lifecycle with counters for certified segment creation and empty fallback scopes",
+    "Original10 production certificate lifecycle cases including budget fallback, silent faults,allocation/null fence/cancel/loss/rebuild, actual full bounds",
+    "Actual Game/Scene whole pixels,pointer,5200ms idle,pending frame,resize/device,zeroowners",
+    "Types/lint/architecture guard",
+    "Full ordinary120input candidate-control-candidate and retained source sustained4200callback window"
+  ],
+  "performance": "Freeze original100ms budget/workload. Retain only if both candidate P95 are at least5ms below adjacent exact-before control; otherwise restore exact original bytes and keep complete experiment evidence. A passing collection is not qualification.",
+  "invariants": [
+    "desynchronized:false",
+    "preserveDrawingBuffer:true",
+    "RAF-only visible publication",
+    "two prechecks0/4ms",
+    "unchanged full CPU fallback and certificate predicates"
+  ],
+  "qualification": "NOT_RUN"
+}

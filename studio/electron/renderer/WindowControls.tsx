@@ -1,9 +1,9 @@
 import { Copy, Maximize2, Minimize, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 
 import type { StudioWindowState } from '../contracts.ts';
 
-export function WindowControls() {
+export const WindowControls = memo(function WindowControls() {
   const [state, setState] = useState<StudioWindowState>({
     maximized: false,
     fullScreen: false,
@@ -45,4 +45,4 @@ export function WindowControls() {
       </button>
     </div>
   );
-}
+});

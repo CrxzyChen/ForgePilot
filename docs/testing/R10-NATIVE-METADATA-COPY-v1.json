@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-metadata-copy/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Copy the exact validated local/effective/version metadata shape into independent plain data without generic structuredClone during ingestion",
+    "Preserve Unicode code-point name length 1..120, semantic parent IDs, booleans, safe nonnegative order/version and negative zero",
+    "Reject missing/extra fields, invalid prototypes and invalid scalar values before publication; preserve inherited-state and cycle checks",
+    "Read each accepted field value once so validation and stored data cannot observe different accessor results",
+    "Source and returned observation mutations cannot change internal metadata; initialization and subsequent update paths use the same validation"
+  ],
+  "commands": ["node scripts/check-r10-native-metadata-copy.ts"],
+  "report": "artifacts/r10-native-metadata-copy-v1/run-*/result.json",
+  "scope": "Bounded fixed-schema data ingestion, not changes to generic component values, SDK or performance budgets"
+}

@@ -1,0 +1,18 @@
+{
+  "acceptanceId": "P61-01",
+  "fixtureRevision": "native-physics-component-pose/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Compiled native-physics/3 derives initial poses from validated authoritative transform components, shared across NativeProgram process/Player entry points; not public project manifest or complete physics acceptance",
+  "contract": "native-physics/3 world/body configuration follows /2 but bodies forbid position and orientation fields. Transform bindings select enabled root core:transform2d or core:transform3d components. Validate original components before conversion. Position axes must be finite within [-10000,10000] before f32 conversion. Degree angles must be finite within [-1000000,1000000], reduce modulo 360 and convert to f32 backend orientation; 3D uses Rz*Ry*Rx. Canonical runtime position and Euler rotation are projected by the same code as ordinary physics writeback; preserve scale and other fields. Normalize only in a cold owned candidate before hierarchy/spatial caches or VM creation, Tick and component versions stay zero. Require source engine ownership, preserve schema and budgets. Source data on disk is unchanged. /1 and /2 exact-pose admission remain unchanged.",
+  "expectations": [
+    "2D and 3D decimal positions, non-axis rotations, wraparound angles and 3D near-gimbal poses open without duplicate authored physical pose",
+    "Tick-zero runtime position is exact f64 widening of the f32 source position; rotation is geometrically equivalent within 0.000002 per rotation-matrix element, scale unchanged",
+    "Reordered bodies have identical revisions and 120-tick receipts; one cold solver capture and one module compilation, no artificial Tick or component version increment",
+    "Old /1 and /2 decimal mismatch still rejects rather than inheriting the new conversion policy",
+    "Duplicate pose fields, unknown version/fields, missing/disabled/wrong-type/non-root targets, missing ownership, oversized/invalid original values and invalid body settings reject before publishing a candidate",
+    "Source pose changes affect revision or reject; same project scene replacement failure preserves previous state; process and embedded Player share the cold conversion",
+    "Component diagnostic checkpoints remain insufficient to restore a physical world; physical disk saves stay explicitly unavailable"
+  ],
+  "commands": ["node scripts/check-r10-physics-source.ts"],
+  "qualification": "NOT_RUN"
+}

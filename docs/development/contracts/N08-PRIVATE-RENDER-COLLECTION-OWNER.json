@@ -1,0 +1,25 @@
+{
+  "identity": "n08-private-render-collection-owner/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/private-numeric-snapshot-progress-1wjrsg_6/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\native-runtime-publication.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\private-collection-before-dpzkbjns\\native-runtime-publication.ts",
+      "sha256": "24f880a2d07e8e8ef3dcf9d0d1ed19af92a3d21c62f5d5d14d651c40a5fbe333"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-render-bridge.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\private-collection-before-dpzkbjns\\native-render-bridge.ts",
+      "sha256": "2b7a0e8499854cccdeaa5e1486f660a90002f426d58bf50d98ec1ba753aa9157"
+    }
+  ],
+  "change": "Private MessagePort delta assembly optionally invokes a synchronous collection-owner callback after original array construction/freezing. When the base array is already receiver-private and construction used the unchanged standard Array map with an ordinary prototype and no own constructor, all result children originate from the deep-owned base or completely admitted changed entries. Register only that new array in the existing private proof without a second Object.values traversal. Generic patch/Worker decode paths remain unchanged; unproven base or nonstandard mapping falls back to original complete deep ownership.",
+  "ownership": "No new cache,index,history,DTO retention,capacity or protocol. Existing weak proof is established earlier for the freshly built array; no public registration API. Collection callback stays module-private and only runs synchronously inside injected trusted patch assembly. Same membership/order/controller/identity validation, shallow construction, deep changed-entry checks and failure atomicity. Root still receives normal deep validation, including activeSceneId.",
+  "checks": [
+    "Frozen/current136actualNativeSessionHost ticks complete publication parity; count Object.values walks and array child slots across patch and ownership phases",
+    "Empty/reorder/removal/unknown/duplicate/cycle/exotic/failure recovery/generic detachment plus unowned and forged map/species base fallbacks",
+    "Original private-patch/lifecycle/transport assertions, types/lint/architecture checks preserving original failures",
+    "Actual Game/Scene pixel/device/retirement and freshordinary120input4200callback windows; retain100msfailure and noflicker policy"
+  ]
+}

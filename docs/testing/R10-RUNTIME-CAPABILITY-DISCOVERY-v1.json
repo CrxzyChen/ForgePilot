@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-runtime-capability-discovery.ts",
+  "expectations": [
+    "Native project selected builtins are distinguished from unsupported engine components and unverified custom data",
+    "Manifest removal or malformed/unknown version does not switch discovery to legacy",
+    "Deselected builtin is not-selected and restoring the manifest refreshes discovery",
+    "Legacy component discovery remains explicitly unverified, not requalified",
+    "Shared command component.types and actual MCP capabilities.list return identical support metadata",
+    "Returned descriptors do not mutate registry definitions",
+    "Every runtimeSupport record validates against the versioned schema"
+  ],
+  "scope": "Backend-aware discovery foundation; not complete capability registration admission, write transaction parity or R10 qualification"
+}

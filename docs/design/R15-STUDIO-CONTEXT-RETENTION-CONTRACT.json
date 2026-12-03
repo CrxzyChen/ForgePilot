@@ -1,0 +1,14 @@
+{
+  "identity": "r15-studio-context-retention/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "statusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "selection": "Internal ordinary controller Studio context policy only. Request preserved drawing buffer for a newly created asynchronous 3D context, retain antialias/opaque/pixel encoding and original shaders. Existing contexts and synchronous diagnostic callers retain their actual installed context attributes; no SDK/content/host admission change.",
+  "evidence": "Current numeric-cache short nOxF83:total submission/poll/completion P9531.2ms, completion19.6ms,132 measured frames; unqualified. Normal XXQcMB proves9 previous browser-composed frames retained by re-presenting owned linear target during zero-timeout pending polls. That repeated presentation adds work rather than accepting a pending frame.",
+  "ownership": "Cache actual immutable getContextAttributes().preserveDrawingBuffer per owned WebGL context. Skip repeated held-surface GPU presentation only when the actual context reports preservation. For an existing non-preserved context keep the verified previous linear-frame presentation. Never assume a requested option was installed, copy screenshots as game truth, change authoritative Tick, publish candidate output early or skip original full GPU validation.",
+  "memory": "Reserve current pixelWidth*pixelHeight*4 retained default-colour bytes in selected combined256MiB resource admission and report the explicit estimate. Window/driver attachments and actual VRAM qualification remain separate; no claim that this estimate measures driver residency. Generation/context/disposal/resize must invalidate ownership and preserve bounded cleanup.",
+  "acceptance": "Actual normal owner/workers/context reports requested attribute, same1280x720 output, all128parts/32followers, three or more injected zero-timeout delays per source and all9 previous browser-composed PNGs identical, no output reads before ready, input timer dispatch during pending and final fences/buffers zero. Original ordinary cull/reference,1/2/4,device/resize,main/shadow/2D overlays and numeric assertions retained. Existing non-preserved-context branch remains explicit and verified. Re-run current uninstrumented totalCPU diagnostic before isolated parent120warm600frame x3/RSS/input/VRAM qualification. No parent thresholds changed.",
+  "qualification": "NOT_IMPLEMENTED_NOT_RUN"
+}

@@ -1,0 +1,15 @@
+{
+  "identity": "r15-controller-studio-skin-submission/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-02",
+  "frozen": true,
+  "statusAtFreeze": "NOT_IMPLEMENTED",
+  "before": "artifacts/engine-functional/R15/controller-studio-frames/run-QTAOjY/result.json",
+  "diagnostic": "artifacts/r15-controller-phases-l6HpvY/diagnostic.json",
+  "selection": "Private normal source7/controller renderer batching. No SDK/content/version expansion. Preserve original standalone/basic skin update methods, shaders, numeric validation and test identities.",
+  "observed": "First two isolated default CPU120warm600-frame runs: P95 64.4 and62.7ms FAIL16.7ms. Main GPU0.113664ms; actual Runtime Tick wall P95 near4.6ms is separate, not process CPU. Third long run overlapped the independent phase diagnostic and is not isolated reference qualification. Diagnostic selected_output_acquire P9551.5ms includes driver/wait/validation, not pure GPU timing.",
+  "change": "Allocate all private candidate outputs, then validate every output/palette/weight before any deformation. One synchronous batch owns a single saved GL state scope; dispatch the unchanged per-part shader work using cold uniform locations. No per-part save/restore inside that owned scope. Restore all touched GL state on success or failure. Keep the full existing GPU readback/normal/tangent/finite/exact-bounds checks and atomic whole-batch publication. This is a bounded submission step; full readback removal is not authorized by this contract.",
+  "ownership": "Context-local batch<=256 unique outputs and existing GPU/CPU/staging limits. Shared GL scope never escapes the synchronous call; mixed/foreign/disposed kernels, malformed palette/weights and wrong/deleted output reject before dispatch. No live buffer may be overwritten by a candidate. On any failure delete candidates and preserve previously published leases.",
+  "validation": "Actual GPU batch vs original individual calls for independent and duplicate actor palettes/morph weights, finite/singular/late invalid input and injected dispatch/read/copy failure. Verify exact GL restoration, no initial deformation when a late request is invalid, and actual state query count reduction. Run original basic pool/batch tests and full controller GPU identities/assertions. Default EngineViewport cadence/device/cull/pixels and source7 120warm600 CPU/GPU x3 must be revalidated;16.7ms/8ms unchanged. A measurement PASS only confirms valid samples, not all budget qualification.",
+  "qualification": "COMPONENT_CONSTRUCTION_NOT_FORMAL_P82_02_OR_PARENT_ACCEPTANCE"
+}

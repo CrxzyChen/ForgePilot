@@ -1,0 +1,16 @@
+{
+  "identity": "r16-gpu-lifecycle-capture/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-wBBkEx/result.json",
+  "profile": "scripts/engine/r16-gpu-lifecycle.wprp",
+  "question": "Do the current lifecycle's owned GPU process allocation counters increase at successive close boundaries, on which adapters, and how do these trends compare with separately observed process RSS/private bytes?",
+  "events": [33, 34, 35, 36, 37, 38, 110, 288, 289, 367, 371],
+  "provider": "802ec45a-1e99-4b83-9920-87c98277ba9d",
+  "keywords": "0x45",
+  "selectionEvidence": "artifacts/engine-functional/r16-gpu-allocation-inventory/run-dd7drddh/native/schemas.json",
+  "procedure": "Use an exact reversible specialization of the current original 30-cycle Workbench probe. Preserve all frames, ticks, audio, DPI, resource and retirement assertions. Arm one fresh named recorder, verify target parent/GPU PID and birth, start before cycle1 and save after cycle30. No complete GPU-info query, heap snapshot, Chromium tracing, forced GC, trim, idle qualification or product change. Existing process observation intervals provide conservative boundary brackets for converted ETW time; do not infer exact simultaneity.",
+  "limits": {"waitForWorkloadSeconds": 600, "captureSeconds": 1200, "commandSeconds": 90, "fileMiB": 2048, "buffersKiB": 128, "buffers": 128},
+  "ownership": "Elevated helper controls only a nonce-named WPR session, writes under its fresh artifact directory, never changes image-wide tracing/registry settings, and never cancels another session. Capture provider is system-wide because payload process identity differs from header PID; analyze only proven owned identities. Retain failures and never reuse a consumed request.",
+  "acceptance": "Preparation validates current source/artifact/tool hashes, reversible probe edits, exact event whitelist, installed WPR profile parsing and recorder failure cleanup. Actual capture must independently verify zero relevant loss, requested event coverage, full duration, clocks and PID/birth. Save success alone is not analysis success. Qualification remains NOT_RUN; traced RSS cannot replace original32MiB close-boundary gate.",
+  "references": ["https://learn.microsoft.com/en-us/windows-hardware/test/wpt/eventfilters", "https://learn.microsoft.com/en-us/windows-hardware/test/wpt/maximumfilesize"]
+}

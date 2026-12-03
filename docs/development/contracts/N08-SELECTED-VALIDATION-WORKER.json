@@ -1,0 +1,85 @@
+{
+  "identity": "n08-selected-validation-worker/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\validation-worker-before-wu61s64r\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "sha256": "1ffe07dfb8b4f48637e580a91a38fe3669085beb053a1eb6c37f69ce11c813f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-model-resource.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\validation-worker-before-wu61s64r\\studio\\electron\\renderer\\selected-skin-model-resource.ts",
+      "sha256": "8bebe5b7ad62117a758eed6701a8945c856c612d74bd6d6b4f8414a87112b1c4"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animated-model-resource.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\validation-worker-before-wu61s64r\\studio\\electron\\renderer\\webgl-animated-model-resource.ts",
+      "sha256": "7d7f14c16d2f68513f0d845e6f90974c42d5a05f87c2bf3b50b3661e67e8ff9b"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-numeric-kernel.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\validation-worker-before-wu61s64r\\studio\\electron\\renderer\\skin-output-numeric-kernel.ts",
+      "sha256": "76c55e2d9c190e029e80213279a1835ab06191da511e5e3eee667c2658943ff7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\validation-worker-before-wu61s64r\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\validation-worker-before-wu61s64r\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "sha256": "6069c0786511489788cc120326c539669b0ae3288ea53ae4b6a2320bd99c0bc7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\validation-worker-before-wu61s64r\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "4213fb4a2c07c9dd6000e2439404905f3eabed99fbd0368a154456fc430e65b7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\validation-worker-before-wu61s64r\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "sha256": "53207f84a1105e6f4cb9e72f170fdad4d4f6e71e007050fde2a15d471edf3e27"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\fixtures\\controller-viewport-capture.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\validation-worker-before-wu61s64r\\scripts\\fixtures\\controller-viewport-capture.ts",
+      "sha256": "c85cbd872b4274b32c4420811bd574778edbb566d56005a41e608a442bd95e8b"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/validation-phases-worker-progress-q3mkwd5m/result.json",
+  "scope": "Ordinary selected asynchronous controller path only; generic synchronous APIs unchanged. Module Worker runs unchanged full numeric kernel, GPU readback stays on renderer. Transfer one scratch buffer and return it, all chunks before publication.",
+  "limits": {
+    "gpuBytes": 268435456,
+    "inputCpuBytes": 67108864,
+    "scratchAndPaletteBytes": 16777216,
+    "outputs": 256,
+    "workersPerContext": 1,
+    "outstandingJobs": 1,
+    "submissionDeadlineMs": 5000,
+    "metadataChargePerSegment": 1024,
+    "metadataBaseCharge": 1024
+  },
+  "invariants": [
+    "desynchronized false, preserved drawing buffer, normal composition, two prechecks unchanged",
+    "No copied scratch payload while transferred; account worker-held capacity and descriptor reserve",
+    "GPU-ready -> CPU-pending -> fully validated; no partial leases; restore GL bindings before yielding",
+    "Identity/device/submission deadline checked during CPU pending; cancellation closes generator and terminates worker; stale replies rejected",
+    "Worker startup/error/messageerror/malformed response/timeout fails candidate without synchronous retry; new context/session lifecycle explicitly retires worker",
+    "Multi-chunk accumulate exact bounds with same original error checks; signed zero preserved",
+    "Worker payload budgets do not establish physical Worker VM heap cap"
+  ],
+  "acceptance": [
+    "Actual module Worker exact byte/bounds/error parity and ownership",
+    "Pool multi-chunk 128/256 outputs, cancel before/after GPU, stale/device/dispose, invalid worker response, CPU timeout and bounds late poison",
+    "Ordinary whole frame PNG/reference, idle/device/unmount and worker retirement",
+    "Ordinary unprofiled input comparison; reject integration if added scheduling worsens latency without useful benefit"
+  ],
+  "baseline": {
+    "inputP95Ms": 106.6641,
+    "budgetMs": 100,
+    "status": "FAIL",
+    "instrumentedValidationP95Ms": 2.1
+  }
+}

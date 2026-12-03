@@ -1,0 +1,36 @@
+import {createRoot} from 'react-dom/client';
+import {flushSync} from 'react-dom';
+import {WorkbenchRuntimeView} from '../../studio/electron/renderer/WorkbenchRuntimeView.tsx';
+import {createWorkbenchRuntimeStore} from '../../studio/electron/renderer/workbench-runtime-store.ts';
+import type {RuntimeSessionSummary} from '../../studio/workspace/workspace-types.ts';
+const check=(ok:unknown,message:string)=>{if(!ok)throw Error(message);};
+const initial:RuntimeSessionSummary={backend:'game-runtime',sessionId:'session:react',generation:1,sequence:0,tick:0,
+  seed:1,stateHash:null,durationMs:null,status:'running'};
+const paint=()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+Object.assign(window,{probe:async()=>{
+  let id=0,renders=0;const pending=new Map<number,()=>void>(),raw:number[]=[];
+  const store=createWorkbenchRuntimeStore(initial,{request:cb=>{pending.set(++id,cb);return id;},cancel:key=>{pending.delete(key);}});
+  const off=store.subscribe(()=>raw.push(store.getSnapshot().tick));
+  const root=createRoot(document.getElementById('root')!);
+  flushSync(()=>root.render(<WorkbenchRuntimeView store={store}>{r=>{renders++;return <output data-tick={r.tick}>{r.sessionId}:{r.tick}:{r.status}</output>;}}</WorkbenchRuntimeView>));
+  const before=renders;
+  for(let tick=1;tick<=64;tick++)flushSync(()=>{store.publish({...initial,tick,sequence:tick});});
+  check(document.querySelector('output')?.dataset.tick==='0','middle frames reached the React presentation consumer');
+  check(raw.length===64&&raw.every((t,i)=>t===i+1),'reliable notifications were merged');
+  check(pending.size===1&&renders===before,'presentation did not remain a single pending frame');
+  const flush=()=>{const work=[...pending.values()];pending.clear();flushSync(()=>{for(const cb of work)cb();});};
+  flush();check(document.querySelector('output')?.dataset.tick==='64','latest complete state not rendered');
+  check(renders===before+1,'burst produced multiple React renders');
+  flushSync(()=>{store.publish({...initial,tick:65,sequence:65});});const stale=[...pending.values()][0]!;
+  flushSync(()=>{store.publish({...initial,sessionId:'session:replacement',generation:2,status:'paused'});});
+  check(document.querySelector('output')?.textContent==='session:replacement:0:paused','lifecycle boundary not immediate');
+  flushSync(stale);check(document.querySelector('output')?.textContent==='session:replacement:0:paused','cancelled callback revived old frame');
+  flushSync(()=>root.unmount());off();check(pending.size===0,'unmount retained a callback');
+  const native=createWorkbenchRuntimeStore(initial),mounted=createRoot(document.getElementById('root')!);
+  flushSync(()=>mounted.render(<WorkbenchRuntimeView store={native}>{r=><output data-tick={r.tick}>{r.tick}</output>}</WorkbenchRuntimeView>));
+  for(let tick=1;tick<=32;tick++)flushSync(()=>{native.publish({...initial,tick,sequence:tick});});
+  check(document.querySelector('output')?.dataset.tick==='0','default browser scheduler bypassed RAF');
+  await paint();check(document.querySelector('output')?.dataset.tick==='32','native RAF did not deliver latest state');
+  flushSync(()=>mounted.unmount());
+  return {cases:['controlled-raf-64-reliable-commits-one-react-presentation','immediate-lifecycle-and-cancelled-callback','unmount-release','default-native-raf-latest-state'],reliable:raw.length,coalesced:63,qualification:'NOT_RUN'};
+}});

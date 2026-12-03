@@ -1,0 +1,11 @@
+{
+  "identity": "r16-gpu-adapter-identities/1",
+  "status": "FROZEN_BEFORE_OFFLINE_DECODE",
+  "inventory": "artifacts/engine-functional/r16-gpu-allocation-inventory/run-dd7drddh/result.json",
+  "allocationAnalysis": "artifacts/engine-functional/r16-gpu-allocation-events/run-39_rdj26/allocation-coverage-analysis.json",
+  "trace": "artifacts/engine-functional/r16-studio-wpr-window/export-retry-r5oqehkr/wpr-control/studio.etl",
+  "host": "artifacts/engine-functional/r16-studio-wpr-window/export-retry-r5oqehkr/result.json",
+  "procedure": "Decode every recorded DxgKrnl task71 DpiReportAdapter event using an artifact-local specialization of the unchanged native reader. Require counts to match the verified all-provider inventory; validate the dynamic ConfigSpace array count and reconstruct exact raw payload bytes. Bind adapter handles to recorded vendor/device/revision/LUID. Names may be joined to the same host's recorded GPU inventory only through matching vendor/device/revision; retain duplicates and ambiguity. Attach those identities to the prior per-adapter usage/commitment chains without adding counter classes.",
+  "bounds": "ExistingETL only,120seconds,exactfive expectedevents. No newrecording/elevation/productchange ororiginalreader change.",
+  "limits": "Historical short trace and sampled host inventory,not current30cycleRSS or continuous adapter/process lifetime. Identity doesnot establish why an adapter wasused,retaining owners,driver leak or CPUworking-set bytes. Every unavailable/ambiguous name stays explicit. Qualification NOT_RUN."
+}

@@ -50,7 +50,12 @@ type AssetJob = {
   providerOperationId: string;
 };
 
-const projectRoot = resolve(process.cwd(), 'examples', 'tank-arena');
+const projectRoot = resolve(
+  process.cwd(),
+  'fixtures',
+  'authoring',
+  'tank-arena',
+);
 const briefPath = join(
   projectRoot,
   'assets',

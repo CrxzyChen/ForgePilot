@@ -1,0 +1,12 @@
+{
+  "identity": "r16-pcm-copy-control/1",
+  "task": "P85-01-C4",
+  "hypothesis": "Output validation calls immutable cache handles' getChannelData, allocating fresh Float32Array channel copies on every scene even though cache admission already validated the exclusively owned PCM. Quantify this exact call path and its RSS effect with actual WebAudio playback.",
+  "arms": ["baseline", "candidate", "candidate", "baseline", "baseline", "candidate"],
+  "cycles": 30,
+  "candidate": "Private composition only: a WeakMap membership witness from the private cache lets output reuse finite-sample verification. Keep encoded byte/hash/metadata and PCM shape checks, generic decoder finite checks and immutable channel copies for other consumers.",
+  "requirements": ["Real32voice WebAudio start/stop per cycle, all devices closed", "120resource loads and cache requests,4native decodes per arm", "Exact decoded PCM hashes across all arms", "Baseline channel-copy bytes exactly46080000 per arm; candidate zero", "All raw process observations and parent/renderer births retained", "No forced GC, trimming, caps, altered sampling or project workload claim"],
+  "signal": {"allThreePairsLower": true, "minimumMedianPeakRendererReductionMiB": 8, "maximumCandidateToBaselinePeakRatio": 0.8},
+  "decision": "No full Workbench retry unless predeclared RSS signal passes. Extra copied allocation alone is not a memory leak or proof of explaining the prior39.8MiB Tab growth.",
+  "qualification": "NOT_RUN"
+}

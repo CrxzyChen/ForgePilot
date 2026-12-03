@@ -1,0 +1,18 @@
+{
+  "acceptanceId": "P61-01",
+  "fixtureRevision": "native-physics-dynamics/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Resident 2D/3D engine dynamic-body gravity scale and linear damping; project compiler and guest SDK admission remain separate work",
+  "contract": "Dynamics command addresses stable body ID, gravity_scale finite within [-1000,1000], linear_damping finite within [0,1000]. Dynamic bodies only. Whole batch preflight precedes mutation. Changed settings wake the body; identical settings do not wake or count a mutation. Default insertion remains gravity scale 1 and damping 0.",
+  "compiledSource": "native-physics/2 reuses the /1 world and body shape and requires dynamics={gravity_scale,linear_damping} for every dynamic body. Fixed/kinematic bodies omit dynamics. /1 rejects dynamics selections and preserves previous defaults. Unknown fields reject. Source body order remains canonical; differing settings affect execution revision and survive internal opaque solver restore, not public component-only saves.",
+  "expectations": [
+    "Zero gravity scale preserves vertical rest, negative scale reverses gravity, doubled scale doubles isolated velocity within 0.0001 at 60 ticks in 2D and 3D",
+    "Linear damping reduces horizontal velocity relative to an undamped isolated body, without rebuilding it",
+    "Settings survive opaque full-solver checkpoint restore and produce exactly equal continuation state and events over 120 ticks",
+    "Invalid finite bounds, NaN/infinity, missing IDs, fixed/kinematic bodies and later failures leave checkpoint fingerprint and mutation counters unchanged",
+    "Insert/configure and remove/reinsert/configure respect ordered batch identity; 257 commands reject before mutation",
+    "Updates use existing O(commands * log bodies) touched-ID preflight, no full-world copy or checkpoint in apply/step"
+  ],
+  "commands": ["cargo test --locked -p ai-game-physics --lib"],
+  "qualification": "NOT_RUN"
+}

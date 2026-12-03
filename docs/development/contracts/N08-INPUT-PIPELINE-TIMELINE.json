@@ -1,0 +1,19 @@
+{
+  "identity": "n08-input-pipeline-timeline/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_OBSERVER_CHANGE",
+  "sources": [
+    {
+      "path": "scripts/engine-product/prepare-studio-engine-profile.mjs",
+      "snapshot": "D:/game-creator/artifacts/engine-product/N08/input-pipeline-observer-before-crysnv5o/scripts/engine-product/prepare-studio-engine-profile.mjs",
+      "sha256": "c44365bbc40b84919b48d324ade035a224ec1616d86071c60a1a9390804a068f"
+    },
+    {
+      "path": "scripts/engine-product/prepare-early-candidate-timeline.mjs",
+      "snapshot": "D:/game-creator/artifacts/engine-product/N08/input-pipeline-observer-before-crysnv5o/scripts/engine-product/prepare-early-candidate-timeline.mjs",
+      "sha256": "d13736f44fa69a772b103b353c507010b8d6001e180c5d61b68b5d6786bf0e1d"
+    }
+  ],
+  "purpose": "Locate remaining110.152ms inputP95 using existingboundedfirst20input ring. Record kind9inputcommitted store admission,kind10frameSourcepublish,kind11actualnewcandidate andkind12candidate continuation request. Same rendererclock, completewholeTick preserved; no newtasks orpolls. Originalfirst20trace boundaries,16384row bound and600warmup/120input/100ms retained.",
+  "qualification": "NOT_RUN"
+}

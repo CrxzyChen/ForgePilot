@@ -1,0 +1,26 @@
+{
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "version": "native-release-control/1",
+  "base": "R10-NATIVE-STUDIO-FULL-QUEUE-RELEASE-v1.json",
+  "contract": [
+    "Only validated, untimed physical keyboard/pointer/gamepad zero transitions for a previously held action are eligible; automation/replay and explicit target ticks retain ordinary rejection semantics",
+    "At most 256 physical actions may be held concurrently. A new held action beyond that limit is rejected before input acceptance. At most one deferred release per action, maximum 256",
+    "An ordinary release rejected by capacity returns NATIVE_INPUT_QUEUE_LIMIT with releaseControl version/status/action/pending details; rejection remains in the input audit and is never represented as acceptance",
+    "The host retains a separate zero intent, deduplicates repeated releases and rejects new ordinary input with NATIVE_INPUT_RELEASE_PENDING until the barrier is materialized",
+    "After all previously accepted inputs drain, materialize deferred releases in stable action-ID order as ordinary audited inputs on the next unsent Tick; keep queue capacity 256",
+    "Pending barriers split multi-Tick requests into ordered single-Tick operations, up to the requested count; no Tick is silently skipped and failure or world replacement stops continuation as before. Normal requests without barriers retain batching",
+    "nativeReleaseControl summary distinguishes pending/deferred/queued/cancelled; queued is a cumulative transfer-to-input count, not proof of application. Input audit proves application",
+    "Stop cancels pending controls; restart resets counters. World replacement cancels the old control barrier and uses existing physical synchronization with the latest zero intent",
+    "Cost: deferred insertion O(1), materialization O(K log K) for K<=256. New physical held-action admission scans tracked physical states; no added per-Tick scan when no release is pending"
+  ],
+  "checks": [
+    "Three repetitions of original full-queue release baseline now stop at [2,2,2]",
+    "Duplicate release increments rejected attempts but not deferred control count; new press cannot overtake",
+    "After release commits, a new press/release works",
+    "Eight-Tick request drains old inputs, applies release and executes the remaining ordered Ticks without continued motion",
+    "Stop with pending release clears it; restart contains neither the old held value nor deferred control"
+  ],
+  "command": "node scripts/check-r10-native-studio-full-queue-release.ts",
+  "qualification": "NOT_RUN: targeted correctness only; additional multi-action, persistence, Electron and performance validation required"
+}

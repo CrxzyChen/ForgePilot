@@ -1,0 +1,57 @@
+{
+  "identity": "r16-p85-ui-resource-cycles/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "formalCase": "P85-01-C4",
+  "trigger": "Authored font-em correction changes glyph bitmap dimensions. Historical lifecycle source predates it and lacks per-application glyph/layout/residency counters. Measure the current changed source; no unchanged-run replacement for PASS.",
+  "authority": [
+    "docs/testing/ROUND-16-CRITERIA.md",
+    "docs/design/R16-GAME-UI-AUDIO-CONTRACT.json",
+    "docs/testing/R16-MEMORY-ACCEPTANCE-AMENDMENT.json"
+  ],
+  "delivery": "artifacts/engine-functional/R16/public-audio2-delivery/run-UmUw7k/result.json",
+  "original": "scripts/engine/check-r16-ui-audio-workbench-lifecycle.ts",
+  "adapter": "scripts/engine/run-r16-memory-lifecycle.py",
+  "observer": "scripts/engine/r16-ui-resource-observer.mjs",
+  "build": "Original build-electron with helper imports resolved absolutely and an isolated plugin. The two existing runtime-control observeWork booleans become true. Append observer wrappers to exactly the surface and resource classes, retaining original method receiver, arguments, returns and promise identity. Product source remains byte-identical.",
+  "methods": {
+    "surface": "studio/electron/renderer/native-ui-surface-v2.ts",
+    "resources": "studio/electron/renderer/native-ui-resources-v2.ts",
+    "configuration": "studio/workspace/runtime-control-service.ts"
+  },
+  "collection": "Wrap outgoing actual native UI publications to record work/update/order counters. Record real surface apply/dispose and resource load/dispose public work getters. Drain to independent per-cycle files after original retirement checks; owner IDs use WeakMap, records contain detached scalars/objects, no retained production owner.",
+  "controls": "Run the generated collector for exactly3 cycles as a diagnostic control, then only if observed resource assertions and counter coverage pass execute the full unmodified9+30 specialization. Control reductions are explicitly separate and never count as formal30-cycle coverage.",
+  "fullWorkload": "One ordinary Workbench parent,9fixedwarm+30measured opens/closes,120distinct composed frames and at least120committed ticks per cycle. All200UIrows,32voices,fourWAVs,three logicalDPI rotation/in-session transitions,all original font/audio/source-token/process/close assertions preserved. Reuse the unchanged owner-approved amplitude-alert evaluator; no calibratedRSS or completeGPU qualification.",
+  "limits": {
+    "eventsPerCycle": 8192,
+    "nativePublicationsPerCycle": 8192,
+    "visibleNodes": 24,
+    "surfaceAndSpareNodes": 48,
+    "glyphEntries": 2048,
+    "glyphBytes": 33554432,
+    "metricPairs": 512,
+    "decodedImageBytes": 268435456,
+    "fontResidentEntries": 1,
+    "closeMs": 2000
+  },
+  "required": [
+    "Unique ordered raw application and publication records; every counter finite/nonnegative; no truncation, callback error, missing record or substituted status.",
+    "StableDPI incremental publications prepare exactly their changed leaves, not all24; unchanged updates build0. Initial/reset/DPI maintenance is separately counted and justified.",
+    "Native layout/state/range/max-visible counters are non-null and match cumulative update/visibility budgets; initial/reset maintenance separate from single-field deltas.",
+    "Every glyph entry/byte/pair and surface/decoded/font residency snapshot respects the declared bounds. Each measured cycle retires every applied surface and loaded resource owner; nodes/spares/glyph entries/leases/bytes/measurement pixels and decoded image bytes are0, font registration/owners are0.",
+    "All original9+30 workload/identity/font/audio/source-token/process/close assertions pass. Preserve RSS amplitude alerts and all historical failed reports; never infer leak cause or numericmemory qualification.",
+    "Build/probe specializations replay exactly, originals/binaries/lock remain unchanged before and after measurement. The isolated measurement configuration is not a shipped runtime toggle."
+  ],
+  "qualification": "NOT_RUN",
+  "scope": "CurrentStudio UI CPU/layout/glyph/bitmap/font resource measurement. LogicalChromiumDPI only; nativePlayer scopes,OSGPU/driverresidency,referenceperformance/coldstart,distinctaudioendpoint and formalR16 completion remain separate. This contract does not redefine the four P85-01 case identities or promote acceptance.",
+  "frozenInputs": {
+    "studio/electron/renderer/native-ui-surface-v2.ts": "81b85e4e34a1217a38c3ccb65130708f4c83d9d1e7154cf521e3450b2bc6bd7d",
+    "studio/electron/renderer/native-ui-resources-v2.ts": "c8e14283d3afc0f6dc1e9262f74e8e805c0ab8ac9cc51ff249beec01a02632eb",
+    "studio/workspace/runtime-control-service.ts": "d6108c796146fa6ab09942d9190f5b6782de36b35fb21bdb5f843a93f6b70530",
+    "scripts/engine/r16-ui-resource-observer.mjs": "335559e6fbb984d6027b48b6dc7b2fcb284bd9f56eb196c53eeafd04f0c383fa",
+    "scripts/engine/check-r16-ui-audio-workbench-lifecycle.ts": "562f7d89ea2fcb9b560e98d14efb47c98b71176a8f01212a41c7b04fac1772ea",
+    "studio/electron/renderer/native-ui-glyph-cache-v2.ts": "cd2d731179805a68d8c2fd7fb1ec5bff3a2d1c51477b2abdd8bd06ec7b05c011",
+    "target/release/ai-game-player.exe": "a1ba344b1492d74c3ccaff8ec1c1914f81f862c557e0224481040be238c8ef9c",
+    "Cargo.lock": "5803a9b3720b43737aa51b1042c69f7fae9744cc244ba177db4d494b5eb753b7",
+    "third-party/ai-game-sans-sc/AIGameSansSC.ttf": "b8d7a285f42eaba2878dc9555a25b8fea229635824a002afd834f5ffc2baecb1"
+  }
+}

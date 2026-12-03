@@ -1,0 +1,10 @@
+{
+  "identity": "r15-studio-input-timeline-diagnostic/1",
+  "parent": "r15-studio-live-cost-diagnostic/1",
+  "task": "P83-02",
+  "frozen": true,
+  "remainingDecisions": [],
+  "baseline": "Current default c2MTsL retains six numeric failures: input P95 147.5–154.3ms and launch-to-actual-composed-pixel 6062–6412ms. GPU output allocation plateaus at256 but these failures remain. Existing RAF at values and subscription sequence cannot establish an actual presented snapshot sequence.",
+  "construction": "Diagnostic-only fixture timestamps use performance.timeOrigin+performance.now in main and renderer. Before runtime.start, take three main-before/renderer-now/main-after exchanges and retain their uncertainty; reject clocks outside the measured bracket with at most2ms quantization tolerance. Record main command began/ack/observed-pixel, normal publication send, renderer admitted-publication arrival, and actual completed ready draw callback. Join committed Tick ack.tick+1 within the unchanged runtime session/generation; actual presented Tick comes only from production canvas.dataset.renderTick, never the current subscription sequence. No product source or scheduling changes, no new host messages, and no fake exclusive CPU attribution.",
+  "acceptance": "Keep original600hot-stage/resource-port assertions, full parent/source720/120 actual composed-pixel input transitions/release0 and default profiling-off behavior. Require all120 transitions have an ordered main-send, renderer-arrival and actual draw at or beyond the committed Tick before observed pixel; retain all raw candidates and cross-clock calibration. Frame completion measures ordinary viewport callback, not compositor or photon. Nested async spans are not additive exclusive CPU; observer/capture cost remains included in the frozen input budget. Diagnostic receipt is not default qualification or P83-02 acceptance."
+}

@@ -1,0 +1,9 @@
+{
+  "version": "r10-animation-nonblocking/1",
+  "scope": "P61-03 partial: finite opaque/masked skinned parts use conservative CPU bounds and ordered GPU submission without bounds readback",
+  "fixtures": ["R10 neutral 1/4/8 material two-actor clips", "R10 machine/layer neutral poses"],
+  "assertions": ["zero animation bounds maps/waits in eligible scenes", "exact RGBA equality to forced GPU-bounds path", "conservative bounds enclose GPU skinned positions", "transparent parts retain exact GPU bounds", "unsafe numeric range falls back to original validation"],
+  "conservativePadding": "128*f32::EPSILON times absolute dot-product bound plus normalized-weight tolerance 1e-5; outward f32 rounding",
+  "exclusions": ["transparent zero-wait rendering", "GPU device errors", "warm frame performance qualification", "native SDK animation admission"],
+  "qualification": "NOT_RUN"
+}

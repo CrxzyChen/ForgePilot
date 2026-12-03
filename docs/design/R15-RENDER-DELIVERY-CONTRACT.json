@@ -1,0 +1,16 @@
+{
+  "identity":"r15-render-delivery/1",
+  "parent":"docs/design/R15-RENDER-ANIMATION-CONTRACT.json",
+  "frozen":true,
+  "remainingDecisions":[],
+  "manifest":{"version":"game-project/9","requiredSelection":{"rendering":{"version":"native-scene-render/1"}},"sceneSpaces":["2d","3d","mixed"]},
+  "compiler":"Emit the selected rendering metadata alongside the compiled native program, not inside Game IR component data or resource sentinels. New registry4 constraints are mandatory for selected point-light fields. Compiler builtin ownership is independent of editor registration; reserved point type cannot be overridden by project descriptors. Existing same-SDK explicit limited content versions remain unchanged.",
+  "world":"World sees only immutable pure field constraints, semantic components and already-supported spatial selection. No renderer/GPU/Player dependency or new guest SDK operation. Target rendering metadata does not enter NativeProgram or live world storage.",
+  "ports":"A new internal extended definition/selected-render factory contract preserves the old DTO/port declarations exactly. Explicit rendering selection requires the selected factory; a missing selected factory rejects as unavailable, never falls back to the older renderer.",
+  "package":{"singleScene":"native-player/11","sceneCatalog":"native-player/12","required":"rendering:{version:native-scene-render/1}, native-registry/4 and independently validated selected component schemas","resources":"Same hash-pinned admitted image/audio/mesh/UI catalogs and complete source/save revision closure.","scenes":"Every scene in a selected rendering catalog must explicitly select the new rendering contract. Reject mixed selected/unselected catalogs before producing a package. No hidden per-scene fallback."},
+  "player":"Owns disposable committed DTO projections and private GPU state. Consume the same runtime admission port, not live world storage. Validate rendering version and mandatory selected point schema before opening execution; older bundle versions cannot carry new selection metadata. Derived render errors propagate structured failure, never current-frame success.",
+  "staging":"Admission is expanded only for implemented selected component adapters. A partial new source/package path is not completion of all rendering1 targets. Unsupported camera/material/light/controller/animation requests keep explicit rejection until their vertical path is implemented. Immutable failure baselines remain historical snapshots, not live rejection expectations.",
+  "acceptance":"Actual fresh source to ordinary SDK/Studio/Player, negative selections/schema tampering, changed-only lighting and static display-list reuse, save/source identity and real device pixels are required. P82 still requires the entire frozen512/32 workload, all camera/material/light/shadow/cull/LOD targets and600 frame budgets.",
+  "qualification":"NOT_RUN",
+  "ownerAccepted":false
+}

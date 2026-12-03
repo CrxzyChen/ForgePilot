@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-native-write-parity.ts --hierarchy",
+  "expectations": [
+    "Explicit native-project/5: human commands and actual MCP transaction produce equivalent parent/child state, visibility, enabled flags and subtree deletion; only generated component IDs normalize",
+    "Authored parent translation (10,20) plus child translation (4,2), rotation 30 degrees and scale 1.5 produces a world affine matrix with translation (14,22) in native rendering",
+    "Hidden parent children retain a drawable with visible=false; disabled and trashed children have no drawables. Both parent and child of a trashed subtree are absent from source.",
+    "A proposal that edits a name then introduces a hierarchy cycle rejects without persisting the earlier edit through both the shared service and actual MCP; rejection is preview atomicity, not an injected commit failure.",
+    "Retain v1 exact reviewed/applied hashes, unapproved writes, stale baseline, retry and undo restoration assertions"
+  ],
+  "scope": "Native /5 authoring and actual MCP transaction coverage; not model-driven AI journey, full capability coverage or performance qualification",
+  "supersedes": "R10-NATIVE-WRITE-PARITY-v2.json",
+  "calibration": "v2 incorrectly required hidden objects to be absent from a render snapshot. Existing Studio and Player protocols retain invisible drawables and skip them in consumers; require visible=false for hidden children, and no drawable for disabled/trashed children. No performance budget or fixture size changed."
+}

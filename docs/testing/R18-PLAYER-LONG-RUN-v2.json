@@ -1,0 +1,97 @@
+{
+  "identity": "r18-player-long-run/2",
+  "status": "FROZEN_BEFORE_PLAYER_ACTORS",
+  "originalCases": [
+    "P91-01-C3",
+    "P91-02-C3",
+    "P92-01-C4"
+  ],
+  "originalContract": {
+    "path": "D:\\game-creator\\docs\\design\\R18-COMBINED-CONTRACT-v1.json",
+    "sha256": "5cf2f0169c7d638567a7271fca6cd7370e6aaf5e31e4720a9b5516354b79238e"
+  },
+  "sourceJourney": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\run-N8MdEF\\observations.json",
+    "sha256": "0757b362848bd18b79af76f84e78c85bf84dc22b3962a0a658bca7cf6398e233"
+  },
+  "studioExecutionStatus": "docs/testing/R18-INDEPENDENT-CONSTRUCTION-STATUS.json",
+  "presets": [
+    "mixed",
+    "3d",
+    "2d"
+  ],
+  "scale": {
+    "id": "neutral-engine-profile-v1",
+    "presets": [
+      "2d",
+      "3d",
+      "mixed"
+    ],
+    "gameplayObjects": 1024,
+    "animatedActors": 32,
+    "materialsPerActor": 4,
+    "warmupFrames": 600,
+    "sampleFrames": 3600,
+    "repetitions": 3,
+    "longRunMinutes": 60,
+    "resolution": [
+      1280,
+      720
+    ],
+    "simulationHz": 60,
+    "seed": 1801
+  },
+  "durationSeconds": 3600,
+  "sampleSeconds": 30,
+  "logLimitBytes": 67108864,
+  "events": [
+    {
+      "atSeconds": 1200,
+      "kind": "default-audio-recover"
+    },
+    {
+      "atSeconds": 2400,
+      "kind": "surface-target-rebuild"
+    }
+  ],
+  "method": [
+    "One continuous owned ordinary packaged Player process per preset for3600seconds; sequential with Studio and other presets. Poll current registered Studio PID+birth before any Player launch.",
+    "Byte-identical completed game package in owned copy, minimal environment and empty working directory; external observer uses existing native-player-control/13 and native-player-live-decode/1 without replacing backend or SDK.",
+    "Actual96DPI monitor,1280x720physical client. At30second intervals preserve complete frame/resource replies, process PID+birth counters and zero pending observer requests. Committed Tick and rendered frame must advance.",
+    "At1200seconds recover the same actual default audio output via the existing semantic port; its generation must advance and become ready. Audio close is terminal and is never repurposed as recoverable; no second physical output is requested.",
+    "At2400seconds resize only the owned window to1281x721, witness real larger frame targets, then restore1280x720 and require original frame-target entries and logical payload. This exercises surface target recreation, not physical GPU loss or a replacement device generation.",
+    "Composed start/end capture refuses occluded ownership probes. Source package must remain unchanged. Finish through request-close, require full worker/audio/renderer/window teardown witness and actual normal process exit; verify observed PID+birth owners retired."
+  ],
+  "preflight": {
+    "presets": [
+      "mixed"
+    ],
+    "durationQualification": false,
+    "method": "Same full-scale portable fixture and two actions at1second intervals before long-time execution. Only after active Studio window has retired."
+  },
+  "limits": [
+    "This functional long run is a separate necessary Player scope, not a substitute for Studio project/resource/WebGL invalidations or original numerical qualification.",
+    "Existing controlled Player device destruction/rebuild evidence remains separate; no native physical GPU loss during60minutes is claimed.",
+    "Existing debug optimized native build is not Release qualification; sampled RSS/private counters do not qualify original peaks, coherent complete process sets, GPU residency or calibrated memory trends.",
+    "Control frame outcome and window captures do not establish physical input latency or complete GPU composition timestamps.",
+    "No shorter duration, smaller fixture, forcedGC, dropped authoritative Tick or hidden rerun is accepted."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "parent": "docs/testing/R18-PLAYER-LONG-RUN-v1.json",
+  "startupObserver": {
+    "windowDiscoveryTimeoutMs": 10000,
+    "frameReadyTimeoutMs": 10000,
+    "framePollMs": 250,
+    "audioInventoryMaximumAttempts": 2
+  },
+  "readinessCorrection": {
+    "failure": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P91-01-player-long-run-action-preflight\\run-xFhnLm\\result.json",
+      "sha256": "67d8242790b9f571a21d3fdf9caf2844b8a07e82d60e1941cea89aac75366870"
+    },
+    "cause": "Control ATTACHED is published before the actual window and automatic default audio startup. It is not a window/render/device-ready signal.",
+    "changes": "Bound window discovery and first real presented-frame readiness; retain each frame attempt. Refresh audio inventory using authoritative replies, retaining an initial stale-revision rejection if observed. Read the ordinary automatically selected endpoint; never select another output.",
+    "preserves": "All full fixture/package bytes,3600seconds after actual render start,30second sampling,scheduled events,real window/capture constraints and final retirement assertions. No startup performance or warmup qualification inferred."
+  }
+}

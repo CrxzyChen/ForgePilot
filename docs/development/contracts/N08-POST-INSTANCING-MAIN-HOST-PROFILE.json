@@ -1,0 +1,56 @@
+{
+  "identity": "n08-post-instancing-main-host-profile/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "baseline": "artifacts/engine-product/N08/instanced-output-progress-2eorn8lg/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "sha256": "53207f84a1105e6f4cb9e72f170fdad4d4f6e71e007050fde2a15d471edf3e27"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "sha256": "1ffe07dfb8b4f48637e580a91a38fe3669085beb053a1eb6c37f69ce11c813f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-model-resource.ts",
+      "sha256": "8bebe5b7ad62117a758eed6701a8945c856c612d74bd6d6b4f8414a87112b1c4"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-model-resource.ts",
+      "sha256": "7e5a7709c41b5a05254b701b47069d1df583e1713aacc54c540f04ad07ca2b4e"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "4213fb4a2c07c9dd6000e2439404905f3eabed99fbd0368a154456fc430e65b7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\model-shadow-pass.ts",
+      "sha256": "690c09d74aed182c5ab9dd46b74eed7e3e2d5cacc55ca26ae8b0b780f658ea5f"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animated-model-resource.ts",
+      "sha256": "7d7f14c16d2f68513f0d845e6f90974c42d5a05f87c2bf3b50b3661e67e8ff9b"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-cpu-phase-observer.ts",
+      "sha256": "039251181dbb059b6e91ec4bb1de420a36be082558a427df06e8274ba2c0dded"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-gpu-pass-observer.ts",
+      "sha256": "1db63629531933518828aa681005d35c9b3570d07c0f07335093dc1068c892f7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    }
+  ],
+  "measurement": "Existing ordinary120-input capture,1198objects/32actors/1280x720,DPI1,600+Tick warmup. Enable existing bounded128-row CPU phase ring and existing main3D GPU observer, retain existing animation queries. Expand input stage trace fromfirst20 toall120. No production changes,additional frame tasks,fence polls or quality/scale changes. CPU phase durations exclude existing async waits; terminal ring is not a whole-input-cohort attribution. Main3D interval excludes shadow/animation/overlay/compositor/physicalscanout. Preserve every pending/unmatched/disjoint query and all lifecycle checks.",
+  "limits": "CPU subcosts overlap phases; do not add quantiles,subtract clocks or describe unknown time as pure GPU queue. Extra queries and timing calls perturb timing; use this diagnostic to choose an ordinary-path implementation,not qualify default input. Keep previous113.1028/97.9366/106.6656ms windows and100msbudget.",
+  "validation": [
+    "unchanged original input/pixel/identity/ledger/geometry/audio/13-process retirement",
+    "all120stage coverage and existingnegativecontrols",
+    "main/animationquery bounded availability,ownership,accounting andretirement; unpairedexplicit",
+    "CPUring<=128,orderedfinite nonnegative phases/subcosts,phase sum equals elapsed;readartifactSHA;idle exclusion unchanged",
+    "allproduction sourceSHAs unchanged aftercapture"
+  ]
+}

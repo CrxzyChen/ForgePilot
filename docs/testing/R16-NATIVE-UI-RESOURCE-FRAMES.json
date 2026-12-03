@@ -1,0 +1,45 @@
+{
+  "identity": "r16-native-ui-resource-frames/3",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "formalCase": "P85-01-C4",
+  "authority": [
+    "docs/testing/ROUND-16-CRITERIA.md",
+    "docs/design/R16-GAME-UI-AUDIO-CONTRACT.json",
+    "docs/architecture/0027-framework-owned-runtime-performance.md"
+  ],
+  "trigger": "Current formal assembly explicitly lacks direct native per-frame glyph/residency observations. Existing trace records only presentation and terminal UI retirement. Do not repeat an unchanged lifecycle just for anotherPASS.",
+  "originalBuild": "artifacts/engine-functional/R16/release-player-build/run-tLtCKl/result.json",
+  "originalLifecycle": "artifacts/engine-functional/R16/player-lifecycle-dpi150/run-FNLf8C/result.json",
+  "originalHelper": "scripts/engine/check-r16-player-lifecycle-dpi150-window.py",
+  "baseHelper": "scripts/engine/check-r16-player-lifecycle-window.py",
+  "build": "Mirror the accepted complete Cargo workspace members and required relative resources into an isolatedroot, preserving workspace membership, package identities, dependency features, rootlock and release profile. Change only the Player explicit binary name/default-run and resolve vendor path references to the original accepted vendored sources. Isolatedmain.rs gains one puretrace projection. Reuse existingtarget dependencycache; currentai-game-player.exe/productsource/rootCargo.lock immutable.",
+  "sourceEdit": "In the isolatedmain.rs only, replace the one existing present-submitted JSON payload. Preserve its existing fields and emit boundary. Append a scalar UI report projection from the existing &self report getter, plus renderer-owned UI texture counts/declaredRGBA payload/work. No pointer/handle/private texture key leaves the owner. Existing trace capacity65536 and explicit truncation remain unchanged.",
+  "observation": "Each actual presented frame carries work/layout/state/range/visibility, glyphWork/glyphResidency, paintNodesBuilt/nodes/items and source/DPI/viewport/closed scalars. No full retained tree serialized into trace. UI2 compiled getter obtains a temporary24-node snapshot but no authoritative write; this diagnostic cost is measured/configured scope, not shipped performance qualification. UI-absent frames carry nullUI and still expose0retired UI texture owners/payload.",
+  "controls": "Exactly3 original cycles on current release and exactly3 on isolatedobserver at actual144DPI, sequential independent owned windows, with AI_GAME_PLAYER_OBSERVE_UI_WORK=1. Preserve original120distinct captures/atleast120committedticks,32voices/fourWAVs,font/source/process/close/RSS assertions and before/after device inventories. Compare original semantic retirement projections and exact decoded staticUI rows/image pixels; dynamicrow000tick text and nondeterministic clocks are explicitly separate. Controls never count as30cycle acceptance. Do not infer general default/on equivalence or resolve historical focus failures.",
+  "fullWorkload": "Only after controls pass: exactly30 same-parent ordinarySDK source opens/closes on the existing actual144DPI monitor,200rows/20visible/24retained,32voices,120distinct composed frames andatleast120committedticks percycle. Keep originalhelper and all assertions; set existing observeWork option and add external assessment only. Same source/scene reopens andclosedidle scene, not30 new processes. No synthetic holds/debug controls/forcedGC/OS configuration or audio device changes.",
+  "limits": {
+    "traceRecords": 65536,
+    "visibleNodes": 24,
+    "glyphEntries": 2048,
+    "glyphPayloadBytes": 33554432,
+    "uiTexturePayloadBytes": 268435456,
+    "closeMs": 2000,
+    "originalNativeRssGrowthMiB": 32
+  },
+  "required": [
+    "Exact patch/build/input replay; root source/currentPlayerbinary/rootlock unchanged; all selected registry dependencies and checksums match root lock. No fallback resolver drift.",
+    "All original lifecycle assertions pass and exactly30 raw cycles/3600distinct completed captures are present, no skips, malformed/truncated events or missing owned-frame counters.",
+    "Every live frame has non-null valid finite/nonnegative work counters, exactly24paintnodes/max24visibility and measuredglyph/texture residency within declared budgets. Unchanged source/viewport frames never rerun full layout orrange selection; text-only publication preparesatmost1leaf/frame, with initial/source/viewport maintenance separately identified.",
+    "Each original UI retirement reports zeroentries/leases/payload/paintnodes/items andempty retained layout. Following actual idle frames show nullUI and0rendererUItextureowners/payload before nextsourceopen. Failed retirement stays failure, never fabrication.",
+    "Retain all historical failures. Independent re-read/coverage and rejection controls precede formal assembly. Actual144DPI native scope plus recorded unchanged96/192DPI scope are explicit; measurementbinary lineage does not relabel a historical whole parent current."
+  ],
+  "qualification": "NOT_RUN",
+  "scope": "Read-only native layout/glyph/declaredRGBA texture payload measurements. Excludes GPUdriver residency/completion, totalmemory calibration, completeperformance, physicalkey-to-photon and resolution ofC2 historical failures. No installation/publication/productbinary replacement.",
+  "originalBinarySha256": "a1ba344b1492d74c3ccaff8ec1c1914f81f862c557e0224481040be238c8ef9c",
+  "rootLockSha256": "5803a9b3720b43737aa51b1042c69f7fae9744cc244ba177db4d494b5eb753b7",
+  "isolatedLockReplay": "Isolated complete-workspaceCargo.lock must remain byte-identical to acceptedrootCargo.lock before andafter lockedmetadata/build. Lockedmetadata may fetch missing exactchecksum packages for inspection; actualbuild stayslockedoffline. No pruning/feature reduction/resolver drift allowed.",
+  "preservedBuildPreflightFailures": [
+    "artifacts/engine-functional/r16-native-ui-resource-frames/build-tp7uwici/result.json",
+    "artifacts/engine-functional/r16-native-ui-resource-frames/build-zlvpr4lw/result.json"
+  ]
+}

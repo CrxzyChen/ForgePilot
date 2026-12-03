@@ -1,0 +1,59 @@
+{
+  "identity": "n08-input-causal-timeline/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "scope": "Diagnostic only:120 original command-to-composed-PNG inputs after600warmup. Current ordinary production, no native/GPU timer or CPU profiler. Existing callbacks and fence polls only; no scheduling, output, validation or budget change.",
+  "events": {
+    "1": "existing fence submission;value1 main draw pending-timeout policy,0 controller output",
+    "2": "existing fence poll result",
+    "3": "validateAndPublish start",
+    "4": "validateAndPublish end",
+    "5": "RAF draw start",
+    "6": "RAF draw end with actual renderTick and pending flag",
+    "7": "preparation task start",
+    "8": "preparation task end status",
+    "9": "existing input-committed runtime store event, tick+applied inputSequence",
+    "10": "viewport frame source tick delivered",
+    "11": "warm candidate start tick",
+    "12": "prepare attempt latest tick",
+    "13": "candidate draw-ready barrier tick",
+    "14": "whole frame publication original candidate tick",
+    "15": "main draw fence still pending;previous/latest ticks"
+  },
+  "bounds": "16384 five-number rows, no overflow accepted; begin immediately before input cohort and end after120. Scalar scheduler counts. Construction role tag uses existing timeoutPolicy. Timing is renderer clock, not GPU duration/OS display; sampled tail analysis cannot promote profiled input to ordinary qualification.",
+  "sources": [
+    {
+      "path": "studio/electron/renderer/webgl3d-renderer.ts",
+      "sha256": "3503fbb638b449b694c9c97a60ae1a4b484fbaa168bf4973bad4abc977e9da4c"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    },
+    {
+      "path": "studio/electron/renderer/selected-skin-output-pool.ts",
+      "sha256": "a127ffb808b290da4b878068e0a82e5472065771ddbbbb0f648956c72a2d41e1"
+    },
+    {
+      "path": "studio/electron/renderer/EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "studio/electron/renderer/workbench-runtime-store.ts",
+      "sha256": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6"
+    },
+    {
+      "path": "studio/electron/renderer/controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    }
+  ],
+  "required": [
+    "All original120pixel/input/ledger/audio/retirement assertions retained",
+    "Complete cohort attribution; preserve pre-existing in-flight candidate and censored events explicitly",
+    "Retain ordinary unprofiled110.3313ms failure baseline",
+    "No performance implementation until evidence identifies next mechanism"
+  ]
+}

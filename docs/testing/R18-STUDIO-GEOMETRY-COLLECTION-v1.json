@@ -1,0 +1,14 @@
+{
+  "identity": "r18-studio-geometry-collection/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases": ["P90-02-C4", "P91-02-C1", "P92-01-C4"],
+  "missingAssertion": "A complete draw ledger currently does not reject an initial wrong viewport or an intermediate resize/DPR/context loss. Pre/post screenshots alone cannot bind all collected draw callbacks to the required geometry.",
+  "implementation": "Optional explicit geometry selection on the existing internal viewport observer. No default-path geometry reads. Validate connected canvas, backing and CSS dimensions, actual DPR, client containment and live WebGL drawing buffer at every selected begin and successful completion. Pin a defensive copy of the requested geometry; any mismatch permanently invalidates and detaches the observer. Expose bounded geometry-check count and pinned target in its detached report. Preserve original draw/tick/commit identity, capacities and failure semantics.",
+  "target": {"width":1280,"height":720,"devicePixelRatio":1},
+  "capture": {"presets":["2d","3d","mixed"],"drawsPerPreset":4200,"warmupDraws":600,"measuredDraws":3600,"maximumSeconds":180},
+  "candidate": "Current Release runtime/Player pair and current ordinary Studio main/preload/runtime worker/renderer; explicit private collector selection only. Use the ordinary expanded-preview button and native window correction already verified. No forcedGC, reduced workload, CSS geometry override, device emulation or altered scheduling.",
+  "verification": "Freeze the old acceptance defect with controlled geometry mutations before repair. Preserve original observer cases. Execute current ordinary three-preset complete draw/commit collections; verify pinned geometry, contiguous commits, native image, source identity, normal exit and child retirement. Retain all failures.",
+  "limits": "One functional collection per preset closes geometry-bound collection only; not the3-repetition performance matrix. Geometry checks are observer work and require cost admission. Draw IDs are not present IDs. Full GPU/physical-input/presentation mapping, reference-machine observer admission and independent memory calibration remain unqualified. Deferred administrator/device work stays deferred.",
+  "qualification":"NOT_RUN",
+  "formalAdmission":false
+}

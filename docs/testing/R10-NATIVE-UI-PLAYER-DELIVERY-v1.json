@@ -1,0 +1,15 @@
+{
+  "version": "r10-native-ui-player-delivery/1",
+  "scope": "Ordinary catalog/4 export and Player state UI",
+  "assertions": [
+    "Cold exporter keeps exact UI bytes and state bindings in native-ui-bundle/2",
+    "Changed UI source is rejected before export; legacy static bundle/1 remains supported",
+    "Single and scene-catalog packages open without the original source directory",
+    "Real Player window reaches Player · 脚本状态 1 through ordinary script writes",
+    "One UI parse and at most five paint rebuilds across 120 presented frames",
+    "Posted button and game input still produce two UI activations and four applied inputs",
+    "GPU capture is retained for visual inspection"
+  ],
+  "qualification": "NOT_RUN",
+  "notCovered": ["physical OS input latency", "fresh-process dynamic UI disk restore", "100 percent DPI", "full performance qualification"]
+}

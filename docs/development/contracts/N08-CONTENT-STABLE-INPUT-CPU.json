@@ -1,0 +1,45 @@
+{
+  "identity": "n08-content-stable-input-cpu/1",
+  "status": "FROZEN_BEFORE_OBSERVATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\content-stable-cpu-before-rhx1hxr0\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-content-source.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\content-stable-cpu-before-rhx1hxr0\\viewport-content-source.ts",
+      "sha256": "cc8490202b260dba9d401ed0f9345e6e73410b15a2f85dbf0d5859ed4b7856fa"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\content-stable-cpu-before-rhx1hxr0\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\content-stable-cpu-before-rhx1hxr0\\webgl3d-renderer.ts",
+      "sha256": "3503fbb638b449b694c9c97a60ae1a4b484fbaa168bf4973bad4abc977e9da4c"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\content-stable-cpu-before-rhx1hxr0\\selected-skin-output-pool.ts",
+      "sha256": "1ffe07dfb8b4f48637e580a91a38fe3669085beb053a1eb6c37f69ce11c813f0"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\profile-current-input-renderer.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\content-stable-cpu-before-rhx1hxr0\\profile-current-input-renderer.mjs",
+      "sha256": "93101004156d664278e30d8be0f4d86bc175c92dd9eca64f926e353ff5654c9d"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\analyze-current-input-renderer-cpu.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\content-stable-cpu-before-rhx1hxr0\\analyze-current-input-renderer-cpu.mjs",
+      "sha256": "e158b8845478b9e43a06c117c38fe52f27c9e9eec5ae2930276fb0cf3934a682"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/numeric-wasm-integration-progress-pko64vgx/result.json",
+  "behavior": "Rebuild restored ordinary JS baseline with accepted content-dependency selection and normal composition. Reuse bounded existing1000us renderer CPU observer across120inputs. No concurrent capture work; unchangedfixture,budgets,prechecks,queries,fences,validation. Map actual bundle sources, distinguish sampled execution from wall waiting. Original input/pixel/ledger/retirement assertions preserved; CPU profiling is diagnostic,not performance qualification.",
+  "next": "Choose an ordinary work reduction only from current dominant CPU ownership and stage evidence; no blind repetition of rejected WASM/Worker/cutover experiments.",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,18 @@
+{
+  "identity": "r18-animation-key-reuse/1",
+  "status": "FROZEN_BEFORE_PRODUCT_IMPLEMENTATION",
+  "originalCases": ["P89-02-C2", "P91-02-C1", "P92-01-C4"],
+  "basis": "artifacts/engine-functional/r18-current-host-path/prepared-hgUArt/renderer-review.json",
+  "prototype": "artifacts/engine-functional/r18-animation-key-reuse/prototype-AdfUET/result.json",
+  "finding": "Ordinary720p resource/camera preparation averages4.493ms. Its selected requests and budget scan repeatedly construct identical full animation keys. Actual six128animated-drawable captures have four distinct keys each. Offline256key+Map reads median0.9011ms before vs0.27775ms bounded prototype; all120 alternating measured pairs faster. This is not a renderer/full-frame qualification result.",
+  "requirements": [
+    "Preserve the full original canonical resource key byte-for-byte for every formatter schema branch; never shorten or replace controller contents with an incomplete identifier.",
+    "Reuse only under the existing privately validated immutable controller catalog owner. Every other effective field is read and serialized each call, preserving mutable nested values, getters, errors and playback-independent key semantics.",
+    "Keys belong to the weak catalog owner. At most64entries and1MiB estimated retained UTF-16 string bytes plus128bytes/entry, including the encoded catalog. Existing16384character catalog admission cap remains; full/oversize caches bypass insertion and return the original correct key.",
+    "Catalog identity/revision changes do not hit old keys. Failed serialization cannot create an entry. No GPU/context, protocol, loader scheduling or resource lifetime ownership changes.",
+    "Freeze an actual original full-key composition work failure before product edits. Run original formatter branch and mutable-catalog assertions, explicit getter/error/capacity checks, exact real viewport pixels/device lifetime, and current ordinary720p applicability. Local and phase timings remain diagnostic.",
+    "Close this implementation after its affected checks; do not rerun unchanged long tests or promote formal tasks without original-case qualification."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

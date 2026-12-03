@@ -1,0 +1,10 @@
+{
+  "identity": "r16-script-transport-control/1",
+  "task": "P85-01-C4",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-wBBkEx/result.json",
+  "hypothesis": "Main V8 allocation pressure may include repeated Electron executeJavaScript roundtrips from the observer. Existing screenshot-only idle control did not include these calls. Change only this transport in a separate complete-workload diagnostic to determine whether this path materially changes main-process residency.",
+  "method": "Exact current build and original30cycle probe; substitute js(code) with CDP Runtime.evaluate in the default main execution context, awaitPromise:true,returnByValue:true,userGesture:false. An envelope records undefined-property paths because CDP JSON omits them; main restores those own properties. This adds bounded4096node/32depth plain-data traversal to the diagnostic transport; it is not a no-overhead substitution. Original code is evaluated by global indirecteval and awaited. Preserve evaluation ordering, original per-cycle assertions,120distinct captures,32voices,DPI transitions,retirement and first-close32MiB budget calculations. Reject opaque objects,nonfinite numbers,negativezero,remote handles and unserializable results. Only dense arrays/plain records used by this probe are covered. Preflight plain-data/undefined/async/error shapes; no broad executeJavaScript API parity claim.",
+  "interpretation": "This is an observer-transport experiment, not a product fix or replacement qualification. CDP changes transport/timing/serialization and can perturb workloads. If no large main-residency change appears, do not adopt it or repeat unchanged experiments. If a large difference appears, require paired repeats and explicit observer-equivalence review before any gate change. Existing original84.30859375MiBFAIL and32MiB budget remain.",
+  "constraints": "No GC, heap sampling, heap snapshots, memory pressure, heap caps, trimming, artificial idle, driver/backend/OS changes, installation or publication. No builds/tests during measured workload.",
+  "qualification": "NOT_RUN"
+}

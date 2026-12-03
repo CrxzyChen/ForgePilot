@@ -1,0 +1,19 @@
+{
+  "identity": "r15-animation-frame-bytes/1",
+  "parent": "r15-render-animation/1",
+  "frozen": true,
+  "baseline": "artifacts/engine-functional/R15/animation-read-before/run-7tNJKA/result.json",
+  "observedBefore": {
+    "actors": 32,
+    "partsPerActor": 4,
+    "extraUnchangedFrameCacheCopyBytes": 67984640,
+    "extraUnchangedFramePhysicalReads": 10,
+    "extraUnchangedFramePhysicalBytes": 1333352
+  },
+  "ownership": "FrameReads owns bounded immutable shared byte allocations for exactly one synchronous preparation. Current 1.8.0 animation consumers may share those bytes; public component/SDK values remain detached. Existing legacy reader callers still receive detached Vec bytes.",
+  "keyAndBounds": "Canonical checks remain in the existing cold reader; frame cache key remains project root plus admitted relative path, max1024 dependencies and64MiB retained bytes. Frame source/model reuse may use Arc identity only after actual verified frame read; no path/mtime-only or caller-supplied hash shortcut.",
+  "hit": "Current selected source and GLB consumers clone Arc ownership rather than byte buffers. One cold immutable conversion per unique retained file is counted as copied bytes. Expected frozen full unchanged extra-frame bound666676 bytes, versus67984640 before.",
+  "integrity": "Keep source and physical mesh hash validation, per-call type/byte limits, bounded fingerprint spill, pressure-mode rereads, and all end-frame filesystem integrity rereads. A changed file still rejects the frame; no stale-content residency policy is introduced in this step.",
+  "invalidation": "Frame completion/drop releases byte ownership. Source/mesh revision, missing files, physical mutation, pressure/entry overflow and new Renderer remain validated through the existing paths.",
+  "acceptance": "Original FrameReads hash/pressure identities and assertions preserved. Add actual Arc identity, copy count, detached Vec, frame lifetime and integrity tests. Fresh full512/32x4 windows compare immutable before pixels and measure unchanged extra-frame copies at most666676 bytes while retaining physical reads10 and bytes1333352. Explicit original pressure fixture runs separately. No claim of zero hot filesystem I/O, default LOD, controller3, Studio full animation or full600-frame performance."
+}

@@ -1,0 +1,16 @@
+{
+  "identity": "n08-pose-dependency-functional/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "candidate": "artifacts/engine-product/N08/pose-dependency-candidate-P8svMU/manifest.json",
+  "failureBaseline": "artifacts/engine-product/N08/studio-engine-profile-prepared-a3Vgyb/capture-4LHeux/result.json",
+  "failure": "Ordinary candidate paused at native Tick3796/draw3060 with host schedule debt122267635ns. Do not adopt or rerun unchanged to seek a favorable sample. Keep original100ms overload protection.",
+  "checks": [
+    "Actual native semantic input changes controller parameter and morph weights through the installed game-project/10 SDK; ordinary EngineViewport consumes resulting snapshots",
+    "Compare every actual deformed output byte to synchronous actual-GPU reference at its explicitly recorded sampledTick; sampled age remains cadence-1 and input response occurs within that bound",
+    "Observe real future candidate submission and consumption, not only final stationary picture",
+    "Exercise real GPU queued cancellation, submitted cancellation, invalid output rejection, context loss, and recovery with all GL allocations retired",
+    "Reference readback and artificial failures are functional-only and excluded from performance measurements"
+  ],
+  "qualification": "NOT_RUN",
+  "ordinaryAdopted": false
+}

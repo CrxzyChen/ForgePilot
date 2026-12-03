@@ -1,0 +1,21 @@
+{
+  "identity": "n08-runtime-owner-restore-ledger/1",
+  "status": "FROZEN_BEFORE_TEST_CORRECTION",
+  "createdAt": "2026-10-20T17:55:38.934027+00:00",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\scripts\\engine-product\\check-runtime-owner-worker.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\runtime-owner-restore-ledger-before-sdted70j\\check-runtime-owner-worker.mjs",
+      "sha256": "5b5889a0f1846f10a04c946d758b95a8398d6c1e87a06d305d2e5a4b4f9e03d2"
+    }
+  ],
+  "evidence": {
+    "D:\\game-creator\\artifacts\\engine-functional\\N08\\runtime-owner-lifecycle\\run-OkKiae\\result.json": "fc4254b600f67281901263afd013e4d60a382c333b917ce38b97cf66629d4f13"
+  },
+  "existingContract": {
+    "D:\\game-creator\\studio\\runtime-host\\native-commit-ledger.ts": "3e9076864dc754b27fbae8bfd5dc8599c4a1b31307044531cc9c3ee1d6ac58b8",
+    "D:\\game-creator\\studio\\runtime-host\\native-project-session.ts": "8f1ebafa20fb511778e84e60460188b231492f806a139ef8de39c2ff28379951"
+  },
+  "scope": "Save restore calls NativeProjectSession.#restoreNow, invalidating the continuous measurement ledger with WORLD_RESTORED. Preserve this INVALID closed report and complete new-session ledger after restart. The new test incorrectly demanded COMPLETE for restored history; no production ledger or old assertion is changed.",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,35 @@
+{
+  "identity": "r17-async-git-read/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "scope": "Ordinary StudioCommandRegistry.executeAsync and Electron workspace.execute for six observational source-control commands: status, history, branch.list, remote.list, stash.list, diff. Preserve synchronous execute compatibility and original mutating Git commands; those paths do not acquire asynchronous qualification.",
+  "evidence": "artifacts/engine-functional/r17-workbench-capacity-cpu-record/record-kd57p70l/record.json",
+  "commands": [
+    "source-control.status",
+    "source-control.history",
+    "source-control.branch.list",
+    "source-control.remote.list",
+    "source-control.stash.list",
+    "source-control.diff"
+  ],
+  "workloadInvariant": "Zero spawnSync/execSync Git calls in these six executeAsync paths and the ordinary desktop five-command refresh fanout. Original command data/messages and normal errors match synchronous controls. File inventory/text/snapshot construction remains separately measured synchronous work; do not claim whole command constant time or complete input-latency qualification.",
+  "ownership": "Registry lifetime owns at most six simultaneous read queries, each at most one child at a time, rejecting excess with SOURCE_CONTROL_BUSY and no queue. Six permits the existing five independent refresh reads plus one explicit diff. A query retains its slot until every actual child closes; abort, owner dispose, timeout and overflow kill and await close before settling. No late result after cancellation or owner replacement.",
+  "limits": {
+    "queries": 6,
+    "queued": 0,
+    "childStdoutBytes": 4194304,
+    "childStderrBytes": 4194304,
+    "ordinaryChildTimeoutMs": 10000,
+    "diffChildTimeoutMs": 5000
+  },
+  "process": "Structured git executable plus argument arrays, no shell and hidden windows. Read-only subprocesses use GIT_OPTIONAL_LOCKS=0 and noninteractive output. Disable external fsmonitor/signature helpers in these observation calls so optional helper lifetime cannot escape cancellation. No network, staging, commits, checkout, stash mutation or credential operations are added.",
+  "diff": "Validate the same contained project path and current text budget. A missing HEAD path or unborn HEAD remains an absent before-side; actual status/process/timeout/output failure must remain an error instead of fabricated clean content. Git observations are descriptive snapshots, never authoring or approval authority; this does not make multiple Git reads an atomic transaction.",
+  "baseline": "Run real neutral current project with an isolated Git repository and known tracked/untracked/staged files. Interpose only observation counters around real node child_process functions, then use ordinary executeAsync through executeWorkspaceCommand. Baseline must retain actual data and detect synchronous Git calls. Product edits begin only after baseline is recorded.",
+  "cases": [
+    "All six ordinary async commands match current synchronous data and messages on the neutral repository, with zero synchronous Git calls. Five-read refresh fanout completes and uses only asynchronous Git processes.",
+    "Real Git nonrepository failure and absent tracked content remain distinct; invalid or escaping paths reject before spawn. Existing original source control assertions remain unchanged.",
+    "Six admitted actual long-running read processes, seventh rejected without queue; request cancellation and owner disposal settle only after close and recover capacity. Controlled trusted process fault fixtures cover timeout, output overflow, spawn/exit errors and continued event-loop service; fixtures are explicitly not Git semantic evidence.",
+    "Actual ordinary Electron source-control refresh and diff execute the new path, preserve expected views and avoid synchronous Git dispatch. Rerun related dependency/type checks and relevant old query/runtime guards."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

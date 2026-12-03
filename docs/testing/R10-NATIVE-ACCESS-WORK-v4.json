@@ -1,0 +1,36 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-access-work/4",
+  "status": "FROZEN_EXPECTATIONS",
+  "fixture": {
+    "objects": 512,
+    "active": 256,
+    "readsPerActivePerTick": 8,
+    "writesPerActivePerTick": 1,
+    "ticks": 32,
+    "repetitions": 3,
+    "batchSizes": [1, 8],
+    "manifest": "native-project/5",
+    "protocol": "native-session/6",
+    "consumers": ["none", "complete", "presentation"]
+  },
+  "expectations": [
+    "All eighteen fresh-process runs have identical complete checkpoints; complete deltas match across observer and batch choices, presentation deltas equal their explicit selected projection",
+    "Active updates=32 and inactive updates=0; all other values unchanged",
+    "Module compilations remain 1; callbacks and module instantiations equal committed ticks",
+    "Every ordinary request sends exactly the UTF-8 bytes of the identity/input advance envelope, never a project/world payload",
+    "Complete-mode replies return exactly 256 changed component values per Tick; presentation mode returns zero for this all-custom fixture; object and matrix changes are zero in every mode",
+    "Complete observer retains 512 components, reuses immutable initial values and copies final 256 values per advance batch; presentation observer retains/copies zero component values; both retain all 512 object metadata/matrix records",
+    "Every component delta is a complete five-column component-records/1 row; parallel types/enabled arrays are absent",
+    "Native bounded observation of active and static custom state equals the complete checkpoint in all three consumer modes"
+  ],
+  "commands": [
+    "node scripts/check-r10-native-access-consumers.ts",
+    "node scripts/check-r10-native-access-consumers.ts --release"
+  ],
+  "report": "artifacts/r10-native-access-work-v4/run-*/result.json",
+  "qualification": "NOT_RUN",
+  "limitations": "Operation correctness/work gate; not timing, memory qualification or proof against every possible host-side JSON conversion.",
+  "previousRevision": "R10-NATIVE-ACCESS-WORK-v3.json",
+  "change": "Add explicit presentation-components/1 consumer matching the default Studio policy while retaining full-observer and observer-off paths. Same object/activity/read/write/Tick scale and three repetitions. Checkpoints stay complete; selected deltas intentionally omit custom values. No timing or memory qualification claim."
+}

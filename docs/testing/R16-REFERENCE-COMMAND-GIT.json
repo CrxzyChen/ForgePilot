@@ -1,0 +1,9 @@
+{
+  "identity": "r16-reference-command-git/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/testing/R16-RUNTIME-COMMAND-GIT.json",
+  "evidence": "run-U8jXR5 request attribution identifies concurrent project.references as the remaining initial Git refresh. Workbench refreshes references when workspace.files changes identity, including after runtime toolbar results. The reference index itself reads current source and does not consume Git annotations.",
+  "change": "Add only project.references with changed=false to the existing command-snapshot reuse policy. Keep actual reference computation, explicit snapshot and authoring Git refreshes unchanged. Other unknown/read-only commands remain on the existing fresh-query path.",
+  "case": "Actual Workbench IPC must return current reference symbols before and after an equal-size owned scene-ID edit, with zero Git execFile calls attributed to project.references. Preserve all unrelated concurrent calls and the original three runtime/refresh assertions. Freeze a3/4 failure baseline before adding this exception.",
+  "limits": "No file-size cache or renderer identity shortcut; equal-size edits must stay visible. This does not establish all-process32MiB compliance or fullR16 acceptance."
+}

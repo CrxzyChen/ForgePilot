@@ -1,0 +1,20 @@
+{
+  "identity": "n08-store-presentation-task/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-store.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\presentation-task-before-1j0ooyll\\workbench-runtime-store.ts",
+      "sha256": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-caIu4v/capture-7pXS5y/input-latency-analysis.json",
+  "behavior": "Coalesce background committed store publications into one cancellable zero-delay task instead of a store-owned RAF; viewport retains the single RAF and bounded preparation allowance. Input/lifecycle boundaries remain immediate after reliable listeners. Preserve epoch cancellation, stale sequence rejection, and exact Tick ownership; no canvas presentation changes.",
+  "checks": [
+    "Actual default task clock coalesces a burst and never requests RAF",
+    "Lifecycle/input boundaries cancel pending task and reject stale callback",
+    "Reliable subscriptions see all commits in order",
+    "Current ordinary120input/600warmup no observer subtraction, whole shell continuity"
+  ],
+  "qualification": "NOT_RUN"
+}

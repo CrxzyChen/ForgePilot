@@ -1,0 +1,19 @@
+{
+  "identity": "engine-native-control-allocation-traffic/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "baseline": "artifacts/engine-product/N08/native-control-evaluation-rkql4jzl/result.json",
+  "capture": "artifacts/engine-product/N08/native-control-memory/run-nbslxevb/result.json",
+  "priorLiveAllocationEvidence": "artifacts/engine-product/N08/native-control-attribution-7b0r4jjl/analysis.json",
+  "priorChildEvidence": "artifacts/engine-product/N08/native-control-child-attribution-kun4bn5z/child-analysis.json",
+  "question": "Identify allocation traffic hidden by the surviving-object sample: existing main/request/auxiliary heaps do not explain the original 2D private-commit growth. Observe cumulative sampled allocation call paths including objects subsequently collected, then difference the original measured group boundaries.",
+  "method": "Reuse the exact actual-native diagnostic collector, original complete 2D/3D/mixed actor, assertions and complete copied application layout. Profile only the main and request isolates of 2D, as before. Change both includeObjectsCollectedByMajorGC and includeObjectsCollectedByMinorGC from false to true. Record exact reversible transformations and all profile files. The failed child-observer extension is not required for this different observation; its final parent boundary remains missing and its admission remains INCOMPLETE.",
+  "limits": { "intervalMs": 200, "maximumRows": 6000, "samplingIntervalBytes": 65536, "maximumProfileBytes": 8388608, "maximumProfiles": 9, "targetObservationMs": 180000 },
+  "interpretation": [
+    "Cumulative sample weights estimate allocation traffic, not live bytes, native backing-store bytes or retained memory. No traffic number is a private-commit budget result.",
+    "Keep all original eight measured boundary profiles per isolate, group lag, errors and natural GC. No forced GC, snapshot, warmup change, memory-limit change or numeric retry.",
+    "Do not infer a leak from a large cumulative allocation count. Use call paths to choose a separately frozen, semantically equivalent correction only if it removes unnecessary allocation.",
+    "Observer allocations, native/unmapped frames and shared process RSS stay explicit. The existing exact Electron inspector path supports these options; no inspector network port or installation is needed."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

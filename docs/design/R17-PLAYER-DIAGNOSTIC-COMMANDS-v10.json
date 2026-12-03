@@ -1,0 +1,48 @@
+{
+  "identity": "r17-player-diagnostic-commands/10",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases": [
+    "P88-02-C1",
+    "P88-02-C3",
+    "P88-02-C4"
+  ],
+  "nativeContract": "docs/design/R17-STATIC-UPLOAD-EVENTS-v1.json",
+  "selection": "Explicit native-player-diagnostic-session/10 selects native-player-control/9 and adds player.diagnostics.static-uploads. Preserve sessions1..9 and their selections; they reject the new read. Session10 inherits session9 sprite uploads, sprite source verification, resource/3, GPU/2, controller, audio and witnessed close. No implicit upgrade of an existing session.",
+  "admission": "Exact nested native-player-static-upload-events/1 keys/literals, safe nonnegative integers, source context, canonical resource paths up to4096 UTF8 bytes and lowercase SHA256 or exact explicit-unavailable reasons. Admit four scoped categories. texture-write requires positive uint32 dimensions, mip0..31 (standalone mip0), linear/srgb and exact RGBA byte product. Vertices buffer-initialize requires positive multiple of the current60-byte triangle-expanded vertex layout; imported material settings requires16 bytes. Resource unavailable count agrees with retained events; complete agrees with dropped count. Failure text at most1024 Unicode scalars, explicit truncation, null on nonfailure. No invented referrer or causal/GPU completion claims.",
+  "bounds": {
+    "events": 256,
+    "dataBytes": 524288,
+    "nativeFrameBytes": 540672,
+    "hostCommandBytes": 1048576,
+    "completeMcpWireBytes": 3153920,
+    "pendingNativeRequests": 1,
+    "resourcePathUtf8Bytes": 4096,
+    "errorScalars": 1024
+  },
+  "sampling": "One explicit read arms one next attempt, not history or continuous tracing. Empty complete results remain valid. No retry/polling in production. Neutral acceptance fixture uses the ordinary installed SDK to alternate one sprite texture reference every5Ticks; two source variants and64 requested samples per journey with25ms spacing. This is event-delivery evidence, not performance measurement. Never reconstruct missed events from counters.",
+  "acceptance": [
+    {
+      "id": "failure-baseline",
+      "requirement": "Before production edits, actual session10 rejection through human service/source MCP for both ordinary project variants; bind current native binary and dependency closure."
+    },
+    {
+      "id": "native-admission",
+      "requirement": "Actual current indexed window observations plus at least40 malformed controls, all categories and failure/unavailable shapes. GPU-only fixture uses synthetic static:fixture session and must remain rejected; context substitutions are clearly controlled DTOs. Exact data/frame/wire limits and one-byte-over, unsupported versions, fragmented pipe, owner/request/status correlation, busy/cancel/timeout/no retry."
+    },
+    {
+      "id": "ordinary-delivery",
+      "requirement": "Human/source MCP and private application MCP for both frozen ordinary projects. Each journey64 reads, actual call present, source/resource hashes verified against raw project inputs, stale/current closed owner, unsupported older session, normal witnessed close and restart, inherited operations and original session9 tests. Count actual failures/skips, retain first failures."
+    },
+    {
+      "id": "discovery-and-source",
+      "requirement": "Real tools/list on source and private app has new version/command and exact args; targeted full types/lint, actual TS/Cargo guard, current source/app/native hashes. No installation or replacing active client."
+    }
+  ],
+  "remaining": [
+    "Static-resource source verification and Workbench display/navigation require separate frozen address/asset-type contract; inherited sprite source target cannot be reused as a fabricated static referrer.",
+    "Mesh-instance, dynamic material/controller and other upload categories.",
+    "Numeric observer overhead, memory/GPU/full R17 and R16/R18 qualification; second physical audio device remains deferred."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

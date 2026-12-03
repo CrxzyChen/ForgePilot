@@ -1,0 +1,28 @@
+{
+  "identity": "r16-bottom-panel-diagnostic-count/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "source": {
+    "studio/electron/renderer/workbench-panel-runtime-source.ts": {
+      "snapshot": "artifacts/engine-functional/r16-bottom-panel-diagnostic-count/original-workbench-panel-runtime-source.ts",
+      "sha256": "fdf5f7024d05ba69a385311309d00499ae35d5b3a724b7aa690d525b1f21db6f"
+    },
+    "studio/electron/renderer/Workbench.tsx": {
+      "snapshot": "artifacts/engine-functional/r16-bottom-panel-diagnostic-count/original-Workbench.tsx",
+      "sha256": "d616090d63af6ebcdd1557172a7e88f884c6c4ef60b0d0b17f96035b95a16651"
+    },
+    "studio/electron/renderer/WorkbenchRuntimeView.tsx": {
+      "snapshot": "artifacts/engine-functional/r16-bottom-panel-diagnostic-count/original-WorkbenchRuntimeView.tsx",
+      "sha256": "c388d9dc01cb4b6408e098e19af2c386050c94769802460ffee45c4cd36ca34d"
+    }
+  },
+  "evidence": "Previous real200%Workbench screenshot showed nonempty runtime diagnostic badge while console/profiler did not display diagnostic contents. Current selector retains every nonempty mutable diagnostics array for all panels.",
+  "scope": "Keep diagnostic count visible in all bottom tabs; only Problems consumes full diagnostic rows. Select debug/profiler/timeline fields exactly as before. Do not change authoritative store,default full runtime consumers,markup,labels,input or diagnostic semantics.",
+  "cases": [
+    "600 changing same-count diagnostics do not rebuild non-Problems views unless other displayed fields change.",
+    "Count increase/decrease/clear,mutable array reuse,latest diagnostic rows when switching to Problems,all Problems row changes retained.",
+    "Existing5selector/3runtime store cases and realReact2466comparison checks unchanged.",
+    "RealReact count badge and Problems fields equal original full observer;realWorkbench200%eighttabselection and20originalinput checks."
+  ],
+  "performance": "Freeze isolated actualReact original-vs-current same-count diagnostic workload before measurement; evidence must show work reduction. No unchanged30cycle RSS repetition justified solely by a scoped projection change; require material cost evidence before another longrun. Latest94EXoC peak102.78125MiB FAIL remains prior-source evidence.",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "scope": "Native owned controller residency CPU upload calls through ordinary Player delivery. Include cold transform, skin input, morph deltas, vertex attributes and private dispatch parameters, and hot palette/weight buffer writes. GPU compute-generated geometry, allocation-only buffers, copies, query readback and borrowed vertex bindings are not CPU uploads. Controller materials stay separately unaccounted in this slice. No host/MCP/GUI capability until separately implemented.",
+  "selection": "Explicit native-player-control/11 inherits1..10 unchanged and adds read-controller-uploads -> CONTROLLER_UPLOADS_OBSERVED/native-player-controller-upload-events/1. Earlier controls reject the operation. Existing one-request slot and2s deadline, one requested render preparation attempt; held/cull/pending attempts can return zero actual calls. No forced controller update, polling, history or observer-only resource reads/hashes.",
+  "identity": "r17-controller-upload-events/1",
+  "provenance": "Bind committed controller identity/session/revision/scene and actual frame tick plus device generation/render attempt. Cold resource events name declared semantic resource IDs, paths and content hashes from verified catalog where available. Hot writes identify semantic controller instance, with palette sharing expressed as declared resource dependencies, never private actor/group/part/row/cache/buffer indices. Context names committed presentation, not causal authoring edits or unique draw referrers. Unknown/missing/oversized metadata remains explicitly unavailable.",
+  "capture": "Record adjacent to actual create_buffer_init/write_buffer only. Exact CPU payload bytes, bounded escaped metadata charge before cloning, at most256 events and524288 returned bytes. Overflow preserves rendering and reports dropped/omitted counts and complete=false. Late failure/defer retains calls already made; cancellation/timeout discards events. GPU outcome and publication are not inferred from CPU calls. Defaults and inherited output/pixels/validation ordering unchanged.",
+  "bounds": {"maxEvents":256,"maxReturnedBytes":524288,"maxReplyBytes":540672,"maxPendingRequests":1,"deadlineMs":2000,"identityStringBytes":4096,"contextChargeBytes":131072,"errorCharacters":1024},
+  "acceptance": [
+    "Actual preimplementation control11 rejection and unchanged control10 live operation, with frozen source/binary/contract.",
+    "Capture exact bytes, semantic-only identities, bounded metadata/event overflow, missing context, timeout/cancellation and outcomes; no unrequested collection.",
+    "Actual GPU residency cold uploads, first/hot/held/selected actor writes, failure before calls, device re-creation, observed/unobserved work and output equality. Preserve original tests and their IDs; run relevant Player suite plus explicit GPU cases; ignored device cases remain unaccepted.",
+    "Ordinary current Game SDK controller project through normal compiler and actual control11 window; fixed512 explicit reads25ms apart, real palette and weight writes, exact metadata/source binding and normal witnessed teardown; retain empty reads and raw logs. This fixed delivery probe is not observer overhead or latency qualification.",
+    "Actual dependency guard and binary/source/tool/fixture evidence, four acceptance dimensions and unresolved host/UI/cost categories kept explicit."
+  ],
+  "dimensions": {"functionalSafety":"NOT_RUN","workloadCapacity":"BOUNDS_FROZEN_NOT_QUALIFIED","performanceQualification":"NOT_RUN","diagnostics":"FAILURE_BASELINE_PENDING"},
+  "formalAdmission": false
+}

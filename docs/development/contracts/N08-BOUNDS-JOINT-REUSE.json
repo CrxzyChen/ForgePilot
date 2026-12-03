@@ -1,0 +1,50 @@
+{
+  "identity": "n08-bounds-joint-reuse/1",
+  "createdAt": "2026-10-20T05:16:44.156976+00:00",
+  "status": "FROZEN_BEFORE_CANDIDATE_TRIAL",
+  "qualification": "NOT_RUN",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\animation\\native-controller-bounds.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\bounds-joint-reuse-before-kpe93w6p\\native-controller-bounds.ts",
+      "sha256": "2366d25c2163470b65102b9e03c43623c12345aeac2831b6252ef981d8c45760"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-frame-bounds-cache.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\bounds-joint-reuse-before-kpe93w6p\\controller-frame-bounds-cache.ts",
+      "sha256": "2b8eb459c786fcf0c44b3c9ced57e8785774dd18d4baab9e504b162fb0ad4336"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine\\check-r15-controller-bounds.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\bounds-joint-reuse-before-kpe93w6p\\check-r15-controller-bounds.ts",
+      "sha256": "504f07327ac54712eea0e84a2469e1776ff90e37ce85cea37371b79beffcf5b7"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine\\check-r15-controller-frame-bounds-reuse.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\bounds-joint-reuse-before-kpe93w6p\\check-r15-controller-frame-bounds-reuse.ts",
+      "sha256": "e5c0abe7049a5adfcba943a3453eb2a2955e17512f83b2268e66f1aa2c4c1de6"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/animation-submit-stages-final-verification.json",
+  "currentBaseline": "artifacts/engine-product/N08/studio-repetitions-final-verification.json",
+  "candidate": "Private per-frame/per-cold-part batch closure reuses last exact validated f32 joint matrix contribution to conservative bounds. Decode and validate all256lanes before reuse. Object.is on16decodedlanes preserves signedzero. All original corner arithmetic and final overflow checks retained; original transformed() remains uncached. Only the existing owned ControllerFrameBoundsCache uses batch closure; no global/cache state across frame replacement. Work report jointCornerTransforms counts actual newly transformed corners (0 on exact hits), not represented corners.",
+  "cost": "At most16joint rows per batch; each holds copied16f64matrix and9f64extrema/magnitude plus metadata, charged8192bytes per cold part inside original128KiB ControllerFrameBoundsCache budget. No extra frame/actor/packet refs. Frame change,clear,context generation/dispose retire original owner and closures. Budget fallback uses original uncached transform. Error clears batch before rethrow. Generic transformed output and original 128-row/128KiB caps remain.",
+  "checks": [
+    "Measure actual duplicate work on10current-palette32actor4part neutral recorded poses plus all-changing inputs. Compare exact bounds inclsignedzero/errors/offsets/unusedslots and detached results; invalid input followed by valid recovery.",
+    "Keep original assertions/source snapshots; new work counter behavior explicit. Original uncached bounds semantics unchanged. Actual frame cache equivalence checks compare bounds and validate lowered actual work, full-hit0; resource budgets/capacity/foreign ownership preserved.",
+    "Local21alternating realElectron rounds of complete palette+128bounds mustreduce median at least10percent; otherwise archive without production change. All-changing overhead reported.",
+    "If local eligible, original picture/picking/device/lifetime and types, then control andtwo candidate diagnostics-off120input windows eachP95<=100ms and<=control+5ms. Only then promote and run ordinary4200callback and productioninput verification. Reject on failure, preserve samples."
+  ],
+  "invariants": [
+    "RAF-only",
+    "preserveDrawingBuffer=true",
+    "desynchronized=false",
+    "mainframefence",
+    "0/4msmax2tasks",
+    "original load and all validation"
+  ],
+  "productionChanged": false,
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\check-bounds-joint-reuse.mjs": "f2f83bde4ee2b06704cc06af49680224012c37018b66406d41475db6fd1ab0a6"
+  }
+}

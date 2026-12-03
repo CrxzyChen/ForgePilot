@@ -1,0 +1,15 @@
+{
+  "identity": "studio-static-panel-layer/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "task": "N08-01",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-IDH3pg/candidate.json",
+  "failedMatrix": "artifacts/engine-product/N08/studio-startup-memory-matrix-do0nmsis/result.json",
+  "rejectedHint": "artifacts/engine-functional/N08/studio-diagnostic-panel-layer/run-5LWqFe/result.json",
+  "selectedCss": ".player-diagnostic-panel{transform:translateZ(0)}",
+  "hypothesis": "Separate the opaque static panel from the repeatedly updated document picture using a fixed identity transform, without will-change. Chromium code distinguishes will-change-transform as an LCD text disallow reason. This motivates an experiment; it does not prove behavior of the installed Chromium build or memory causality.",
+  "reference": "https://chromium.googlesource.com/chromium/src/+/c93bea9af5a/cc/raster/lcd_text_disallowed_reason.cc",
+  "acceptance": "Reuse all eighteen original states and actual DPI/PNG dimension checks with exact pixels and geometry, and document-layer path isolation for disabled controls. Keep layer metadata and all rejected predecessors. No product edit before parity.",
+  "integration": "If neutral parity passes, check original ordinary workload with full-window pixel/geometry parity, measured layer counts/dimensions and repeated paint work. Preserve all original functional, failure, memory and responsiveness obligations. Fixed transform must not change containing-block, scrolling or clipping behavior.",
+  "bounds": "One panel surface owned by mounted DOM, invalidated by content/style/DPI and removed on unmount. Bound and measure physical layer storage before adoption. No animation, reduced cadence/workload, alternate text raster, GC, purge or favorable unchanged numeric retry.",
+  "qualification": "DIAGNOSTIC_ONLY"
+}

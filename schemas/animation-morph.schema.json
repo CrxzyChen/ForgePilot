@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-game.local/schemas/animation-morph.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "animationId",
+    "meshResourceId",
+    "meshPartId",
+    "meshSourceHash",
+    "targets",
+    "tracks"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "id": {
+      "type": "string",
+      "pattern": "^morph-set:[A-Za-z0-9_.:/-]+$",
+      "maxLength": 160
+    },
+    "animationId": { "$ref": "#/$defs/id" },
+    "meshResourceId": { "$ref": "#/$defs/id" },
+    "meshPartId": { "$ref": "#/$defs/id" },
+    "meshSourceHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "defaultWeight", "deltas"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^morph-target:[A-Za-z0-9_.:/-]+$",
+            "maxLength": 160
+          },
+          "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "defaultWeight": { "$ref": "#/$defs/weight" },
+          "deltas": {
+            "type": "array",
+            "maxItems": 250000,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["vertexId", "position"],
+              "properties": {
+                "vertexId": { "$ref": "#/$defs/id" },
+                "position": { "$ref": "#/$defs/vec3" },
+                "normal": { "$ref": "#/$defs/vec3" },
+                "tangent": { "$ref": "#/$defs/vec3" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "clipId", "targetId", "interpolation", "keys"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "clipId": { "$ref": "#/$defs/id" },
+          "targetId": { "$ref": "#/$defs/id" },
+          "interpolation": { "enum": ["STEP", "LINEAR", "CUBICSPLINE"] },
+          "keys": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4096,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "tick", "value"],
+              "properties": {
+                "id": { "$ref": "#/$defs/id" },
+                "tick": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "value": { "$ref": "#/$defs/weight" },
+                "inTangent": { "type": "number" },
+                "outTangent": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*:[A-Za-z0-9_.:/-]+$",
+      "maxLength": 160
+    },
+    "weight": { "type": "number", "minimum": -1000000, "maximum": 1000000 },
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    }
+  }
+}

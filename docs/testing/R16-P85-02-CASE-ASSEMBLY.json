@@ -1,0 +1,84 @@
+{
+  "identity": "r16-p85-audio-case-assembly/1",
+  "status": "FROZEN_BEFORE_FORMAL_EXECUTION",
+  "task": "P85-02",
+  "caseIds": [
+    "P85-02-C1",
+    "P85-02-C2",
+    "P85-02-C3",
+    "P85-02-C4"
+  ],
+  "runner": "python -X utf8 scripts/engine/check-p85-audio.py",
+  "criteria": {
+    "path": "docs/testing/ROUND-16-CRITERIA.md",
+    "sha256": "23fd1f2f6ef4b567baa4f2e8eecddc1f48116c442f87ed91a505c90eca4f0cf2"
+  },
+  "receipts": {
+    "releaseReadmission": "artifacts/engine-functional/r16-p85-audio-currency/release-readmission-hiparwiu/result.json",
+    "studioCapture": "artifacts/engine-functional/R16/studio-audio-precommit-capture/run-pYQMUp/result.json",
+    "studioSignal": "artifacts/engine-functional/r16-studio-audio-signal-analysis/run-hvbub8u5/result.json",
+    "currentNegatives": "artifacts/engine-functional/r16-audio-negative-coverage/evidence-1vwk7tof/result.json",
+    "studioClockFailure": "artifacts/engine-functional/r16-studio-audio-control-clocks/run-bk0audaw/result.json",
+    "output": "artifacts/engine-functional/R16/audio2-output/run-5bnEjL/result.json",
+    "pcmCache": "artifacts/engine-functional/R16/pcm-warm-cache/run-dcd7x7/result.json",
+    "studioResourceAudit": "artifacts/engine-functional/r16-p85-ui-resource-cycles/audit-w9_dderp/result.json",
+    "nativeResourceAudit": "artifacts/engine-functional/r16-native-ui-resource-frames/audit-ja6ukhn0/result.json"
+  },
+  "studioRaw": "artifacts/engine-functional/r16-studio-audio-precommit/run-bXKEUk/result.json",
+  "expectedNativeAdmissionIds": [
+    "exact-original-native-signal-and-control-audit",
+    "current-compiler-full-json-and-wire-bytes-identical",
+    "strict-external-host-only-source-admission-and-actual-guard"
+  ],
+  "expectedStudioSignalIds": [
+    "raw-packet-integrity",
+    "independent-clock-alignment",
+    "prelaunch-half-second-quiet",
+    "initial-reference",
+    "effects-half",
+    "effects-muted",
+    "effects-restored",
+    "distance-half",
+    "distance-zero",
+    "distance-near",
+    "paused",
+    "resumed",
+    "post-seek-gain-only",
+    "master-half-once",
+    "stopped"
+  ],
+  "expectedNegativeIds": [
+    "complete-current-scope-bindings-and-original-ids",
+    "actual-rust-logs-and-unaccepted-ignores",
+    "five-rejection-categories-with-layered-scope",
+    "original-compiler-failure-preserved-and-no-formal-promotion"
+  ],
+  "expectedNegativeCategories": [
+    "missing-or-corrupt-sound",
+    "corrupt-resource-never-reported-playing",
+    "capacity",
+    "cancel-and-retired-generation",
+    "unavailable-device-and-failed-retirement"
+  ],
+  "historicalCompilerCase": "original-voice-envelope-preserved-and-public-audio2-stays-unavailable",
+  "expectedOutputIds": [
+    "master-child-linear-spatial-stereo-and-idle-reuse",
+    "inactive-bus-listener-emitter-voice-and-invalid-atomicity",
+    "pause-resume-seek-generation-close-and-live-pcm-ownership",
+    "retirement-failure-never-overlaps-and-queue-is-bounded",
+    "pending-decode-scene-exit-device-generation-and-dispose-no-resurrection",
+    "hash-metadata-nonfinite-and-shared-content-aliases",
+    "pending-work-uses-latest-committed-gain-phase-and-content-revision",
+    "nonloop-completion-mutable-input-admission-and-loss-during-activation",
+    "real-runtime-frozen-720tick-output-batch-1",
+    "real-runtime-frozen-720tick-output-batch-4",
+    "real-runtime-frozen-720tick-output-batch-8"
+  ],
+  "knownIncomplete": {
+    "P85-02-C3": "ActualdistinctA-to-B-to-Aoutputdevices NOT_RUN; one physical endpoint. FreshStudio original control-clock check fails SOURCE_CALL_TICK atseek; independentpublication tag540 versus expected541 cannot establish direct snapshot-to-source timing. Preserve FAIL and resolve measurement applicability without relabelling raw fields.",
+    "P85-02-C4": "Actual32voice sharedPCM/decode totals and injected component queue bounds exist, but complete ordinary-host audio queue/mix/work and input dispatch while pending I/O are not source-bound in the selected real capture. Complete their functional cost applicability; P86 fullRSS/GPU numeric qualification remains separate."
+  },
+  "boundaries": "OriginalC1 signal capability, C2 declaredfailure policy, C3actualdevice/lifecycle, C4shared/hot/audioIOcost. No criteria/case/workload/budget/SDK/dependency change or automatic acceptance. C2UIrevision does not authorize anyaudiofailure waiver.",
+  "historicalControlChecksRetained": true,
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,21 @@
+[package]
+name = "ai-game-player-mobile-entry"
+description = "Android ABI entry into the single ordinary Player"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "aigame_mobile"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[target.'cfg(target_os = "android")'.dependencies]
+ai-game-player = { path = ".." }
+winit = { version = "0.30.13", features = ["android-native-activity"] }
+
+[lints.rust]
+unsafe_code = "deny"
+

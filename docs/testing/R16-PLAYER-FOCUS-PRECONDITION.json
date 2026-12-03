@@ -1,0 +1,19 @@
+{
+  "identity": "r16-player-posted-focus-precondition/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/testing/R16-MIXED-PLAYER-DPI200-INPUT.json",
+  "scope": "Repair the owned actual192DPI posted-input fixture precondition. Original eight windows,65 phase assertions, expected vectors and shared helper body remain unchanged.",
+  "failure": "artifacts/engine-functional/R16/mixed-player-dpi200-input-journey/run-C8dttT/result.json",
+  "failureDetail": "Seven wheel windows pass; the complete journey fails late-keyup-after-blur-does-not-release-twice, expected [], actual game:key=0. The failed run did not record winit active/focused flags; the missing precondition is supported by source inspection but not proved to be the sole cause of that run.",
+  "beforeSnapshots": "artifacts/engine-functional/r16-current-player-font-window/focus-precondition-ez7yk2yj/before.json",
+  "dependencySource": "artifacts/engine-functional/r16-current-player100/focus-source-1f28iplh/result.json",
+  "sourceFact": "Installed winit0.30.13 has_active_focus is is_active AND is_focused. WM_NCACTIVATE sets is_active; WM_SETFOCUS sets is_focused; WM_KILLFOCUS emits lose_active_focus only when changing the combined state.",
+  "setup": [
+    { "message": 134, "wparam": 1, "lparam": 0 },
+    { "message": 7, "wparam": 0, "lparam": 0 }
+  ],
+  "ownership": "After verifying the child PID, process handle, HWND, actual DPI and visible panel, post the two messages to this owned HWND before the original journey. No global foreground APIs or display-setting changes.",
+  "validation": "Rerun the eight windows because all use the corrected wrapper; preserve all65 original assertions and independent audits. Require the exact setup in each raw report and retain the original failed receipt and exact pre-edit sources. Then run the two original missing/explicit replacement font windows and three title pixel comparisons.",
+  "limits": "Synthetic functional input only. No physical focus, hardware input, performance, memory, actual144DPI or full-round qualification.",
+  "qualification": "NOT_RUN"
+}

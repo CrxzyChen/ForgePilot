@@ -1,0 +1,13 @@
+{
+  "acceptanceId": "P60-02",
+  "revision": "model-image-budget/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "PNG/JPEG RGBA output size must fit the caller's remaining decoded-image budget before pixel decoding and conversion.",
+    "For a two-pixel image, budget 7 rejects MODEL_IMAGE_DECODED_BUDGET_EXCEEDED without invoking pixel decode; budget 8 succeeds with identical pixels to ordinary decode.",
+    "Standalone model inspection keeps its previous 4096 dimension and codec restrictions; GLB aggregate decoded image budget stays 256 MiB and passes remaining capacity to each decode.",
+    "Run model image inspection and static GLB regressions. Decoder scratch allocation remains separately bounded by the codec limits; RGBA budget is not a claim about total process RSS."
+  ],
+  "commands": ["cargo test --locked --offline -p ai-game-player --bin ai-game-player model_image_inspection -- --nocapture", "cargo test --locked --offline -p ai-game-player --bin ai-game-player static_glb -- --nocapture"],
+  "qualification": "NOT_RUN"
+}

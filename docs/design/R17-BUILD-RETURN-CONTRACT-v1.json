@@ -1,0 +1,30 @@
+{
+  "identity": "r17-build-return/1",
+  "round": "r17-studio-ai-delivery/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "authority": "docs/design/R17-AUTHORING-CONTRACT-v1.json costs: build.windows/build.read_report",
+  "maxReturnedJsonBytes": 262144,
+  "measurement": "UTF-8 compact JSON of the complete GameBuildReport including final 64-character zipSha256, inclusive. Pretty on-disk whitespace is not returned data.",
+  "failure": "BUILD_REPORT_BUDGET_EXCEEDED with operation, profile and maximum returned bytes; build failures also identify buildId and derived output directory. Never truncate file hashes or diagnostics, or return ok:true on over-budget output.",
+  "buildAdmission": "After actual files are inventoried but before BUILD-MANIFEST, ZIP and successful local report publication, reserve the exact final SHA256 string width and admit the report. Derived preparation files can remain as unaccepted staging; existing successful local report bytes are not overwritten on this rejection. No claim that previous package output is preserved by the existing output selection.",
+  "readAdmission": "Read the historical JSON and admit its compact returned representation before returning it from direct and execute paths. A missing report keeps BUILD_REPORT_NOT_FOUND. No migration or truncation of historical reports.",
+  "cases": [
+    "read-exact-boundary",
+    "read-boundary-plus-one",
+    "read-escaped-utf8",
+    "read-missing",
+    "build-normal-2d",
+    "build-normal-3d",
+    "build-normal-mixed",
+    "build-development-inventory-over-budget"
+  ],
+  "fixture": "Unchanged current neutral 2d/3d/mixed sources. Over-budget development fixture adds 1600 one-line diagnostic text files with 100-character names under tests; real production preparation, file copies, hashing and archive path. No mocked compiler, report producer or runtime executable.",
+  "sharedAccounting": "Extract the already verified incremental plain JSON accounting into a pure shared helper; preserve descriptor budget/error semantics and rerun its unchanged original boundary cases.",
+  "limitations": [
+    "Does not qualify source parsing, file inventory/copy peak RSS, historical report file read size, or complete MCP envelope bytes.",
+    "Scoped isolated fixture builds only; no installation, release publication, window/device performance or full R17 admission.",
+    "Compiler/build/replay/test exception detail bounds remain separate work."
+  ],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

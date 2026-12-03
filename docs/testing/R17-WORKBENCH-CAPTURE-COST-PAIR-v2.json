@@ -1,0 +1,82 @@
+{
+  "identity": "r17-workbench-capture-cost-pair/2",
+  "status": "FROZEN_BEFORE_POST_FIX_PAIR_PILOT",
+  "originalCases": [
+    "P87-02-C3",
+    "P89-01-C4",
+    "P89-02-C2"
+  ],
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "referenceProfile": "docs/testing/R17-WORKBENCH-AUTHORING-COST-v2.json",
+  "observerContract": "docs/testing/R17-WORKBENCH-AUTHORING-COST-OBSERVER-v3.json",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "operationSource": "scripts/engine/r17-authoring-fixture-v5.ts",
+  "timingHelper": "scripts/engine/r17-authoring-renderer-timing-v2.mjs",
+  "deliveryPreload": "scripts/engine/r17-authoring-delivery-preload.cjs",
+  "mainAdapter": "scripts/engine/r17-authoring-capture-pair-main.mjs",
+  "presets": [
+    "2d",
+    "3d",
+    "mixed"
+  ],
+  "repetitions": [
+    1,
+    2,
+    3
+  ],
+  "modes": [
+    "common",
+    "full"
+  ],
+  "warmCycles": 8,
+  "measuredCycles": 100,
+  "operationsPerCycle": 8,
+  "referenceTargetMs": 1000,
+  "schedule": "Eighteen fresh sequential private application sessions: repetition, preset, then mode. Repetitions1/3 use common,full; repetition2 uses full,common. Every cell uses the same original three-cycle batches and fixed partial final batch. No simultaneous arms, adaptive warmup, manual history/console pruning, favorable retry, cache flushing or forced GC.",
+  "commonObservation": "Both modes retain the unchanged private additional session preload for actual history.undo delivery, its complete renderer receipt journal, renderer clock/geometry/two animation callbacks, incremental action/transaction evidence, ordinary source checks and reference registry. Both load the adapter modules and keep identical actual application, preload, review UI and handlers. This common instrumentation remains potentially perturbing; common is not an unobserved default application and does not measure import overhead.",
+  "captureDifference": "Only full mode wraps the selected production IPC handlers and persists losslessly compressed complete main replies, start/end wall timestamps and byte/hash records. Common mode registers the original handlers unchanged and emits no selected-handler IPC journal or payload blobs. No result replacement, argument rewrite or approval shortcut. Observe original exceptions and failure cleanup in both modes.",
+  "semanticEvidence": "Use ordinary persisted changes, originalFiles/approvedFiles, beforeText/afterText, transaction receipts, source maps and actual audit events in both modes. Independently reconstruct all eight intended scene/nav/prefab edits and each reverse undo chain. These durable contents are not captured IPC replies and must never be relabelled as delivered review bytes. Full mode additionally verifies its complete IPC protocol. Common mode uses the unchanged real dialog and positive confirmation/approval state checks; no full off-arm IPC transcript claim.",
+  "timing": "Same renderer endpoints and normal menu actions in both modes. Approval includes the normal complete-review workflow. Separate actual undo receipt from retained visible contents and two animation callbacks. Ordinary retained proposals/transaction receipts grow through all864forward operations. Evidence writes and source/ledger checks occur outside action timing but can perturb later actions. Full capture overhead remains inside response timing; never subtract it from raw samples.",
+  "grouping": "Each preset/repetition/mode/slot/kind is separate with8warm and100measured samples. Keep the seven reference action kinds and exact path/cycle strata; variants have34/33/33measured points. Compare paired P50/P95 differences and ratios descriptively, retaining every late sample and failure. No new equivalence tolerance, significance, pure CPU/transport cost, universal overhead bound or pooled qualification.",
+  "prerequisite": "The historical full9-cell collection must remain independently verified and preserved, including every96above-reference P95 finding. Permit only the exact list-work source delta bound by productRevision; check all other historical bindings unchanged, plus all rebuilt current application/source/binary/fixture/helper bindings. No historical full-only cell is an arm of this pair. The current6-session pilot proves current functional wiring before the18-session full pair. A duplicate9-cell full-only run is not a prerequisite: the fresh18-session pair itself collects all original per-arm counts, long histories and endpoints. No source change or observer change is permitted after the current pilot begins.",
+  "pilot": {
+    "repetitions": 1,
+    "presets": [
+      "2d",
+      "3d",
+      "mixed"
+    ],
+    "modes": [
+      "common",
+      "full"
+    ],
+    "cycles": [
+      0,
+      1,
+      2
+    ],
+    "forwardPerSession": 24,
+    "undoPerSession": 24,
+    "qualification": "NOT_RUN",
+    "scope": "Prove switch wiring, original handler use, normal review/apply/undo, durable-source oracle and lifecycle before full pairing. This pilot does not itself cover the200-line retained-console boundary. The unchanged delivery/timing helpers retain their separately verified boundary evidence; full pairing must still exercise its own long histories."
+  },
+  "counts": {
+    "sessions": 18,
+    "forwardPerSession": 864,
+    "undoPerSession": 864,
+    "actionsPerSession": 6048,
+    "forwardTotal": 15552,
+    "undoTotal": 15552,
+    "actionsTotal": 108864,
+    "measuredGroups": 1008
+  },
+  "limits": "Use the already frozen observer contract's viewport, action/cell deadlines and evidence caps. Common mode has zero selected-handler IPC calls/bytes/blobs; shared renderer receipts remain independently bounded. Limits are observer safety bounds, not new product capacity approval.",
+  "remaining": "Pair adapter runtime pilot, complete paired collection and independent source/receipt/cost verification are NOT_RUN. This measures incremental full IPC capture cost over common observation only. Comprehensive common-observer calibration, physical input/compositor, GUI build/internal-phase coverage, complete native frame/memory, formal R16 dependency and deferred second physical audio remain separate.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "supersedes": "docs/testing/R17-WORKBENCH-CAPTURE-COST-PAIR-v1.json",
+  "productRevision": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-workbench-authoring-cost\\current-authoring-revision-njp6019e\\revision.json",
+    "sha256": "2497f96fccc1bc74eb6ff7e1fe066b169948a25f3055eaee70f21864d9a23c99"
+  }
+}

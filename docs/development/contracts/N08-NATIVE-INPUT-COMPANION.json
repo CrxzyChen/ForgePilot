@@ -1,0 +1,8 @@
+{
+  "identity": "native-mixed-input-companion/1",
+  "task": "N08-02",
+  "baseline": "docs/development/contracts/N08-SAME-LOAD-COMPARISON.json",
+  "method": "Keep the neutral mixed project and all original systems, 1198 objects and 32 controllers. Add one input action changing only the material color of existing static:mesh-496 through the ordinary SDK. No new geometry or removed workload. Use ordinary Release Player with passive input trace, 1280x720 at DPI96, 720 source ticks warmup and 120 alternating posted KeyD transitions, each observed as the expected desktop pixel color. Preserve original ownership, occlusion, exit and controller retirement assertions.",
+  "budget": "Posted-window-input to observed composed-pixel P95 <=100ms; readback included. Independently retain sample maxima and observer costs. Three repetitions for qualification, one for optimization baseline.",
+  "limits": "Not physical keyboard, scanout or input-to-photon. Native shared-host result is not by itself a measurement of Studio launch/lifecycle overhead. Frame/Tick qualification remains separate."
+}

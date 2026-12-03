@@ -1,0 +1,1643 @@
+{
+  "identity": "r10-architecture/1",
+  "moves": [
+    {
+      "origin": "studio/runtime/game-sdk-contract.ts",
+      "current": "studio/compiler/game-sdk-contract.ts",
+      "batch": "P65-03",
+      "beforeSha256": "275e92d6609b05b5717e37aa5e78d5fac45227a95bdf4b55af7f4bc73f854a34"
+    },
+    {
+      "origin": "studio/runtime/native-module-compiler.ts",
+      "current": "studio/compiler/native-module-compiler.ts",
+      "batch": "P65-03",
+      "beforeSha256": "38c6eca90b19475a34e9ec1d2624707579f08c79569c021bfbaeda4420eecceb"
+    },
+    {
+      "origin": "studio/runtime/native-project-loader.ts",
+      "current": "studio/compiler/native-project-loader.ts",
+      "batch": "P65-03",
+      "beforeSha256": "4d059bcf3e2499f70171bb475a0b515bed53164023391a1fcad8007b0d8457bc"
+    },
+    {
+      "origin": "studio/runtime/native-project-contract.ts",
+      "current": "studio/compiler/native-project-contract.ts",
+      "batch": "P65-03",
+      "beforeSha256": "19bd1f2941163f8f596264411524b380ee929b6912c9cb8c8d38eaf97e23ae79"
+    },
+    {
+      "origin": "studio/runtime/native-definition-cache.ts",
+      "current": "studio/compiler/native-definition-cache.ts",
+      "batch": "P65-03",
+      "beforeSha256": "7742bf20a6f9cdce00e473a3ffcb2176f6a7ffd56ab85f5fac54762e8bdfa543"
+    },
+    {
+      "origin": "studio/runtime/native-audio.ts",
+      "current": "studio/compiler/native-audio.ts",
+      "batch": "P65-03",
+      "beforeSha256": "d8f8754be29408381a17d34b990f41deeec54b9d9adcfd8e5c045e2790ad3b75"
+    },
+    {
+      "origin": "studio/runtime/native-audio-wave.ts",
+      "current": "studio/compiler/native-audio-wave.ts",
+      "batch": "P65-03",
+      "beforeSha256": "2b22f321cdc23a85e8e030245a2a8f5c127a823b37b2300e1cdcb359cec4ff97"
+    },
+    {
+      "origin": "studio/runtime/native-animation.ts",
+      "current": "studio/compiler/native-animation.ts",
+      "batch": "P65-03",
+      "beforeSha256": "a7663e00246eb98135d5480e3362920b75dd60531d6a80d6a5cfb329bd7e2014"
+    },
+    {
+      "origin": "studio/runtime/native-animation-skins.ts",
+      "current": "studio/compiler/native-animation-skins.ts",
+      "batch": "P65-03",
+      "beforeSha256": "000684a297be5b9dda828ad05c45e8f804e920c245aed96911366123d55e89d0"
+    },
+    {
+      "origin": "studio/runtime/native-navigation.ts",
+      "current": "studio/compiler/native-navigation.ts",
+      "batch": "P65-03",
+      "beforeSha256": "c611aae53297e0953a776fa45f336a8f57fb187a39324ff9f0e9422bb3847f6d"
+    },
+    {
+      "origin": "studio/runtime/native-physics-prefabs.ts",
+      "current": "studio/compiler/native-physics-prefabs.ts",
+      "batch": "P65-03",
+      "beforeSha256": "bef48dc7344b6041219b9f2d36d7524721133af91a1d4c266302e0a1d0d3f78a"
+    },
+    {
+      "origin": "studio/runtime/native-scene-physics.ts",
+      "current": "studio/compiler/native-scene-physics.ts",
+      "batch": "P65-03",
+      "beforeSha256": "e90a0418a115df9c6173e9382aeccf60229706b9e3f884b4d6c9febcc9200c51"
+    },
+    {
+      "origin": "studio/runtime/native-scene-catalog.ts",
+      "current": "studio/compiler/native-scene-catalog.ts",
+      "batch": "P65-03",
+      "beforeSha256": "c9390b08d509ea20ad85e3f7fbc0b8f91d9852ecd1f752e345d7fbc31441eaac"
+    },
+    {
+      "origin": "studio/runtime/native-resource-catalog.ts",
+      "current": "studio/compiler/native-resource-catalog.ts",
+      "batch": "P65-03",
+      "beforeSha256": "a6065666f281c82194c373084380add03898b15c445462eac553c38d5a9b9d44"
+    },
+    {
+      "origin": "studio/runtime/native-prefab-loader.ts",
+      "current": "studio/compiler/native-prefab-loader.ts",
+      "batch": "P65-03",
+      "beforeSha256": "7696ee1641559cdc3ee21d3a6d075ae0e88b0dc80b47940dcc4a9fc87c1d7a81"
+    },
+    {
+      "origin": "studio/runtime/native-runtime-selection.ts",
+      "current": "studio/compiler/native-runtime-selection.ts",
+      "batch": "P65-03",
+      "beforeSha256": "c5eb266bcadc7e4d9ae81c3410b39049ce94f05ddb65b25d5b8d28d6f157cf34"
+    },
+    {
+      "origin": "studio/runtime/native-ui-catalog.ts",
+      "current": "studio/compiler/native-ui-catalog.ts",
+      "batch": "P65-03",
+      "beforeSha256": "558b34f6f87530dd07fb97aa23e08569d632d22babb6c3ed05e43e2a4fe7a1f2"
+    },
+    {
+      "origin": "studio/runtime/native-ui-state-source.ts",
+      "current": "studio/compiler/native-ui-state-source.ts",
+      "batch": "P65-03",
+      "beforeSha256": "0d0b602ab71a54273c5114021a066a3f174fa98c636558b3b04054e7b143b5cd"
+    },
+    {
+      "origin": "studio/project/project-types.ts",
+      "current": "studio/contracts/project.ts",
+      "batch": "P65-03",
+      "beforeSha256": "518524a056e086364f0011b1ffa07dedafd1bca5901a9508fa7638d641b8a350"
+    },
+    {
+      "origin": "studio/workspace/workspace-path.ts",
+      "current": "studio/compiler/project-path.ts",
+      "batch": "P65-03",
+      "beforeSha256": "51043a01d421293605d7bd48e91e802a989da5f6ef28571d0c44347b66844ee9"
+    },
+    {
+      "origin": "studio/runtime/adapters/native-prepared-request.ts",
+      "current": "studio/compiler/native-prepared-request.ts",
+      "batch": "P65-03",
+      "beforeSha256": "c27cc559f0140ab143bc1b9aa198d0b1a0abcfa966ebb31a23cb8373adbd02b9"
+    },
+    {
+      "origin": "studio/workspace/native-ui-delivery.ts",
+      "current": "studio/compiler/native-ui-delivery.ts",
+      "batch": "P65-03",
+      "beforeSha256": "d2ad9f015b3ffe321249172e60305f52f4d18d4818bf19caf327de9b6084043d"
+    },
+    {
+      "origin": "studio/workspace/native-animation-delivery.ts",
+      "current": "studio/compiler/native-animation-delivery.ts",
+      "batch": "P65-03",
+      "beforeSha256": "5e57991cebabd86f473c12fbb1a1a0c4ef101b51e324fab110a3cf33f1c1e88b"
+    },
+    {
+      "origin": "studio/animation/animation-types.ts",
+      "current": "studio/contracts/animation-source.ts",
+      "batch": "P65-03",
+      "beforeSha256": "8aecd3454cd8c52df93ad01e0f805a66bac9ed5611e8c74d6e2a39d50b96efb4"
+    },
+    {
+      "origin": "studio/animation/animation-math.ts",
+      "current": "studio/engine-math/animation-math.ts",
+      "batch": "P65-03",
+      "beforeSha256": "b2c4117b9371c3067246fac3200675042004d5d0513fab495dbc9a632fcef9a3"
+    },
+    {
+      "origin": "studio/animation/animation-diagnostic.ts",
+      "current": "studio/resource-validation/animation-diagnostic.ts",
+      "batch": "P65-03",
+      "beforeSha256": "d156aa6ffdea934e45fe6e56cadee5c89239b741618a844ad974d807a9e3e589"
+    },
+    {
+      "origin": "studio/animation/animation-source.ts",
+      "current": "studio/resource-validation/animation-source.ts",
+      "batch": "P65-03",
+      "beforeSha256": "aed046cc4c3c105f7e5f3ba57c76ab2d7ecdc4e9c82cbd19da8fedc2a20c619d"
+    },
+    {
+      "origin": "studio/runtime/native-project-session.ts",
+      "current": "studio/runtime-host/native-project-session.ts",
+      "batch": "P66-01",
+      "beforeSha256": "04b52cd32bf9eddc3e1d3c35f7b54dbb536d5598483494512903c2c396f77d72"
+    },
+    {
+      "origin": "studio/runtime/native-session-host.ts",
+      "current": "studio/runtime-host/native-session-host.ts",
+      "batch": "P66-01",
+      "beforeSha256": "be4199ea49e74c1d51ae9e18f3b4fe7a2ce34be66b2c4c07666c528317174f13"
+    },
+    {
+      "origin": "studio/runtime/native-worker-pool.ts",
+      "current": "studio/runtime-host/native-worker-pool.ts",
+      "batch": "P66-01",
+      "beforeSha256": "24be8761cc60e381db509b87fbc7e4599405afb47adf8ee9902a49d7986700f1"
+    },
+    {
+      "origin": "studio/runtime/native-pipe-chunk.ts",
+      "current": "studio/runtime-host/native-pipe-chunk.ts",
+      "batch": "P66-01",
+      "beforeSha256": "32f35326a182ae1e959d132ea0cf47207e8bdd2575f3558f668bb8e811f68d1b"
+    },
+    {
+      "origin": "studio/runtime/native-host-reply.ts",
+      "current": "studio/runtime-host/native-host-reply.ts",
+      "batch": "P66-01",
+      "beforeSha256": "34a5b9bc8c7a6b9c614e9e6e2fa15e3d500feeadcd0850cbe41231ba75e8e1f0"
+    },
+    {
+      "origin": "studio/runtime/native-physics-projection.ts",
+      "current": "studio/runtime-host/native-physics-projection.ts",
+      "batch": "P66-01",
+      "beforeSha256": "08530f148fb04146db27554b294cb8d17d1614b54577ea4206d302c8f516d2e3"
+    },
+    {
+      "origin": "studio/runtime/native-persistence-checkpoint.ts",
+      "current": "studio/runtime-host/native-persistence-checkpoint.ts",
+      "batch": "P66-01",
+      "beforeSha256": "9e0de9c8f3db78155a625425fbc668963d4ef142a510ff5c668a77b3dc907f60"
+    },
+    {
+      "origin": "studio/runtime/native-persistence-input.ts",
+      "current": "studio/runtime-host/native-persistence-input.ts",
+      "batch": "P66-01",
+      "beforeSha256": "0ef76da3a710d9f50f667d2e14af57bd1a10d3215b2cf37486998664565abe6f"
+    },
+    {
+      "origin": "studio/runtime/native-persistent-save.ts",
+      "current": "studio/runtime-host/native-persistent-save.ts",
+      "batch": "P66-01",
+      "beforeSha256": "21338ee94bf3a0aaab2bd9891fe81d7f5c98cc632d645bdda11f1a9333fa1ed4"
+    },
+    {
+      "origin": "studio/runtime/native-json-number.ts",
+      "current": "studio/runtime-host/native-json-number.ts",
+      "batch": "P66-01",
+      "beforeSha256": "a361efe6dda1cda1a916ef600c9ba14d8f9a1f5e7b0c89b863dbb2dbebe403f4"
+    },
+    {
+      "origin": "studio/runtime/native-physics-save.ts",
+      "current": "studio/runtime-host/native-physics-save.ts",
+      "batch": "P66-01",
+      "beforeSha256": "68811cf76e19e35ace685a6a765ca0959d62fcc0f848df5235edfa2498499d4a"
+    },
+    {
+      "origin": "studio/runtime/player-save-requests.ts",
+      "current": "studio/runtime-host/player-save-requests.ts",
+      "batch": "P66-01",
+      "beforeSha256": "824f796ee7ee289654846610531207ffa5a2919f48a91ca8fbfd5fe230223660"
+    },
+    {
+      "origin": "studio/runtime/player-save-store.ts",
+      "current": "studio/runtime-host/player-save-store.ts",
+      "batch": "P66-01",
+      "beforeSha256": "4c8a5f348111696eee4146f66145ac0dd4d8626c2442149701e1ba563591060b"
+    },
+    {
+      "origin": "studio/runtime/native-ui-host.ts",
+      "current": "studio/runtime-host/native-ui-host.ts",
+      "batch": "P66-01",
+      "beforeSha256": "9479bd470f79d117659e12fb7ab5c6e48327c3195044fc693e7de9b352fddea9"
+    },
+    {
+      "origin": "studio/runtime/native-ui-session-owner.ts",
+      "current": "studio/runtime-host/native-ui-session-owner.ts",
+      "batch": "P66-01",
+      "beforeSha256": "7d248e163338f9410e4cbb21b71f81b9a0560fcbb54a85714f92dcdf912c53c9"
+    },
+    {
+      "origin": "studio/runtime/native-tick-timing.ts",
+      "current": "studio/runtime-host/native-tick-timing.ts",
+      "batch": "P66-01",
+      "beforeSha256": "02ed2e7aa7ffced72fc33739723d3b16e4d7b0e1749768b5160bfd076563beb7"
+    },
+    {
+      "origin": "studio/runtime/native-sdk-access-work.ts",
+      "current": "studio/runtime-host/native-sdk-access-work.ts",
+      "batch": "P66-01",
+      "beforeSha256": "a82de31aafbca9e4896f9cae4796d1af4e03752e34174dffde86a84237a54ad2"
+    },
+    {
+      "origin": "studio/runtime/native-sdk-spatial-work.ts",
+      "current": "studio/runtime-host/native-sdk-spatial-work.ts",
+      "batch": "P66-01",
+      "beforeSha256": "610e2f9c9b3efa3676db6814f87113006c8c42b052a4b46a6be388a3c49e2312"
+    },
+    {
+      "origin": "studio/runtime/native-physical-actions.ts",
+      "current": "studio/runtime-host/native-physical-actions.ts",
+      "batch": "P66-01",
+      "beforeSha256": "7f27268862d03880991e0fd11ee0d21086d45d4f0e2396e8fa05a44fe30759c6"
+    },
+    {
+      "origin": "studio/runtime/native-studio-input-audit.ts",
+      "current": "studio/runtime-host/native-studio-input-audit.ts",
+      "batch": "P66-01",
+      "beforeSha256": "a40bdc081405fef65f91faa3175b56c2b63984378d0861f5a944356c78826560"
+    },
+    {
+      "origin": "studio/runtime/native-studio-input-policy.ts",
+      "current": "studio/runtime-host/native-studio-input-policy.ts",
+      "batch": "P66-01",
+      "beforeSha256": "ee0deaf3bd21f05e90af4892ca40bbdef2c456e254717b5e1fc21a4c1e071c38"
+    },
+    {
+      "origin": "studio/runtime/adapters/native-runtime-client.ts",
+      "current": "studio/runtime-host/adapters/native-runtime-client.ts",
+      "batch": "P66-01",
+      "beforeSha256": "635c723d6ecc7b8649c14fb83a46a329433b7feadde2aa624b8cf4d14abeb63d"
+    },
+    {
+      "origin": "studio/runtime/adapters/native-ui-client.ts",
+      "current": "studio/runtime-host/adapters/native-ui-client.ts",
+      "batch": "P66-01",
+      "beforeSha256": "60ab99a3f0f5e97d182d4508adac2854ff92c99a6cf86642d054be1ec9b7f8cd"
+    },
+    {
+      "origin": "studio/runtime/adapters/native-reply-scan.ts",
+      "current": "studio/runtime-host/adapters/native-reply-scan.ts",
+      "batch": "P66-01",
+      "beforeSha256": "ef92cf7e290a1e0266c4bb622bc2b39772365f956b09160be2f564f24cdf14b4"
+    },
+    {
+      "origin": "studio/runtime/native-component-value.ts",
+      "current": "studio/resource-validation/native-component-value.ts",
+      "batch": "P66-01",
+      "beforeSha256": "693652cf660a9a7dac9d937a34ebfaf55da58456cfdf1667793229e51beba141"
+    },
+    {
+      "origin": "studio/runtime/native-immutable-data.ts",
+      "current": "studio/resource-validation/native-immutable-data.ts",
+      "batch": "P66-01",
+      "beforeSha256": "70fd6000c2fafe8745a43859273954401e22781f8d1eb88d2107caf87c41a30a"
+    },
+    {
+      "origin": "studio/runtime/native-component-observation.ts",
+      "current": "studio/resource-validation/native-component-observation.ts",
+      "batch": "P66-01",
+      "beforeSha256": "0239934a73d011f4bf9736c5a52166db2aee999d2c85bd71d261aa07acaef455"
+    },
+    {
+      "origin": "studio/runtime/native-object-observation.ts",
+      "current": "studio/resource-validation/native-object-observation.ts",
+      "batch": "P66-01",
+      "beforeSha256": "147e7bdb8e54f083916808cb2fd85a1532d0a1ca7c965d8c55e0377c54a3ccd8"
+    },
+    {
+      "origin": "studio/runtime/native-ui-protocol.ts",
+      "current": "studio/contracts/native-ui-protocol.ts",
+      "batch": "P66-01",
+      "beforeSha256": "150dd69ac6b5639609758112789a7b5a11ed1ed82d6b3e49630418cb2e2edde6"
+    },
+    {
+      "origin": "studio/runtime/native-ui-source.ts",
+      "current": "studio/compiler/native-ui-source.ts",
+      "batch": "P66-01",
+      "beforeSha256": "78851779c64cb5db64cfb267d687fa8d012e5482241d134bcc169c516fcbb2c9"
+    },
+    {
+      "origin": "studio/runtime/native-session-worker.ts",
+      "current": "studio/workspace/runtime-session-worker.ts",
+      "batch": "P66-01",
+      "beforeSha256": "473d511198ac2ea8580a185b655b38a864232ff8ca32a6cefec0bb8178d4446c"
+    },
+    {
+      "origin": "studio/runtime/native-studio-runtime.ts",
+      "current": "studio/workspace/runtime-control-service.ts",
+      "batch": "P66-01",
+      "beforeSha256": "421b474b1b5348edf388e294183a75221bc175e2f05cfef41ae524f634e9c191"
+    },
+    {
+      "origin": "studio/runtime/native-scene-session.ts",
+      "current": "studio/workspace/scene-session-service.ts",
+      "batch": "P66-01",
+      "beforeSha256": "954b187918e3a5e630be27151f0a919754c61eea0e76dae081a617bb813e5624"
+    },
+    {
+      "origin": "studio/runtime/native-project-test.ts",
+      "current": "studio/workspace/runtime-project-test-service.ts",
+      "batch": "P66-01",
+      "beforeSha256": "06c0256aaac0a9dc18e9ce680555fe1584cd39c02eefa6bdd5d0dec2c181ec9f"
+    },
+    {
+      "origin": "studio/runtime/native-world-projection.ts",
+      "current": "studio/presentation/native-world-projection.ts",
+      "batch": "P66-02",
+      "beforeSha256": "7d2ed54fd42e02f550a2364fb3d8ffebd38fdad4f5f3e7ddf12ecf483f5d0262"
+    },
+    {
+      "origin": "studio/runtime/native-transform3d-projection.ts",
+      "current": "studio/presentation/native-transform3d-projection.ts",
+      "batch": "P66-02",
+      "beforeSha256": "487ce1ebcbc2cbd1c723bebb5a0b07bb0d285f8e0e5ef7a20f070e04304ff918"
+    },
+    {
+      "origin": "studio/runtime/native-object-projection.ts",
+      "current": "studio/presentation/native-object-projection.ts",
+      "batch": "P66-02",
+      "beforeSha256": "6b638aa004ec34e0f5054ae8536ab4a12d55db81ac5a9c93d745085c2f639063"
+    },
+    {
+      "origin": "studio/runtime/native-render-projection.ts",
+      "current": "studio/presentation/native-render-projection.ts",
+      "batch": "P66-02",
+      "beforeSha256": "d4828cf03f3c281b31d889d3923f3f37273a8a0dbaf34d786803ff6b3300a7df"
+    },
+    {
+      "origin": "studio/runtime/native-render3d.ts",
+      "current": "studio/presentation/native-render3d.ts",
+      "batch": "P66-02",
+      "beforeSha256": "f0a00fbde3d8eff61805a0627d415171b5f76ec92ae9bdf7048fda36ca95d237"
+    },
+    {
+      "origin": "studio/runtime/native-render-bridge.ts",
+      "current": "studio/presentation/native-render-bridge.ts",
+      "batch": "P66-02",
+      "beforeSha256": "b10233310b3cb16ce392dac8231ae7327459c27d9d1fc9c1f6ef34775aa152e5"
+    },
+    {
+      "origin": "studio/runtime/native-audio-projection.ts",
+      "current": "studio/presentation/native-audio-projection.ts",
+      "batch": "P66-02",
+      "beforeSha256": "7dd1e2eb8ce7f3ca53e95c44e96b4015a309c457cc46fba3913ada34efc0790d"
+    },
+    {
+      "origin": "studio/runtime/native-audio-bridge.ts",
+      "current": "studio/presentation/native-audio-bridge.ts",
+      "batch": "P66-02",
+      "beforeSha256": "ea3283d4f2dc631bd37ba2fb75e26e3af534a9ec770d6a9f110f02f6cef4dae7"
+    },
+    {
+      "origin": "studio/runtime/native-ui-state-projection.ts",
+      "current": "studio/presentation/native-ui-state-projection.ts",
+      "batch": "P66-02",
+      "beforeSha256": "19d7afeac1d1a277c052b1cf7ac244e8c4d3cdb074bcc56b36d1e1e238216a91"
+    },
+    {
+      "origin": "studio/runtime/native-ui-state-bridge.ts",
+      "current": "studio/presentation/native-ui-state-bridge.ts",
+      "batch": "P66-02",
+      "beforeSha256": "d4e254f736b2b28e47a3de6db1b99d67f977af2fcab132967a28c8a538e0f91b"
+    },
+    {
+      "origin": "studio/runtime/native-camera2d.ts",
+      "current": "studio/presentation/native-camera2d.ts",
+      "batch": "P66-02",
+      "beforeSha256": "6ae00f491548dc7672dd9b1f7af8b7b83a6fbf0e0bc6f4e64147dbd2c4acc0f6"
+    },
+    {
+      "origin": "studio/runtime/native-animation-projection.ts",
+      "current": "studio/presentation/native-animation-projection.ts",
+      "batch": "P66-02",
+      "beforeSha256": "f1d590e6b813c8b384df42963803d41a8b89dda7a1bb54bf0ad8685fa0a7c374"
+    },
+    {
+      "origin": "studio/runtime/runtime-projection.ts",
+      "current": "studio/presentation/runtime-projection.ts",
+      "batch": "P66-02",
+      "beforeSha256": "ebc5d4e12d481021763975c2434e428e1842b16ea19cde67cf000c17e44da4e7"
+    },
+    {
+      "origin": "studio/runtime/affine-camera3d.ts",
+      "current": "studio/presentation/affine-camera3d.ts",
+      "batch": "P66-02",
+      "beforeSha256": "fa8bcc0501e8d59e766584cd5d28c90b2d7b8376d0f72d2d9e1ad912cd00b6dd"
+    },
+    {
+      "origin": "studio/runtime/affine2d-geometry.ts",
+      "current": "studio/presentation/affine2d-geometry.ts",
+      "batch": "P66-02",
+      "beforeSha256": "69ace931d0d98bfbfea53b4c0212eb5bc4444763744fbe552bafff3aba83883d"
+    },
+    {
+      "origin": "studio/animation/animation-scene-binding-parser.js",
+      "current": "studio/resource-validation/animation-scene-binding-parser.js",
+      "batch": "P66-02",
+      "beforeSha256": "87060db5fb7a81bebd4c0709025a8dbfb8659eec76086f49714e860a8fe5d6a5"
+    },
+    {
+      "origin": "studio/animation/animation-node-machine-binding-parser.js",
+      "current": "studio/resource-validation/animation-node-machine-binding-parser.js",
+      "batch": "P66-02",
+      "beforeSha256": "768cb10b52e89888cd46eefad5d3ff9124380ddb8f187c36f458691318e1058e"
+    },
+    {
+      "origin": "studio/animation/animation-node-binding-parser.js",
+      "current": "studio/resource-validation/animation-node-binding-parser.js",
+      "batch": "P66-02",
+      "beforeSha256": "7b6dbbabac6dd8b16dc9fa07c08b3825e68fc1157f8ef717b9ef53f7466bc62a"
+    },
+    {
+      "origin": "studio/animation/animation-node-layer-binding-parser.js",
+      "current": "studio/resource-validation/animation-node-layer-binding-parser.js",
+      "batch": "P66-02",
+      "beforeSha256": "01a8c87dd9e5aa4b4a27288f881a29c8e3c5b36de60201b5c44dbebe99a4e763"
+    },
+    {
+      "origin": "studio/animation/animation-layer-binding-parser.js",
+      "current": "studio/resource-validation/animation-layer-binding-parser.js",
+      "batch": "P66-02",
+      "beforeSha256": "10d160de2479f39b72cff2e1597812605b8bbfc33abb61fdc2fa59b2d91e6914"
+    },
+    {
+      "origin": "studio/animation/animation-bone-lod-binding.ts",
+      "current": "studio/resource-validation/animation-bone-lod-binding.ts",
+      "batch": "P66-02",
+      "beforeSha256": "800e09d1da24e6324b001f2e515276da414344b03becd5673229db21ae57d17d"
+    },
+    {
+      "origin": "studio/animation/animation-root-motion-binding.ts",
+      "current": "studio/resource-validation/animation-root-motion-binding.ts",
+      "batch": "P66-02",
+      "beforeSha256": "3d77bf185c903875e722ca775bd44a17599557d385f3d4af187a7b441aee226f"
+    },
+    {
+      "origin": "studio/animation/animation-root-motion-binding-parser.js",
+      "current": "studio/resource-validation/animation-root-motion-binding-parser.js",
+      "batch": "P66-02",
+      "beforeSha256": "b80d8e111ec392950a11ea5991c5d5b055afb5061fdf952d94c5b477660f822c"
+    },
+    {
+      "origin": "studio/animation/animation-morph-retarget-binding.ts",
+      "current": "studio/resource-validation/animation-morph-retarget-binding.ts",
+      "batch": "P66-02",
+      "beforeSha256": "705c193cff151c592245cca53bc827116e71b6478d5030604be81c2daf04ccc9"
+    },
+    {
+      "origin": "studio/animation/animation-morph-binding.ts",
+      "current": "studio/resource-validation/animation-morph-binding.ts",
+      "batch": "P66-02",
+      "beforeSha256": "cdd7399ffa9600205deff6c25ea94c37beb1c637d1494ce2370bd74e76e60be4"
+    },
+    {
+      "origin": "studio/animation/animation-lod-binding.ts",
+      "current": "studio/resource-validation/animation-lod-binding.ts",
+      "batch": "P66-02",
+      "beforeSha256": "5d2eb4276c1097c261a1713571a1d0a345a7d572f9f8e5c50eb31ee991ed912a"
+    },
+    {
+      "origin": "studio/animation/animation-constraint-binding-parser.js",
+      "current": "studio/resource-validation/animation-constraint-binding-parser.js",
+      "batch": "P66-02",
+      "beforeSha256": "e11af254668bb2e1a009a33e555f3bd23e488e5c753845549b9ab03bfb9f7533"
+    },
+    {
+      "origin": "studio/model/model-shadow-settings.ts",
+      "current": "studio/resource-validation/model-shadow-settings.ts",
+      "batch": "P66-02",
+      "beforeSha256": "1befe55109a57ec273f3db61f455479e28d1f8c02fe43b6e657ec9e18d6edfdf"
+    },
+    {
+      "origin": "studio/model/ambient-light.ts",
+      "current": "studio/resource-validation/ambient-light.ts",
+      "batch": "P66-02",
+      "beforeSha256": "4c62a830748f44090e9201fd7e7e3045b2debf081ac695847ae6d7d885c85fb1"
+    },
+    {
+      "origin": "studio/model/model-shadow-frame.ts",
+      "current": "studio/engine-math/model-shadow-frame.ts",
+      "batch": "P66-02",
+      "beforeSha256": "6eae866675ecc3192c569f8b54a6fd74c694bbe196a6fb65df34931f2a028062"
+    },
+    {
+      "origin": "studio/runtime/native-preview-resource.ts",
+      "current": "studio/compiler/native-preview-resource.ts",
+      "batch": "P66-02",
+      "beforeSha256": "d581aa4a447513bafbddc73e130738df4d7750a0677d558fceacc47c9a2d969a"
+    },
+    {
+      "origin": "studio/runtime/compute-client.ts",
+      "current": "studio/workspace/compute-client.ts",
+      "batch": "P66-03",
+      "beforeSha256": "102985f894252bdd4c58cd3955558015d131cd337cee6688c0e532cb06b97d8c"
+    },
+    {
+      "origin": "studio/runtime/compute-identity.ts",
+      "current": "studio/runtime-host/compute-identity.ts",
+      "batch": "P66-03",
+      "beforeSha256": "73250a680ae1210df4b803afac3e4a3c0cd7638a8aea6e7cb04171ff6055150d"
+    },
+    {
+      "origin": "studio/runtime/compute-native-path.ts",
+      "current": "studio/runtime-host/compute-native-path.ts",
+      "batch": "P66-03",
+      "beforeSha256": "6b760b7d99b477d84400352db6512906baa49db4b26fcf9c6e2fe24095c54dd8"
+    },
+    {
+      "origin": "studio/runtime/compute-process-guard.ts",
+      "current": "studio/runtime-host/compute-process-guard.ts",
+      "batch": "P66-03",
+      "beforeSha256": "97a7a33672cc2219602f821e57685919f5597fa0e7c9a1659a61b3e4ed2e205e"
+    },
+    {
+      "origin": "studio/runtime/compute-scratch.ts",
+      "current": "studio/runtime-host/compute-scratch.ts",
+      "batch": "P66-03",
+      "beforeSha256": "475f22963a96b108d27c06a6951bbf17f724169c87681494d666efaa5af82a51"
+    },
+    {
+      "origin": "studio/runtime/compute-service-host.ts",
+      "current": "studio/workspace/compute-service-host.ts",
+      "batch": "P66-03",
+      "beforeSha256": "3a426f5e1f0bf9d16e993d6317dffed360c65e124d59b4058a45daad2e1433fa"
+    },
+    {
+      "origin": "studio/runtime/compute-service.ts",
+      "current": "studio/workspace/compute-service.ts",
+      "batch": "P66-03",
+      "beforeSha256": "f447eb11409b9343a401d70add100ea0d2c7c1d45220170fd735c2685c9b6b96"
+    },
+    {
+      "origin": "studio/runtime/native-audio-publication.ts",
+      "current": "studio/workspace/native-audio-publication.ts",
+      "batch": "P66-03",
+      "beforeSha256": "84dec09242694113a4bf05f79564e96740ae991eeaff1510b3136ad59132ee44"
+    },
+    {
+      "origin": "studio/runtime/native-audio-voice-authoring.ts",
+      "current": "studio/resource-validation/native-audio-voice-authoring.ts",
+      "batch": "P66-03",
+      "beforeSha256": "09c2d8c89ae297102f0695f841333db86832b49d5e391dc916a5c0765eeed8b9"
+    },
+    {
+      "origin": "studio/runtime/native-live-tools.ts",
+      "current": "studio/commands/native-live-tools.ts",
+      "batch": "P66-03",
+      "beforeSha256": "a316ff97fd609f60ab0910362cf89cb6c9b9a77342a71b858b7e514743ed2cb3"
+    },
+    {
+      "origin": "studio/runtime/native-runtime-publication.ts",
+      "current": "studio/workspace/native-runtime-publication.ts",
+      "batch": "P66-03",
+      "beforeSha256": "24fb66dfd29d0cda285f9ce4c79cca2f9973cef2fc42ebd9c76147be645ebc07"
+    },
+    {
+      "origin": "studio/runtime/native-ui-commands.ts",
+      "current": "studio/commands/native-ui-commands.ts",
+      "batch": "P66-03",
+      "beforeSha256": "af328df10294dcadef5eb4b3e28098781add6cd0fa3346f01e90cbed4eecb14d"
+    },
+    {
+      "origin": "studio/runtime/native-ui-publication.ts",
+      "current": "studio/presentation/native-ui-publication.ts",
+      "batch": "P66-03",
+      "beforeSha256": "e9a6ff00dd61c2f7e48233e02b0ace928c2536092365306a39896e5d22c09daf"
+    },
+    {
+      "origin": "studio/runtime/native-ui-tool-descriptors.ts",
+      "current": "studio/commands/native-ui-tool-descriptors.ts",
+      "batch": "P66-03",
+      "beforeSha256": "c2e59fd8381cec9f835162b3356d6881997690b29bef81bf4de99c419487af2f"
+    },
+    {
+      "origin": "studio/runtime/runtime-input-log.ts",
+      "current": "studio/runtime-host/runtime-input-log.ts",
+      "batch": "P66-03",
+      "beforeSha256": "5ac0fe9e22ea642976fa57817ca2cc3ff55b929184ba287c50833d021d2e8363"
+    },
+    {
+      "origin": "studio/runtime/runtime-observation-service.ts",
+      "current": "studio/workspace/runtime-observation-service.ts",
+      "batch": "P66-03",
+      "beforeSha256": "97cd76fbc1f366425dc54604fb9b6ccddad77e95ad24689ae9f03afba2d005af"
+    },
+    {
+      "origin": "studio/runtime/runtime-observation-types.ts",
+      "current": "studio/contracts/runtime-observation-types.ts",
+      "batch": "P66-03",
+      "beforeSha256": "a85af049b3f335ec4605d7f11e5af2799d2a689a27cdcac2867464418d22e323"
+    },
+    {
+      "origin": "studio/runtime/runtime-publication-subscription.ts",
+      "current": "studio/workspace/runtime-publication-subscription.ts",
+      "batch": "P66-03",
+      "beforeSha256": "2bc2ea9e07f3c9c5a8b75f1dc76797dacc628a71cfae617dccfdb85537c08659"
+    },
+    {
+      "origin": "studio/runtime/runtime-report-view.ts",
+      "current": "studio/workspace/runtime-report-view.ts",
+      "batch": "P66-03",
+      "beforeSha256": "64b0b53d2f4125517865a126991e7b5c8ad2422b49934d0c48e79eeb7e702d42"
+    },
+    {
+      "origin": "studio/runtime/runtime-save-batches.ts",
+      "current": "studio/workspace/runtime-save-batches.ts",
+      "batch": "P66-03",
+      "beforeSha256": "d6f0cab3e048871c1310f99d483fb5d90dd64fc9aa68cd0a9beb83ea18a9533f"
+    },
+    {
+      "origin": "studio/runtime/runtime-snapshot-pages.ts",
+      "current": "studio/runtime-host/runtime-snapshot-pages.ts",
+      "batch": "P66-03",
+      "beforeSha256": "f4306f98b32254172917ebac10cecf629c66fc4b5ab75b04d5d0a36886c2fb2f"
+    },
+    {
+      "origin": "studio/runtime/runtime-test-assertions.ts",
+      "current": "studio/workspace/runtime-test-assertions.ts",
+      "batch": "P66-03",
+      "beforeSha256": "3bfb95e011572d2ee51bc38b26b4bc1760e249ae1f8a02c67248b9ba45dcc85d"
+    },
+    {
+      "origin": "studio/runtime/runtime-test-batches.ts",
+      "current": "studio/workspace/runtime-test-batches.ts",
+      "batch": "P66-03",
+      "beforeSha256": "4632870f20155cc058253bfd6d2086250c960a802a3fe1349adee35fdea7b55e"
+    },
+    {
+      "origin": "studio/runtime/runtime-test-report-view.ts",
+      "current": "studio/workspace/runtime-test-report-view.ts",
+      "batch": "P66-03",
+      "beforeSha256": "cc5cfe69be6b58d2f6309f20ee9d6cbe4d5f72a9c436e304b863c0db25ab462c"
+    },
+    {
+      "origin": "studio/runtime/runtime-test-reports.ts",
+      "current": "studio/workspace/runtime-test-reports.ts",
+      "batch": "P66-03",
+      "beforeSha256": "36e6875149e1b6da695e889642441e568452f2eb00dc382c1cdd6b63601652d8"
+    },
+    {
+      "origin": "studio/runtime/runtime-ui-content-assertions.ts",
+      "current": "studio/workspace/runtime-ui-content-assertions.ts",
+      "batch": "P66-03",
+      "beforeSha256": "7ad4eac46d6a58e81a96d01fb0d3febc07a40b56780c909de4b6a7b0ee17e5dc"
+    },
+    {
+      "origin": "studio/runtime/adapters/preview-process.ts",
+      "current": "studio/runtime-host/adapters/preview-process.ts",
+      "batch": "P66-03",
+      "beforeSha256": "423ff9506879876c6140a38046e62feee4778ee27cd67f3a3ecddced7943fca0"
+    },
+    {
+      "origin": "crates/script-host/src/native_components.rs",
+      "current": "crates/engine-world/src/native_components.rs",
+      "batch": "P67-01",
+      "beforeSha256": "5a9d988b0f6f8485e0854c185da08401245cba8323597b2541e9107ea50725a8"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/access_work.rs",
+      "current": "crates/engine-world/src/native_components/access_work.rs",
+      "batch": "P67-01",
+      "beforeSha256": "0eb9941588f8bbdc1506041f0a32863286dfccead079962810e4ecb01e324ad9"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/access_work_tests.rs",
+      "current": "crates/engine-world/src/native_components/access_work_tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "57a565a91bfb8c889988d120950c0454cea6ca1627496286d8a1d4e57b8383e7"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/batch_root_tests.rs",
+      "current": "crates/engine-world/src/native_components/batch_root_tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "629fe696869e0ef07676e5627554a32a95e327d789694ceef8210673d87ef4bc"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/charge_read_tests.rs",
+      "current": "crates/engine-world/src/native_components/charge_read_tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "850294325003b5354b3b5ffa6e44425157b686171620238c73b76058cc3ab850"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/checkpoint_restore.rs",
+      "current": "crates/engine-world/src/native_components/checkpoint_restore.rs",
+      "batch": "P67-01",
+      "beforeSha256": "6208212b658744280f70bc55bf46e85c83848b4cde2ce290a282bd44f8d632a2"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/component_state.rs",
+      "current": "crates/engine-world/src/native_components/component_state.rs",
+      "batch": "P67-01",
+      "beforeSha256": "d84812a70e398a529e37eeda2a33f2df89a2d559c856496436e9a29eedbd6840"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/delta_selection.rs",
+      "current": "crates/engine-world/src/native_components/delta_selection.rs",
+      "batch": "P67-01",
+      "beforeSha256": "e390f8681c02bf6ec013ab44c1f80ae3d3fa9c915cc7fc365a756e3800ab402d"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/engine_write.rs",
+      "current": "crates/engine-world/src/native_components/engine_write.rs",
+      "batch": "P67-01",
+      "beforeSha256": "39a11121e6f41543860c2d65ca1939b382199de9952c30e124b19006b9102d45"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/field_pointer.rs",
+      "current": "crates/engine-world/src/native_components/field_pointer.rs",
+      "batch": "P67-01",
+      "beforeSha256": "f2d18c469a31d545e4e3680ca190ae08bc4f394b392a9bd88220c1cf4a508039"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/object_observation.rs",
+      "current": "crates/engine-world/src/native_components/object_observation.rs",
+      "batch": "P67-01",
+      "beforeSha256": "6faa8aeee02da33a73c23eed45ef0f0cac384ae9a1c1f0cd370efdb7723277d8"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/object_state.rs",
+      "current": "crates/engine-world/src/native_components/object_state.rs",
+      "batch": "P67-01",
+      "beforeSha256": "9aa1c8cf2e8cb20cdb22dee045dde71b0d927ebf17528f8e044a73aaa3470337"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/observation.rs",
+      "current": "crates/engine-world/src/native_components/observation.rs",
+      "batch": "P67-01",
+      "beforeSha256": "f1e3308bd1c51d613fb4b5361389b347f7d5cebf5e56e9f6c8cc8760f6a179a7"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/physics_initial.rs",
+      "current": "crates/engine-world/src/native_components/physics_initial.rs",
+      "batch": "P67-01",
+      "beforeSha256": "46588ed422aceeb34701bb6d7d6a782a46bf9fc36851418d31895a4cc4d1db96"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/physics_write.rs",
+      "current": "crates/engine-world/src/native_components/physics_write.rs",
+      "batch": "P67-01",
+      "beforeSha256": "379571da8a8834263ac0edda512d4dcbf2d5bdd6615be02066643a4ddf68411d"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/prefab.rs",
+      "current": "crates/engine-world/src/native_components/prefab.rs",
+      "batch": "P67-01",
+      "beforeSha256": "17e928581c7051f78210d91dddf35011563696823f043ba7d69f06213f4fb3ba"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/query.rs",
+      "current": "crates/engine-world/src/native_components/query.rs",
+      "batch": "P67-01",
+      "beforeSha256": "646222068eb5f32379f29c8f948b288da03baffed57f434fd298563157f6e3e1"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/single_write.rs",
+      "current": "crates/engine-world/src/native_components/single_write.rs",
+      "batch": "P67-01",
+      "beforeSha256": "843593514c4a31406cdacb0aeb025b4764553e8e8de269d61ca535fcaae9cc79"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/single_write_tests.rs",
+      "current": "crates/engine-world/src/native_components/single_write_tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "1b6b645712547a684fc29d81d3ce0db67b0c17ac121b0e370266775a1ed57a19"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial2d.rs",
+      "current": "crates/engine-world/src/native_components/spatial2d.rs",
+      "batch": "P67-01",
+      "beforeSha256": "4bcec2c9d87eb0e40d6c7b0e1a81c146603348f9b36976cda0bd0a8d372719cf"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial3d.rs",
+      "current": "crates/engine-world/src/native_components/spatial3d.rs",
+      "batch": "P67-01",
+      "beforeSha256": "6f5f146b987946da74480b2f73442ba756b221f68a86ae68e327a065f51070ff"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial_mixed.rs",
+      "current": "crates/engine-world/src/native_components/spatial_mixed.rs",
+      "batch": "P67-01",
+      "beforeSha256": "0545d6eb34b9a19b5f86854db23ad23bf8cac532596b844a34c5e7d7597a34a3"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/structure.rs",
+      "current": "crates/engine-world/src/native_components/structure.rs",
+      "batch": "P67-01",
+      "beforeSha256": "5d7e086b9e534c7661a55a30e699fe9af70f64aac91baa0d0b0a3425a4bde7ab"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/structure_budget_tests.rs",
+      "current": "crates/engine-world/src/native_components/structure_budget_tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "4502e1389cc4dd0c522f47c2df842c5780286e205f1f43d6d75008f5eb770570"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/tests.rs",
+      "current": "crates/engine-world/src/native_components/tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "b1b206dbcd037026107a5c5123a754869a669727be3cf626bd416b83d5fc0b71"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/transform2d.rs",
+      "current": "crates/engine-world/src/native_components/transform2d.rs",
+      "batch": "P67-01",
+      "beforeSha256": "14eaa0dabd540878bce33a01a1ae7c398d0e6313c07c5fd316cbdafd7c597eb7"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/transform3d.rs",
+      "current": "crates/engine-world/src/native_components/transform3d.rs",
+      "batch": "P67-01",
+      "beforeSha256": "6641db9006f10089681bca1e5ba7c0945af471d68d4918c756e14ebe5729c8c8"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/transform_cache.rs",
+      "current": "crates/engine-world/src/native_components/transform_cache.rs",
+      "batch": "P67-01",
+      "beforeSha256": "ca630b0caf40f0979e21d84a97e1b5cdacf01148f2951829be41bf42f2d68fe7"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/engine_write/tests.rs",
+      "current": "crates/engine-world/src/native_components/engine_write/tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "22b40ceab6b4bc943174bf7ced699b4eb2aff84393e83ce88cd4f43e1faf4000"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/object_state/tests.rs",
+      "current": "crates/engine-world/src/native_components/object_state/tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "fb2b33e5f49ada7d4549c32bf0bcd54149678ad52e8c33483f28fa5a7f2ba78b"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/physics_write/tests.rs",
+      "current": "crates/engine-world/src/native_components/physics_write/tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "0eeaaae61517b1dd3567daab3d3f8fabee54a85538a2d487528e8b3ff864304a"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/prefab/tests.rs",
+      "current": "crates/engine-world/src/native_components/prefab/tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "ee024e9edf2041bcd81b00b483aede82fb4a68d759bd0e42b09e981784186d3b"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/query/tests.rs",
+      "current": "crates/engine-world/src/native_components/query/tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "4dc1c9d05675143522f5e2a40f90f360b0d75518cecf5bc40d74b247d29363d2"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial2d/tests.rs",
+      "current": "crates/engine-world/src/native_components/spatial2d/tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "4c3a8676d8ff94e2dfcac7078d2db225b8a24303d71ad124fd9cdda43b962e90"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial3d/tests.rs",
+      "current": "crates/engine-world/src/native_components/spatial3d/tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "7da8a722191f4258cdc5e981923a31e9bf56e68a8f75713054dad97d7f76aba1"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial_mixed/tests.rs",
+      "current": "crates/engine-world/src/native_components/spatial_mixed/tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "753d3ea272861c2fab4f6c64a7e1c419f7c9c21614cfb632b22ae97006b25e2b"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/transform2d/tests.rs",
+      "current": "crates/engine-world/src/native_components/transform2d/tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "07e5ff16ec440383c3126ff5eb7e4cac1d167b42eb02fc583def8705612aa9ae"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/transform3d/tests.rs",
+      "current": "crates/engine-world/src/native_components/transform3d/tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "bb3ebc5e3035b10a742433f5ecb1c2a023aaa10f0add9ae73f17109c54584f19"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/engine_write/tests/lifecycle.rs",
+      "current": "crates/engine-world/src/native_components/engine_write/tests/lifecycle.rs",
+      "batch": "P67-01",
+      "beforeSha256": "6825211dcf6c8a6aaaccab9d71060056c1d80f93d4e0a6581bbd80264c31297e"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/prefab/tests/hierarchy.rs",
+      "current": "crates/engine-world/src/native_components/prefab/tests/hierarchy.rs",
+      "batch": "P67-01",
+      "beforeSha256": "03000c7f5e78052f9933e403ef571653849af66f9676ce44a4f7d79892763565"
+    },
+    {
+      "origin": "crates/script-host/src/native_object_graph.rs",
+      "current": "crates/engine-world/src/native_object_graph.rs",
+      "batch": "P67-01",
+      "beforeSha256": "1883038a0d6239131a030a38fa9f2331b239f294a11293ce7d2fddf743d24751"
+    },
+    {
+      "origin": "crates/script-host/src/native_object_graph/tests.rs",
+      "current": "crates/engine-world/src/native_object_graph/tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "afe2d0c0aeb3b7e2e5381bf17957922cf877a408e3bfaf532bd39e4c7884bb9c"
+    },
+    {
+      "origin": "crates/script-host/src/native_spatial.rs",
+      "current": "crates/engine-world/src/native_spatial.rs",
+      "batch": "P67-01",
+      "beforeSha256": "d6f1636caa2b80b7a62a1901f2d25270cccc76618636b2fd2a290770dff38db5"
+    },
+    {
+      "origin": "crates/script-host/src/native_spatial/tests.rs",
+      "current": "crates/engine-world/src/native_spatial/tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "97f70797e7ddd436e76df1cc438a7bec3a9193b9dbda933e88c43200abd38215"
+    },
+    {
+      "origin": "crates/script-host/src/native_schema.rs",
+      "current": "crates/engine-world/src/native_schema.rs",
+      "batch": "P67-01",
+      "beforeSha256": "719ef175d17c30f81f8902a9389233699a37b1761596444045a0e5e446e33c22"
+    },
+    {
+      "origin": "crates/script-host/src/native_schema/prefabs.rs",
+      "current": "crates/engine-world/src/native_schema/prefabs.rs",
+      "batch": "P67-01",
+      "beforeSha256": "48fcb203bf6027367575f4c381f0d9bd502b79f422893ee24a13f977b15e5582"
+    },
+    {
+      "origin": "crates/script-host/src/native_schema/tests.rs",
+      "current": "crates/engine-world/src/native_schema/tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "d744fc8c838c78a96d8b93660176194c916bc304b1028a396e7dd78a5c201f78"
+    },
+    {
+      "origin": "crates/script-host/src/native_schema/ui_state.rs",
+      "current": "crates/engine-world/src/native_schema/ui_state.rs",
+      "batch": "P67-01",
+      "beforeSha256": "662568fbe78a026d62667dc21607891bbdefb94ba514bbf73803b87da501da9b"
+    },
+    {
+      "origin": "crates/script-host/src/native_schema/ui_state/tests.rs",
+      "current": "crates/engine-world/src/native_schema/ui_state/tests.rs",
+      "batch": "P67-01",
+      "beforeSha256": "53c6aca1e14ca9c9af700e88e4320dd440c0e622a7c79e4111da72eab105adc1"
+    },
+    {
+      "origin": "crates/script-host/src/world_bindings.rs",
+      "current": "crates/engine-script-quickjs/src/world_bindings.rs",
+      "batch": "P67-02",
+      "beforeSha256": "973bbc17063b9656710c3325a5e1d072ea2d92a2f1aa415812efcceb31eaf67c"
+    },
+    {
+      "origin": "crates/script-host/src/world_bindings/batch_binding.rs",
+      "current": "crates/engine-script-quickjs/src/world_bindings/batch_binding.rs",
+      "batch": "P67-02",
+      "beforeSha256": "eae224087a845f0cd06f90a79e90fd6b77d5464798124901210aceb047ff0bf1"
+    },
+    {
+      "origin": "crates/script-host/src/world_bindings/binding.rs",
+      "current": "crates/engine-script-quickjs/src/world_bindings/binding.rs",
+      "batch": "P67-02",
+      "beforeSha256": "ddfc78dbd7f20e7cda7d812689b6ddbccb76dcbcc2d61b8b32f85807fdd05ed8"
+    },
+    {
+      "origin": "crates/script-host/src/world_bindings/component_state.rs",
+      "current": "crates/engine-script-quickjs/src/world_bindings/component_state.rs",
+      "batch": "P67-02",
+      "beforeSha256": "f951b627d4324ad6b91b9b516552ba5c822662ef25d993bec5c24cb34a777ed8"
+    },
+    {
+      "origin": "crates/script-host/src/world_bindings/object_binding.rs",
+      "current": "crates/engine-script-quickjs/src/world_bindings/object_binding.rs",
+      "batch": "P67-02",
+      "beforeSha256": "39d2413c5e317d1b22afef80c667756650a40618f87bc9a1194bb816a463c4c1"
+    },
+    {
+      "origin": "crates/script-host/src/world_bindings/query.rs",
+      "current": "crates/engine-script-quickjs/src/world_bindings/query.rs",
+      "batch": "P67-02",
+      "beforeSha256": "d2a8e6bbe2cc026db27f3db2120c714b5da3817bf150d3088736e4cd5a157df0"
+    },
+    {
+      "origin": "crates/script-host/src/world_bindings/spatial_binding.rs",
+      "current": "crates/engine-script-quickjs/src/world_bindings/spatial_binding.rs",
+      "batch": "P67-02",
+      "beforeSha256": "26e33fc60622229347ecda5161cf23c3c825cf19cba55fc77ffed28970dca3b4"
+    },
+    {
+      "origin": "crates/script-host/src/world_bindings/structure_binding.rs",
+      "current": "crates/engine-script-quickjs/src/world_bindings/structure_binding.rs",
+      "batch": "P67-02",
+      "beforeSha256": "d0e05b8681581629dda5410ac78c4d5e242969add37a75e7948d4467edb02d80"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/modules.rs",
+      "current": "crates/engine-script-quickjs/src/module_loader.rs",
+      "batch": "P67-02",
+      "beforeSha256": "e91508454ceb193c4e1b83a2a4dd62ce2f0c6794bf161f5993209e4d1c797ee3"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution_lockdown.js",
+      "current": "crates/engine-script-quickjs/src/native_execution_lockdown.js",
+      "batch": "P67-02",
+      "beforeSha256": "a98669c1a1002763ce4e9e24f396f919882aa628d7d06b4b548c32ea29de2c5a"
+    },
+    {
+      "origin": "crates/script-host/Cargo.toml",
+      "current": "crates/engine-runtime/Cargo.toml",
+      "batch": "P67-03",
+      "beforeSha256": "26f2061487a2e40a14ae445b1623234137f108340685a96f829ddf9f9c40acb4"
+    },
+    {
+      "origin": "crates/script-host/src/lib.rs",
+      "current": "crates/engine-runtime/src/lib.rs",
+      "batch": "P67-03",
+      "beforeSha256": "402281130480ea3c29c22091c6eaf4076c096aca5e0102e8bf353b3cf5de3406"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution.rs",
+      "current": "crates/engine-runtime/src/native_execution.rs",
+      "batch": "P67-03",
+      "beforeSha256": "8cf0f934b71cba656c20dc6085dc328c588c261e53bf46d58d41658064e1fef9"
+    },
+    {
+      "origin": "crates/script-host/src/native_input_schema.rs",
+      "current": "crates/engine-runtime/src/native_input_schema.rs",
+      "batch": "P67-03",
+      "beforeSha256": "88602b6f0fdfc1f608fd281bf141ad1b3452edd98b2646b1454e10fe68c85f03"
+    },
+    {
+      "origin": "crates/script-host/src/native_program.rs",
+      "current": "crates/engine-runtime/src/native_program.rs",
+      "batch": "P67-03",
+      "beforeSha256": "265e87effc84e871c9cba73a127c9aa958b365a0cc757cbd9933c52d3928c06b"
+    },
+    {
+      "origin": "crates/script-host/src/native_session.rs",
+      "current": "crates/engine-runtime/src/native_session.rs",
+      "batch": "P67-03",
+      "beforeSha256": "51722e844996156634e8faaaf8bcc1f630c641772d9e7025dfd9c9ce219c20aa"
+    },
+    {
+      "origin": "crates/script-host/src/retained_world_tests.rs",
+      "current": "crates/engine-runtime/src/retained_world_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "ac5b6a6a7ee539e3ff66b10e431c4bf697d4eedfe0e3d22f83cb51f41ad20659"
+    },
+    {
+      "origin": "crates/script-host/tests/native_replay.rs",
+      "current": "crates/engine-runtime/tests/native_replay.rs",
+      "batch": "P67-03",
+      "beforeSha256": "a6b4f0277775070f791cc0b8b72b39e377eebdcf7037e47e3fa730c7b4ca1b7e"
+    },
+    {
+      "origin": "crates/script-host/tests/native_transport.rs",
+      "current": "crates/engine-runtime/tests/native_transport.rs",
+      "batch": "P67-03",
+      "beforeSha256": "1410f8bf022b32b83101f57c5957fa57d6671bd3ed201d897bf7c05207a353e7"
+    },
+    {
+      "origin": "crates/script-host/src/bin/game-runtime.rs",
+      "current": "crates/engine-runtime/src/bin/game-runtime.rs",
+      "batch": "P67-03",
+      "beforeSha256": "0a118f592ab54194ed90d4ae333efa71cf0b26fa63070b6b489fbd9b08dfd738"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/animation_clock.rs",
+      "current": "crates/engine-runtime/src/native_execution/animation_clock.rs",
+      "batch": "P67-03",
+      "beforeSha256": "d0d4720fa25e4e0ad4b9bfd46c44dfb1bfc32bbebe706cc9bb7bcd3b8ac527da"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/audio_control.rs",
+      "current": "crates/engine-runtime/src/native_execution/audio_control.rs",
+      "batch": "P67-03",
+      "beforeSha256": "5a66262b0e7128b3d2edb4827c2f9cabe1945edc005d90ade5ec4f0e837ab2ec"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/calls.rs",
+      "current": "crates/engine-runtime/src/native_execution/calls.rs",
+      "batch": "P67-03",
+      "beforeSha256": "1555731ca6c8d6a952837d9f426c6db30d29cef427c1eb6f9eeb0ad2e6e0d4f4"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/checkpoint.rs",
+      "current": "crates/engine-runtime/src/native_execution/checkpoint.rs",
+      "batch": "P67-03",
+      "beforeSha256": "7ffcb21691042d3f599cf98d0597123aa131a25a10d7ebc821aa78188e696a1e"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/input.rs",
+      "current": "crates/engine-runtime/src/native_execution/input.rs",
+      "batch": "P67-03",
+      "beforeSha256": "5ffe25b5ae8e305fb7cefcb5b6a29d739e6a5f6114138a0a2268d6e9ca58a6f7"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/navigation_binding.rs",
+      "current": "crates/engine-runtime/src/native_execution/navigation_binding.rs",
+      "batch": "P67-03",
+      "beforeSha256": "5e4663c75611c89f66d8c425e29ae7a7c85fb2903342cdaf89bf7a2806aaf5fe"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/navigation_tick.rs",
+      "current": "crates/engine-runtime/src/native_execution/navigation_tick.rs",
+      "batch": "P67-03",
+      "beforeSha256": "aeb8763a1d45117b328faf5bdeb16e83123295aa0a2caac3bd665d1f28b0fce9"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/persistence.rs",
+      "current": "crates/engine-runtime/src/native_execution/persistence.rs",
+      "batch": "P67-03",
+      "beforeSha256": "aff51112b4ebc2df948ce86e92bfdc5695fd3652cd6350d8a2e189fd1a161adc"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/physics_character.rs",
+      "current": "crates/engine-runtime/src/native_execution/physics_character.rs",
+      "batch": "P67-03",
+      "beforeSha256": "0242c1ac55e41eb9d102f72b161d60de0a4aa86408b32ce2b0dd5d40aebeb44e"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/physics_checkpoint.rs",
+      "current": "crates/engine-runtime/src/native_execution/physics_checkpoint.rs",
+      "batch": "P67-03",
+      "beforeSha256": "c23aa418cf6918fe6f4bd7dc13aba50009c8586645ad3fae9f55fb384c77ad98"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/physics_lifecycle.rs",
+      "current": "crates/engine-runtime/src/native_execution/physics_lifecycle.rs",
+      "batch": "P67-03",
+      "beforeSha256": "e55bff78d512b7e2b54434422b9b317d4a36e04800dd531f9f26fc0949f2e349"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/physics_motion.rs",
+      "current": "crates/engine-runtime/src/native_execution/physics_motion.rs",
+      "batch": "P67-03",
+      "beforeSha256": "edb86e268be4e82c5c2fcdf2ab68b4cc0b50167fb614fdafae6d60ff0622664c"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/physics_prefab.rs",
+      "current": "crates/engine-runtime/src/native_execution/physics_prefab.rs",
+      "batch": "P67-03",
+      "beforeSha256": "354cb9d41b59c368d0e9f4734f9310399a600fd5edda81dd9d17e4dcf5f26490"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/physics_query.rs",
+      "current": "crates/engine-runtime/src/native_execution/physics_query.rs",
+      "batch": "P67-03",
+      "beforeSha256": "450dbbfbfa859398a11e65a8cf61f4078cd5cf5ed241072ed0988047129b6ec0"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/physics_tick.rs",
+      "current": "crates/engine-runtime/src/native_execution/physics_tick.rs",
+      "batch": "P67-03",
+      "beforeSha256": "2c3a36e6c221eff001ea487d2ee55109e9943a1a33daee98b423de77aecf39f0"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/spatial.rs",
+      "current": "crates/engine-runtime/src/native_execution/spatial.rs",
+      "batch": "P67-03",
+      "beforeSha256": "bbc0ad0b0b0865370d2fcc28e9ce2b318f5e2db0f84ca359acb2101ef12b7924"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/state.rs",
+      "current": "crates/engine-runtime/src/native_execution/state.rs",
+      "batch": "P67-03",
+      "beforeSha256": "70a3000dd4765f0a0e2b847e6027bc9054689a68ebfb5ec250cb652900d97299"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/tests.rs",
+      "current": "crates/engine-runtime/src/native_execution/tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "38eed19939b7365349a7b3731531ff4e24d1a25ebf5d462a4f8ec3fcb799cc19"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/animation_clock_tests.rs",
+      "current": "crates/engine-runtime/src/native_program/animation_clock_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "4e24678052fbe45068ff7c1b29ea0d6253e4c2d6abd79eaa8984c76c086c2a85"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/audio_control_tests.rs",
+      "current": "crates/engine-runtime/src/native_program/audio_control_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "c80b0116c3fee47b897fd9b9cb904cc00181673a0f7c6f85516443df5f40121e"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/engine_policy.rs",
+      "current": "crates/engine-runtime/src/native_program/engine_policy.rs",
+      "batch": "P67-03",
+      "beforeSha256": "6af7050e06558eccdbd710e9fff67f90db32b953ee15c2a1e585866584ce152f"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/engine_policy_tests.rs",
+      "current": "crates/engine-runtime/src/native_program/engine_policy_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "7928add3781469ef927a28db07a94d934d41f7b6de5ceec85b06d934e83cd5d7"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/engine_type_policy_tests.rs",
+      "current": "crates/engine-runtime/src/native_program/engine_type_policy_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "2b760b41f99e67062c0b88a06e9758fb370e2488f345ec45a888d8495e310133"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/physics.rs",
+      "current": "crates/engine-runtime/src/native_program/physics.rs",
+      "batch": "P67-03",
+      "beforeSha256": "4048fd64d7d4009fb28b1b2e1241377dd2e74d6e7856af760f805eac839153e3"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/physics_source_tests.rs",
+      "current": "crates/engine-runtime/src/native_program/physics_source_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "85cf8373811783268a636be66bfdd11300277f9395a6f957ebc6d61808f3942d"
+    },
+    {
+      "origin": "crates/script-host/src/native_session/object_observation.rs",
+      "current": "crates/engine-runtime/src/native_session/object_observation.rs",
+      "batch": "P67-03",
+      "beforeSha256": "2d8694c553feba6bd671467846fe1806db09d9fdc1287ef5fd11b475ad7946e6"
+    },
+    {
+      "origin": "crates/script-host/src/native_session/observation.rs",
+      "current": "crates/engine-runtime/src/native_session/observation.rs",
+      "batch": "P67-03",
+      "beforeSha256": "c6f10fac590c81b550b01ae26d2cbe8e22dfcd7244058e2cf21ebfc52444833f"
+    },
+    {
+      "origin": "crates/script-host/src/native_session/observation_tests.rs",
+      "current": "crates/engine-runtime/src/native_session/observation_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "48e996f097a624d689e80e4945ca33f138335b67a211c8a07daab0450a4bc132"
+    },
+    {
+      "origin": "crates/script-host/src/native_session/persistence_tests.rs",
+      "current": "crates/engine-runtime/src/native_session/persistence_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "8500f69efe8f21f016b7d4c912fb74e676fc194ddf7738b0cfe432ed186d8ede"
+    },
+    {
+      "origin": "crates/script-host/src/native_session/tests.rs",
+      "current": "crates/engine-runtime/src/native_session/tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "f39b4ed1a6859d5718f8133fdd73fdc82e3b9cd7674c56b82e0f6a38bcc1d65c"
+    },
+    {
+      "origin": "crates/script-host/src/native_session/timing.rs",
+      "current": "crates/engine-runtime/src/native_session/timing.rs",
+      "batch": "P67-03",
+      "beforeSha256": "257dd6a27ce4c8fc38d909b20c6f2fabb5ff15a1780c6e00a63f607216a9fe03"
+    },
+    {
+      "origin": "crates/script-host/src/native_session/wire.rs",
+      "current": "crates/engine-runtime/src/native_session/wire.rs",
+      "batch": "P67-03",
+      "beforeSha256": "1e6ad56564a22d9816f91c57df7e0cdbc285d99a816587a31ca29aa5a05d8993"
+    },
+    {
+      "origin": "crates/script-host/src/retained_world_tests/native_components_access_work_tests.rs",
+      "current": "crates/engine-runtime/src/retained_world_tests/native_components_access_work_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "33b58ccf271ebe6ca6df80ba109e9b31cade29b434d7ff0f7e41e157ca464fa0"
+    },
+    {
+      "origin": "crates/script-host/src/retained_world_tests/native_components_charge_read_tests.rs",
+      "current": "crates/engine-runtime/src/retained_world_tests/native_components_charge_read_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "3a4ac9360e311e195a78c6a3564d8111819a81164fe898519f2ce47e576f45bd"
+    },
+    {
+      "origin": "crates/script-host/src/retained_world_tests/native_components_engine_write_tests.rs",
+      "current": "crates/engine-runtime/src/retained_world_tests/native_components_engine_write_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "b0936542e75da1f515d0ef2264a07ceed9ee8b0e3894fee09d39114674cffe35"
+    },
+    {
+      "origin": "crates/script-host/src/retained_world_tests/native_components_object_state_tests.rs",
+      "current": "crates/engine-runtime/src/retained_world_tests/native_components_object_state_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "1d71505de75790425fb53de1adfd0337275698f0a77882a248747302509c8038"
+    },
+    {
+      "origin": "crates/script-host/src/retained_world_tests/native_components_physics_write_tests.rs",
+      "current": "crates/engine-runtime/src/retained_world_tests/native_components_physics_write_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "9f823a7e68923b5b047d517ff40fbae5a958d50f90810d199991718bfd431299"
+    },
+    {
+      "origin": "crates/script-host/src/retained_world_tests/native_components_prefab_tests.rs",
+      "current": "crates/engine-runtime/src/retained_world_tests/native_components_prefab_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "a11706d5aa96d141887a66e8559d1184e3ff92440073adbba8a55712b4f42e1f"
+    },
+    {
+      "origin": "crates/script-host/src/retained_world_tests/native_components_query_tests.rs",
+      "current": "crates/engine-runtime/src/retained_world_tests/native_components_query_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "9be518c351d83a81d3d6ed8d333de40ee0290c25c8ea5127d6dfd372609e817f"
+    },
+    {
+      "origin": "crates/script-host/src/retained_world_tests/native_components_spatial2d_tests.rs",
+      "current": "crates/engine-runtime/src/retained_world_tests/native_components_spatial2d_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "41bf102256f7488f4cc12d4d27f282044c260cab5f19a0d4e4b64786121f9c3c"
+    },
+    {
+      "origin": "crates/script-host/src/retained_world_tests/native_components_spatial3d_tests.rs",
+      "current": "crates/engine-runtime/src/retained_world_tests/native_components_spatial3d_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "c1315be3a5e2570a55dbdfed08ba0747347348daea42ccccf1d6c0d9873eda34"
+    },
+    {
+      "origin": "crates/script-host/src/retained_world_tests/native_components_spatial_mixed_tests.rs",
+      "current": "crates/engine-runtime/src/retained_world_tests/native_components_spatial_mixed_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "1003876ab1d591d84ebd0ecff2ffc13e937ad56302f704872467fd5632c7e8d2"
+    },
+    {
+      "origin": "crates/script-host/src/retained_world_tests/native_components_tests.rs",
+      "current": "crates/engine-runtime/src/retained_world_tests/native_components_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "038afc6bb5965e775c3d857afaba6decc94ba987e6e7d094f9f6f4bb0796ef9b"
+    },
+    {
+      "origin": "crates/script-host/src/retained_world_tests/native_components_transform2d_tests.rs",
+      "current": "crates/engine-runtime/src/retained_world_tests/native_components_transform2d_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "a6bb949507312c6c692b14739ced125c7bd4cddc48cff97f11a81604a73502d8"
+    },
+    {
+      "origin": "crates/script-host/src/retained_world_tests/native_components_transform3d_tests.rs",
+      "current": "crates/engine-runtime/src/retained_world_tests/native_components_transform3d_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "aaf7e2016c3457bd93d007b38c7df134455c4a8e87ea1b3ec5c57a6a91b79240"
+    },
+    {
+      "origin": "crates/script-host/src/retained_world_tests/native_schema_tests.rs",
+      "current": "crates/engine-runtime/src/retained_world_tests/native_schema_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "4dc6663b13fd2fb7761dd4c946bfaff4b650c32e554efec1e61dbab78c69cea7"
+    },
+    {
+      "origin": "crates/script-host/src/bin/native-runtime/engine_policy_tests.rs",
+      "current": "crates/engine-runtime/src/bin/native-runtime/engine_policy_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "398ca66969ebb732a97f5de3b5b5d60276df20dd3a9926ef4a836de9f29d5595"
+    },
+    {
+      "origin": "crates/script-host/src/bin/native-runtime/physics_source_tests.rs",
+      "current": "crates/engine-runtime/src/bin/native-runtime/physics_source_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "0345da84df83de1ebcefe33bcc9f7f9176c7218f2e835a37eb6890bf460bc454"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/navigation_tick/checkpoint.rs",
+      "current": "crates/engine-runtime/src/native_execution/navigation_tick/checkpoint.rs",
+      "batch": "P67-03",
+      "beforeSha256": "e09c378fc2456cc64edee65b5f22690a1ae6eb74afcd52e3c34c9c3a2e211cd5"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/persistence/scene_tests.rs",
+      "current": "crates/engine-runtime/src/native_execution/persistence/scene_tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "832cb25f9cc0336875c1fd0449027fb2bf4ecedb3f8d6c10874e107560e8de57"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/persistence/tests.rs",
+      "current": "crates/engine-runtime/src/native_execution/persistence/tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "26aee3f6c9a482a4d78a57fc8586d947f48b0dead7ae5e1ce16b3c4c2dd60816"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/physics_checkpoint/transfer.rs",
+      "current": "crates/engine-runtime/src/native_execution/physics_checkpoint/transfer.rs",
+      "batch": "P67-03",
+      "beforeSha256": "e634b83baca69b50712076af4600a17c74dfc2110362fe51df198782268fa53f"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/physics_checkpoint/wire.rs",
+      "current": "crates/engine-runtime/src/native_execution/physics_checkpoint/wire.rs",
+      "batch": "P67-03",
+      "beforeSha256": "0ccbcec9c93b3d138e2b3224815402b40b9dd0df79edcb8a0d592641f44ffcf0"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/physics_tick/checkpoint.rs",
+      "current": "crates/engine-runtime/src/native_execution/physics_tick/checkpoint.rs",
+      "batch": "P67-03",
+      "beforeSha256": "f33068c7259a85af5c45b3221c21666136f0ff4ba2e942c6bf8a027b568759a8"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/physics_tick/tests.rs",
+      "current": "crates/engine-runtime/src/native_execution/physics_tick/tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "62b0adf46d7937c50fcdcd75b477a055500acd9c34cc088b75c290b2fe6fe451"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/physics_checkpoint/wire/tests.rs",
+      "current": "crates/engine-runtime/src/native_execution/physics_checkpoint/wire/tests.rs",
+      "batch": "P67-03",
+      "beforeSha256": "4423984071eda2b60b2e39d0fe3a60adcf3455a38d26809066f1ed3f6db4ae1d"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/physics_tick/checkpoint/definitions.rs",
+      "current": "crates/engine-runtime/src/native_execution/physics_tick/checkpoint/definitions.rs",
+      "batch": "P67-03",
+      "beforeSha256": "d66dee9ca2caec43e477c47d7da65cd07c6d0fc26e74c3a9671bf8c97172c53f"
+    },
+    {
+      "origin": "crates/script-host/src/native_execution/physics_tick/checkpoint/wire.rs",
+      "current": "crates/engine-runtime/src/native_execution/physics_tick/checkpoint/wire.rs",
+      "batch": "P67-03",
+      "beforeSha256": "c633ccb61bf9c08bf26bbac945b3bf73ba02e12e585f53b1548c01b948d3b3b2"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/physics/component_pose.rs",
+      "current": "crates/engine-runtime/src/native_program/physics/component_pose.rs",
+      "batch": "P67-03",
+      "beforeSha256": "54c244450a94833d8ec484686aa2e64aa45a27ada63457433912ba1f130eaa90"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/physics/prefabs.rs",
+      "current": "crates/engine-runtime/src/native_program/physics/prefabs.rs",
+      "batch": "P67-03",
+      "beforeSha256": "67464d61b6079c3db0db383105905c3bce37b9969c11b3e00b777a31b1b2bba1"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/physics_source_tests/component_pose.rs",
+      "current": "crates/engine-runtime/src/native_program/physics_source_tests/component_pose.rs",
+      "batch": "P67-03",
+      "beforeSha256": "5630c917ad3b5e8e5c12028b38c67f5a84d0bffb029f40c62f32d629d87f6b96"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/physics_source_tests/navigation_save.rs",
+      "current": "crates/engine-runtime/src/native_program/physics_source_tests/navigation_save.rs",
+      "batch": "P67-03",
+      "beforeSha256": "10b3597eeb1ef001bc5d3ba0a5584117a9f875c5e4c14dc11b076f868ae35779"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/physics_source_tests/navigation_sdk.rs",
+      "current": "crates/engine-runtime/src/native_program/physics_source_tests/navigation_sdk.rs",
+      "batch": "P67-03",
+      "beforeSha256": "6072248a4e2afe9fac9b6bfd3e4b4d21bce5876da5f3254c0e85ce79b6fa65aa"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/physics_source_tests/navigation_sdk_obstacles.rs",
+      "current": "crates/engine-runtime/src/native_program/physics_source_tests/navigation_sdk_obstacles.rs",
+      "batch": "P67-03",
+      "beforeSha256": "cbd2690d1d58e96db3787f81e371e36bd10c788b101be6f5a1949bca498ad697"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/physics_source_tests/physics_mailbox.rs",
+      "current": "crates/engine-runtime/src/native_program/physics_source_tests/physics_mailbox.rs",
+      "batch": "P67-03",
+      "beforeSha256": "bbcbf2762032e3c1cc8adce9cdc52a858f7824b900d27ae328b5cdbfa8b59183"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/physics_source_tests/physics_sdk_character.rs",
+      "current": "crates/engine-runtime/src/native_program/physics_source_tests/physics_sdk_character.rs",
+      "batch": "P67-03",
+      "beforeSha256": "6f29627286fdbe61e152d27714f3b777b4a7d2dda4166e5c77a62a29c0c31207"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/physics_source_tests/physics_sdk_lifecycle.rs",
+      "current": "crates/engine-runtime/src/native_program/physics_source_tests/physics_sdk_lifecycle.rs",
+      "batch": "P67-03",
+      "beforeSha256": "475cbfdcbf0c15f9c7f00c690ebbba678c74d4b55e46bea4b6375788fa452c4c"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/physics_source_tests/physics_sdk_motion.rs",
+      "current": "crates/engine-runtime/src/native_program/physics_source_tests/physics_sdk_motion.rs",
+      "batch": "P67-03",
+      "beforeSha256": "43ba86ede5aa98c474193c87f66e3554b249e2cab457126d71e116e4f8838720"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/physics_source_tests/physics_sdk_prefab.rs",
+      "current": "crates/engine-runtime/src/native_program/physics_source_tests/physics_sdk_prefab.rs",
+      "batch": "P67-03",
+      "beforeSha256": "548f3fb4e0b2a5defdb3203279b6cb485959569350ed3f1565cac6dc915ef629"
+    },
+    {
+      "origin": "crates/script-host/src/native_program/physics_source_tests/physics_sdk_query.rs",
+      "current": "crates/engine-runtime/src/native_program/physics_source_tests/physics_sdk_query.rs",
+      "batch": "P67-03",
+      "beforeSha256": "a975e7676d3f382934c114b53af4721187368f3637b89e49b0783dcfb0397a2b"
+    },
+    {
+      "origin": "crates/script-host/src/retained_world_tests/native_components_prefab_tests/hierarchy.rs",
+      "current": "crates/engine-runtime/src/retained_world_tests/native_components_prefab_tests/hierarchy.rs",
+      "batch": "P67-03",
+      "beforeSha256": "596506b277b1d099a710b71318474468cf35e139c4e427705203fb1d423d0530"
+    },
+    {
+      "origin": "crates/script-host/tests/fixtures/animation-clock-source.json",
+      "current": "crates/engine-runtime/tests/fixtures/animation-clock-source.json",
+      "batch": "P67-03",
+      "beforeSha256": "8e6ef62c5b04d828b8af9a70f4f7632aeb0ac355c0b9476a649e02a11143f0f9"
+    },
+    {
+      "origin": "crates/script-host/tests/fixtures/audio-control-source.json",
+      "current": "crates/engine-runtime/tests/fixtures/audio-control-source.json",
+      "batch": "P67-03",
+      "beforeSha256": "b88ceeccbef86bbaef5aa8ff3f4e74b119f88817c8167a710a78be93e01ee6be"
+    },
+    {
+      "origin": "crates/script-host/tests/fixtures/engine-policy-source.json",
+      "current": "crates/engine-runtime/tests/fixtures/engine-policy-source.json",
+      "batch": "P67-03",
+      "beforeSha256": "b3e6038b5e87c49be2a96acdb3285cab154a5f167fd14beeeb6325a16e719213"
+    },
+    {
+      "origin": "crates/script-host/tests/fixtures/physics-source.json",
+      "current": "crates/engine-runtime/tests/fixtures/physics-source.json",
+      "batch": "P67-03",
+      "beforeSha256": "544efee3db0cc474809e786079fa89aaf7721410cfe5a7249cea7a68ff1fd32b"
+    },
+    {
+      "origin": "crates/engine-runtime/tests/fixtures/animation-clock-source.json",
+      "current": "fixtures/engine/runtime/animation-clock-source.json",
+      "batch": "P68-02",
+      "beforeSha256": "8e6ef62c5b04d828b8af9a70f4f7632aeb0ac355c0b9476a649e02a11143f0f9"
+    },
+    {
+      "origin": "crates/engine-runtime/tests/fixtures/audio-control-source.json",
+      "current": "fixtures/engine/runtime/audio-control-source.json",
+      "batch": "P68-02",
+      "beforeSha256": "b88ceeccbef86bbaef5aa8ff3f4e74b119f88817c8167a710a78be93e01ee6be"
+    },
+    {
+      "origin": "crates/engine-runtime/tests/fixtures/engine-policy-source.json",
+      "current": "fixtures/engine/runtime/engine-policy-source.json",
+      "batch": "P68-02",
+      "beforeSha256": "b3e6038b5e87c49be2a96acdb3285cab154a5f167fd14beeeb6325a16e719213"
+    },
+    {
+      "origin": "crates/engine-runtime/tests/fixtures/physics-source.json",
+      "current": "fixtures/engine/runtime/physics-source.json",
+      "batch": "P68-02",
+      "beforeSha256": "544efee3db0cc474809e786079fa89aaf7721410cfe5a7249cea7a68ff1fd32b"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/binding.rs",
+      "current": "crates/engine-script-quickjs/src/world_bindings/binding.rs",
+      "batch": "P67-02",
+      "beforeSha256": "4a61132da2f434dacb2d6c5d9d33cfe319e92b37e906027656780858077bab5a"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/batch_binding.rs",
+      "current": "crates/engine-script-quickjs/src/world_bindings/batch_binding.rs",
+      "batch": "P67-02",
+      "beforeSha256": "78b294d0eb5f2bc88579ae35904e66d5ab0f45be3aa70d99f2c2eb55fefc2872"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/object_binding.rs",
+      "current": "crates/engine-script-quickjs/src/world_bindings/object_binding.rs",
+      "batch": "P67-02",
+      "beforeSha256": "2ab6943c129396f8a8f413fd8abab4f8c513d084ffc8b749c13789d213e71744"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial_binding.rs",
+      "current": "crates/engine-script-quickjs/src/world_bindings/spatial_binding.rs",
+      "batch": "P67-02",
+      "beforeSha256": "1de84a9fe2bb3f3a24456a4fe21d9c2eb28945f3f5a26d00ade687137455178d"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/structure_binding.rs",
+      "current": "crates/engine-script-quickjs/src/world_bindings/structure_binding.rs",
+      "batch": "P67-02",
+      "beforeSha256": "d0e05b8681581629dda5410ac78c4d5e242969add37a75e7948d4467edb02d80"
+    },
+    {
+      "origin": "crates/player/src/main.rs",
+      "current": "crates/player/src/app.rs",
+      "batch": "N13-02",
+      "beforeSha256": "359fe2c2f9e2bcda2e622bd516f2b8c3d0b7c74e13c4396ca5eb473d9df09868"
+    }
+  ]
+}

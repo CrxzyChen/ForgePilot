@@ -1,0 +1,17 @@
+{
+  "identity": "r16-player-audio-signal-analysis/1",
+  "status": "FROZEN_BEFORE_NUMERICAL_CAPTURE_ANALYSIS",
+  "parent": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+  "input": "Ordinary Player continuous endpoint capture with raw WASAPI packets, PCM, each committed tick UTC bracket and independent QPC/UTC brackets. Rehash all capture receipt source and artifact inputs before analysis.",
+  "clock": "Use integer median of independent UTC-midpoint minus QPC offsets. Reject offset spread or any host/observer UTC bracket width exceeding 1ms. This supplementary alignment bound does not change any frozen audio tolerance. Preserve all offsets and brackets. No reconstruction from nominal game tick rate.",
+  "windows": "Reference starts at committed tick61 plus200ms. Each subsequent window starts at committed tick(actionTick+1) plus200ms, selecting the first endpoint sample at or after that timestamp using each packet's QPC and sample rate. Require alignment error <=1ms and a complete250ms window before the next action. No amplitude-dependent window search. Check first500ms of capture as quiet baseline and ensure it ends before Player launch.",
+  "signal": "Use joint least-squares DC plus sin/cos for all four frozen frequencies, separately for both channels. All phases share initial reference normalization. Apply exact parent gain, silence, stereo and clipping thresholds. Keep every per-stage result, including failures.",
+  "packets": "Check all active packets and last prelude-to-active boundary: contiguous device frames and sample offsets, matching frame/sample counts, monotonic QPC, finite samples, zero clipped samples, zero discontinuity/timestamp-error/unknown flags, and zero samples for SILENT packets. Preserve callback minus endpoint QPC offsets without imposing a sign.",
+  "scope": "DEBUG_PLAYER_ENDPOINT_STABLE_GAIN_STEREO_AND_PACKET_CONTINUITY_ONLY",
+  "notAccepted": [
+    "200ms transition completion: stable post-guard windows alone do not establish a transition deadline",
+    "No audible dropout claim from packet continuity alone",
+    "Seek phase/exactly-once: frame12000 is an integer period for all four tones; independent cursor and ordered control counters remain required",
+    "Ordinary Studio, Release performance, acoustic output and distinct endpoint switching"
+  ]
+}

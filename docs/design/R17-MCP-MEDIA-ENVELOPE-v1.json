@@ -1,0 +1,38 @@
+{
+  "identity": "r17-mcp-media-envelope/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "families": {
+    "model.observe": {
+      "maxImages": 5,
+      "maxImageBytes": 20971520
+    },
+    "build.verify_package": {
+      "maxImages": 1,
+      "maxImageBytes": 33554432
+    },
+    "build.read_verification": {
+      "maxImages": 1,
+      "maxImageBytes": 33554432
+    }
+  },
+  "nonImageEnvelopeBytes": 3153920,
+  "derivation": "Retain existing model capture20MiB PNG and1..5views, package verification32MiB PNG and1image. Base64 allowance is4*ceil(rawBytes/3) per image. Independently cap all remaining complete JSON-RPC fields including duplicated text/structured metadata and LF at3*1MiB+8192, matching existing standard1MiB return envelope reserve. This is new media metadata admission, not proof an old inner1MiB metadata limit existed.",
+  "behavior": "Check image count, image/png MIME, canonical standard padded Base64, decoded byte capacity and non-image complete envelope before serializing full response. Never truncate or replace image pixels. Exceed =>MCP_RESPONSE_ENVELOPE_LIMIT; malformed media/plain JSON =>MCP_RESPONSE_ENVELOPE_INVALID. Details MAY_HAVE_COMPLETED/RECONCILE_FIRST because operations may have produced durable results. Existing exception1MiB rule remains; unsupported runtime image commands and other success families are not expanded.",
+  "cases": [
+    "maximum-image-capacity",
+    "over-image-capacity",
+    "image-count-and-mime",
+    "malformed-base64",
+    "non-image-exact-and-plus-one",
+    "escaped-and-invalid-metadata",
+    "exception-remains-bounded"
+  ],
+  "limitations": [
+    "Image file read/construction and Base64 allocation already happened; this is wire admission, not pre-allocation/RSS bound",
+    "Boundary DTOs are generated admission fixtures; native ordinary model images separately exercise real MCP",
+    "No latency or full media/RSS qualification",
+    "Unknown success families remain separately unqualified"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

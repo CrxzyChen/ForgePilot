@@ -1,0 +1,29 @@
+{
+  "identity": "r17-native-scene-source-delivery/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "scope": "Deliver the already captured scene source index through ordinary offline package and diagnostic-preview preparation, admit it in Player, and preserve exact source-selection identity through scene replacement and persistence. Include an explicit offline source-address observation. This does not implement actual GPU upload events, field attribution or GUI navigation.",
+  "delivery": "compileNativePlayerPackage always emits runtime.native.source_index with format native-scene-source-index/1. Build it from each admitted definition.sceneSource, never by re-reading or reserializing Scene source. Entry selection is null; catalog selectors are kept separately from Scene IDs, sorted in ordinal order. The same compiler owns offline and diagnostic-preview delivery. Add no new SDK, execution-version alias or fallback. The independently versioned metadata extension is not permission to use unsupported native execution versions; older binaries reject its unknown field.",
+  "admission": "Only the top-level native bundle may carry source_index. Missing metadata retains existing execution behavior but a requested source address returns NATIVE_SCENE_SOURCE_UNAVAILABLE. Explicit null, unsupported format, unknown fields, malformed semantic IDs/canonical relative paths/lowercase64-hex hashes, duplicate or unordered selections, missing/extra catalog selections and changed Scene IDs are rejected. The null entry must match the actual entry Scene; every catalog selector must match that catalog Scene. Reject nested source_index fields. Metadata is a compiler-declared source binding; offline Player cannot prove its raw source hash without original source bytes and must not claim that it has.",
+  "bounds": {
+    "maxEntries": 257,
+    "maxCatalogSelections": 256,
+    "maxNativeBundleBytesIncludingIndex": 67108864,
+    "maxIndexAdmissionChargeBytes": 67108864,
+    "indexCharge": "256 fixed plus128 per entry plus six times UTF-16 lengths of selection, sceneId, path and sourceSha256, matching the frozen source-index helper.",
+    "combinedBudget": "Count serialized source_index and its field overhead inside the original64MiB compiled native/catalog budget, not a second allowance. Existing diagnostic64MiB whole-package bound remains unchanged. Admission bounds index cardinality and conservative charge before retaining it. Index is immutable and shared by reference across replacements; no per-Tick full-index traversal or raw source buffer retention."
+  },
+  "revisionAndLifetime": "Separate admitted metadata from the native execution bundle before existing execution/catalog admission. The source revision binds the immutable index digest in addition to the existing native/Scene/catalog revision; preserve the old revision exactly when the index is absent. Include this binding on opening, scene replacement, source validation before load, and the target revision during restore. Candidate scene/restore validates exact selector and Scene ID before commit, then receives the shared index. Null entry and aliases remain distinct even when they share a Scene ID. Failed admission/replacement/restore preserves the current world and source binding; solver/external-I/O rollback is not established by this metadata operation.",
+  "observation": "NativePlayer.observe accepts observeSource=native-scene-source-address/1. Validate this exact selector and availability before executing requested Ticks. When selected, return source_address with exactly format=native-scene-source-address/1, selection, sceneId, path, sourceSha256 and sourceRevision. Default observation returns no source_address. Unsupported selector returns NATIVE_SCENE_SOURCE_SELECTION; absent metadata returns NATIVE_SCENE_SOURCE_UNAVAILABLE; mismatched lookup Scene ID returns NATIVE_SCENE_SOURCE_STALE. This is the active source address, not an upload event or observed-upload Tick.",
+  "errors": ["NATIVE_SCENE_SOURCE_INVALID", "NATIVE_SCENE_SOURCE_BUDGET", "NATIVE_SCENE_SOURCE_UNAVAILABLE", "NATIVE_SCENE_SOURCE_STALE", "NATIVE_SCENE_SOURCE_SELECTION"],
+  "acceptance": [
+    "Preserve compiler missing-index and actual private-Player metadata/observation rejection baselines before implementation; refresh the required original Rust regression before changing Rust behavior. Preserve all original assertions, failures and device/fixture skips.",
+    "Three current R17 presets through ordinary package preparation: exact captured raw hash/path/Scene ID, entry-first source index and unchanged source. Catalog aliases with same Scene ID and distinct files keep their selectors and hashes. Diagnostic worker and offline build consume the same indexed payload; verify actual delivery paths.",
+    "Exercise conservative index bounds and combined native budget, including exact boundary and one byte over where isolated arithmetic is used; identify synthetic capacity cases separately from valid end-to-end packages.",
+    "Actual Player admission rejects malformed/extra/missing/duplicate/unsorted/stale/nested metadata and accepts exact entry+256 selectors. Explicit observation defaults off, exact selected source succeeds, and missing/unknown selection fails before Ticks.",
+    "Player scene replacement and save/restore cover null entry, distinct selectors with equal Scene IDs, stale source-index revision and failed candidates. Verify shared immutable ownership and unchanged world/address on failure.",
+    "Compiler-to-Player offline source-address journey and diagnostic-preview preparation use actual current code/binary and exact source hashes. Keep headless source binding separate from GUI, GPU timing, memory qualification and installed-host delivery."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

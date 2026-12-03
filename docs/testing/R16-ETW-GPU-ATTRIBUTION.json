@@ -1,0 +1,16 @@
+{
+  "identity": "r16-etw-gpu-attribution/1",
+  "status": "FROZEN_BEFORE_DECODER_CONSTRUCTION",
+  "authority": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+  "source": "The owner's original five-second capability ETL, with its successful offline integrity audit. Existing trace only; no new privileged recording.",
+  "procedure": "Use the installed Get-WinEvent ETL reader with provider/task filtering. Preserve every selected event's XML, installed event templates, command/tool/source hashes, actual timestamp strings and explicit decoder completion/count. Compare all filtered DxgKrnl task/opcode/version counts against the retained tracerpt summary; no MaxEvents truncation. Analyze exact context/device/hardware-queue identifiers and lifecycle conflicts. Pair legacy DMA start with completion interrupt only when its completion kind and identity match. Pair queue submissions/completions separately and label these QUEUE_WALL_PROXY, never hardware GPU timestamps. Preserve unmatched, ambiguous, preempted, timed-out and boundary records.",
+  "selectedTasks": ["Adapter", "Device", "Context", "HwQueue", "QueuePacket", "DmaPacket", "PresentHistory", "RecordQueuePacketTimestamps", "NodeMetadata"],
+  "diagnosticCases": ["exact-retained-input-and-tool-bindings", "complete-filtered-event-counts", "raw-payload-schema-and-metadata-correlation", "packet-boundaries-and-proxy-separation"],
+  "constraints": "Offline only. No administrator process, UI command injection, registry/policy change, install, publication, user-client restart, forced GC or workload alteration. Raw OS context handles stay local in diagnostic artifacts and are not public engine protocol identifiers.",
+  "limits": "An uncontrolled capability trace has no owned neutral-workload PID/birth/generation or 120warm+600completed-frame window. Rundown context correlation is not proof of process lifetime or exact Studio-frame association. Legacy DMA queue timestamps still need scheduler interpretation; queue elapsed time remains a proxy. Do not qualify complete GPU main-pass, physical residency, CPU, memory or R16 from decoder/diagnostic PASS.",
+  "references": [
+    "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent",
+    "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/selections-in-the-gpu-hardware-queue",
+    "https://github.com/GameTechDev/PresentMon/blob/main/PresentData/GpuTrace.cpp"
+  ]
+}

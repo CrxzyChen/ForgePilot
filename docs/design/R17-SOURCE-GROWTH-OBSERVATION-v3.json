@@ -1,0 +1,11 @@
+{
+  "identity": "r17-source-growth-observer/3",
+  "status": "FROZEN_BEFORE_ACTOR",
+  "parentContract": "docs/design/R17-CHANGESET-SOURCE-CONTRACT-v1.json",
+  "priorObserverContract": "docs/design/R17-SOURCE-GROWTH-OBSERVATION-v2.json",
+  "scope": "The same seven owned source scenarios; strengthen the actual file-growth observation to prove the aggregate source read ceiling.",
+  "measurement": "Track all source descriptors opened with r in the owned growth project. Sum actual returned readSync bytes for those still-open descriptors, excluding the injected writer. The ordinary capture must reject at exactly 33554433 aggregate bytes, one byte over the unchanged 32 MiB limit. Preserve positive target read, <=64 KiB chunks and closure of that actual read descriptor. The fixture really grows; no faked read, stat, budget or success.",
+  "preserved": "Keep v1 zero-read receipts unaccepted for growth proof; preserve corrected v2 positive-reader proof and all seven original case identities and assertions. Product source and all original budgets stay unchanged.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

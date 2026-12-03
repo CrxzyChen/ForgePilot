@@ -1,0 +1,17 @@
+{
+  "acceptanceIds": ["P59-02", "P60-01"],
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "contract": "native-session/6 observe_objects with explicit native-object-observation/1; host observeObjectsNative",
+  "limits": { "objects": 256 },
+  "expectations": [
+    "Queries use stable object IDs, preserve order and duplicates, return existence separately from unavailable object-state model",
+    "Explicit model flags distinguish flat legacy metadata absence from missing objects and unavailable 3D transform cache",
+    "Read committed metadata/effective flags and native cached affine matrices only, O(K log N), no graph walk, recompute, component copy or full checkpoint",
+    "Direct session and Worker results match the existing object presentation across 2D/3D three-level parent movement, hide, disable, reparent, subtree deletion and restore",
+    "Root translation by 10 propagates to child at 11 and grandchild at 13; disabled/hidden ancestor changes inherited flags; reparent preserves declared local transform and removes former ancestor influence",
+    "Invalid keys, 257 IDs, version/identity/Tick conflicts reject; no advancing sequence or last-retry mutation",
+    "Failed Tick returns prior committed metadata; caller mutation cannot alter world or queued query; malformed metadata or matrices terminate native observation transport",
+    "Default rendering/observation routing remains unchanged; observations alone do not certify mirror replacement or lifecycle memory qualification"
+  ]
+}

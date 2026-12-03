@@ -1,0 +1,8 @@
+{
+  "identity": "r15-studio-composed-capture-sync/1",
+  "parent": "r15-studio-prewarm-cadence-reference/1",
+  "frozen": true,
+  "remainingDecisions": [],
+  "failure": "mi7xKz original overlap121 whole-image fails with c3d21..., exactly the frozen Tick0 image, despite actual renderTick121 and complete validated numeric output. Production completion timers/prewarm are absent. Concurrent host regression exposes the existing diagnostic race: capturePage is invoked from within the publishing callback before browser composition. Same old0 mismatch remains preserved in2QGn7v andFa6nmA; no new picture or relaxed criterion is introduced.",
+  "construction": "Only the controlled overlap diagnostic waits one passive original RAF after detecting an actual completed121/135 presentation and before capturePage. Its hold still blocks every ordinary presentation callback, source snapshots remain stopped and unchanged, and actual canvasTick is checked before/passive-after/capture-after. No draw or GPU preparation runs in the passive callback. This synchronizes browser composition before reading a whole image, without changing production, default-window input sampling or excluding elapsed costs. Keep old exact whole-image reference hashes95dee.../b86aa..., assertions, identities, delayed-fence/input/atomic/release checks and all failed receipts. This is not a frame/input performance qualification."
+}

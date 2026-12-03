@@ -1,0 +1,18 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Worker-backed host scene lifecycle, disk save and render projection using actual native processes; SDK, Studio UI and Player integration remain pending",
+  "contract": "native-scene-catalog/1 and native-scene-transition/1; scene manifest participates in Worker pool identity; trusted storage configuration stays host-selected",
+  "expectations": [
+    "Unknown scene and invalid target leave current checkpoint, presentation and generation unchanged",
+    "Switch creates the target world at Tick zero, publishes its new render generation, and closes the former native process",
+    "Queued old-generation input and save requests are cancelled without writing a slot or advancing the target world",
+    "Scene-local manifest and revision survive disk save and restore across the Worker boundary",
+    "Returning to a scene may reuse an idle Worker but opens a fresh Tick-zero native world using that scene's manifest",
+    "Close cancels opening and queued transitions; native processes exit and the isolated test drains its idle Workers",
+    "The 64-operation queue rejects overload and the catalog rejects escaped paths",
+    "Each transition yields one switched, failed or cancelled receipt; retirement failure after commit cannot be reported as an uncommitted switch"
+  ],
+  "command": "node scripts/check-r10-native-scene-transition.ts",
+  "qualification": "NOT_RUN"
+}

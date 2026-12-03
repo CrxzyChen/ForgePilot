@@ -1,0 +1,35 @@
+{
+  "version": "r13-static-and-owned-gpu-payload-scope-repair/1",
+  "frozen": true,
+  "baseline": "artifacts/engine-functional/R13/P76-02/run-GHwYPx/result.json",
+  "snapshots": {
+    "crates/player/src/main.rs": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r13-gpu-payload-scope-repair\\run-vleQpR\\original-0",
+      "sha256": "3a15481567a57171411a0b23e22263375b4298d057f8d9a3f400ec39dad20d59"
+    },
+    "crates/player/src/animation_gpu_cache.rs": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r13-gpu-payload-scope-repair\\run-vleQpR\\original-1",
+      "sha256": "16763c8a5a7ea5f7673ed4d88e87956eb43a8d4ad5dc7a94ac54c71fca0ad149"
+    },
+    "crates/player/src/native_scene_resource_tests.rs": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r13-gpu-payload-scope-repair\\run-vleQpR\\original-2",
+      "sha256": "b4580dfc265f29e9ec9ef5d1af4d7d4206cd5931323a76a67379810c4a070082"
+    },
+    "crates/player/src/native_material_images.rs": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r13-gpu-payload-scope-repair\\run-vleQpR\\original-3",
+      "sha256": "79ad9542b0fc8d4a5f799fe16e2eb7e4b9a8790d970429e13d2b7731cafa8b81"
+    }
+  },
+  "scope": "Correct prior shared R15 accounting regression. OriginalRust tests/case IDs/assertions remain byte-for-byte unchanged. No mesh/layout/shader/instance-cache/lifecycle/runtime/SDK behavior change.",
+  "cause": "Original native_scene_resource_commit_cancels_and_retains_across_100_switches expects392 static mesh geometry/material bytes. Current originalstatic helper includes2 final148-byte instance buffers, yielding688. Existing combinedStaticGpuScope explicitly excludes dynamic output; helper no longer matches its statedscope.",
+  "repair": {
+    "static": "Unique mesh+animationprototype staticallocations and standalone sprite/override textures; original392-byte assertion unchanged.",
+    "owned": "Staticasset total plus mesh/primitive instancebuffers, sharedmaterialbindingpayload, selectedanimationoutputs and controllermodelGPUbytes. Existingbudgetadmission, evictions and group allowances use complete ownedtotal, never narrowstatic.",
+    "diagnostics": "Keep documented combinedStaticGpuPayloadBytes narrowstatic meaning; add ownedResourceGpuPayloadBytes and explicitscope reporting real688 aggregate. No sourcehashretagging."
+  },
+  "verification": {
+    "original": "Original100-switch GPU test plus current Rust regression/retained original261tests677assertions and R11-R15 current dependent receipts.",
+    "added": "ActualGPU scope test from same originalscene package checks static392, instances296, owned688; real budget392 rejects existing688, budget688 admits0 but rejects1, scene release returns both0. Never synthetic success from modelbyte arithmetic.",
+    "qualification": "No performanceacceptance from byte accounting. Current R15 historical30/48 acceptance remains recorded; current Rust-dependent delivery hashes become pending until rebuilt/revalidated."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "identity": "n08-publication-overlap-prototype/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "baseline": "artifacts/engine-product/N08/projection-source-reads-progress-bctj2ta4/result.json",
+  "scope": "Isolated diagnostic build only. Test whether one already admitted complete scheduled-Tick summary can publish after dispatch of the next permitted Worker request. Production sources and shared Rust scheduler stay unchanged until measured benefit and lifecycle checks justify integration.",
+  "ownership": "One private complete summary slot, no merging or dropping. Existing summary captures detached status and immutable render/audio snapshots before acknowledgement. Every next advance sends its request then synchronously drains the slot before input-submit publications; every nondeferred publication first drains it. Stop drains before generation/session teardown. Fallback timer16ms drains if no next request arrives. Clear slot and timer before invoking consumer; the slot never accumulates a second value. Shared native scheduler still serializes committed authoritative Ticks.",
+  "failures": "Synchronous consumer errors propagate through original control failure handling; fallback errors invoke the same control failure handler. Pause/overload/failure/stop and newer control publications drain the old committed summary first. No continued hidden queue, reliable-event coalescing, unvalidated-commit ACK, new process, changed step, removed guard or modified workload.",
+  "validation": ["single-slot exact FIFO/no-coalescing, fallback, drain, consumer failure with deterministic timer", "derived-source audit and fixed source snapshots", "ordinary original600warmup120input capture with full ledger and retirement checks", "explicit pre-dispatch and post-dispatch drain scalar events, positive publication/native-request overlap before claiming overlap"],
+  "diagnosticTrace": "Initial4096row run-vtwlve reached765Ticks and overwrote9612rows; retained as incomplete prefix evidence. Subsequent diagnostic builds use131072rows of6f64scalars (6291456bytes) to cover the longer unchanged workload. This changes only the observation ring; shared scheduler,publication slot,port limits,600warmup120input and100ms guard remain unchanged. It is not memory qualification.",
+  "qualification": "Experiment does not establish performance qualification or production delivery. Any positive result still requires integration,full lifecycle/failure checks and original acceptance."
+}

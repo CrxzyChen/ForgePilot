@@ -1,0 +1,15 @@
+{
+  "version": "r10-native-animation-delivery/1",
+  "fixtures": "Existing ordinary two-actor 1/4/8 material animation projection fixtures, unchanged controls and geometry",
+  "assertions": [
+    "Ordinary StudioGameBuildService development export includes each admitted animation source once, with its exact hash",
+    "Compiled scene catalog contributes animation dependencies beyond the entry scene",
+    "Changed source after compilation and conflicting expected hashes fail closed",
+    "Isolated exported Player advances 20 ticks and renders using package-only assets while source project path is absent and Node is absent from PATH",
+    "Tick-20 render payload and 320x240 pixels match the ordinary Studio projection reference",
+    "Tampered packaged source fails rendering with a revision error"
+  ],
+  "limits": { "sourceBytes": 4194304, "files": 4096, "totalBytes": 536870912 },
+  "scope": "Development export correctness and isolated executable/GPU rendering, not release, installed runtime, interactive window or clean-machine performance qualification",
+  "qualification": "NOT_RUN"
+}

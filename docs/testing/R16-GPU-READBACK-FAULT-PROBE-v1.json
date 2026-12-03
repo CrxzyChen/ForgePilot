@@ -1,0 +1,12 @@
+{
+  "identity": "r16-gpu-readback-owned-fault-probe/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "source": "scripts/engine/probe-r16-player-gpu-profile.rs",
+  "contract": "docs/testing/R16-PLAYER-GPU-CLOSE-PROFILE-v1.json",
+  "cases": ["empty", "deadline", "device-lost"],
+  "execution": "Compile a separate probe against the verified private Release build dependency artifacts and the exact production window_gpu_profile.rs. Each case owns a fresh GPU device. Nonempty cases submit one real offscreen clear pass with timestamp queries, without claiming a window presentation.",
+  "assertions": "Empty capture, expired deadline and a destroyed device must return FAIL within500ms, without a panic escaping the observer; explicitly drop all probe-owned resources. Preserve panics/errors as failure baseline, never make a lost device successful.",
+  "limits": "Offscreen fault boundary test only. It does not establish ordinary application UI/audio/worker/window retirement after observation failure, compositor presentation or performance qualification.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,24 @@
+{
+  "identity": "n08-complete-frame-window/1",
+  "status": "FROZEN_BEFORE_BUILD_CAPTURE",
+  "createdAt": "2026-10-20T10:06:07.616194+00:00",
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\prepare-complete-frame-window.mjs": "cd9ca1afd2e742d8ee41eb29ebf34488605330b0e7595279c8efe02de9016e3f",
+    "D:\\game-creator\\scripts\\engine-product\\capture-complete-frame-window.mjs": "8b575d5d217fd7a300fec8e29ed38cbb481078c776a54f0ebc9ba7a1312e0ae6",
+    "D:\\game-creator\\scripts\\engine-product\\complete-frame-browser-trace.mjs": "86c3079179d1cc9fe96b699f9c5ee1f1ea5323faa1f2f7ef37c5592fc859daaf",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-main-frame-gpu.mjs": "cce0916c2c2c33c7314147894048268804b3978b3f60cd553c86ddbb2c3f2693",
+    "D:\\game-creator\\scripts\\engine-product\\main-frame-gpu-observer.ts": "edf25aa68287690b235ad5d1ffb1f2f1b273a29c16d87a6ae4a1e2d4e895f6a9",
+    "D:\\game-creator\\scripts\\engine-product\\check-studio-engine-profile.mjs": "6503180f3dd2811dd14f97295fa41e389891de27d69c078e2ddc3c7b8b71e2d7",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-studio-engine-profile.mjs": "a333128280a58a1013c44db7096c1747690d37f67999536983b361d22604b0d0",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "7bba0126570b53158cba861e4b60d152c46ba458f1835fd53d06b48df0de9528",
+    "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb",
+    "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx": "924cab24935117c5b5ca08a948f13231fcd0e8207dc5b592636672d8e7447c99",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\clock-promoted-runtime-nc1j6a_4\\result.json": "0d224a25cd78d7ce2021c016aff82685ae8a71da257186f3d454516e9a948f9d",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\poll-flush-final-verification.json": "6a655dc6cc43eaba28f6bcce9b217f702ba6585881a522aa425aa9017337090e"
+  },
+  "method": "Current ordinary mixed1198fixture, existing current typed-clock native receipt. Retain original4200callbacks/600warm3600measured/ledger/pause/audio/retirement/12negative controls. At first progress observer >=600callbacks enable128GPUframes with four sequential shadow-clear/main-setup/main-draw/overlay-composite queries via existing observer, and bounded32MiB browser trace. Only existing main-fence polls collect query results; no extra fence/poll/scheduler.",
+  "analysis": "Require actual completed128frames/512queries reclaimed and unique Tick/draw containment. Two performance.mark startTime/trace timestamp offsets spread<=2us bind renderer thread. Join browser AnimationFrame/Render/Presentation by exact track/id and begin_frame_id; require whole GPU submission contained in a browser render span. Preserve all missing/terminal/unassociated boundaries. Present feedback is browser-reported, never proof a particular gameTick was displayed or physicalscanout. Include CPU callback,GPUcommand sum,fence-first-observation,browserpipeline latency and cadence separately; no sum/subtraction of independent quantiles.",
+  "decision": "Diagnostic, not qualification. Determine which measured boundaries exceed16.7ms and retain failures. No candidate, source edits, favorable timing retry, forcedGC or trace timing subtraction.",
+  "invariants": "Current no-flicker contextattributes measured and checked. FixedTick/fullworkload/fullvalidation/mainframebarrier/RAF-only/0and4msmax2tasks unchanged. Prior failures including foreignfeedbackGPUexit34,hostoverload and rejectedordinary candidates retained.",
+  "qualification": "NOT_RUN"
+}

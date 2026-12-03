@@ -1,0 +1,19 @@
+{
+  "identity": "n08-run-loop-observation-retirement/1",
+  "status": "FROZEN_BEFORE_FIX",
+  "createdAt": "2026-10-20T23:24:48.254878+00:00",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\native-runtime-stream-owner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-observation-retirement-before-m0lf300p\\studio\\workspace\\native-runtime-stream-owner.ts",
+      "sha256": "87fd0d7099fec991d85086865955e4e521c556e584c418ba9c8a3b72018dcd77"
+    }
+  ],
+  "failure": "artifacts/engine-functional/N08/run-loop-controller/run-ZBgTcK/result.json",
+  "invariants": [
+    "Retirement joins outstanding editor observation before closing its native process. Known cancelled inputs must be cancelled in the audit, never falsely applied or left unresolved.",
+    "Retirement forbids re-admitting remaining cancelled inputs; any input re-admitted before stop is cancelled by the real native retirement receipt.",
+    "Persistence retains its existing stop cancellation and no-new-write boundary. Observation joins must not extend the continuous Tick wait chain.",
+    "Keep original renderer settings and rerun ordinary window and input measurements against changed source."
+  ]
+}

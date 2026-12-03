@@ -1,0 +1,14 @@
+{
+  "version":"r10-live-runtime-product/1",
+  "scope":"Isolated full Studio build, product HTTP owner and bundled MCP launched by the native launcher using shared Codex launch configuration",
+  "assertions":[
+    "MCP and Workbench read the same nonempty runtime session identity and UI token",
+    "MCP UI patch changes visible mounted Game title without replacing existing DOM nodes",
+    "MCP UI activation followed by one step changes owning game position once, next step does not repeat event",
+    "Project startup, document preview and prior Workbench input scenarios remain passing",
+    "No connection token is returned to renderer or persisted in evidence",
+    "MCP child exits and runtime stops after gate"
+  ],
+  "notCovered":["real model turn","installed release","performance qualification"],
+  "qualification":"NOT_RUN"
+}

@@ -1,0 +1,8 @@
+{
+ "identity":"n08-cold-host-profile/1",
+ "failureBaseline":"artifacts/engine-functional/N08/bounds-version-window/run-5cLDwR/result.json",
+ "finding":"Unprofiled ordinary candidate paused at Tick31 with108541690ns host schedule debt before the600tick warmup completed. Earlier pre-change windows also failed at Tick43/133. Bounds work alone does not explain or resolve this failure.",
+ "method":"Use the exact failed collector and prepared candidate. Add loopback ephemeral inspector only to this owned Electron main child. Before first warmup resume, start main and renderer V8 CPU profilers at1000us. Stop/save both immediately after warmup scalar status observation, before asserting running. On earlier errors attempt capture before normal cleanup. Preserve every original capture assertion and overload threshold. No unchanged performance-window retry: this run gathers new cold-path CPU attribution.",
+ "bounds":"Each profile at most40000samples and32MiB. Keep raw nodes/samples/timeDeltas and start/end plus per-process clock brackets. Only own test process ports. Capture scalar bounds counters during early observation. Profile overhead can affect scheduling; sample weights cannot uniquely assign the cause of an unprofiled overload or prove wall-clock duration of any function.",
+ "acceptance":"A failed ordinary window remains FAIL even when profiles are usable. A successful later measured interval is diagnostic only and cannot erase the original cold failure. No CPU/GPU/OS timing subtraction or performance qualification."
+}

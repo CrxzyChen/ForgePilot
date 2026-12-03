@@ -1,0 +1,19 @@
+{
+  "identity": "n08-certificate-direct-unpack/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": {
+    "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-direct-unpack-before-a4d3msx8\\skin-output-certificate.ts",
+    "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+  },
+  "baseline": "artifacts/engine-product/N08/certificate-copy-progress-ky8cntbo/result.json",
+  "cost": "artifacts/engine-product/N08/studio-engine-profile-prepared-zN07yF/capture-QJE84T/presentation-phases.json",
+  "behavior": "For certificate texture uploads whose total vertex count is divisible by256, bind the existing validated source arena directly as PIXEL_UNPACK_BUFFER. Other counts retain original padded staging copy. Retain staging allocation/accounting8,470,528GPU/49,172CPU, allrange/source-size/GL/finite/tangent/boundschecks, wholeCPUfallback, originalfence and2prechecks, noflicker settings and unchanged quality. Source remains owned by pending pool transaction; no source or lifetime escape.",
+  "required": [
+    "Original12constructor/link faults and10actual production lifecycle/error/budget cases",
+    "Actual copy and texSubImage binding/byte assertions for direct aligned and original partial-row fallback",
+    "Game/Scene exactpixel/picking/idle/resize/device tests",
+    "Original120 ordinaryinput after600warmup; retain failure and restore ifnooverallbenefit"
+  ],
+  "qualification": "NOT_RUN"
+}

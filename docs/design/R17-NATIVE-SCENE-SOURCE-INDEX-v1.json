@@ -1,0 +1,26 @@
+{
+  "identity": "r17-native-scene-source-index/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "scope": "Cold-path compiler helper for derived scene source addresses. This helper is not Scene admission, filesystem authorization, a new SDK, a delivered package format or a registered Player/MCP capability.",
+  "input": "An explicit entry selection null plus at most256 semantic catalog selections, each with canonical project-relative path and captured Uint8Array source bytes. Copy each byte input before parsing/hashing; validate Scene schema identity and semantic scene ID only. The calling compiler must separately admit the complete Scene and verify its source revision. No disk access or inferred scene-ID-to-path conversion.",
+  "output": "native-scene-source-index/1 with exact fields format and entries. Each exact entry has selection, sceneId, path and sourceSha256. Selection null identifies the entry; semantic catalog selection keys remain distinct from sceneId. Preserve aliases including multiple selections pointing to one scene/file. Sort entry first, then selection by ordinal string order. Reject duplicate selections, missing entry or an ambiguous entry; do not collapse by sceneId.",
+  "bounds": {
+    "maxEntries": 257,
+    "maxSceneSourceBytes": 67108864,
+    "maxIndexAdmissionChargeBytes": 67108864,
+    "charge": "256 fixed plus128 per entry plus six times the UTF-16 lengths of selection, sceneId, path and SHA256. This conservative serialized upper bound is checked before constructing output. No new smaller scene/catalog limit; raw64MiB and entry+256 catalog count follow the existing compiler. Future package integration must also count index bytes within the original total compiled catalog budget; this helper does not grant additional package capacity."
+  },
+  "validation": "Reject unsupported source/index versions, invalid UTF-8/JSON, invalid semantic IDs, absolute/escaping/noncanonical paths, bad hashes, unknown metadata fields, duplicate/unsorted selections and over-budget sources/index. Return detached metadata. Lookup requires both exact selection and sceneId; unknown selection is unavailable, changed sceneId is stale. Never fallback to another alias or entry and never expose private slots/pointers.",
+  "errors": ["NATIVE_SCENE_SOURCE_INVALID", "NATIVE_SCENE_SOURCE_BUDGET", "NATIVE_SCENE_SOURCE_UNAVAILABLE", "NATIVE_SCENE_SOURCE_STALE"],
+  "acceptance": [
+    "Preserve four missing-module failure baseline cases before implementation.",
+    "All three current authoring fixtures: exact raw source hash/path/scene ID and no source changes.",
+    "Entry plus256 catalog selectors, aliases and reversed input ordering; duplicate/missing entry/unknown selection/stale scene rejection without fallback.",
+    "Malformed and changed schema/path/hash/extra-field/order cases, original64MiB raw boundary and one byte over, conservative index charge boundary, detached input/output ownership.",
+    "Verify this unreferenced helper does not enter the live cold-build actor/server dependency graph and frozen input hashes remain unchanged. Targeted lint/types and actual dependency guard.",
+    "Before availability: separately version and implement package/preview delivery, Player admission and source-selection lifetime, stable object/component identities, actual upload events, file/field/Tick lookup, host/UI delivery, cold/offline vertical journeys and failure controls. Those remain NOT_IMPLEMENTED/NOT_RUN after helper tests alone."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

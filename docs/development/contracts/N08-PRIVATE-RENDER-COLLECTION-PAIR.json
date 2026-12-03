@@ -1,0 +1,24 @@
+{
+  "identity": "n08-private-render-collection-pair/1",
+  "status": "FROZEN_AFTER_INITIAL_FAILURE_BEFORE_CONTROL_AND_REPEAT",
+  "initial": "artifacts/engine-product/N08/input-capture-page-prepared-DXnkcM/capture-KmglRP/input-latency-analysis.json",
+  "initialP95": 139.29470000000583,
+  "controlParent": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-Of9vRI\\prepared.json",
+  "candidate": "artifacts/engine-product/N08/input-capture-page-prepared-DXnkcM/prepared.json",
+  "sequence": "Existing candidate139.2947ms, then frozen control once, then current candidate once. Same120inputs1198objects32actorsDPI1, original100msbudget; no concurrent work. Preserve every outcome.",
+  "controlBinding": "Reuse complete prior ordinary executable and original observer/layout/project hashes. Exactly two changed source bindings are substituted by pre-implementation byte-identical snapshots; no executable or workload edits. Explicit frozen-control receipt, never claimed current production.",
+  "substitutions": [
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\native-runtime-publication.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\private-collection-before-dpzkbjns\\native-runtime-publication.ts",
+      "sha256": "24f880a2d07e8e8ef3dcf9d0d1ed19af92a3d21c62f5d5d14d651c40a5fbe333"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-render-bridge.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\private-collection-before-dpzkbjns\\native-render-bridge.ts",
+      "sha256": "2b7a0e8499854cccdeaa5e1486f660a90002f426d58bf50d98ec1ba753aa9157"
+    }
+  ],
+  "decision": "Keep the extra ownership shortcut only if both candidate P95 values are at least5ms below the single control P95 and all semantics/lifecycle pass. Otherwise restore exactly the two frozen production files, preserving the experiment and failures. This paired screen is not statistical/full qualification and cannot change100msbudget.",
+  "qualification": "NOT_RUN"
+}

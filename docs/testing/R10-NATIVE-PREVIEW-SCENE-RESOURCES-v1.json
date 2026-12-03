@@ -1,0 +1,13 @@
+{
+  "version": "r10-native-preview-scene-resources/1",
+  "assertions": [
+    "Select exact semantic ID and content hash across declared scenes; entry fast path remains",
+    "A different entry hash cannot shadow the requested secondary resource",
+    "Static GLB and animation worker preparation succeed for 13 secondary resources across 1/4/8 materials",
+    "Selected scene catalog, manifest, resource catalog, animation source and GLB are guarded against stale delivery",
+    "Duplicate manifest reads are deduplicated; missing identity, invalid paths and oversized metadata reject",
+    "Metadata reads are bounded to 1 MiB each and 64 MiB total per cold lookup"
+  ],
+  "scope": "Resource lookup and preparation only. Synthetic secondary metadata does not qualify scene compilation, switching, whole-project admission or WebGL rendering.",
+  "qualification": "NOT_RUN"
+}

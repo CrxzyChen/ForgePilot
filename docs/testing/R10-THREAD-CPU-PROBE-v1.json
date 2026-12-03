@@ -1,0 +1,26 @@
+{
+  "acceptanceId": "P59-02",
+  "revision": "r10-thread-cpu-probe/1",
+  "status": "FROZEN_DIAGNOSTIC",
+  "qualification": "NOT_RUN",
+  "command": "powershell.exe -NoProfile -File scripts/r10/probe-thread-cpu.ps1",
+  "warmupBusySamples": 20,
+  "busySamples": 200,
+  "busyTargetMs": 2,
+  "sleepSamples": 20,
+  "sleepTargetMs": 10,
+  "rules": [
+    "Sample the same thread around bounded busy work and sleep using GetThreadTimes, QueryThreadCycleTime and Stopwatch timestamps.",
+    "Retain every sample and API failure. Do not substitute zero on failure or discard slow samples.",
+    "Report kernel/user CPU counters in raw 100ns units and cycle counters as decimal strings; never convert CPU cycles to milliseconds.",
+    "Report zero CPU-delta count, smallest positive CPU delta and all distinct CPU deltas; these are observations, not a guarantee of API resolution.",
+    "Elapsed and API calls enclose slightly different intervals; this probe measures suitability and cannot qualify engine performance.",
+    "Do not change thread priorities, affinity, timer resolution, power settings or privileges.",
+    "Hash the runner and descriptor before and after execution; changed inputs invalidate the result."
+  ],
+  "sources": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadtimes",
+    "https://learn.microsoft.com/en-us/windows/win32/api/realtimeapiset/nf-realtimeapiset-querythreadcycletime",
+    "https://devblogs.microsoft.com/oldnewthing/20161021-00/?p=94565"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "identity": "r17-failure-ledger/1",
+  "status": "FROZEN_BEFORE_INVENTORY",
+  "seeds": [
+    {
+      "original": "docs/testing/R17-INDEPENDENT-CONSTRUCTION-STATUS.json",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\r17-failure-ledger\\prepared-d4t44_dn\\R17-INDEPENDENT-CONSTRUCTION-STATUS.json",
+      "sha256": "7f347198a4adba0f006f204ab1d3fd0174a651da6087a33204b0465e3117f7ba"
+    },
+    {
+      "original": "docs/testing/R17-ORIGINAL-CASE-ASSEMBLY-v2.json",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\r17-failure-ledger\\prepared-d4t44_dn\\R17-ORIGINAL-CASE-ASSEMBLY-v2.json",
+      "sha256": "11d96a0e3c2305713b7fa1af2367a7fdf069a2ffaa0b4e6eefed41ce06a03c76"
+    },
+    {
+      "original": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\r17-failure-ledger\\prepared-d4t44_dn\\R17-AUTHORING-CONTRACT-v1.json",
+      "sha256": "9c91998d015af97395ae8daa943aec8354118398cd1074e5e58328dd8eed0146"
+    }
+  ],
+  "originalCaseCount": 24,
+  "scope": "Transitive registered R17 result/record/budget-report JSON references reachable from frozen status, assembly and original contract, excluding source/hash maps. Includes referenced historical R16/R10 support without promoting it to R17 acceptance.",
+  "requirements": [
+    "Read actual case identities/status/errors/skips and retain parent JSON-pointer links; do not infer a report pass from process exit.",
+    "Preserve every registered historical failed/ignored/unmeasured result and explicit missing references; older failures are not current product regressions and newer PASS does not erase them.",
+    "Validate provided receipt hashes and capture actual referenced document hashes. Do not claim revalidation of all source/binary/snapshot inputs.",
+    "Map all 24 original cases to declared support and residual requirements. Cases with no executable closure remain NOT_RUN; ledger construction is not functional or performance acceptance.",
+    "Verify original three-preset three-cycle eight-operation authoring execution rows against the unchanged fixture rather than re-executing unchanged journeys."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,13 @@
+{
+  "revision": "r10-ui-viewport/1",
+  "scope": "Production ResizeObserver and latest-size scheduling, exercised in Electron; not Workbench/Player or physical DPI acceptance",
+  "queue": { "inFlight": 1, "pendingLatest": 1 },
+  "cases": [
+    "Real container size observation reaches native layout and updates DOM without replacing nodes",
+    "Several observed sizes during a held resize retain only the latest pending size",
+    "Dispose disconnects observation and clears pending size; late completion does not dispatch more work",
+    "Unchanged dimensions do not cause recurring native requests",
+    "Hidden zero-size container suspends resizing and restoring the same size does not redispatch"
+  ],
+  "qualification": "NOT_RUN"
+}

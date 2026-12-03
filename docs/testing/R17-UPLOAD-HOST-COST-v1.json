@@ -1,0 +1,32 @@
+{
+  "identity":"r17-upload-host-cost/1",
+  "status":"FROZEN_BEFORE_ACTORS",
+  "policy":"docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "originalCase":"P88-02-C4",
+  "parent":"artifacts/engine-functional/r17-upload-work-tick-pair/audit-lkq5qh95/audit.json",
+  "prepared":"artifacts/engine-functional/r17-animation-static-delivery/prepared-eycEJ1/prepared.json",
+  "profiles":[
+    "docs/testing/R17-PLAYER-UPLOAD-OBSERVER-PAIR-v5.json",
+    "artifacts/engine-functional/r17-upload-2d-texture-pair/fixtures-DFTgJz/sprite-atlas.profile.json",
+    "artifacts/engine-functional/r17-upload-2d-texture-pair/fixtures-DFTgJz/texture-64.profile.json",
+    "artifacts/engine-functional/r17-upload-controller-mixed-pair/fixtures-KAdULC/controller.profile.json",
+    "artifacts/engine-functional/r17-upload-controller-mixed-pair/fixtures-KAdULC/mixed-controller-sprites.profile.json"
+  ],
+  "entryOrders":[["human-service","source-mcp","packaged-mcp"],["packaged-mcp","source-mcp","human-service"],["human-service","source-mcp","packaged-mcp"]],
+  "operations":["uploads","static-uploads","mesh-uploads","controller-uploads","frame-uploads"],
+  "warmRequests":40,
+  "measuredRequests":500,
+  "intervalMs":100,
+  "limits":{"cellSeconds":180,"observerRequestTimeoutMs":70000,"observerWireBytesPerProcess":536870912,"maxResourceReadinessAttempts":100,"resourceReadinessSeconds":30},
+  "method":[
+    "Five unchanged current SDK10 source fixtures, three repetitions and three real delivery entries:45 separate actor/diagnostic sessions. Human-service calls the ordinary StudioCommandRegistry; source MCP uses the production server; private packaged MCP uses the previously verified application and native launcher. No installation/publication or active client changes. GUI timing is a separate pending surface, not inferred from human-service.",
+    "Each fresh private source copy is verified against its original fixture source hashes and compiled by the actual diagnostic session15 service. That service uses control14 and common resource-decode without native-window-input-trace; do not add trace/profile flags or subtract previous differently instrumented native timings as pure transport cost. Validate source revision/owner/session on every response.",
+    "Use two complete advancing renderer resource snapshots with exact expected path/hash/payload and relevant positive dynamic groups. Controller profiles additionally obtain an actual controller GPU reply with expected resource closure before warmup. Readiness is semantic resource presence, not scheduling steady state. Retain every attempt and fail at fixed100attempt/30second bounds.",
+    "Issue40warm requests then500measured requests, cycling the five operations at100ms requested pacing with one pending. Every category has8warm/100measured requests per entry/preset/repetition. Execute and retain late calls without dropping/rebasing; no favorable repeats. Measure call-to-return wall latency and full returned bytes plus actual native source Tick/render attempt/event/drop metadata. Human-service timing includes registry processing; MCP timing includes real request/reply/serialization/transport and synchronous observer transcript persistence.",
+    "Before warmup identify only the actor's live descendant tree through read-only CIM. Hold exact PID/creation identities with GetProcessTimes handles for actor, source server or packaged launcher/server and exactly one owned Player. Exclude the external CPU helper; record its scope. Take common per-process CPU snapshots before and after the measured request phase; these bracket the entire observer-plus-wait phase, not individual request causal CPU. Validate actual owned Player window96DPI1280x720 at both endpoints. No whole-machine CPU attribution or physical memory claim.",
+    "End with one renderer resource snapshot to retain observed source Tick progress, outside request latency timing; normal session close must have graceful exit0, teardownComplete, no forced/disposal fallback. Then close registry/MCP and observer. Preserve raw wire/journal, inputs, actor versions, hardware and all failures. Retire only owned test processes; never touch user clients.",
+    "This measures repeated explicit calls; the actual Workbench panel has explicit button actions and no automatic upload polling in the inspected source. No GUI performance inference, uninstrumented release baseline, cross-process pure-overhead subtraction, full-state equivalence, all-frame timing or formal qualification. No numeric overhead tolerance is invented."
+  ],
+  "performanceQualification":"NOT_RUN",
+  "formalAdmission":false
+}

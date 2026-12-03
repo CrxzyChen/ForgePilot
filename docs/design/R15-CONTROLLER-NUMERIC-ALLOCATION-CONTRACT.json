@@ -1,0 +1,13 @@
+{
+  "identity": "r15-controller-numeric-allocation/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "statusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "scope": "Remove temporary callback/term/matrix arrays in current pose numeric copying, conservative joint-box transforms and controller palette composition. Preserve original algorithms and arithmetic order, every original field/finite/affine/inverse/overflow admission, unit and morph validation. Add an internal Float64 caller-storage multiplication helper; keep the original multiplyAnimationMatrices public internal function and all original assertions unchanged. No SDK, content, protocol or source observation shape change.",
+  "ownership": "Palette preparation owns two16-lane Float64 scratch arrays for the whole synchronous call; no scratch escapes into the frame. Bounds owns one256-lane Float64 decoding scratch per call; output bounds remain detached. Pose numeric copies remain new ordinary arrays preserving signed zero. Retained extra memory zero; bounded transient scratch at most2304 bytes per active synchronous path.",
+  "numeric": "Do not reassociate matrix multiplication, omit all16 unused-joint matrix checks, alter the0-initialized four-term reduction, change f64/f32 rounding or allowances, early-return from successful corner tests, replace realGPU output readback, drop diagnostics or trust a raw caller packet. Original invalid/singular/overflow paths and whole-frame publication remain.",
+  "evidence": "Current source-specific short4GhLux default totalCPU P9519.3ms/completion15.8ms remains over16.7ms; report-only batch palette metrics were subsequently exposed. CDP158Ayb after-cold nonminified diagnostic observes transformed100558us, numeric copies68976us, multiplication42937us plus allocation/GC over64 source frames; no predicted improvement is accepted.",
+  "acceptance": "Freeze exact original bounds/palette/pose source oracles before editing. Compare actual32actor/four-skin ten-source-frame packing bytes and conservative f64 bounds, independent matrix multiply signed-zero/large/cancellation/overflow and malformed storage/alias cases, all original pose negatives and detached outputs. Keep original palette/bounds/pose test identities and assertions. Re-run actual normal cull/reference, cadence/device/lifecycle/pending input/PNG and fullGPU numeric/error cases. Isolated120warm600frame x3 and all original budgets remain required after any short improvement."
+}

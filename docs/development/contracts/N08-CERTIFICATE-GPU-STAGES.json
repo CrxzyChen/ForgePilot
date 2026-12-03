@@ -1,0 +1,27 @@
+{
+  "identity": "n08-certificate-gpu-stages/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "basis": "artifacts/engine-functional/N08/certificate-square-local/run-iuQ4RE/result.json",
+  "scope": "Isolated current original128part49152vertex pipeline, existing numeric/fault assertions retained. Four sequential nonoverlapping GPU TIME_ELAPSED queries: skinning submission; certificate staging copy/texture upload; certificate raster; pack/readPixels and state restoration. Same existing fence and original zero-time polls. CPU spans separately reported. No production timing or input qualification.",
+  "window": {
+    "warmup": 4,
+    "samples": 30,
+    "stages": [
+      "skin",
+      "transfer",
+      "raster",
+      "pack"
+    ]
+  },
+  "checks": [
+    "Every row exactly four finite nonnegative GPU ranges; no GPU disjoint result, active query, missing/duplicate stage or unknown name accepted.",
+    "Original360numeric comparisons/sixfault controls/foreign state/fulloutput bounds and all GL resources retired.",
+    "Capture all30samples after4warmups; no resampling or choosing favorable cohorts. Stage partition includes helper commands, not pure isolated kernel instruction cost."
+  ],
+  "hashes": {
+    "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts": "6f5fb7291d133abdcfd69184f3404f14f02564b97e854eb898f057cdcad1cb60",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593",
+    "D:\\game-creator\\scripts\\engine-product\\certificate-block64-probe.mjs": "7fe5d122dc4f78262d8d2fd56ee608c8a3ccecde2e7194cf42010310fa0f2559"
+  },
+  "qualification": "DIAGNOSTIC_ONLY"
+}

@@ -1,0 +1,19 @@
+{
+  "version": "r10-physics-prefab/1",
+  "status": "IMPLEMENTATION_TARGET",
+  "scope": "Native compiled program and guest SDK; ordinary project authoring and Player presentation require additional evidence",
+  "contract": "native-physics-prefabs/1",
+  "expectations": [
+    "Only an explicitly selected, validated immutable catalog exposes instantiatePhysicsPrefab",
+    "Root body IDs and transform bindings remap to semantic instance IDs; component pose is authoritative",
+    "Creation requires namespace authority, valid schemas, shared 256-intent budget and reserved world capacity",
+    "Pending removals do not grant capacity credit; newborn motion and deletion wait until the next Tick",
+    "Components appear at callback exit; solver queries remain at committed state until the engine phase",
+    "Guest failure restores component/ownership journals and inserts zero bodies; session is quarantined",
+    "Complete insertion initializes material, orientation, velocity, dynamics and collider once",
+    "2D and 3D creation, motion via writable transform or namespace authority over runtime births, destruction and ID reuse replay exactly",
+    "Malformed catalog, wrong dimension, missing transform, disabled or parented physical objects reject",
+    "Hot births do not capture solver checkpoints or reconfigure mass, dynamics or colliders after insertion"
+  ],
+  "performanceQualification": "NOT_RUN"
+}

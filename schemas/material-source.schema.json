@@ -1,0 +1,1183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ForgePilot material source foundation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "materialId",
+    "name",
+    "baseColor"
+  ],
+  "properties": {
+    "metallicRoughnessTexture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resourceId"
+      ],
+      "properties": {
+        "resourceId": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "occlusionTexture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resourceId"
+      ],
+      "properties": {
+        "resourceId": {
+          "$ref": "#/$defs/id"
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "pbr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metallic",
+        "roughness"
+      ],
+      "properties": {
+        "metallic": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "roughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "emissiveTexture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resourceId"
+      ],
+      "properties": {
+        "resourceId": {
+          "type": "string",
+          "maxLength": 160,
+          "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+        }
+      }
+    },
+    "normalTexture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resourceId"
+      ],
+      "properties": {
+        "scale": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "resourceId": {
+          "type": "string",
+          "maxLength": 160,
+          "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+        }
+      }
+    },
+    "emissiveFactor": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "outline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "color"
+      ],
+      "properties": {
+        "width": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "color": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "toon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "threshold",
+        "softness",
+        "shadowColor"
+      ],
+      "properties": {
+        "bands": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8
+        },
+        "lightDirection": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "not": {
+            "const": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "softness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "shadowColor": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "alphaMode": {
+      "enum": [
+        "OPAQUE",
+        "MASK",
+        "BLEND"
+      ]
+    },
+    "alphaCutoff": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "doubleSided": {
+      "type": "boolean"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "materialId": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "\\S"
+    },
+    "baseColor": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "baseColorTexture": {
+      "type": "object",
+      "required": [
+        "resourceId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resourceId": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "water": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "skyTexture",
+        "waveScale",
+        "waveSpeed",
+        "waveStrength",
+        "shoreNormal",
+        "shoreOffset",
+        "foamWidth",
+        "foamStrength",
+        "deepColor",
+        "shallowColor",
+        "reflectionStrength"
+      ],
+      "properties": {
+        "version": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "skyTexture": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "resourceId"
+          ],
+          "properties": {
+            "resourceId": {
+              "type": "string",
+              "maxLength": 160,
+              "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+            }
+          }
+        },
+        "waveScale": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100
+        },
+        "waveSpeed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "waveStrength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "shoreNormal": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          }
+        },
+        "shoreOffset": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "foamWidth": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100
+        },
+        "foamStrength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "deepColor": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "shallowColor": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "reflectionStrength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "surfaceY": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "refractionStrength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "absorptionDistance": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100
+        },
+        "sceneReflectionStrength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "version": {
+                "enum": [2, 3]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "surfaceY",
+              "refractionStrength",
+              "absorptionDistance",
+              "sceneReflectionStrength"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "surfaceY"
+                  ]
+                },
+                {
+                  "required": [
+                    "refractionStrength"
+                  ]
+                },
+                {
+                  "required": [
+                    "absorptionDistance"
+                  ]
+                },
+                {
+                  "required": [
+                    "sceneReflectionStrength"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "graph": {
+      "oneOf": [
+        {
+          "title": "Material graph /1",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "nodes",
+            "outputs"
+          ],
+          "properties": {
+            "version": {
+              "const": 1
+            },
+            "nodes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "value"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "constant"
+                      },
+                      "value": {
+                        "oneOf": [
+                          {
+                            "type": "number",
+                            "minimum": -10000,
+                            "maximum": 10000
+                          },
+                          {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 3,
+                            "items": {
+                              "type": "number",
+                              "minimum": -10000,
+                              "maximum": 10000
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "name"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "input"
+                      },
+                      "name": {
+                        "enum": [
+                          "time",
+                          "uv",
+                          "worldPosition",
+                          "baseColor",
+                          "emissive",
+                          "roughness"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "a",
+                      "b"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "add"
+                      },
+                      "a": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "b": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "a",
+                      "b"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "multiply"
+                      },
+                      "a": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "b": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "value"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "sin"
+                      },
+                      "value": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "value"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "saturate"
+                      },
+                      "value": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "value",
+                      "channel"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "component"
+                      },
+                      "value": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "channel": {
+                        "enum": [
+                          "x",
+                          "y",
+                          "z"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "a",
+                      "b",
+                      "factor"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "mix"
+                      },
+                      "a": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "b": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "factor": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "baseColor": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                },
+                "emissive": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                },
+                "roughness": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Material graph /2",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "nodes",
+            "outputs",
+            "layerTexture"
+          ],
+          "properties": {
+            "version": {
+              "const": 2
+            },
+            "nodes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "value"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "constant"
+                      },
+                      "value": {
+                        "oneOf": [
+                          {
+                            "type": "number",
+                            "minimum": -10000,
+                            "maximum": 10000
+                          },
+                          {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 3,
+                            "items": {
+                              "type": "number",
+                              "minimum": -10000,
+                              "maximum": 10000
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "name"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "input"
+                      },
+                      "name": {
+                        "enum": [
+                          "time",
+                          "uv",
+                          "worldPosition",
+                          "baseColor",
+                          "emissive",
+                          "roughness",
+                          "worldXZ",
+                          "localXZ",
+                          "worldNormal"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "a",
+                      "b"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "add"
+                      },
+                      "a": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "b": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "a",
+                      "b"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "multiply"
+                      },
+                      "a": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "b": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "value"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "sin"
+                      },
+                      "value": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "value"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "saturate"
+                      },
+                      "value": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "value",
+                      "channel"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "component"
+                      },
+                      "value": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "channel": {
+                        "enum": [
+                          "x",
+                          "y",
+                          "z"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "a",
+                      "b",
+                      "factor"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "mix"
+                      },
+                      "a": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "b": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "factor": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "value"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "abs"
+                      },
+                      "value": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "value"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "noise"
+                      },
+                      "value": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "op",
+                      "channel",
+                      "uv"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "op": {
+                        "const": "sample"
+                      },
+                      "channel": {
+                        "enum": [
+                          "baseColor",
+                          "layer"
+                        ]
+                      },
+                      "uv": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "baseColor": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                },
+                "emissive": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                },
+                "roughness": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                }
+              }
+            },
+            "layerTexture": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "resourceId"
+              ],
+              "properties": {
+                "resourceId": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "dependentSchemas": {
+    "metallicRoughnessTexture": {
+      "required": [
+        "pbr"
+      ]
+    },
+    "pbr": {
+      "not": {
+        "required": [
+          "toon"
+        ]
+      }
+    },
+    "alphaCutoff": {
+      "required": [
+        "alphaMode"
+      ],
+      "properties": {
+        "alphaMode": {
+          "const": "MASK"
+        }
+      }
+    },
+    "water": {
+      "required": [
+        "pbr"
+      ],
+      "properties": {
+        "pbr": {
+          "properties": {
+            "metallic": {
+              "const": 0
+            }
+          }
+        },
+        "alphaMode": {
+          "const": "OPAQUE"
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "toon"
+            ]
+          },
+          {
+            "required": [
+              "outline"
+            ]
+          },
+          {
+            "required": [
+              "normalTexture"
+            ]
+          },
+          {
+            "required": [
+              "metallicRoughnessTexture"
+            ]
+          },
+          {
+            "required": [
+              "emissiveTexture"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "alphaMode"
+        ],
+        "properties": {
+          "alphaMode": {
+            "const": "BLEND"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outline": {
+            "properties": {
+              "width": {
+                "const": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "graph"
+        ]
+      },
+      "then": {
+        "required": [
+          "pbr"
+        ],
+        "properties": {
+          "alphaMode": {
+            "const": "OPAQUE"
+          },
+          "baseColor": {
+            "prefixItems": [
+              {},
+              {},
+              {},
+              {
+                "const": 1
+              }
+            ]
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "water"
+              ]
+            },
+            {
+              "required": [
+                "toon"
+              ]
+            },
+            {
+              "required": [
+                "outline"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 160,
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+    }
+  }
+}

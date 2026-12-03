@@ -1,0 +1,13 @@
+{
+  "revision": "r10-ui-document/1",
+  "acceptanceId": "P62-02",
+  "scope": "Rust source document parsing, hierarchical layout and interaction composition, not native project admission or rendering",
+  "cases": [
+    "Versioned JSON menu parses and produces anchored buttons at 1280x720 and 1920x1080; routed pointer activates semantic ID",
+    "Parent clipping, visibility and enable state constrain descendant interaction",
+    "Unknown version/fields, duplicate IDs, missing/forward parents, invalid anchors and excessive text reject",
+    "Source-order paint contract and parent-before-child admission are deterministic"
+  ],
+  "budget": { "maxNodes": 4096, "maxTextBytes": 65536, "maxSourceBytes": 4194304 },
+  "command": "python -X utf8 scripts/check-r10-ui-kernel.py"
+}

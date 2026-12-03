@@ -1,0 +1,38 @@
+{
+  "identity": "n08-certificate-copy-integration/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Bounded current ordinary morph certificate integration, with existing pool fence and publication owner. COPY allocation only when certificate budget/capacity admission succeeds; unsupported/sync/full-CPU fallback admission remains READ. Valid uncertain outputs retain full CPU validation after existing fence. No other context, scheduling, quality, threshold or budget changes.",
+  "resourceMode": "Private immutable OwnedSkinOutputArena records read/copy usage; pool only borrows wholly unleased matching-size AND matching-mode arenas. Mismatched spare is retired before allocation, never reallocated while leased. Shader/GL/fence/ordered transaction checks remain intact.",
+  "evidence": [
+    "artifacts/engine-functional/N08/gpu-certificate-copy/run-Ss2fPD/result.json",
+    "artifacts/engine-functional/N08/gpu-certificate-copy-pairs/run-Idoffm/result.json",
+    "artifacts/engine-functional/N08/gpu-morph-production-window/run-vMOiFK/result.json",
+    "artifacts/engine-functional/N08/input-diagnostics-off/run-Gw3KI0/result.json",
+    "artifacts/engine-functional/N08/input-diagnostics-off/run-C0xnnY/result.json"
+  ],
+  "ordinary": "One paired trial104.8769ms versus control119.3715ms; both FAIL100ms, no stable qualification claimed. Final conditional implementation requires actual ordinary measurement plus original full fields, budget transitions and lifecycle.",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-copy-integration-before-2up8h2ie\\selected-skin-output-pool.ts",
+      "sha256": "a127ffb808b290da4b878068e0a82e5472065771ddbbbb0f648956c72a2d41e1"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-copy-integration-before-2up8h2ie\\webgl-animation-skinner.ts",
+      "sha256": "53207f84a1105e6f4cb9e72f170fdad4d4f6e71e007050fde2a15d471edf3e27"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animated-model-resource.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-copy-integration-before-2up8h2ie\\webgl-animated-model-resource.ts",
+      "sha256": "7d7f14c16d2f68513f0d845e6f90974c42d5a05f87c2bf3b50b3661e67e8ff9b"
+    }
+  ],
+  "required": [
+    "Reuse matching COPY arena without allocation; old live COPY remains untouched during READ budget fallback and vice versa",
+    "Exact GPU allocation/accounting at mode switch, rollback/cancel and zero resources",
+    "All original unchanged field/numeric/state failures, explicit versioned optional-cache budget fixture retained",
+    "Original pool full multi-chunk/capacity fallback uses READ",
+    "Actual Game/Scene rendering/picking/resize/device lifecycle; current-source ordinary120input, no qualification from isolated timing"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+ "identity":"r15-sprite-instance-cache/1","parent":"r15-sprite-source/1","frozen":true,"remainingDecisions":[],
+ "scope":"PRIVATE_RENDERER_INSTANCE_OUTPUT_NOT_A_NEW_SDK_OR_PUBLIC_HANDLE",
+ "before":"Ordinary sprite branch creates a64byte instance buffer and16byte affine buffer for every draw/frame. Source mapping is not a measured performance qualification; original R15 failure baseline and captured64sprite before pixels remain immutable.",
+ "ownership":"Renderer generation owns private instance slots. Slots never appear in IR, SDK or render protocol. Draw order and existing GpuSprite64byte layout remain unchanged. Output buffers may reuse slots after removal; no gameplay-visible identity depends on them.",
+ "rules":"At most65536 private slots. Prepare and validate every pixel region before acquiring/drawing a frame. Allocate two buffers for newly live slot; compare byte-exact finite instance and affine values, upload only changed buffers. Unchanged frames allocate/upload zero sprite-instance buffers; texture/filter changes retain correct content binding. Release vanished slots and all buffers when last sprite leaves; rebuild from detached inputs after device recreation.",
+ "counters":"bufferAllocations, bufferReleases, outputUploads, outputBytes, liveSlots are cumulative per renderer generation. They measure dynamic instance output, distinct from static texture/mesh uploads. Camera/render-target uploads remain separate and are not claimed zero.",
+ "acceptance":"Explicit real GPU case uses64 instances, unchanged second frame, one affine/tint change, removal and renderer reconstruction; verify exact work deltas and unchanged captured pixels. Source64window parity and original multisample/mixed-pipeline case rerun. These checks do not establish600frame/full512mesh32actor CPU/GPU/input qualification."
+}

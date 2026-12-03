@@ -1,0 +1,25 @@
+{
+  "acceptanceId": "P60-01",
+  "fixtureRevision": "native-spatial3d-project/2",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Explicit /7 3D transform and spatial bounds project, native process and embedded program; no 3D presentation qualification",
+  "fixtures": [
+    "Generated native project, three-level 3D hierarchy plus static object, four local bounds; typed script queries before and after parent mutation retain last committed Tick snapshot",
+    "Three separate process continuations from checkpoint 7 exactly match source Tick receipts and checkpoint state",
+    "Discovery exposes data-and-spatial-3d only for /7; /6 rejects 3D builtins, unsupported manifest rejects; explicit /6 restore of /7 checkpoint rejects without replacing live state",
+    "Invalid ordered bounds and uint32 layers reject native open; compiled program preserves bounds3d-snapshot/1; embedded NativeProgram opens checkpoint 7 world. Current 3D Player packaging must explicitly reject with NATIVE_RENDER_UNSUPPORTED.",
+    "Rendering remains explicitly unsupported for 3D components; no physics, automatic mesh bounds, default template upgrade or performance claim"
+  ],
+  "comparison": "Exact state/receipt equality across processes; expected axis-aligned point-to-box distances exact for integer fixture coordinates",
+  "platform": "Windows x64, repository Cargo.lock/package-lock.json, debug native-runtime and current Node",
+  "commands": [
+    "cargo build -p ai-game-script-host --bin native-runtime --offline",
+    "cargo test -p ai-game-script-host --lib --offline",
+    "node scripts/check-r10-native-spatial3d-project.ts",
+    "node scripts/check-r10-native-spatial-project.ts",
+    "node scripts/check-r10-native-sdk-description.ts"
+  ],
+  "report": "artifacts/r10-native-spatial3d-project-v2/run-*/result.json",
+  "supersedes": "native-spatial3d-project/1: first execution exposed intentional 2D-only packaging gate; packaging success remains NOT_IMPLEMENTED until 3D presentation is implemented. This fixture verifies public headless integration, not full P60/P61 acceptance."
+}

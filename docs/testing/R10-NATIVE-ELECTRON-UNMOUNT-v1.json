@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "fixture": "Existing native-render-2d Electron fixture at 1280x720; ordinary mode, actual EngineViewport removal and remount",
+  "expectations": [
+    "Preserve all existing press, release, DOM focus transfer, pixel and static-object assertions",
+    "Press Right after focus checks; committed actor moves exactly 40px",
+    "Remove EngineViewport through React state while Right remains held; cleanup emits exactly one release into production Studio registry and commits exactly one Tick with unchanged actor position",
+    "Remount from the latest frame; actor position matches the pre-unmount held frame, then a late Chromium key-up emits no extra input or Tick",
+    "A fresh press and release after remount move exactly 40px once and stop, proving the new viewport remains usable",
+    "Exact received sequence is four press/release pairs, final actor position is [4,0], all recorded source and binary hashes remain unchanged",
+    "Repeat in three fresh Electron/native sessions and retain individual reports"
+  ],
+  "command": "node scripts/check-r10-native-render-electron.ts --unmount",
+  "scope": "React lifecycle keyboard-release correctness through real Electron and native runtime; Chromium input and HTTP test bridge, not OS input latency, window blur, hidden-document behavior, full Workbench IPC or release performance qualification"
+}

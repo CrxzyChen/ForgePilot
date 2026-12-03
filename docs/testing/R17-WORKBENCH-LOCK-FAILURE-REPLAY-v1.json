@@ -1,0 +1,53 @@
+{
+  "identity": "r17-workbench-lock-failure-replay/1",
+  "status": "FROZEN_BEFORE_TARGETED_REPLAY",
+  "failedMatrix": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-workbench-capture-cost-pair\\matrix-rwTnfd\\result.json",
+    "sha256": "7517f2bfe72a4d2b04f24aae1a8c2dc895383b3b9975a6d7860c573c4959d97f"
+  },
+  "failedCell": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-workbench-capture-cost-pair\\matrix-rwTnfd\\1-mixed-common\\result.json",
+    "sha256": "5c2c41af2be4a1f9126c93b5762098af42b8c743e448c9ab401a8a9789afb705"
+  },
+  "diagnosticAudit": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-workbench-capture-cost-pair\\workspace-lock-faults-ajzdj3p6\\audit.json",
+    "sha256": "c685d7539edd148e887d7e73369fed9fc9752e6d7a39b2c784ddba89492c2522"
+  },
+  "prepared": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-workbench-authoring-cost\\prepared-fuklVo\\prepared.json",
+    "sha256": "10106ab1c3fd966a38c3617b3cf3f0885089c195b0ce813399fb8c6b4020b29f"
+  },
+  "sourceRoot": "D:\\game-creator\\artifacts\\engine-functional\\r17-workbench-capture-cost-pair\\matrix-rwTnfd\\1-mixed-common\\project",
+  "modes": [
+    "common",
+    "full"
+  ],
+  "contentSize": [
+    1440,
+    920
+  ],
+  "limits": {
+    "singleReplyBytes": 134217728,
+    "compressedRepliesBytes": 8589934592,
+    "actionSeconds": 90,
+    "baselineUndoSeconds": 10,
+    "cellSeconds": 5400,
+    "pilotCellSeconds": 1800,
+    "metadataJournalBytes": 268435456
+  },
+  "procedure": "Two fresh private apps in fixed common then full order. Each gets a byte-identical clone of the failed project including its775durable change records and current history. Execute only the exact failed mixed ordinal88 slot7 proposal, ordinary complete metadata/file review, approve/apply, then ordinary Edit-menu undo. Compare the forward source against an independent ordinary registry on a second clone; restore exactly the failed-prefix source, not the original initial fixture. Stop the diagnostic on its first failure; no automatic retry.",
+  "invariants": [
+    "Validate every original project file against the failed matrix artifact index before cloning; verify both clone inventories before opening.",
+    "Bind current prepared app and admit exactly the independently checked lock-diagnostics source delta against the failed matrix.",
+    "Retain the original renderer timing, receipt observation, full review, stored approval receipt, source and normal-close assertions.",
+    "Original failed artifacts must remain unchanged; prior15not-yet-undone changes remain part of the replay starting state."
+  ],
+  "limitsOfInference": [
+    "Fresh process and cloned path do not reproduce the old process age, OS pipe identity or host scheduling conditions.",
+    "Two single-operation observations are diagnostic, not latency or observer equivalence qualification.",
+    "A successful replay does not repair or erase the failed full matrix.",
+    "This diagnostic does not authorize skipping the incomplete full pair or starting the GUI cold-build gate."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

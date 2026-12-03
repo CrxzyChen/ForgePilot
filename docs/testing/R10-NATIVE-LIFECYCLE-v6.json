@@ -1,0 +1,37 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-lifecycle/6",
+  "status": "FROZEN_EXPECTATIONS",
+  "previousRevision": "R10-NATIVE-LIFECYCLE-v5.json",
+  "fixture": {
+    "objects": 512,
+    "active": 256,
+    "cycles": 100,
+    "repetitions": 3,
+    "settleSeconds": 5,
+    "steadyWindowSeconds": 60,
+    "sampleIntervalMs": 500,
+    "retention": "Closed session wrappers retained for each trial to detect payload retention; no forced GC",
+    "warmupSeconds": 10,
+    "build": "release"
+  },
+  "budgets": {
+    "privatePeakMiB": 1024,
+    "privateSteadyMiB": 768,
+    "privateGrowthMiB": 16
+  },
+  "expectations": [
+    "Each cycle opens an observed /5 project with presentation-components/1, runs 8 ticks, checkpoints/restores and runs 8 more, then queries active and static custom components through bounded native observation and closes",
+    "Restore keeps authoritative state and changes session identity; final active updates=16",
+    "After close plus five seconds, session worker lease released, native child exited, parent requests empty, transport/observer disposed and presentation cleared; exactly one bounded idle compiler worker remains and is included in parent private bytes",
+    "Three independent Node trials each run100 cycles; all recorded native PIDs have exited",
+    "Windows parent and native child private memory sampled while resident; parent first/last60-second steady-window median growth <=16MiB; peak <=1024MiB and final steady <=768MiB",
+    "No GPU path is instantiated; GPU counters N/A for this headless world/session test; QuickJS process memory included in native private bytes, not separately claimed VM-heap qualification",
+    "After the final steady measurement, drain idle pool and assert idle=0 and retiring=0; baseline and final windows both include the idle cache"
+  ],
+  "commands": ["node scripts/check-r10-native-presentation-memory.ts"],
+  "report": "artifacts/r10-native-lifecycle-v6/run-*/result.json",
+  "qualification": "NOT_RUN",
+  "scope": "P59-02 host/world/observer lifecycle; not Player/GPU/resource/audio/UI lifecycle or30-minute P63 soak",
+  "change": "Default Studio now uses native presentation-component deltas plus on-demand custom state queries. This v6 runner exercises that production host policy. Keep v5 runner and failed results; object/activity counts, cycles, windows, release build, retained wrappers, bounded idle worker and all memory thresholds remain unchanged. Full checkpoint and every final component assertion remain. No disabled validation, forced GC, smaller workload or concealed cache drain."
+}

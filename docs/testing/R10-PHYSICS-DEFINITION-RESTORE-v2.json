@@ -1,0 +1,20 @@
+{
+  "version": "r10-physics-definition-restore/2",
+  "inherits": "R10-PHYSICS-DEFINITION-RESTORE-v1.json",
+  "build": "debug development runtime; correctness only",
+  "matrix": {
+    "dimensions": ["2d", "3d"],
+    "origins": ["initial", "born", "reborn"],
+    "mutations": ["collider width", "rigidbody mass", "transform scale"],
+    "repetitions": 3
+  },
+  "expected": [
+    "Valid evolved snapshots restore in each origin mode",
+    "A deleted initial object may be replaced at the same ID by an authorized physical prefab with different immutable data",
+    "Each changed definition fails SDK_PHYSICS_CHECKPOINT_INVALID before live identity, Tick or components change",
+    "Existing direct/Worker physical-prefab save and continue-execution regression remains passing"
+  ],
+  "command": "node scripts/check-r10-physics-definition-authority.ts",
+  "report": "artifacts/r10-physics-definition-restore-v2/run-*/result.json",
+  "cost": "Cold restore indexes component records and checks source prefab candidates; no additional per-Tick work"
+}

@@ -1,0 +1,8 @@
+{
+  "identity": "n08-presentation-continuation-cold-boundary/1",
+  "status": "FROZEN_BEFORE_FIX",
+  "before": "D:\\game-creator\\artifacts\\engine-product\\N08\\presentation-continuation-cold-before-goex462o\\result.json",
+  "finding": "Zero-delay preparation could run during cold start before React removed the previous NATIVE_CONTROLLER_VIEWPORT_REQUEST_INVALID status. Original injected fence probe rejected Pending surfaced as failure. Preserve the failure; do not change original probe or readiness assertions.",
+  "change": "Only schedule inter-RAF preparation after a validated renderTick is already published. Initial cold resource/admission recovery remains on original RAF-only path. Existing-picture continuations keep zero-delay first task and4ms second, max2perRAF. Pending snapshots never claim a new published Tick.",
+  "scope": "No cold-start speedup or performance acceptance claim. Verify original two-context delayed-fence and exact overlapping-frame tests unchanged before continuing measurements."
+}

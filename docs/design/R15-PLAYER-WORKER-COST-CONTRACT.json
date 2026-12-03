@@ -1,0 +1,13 @@
+{
+  "identity": "r15-player-worker-cost/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "statusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "baseline": "Actual whole Release Player y0UWXj measured 25.409–32.781 CPU ms/source Tick. Two actual readonly thread observations Htfmg1/vchC6j identify native-simulation and main as the consumers. Default Worker performs NativePlayer.step, full detached JSON snapshot materialization and controller Value-to-typed palette conversion without separate stage accounting. Existing complete-frame timers exclude this worker. Runtime CPU8 budget belongs to independently measured Runtime process; a whole Player comparison is a stronger diagnostic bound, not a substitute for that gate.",
+  "selection": "Private opt-in AI_GAME_PLAYER_WORKER_PROFILE=1..3600 diagnostic records actual elapsed step, snapshot and controller-frame preparation intervals for each Tick command, with source session/revision/Tick, outcome and per-stage call counts. Defaults off without timer/row allocation. Bounded rows preserve overrun as TRUNCATED and actual omitted counts. Shutdown emits detached structured diagnostic to stderr, outside window and SDK protocols. Persistence/source replacement and errors retain existing semantics.",
+  "ownership": "Worker-local diagnostic only, no world/VM/GPU handles leave ownership. Clock is observation only and never enters authoritative state. Timers bracket actual stage execution and exclude channel wait, rendering and unrelated window work; stage wall time is not OS process CPU or end-to-end latency.",
+  "acceptance": "Default/observed actual rendered PNG and committed state remain equal, original test identities/assertions preserved. Stage counts/errors/source identity and bounded capacity verified. Actual exact-parent Release window measures120warm600sourceTicks with original source journey and work. Numeric parent budgets unchanged. Diagnosis cannot count as P83-02 acceptance or authorize gameplay-specific shortcuts.",
+  "qualification": "NOT_RUN"
+}

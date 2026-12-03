@@ -1,0 +1,19 @@
+{
+  "identity": "studio-gpu-native-heap-sparse/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "task": "N08-01",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-sdPmFi/candidate.json",
+  "failure": "artifacts/engine-product/N08/studio-startup-memory-matrix-y4_96ra3/result.json",
+  "diagnosticFailure": "artifacts/engine-product/N08/studio-gpu-native-heap-Ic8i22/result.json",
+  "partialInventory": "artifacts/engine-product/N08/studio-gpu-native-heap-Ic8i22/native-heap-partial-analysis.json",
+  "baseProtocol": "docs/development/contracts/N08-GPU-NATIVE-HEAP-ATTRIBUTION.json",
+  "options": {"mode": "gpu", "samplingRate": 262144, "stackMode": "native-with-thread-names"},
+  "boundaries": [6, 7, 8, 18, 19, 20, 36, 37, 38],
+  "change": "Increase only the native diagnostic sampling interval from 64 KiB to 256 KiB. This reduces expected sampling frequency fourfold and sacrifices precision; it does not change product code, cache capacities, any memory threshold or workload. The 64 KiB diagnostic failed at lifetime 15 with 2108.765561ms host debt, while the unprofiled allocator diagnostic completed all 39 lifetimes. That establishes a reason to test a lower-observation-cost method, not causality or a scheduling fix.",
+  "preflight": "Repeat the base protocol's actual installed Electron nine-dump preflight with these exact options. Require nonempty GPU heaps, request GUID, module maps and one separate ordinary allocator group in every trace. Preserve the controlled provider-failure case. Missing samples remain failure; do not increase workload or retry unchanged merely to obtain a sample.",
+  "collection": "After preflight, run one original 39-lifetime actual native-bootstrap Workbench diagnostic with all forty assertions, 4680 captures, audio32, DPI transitions, source changes, teardown and original 100ms overload protection. Add only fixed GPU profiling and the base nine diagnostic boundaries. Preserve first failure; no numerical retry, forced GC, cache trim, extra warmup or reduced workload success.",
+  "analysis": "Reuse exact symbol identity and disjoint allocation-row analysis from the base protocol, admitting only the frozen 256 KiB option. Include all three same-DPI brackets and decreases. One weighted allocation can represent a large share; do not treat absent sampled sites as zero real allocation or small differences as an exact growth estimate. Native owner counters remain a separate overlapping view.",
+  "bounds": "Base protocol bounds unchanged: nine sealed traces, 32 MiB each, 1 MiB IO reads, 15-second command/seal timeouts, original 1200-second watchdog, local matching symbol archive only. No installation, publication or active-client replacement.",
+  "qualification": "DIAGNOSTIC_ONLY",
+  "limitations": ["Overhead reduction is expected from the changed sampling interval, not yet measured or accepted. Any further overload remains failure with unknown causality until separately supported.", "Complete sampled diagnostics still cannot qualify uninstrumented memory or erase the earlier failures."]
+}

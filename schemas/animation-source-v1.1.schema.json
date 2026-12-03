@@ -1,0 +1,395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forgepilot.dev/schemas/animation-source-v1.1.schema.json",
+  "title": "ForgePilot Animation Source 1.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "animationId",
+    "ticksPerSecond",
+    "nodes",
+    "skeletons",
+    "skins",
+    "clips"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1.0"
+    },
+    "animationId": {
+      "$ref": "#/$defs/id"
+    },
+    "ticksPerSecond": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 48000
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "skeletons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/skeleton"
+      },
+      "minItems": 0,
+      "maxItems": 128
+    },
+    "skins": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/skin"
+      },
+      "minItems": 0,
+      "maxItems": 256
+    },
+    "clips": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/clip"
+      },
+      "minItems": 0,
+      "maxItems": 1024
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 160,
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+    },
+    "pose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["translation", "rotation", "scale"],
+      "properties": {
+        "translation": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000.0,
+            "maximum": 1000000000000.0
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000.0,
+            "maximum": 1000000000000.0
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "scale": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000.0,
+            "maximum": 1000000000000.0
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "parentId", "pose"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pose": {
+          "$ref": "#/$defs/pose"
+        }
+      }
+    },
+    "skeleton": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "bones"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "bones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          },
+          "minItems": 1,
+          "maxItems": 1024
+        }
+      }
+    },
+    "skin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "skeletonId",
+        "meshResourceId",
+        "bindMatrix",
+        "bindings",
+        "vertices",
+        "meshPartId",
+        "bindingMode"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "skeletonId": {
+          "$ref": "#/$defs/id"
+        },
+        "meshResourceId": {
+          "$ref": "#/$defs/id"
+        },
+        "bindMatrix": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000.0,
+            "maximum": 1000000000000.0
+          },
+          "minItems": 16,
+          "maxItems": 16
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["boneId", "inverseBindMatrix"],
+            "properties": {
+              "boneId": {
+                "$ref": "#/$defs/id"
+              },
+              "inverseBindMatrix": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                "minItems": 16,
+                "maxItems": 16
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 1024
+        },
+        "vertices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["vertexId", "influences"],
+            "properties": {
+              "vertexId": {
+                "$ref": "#/$defs/id"
+              },
+              "influences": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["boneId", "weight"],
+                  "properties": {
+                    "boneId": {
+                      "$ref": "#/$defs/id"
+                    },
+                    "weight": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 1
+                    }
+                  }
+                },
+                "minItems": 1,
+                "maxItems": 8
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 1000000
+        },
+        "meshPartId": {
+          "$ref": "#/$defs/id"
+        },
+        "bindingMode": {
+          "type": "string",
+          "enum": ["rest-pose", "mesh-to-joint"]
+        }
+      }
+    },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "tick", "value"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "tick": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000.0
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1000000000000.0,
+                "maximum": 1000000000000.0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1000000000000.0,
+                "maximum": 1000000000000.0
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          ]
+        },
+        "inTangent": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1000000000000.0,
+                "maximum": 1000000000000.0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1000000000000.0,
+                "maximum": 1000000000000.0
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          ]
+        },
+        "outTangent": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1000000000000.0,
+                "maximum": 1000000000000.0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1000000000000.0,
+                "maximum": 1000000000000.0
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          ]
+        }
+      }
+    },
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "target", "path", "interpolation", "keys"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "id"],
+          "properties": {
+            "kind": {
+              "enum": ["bone", "node"]
+            },
+            "id": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "path": {
+          "enum": ["translation", "rotation", "scale"]
+        },
+        "interpolation": {
+          "enum": ["STEP", "LINEAR", "CUBICSPLINE"]
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "minItems": 1,
+          "maxItems": 65536
+        }
+      }
+    },
+    "clip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "durationTicks", "tracks"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "durationTicks": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000.0
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/track"
+          },
+          "minItems": 1,
+          "maxItems": 4096
+        }
+      }
+    }
+  }
+}

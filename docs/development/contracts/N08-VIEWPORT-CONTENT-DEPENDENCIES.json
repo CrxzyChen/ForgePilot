@@ -1,0 +1,46 @@
+{
+  "identity": "n08-viewport-content-dependencies/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\viewport-content-before-7rt4_ky5\\EngineViewport.tsx",
+      "sha256": "6069c0786511489788cc120326c539669b0ae3288ea53ae4b6a2320bd99c0bc7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\viewport-content-before-7rt4_ky5\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-resource-targets.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\viewport-content-before-7rt4_ky5\\viewport-resource-targets.ts",
+      "sha256": "7111e0b1b455cd5355a293fafe50ea832a5a7785e90f0fbaeab7d93dd61eadac"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\viewport-content-before-7rt4_ky5\\webgl3d-renderer.ts",
+      "sha256": "3503fbb638b449b694c9c97a60ae1a4b484fbaa168bf4973bad4abc977e9da4c"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\viewport-content-before-7rt4_ky5\\webgl-animation-skinner.ts",
+      "sha256": "53207f84a1105e6f4cb9e72f170fdad4d4f6e71e007050fde2a15d471edf3e27"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/pose-content-progress-o4fahcrv/result.json",
+  "candidate": "Separate admitted private 3D resource dependency version from current committed frame. Reuse existing resource target selection; compare selected strings, image descriptors and rendering classifications. Never compare full worlds or materialize numeric actors. Generic and 2D inputs retain original content versions.",
+  "invariants": [
+    "Latest draw, preparation and picking use frameSource.getFrame; selected snapshot is only dependency anchor.",
+    "Catalog, non-drawable/controller payload fields, envelope lifetime and resource bindings invalidate. Project/visibility changes replace selector.",
+    "Same-realm private payload and owned-controller proofs required. Generic mutable/accessor behavior unchanged.",
+    "No changes to GL validation, fences, numeric admission, no-flicker composition, READ usage, 2 prechecks, input budget or fixture load."
+  ],
+  "validation": [
+    "Original frame source tests and new dependency/resource/lifetime/fallback tests.",
+    "Actual admitted private controller Electron game/scene PNG, input/picking, idle, device recovery and release comparison against frozen source.",
+    "Ordinary 120 input candidate/control measurement; no diagnostic pass relabeled as qualification.",
+    "Typecheck and targeted lint; report actual failures and coverage."
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,20 @@
+{
+  "identity": "studio-offscreen-preparation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\offscreen-preparation-before-5cqxhe_x\\webgl3d-renderer.ts",
+      "sha256": "f93001610d78480b4112b7c2a6b3a1a2fe4c16a6d69d3d6386ccfa30f539b3fc"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-caIu4v/capture-7pXS5y/input-latency-analysis.json",
+  "behavior": "For actually preserved asynchronous WebGL contexts only, render the fully validated detached candidate into the owned offscreen linear target during preparation. Do not clear or draw the default framebuffer until RAF crosses the final draw-ready barrier. Nonpreserved and synchronous paths retain their early barrier. Keep normal composition (desynchronized false), whole Tick publication, cancellation and all budgets.",
+  "checks": [
+    "Prior default framebuffer pixels remain stable at offscreen-ready barrier",
+    "Final PNG equals frozen reference; pointer/Scene/resize/device lifecycle remain equivalent",
+    "No visible publication or cadence commit from a preparation task",
+    "Actual ordinary120input/600warmup measure, no subtraction; preserve failures"
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,37 @@
+{
+  "version": "native-animation-clocks/1",
+  "catalog": [
+    {
+      "id": "animation:test",
+      "ticks_per_second": 60,
+      "clips": [
+        {
+          "id": "clip:move",
+          "duration_ticks": 60
+        },
+        {
+          "id": "clip:other",
+          "duration_ticks": 20
+        }
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "id": "animation-instance:a",
+      "key": {
+        "object": "actor:a",
+        "component": "instance:clock"
+      },
+      "animation": "animation:test"
+    },
+    {
+      "id": "animation-instance:b",
+      "key": {
+        "object": "actor:b",
+        "component": "instance:clock"
+      },
+      "animation": "animation:test"
+    }
+  ]
+}

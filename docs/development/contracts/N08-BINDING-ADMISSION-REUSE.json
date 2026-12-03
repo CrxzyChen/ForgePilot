@@ -1,0 +1,13 @@
+{
+  "identity": "n08-binding-admission-reuse/2",
+  "task": "N08-02",
+  "supersedes": "N08-BINDING-ADMISSION-SHARING.json: scope-only sharing passed functional controls but did not reduce real fixture admissions because its four skins are distinct; retain run-QSCFXM failure.",
+  "scope": "Retain the latest fully admitted binding for each exact static clock/source/skin tuple in the constructing projection world. Reuse only inside a synchronous shared-clock scope after freshly observing the clock.",
+  "key": ["constructing world identity", "clock object", "clock component", "source path", "source hash", "skin ID", "selected-residency version"],
+  "comparison": "Object.is on all 11 playback scalar fields, including both speed fields. Reconstruct those fields from the newly observed clock before comparison. No Tick-only or clock-object-only proof.",
+  "ownership": "Never return cache seeds. Return independent binding/state/speed records. Unscoped reads still fully observe and parse. Different worlds cannot reuse retained bindings.",
+  "capacity": "At most 4096 exact static tuples and one latest binding per tuple. No history, no growth with Tick count. Projection retirement releases bindings and world together; restore constructs a new projection.",
+  "invalidation": "Every distinct changed playback value runs the original parser. A failed read never overwrites the last valid binding or seeds scoped clocks. Every new scope re-observes current clock type, enabled state and value, even at the same Tick. Nested scopes and exceptions restore/release scoped maps.",
+  "validation": ["all pre-existing clock-sharing assertions unchanged", "same-Tick changes, all playback fields, invalid values and caller mutation", "immediate frozen-before/current 450-Tick complete render/audio/UI/summary equality and measured admission counts", "ordinary window unchanged continuous warmup and overload threshold"],
+  "qualification": "NOT_RUN; no lowered fixture, Tick or frame/input budget."
+}

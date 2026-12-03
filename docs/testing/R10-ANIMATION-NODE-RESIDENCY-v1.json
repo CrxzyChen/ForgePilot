@@ -1,0 +1,23 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "animation-node-residency/1",
+  "scope": "Real Player node bindings 1.5, 1.6, 1.7; historical neutral control-mesh/morph fixtures copied into isolated roots; not native SDK animation admission or timing qualification",
+  "fixtures": ["p51-node-scene-0HBSps", "p51-node-layer-runtime-31T5Jq", "p51-node-machine-runtime-gxCs0Y"],
+  "trace": "Two actors share each source/GLB with different morph weights and positions. Capture pre-change pixels and draw sort centers. Render three unchanged frames after the change, compare baseline and uncached output, reject altered publication and invalid binding, release resources.",
+  "assertions": {
+    "coldSourceParsesPerCase": 1,
+    "coldModelDecodesPerCase": 1,
+    "coldStaticUploadsPerCase": 1,
+    "warmAdditionalWork": 0,
+    "pixelDifference": 0,
+    "sortCenterDifference": 0,
+    "staticAllocationShared": true,
+    "dynamicVertexBuffersDistinct": true,
+    "prototypeBoundsUnmodified": true,
+    "changedPublicationRejected": true,
+    "invalidBindingRejected": true,
+    "releasedEntriesAndPayload": 0
+  },
+  "command": "python -X utf8 scripts/check-r10-animation-node-residency.py --baseline <pre-change-run>",
+  "performanceQualification": "NOT_RUN"
+}

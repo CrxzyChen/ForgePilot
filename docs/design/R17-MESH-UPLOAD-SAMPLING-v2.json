@@ -1,0 +1,13 @@
+{
+  "identity": "r17-mesh-upload-sampling/2",
+  "status": "FROZEN_BEFORE_REVISED_FIXTURE_AND_SAMPLING",
+  "parent": "r17-mesh-upload-events/1",
+  "failure": "artifacts/engine-functional/r17-mesh-upload-events/live-tu7_0eyo/result.json",
+  "observed": "128 next-attempt reads captured30 actual mesh-instance calls and zero material-data-settings calls. Source/component assertions passed, but category coverage failed; forced owned-child cleanup is not a normal close pass.",
+  "fixture": "Five ordinary Game SDK objects retain different imported meshes, update transform and roughness each tick, and toggle normalTexture every5ticks with phase offsets0..4. These authored changes naturally release/recreate dynamic data bindings. No observer-triggered cache invalidation, replay, forced upload, or synthetic snapshot injection.",
+  "sampling": {"explicitReads":512,"delayMs":25,"stopOnFirstEvent":false,"historyInProduction":false},
+  "assertions": "Keep all source/object/component/resource-hash/byte/timing/owner/strictness/inherited-operation/normal-close assertions. Require both actual categories and actual instance buffer-write within the fixed run; zero-event reads remain valid observations. No adaptive retry until success.",
+  "limits": "Diagnostic coverage fixture only; does not establish latency, observer overhead, memory, GPU qualification or original-case acceptance.",
+  "qualification":"NOT_RUN",
+  "formalAdmission":false
+}

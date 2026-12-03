@@ -1,0 +1,14 @@
+{
+  "identity": "r17-player-diagnostic-commands/5",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "parent": "docs/design/R17-PLAYER-GPU-SHADOW-DIAGNOSTICS-v1.json",
+  "originalCase": "P88-02-C1",
+  "selection": "Explicit diagnostic session/5 selects native control/4 and GPU observation/2. Sessions/1 through /4 retain their original selection and response contracts. Default manual GUI start selects /5; no startup or periodic polling is added.",
+  "admission": "Strict exact-key v2 main and shadow data; measured shadow uses u64 decimal strings and integer subtraction before conversion, precedes main pass in the same frame; NOT_EXECUTED requires null timestamps/duration. Version mismatch, invalid state, duration disagreement, reversed/overlapping pass order, unknown keys and oversized data are rejected. Preserve 16KiB GPU payload, 540672-byte native frame and 1MiB ordinary response limits.",
+  "delivery": "Shared human registry, source and isolated bundled MCP, actual Workbench panel/preload/IPC and native Player. Return session/source revision/owner/frame/device with measured stages; no renderer handles. No release installation or publication.",
+  "ui": "Existing Midnight Workshop panel displays separate main and shadow values with shared frame identity. Absent shadow says not executed, never zero. Raw integer timestamps remain inspectable at narrow width and 150% content zoom. Old v1 data retains its explicit shadow exclusion. Existing cancellation, late reply rejection, close ownership, historical label and no-retry behavior remain.",
+  "verification": "Keep original v4 tests/assertions. Capture missing v5 entry failures first; new negative protocol controls, current real human/source/bundled/native paths, controlled Electron state/geometry and full Workbench journey are separately recorded.",
+  "limits": "No GPU upload, compute, queue wait, presentation/compositor, physical scanout or complete performance qualification. R16 formal dependency and 33/48 remain; second physical audio stays DEFERRED_NOT_RUN.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

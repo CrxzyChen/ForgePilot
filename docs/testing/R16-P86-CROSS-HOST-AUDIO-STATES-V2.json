@@ -1,0 +1,25 @@
+{
+  "identity": "r16-p86-cross-host-audio-states/2",
+  "status": "FROZEN_BEFORE_ADAPTER_CORRECTION",
+  "inherits": "docs/testing/R16-P86-CROSS-HOST-AUDIO-STATES.json",
+  "previousResult": "artifacts/engine-functional/r16-p86-cross-host-audio-states/run-m5goaui3/result.json",
+  "previousOutcome": "V1 actually executed tick1 oracle successfully but read enabled from voice.value instead of ComponentData/object metadata. Its two dependent comparisons failed. The on/off comparison incorrectly required an audio payload on all700 publications although both actual logs have687 explicit no-change publications. All four FAIL records and original source remain unchanged; neither issue proves a product mismatch.",
+  "corrections": "Derive active from checkpoint ComponentData.enabled (serde defaulttrue, omitted only when true) AND checkpoint.object_metadata[semantic object].effective.enabled, using the installed core DTO contract. Compare all700 publication records, requiring matching null/no-change rows and comparing all13 actual non-null audio messages after removing snapshot.session only. Keep revision/tick/member order/baseSequence and every payload field. Reuse the exact already executed tick1 oracle after source/binary/package/command/artifact binding; execute only remaining four fixed references. No raw data normalization or host recollection.",
+  "primarySchema": "crates/engine-core/src/lib.rs",
+  "oracleReuse": {"1": "artifacts/engine-functional/r16-p86-cross-host-audio-states/run-m5goaui3/observed-1.json"},
+  "ownerDeferral": "docs/testing/R16-SECOND-OUTPUT-DEFERRAL.json",
+  "scope": "Same supporting cross-host audio semantic comparison as v1, with explicit current wire-schema adaptation. Whole UI/window/default-path integration and full P86 remain separate.",
+  "sources": {
+    "fixture": "artifacts/engine-functional/R16/public-audio-journey-source/run-Jb50Gr/result.json",
+    "player": "artifacts/engine-functional/R16/release-player-build/run-tLtCKl/result.json",
+    "studioApplicability": "artifacts/engine-functional/r16-scheduled-audio-cohort/product-adopted-1shhxl5r/source-readmission-hix3ac2p/result.json",
+    "nativePair": "artifacts/engine-functional/r16-native-audio-work/prepared-v2-qpkt6fa0/pair-v2-0gekdvek/result.json",
+    "nativeAudit": "artifacts/engine-functional/r16-native-audio-work/prepared-v2-qpkt6fa0/pair-v2-0gekdvek/audit-v2-43zreip9/result.json"
+  },
+  "ticks": [1,481,511,541,661],
+  "parameters": {"voices":32,"clips":4,"actualJourneyCommittedTicks":700,"seed":1601},
+  "coverageLimits": ["Audio semantic cross-host proof only; whole UI/pixel/input integration still needs separate assembly.","One real endpoint; physical switch DEFERRED_NOT_RUN.","Publication equivalence is not callback CPU or full timing neutrality."],
+  "criteriaWorkloadBudgetsOrProductChanged": false,
+  "qualification": "NOT_RUN",
+  "formalProgress": "33/48;R16accepted3/6;P86-01workAuthorizedByOwnerDeferral"
+}

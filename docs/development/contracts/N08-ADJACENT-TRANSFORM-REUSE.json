@@ -1,0 +1,12 @@
+{
+  "identity": "n08-adjacent-transform-reuse/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "source": "D:\\game-creator\\studio\\presentation\\native-render-projection.ts",
+  "sourceSha256": "2d59e3be807c6c6a2993a22bb32b8d1a04bc81c886a03f61bbb26796dc546615",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\adjacent-transform-candidate-rzjh9_rp\\original.ts",
+  "basis": "artifacts/engine-product/N08/current-transform-sharing-census-yTKYcw/census.json",
+  "scope": "One previous dynamic conversion held only inside one NativeRenderProjection update. Every changed matrix still calls original native3dTransform validation/conversion. Only after complete conversion, exact Object.is of all16world lanes can reuse preceding detached immutable world+transform result. Existing unchanged-object identity path untouched. No public protocol/cache handle, no crossTick retained cache, no game/resource special cases.",
+  "retention": "Actual neutral624tick600warm24frame canonical payload equality (normalize only session identity), original invalidation/error/lifecycle checks, whole encode/transfer/decode local median>=10% with noP95regression, then ordinary120input control plus2candidate <=100msP95 and no control regression>5ms, relevant4200window and source binding. Never claim qualification from subtreecounts.",
+  "numerics": "All finite/affine/quaternion decomposition checks still execute for each changed matrix. Exact world comparison includes signedzero. Cached results are private converter allocations, not caller-frozen objects. Shared outputs remain frozen before publication."
+}

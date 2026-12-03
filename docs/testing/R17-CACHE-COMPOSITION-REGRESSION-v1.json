@@ -1,0 +1,12 @@
+{
+  "identity": "r17-cache-composition-regression/1",
+  "status": "FROZEN_BEFORE_COMPOSITION_FIX",
+  "parent": "docs/design/R17-MANAGED-NATIVE-COMPILE-CACHE-v1.json",
+  "failure": "artifacts/engine-functional/r17-managed-native-cache-verification/run-oU5cTX/result.json",
+  "scope": "Current source compute-client -> fixed compute-service-host -> serveComputeService -> ChangeSet preview worker. Isolated storage and copied neutral 2d project; no active client replacement.",
+  "cases": ["ordinary-preview-populates-owned-native-cache", "subsequent-preview-keeps-source-and-bounded-retention"],
+  "assertions": "Actual awaitingApproval result, unchanged project source, native cache files observed after confirmed task closure, settled owner receipt within frozen retained budgets. Two real previews only: not cache hit instrumentation or latency qualification.",
+  "baseline": "Run the same assertions on current incorrect connection argument before changing production. Keep the failed receipt and input snapshots.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

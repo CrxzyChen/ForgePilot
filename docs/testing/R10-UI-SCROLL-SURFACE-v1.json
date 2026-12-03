@@ -1,0 +1,18 @@
+{
+  "revision": "r10-ui-scroll-surface/1",
+  "fixture": "tests/fixtures/r10-ui-source/list.ui.json",
+  "scope": "Source to native host to production View and real Electron pointer input; scrolling is invoked by the View API, not a wheel event",
+  "sizes": [
+    [1280, 720],
+    [1920, 1080]
+  ],
+  "cases": [
+    "101 source nodes render without structural replacement during scrolling",
+    "Electron pointer activates row:0 before scrolling and row:99 at the end",
+    "Scrolling back restores row:0 and click activation",
+    "Identical effective offset skips snapshot transport and painting",
+    "Both views and native processes close without residual nodes"
+  ],
+  "qualification": "NOT_RUN",
+  "wheelIntegration": false
+}

@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,mkdtempSync,copyFileSync,writeFileSync} from 'node:fs';
+import {resolve,join,basename} from 'node:path';
+import {build} from 'esbuild';
+import {hashFile,readJson} from './evidence.ts';
+
+const reviewPath=resolve('artifacts/engine-functional/r18-studio-phases/prepared-zxQl7G/renderer-review.json');
+assert.equal(hashFile(reviewPath),'f6c8946c73b0d83957eea1f2666abcb26418c6e17075c121ed5b885c7851e4f4');
+const review=readJson(reviewPath);
+for(const[p,h]of Object.entries(review.bindings))assert.equal(hashFile(p),h,p);
+assert.equal(review.status,'VERIFIED_DIAGNOSTIC_ONLY');
+const base=resolve('artifacts/engine-functional/r18-render-transfer-ownership');mkdirSync(base,{recursive:true});
+const out=mkdtempSync(join(base,'baseline-'));
+const sourcePaths=['studio/workspace/native-runtime-publication.ts','studio/workspace/runtime-publication-subscription.ts','studio/electron/renderer/runtime-publication-port.ts'];
+const sources=sourcePaths.map(p=>{const source=resolve(p),snapshot=join(out,basename(p));copyFileSync(source,snapshot);return{source,sha256:hashFile(source),snapshot};});
+const oracle=join(out,'original-publication.mjs');
+const result=await build({entryPoints:[sourcePaths[0]],outfile:oracle,bundle:true,platform:'node',format:'esm',target:'node22',metafile:true});
+const dependencies=Object.fromEntries(Object.keys(result.metafile.inputs).map(p=>[resolve(p),hashFile(p)]));
+const contract={identity:'r18-render-transfer-ownership/1',status:'BASELINE_FROZEN_IMPLEMENTATION_NOT_STARTED',originalCases:['P91-01-C3','P91-02-C1','P91-02-C3','P92-01-C4'],basis:{path:reviewPath,sha256:hashFile(reviewPath)},sources,dependencies,oracle:{path:oracle,sha256:hashFile(oracle)},baseline:{rendererRuntimeAdmissionAndOwnershipMedianMs:review.runtime.admissionAndOwnership.p50Ms,uiSynchronousMedianMs:review.ui.synchronousTotal.p50Ms,matchedUiDeliveryMedianMs:review.ui.matchedHostDelivery.p50Ms,scope:'Actual mixed private Studio diagnostic; not causal or numerical qualification. CPU self samples identify ImmutableRenderTransport.copy among recurring costs.'},candidate:'Evaluate consuming the exclusively owned structured-clone graph received by the private MessagePort instead of applying the generic caller-graph copying path. Retain the generic default and its descriptor/getter/copy semantics. Do not use this mode for contextBridge callbacks, SDK inputs or caller graphs.',requiredInvariants:['Only the actual private MessagePort subscription may select transfer ownership. No public protocol or SDK change.','Deep immutable subscriber snapshots, exact values and old-baseline isolation; no external mutable graph retained.','All original stream versions, full/delta/reuse, controller and audio identity, missing base, wrong session/revision/sequence, ordered ACK and 256-message capacity behavior preserved.','Cold replace, project/session replacement, stale delivery, failure, unsubscribe and refresh recovery stay explicit; no dropped messages, early UI ACK or removed validation.','Ownership cache must be weak and subscription-owned; no unbounded retained source graph, history or global strong cache.'],acceptance:['Compare the candidate and frozen original on real structured-clone message deliveries; complete snapshots and error outcomes must match.','Meaningful rejection/lifecycle controls, default caller isolation/getters/sparse-array semantics and existing publication/port suites retain their identities/assertions.','Measure repeated ownership work and actual mixed Studio at unchanged fixture after functional gates; require a measured reduction before adoption. Revert candidate if no meaningful benefit.','Actual five-event window recovery, normal close, exact process retirement and reviewed build/source applicability.','No complete performance qualification from this diagnostic, and no unchanged60minute/RSS matrix rerun.'],qualification:'NOT_RUN',formalAdmission:false};
+const path=join(out,'frozen.json');writeFileSync(path,JSON.stringify(contract,null,2)+'\n');
+console.log(JSON.stringify({path,sha256:hashFile(path),oracle:contract.oracle,sources:sources.map(s=>({path:s.source,sha256:s.sha256}))}));

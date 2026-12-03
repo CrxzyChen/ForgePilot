@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "2.0.0-alpha.1",
+  "id": "fixture:scene",
+  "name": "Native 2D render bridge",
+  "space": "2d",
+  "objects": [
+    {
+      "id": "fixture:camera",
+      "name": "Camera",
+      "enabled": true,
+      "parentId": null,
+      "order": 0,
+      "components": [
+        {
+          "id": "instance:camera",
+          "type": "render:camera2d",
+          "enabled": true,
+          "data": { "zoom": 1, "primary": true, "clearColor": "#101820" }
+        }
+      ]
+    },
+    {
+      "id": "fixture:actor",
+      "name": "Moving shape",
+      "enabled": true,
+      "parentId": null,
+      "order": 1,
+      "components": [
+        {
+          "id": "instance:transform",
+          "type": "core:transform2d",
+          "enabled": true,
+          "data": {
+            "position": { "x": 0, "y": 0 },
+            "rotation": 0,
+            "scale": { "x": 1, "y": 1 }
+          }
+        },
+        {
+          "id": "instance:shape",
+          "type": "render:shape2d",
+          "enabled": true,
+          "data": { "size": { "x": 2, "y": 2 }, "color": "#e7b85d", "layer": 1 }
+        }
+      ]
+    },
+    {
+      "id": "fixture:static",
+      "name": "Static shape",
+      "enabled": true,
+      "parentId": null,
+      "order": 2,
+      "components": [
+        {
+          "id": "instance:transform",
+          "type": "core:transform2d",
+          "enabled": true,
+          "data": {
+            "position": { "x": -4, "y": 2 },
+            "rotation": 0,
+            "scale": { "x": 1, "y": 1 }
+          }
+        },
+        {
+          "id": "instance:shape",
+          "type": "render:shape2d",
+          "enabled": true,
+          "data": { "size": { "x": 1, "y": 1 }, "color": "#49cddd", "layer": 0 }
+        }
+      ]
+    }
+  ]
+}

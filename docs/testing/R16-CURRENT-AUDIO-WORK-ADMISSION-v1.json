@@ -1,0 +1,29 @@
+{
+  "identity": "r16-current-audio-work-admission/1",
+  "status": "FROZEN_BEFORE_CASE_ASSEMBLY",
+  "originalCase": "P85-02-C4",
+  "scenario": "32声音运行，记录解码、混音/队列与内存",
+  "expected": "共享音频驻留，热运行重复解码0；音频I/O不阻塞玩法输入",
+  "scope": "Current original C4 functional/work facts. No whole task, timing neutrality, callback CPU, physical input, RSS trend, GPU or performance qualification.",
+  "native": {
+    "io": "artifacts/engine-functional/r16-native-audio-work/prepared-io-9kn67vz5/pair-io-sqtgsvy5/io-audit-vgxu2cew/result.json",
+    "work": "artifacts/engine-functional/r16-native-audio-work/prepared-io-9kn67vz5/pair-io-sqtgsvy5/audit-uw1r1qw6/result.json",
+    "required": "Original700ticks32voices, fourdecodes,1536000sharedPCMbytes, zero hot repeat, bounded queues, actual positive mixer contributions and full retirement. Both18posted inputs accepted/committed once; original at-least-one nonzero input bracket enclosed by one real inventory span. Actual count7 is reported, not compared to a historical incidental count8."
+  },
+  "studio": {
+    "workAndInput": "artifacts/engine-functional/r16-current-studio-audio-work/prepared-xqo3f5wc/audit-g5vtngle/result.json",
+    "directOrigin": "artifacts/engine-functional/r16-current-studio-audio-work/prepared-s68qwvd0/audit-7_fk4zh8/result.json",
+    "originControls": "artifacts/engine-functional/r16-current-studio-audio-work/prepared-s68qwvd0/device-controls.json",
+    "required": "Current ordinary32voices/fourdecodes/1536000sharedPCMbytes, zero hot repeat, bounded queue and zero retired ownership; actual normal addressed input ACK enclosed by one observed load/decode await. Current direct192source records and actual deadline-origin joins pass separately with original11plus new8corrupted-evidence controls.",
+    "applicability": "The first pair has both actual pending-input assertions and source-work PASS but its later-clock exact20ms assumption FAIL. The origin pair adds only bounded reversible observation; its direct origin/source association and work PASS. Its off input ACK crosses from decode to the next load, so its single-span assertion stays FAIL; its on independent publication-clock offset stays FAIL, while direct source-owned association passes. These facts are not whole-pair PASS. Every product/source/build/fixture binding must match; original reads/calls/errors/cleanup are controlled. No timing neutrality or qualification is inferred across methods."
+  },
+  "output": "artifacts/engine-functional/R16/current-audio2-output/run-psJau2/result.json",
+  "pcmCache": "artifacts/engine-functional/R16/pcm-warm-cache/run-dcd7x7/result.json",
+  "assertionPreservation": "Retain original11output identities and720tick batches1/4/8, original7PCM cache identities, native work/input assertions, source-work and original11clock corruption controls. All failed observations remain immutable. Do not rerun unchanged pairs or relabel missing enclosure/independent-clock failures.",
+  "memoryBoundary": "Actual shared PCM/queue/owner bytes satisfy this case's recorded resource-work dimension; they do not establish whole-process peaks or bounded RSS trends. Later P86 qualification remains incomplete as defined by the original assembler and acceptance policy v2.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "wholeTask": "INCOMPLETE",
+  "secondPhysicalEndpoint": "DEFERRED_NOT_RUN",
+  "formalProgress": { "accepted": 33, "total": 48, "R16": "3/6", "R17": "0/6" }
+}

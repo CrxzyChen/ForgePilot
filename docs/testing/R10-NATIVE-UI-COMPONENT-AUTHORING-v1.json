@@ -1,0 +1,13 @@
+{
+  "acceptanceId": "P59-04",
+  "revision": "native-ui-component-authoring/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "Discover ui:state with the compiler-owned schema fields through human and actual MCP component.types",
+    "Shared scene.component.add and MCP proposal/application can author ui:state without custom schema overrides",
+    "Legacy reports unsupported; native without UI state catalog reports not-selected; catalog/4 requires native-project/5 through /8; malformed selection reports invalid-configuration",
+    "Selection discovery does not read catalog contents or claim runtime validation, GPU or performance qualification",
+    "Authored component feeds existing UI state bindings and three independent native sessions produce the same checkpoint"
+  ],
+  "command": "node scripts/check-r10-native-ui-write-parity.ts"
+}

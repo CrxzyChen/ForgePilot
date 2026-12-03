@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { packRuntimeSnapshots } from '../../studio/runtime-host/runtime-snapshot-pages.ts';
+import { runtimeReportView } from '../../studio/workspace/runtime-report-view.ts';
+import { runEngineGate } from './evidence.ts';
+const snapshots=Array.from({length:24},(_,tick)=>({tick,scene:{objects:[{id:'fixture:large',text:'中'.repeat(30000)},{id:'fixture:small',value:tick}]}}));
+const report={status:'completed',tick:24,sessionId:'session:archive',generation:1,snapshotPages:packRuntimeSnapshots(snapshots),diagnostics:[]};
+const hash=()=>createHash('sha256').update(JSON.stringify(report)).digest('hex'),before=hash();
+await runEngineGate('R17','r17-studio-ai-delivery/1','P88-02-trace-archive-pages','LOSSLESS_COMPRESSED_STORAGE_PROJECTION',[
+  {id:'archive-complete-pagination',run(){const recovered:unknown[]=[];let offset=0,pages=0;for(;;){const page=runtimeReportView(report,{section:'snapshots',offset,limit:100}) as {items:unknown[];total:number;nextOffset:number|null};assert(Buffer.byteLength(JSON.stringify(page))<=1048576);assert.equal(page.total,24);recovered.push(...page.items);pages++;if(page.nextOffset===null)break;assert(page.nextOffset>offset);offset=page.nextOffset;}assert.deepEqual(recovered,snapshots);assert.equal(hash(),before);return{pages,rows:24,storageUnchanged:true};}},
+  {id:'archive-summary-filter-and-identity',run(){const summary=runtimeReportView(report) as {view:string;traceId:string;counts:{snapshots:number}};assert.equal(summary.view,'summary');assert.equal(summary.counts.snapshots,24);const page=runtimeReportView(report,{section:'snapshots',tick:23,objectId:'fixture:small',expectedTraceId:summary.traceId}) as {items:unknown[]};assert.deepEqual(page.items,[{tick:23,scene:{objects:[{id:'fixture:small',value:23}]}}]);assert.throws(()=>runtimeReportView({...report,tick:25},{section:'snapshots',expectedTraceId:summary.traceId}),{code:'RUNTIME_TRACE_CHANGED'});assert.throws(()=>runtimeReportView(report,{section:'all'}),{code:'RUNTIME_TRACE_RESPONSE_LIMIT'});assert.equal(hash(),before);return{filteredRows:1,staleRejected:true,storageUnchanged:true};}},
+],[process.argv[1]!,'studio/workspace/runtime-report-view.ts','studio/workspace/runtime-test-report-view.ts','studio/contracts/json-return-budget.ts','studio/runtime-host/runtime-snapshot-pages.ts','studio/contracts/project.ts','scripts/engine/evidence.ts','docs/design/R17-TRACE-RETURN-CONTRACT-v2.json']);

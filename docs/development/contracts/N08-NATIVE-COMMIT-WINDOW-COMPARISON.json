@@ -1,0 +1,14 @@
+{
+  "version": "n08-native-commit-window-comparison/1",
+  "task": "N08-06",
+  "failureBaseline": "artifacts/engine-product/N08/native-presentation-coalescing-9fz99pk2/frame-count-comparison-failure.json",
+  "reason": "Removing duplicate presentations extends the simulation range reached by a fixed4200-presentation run. The original all-parts-in-view comparator failed when later ordinary animation moved parts outside the main frustum. Keep that assertion and its failure; do not report its paired comparison as passed.",
+  "method": "Use the existing ordinary fixed4200-native-commit collector for both frozen Release binaries, unchanged1198-object source package, same1280x720 DPI1 and hardware. Compare commits601..4200 and each interval's presentation events; preserve all original collector cases, negative controls, GPU/source coverage and retirement checks.",
+  "limits": [
+    "Frame-count windows still provide standalone complete-frame CPU and GPU measurements, but their unequal Tick ranges are explicit; no same-work paired CPU qualification from that failed comparator.",
+    "The paired fixed-Tick comparison reports actual presented Tick coverage, duplicate submissions, gaps and native cadence. It does not invent per-frame CPU data absent from the fixed-Tick collector.",
+    "No camera, actor, material, clip, cadence or visibility change is made to force counts. Necessary ordinary culling remains enabled.",
+    "Input, lifecycle and sustained60Hz qualification remain separate. No software event is labeled physical scanout."
+  ],
+  "status": "FROZEN_NOT_RUN"
+}

@@ -1,0 +1,76 @@
+{
+  "type": "render:environment-visibility",
+  "label": "World-space environment visibility /1",
+  "fields": [
+    {
+      "name": "version",
+      "type": "string",
+      "default": "native-environment-visibility/1",
+      "constraints": {
+        "enum": [
+          "native-environment-visibility/1"
+        ]
+      }
+    },
+    {
+      "name": "centerX",
+      "type": "number",
+      "default": 0,
+      "constraints": {
+        "minimum": -100000,
+        "maximum": 100000,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "centerY",
+      "type": "number",
+      "default": 0,
+      "constraints": {
+        "minimum": -100000,
+        "maximum": 100000,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "centerZ",
+      "type": "number",
+      "default": 0,
+      "constraints": {
+        "minimum": -100000,
+        "maximum": 100000,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": 32,
+      "constraints": {
+        "minimum": 4,
+        "maximum": 128,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "resolution",
+      "type": "number",
+      "default": 512,
+      "constraints": {
+        "minimum": 256,
+        "maximum": 1024,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "strength",
+      "type": "number",
+      "default": 1,
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1,
+        "gpuFinite": true
+      }
+    }
+  ]
+}

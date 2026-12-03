@@ -1,0 +1,12 @@
+{
+  "version": "r10-native-evidence-sources/2",
+  "previousRevision": "R10-NATIVE-EVIDENCE-SOURCES-v1.json",
+  "scope": "Source identity of native runtime and cold Windows compute guard",
+  "assertions": [
+    "Every local non-dev transitive Cargo dependency of ai-game-script-host AND studio-compute-guard has every non-target, non-Git file bound in the inventory",
+    "Inventory is duplicate-free and deterministic across two independent enumerations",
+    "Lifecycle v10 and current CPU method additionally bind the actual fixed debug guard binary selected by the source compute service, while the neutral world executes the Release native runtime",
+    "All lifecycle workload, observers, repetitions, windows, retention and memory limits remain as frozen in lifecycle v9"
+  ],
+  "qualification": "NOT_RUN: source identity is not performance, resource or release qualification"
+}

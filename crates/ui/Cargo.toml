@@ -1,0 +1,18 @@
+[package]
+name = "ai-game-ui"
+description = "Deterministic engine-owned game UI layout primitives"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ai-game-core = { path = "../engine-core" }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["raw_value"] }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+ai-game-text = { path = "../servers/text" }

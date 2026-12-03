@@ -1,0 +1,10 @@
+{
+  "identity": "r16-idle-publication-control/1",
+  "task": "P85-01-C4",
+  "baseline": "artifacts/engine-functional/R16/idle-listener-ownership-diagnostic/run-zIqKSH/result.json",
+  "failure": "A stopped scene still invokes asset-job:list119 times per120s and republishes every unchanged list; main-world keydown add/remove143each reflect repeated Workbench effects. No persistent listener leak is established.",
+  "candidate": "Exact source substitution in AssetJobsSession.#patch suppresses notifications only for equal plain-data projection values. Comparison has4096node budget and32depth bound; unknown types or exhausted budget conservatively publish. No job versions/timestamps stand in for actual nested content. No new persistent cache. Poll intervals, list reads, command ownership, errors, preview updates and routing delivery remain unchanged.",
+  "verification": "Compare baseline and candidate session notifications on unchanged empty/nonempty DTOs, nested changes including sameupdatedAt, removals, ordering, provider/draft changes, closed and reconnected lifetimes. Run original9session and preview-request regressions. Build only isolated renderer with same config and one exact source substitution. Repeat original120distinct-frame32voice lifetime and0/30/120s observations; retain original assertions and terminal snapshot scope. Verify continuing IPC polling and fewer effect registrations; do not claim statistical RSS improvement from one control.",
+  "adoption": "Only if semantic regressions and actual Workbench behavior pass, adopt as unchanged-publication work reduction. It is not a memory qualification. Product source is untouched during the control; original107.95703125MiB RSS failure and32MiB budget remain.",
+  "qualification": "NOT_RUN"
+}

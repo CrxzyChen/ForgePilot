@@ -1,0 +1,13 @@
+{
+  "identity": "r16-cold-start-memory-coverage/2",
+  "status": "FROZEN_BEFORE_CORRECTED_COLLECTION",
+  "parent": "docs/testing/R16-COLD-START-MEMORY-COVERAGE.json",
+  "preserves": "All18 independent off/on windows,three scales and three repetitions,unchanged probe/workload/pixels,pre-resume first sample,explicit final sample,source/environment bindings and all budgets.",
+  "change": "Use r16-owned-memory-timeline/3 to separate a reproduced optional lifetime-high-water inconsistency from the actual current RSS/private counters. No missing current sample is accepted. The old failed matrix and its eight completed probe runs remain historical; new-method acceptance requires the complete predefined18window matrix.",
+  "priorFailures": [
+    "artifacts/engine-functional/r16-cold-start-memory/matrix-nxynye6o/result.json",
+    "artifacts/engine-functional/r16-cold-start-memory/matrix-4t37s5hu/result.json"
+  ],
+  "qualification": "NOT_RUN",
+  "limits": "Sampled cold-start window only; no trend tolerance,leak fix,continuous peak,Player/runtime peak,steady performance,physical150% or round acceptance."
+}

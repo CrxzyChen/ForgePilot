@@ -1,0 +1,20 @@
+{
+  "identity": "n08-draw-backpressure/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\draw-backpressure-before-9tlaygz5\\webgl3d-renderer.ts",
+      "sha256": "f93001610d78480b4112b7c2a6b3a1a2fe4c16a6d69d3d6386ccfa30f539b3fc"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-caIu4v/capture-SYey5K/input-tail-stage-analysis.json",
+  "hypothesis": "Main-frame GPU submissions may accumulate after animation-fence validation. Not yet established by measurements.",
+  "behavior": "Ordinary preserved async viewport owns at most one fence after a complete main draw. Before preparing another candidate, nonblocking poll that fence. While pending retain previous whole validated picture; do not submit new GPU work or cancel inflight animation. Resume latest admitted snapshot when signalled. Scope/source/owner/device changes cancel fence; stop/disposal deletes it. Reuse existing zero-timeout5000msbounded ControllerGpuCandidate validation and existing RAF/tasks. No GPU global flags, quality changes, simulation changes or blocking wait.",
+  "checks": [
+    "Mock fence ownership, stale scope, signal/failure/timeout/disposal",
+    "Actual GPU forced latency keeps complete prior PNG, latest whole tick and resource retirement",
+    "Ordinary120input timing including added fence overhead and observed backpressure"
+  ],
+  "qualification": "NOT_RUN"
+}

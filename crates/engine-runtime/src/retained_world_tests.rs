@@ -1,0 +1,14 @@
+mod native_components_access_work_tests;
+mod native_components_charge_read_tests;
+mod native_components_engine_write_tests;
+mod native_components_object_state_tests;
+mod native_components_physics_write_tests;
+mod native_components_prefab_tests;
+mod native_components_query_tests;
+mod native_components_spatial2d_tests;
+mod native_components_spatial3d_tests;
+mod native_components_spatial_mixed_tests;
+mod native_components_tests;
+mod native_components_transform2d_tests;
+mod native_components_transform3d_tests;
+mod native_schema_tests;

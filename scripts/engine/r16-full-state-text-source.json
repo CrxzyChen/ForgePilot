@@ -1,0 +1,17 @@
+{
+  "status": "EXPERIMENT_ONLY",
+  "edits": [
+    {
+      "before": "  let active = true, port: MessagePort | undefined, serial = 0;",
+      "after": "  let active = true, port: MessagePort | undefined, serial = 0;\n  function decodeState(text) {\n  const [root, nodes] = JSON.parse(text);\n  const copies = nodes.map(([length]) => length < 0 ? {} : new Array(length));\n  function decode(v) {\n    if (!Array.isArray(v)) return v;\n    if (v[0] >= 0) return copies[v[0]];\n    if (v[0] === -1) return undefined;\n    if (v[0] === -2) return Number(v[1]);\n    if (v[0] === -3) return BigInt(v[1]);\n    if (v[0] === -4) return -0;\n    throw Error('TEXT_CODEC_INVALID_TAG');\n  }\n  for (let i = 0; i < nodes.length; i++) {\n    const fields = nodes[i][1];\n    for (let j = 0; j < fields.length; j += 2)\n      Object.defineProperty(copies[i], fields[j], {value: decode(fields[j+1]), enumerable: true, writable: true, configurable: true});\n  }\n  return decode(root);\n}\n"
+    },
+    {
+      "before": "try { consumer!(data.value); }",
+      "after": "try { consumer!(decodeState(data.value)); }"
+    },
+    {
+      "before": "  let unsubscribe = () => {}, cancelReceiver = () => {};",
+      "after": "\n  function encodeState(value) {\n  const nodes = [], ids = new Map();\n  const undefinedValue = [-1], negativeZero = [-4];\n  function encode(v) {\n    if (v === undefined) return undefinedValue;\n    if (typeof v === 'number') {\n      if (Object.is(v, -0)) return negativeZero;\n      if (!Number.isFinite(v)) return [-2, String(v)];\n      return v;\n    }\n    if (typeof v === 'bigint') return [-3, String(v)];\n    if (v === null || typeof v === 'string' || typeof v === 'boolean') return v;\n    if (typeof v !== 'object') throw Error('TEXT_CODEC_UNSUPPORTED_VALUE');\n    if (ids.has(v)) return [ids.get(v)];\n    const array = Array.isArray(v), proto = Object.getPrototypeOf(v);\n    if (!array && proto !== Object.prototype && proto !== null) throw Error('TEXT_CODEC_UNSUPPORTED_OBJECT');\n    const id = nodes.length, fields = [];\n    ids.set(v, id); nodes.push([array ? v.length : -1, fields]);\n    for (const key of Object.keys(v)) {\n      const descriptor = Object.getOwnPropertyDescriptor(v, key);\n      if (!descriptor || !Object.hasOwn(descriptor, 'value')) throw Error('TEXT_CODEC_UNSUPPORTED_ACCESSOR');\n      fields.push(key, encode(descriptor.value));\n    }\n    return [id];\n  }\n  const root = encode(value);\n  return JSON.stringify([root, nodes]);\n}\n  const originalPost=channel.port1.postMessage.bind(channel.port1);\n  channel.port1.postMessage=(message:any)=>{\n    originalPost(message.kind==='state'?{...message,value:encodeState(message.value)}:message);\n  };\n  let unsubscribe = () => {}, cancelReceiver = () => {};"
+    }
+  ]
+}

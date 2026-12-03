@@ -1,3 +1,129 @@
+import {SCRIPT_DEBUG_WORLD} from '../../contracts/script-debug-world.ts';
+import {AndroidBuildPanel} from './AndroidBuildPanel.tsx';
+import {SCRIPT_DEBUG_SAVE_COMMAND} from '../../contracts/script-debug-save.ts';
+import {SCRIPT_DEBUG_PROGRESS_COMMAND} from '../../contracts/script-debug-progress.ts';
+import { useSourceHandoff } from './features/documents/use-source-handoff.ts';
+import { SourceHandoffDialog } from './features/documents/SourceHandoffDialog.tsx';
+import { sceneResourceRenderSelection } from '../../contracts/scene-resource-context.ts';
+import { useNativePreview } from './use-native-preview.ts';
+import {RuntimeDebugPanel} from './RuntimeDebugPanel.tsx';
+import type {SourceBreakpointRequest} from './SourceDebugPanel.tsx';
+import type {ScriptDebugView} from '../../contracts/script-debug.ts';
+import {SAVE_EVOLUTION_SOURCE_DEBUG} from '../../contracts/save-evolution-debug.ts';
+import {NativePreviewProblems} from './NativePreviewProblems.tsx';
+import { prepareAnimationResourceDocument } from './animation-resource-document.ts';
+import type {
+  AnimationUploadSourceTarget,
+  AnimationUploadSourceVerification,
+} from '../../contracts/native-player-animation-upload-source.ts';
+import { prepareFrameImageResourceDocument } from './frame-image-resource-document.ts';
+import type {
+  FrameImageSourceTarget,
+  FrameImageSourceVerification,
+} from '../../contracts/native-player-frame-image-source.ts';
+import { prepareControllerResourceDocument } from './controller-resource-document.ts';
+import type {
+  ControllerUploadSourceTarget,
+  ControllerUploadSourceVerification,
+} from '../../contracts/native-player-controller-upload-source.ts';
+import { useSceneResourceContext } from './use-scene-resource-context.ts';
+import { useSceneComponentTypes } from './use-scene-component-types.ts';
+import { SceneRenderPreview } from './SceneRenderPreview.tsx';
+import type {
+  MeshUploadComponentTarget,
+  MeshUploadResourceTarget,
+} from '../../contracts/native-player-mesh-upload-source.ts';
+import { verifyMeshSourceDocument } from './mesh-source-document.ts';
+import { StaticResourceView } from './StaticResourceView.tsx';
+import {
+  prepareStaticResourceDocument,
+  prepareMeshResourceDocument,
+  disposeStaticResourceDocument,
+  type UploadResourceDocument,
+} from './static-resource-document.ts';
+import type { StaticUploadSourceTarget } from '../../contracts/native-player-static-upload-source.ts';
+import {
+  PlayerDiagnosticPanel,
+  type StaticUploadTabSnapshot,
+  type MeshUploadTabSnapshot,
+  type ControllerUploadTabSnapshot,
+  type FrameUploadTabSnapshot,
+} from './PlayerDiagnosticPanel.tsx';
+import type { UploadSourceTarget } from '../../contracts/native-player-upload-source.ts';
+import { CompleteChangeReview } from './CompleteChangeReview.tsx';
+import { ChangeSetRefreshQueue } from './changeset-refresh-queue.ts';
+import {
+  WorkbenchObservationDetails,
+  WorkbenchRuntimeDebug,
+} from './WorkbenchRuntimeDetails.tsx';
+import { WorkbenchBottomNavigation } from './WorkbenchBottomNavigation.tsx';
+import { createWorkbenchRuntimeStore } from './workbench-runtime-store.ts';
+import {
+  WorkbenchRuntimeView,
+  WorkbenchRuntimePanelView,
+  useWorkbenchRuntimeLifecycle,
+} from './WorkbenchRuntimeView.tsx';
+import { WorkbenchRuntimeEffects } from './WorkbenchRuntimeEffects.tsx';
+import { StudioAudioControl } from './StudioAudioControl.tsx';
+import { NativeUiDocumentPreview } from './NativeUiDocumentPreview.tsx';
+import { NativeUiDocumentEditor } from './NativeUiDocumentEditor.tsx';
+import { runtimeGameProjection } from './runtime-game-projection.ts';
+import { subscribeWorkbenchRuntimePort } from './runtime-publication-port.ts';
+import { ownWorkbenchRuntimeSubscription } from './workbench-project-close.ts';
+import {
+  createSettingsToolPanels,
+  useSettingsSession,
+  providerCatalogModels,
+  type GenerationToolId,
+} from './features/settings/index.ts';
+import {
+  AssetJobsPanel,
+  useAssetJobsSession,
+} from './features/asset-jobs/index.ts';
+import { useCopilotSession, CopilotPanel } from './features/copilot/index.ts';
+import {
+  useDocumentSession,
+  useDocumentSynchronization,
+  type DocumentTab,
+} from './features/documents/index.ts';
+import type { CommandResult } from '../../contracts/commands/result.ts';
+import type { StudioAssetJob } from '../../contracts/commands/asset-jobs.ts';
+import type { StudioChangeSet } from '../../contracts/commands/changesets.ts';
+import { validateChangeSetFileReview } from './changeset-file-review.ts';
+import {
+  changeSetResourceMime,
+  type ChangeSetResourceReview as ResourceReview,
+} from '../../contracts/changeset-resource-review.ts';
+import { validateChangeSetResourceReview } from './changeset-resource-review.ts';
+import { ChangeSetResourceReview } from './ChangeSetResourceReview.tsx';
+import { AnimationWeightEditor } from './AnimationWeightEditor.tsx';
+import { AnimationConstraintEditor } from './AnimationConstraintEditor.tsx';
+import { AnimationMorphEditor } from './AnimationMorphEditor.tsx';
+import { AnimationMorphRetargetEditor } from './AnimationMorphRetargetEditor.tsx';
+import { AnimationCompressionEditor } from './AnimationCompressionEditor.tsx';
+import { AnimationRetargetEditor } from './AnimationRetargetEditor.tsx';
+import { AnimationSkeletonEditor } from './AnimationSkeletonEditor.tsx';
+import { AnimationLayerEditor } from './AnimationLayerEditor.tsx';
+import { AnimationMachineEditor } from './AnimationMachineEditor.tsx';
+import {
+  AnimationKeyEditor,
+  type AnimationKeySelection,
+} from './AnimationKeyEditor.tsx';
+import { AnimationTimelinePose } from './AnimationTimelinePose.tsx';
+import { useSceneSocketPreview } from './use-scene-socket-preview.ts';
+import { SceneAnimationEditor } from './SceneAnimationEditor.tsx';
+import { SceneSocketEditor } from './SceneSocketEditor.tsx';
+import { animationTimelineView } from './animation-timeline-view.ts';
+import { AnimationImportDialog } from './AnimationImportDialog.tsx';
+import { ComponentFieldEditor } from './ComponentFieldEditor.tsx';
+import { AudioPreviewControls } from './features/shared-assets/SharedAudioPreview.tsx';
+import { AnimationSourceInspector } from './AnimationSourceInspector.tsx';
+import { DirectionalShadowEditor } from './DirectionalShadowEditor.tsx';
+import { AmbientLightEditor } from './AmbientLightEditor.tsx';
+import {
+  sameEditorRevision,
+  type EditorBuffer,
+} from './features/documents/index.ts';
 import {
   Bot,
   Box,
@@ -16,20 +142,20 @@ import {
   FolderOpen,
   GitBranch,
   Image,
+  Import,
   Inspect,
   Lock,
   Unlock,
   Layers3,
   ListChecks,
-  MessageSquare,
+  Maximize2,
+  Minimize2,
   MoreHorizontal,
-  Paperclip,
   Pause,
   Play,
   RotateCcw,
   Search,
   Settings,
-  ShieldCheck,
   Sparkles,
   Square,
   TestTube2,
@@ -38,67 +164,45 @@ import {
   X,
 } from 'lucide-react';
 import {
+  memo,
   useEffect,
+  useLayoutEffect,
+  useCallback,
   useMemo,
   useRef,
   useState,
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
-import { CopilotTranscript } from './CopilotTranscript';
-import { CopilotProgressCard } from './CopilotProgressCard';
-import { CopilotActivityRow, CopilotExecutionStatus } from './CopilotActivity';
 
-import type { ProjectSummary } from '../../project/project-types.ts';
+import type { ProjectSummary } from '../../contracts/project.ts';
 import type {
   DiffReviewPreferences,
-  SceneWorldSummary,
   StudioDocumentKind,
   StudioWorkspaceState,
   WorkspaceFile,
+  WorkspaceCommandResult,
   WorkspaceSnapshot,
 } from '../../workspace/workspace-types.ts';
-import type {
-  CodexStudioState,
-  CodexTurnMode,
-} from '../codex-process-manager.ts';
-import type { IpcResult } from '../contracts.ts';
-import type { StudioSettingsSnapshot } from '../../settings/studio-settings-service.ts';
-import type { CredentialSummary } from '../../settings/credential-vault-service.ts';
-import type { CredentialProviderDefinition } from '../../settings/credential-provider-definitions.ts';
-import { generationToolAdapterReady } from './generation-tool-readiness.ts';
-import {
-  copilotPlanPresentation,
-  copilotTurnStatusLabels,
-  completionWaitLabels,
-} from './copilot-plan-presentation.ts';
-import {
-  AssetPanelRequests,
-  pollAfterCompletion,
-} from './asset-panel-requests.ts';
-import type {
-  ProviderModelCatalog,
-  ProviderModelDescriptor,
-} from '../../settings/provider-model-catalog-service.ts';
-import type {
-  AssetGenerationCapability,
-  AssetProviderHealth,
-  StudioAssetJob,
-} from '../../workspace/studio-asset-job-broker.ts';
+import type { CodexTurnMode } from '../codex-process-manager.ts';
+
+import type { ProviderModelCatalog } from '../../settings/provider-model-catalog-service.ts';
+
 import type {
   ProjectReferenceIndex,
   ProjectSearchMatch,
 } from '../../workspace/studio-language-service.ts';
-import type { StudioChangeSet } from '../../workspace/studio-change-set-service.ts';
+import { createProjectReferenceGraph } from '../../workspace/project-reference-graph.ts';
+
 import type {
   PrefabDocument,
+  SceneComponentDocument,
   SceneDocument,
-} from '../../workspace/scene-authoring-service.ts';
-import type {
-  ComponentDescriptor,
-  ComponentField,
-} from '../../capabilities/capability-registry.ts';
+} from '../../contracts/scene-documents.ts';
+import type { ComponentDescriptor } from '../../capabilities/capability-registry.ts';
+import type { ComponentField } from '../../contracts/component-definitions.ts';
 import { WindowControls } from './WindowControls.tsx';
+import { ProjectSourceModels } from './project-source-models.tsx';
 import {
   DiffEditor,
   SourceEditor,
@@ -106,6 +210,39 @@ import {
   type EditorDiagnostic,
 } from './SourceEditor.tsx';
 import { EngineViewport } from './EngineViewport.tsx';
+import { ModelEditor } from './ModelEditor.tsx';
+import {
+  ModelImportDialog,
+  type ModelReimportTarget,
+} from './ModelImportDialog.tsx';
+import {
+  ModelResourceDialog,
+  type ModelBindingTarget,
+} from './ModelResourceDialog.tsx';
+import { ModelPartsTree, ModelInspector } from './ModelPanels.tsx';
+import {
+  validControlSelection,
+  type ControlSelection,
+} from '../../model/control-selection.ts';
+import {
+  ImportedModelParts,
+  ImportedModelInspector,
+} from './ImportedModelPanels.tsx';
+import type { ImportedModelSummary } from './ModelEditor.tsx';
+import { ModelDraftClient } from './model-draft-client.ts';
+import { loadModelMaterials } from './model-material-loader.ts';
+import { MaterialEditor } from './MaterialEditor.tsx';
+import { materialGenerationRequest } from './material-generation-request.ts';
+import {
+  editMaterialDraft,
+  replayMaterialDraft,
+  materialHistoryAvailable,
+} from './material-draft-history.ts';
+import { parseMaterialSource } from '../../model/material-source.ts';
+import { parseModelRecipe } from '../../model/model-recipe.ts';
+import { modelDocumentContext } from './model-document-context.ts';
+import { toggleModelSelection } from './model-box-selection.ts';
+import { ModelDocumentError } from '../../contracts/model-error.ts';
 import { ChangeSetReviewDialog } from './ChangeSetReviewDialog.tsx';
 import {
   applySceneTransformPreview,
@@ -116,141 +253,20 @@ import {
 function stringValue(value: unknown, fallback = ''): string {
   return typeof value === 'string' ? value : fallback;
 }
-import { projectSceneToRenderSnapshot } from '../../runtime/runtime-projection.ts';
-
-type GenerationToolId =
-  | 'image'
-  | 'video'
-  | 'soundEffect'
-  | 'music'
-  | 'speechRecognition'
-  | 'speechGeneration';
-
-type GenerationToolDefinition = {
-  id: GenerationToolId;
-  label: string;
-  description: string;
-  modelKind: AssetGenerationCapability | null;
-};
-
-type AssetJobView = 'review' | 'active' | 'attention' | 'imported' | 'all';
-
-const assetJobViews: Array<{ id: AssetJobView; label: string }> = [
-  { id: 'review', label: '待审核' },
-  { id: 'active', label: '进行中' },
-  { id: 'attention', label: '需处理' },
-  { id: 'imported', label: '已导入' },
-  { id: 'all', label: '全部' },
-];
-
-function assetJobMatchesView(job: StudioAssetJob, view: AssetJobView): boolean {
-  if (view === 'all') return true;
-  if (view === 'review')
-    return ['awaitingReview', 'awaitingImportApproval'].includes(job.status);
-  if (view === 'active')
-    return ['queued', 'awaitingApproval', 'running'].includes(job.status);
-  if (view === 'attention')
-    return ['failed', 'cancelled', 'rejected'].includes(job.status);
-  return job.status === 'imported';
-}
-
-const generationTools: GenerationToolDefinition[] = [
-  {
-    id: 'image',
-    label: '图片生成',
-    description: '角色、场景、贴图与 UI 素材。',
-    modelKind: 'image',
-  },
-  {
-    id: 'video',
-    label: '视频生成',
-    description: '过场动画、宣传片段与动态素材。',
-    modelKind: null,
-  },
-  {
-    id: 'soundEffect',
-    label: '音效生成',
-    description: '射击、碰撞、爆炸、UI 与环境音效。',
-    modelKind: 'soundEffect',
-  },
-  {
-    id: 'music',
-    label: '音乐生成',
-    description: '背景音乐、循环乐段与氛围音乐。',
-    modelKind: 'music',
-  },
-  {
-    id: 'speechRecognition',
-    label: '语音识别',
-    description: '将语音转为文本或时间轴。',
-    modelKind: null,
-  },
-  {
-    id: 'speechGeneration',
-    label: '语音生成',
-    description: '角色台词、旁白与系统播报。',
-    modelKind: 'speechGeneration',
-  },
-];
-
-function providerDisplayName(providerId: string): string {
-  if (providerId === 'openai') return 'OpenAI';
-  if (providerId === 'aliyun-bailian') return '阿里云百炼';
-  if (providerId === 'elevenlabs') return 'ElevenLabs';
-  if (providerId === 'local-placeholder') return '本地测试';
-  return providerId;
-}
-
-function providerCatalogModels(
-  catalog: ProviderModelCatalog | undefined,
-  providerId: string,
-  credentialId: string,
-  capability: GenerationToolId,
-): ProviderModelDescriptor[] {
-  if (
-    !catalog ||
-    catalog.source !== 'provider-api' ||
-    catalog.providerId !== providerId ||
-    catalog.credentialId !== credentialId
-  )
-    return [];
-  return catalog.models.filter((model) =>
-    model.capabilities.includes(capability),
-  );
-}
-
-function providerCatalogTime(fetchedAt: string): string {
-  const value = new Date(fetchedAt);
-  return Number.isNaN(value.valueOf())
-    ? fetchedAt
-    : value.toLocaleString('zh-CN', {
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-      });
-}
+import { projectEditorScene } from './scene-editor-projection.ts';
+import { findSceneTransform, sceneTransformSpace } from '../../commands/scene-transform-target.ts';
 
 type Props = {
   project: ProjectSummary;
   initialWorkspace: WorkspaceSnapshot;
-  codex: CodexStudioState | null;
   onClose: () => Promise<void>;
+  onOpenLibrary: (refresh: () => Promise<void>) => void;
   onError: (message: string | null) => void;
 };
 
 type Activity = StudioWorkspaceState['activity'];
 type RightPanel = StudioWorkspaceState['rightPanel'];
 type BottomPanel = StudioWorkspaceState['bottomPanel'];
-type DocumentTab = StudioWorkspaceState['openDocuments'][number];
-type EditorBuffer = {
-  source: string;
-  savedSource: string;
-  baseHash: string;
-  externalConflict?: boolean;
-  externalSource?: string;
-  externalHash?: string;
-};
 type SceneTool = 'select' | 'move' | 'rotate' | 'scale';
 type TextPromptState = {
   title: string;
@@ -307,44 +323,40 @@ const activityItems: Array<{
   { id: 'settings', label: '设置', icon: Settings },
 ];
 
-const bottomItems: Array<{ id: BottomPanel; label: string }> = [
-  { id: 'console', label: '控制台' },
-  { id: 'problems', label: '问题' },
-  { id: 'tests', label: '测试' },
-  { id: 'debug', label: '调试' },
-  { id: 'tasks', label: '任务输出' },
-  { id: 'profiler', label: '性能' },
-  { id: 'event-timeline', label: '事件时间线' },
-];
-
-const goalStatusLabels: Record<string, string> = {
-  active: '执行中',
-  paused: '已停止',
-  blocked: '受阻',
-  usageLimited: '用量受限',
-  budgetLimited: '预算用尽',
-  complete: '已完成',
-};
-
-const completionRunStatusLabels: Record<string, string> = {
-  planned: '已规划',
-  running: '运行中',
-  waiting: '等待人工或外部结果',
-  paused: '已暂停',
-  stopping: '正在停止',
-  stopped: '已停止并保留证据',
-  succeeded: '已完成',
-  failed: '已失败',
-};
-
-const planStatusLabels: Record<string, string> = {
-  pending: '待执行',
-  inProgress: '当前步骤',
-  completed: '已完成',
-};
+// Runtime publications do not change navigation. Keep its controls and icons
+// owned by the selected activity instead of rebuilding them for every Tick.
+const ActivityBar = memo(function ActivityBar({ activity, onSelect }: {
+  activity: Activity;
+  onSelect: (activity: Activity) => void;
+}) {
+  return (
+        <nav className="activity-bar" aria-label="主要工具">
+          {activityItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.id}
+                className={activity === item.id ? 'active' : ''}
+                title={item.label}
+                aria-label={item.label}
+                aria-pressed={activity === item.id}
+                onClick={() => onSelect(item.id)}
+                onKeyDown={(event) => {
+                  if (!['Enter', ' '].includes(event.key)) return;
+                  event.preventDefault();
+                  onSelect(item.id);
+                }}
+              >
+                <Icon />
+              </button>
+            );
+          })}
+        </nav>
+  );
+});
 
 const changeSetStatusLabels = {
-  awaitingApproval: '待批准',
+  awaitingApproval: '待应用',
   approved: '已批准',
   applied: '已应用',
   tested: '已测试',
@@ -353,45 +365,38 @@ const changeSetStatusLabels = {
   rejected: '已拒绝',
 } satisfies Record<StudioChangeSet['status'], string>;
 
-function unwrap<T>(result: IpcResult<T>): T {
+function unwrap<T>(result: CommandResult<T>): T {
   if (!result.ok)
     throw new Error(`${result.error.code}: ${result.error.message}`);
   return result.value;
 }
 
+type ResourceDependencies = { referencedBy: string[]; references: string[] };
+
+function resourcePathsLabel(result: ResourceDependencies | null | undefined, direction: keyof ResourceDependencies) {
+  if (result === null) return '读取失败';
+  if (result === undefined) return '读取中…';
+  return result[direction].join('、') || '无';
+}
+
 function documentKind(file: WorkspaceFile): StudioDocumentKind {
+  if (file.path.endsWith('.model.json') || file.path.endsWith('.import.json'))
+    return 'model';
   if (file.kind === 'scene') return 'scene-2d';
   if (file.kind === 'prefab') return 'prefab';
-  if (file.kind === 'asset') return 'resource';
   if (file.path.endsWith('.material.json')) return 'material';
   if (file.path.endsWith('.animation.json')) return 'animation';
   if (file.path.endsWith('.wgsl')) return 'material';
   if (file.kind === 'script' || /\.(?:json|md|toml|txt|ts)$/u.test(file.path))
     return 'code';
+  if (file.kind === 'asset') return 'resource';
   return 'code';
 }
 
-function sceneWorld(scene: SceneDocument): SceneWorldSummary {
+function sceneWorld(scene: SceneDocument) {
   return {
-    id: scene.id,
     name: scene.name,
-    bounds: { width: 32, height: 18 },
-    entities: scene.objects.map((object) => ({
-      id: object.id,
-      name: object.name,
-      enabled: object.enabled,
-      visible: object.visible ?? true,
-      locked: object.locked ?? false,
-      parentId: object.parentId,
-      order: object.order,
-      prefab: object.prefab,
-      components: object.components.map((component) => ({
-        id: component.id,
-        type: component.type,
-        enabled: component.enabled,
-        ...component.data,
-      })),
-    })),
+    entities: scene.objects,
   };
 }
 
@@ -455,14 +460,10 @@ function componentDescriptor(
 }
 
 function componentValue(
-  component: Record<string, unknown>,
+  component: SceneComponentDocument,
   field: string,
 ): unknown {
-  const data = component.data;
-  if (data && typeof data === 'object' && !Array.isArray(data)) {
-    return (data as Record<string, unknown>)[field];
-  }
-  return component[field];
+  return component.data[field];
 }
 
 function displayValue(value: unknown): string {
@@ -473,18 +474,18 @@ function displayValue(value: unknown): string {
   return JSON.stringify(value);
 }
 
-function inputText(value: unknown): string {
-  if (typeof value === 'string') return value;
-  if (typeof value === 'number' || typeof value === 'boolean')
-    return String(value);
-  return value === null || value === undefined ? '' : JSON.stringify(value);
+
+function authoringSnapshot(result: WorkspaceCommandResult): WorkspaceSnapshot {
+  if (result.refresh !== 'authoring')
+    throw new Error(`命令 ${result.command} 未交付所需的项目更新。`);
+  return result.snapshot;
 }
 
 export function Workbench({
   project,
   initialWorkspace,
-  codex,
   onClose,
+  onOpenLibrary,
   onError,
 }: Props) {
   const initialSpace = initialWorkspace.scenes?.find(
@@ -510,89 +511,90 @@ export function Workbench({
     },
   ];
   const [workspace, setWorkspace] = useState(initialWorkspace);
+  const [runtimeStore] = useState(() => createWorkbenchRuntimeStore(initialWorkspace.runtime));
+  const runtimeSubscription = useRef<ReturnType<typeof ownWorkbenchRuntimeSubscription> | null>(null);
+  const runtimeLifecycle = useWorkbenchRuntimeLifecycle(runtimeStore);
+  const nativePreview = useNativePreview(workspace.root);
   const [activity, setActivity] = useState<Activity>('explorer');
   const [rightPanel, setRightPanel] = useState<RightPanel>('inspector');
   const [bottomPanel, setBottomPanel] = useState<BottomPanel>('console');
-  const [documents, setDocuments] = useState<DocumentTab[]>(defaultDocuments);
-  const [activeDocument, setActiveDocument] = useState<string | null>(
-    defaultDocuments[0]!.path,
-  );
-  const [buffers, setBuffers] = useState<Record<string, EditorBuffer>>({});
+  const {
+    session: documentSession,
+    documents,
+    activeDocument,
+    buffers,
+    inspectorDraftPaths,
+  } = useDocumentSession(defaultDocuments);
+  const modelClient = useRef<ModelDraftClient | null>(null);
+  const [modelBusy, setModelBusy] = useState(false);
+  const modelBusyRef = useRef(false);
+  const [modelError, setModelError] = useState<string | null>(null);
+  const [modelImportOpen, setModelImportOpen] = useState(false);
+  const [animationImportOpen, setAnimationImportOpen] = useState(false);
+  const [modelReimportTarget, setModelReimportTarget] = useState<
+    ModelReimportTarget | undefined
+  >();
+  const [modelBinding, setModelBinding] = useState<
+    (ModelBindingTarget & { path: string; resourceId: string }) | null
+  >(null);
+  const [modelSelections, setModelSelections] = useState<
+    Record<string, string[]>
+  >({});
+  const [modelHistory, setModelHistory] = useState<
+    Record<string, { canUndo: boolean; canRedo: boolean }>
+  >({});
+  const [controlSelections, setControlSelections] = useState<
+    Record<string, ControlSelection>
+  >({});
+  const [sweepPathSelections, setSweepPathSelections] = useState<
+    Record<
+      string,
+      import('../../model/control-selection.ts').SweepPathSelection
+    >
+  >({});
+  useEffect(() => () => modelClient.current?.dispose(), []);
   const [selectedEntityId, setSelectedEntityId] = useState<string | null>(null);
   const [selectedEntityIds, setSelectedEntityIds] = useState<string[]>([]);
   const [sceneTool, setSceneTool] = useState<SceneTool>('select');
+  const [gizmoChoice, setGizmoChoice] = useState<{
+    root: string; scene: string; objectId: string; componentId: string;
+  } | null>(null);
   const [sceneTransformPreview, setSceneTransformPreview] =
     useState<SceneTransformPreview | null>(null);
   const [sceneTransformCommitCount, setSceneTransformCommitCount] = useState(0);
+  const [sceneRenderMode, setSceneRenderMode] = useState<'edit' | 'engine'>('edit');
   const [collapsedFolders, setCollapsedFolders] = useState<string[]>([]);
   const [consoleLines, setConsoleLines] = useState<string[]>([
     `[studio] 已打开 ${project.manifest.name}`,
     `[project] ${project.root}`,
   ]);
-  const [busy, setBusy] = useState(false);
+  const [operationBusy, setBusy] = useState(false);
+  const [projectClosing, setProjectClosing] = useState(false);
+  const busy = operationBusy || projectClosing;
   const [changeReview, setChangeReview] = useState<StudioChangeSet | null>(
     null,
   );
   const [buildActive, setBuildActive] = useState(false);
+  const [buildTarget,setBuildTarget] = useState<'desktop'|'android'>(project.manifest.defaultTarget==='aarch64-linux-android'?'android':'desktop');
   const [searchText, setSearchText] = useState('');
   const [replaceText, setReplaceText] = useState('');
   const [searchResults, setSearchResults] = useState<ProjectSearchMatch[]>([]);
-  const [copilotPrompt, setCopilotPrompt] = useState('');
-  const [copilotMode, setCopilotMode] = useState<CodexTurnMode>('agent');
-  const [attachments, setAttachments] = useState<string[]>([]);
-  const [showCopilotSettings, setShowCopilotSettings] = useState(false);
-  const [goalDraft, setGoalDraft] = useState('');
-  const [goalBudget, setGoalBudget] = useState('');
-  const [settingsScope, setSettingsScope] = useState<
-    'studio' | 'project' | 'agent' | 'ai-tools'
-  >('studio');
-  const [settings, setSettings] = useState<StudioSettingsSnapshot | null>(null);
-  const [studioPreferences, setStudioPreferences] = useState<
-    Record<string, unknown>
-  >({
-    locale: 'zh-CN',
-    autosave: 'off',
-  });
-  const [agentPreferences, setAgentPreferences] = useState<
-    Record<string, unknown>
-  >({
-    defaultMode: 'agent',
-    contextScope: 'project',
-  });
-  const [aiToolPreferences, setAiToolPreferences] = useState<
-    Record<string, unknown>
-  >({
-    mcpEnabled: true,
-    projectSkillsEnabled: true,
-  });
-  const [credentials, setCredentials] = useState<CredentialSummary[]>([]);
-  const [credentialProviders, setCredentialProviders] = useState<
-    CredentialProviderDefinition[]
-  >([]);
-  const [showCredentialManager, setShowCredentialManager] = useState(false);
-  const [credentialDraft, setCredentialDraft] = useState({
-    provider: '',
-    label: '',
-    fields: {} as Record<string, string>,
-  });
-  const [modelCatalogs, setModelCatalogs] = useState<
-    Record<string, ProviderModelCatalog>
-  >({});
-  const [modelCatalogLoading, setModelCatalogLoading] = useState<string[]>([]);
-  const [modelCatalogErrors, setModelCatalogErrors] = useState<
-    Record<string, string>
-  >({});
-  const [manualGenerationModels, setManualGenerationModels] = useState<
-    Partial<Record<GenerationToolId, boolean>>
-  >({});
-  const manualGenerationModelsRef = useRef<
-    Partial<Record<GenerationToolId, boolean>>
-  >({});
-  const [assetJobManualModel, setAssetJobManualModel] = useState(false);
-  const assetJobManualModelRef = useRef(false);
+  const { session: copilotSession, codex } = useCopilotSession(project.root);
+  const setCopilotMode = copilotSession.setMode;
+  const {
+    session: settingsSession,
+    settingsScope,
+    studioPreferences,
+    agentPreferences,
+    aiToolPreferences,
+    credentials,
+    assetRoutes,
+  } = useSettingsSession();
+  const setSettingsScope = settingsSession.setScope;
   const [leftWidth, setLeftWidth] = useState(244);
   const [rightWidth, setRightWidth] = useState(310);
   const [bottomHeight, setBottomHeight] = useState(190);
+  const [runtimePreviewExpanded, setRuntimePreviewExpanded] = useState(false);
   const [outlineCollapsed, setOutlineCollapsed] = useState(false);
   const [filesCollapsed, setFilesCollapsed] = useState(false);
   const [diffReviewPreferences, setDiffReviewPreferences] =
@@ -673,6 +675,8 @@ export function Workbench({
     column: number;
     nonce: number;
   } | null>(null);
+  const [sourceDebugView,setSourceDebugView]=useState<ScriptDebugView|null>(null);
+  const [sourceBreakpointRequest,setSourceBreakpointRequest]=useState<SourceBreakpointRequest>();
   const [diffs, setDiffs] = useState<
     Record<
       string,
@@ -695,18 +699,10 @@ export function Workbench({
   const [diffRestoreErrors, setDiffRestoreErrors] = useState<
     Record<string, string>
   >({});
-  const diffRestoreInFlight = useRef(new Set<string>());
-  const audioInstancesRef = useRef(
-    new Map<
-      string,
-      { element: HTMLAudioElement; busId: string; baseVolume: number }
-    >(),
-  );
-  const audioBusesRef = useRef(
-    new Map([['audio:bus/master', { volume: 1, muted: false }]]),
-  );
-  const processedAudioEventsRef = useRef(new Set<string>());
+  const [diffReadAttempt, setDiffReadAttempt] = useState(0);
+  const [resourceDiffs, setResourceDiffs] = useState<Record<string,ResourceReview>>({});
   const [changeSets, setChangeSets] = useState<StudioChangeSet[]>([]);
+  const changeSetRefresh = useRef<ChangeSetRefreshQueue | null>(null);
   const [buildReports, setBuildReports] = useState<
     Record<string, Record<string, unknown>>
   >({});
@@ -717,57 +713,25 @@ export function Workbench({
   const [sceneDocuments, setSceneDocuments] = useState<
     Record<string, SceneDocument>
   >({});
-  const [assetJobs, setAssetJobs] = useState<StudioAssetJob[]>([]);
-  const [assetJobView, setAssetJobView] = useState<AssetJobView>('review');
-  const [assetProviders, setAssetProviders] = useState<AssetProviderHealth[]>(
-    [],
+  const pendingApprovalCount = codex?.pendingApprovals.length ?? 0;
+  const {
+    session: assetJobsSession,
+    assetProviders,
+    assetJobDraft,
+  } = useAssetJobsSession(
+    activity === 'assets',
+    settingsSession.applyAssetRouting,
+    onError,
   );
-  const [assetRoutes, setAssetRoutes] = useState<
-    Partial<
-      Record<
-        GenerationToolId,
-        { providerId: string; credentialRef?: string; modelId: string }
-      >
-    >
-  >({
-    image: { providerId: 'openai', modelId: 'gpt-image-2' },
-    speechGeneration: {
-      providerId: 'aliyun-bailian',
-      modelId: 'qwen-audio-3.0-tts-flash',
-    },
-  });
-  const [assetCandidatePreviews, setAssetCandidatePreviews] = useState<
-    Record<string, string>
-  >({});
-  const assetPanelRequests = useRef<AssetPanelRequests | null>(null);
-  useEffect(() => {
-    const requests = new AssetPanelRequests(
-      async (jobId, candidateId) =>
-        unwrap(
-          await window.aiGameStudio.workspace.assetJobs.preview(
-            jobId,
-            candidateId,
-          ),
-        ).dataUrl,
-      setAssetCandidatePreviews,
-    );
-    assetPanelRequests.current = requests;
-    return () => {
-      requests.dispose();
-      assetPanelRequests.current = null;
-    };
-  }, []);
-  const [assetJobDraft, setAssetJobDraft] = useState({
-    kind: 'image' as AssetGenerationCapability,
-    providerId: 'local-placeholder',
-    credentialRef: '',
-    modelId: 'deterministic-image',
-    parameters: {} as Record<string, string | number | boolean>,
-    prompt: '',
-    outputName: 'generated-asset.png',
-    variants: 2,
-  });
+  const setAssetJobView = assetJobsSession.setView;
+  const setAssetJobDraft = assetJobsSession.updateDraft;
+  const setAssetJobManualModel = assetJobsSession.setManualModel;
+  const refreshAssetJobs = assetJobsSession.refresh;
   const [animationPlayhead, setAnimationPlayhead] = useState(0);
+  const [animationKeyEditing, setAnimationKeyEditing] = useState(false);
+  const [animationKeySelection, setAnimationKeySelection] =
+    useState<AnimationKeySelection | null>(null);
+  const [animationClipId, setAnimationClipId] = useState('');
   const [selectedPrefabObjectId, setSelectedPrefabObjectId] = useState<
     string | null
   >(null);
@@ -779,8 +743,39 @@ export function Workbench({
   const [assetPreviews, setAssetPreviews] = useState<Record<string, string>>(
     {},
   );
+  const [staticResourceDocument, setStaticResourceDocument] = useState<(UploadResourceDocument & { projectRoot: string }) | null>(null);
+  const staticResourceRef = useRef<(UploadResourceDocument & { projectRoot: string }) | null>(null);
+  const frameUploadTabCache=useRef<FrameUploadTabSnapshot|null>(null);
+  const frameUploadCache=useMemo(()=>({get:()=>frameUploadTabCache.current,set:(value:FrameUploadTabSnapshot|null)=>{frameUploadTabCache.current=value;}}),[]);
+  const controllerUploadTabCache=useRef<ControllerUploadTabSnapshot|null>(null);
+  const controllerUploadCache=useMemo(()=>({get:()=>controllerUploadTabCache.current,set:(value:ControllerUploadTabSnapshot|null)=>{controllerUploadTabCache.current=value;}}),[]);
+  const meshUploadTabCache = useRef<MeshUploadTabSnapshot | null>(null);
+  const meshUploadCache = useMemo(() => ({get:()=>meshUploadTabCache.current,set:(value:MeshUploadTabSnapshot|null)=>{meshUploadTabCache.current=value;}}),[]);
+  const staticUploadTabCache = useRef<StaticUploadTabSnapshot | null>(null);
+  const staticUploadCache = useMemo(() => ({
+    get: () => staticUploadTabCache.current,
+    set: (value: StaticUploadTabSnapshot | null) => { staticUploadTabCache.current = value; },
+  }), []);
+  const [staticResourcePaths, setStaticResourcePaths] = useState<ReadonlySet<string>>(new Set());
+  const staticResourceLife = useRef({ alive: true, root: workspace.root });
+  staticResourceLife.current.root = workspace.root;
+  useEffect(() => {
+    const life = staticResourceLife.current, resource = staticResourceRef, tabCache = staticUploadTabCache, meshCache = meshUploadTabCache, controllerCache = controllerUploadTabCache, frameCache = frameUploadTabCache;
+    life.alive = true;
+    setStaticResourceDocument(null);
+    setStaticResourcePaths(new Set());
+    return () => {
+      life.alive = false;
+      disposeStaticResourceDocument(resource.current);
+      resource.current = null;
+      tabCache.current = null;
+      meshCache.current = null;
+      controllerCache.current = null;
+      frameCache.current = null;
+    };
+  }, [workspace.root]);
   const [resourceDependencies, setResourceDependencies] = useState<
-    Record<string, { referencedBy: string[]; references: string[] }>
+    Partial<Record<string, ResourceDependencies | null>>
   >({});
   const [missingResources, setMissingResources] = useState<
     Array<{ path: string; referencedBy: string[] }>
@@ -829,20 +824,102 @@ export function Workbench({
       resizeValuesRef.current = { leftWidth, rightWidth, bottomHeight };
   }, [leftWidth, rightWidth, bottomHeight]);
 
-  const tree = useMemo(() => buildTree(workspace.files), [workspace.files]);
+  // Snapshot refreshes recreate file DTOs even when navigation is unchanged.
+  // Compare their content only on a new file array, never on ordinary ticks.
+  const treeSource = useMemo(() => JSON.stringify(workspace.files), [workspace.files]);
+  const tree = useMemo(
+    () => buildTree(JSON.parse(treeSource) as WorkspaceFile[]),
+    [treeSource],
+  );
   const activeTab =
     documents.find((document) => document.path === activeDocument) ?? null;
   const activeBuffer = activeTab ? buffers[activeTab.path] : undefined;
+  const isNativeUiDocument = useMemo(() => {
+    if (!activeBuffer?.savedSource || !activeTab?.path.endsWith('.json')) return false;
+    try { return JSON.parse(activeBuffer.savedSource)?.version === 'native-ui-document/1'; }
+    catch { return false; }
+  }, [activeBuffer?.savedSource, activeTab?.path]);
+  const isNativeUiDocument2 = useMemo(() => {
+    if (!activeBuffer?.savedSource || !activeTab?.path.endsWith('.json')) return false;
+    try { return JSON.parse(activeBuffer.savedSource)?.version === 'native-ui-document/2'; }
+    catch { return false; }
+  }, [activeBuffer?.savedSource, activeTab?.path]);
+  const [uiEditHistory,setUiEditHistory] = useState<{path:string;command:'undo'|'redo';nonce:number}>();
+  const [importedPreview, setImportedPreview] = useState<{
+    path: string;
+    model: ImportedModelSummary;
+  } | null>(null);
+  const activeImport = useMemo(() => {
+    if (
+      activeTab?.kind !== 'model' ||
+      !activeTab.path.endsWith('.import.json') ||
+      !activeBuffer
+    )
+      return undefined;
+    let importId = '',
+      resourceId = '';
+    try {
+      const value = JSON.parse(activeBuffer.source);
+      if (value.kind === 'imported-mesh' && typeof value.importId === 'string')
+        importId = value.importId;
+      if (typeof value.resourceId === 'string') resourceId = value.resourceId;
+    } catch {
+      /* worker returns a structured invalid-import diagnostic */
+    }
+    return { importId, resourceId, descriptorHash: activeBuffer.baseHash };
+  }, [activeTab, activeBuffer]);
+  const activeImportSummary =
+    importedPreview && importedPreview.path === activeTab?.path
+      ? importedPreview.model
+      : null;
+  const activeModel = useMemo(() => {
+    if (activeTab?.kind !== 'model' || !activeBuffer) return null;
+    try {
+      return parseModelRecipe(activeBuffer.source);
+    } catch {
+      return null;
+    }
+  }, [activeTab?.kind, activeBuffer]);
+  const activeModelSelection = useMemo(() => {
+    const valid = new Set(
+      activeModel?.parts.map((part) => part.id) ??
+        activeImportSummary?.nodes.map((node) => node.id) ??
+        [],
+    );
+    return (activeTab ? (modelSelections[activeTab.path] ?? []) : []).filter(
+      (id) => valid.has(id),
+    );
+  }, [activeModel, activeTab, modelSelections, activeImportSummary]);
   const activeFile = activeTab
     ? workspace.files.find((file) => file.path === activeTab.path)
     : undefined;
-  const runtimeDiagnostics = workspace.runtime.diagnostics ?? [];
-  const dirtyPaths = Object.entries(buffers)
-    .filter(([, buffer]) => buffer.source !== buffer.savedSource)
-    .map(([path]) => path);
+  const [runtimeInputFailure, setRuntimeInputFailure] = useState<{
+    identity: string;
+    message: string;
+  } | null>(null);
+  const runtimeInputIdentity = `${workspace.root}:${runtimeLifecycle.sessionId}:${runtimeLifecycle.generation}`;
+  const runtimeInputError = runtimeInputFailure?.identity === runtimeInputIdentity
+    ? runtimeInputFailure.message : null;
+  const dirtyPaths = [...new Set([
+    ...inspectorDraftPaths,
+    ...Object.entries(buffers).filter(([, buffer]) => buffer.source !== buffer.savedSource).map(([path]) => path),
+  ])];
   const activeSceneDocument = activeTab
     ? sceneDocuments[activeTab.path]
     : undefined;
+  const sceneObjectsById = useMemo(
+    () => new Map(activeSceneDocument?.objects.map(object => [object.id, object])),
+    [activeSceneDocument],
+  );
+  const gizmoTarget = (objectId: string) => {
+    const object = sceneObjectsById.get(objectId);
+    const choice = gizmoChoice?.root === workspace.root &&
+      gizmoChoice.scene === activeTab?.path && gizmoChoice.objectId === objectId
+      ? gizmoChoice.componentId : undefined;
+    const component = findSceneTransform(object, choice) ?? findSceneTransform(object);
+    const space = component && sceneTransformSpace(component.type);
+    return component && space ? { componentId: component.id, space } : undefined;
+  };
   const activeWorld = activeSceneDocument
     ? sceneWorld(activeSceneDocument)
     : undefined;
@@ -854,32 +931,29 @@ export function Workbench({
         : activeSceneDocument,
     [activeSceneDocument, activeTab?.path, sceneTransformPreview],
   );
-  const activeSceneProjection = useMemo(
-    () =>
-      previewedSceneDocument
-        ? projectSceneToRenderSnapshot({
-            scene: previewedSceneDocument,
-            assets: workspace.assets,
-          })
-        : null,
-    [previewedSceneDocument, workspace.assets],
+  const [socketPreviewRefresh, setSocketPreviewRefresh] = useState(0);
+  const nativeSceneFrame = activeTab?.kind === 'scene-3d' && sceneRenderMode === 'engine';
+  const sceneResourceContext=useSceneResourceContext(workspace.root,activeTab?.path,activeSceneDocument,socketPreviewRefresh);
+  const resourceScenePreview=useMemo(()=>{
+    if(nativeSceneFrame)return{snapshot:null,status:sceneResourceContext.status,error:sceneResourceContext.error};
+    if(!previewedSceneDocument||sceneResourceContext.status!=='ready')return{snapshot:null,status:sceneResourceContext.status,error:sceneResourceContext.error};
+    try{return{snapshot:projectEditorScene({scene:previewedSceneDocument,nativeResources:sceneResourceContext.data.resources,nativeSelectedRender:sceneResourceRenderSelection(sceneResourceContext.data)?.version==='native-scene-render/1',nativeRenderSelection:sceneResourceRenderSelection(sceneResourceContext.data)}),status:'ready' as const,error:undefined};}
+    catch(reason){return{snapshot:null,status:'error' as const,error:String(reason)};}
+  },[nativeSceneFrame,previewedSceneDocument,sceneResourceContext.status,sceneResourceContext.data,sceneResourceContext.error]);
+  const authoredSceneProjection=resourceScenePreview.snapshot;
+  const socketPreview = useSceneSocketPreview(
+    !nativeSceneFrame ? activeTab?.path : undefined,
+    !nativeSceneFrame ? activeSceneDocument : undefined,
+    !nativeSceneFrame ? authoredSceneProjection : null,
+    socketPreviewRefresh,
   );
+  const scenePreview=resourceScenePreview.status==='ready'?socketPreview:resourceScenePreview;
+  const activeSceneProjection = scenePreview.snapshot;
   const projectedAssetPaths = useMemo(
-    () =>
-      [
-        ...(activeSceneProjection?.payload.resources ?? []),
-        ...(workspace.runtime.renderSnapshot?.payload.resources ?? []),
-        ...(workspace.runtime.audioEvents ?? []).flatMap((event) =>
-          event.payload.clip ? [event.payload.clip] : [],
-        ),
-      ]
-        .map((resource) => resource.projectPath)
-        .filter((path, index, values) => values.indexOf(path) === index),
-    [
-      activeSceneProjection,
-      workspace.runtime.audioEvents,
-      workspace.runtime.renderSnapshot,
-    ],
+    () => (authoredSceneProjection?.payload.resources ?? [])
+      .map((resource) => resource.projectPath)
+      .filter((path, index, values) => values.indexOf(path) === index),
+    [authoredSceneProjection],
   );
   const selectedEntity = activeWorld?.entities.find(
     (entity) => entity.id === selectedEntityId,
@@ -892,22 +966,11 @@ export function Workbench({
     prefabOverrideResult.key === prefabOverrideKey
       ? prefabOverrideResult.overrides
       : [];
-  const selectedReferenceSymbols = useMemo(() => {
-    if (!referenceIndex || !selectedEntityId) return [];
-    const reached = new Set([`object:${selectedEntityId}`]);
-    for (let depth = 0; depth < 4; depth += 1) {
-      for (const reference of referenceIndex.references) {
-        if (reached.has(reference.from)) reached.add(reference.to);
-        if (reached.has(reference.to)) reached.add(reference.from);
-      }
-    }
-    return referenceIndex.symbols.filter(
-      (symbol) => symbol.id !== selectedEntityId && reached.has(symbol.key),
-    );
-  }, [referenceIndex, selectedEntityId]);
-  const componentTypes = (workspace.capabilities ?? []).flatMap(
-    (capability) => (capability.components ?? []) as ComponentDescriptor[],
-  );
+  const referenceGraph = useMemo(() => referenceIndex ? createProjectReferenceGraph(referenceIndex) : null, [referenceIndex]);
+  const selectedReferenceSymbols = useMemo(() => selectedEntityId && activeTab?.path
+    ? referenceGraph?.objectLinks(activeTab.path, selectedEntityId) ?? [] : [],
+  [referenceGraph, selectedEntityId, activeTab?.path]);
+  const componentTypes = useSceneComponentTypes(workspace, activeSceneDocument ? activeTab?.path : undefined, onError);
   const activePrefab = (() => {
     if (activeTab?.kind !== 'prefab' || !activeBuffer) return null;
     try {
@@ -939,10 +1002,6 @@ export function Workbench({
       return null;
     }
   })();
-  const settingString = (key: string, fallback: string) => {
-    const value = settings?.values[key];
-    return typeof value === 'string' ? value : fallback;
-  };
 
   const updateStructuredDocument = (patch: Record<string, unknown>) => {
     if (!activeTab || !activeBuffer) return;
@@ -952,7 +1011,7 @@ export function Workbench({
         unknown
       >;
       const source = `${JSON.stringify({ ...document, ...patch }, null, 2)}\n`;
-      setBuffers((current) => ({
+      documentSession.updateBuffers((current) => ({
         ...current,
         [activeTab.path]: { ...activeBuffer, source },
       }));
@@ -983,14 +1042,19 @@ export function Workbench({
     setRightPanel('inspector');
   };
 
-  const guarded = async (operation: () => Promise<void>) => {
+  const guarded = async (
+    operation: () => Promise<void>,
+    reportError?: (message: string | null) => void,
+  ) => {
     setBusy(true);
     onError(null);
+    reportError?.(null);
     try {
       await operation();
     } catch (reason) {
       const message = String(reason);
       onError(message);
+      reportError?.(message);
       appendConsole(`[error] ${message}`);
       setBottomPanel('problems');
     } finally {
@@ -1002,15 +1066,200 @@ export function Workbench({
     command: string,
     input: Record<string, unknown> = {},
   ) => {
+    const requestedRuntime = runtimeStore.getSnapshot();
     const result = unwrap(
-      await window.aiGameStudio.workspace.execute(command, input),
+      await window.aiGameStudio.workspace.execute(command, input, workspace.root),
     );
-    setWorkspace(result.snapshot);
+    switch (result.refresh) {
+      case 'authoring': setWorkspace(result.snapshot); break;
+      case 'runtime': runtimeStore.publish(result.runtime, requestedRuntime); break;
+      case 'files': setWorkspace((current) => ({ ...current, files: result.files })); break;
+      case 'none': break;
+    }
+    if (result.changed && (command === 'history.undo' || command === 'history.redo')) {
+      // History can restore any Scene or one of its resource dependencies. The
+      // cached Scene is derived data; reread on demand instead of displaying it
+      // against the restored authoritative files.
+      setSceneDocuments({});
+      setSceneTransformPreview(null);
+      setSocketPreviewRefresh((value) => value + 1);
+    }
     appendConsole(
       `[${result.changed ? 'change' : 'command'}] ${result.message}`,
     );
     return result;
   };
+
+  const editModel = useCallback(
+    async (command: 'edit' | 'undo' | 'redo', operations?: unknown[]) => {
+      if (!activeTab || !activeBuffer || modelBusyRef.current) return false;
+      const path = activeTab.path,
+        source = activeBuffer.source,
+        sourceHash = activeBuffer.baseHash;
+      modelBusyRef.current = true;
+      const operation = documentSession.beginValidation(path, sourceHash);
+      let validatedSource: string | null = null;
+      setModelBusy(true);
+      setModelError(null);
+      try {
+        modelClient.current ??= new ModelDraftClient(
+          undefined,
+          async (sources, request, signal) => {
+            const extraIds = Array.isArray(request.operations)
+              ? request.operations.flatMap((operation: unknown) => {
+                  if (!operation || typeof operation !== 'object') return [];
+                  const op = operation as {
+                    kind?: string;
+                    material?: { sourceMaterialId?: unknown };
+                  };
+                  return op.kind === 'material.set' &&
+                    typeof op.material?.sourceMaterialId === 'string'
+                    ? [op.material.sourceMaterialId]
+                    : [];
+                })
+              : [];
+            if (
+              !extraIds.length &&
+              !sources.some((text) =>
+                parseModelRecipe(text).materials.some(
+                  (material) => material.sourceMaterialId,
+                ),
+              )
+            )
+              return new Map();
+            const snapshot = unwrap(
+              await window.aiGameStudio.workspace.snapshot(),
+            );
+            return loadModelMaterials(
+              sources,
+              snapshot.assets,
+              async (path) =>
+                unwrap(await window.aiGameStudio.workspace.readText(path))
+                  .source,
+              signal,
+              extraIds,
+            );
+          },
+        );
+        const result = await modelClient.current.run({
+          path,
+          source,
+          sourceHash,
+          command,
+          operations,
+        });
+        if (
+          documentSession.generation(path) !== operation.generation ||
+          documentSession.getSnapshot().buffers[path]?.source !== source ||
+          documentSession.getSnapshot().buffers[path]?.baseHash !== sourceHash
+        )
+          throw new Error('模型在校验期间已改变；未应用旧结果，请重新操作。');
+        documentSession.updateBuffers((current) => {
+          const latest = current[path];
+          if (
+            !latest ||
+            latest.source !== source ||
+            latest.baseHash !== sourceHash
+          )
+            return current;
+          return { ...current, [path]: { ...latest, source: result.source } };
+        });
+        validatedSource = result.source;
+        setModelHistory((current) => ({
+          ...current,
+          [path]: { canUndo: result.canUndo, canRedo: result.canRedo },
+        }));
+        return true;
+      } catch (error) {
+        setModelError(
+          error instanceof ModelDocumentError
+            ? `${error.diagnostic.code} ${error.diagnostic.path} · ${error.diagnostic.message}`
+            : String(error),
+        );
+        return false;
+      } finally {
+        documentSession.finishValidation(operation, validatedSource);
+        modelBusyRef.current = false;
+        setModelBusy(false);
+      }
+    },
+    [activeTab, activeBuffer, documentSession],
+  );
+  const controlPart = activeModel?.parts.find(
+    (part) => part.id === activeModelSelection.at(-1),
+  );
+  const activeControlSelection =
+    controlPart?.geometry.kind === 'controlMesh' && activeTab
+      ? validControlSelection(
+          controlPart.geometry.mesh,
+          controlPart.id,
+          controlSelections[activeTab.path],
+        )
+      : null;
+  const selectControl = (selection: ControlSelection) => {
+    if (activeTab && selection.partId === activeModelSelection.at(-1))
+      setControlSelections((current) => ({
+        ...current,
+        [activeTab.path]: selection,
+      }));
+  };
+  const selectSweepPath = (
+    selection: import('../../model/control-selection.ts').SweepPathSelection,
+  ) => {
+    if (activeTab && selection.partId === activeModelSelection.at(-1))
+      setSweepPathSelections((current) => ({
+        ...current,
+        [activeTab.path]: selection,
+      }));
+  };
+  const modelActions =
+    // Shared path identity is scoped to the model document, not a viewport handle.
+    activeModel && activeTab
+      ? {
+          recipe: activeModel,
+          controlSelection:
+            activeTab &&
+            controlSelections[activeTab.path]?.partId === controlPart?.id
+              ? controlSelections[activeTab.path]
+              : null,
+          onControlSelect: selectControl,
+          pathSelection: activeTab ? sweepPathSelections[activeTab.path] : null,
+          onPathSelect: selectSweepPath,
+          assets: workspace.assets,
+          onCreateMaterial: async (
+            material: import('../../contracts/material-source.ts').MaterialSource,
+          ) => {
+            const manifest = unwrap(
+              await window.aiGameStudio.workspace.readText(
+                'assets/asset-manifest.json',
+              ),
+            );
+            await execute('material.create', {
+              path: `assets/materials/${material.materialId.slice('material:'.length)}.material.json`,
+              material,
+              expectedSourceHash: null,
+              expectedManifestHash: manifest.hash,
+            });
+            return material.materialId;
+          },
+          selected: activeModelSelection.at(-1) ?? null,
+          selectedIds: activeModelSelection,
+          onSelectMany: (ids: string[]) =>
+            setModelSelections((current) => ({
+              ...current,
+              [activeTab.path]: ids,
+            })),
+          disabled: busy || modelBusy,
+          onSelect: (id: string, additive = false) =>
+            setModelSelections((current) => ({
+              ...current,
+              [activeTab.path]: additive
+                ? toggleModelSelection(current[activeTab.path] ?? [], id)
+                : [id],
+            })),
+          onEdit: (operations: unknown[]) => editModel('edit', operations),
+        }
+      : null;
 
   const loadSceneDocument = async (path: string) => {
     const value = unwrap(await window.aiGameStudio.workspace.readText(path));
@@ -1018,6 +1267,13 @@ export function Workbench({
     setSceneDocuments((current) => ({ ...current, [path]: scene }));
     return scene;
   };
+  const refreshViewportResources = () =>
+    void guarded(async () => {
+      setSocketPreviewRefresh((value) => value + 1);
+      setWorkspace(unwrap(await window.aiGameStudio.workspace.snapshot()));
+      if (activeTab?.kind.startsWith('scene'))
+        await loadSceneDocument(activeTab.path);
+    });
 
   const runAuthoring = async (
     command: string,
@@ -1030,7 +1286,7 @@ export function Workbench({
           ? activeTab.path
           : (workspace.activeScene ?? workspace.entryScene);
     const result = await execute(command, { ...input, scene });
-    if (result.snapshot.files.some((file) => file.path === scene)) {
+    if (authoringSnapshot(result).files.some((file) => file.path === scene)) {
       await loadSceneDocument(scene);
     }
     return result;
@@ -1041,6 +1297,8 @@ export function Workbench({
     objectId: string,
     tool: Exclude<SceneTool, 'select'>,
     delta: SceneTransformPreview['delta'],
+    expectedSourceHash?: string,
+    componentId?: string,
   ) => {
     const previous =
       sceneTransformCommitQueues.current.get(scenePath) ?? Promise.resolve();
@@ -1052,10 +1310,12 @@ export function Workbench({
           scene: scenePath,
           objectId,
           delta,
+          ...(componentId === undefined ? {} : {componentId}),
+          ...(expectedSourceHash?{expectedSourceHash}:{}),
         });
         if (
           sceneTransformCommitQueues.current.get(scenePath) === commit &&
-          result.snapshot.files.some((file) => file.path === scenePath)
+          authoringSnapshot(result).files.some((file) => file.path === scenePath)
         ) {
           await loadSceneDocument(scenePath);
         }
@@ -1068,6 +1328,7 @@ export function Workbench({
         if (sceneTransformCommitQueues.current.get(scenePath) === commit) {
           await loadSceneDocument(scenePath).catch(() => undefined);
         }
+        if(expectedSourceHash)throw reason;
       })
       .finally(() => {
         setSceneTransformCommitCount((count) => Math.max(0, count - 1));
@@ -1104,7 +1365,7 @@ export function Workbench({
         name: normalizedName,
         space: defaultSpace,
       });
-      const file = result.snapshot.files.find(
+      const file = authoringSnapshot(result).files.find(
         (candidate) => candidate.path === normalizedPath,
       );
       if (file) await openFile(file);
@@ -1154,20 +1415,75 @@ export function Workbench({
     });
   };
 
-  const updateComponent = (
+  const chooseModelResource = (componentId: string) => {
+    if (busy || !selectedEntity || !activeTab?.kind.startsWith('scene')) return;
+    const scene = activeTab.path,
+      objectId = selectedEntity.id;
+    void guarded(async () => {
+      const resources = workspace.assets.flatMap((asset) => {
+        const source = asset.source as Record<string, unknown> | undefined;
+        return asset.kind === 'mesh' &&
+          typeof asset.id === 'string' &&
+          (source?.type === 'model-recipe' ||
+            source?.type === 'imported-mesh') &&
+          typeof source.path === 'string'
+          ? [{ id: asset.id, path: source.path }]
+          : [];
+      });
+      if (!resources.length)
+        throw new Error('尚无已发布模型。请先在模型编辑器中发布资源。');
+      const saved = unwrap(await window.aiGameStudio.workspace.readText(scene));
+      if (
+        sceneDocuments[scene] &&
+        JSON.stringify(JSON.parse(saved.source)) !==
+          JSON.stringify(sceneDocuments[scene])
+      )
+        throw new Error('场景已改变，请刷新场景后再绑定模型。');
+      const current = selectedEntity.components.find(
+        (item) => item.id === componentId,
+      );
+      const resource =
+        resources.find(
+          (item) => item.id === current?.data.mesh,
+        ) ?? resources[0];
+      setModelBinding({
+        scene,
+        objectId,
+        componentId,
+        expectedSceneHash: saved.hash,
+        resources,
+        path: resource.path,
+        resourceId: resource.id,
+      });
+    });
+  };
+
+  const updateComponent = async (
     componentId: string,
     field: string,
     value: unknown,
   ) => {
-    if (!selectedEntity || !activeTab?.kind.startsWith('scene')) return;
-    void guarded(async () => {
+    if (!selectedEntity || !activeTab?.kind.startsWith('scene'))
+      throw Error('请选择场景对象后再编辑组件。');
+    const scene = activeTab.path;
+    const original = activeSceneDocument?.objects
+      .find((object) => object.id === selectedEntity.id)?.components
+      .find((component) => component.id === componentId);
+    if (!original) throw Error('组件源数据不可用，请重新打开场景。');
+    try {
       await runAuthoring('scene.component.update', {
-        scene: activeTab.path,
+        scene,
         objectId: selectedEntity.id,
         componentId,
         data: { [field]: value },
+        expectedData: original.data,
       });
-    });
+    } catch (reason) {
+      // Refresh the displayed source without discarding or resubmitting its draft.
+      // Keep the original write error if the scene has also been removed/closed.
+      await loadSceneDocument(scene).catch(() => undefined);
+      throw reason;
+    }
   };
 
   const applySceneGizmo = (axis: 'x' | 'y' | 'z', direction: -1 | 1) => {
@@ -1177,28 +1493,23 @@ export function Workbench({
       selectedEntityIds.length === 0
     )
       return;
-    const threeDimensional = activeTab.kind === 'scene-3d';
     const command = `scene.transform.${sceneTool}`;
-    const delta =
-      sceneTool === 'rotate' && !threeDimensional
-        ? direction * 15
-        : {
-            x: axis === 'x' ? direction * (sceneTool === 'scale' ? 0.1 : 1) : 0,
-            y: axis === 'y' ? direction * (sceneTool === 'scale' ? 0.1 : 1) : 0,
-            ...(threeDimensional
-              ? {
-                  z:
-                    axis === 'z'
-                      ? direction * (sceneTool === 'scale' ? 0.1 : 1)
-                      : 0,
-                }
-              : {}),
-          };
     void guarded(async () => {
       for (const objectId of selectedEntityIds) {
+        const target = gizmoTarget(objectId);
+        if (!target) return;
+        const step = direction * (sceneTool === 'scale' ? 0.1 : 1);
+        const delta = sceneTool === 'rotate' && target.space !== '3d'
+          ? direction * 15
+          : {
+              x: axis === 'x' ? step : 0,
+              y: axis === 'y' ? step : 0,
+              ...(target.space === '3d' ? { z: axis === 'z' ? step : 0 } : {}),
+            };
         await runAuthoring(command, {
           scene: activeTab.path,
           objectId,
+          componentId: target.componentId,
           delta,
         });
       }
@@ -1262,9 +1573,10 @@ export function Workbench({
       });
     });
 
-  const duplicateActiveScene = () =>
+  const duplicateActiveScene = (withRuntime = false) =>
     void guarded(async () => {
       if (!activeSceneDocument || !activeTab?.kind.startsWith('scene')) return;
+      if (withRuntime && dirtyPaths.length) throw new Error('请先保存未保存的文档，再复制运行场景。');
       const defaultPath = activeTab.path.replace(/(\.[^./]+)$/u, '-copy$1');
       const path = await requestText('复制 Scene', defaultPath, {
         label: '目标项目相对路径',
@@ -1274,16 +1586,25 @@ export function Workbench({
       const name = await requestText(
         '复制 Scene',
         `${activeSceneDocument.name} Copy`,
-        { label: '新 Scene 名称', confirmLabel: '复制' },
+        { label: '新 Scene 名称', confirmLabel: withRuntime ? '下一步' : '复制' },
       );
       if (!name?.trim()) return;
       const normalizedPath = path.trim();
+      let runtime: {version: 'native-scene-source/1'; sceneId: string; manifest: string} | undefined;
+      if (withRuntime) {
+        const sceneId = await requestText('复制运行场景', `${activeSceneDocument.id}-copy`, {label: '新场景语义 ID', confirmLabel: '下一步'});
+        if (!sceneId?.trim()) return;
+        const manifest = await requestText('复制运行场景', 'scripts/scene-copy.json', {label: '新运行清单路径（复制已保存配置）', confirmLabel: '复制'});
+        if (!manifest?.trim()) return;
+        runtime = {version: 'native-scene-source/1', sceneId: sceneId.trim(), manifest: manifest.trim()};
+      }
       const result = await runAuthoring('scene.duplicate', {
         scene: activeTab.path,
         path: normalizedPath,
         name: name.trim(),
+        ...(runtime ? {runtime} : {}),
       });
-      const file = result.snapshot.files.find(
+      const file = authoringSnapshot(result).files.find(
         (candidate) => candidate.path === normalizedPath,
       );
       if (file) await openFile(file);
@@ -1398,8 +1719,8 @@ export function Workbench({
     void guarded(async () => {
       const replacementPath = await requestText(
         '修复缺失资源',
-        'assets/imported/',
-        { label: `${missingPath} 的替换资源路径`, confirmLabel: '替换' },
+        '',
+        { label: `替换 ${missingPath} 的现有文件（项目相对路径）`, confirmLabel: '替换' },
       );
       if (!replacementPath?.trim()) return;
       await runAuthoring('resource.repair_reference', {
@@ -1409,172 +1730,36 @@ export function Workbench({
       scanMissingResources();
     });
 
-  const refreshAssetJobs = async () => {
-    const requests = assetPanelRequests.current;
-    if (!requests || requests.disposed) return;
-    return requests.refresh(async () => {
-      const [jobs, providers] = await Promise.all([
-        window.aiGameStudio.workspace.assetJobs.list(),
-        window.aiGameStudio.workspace.assetJobs.providers(),
-      ]);
-      const nextJobs = unwrap(jobs);
-      if (requests.disposed) return;
-      setAssetJobs(nextJobs);
-      const nextProviders = unwrap(providers);
-      setAssetProviders(nextProviders);
-      const routing = await window.aiGameStudio.workspace.readText(
-        '.ai/tool-routing.json',
-      );
-      if (requests.disposed) return;
-      if (routing.ok) {
-        const document = JSON.parse(routing.value.source) as {
-          routes?: Partial<
-            Record<
-              GenerationToolId | 'audio',
-              {
-                providerId?: string;
-                credentialRef?: string;
-                modelId?: string;
-              }
-            >
-          >;
-        };
-        const speechGeneration =
-          document.routes?.speechGeneration ?? document.routes?.audio;
-        setAssetRoutes((current) => {
-          const next = { ...current };
-          for (const tool of generationTools) {
-            const configured =
-              tool.id === 'speechGeneration'
-                ? speechGeneration
-                : document.routes?.[tool.id];
-            if (configured?.providerId && configured.modelId) {
-              next[tool.id] = {
-                providerId: configured.providerId,
-                credentialRef: configured.credentialRef,
-                modelId: configured.modelId,
-              };
-            }
-          }
-          next.image ??= {
-            providerId: 'openai',
-            modelId: 'gpt-image-2',
-          };
-          next.speechGeneration ??= {
-            providerId: 'aliyun-bailian',
-            modelId: 'qwen-audio-3.0-tts-flash',
-          };
-          return next;
-        });
-      }
-      setAssetJobDraft((current) => {
-        const provider =
-          nextProviders.find((item) => item.id === current.providerId) ??
-          nextProviders[0];
-        const model =
-          provider?.models.find(
-            (item) => item.id === current.modelId && item.kind === current.kind,
-          ) ??
-          (!current.modelId
-            ? provider?.models.find((item) => item.kind === current.kind)
-            : undefined);
-        return provider
-          ? {
-              ...current,
-              providerId: provider.id,
-              modelId: model?.id ?? current.modelId,
-              parameters: model
-                ? { ...model.defaults, ...current.parameters }
-                : current.parameters,
-              variants: model
-                ? Math.min(current.variants, model.maxVariants)
-                : current.variants,
-            }
-          : current;
-      });
-      requests.updateCandidates(nextJobs);
-    });
-  };
-
   const refreshCredentialModels = async (
     providerId: string,
     credentialId: string,
     refresh = false,
   ): Promise<ProviderModelCatalog | undefined> => {
     if (!providerId || !credentialId) return undefined;
-    setModelCatalogLoading((current) =>
-      current.includes(credentialId) ? current : [...current, credentialId],
+    const catalog = await settingsSession.discoverModels(
+      providerId,
+      credentialId,
+      refresh,
     );
-    setModelCatalogErrors((current) => {
-      const next = { ...current };
-      delete next[credentialId];
-      return next;
+    if (!catalog) return undefined;
+    setAssetJobDraft((current) => {
+      if (
+        current.providerId !== providerId ||
+        current.credentialRef !== credentialId ||
+        current.modelId ||
+        assetJobsSession.getSnapshot().assetJobManualModel
+      )
+        return current;
+      const capability = current.kind;
+      const first = providerCatalogModels(
+        catalog,
+        providerId,
+        credentialId,
+        capability,
+      )[0];
+      return first ? { ...current, modelId: first.id } : current;
     });
-    try {
-      const result =
-        await window.aiGameStudio.settings.credentials.discoverModels({
-          providerId,
-          credentialId,
-          refresh,
-        });
-      if (!result.ok)
-        throw new Error(`${result.error.code}: ${result.error.message}`);
-      setModelCatalogs((current) => ({
-        ...current,
-        [credentialId]: result.value,
-      }));
-      setAssetRoutes((current) => {
-        const next = { ...current };
-        for (const tool of generationTools) {
-          const route = current[tool.id];
-          if (
-            !route ||
-            route.providerId !== providerId ||
-            route.credentialRef !== credentialId ||
-            route.modelId ||
-            manualGenerationModelsRef.current[tool.id]
-          )
-            continue;
-          const first = providerCatalogModels(
-            result.value,
-            providerId,
-            credentialId,
-            tool.id,
-          )[0];
-          if (first) next[tool.id] = { ...route, modelId: first.id };
-        }
-        return next;
-      });
-      setAssetJobDraft((current) => {
-        if (
-          current.providerId !== providerId ||
-          current.credentialRef !== credentialId ||
-          current.modelId ||
-          assetJobManualModelRef.current
-        )
-          return current;
-        const capability = current.kind;
-        const first = providerCatalogModels(
-          result.value,
-          providerId,
-          credentialId,
-          capability,
-        )[0];
-        return first ? { ...current, modelId: first.id } : current;
-      });
-      return result.value;
-    } catch (reason) {
-      setModelCatalogErrors((current) => ({
-        ...current,
-        [credentialId]:
-          reason instanceof Error ? reason.message : String(reason),
-      }));
-    } finally {
-      setModelCatalogLoading((current) =>
-        current.filter((candidate) => candidate !== credentialId),
-      );
-    }
-    return undefined;
+    return catalog;
   };
 
   const submitAssetJob = () =>
@@ -1588,74 +1773,46 @@ export function Workbench({
         : credentials.find(
             (credential) => credential.provider === assetJobDraft.providerId,
           )?.id;
-      unwrap(
-        await window.aiGameStudio.workspace.assetJobs.submit({
-          ...assetJobDraft,
-          credentialRef: credentialRef || undefined,
-        }),
-      );
-      setAssetJobDraft((current) => ({ ...current, prompt: '' }));
-      await refreshAssetJobs();
+      await assetJobsSession.actionsForCurrentLifetime().submit(credentialRef);
     });
 
   const runAssetJob = (job: StudioAssetJob, retry = false) =>
     void guarded(async () => {
-      const result = retry
-        ? await window.aiGameStudio.workspace.assetJobs.retry(job.id)
-        : await window.aiGameStudio.workspace.assetJobs.run(job.id);
-      unwrap(result);
-      await refreshAssetJobs();
+      await assetJobsSession.actionsForCurrentLifetime().run(job.id, retry);
     });
 
-  const selectAssetCandidate = (jobId: string, candidateId: string) =>
-    void guarded(async () => {
-      unwrap(
-        await window.aiGameStudio.workspace.assetJobs.select(
-          jobId,
-          candidateId,
-        ),
-      );
-      const [changes, snapshot] = await Promise.all([
-        window.aiGameStudio.workspace.changeSets.list(),
-        window.aiGameStudio.workspace.snapshot(),
-      ]);
-      setChangeSets(unwrap(changes));
-      setWorkspace(unwrap(snapshot));
-      await refreshAssetJobs();
-    });
+  const onAssetImported = async () => {
+    const actions = assetJobsSession.actionsForCurrentLifetime();
+    const [changes, snapshot] = await Promise.all([
+      window.aiGameStudio.workspace.changeSets.list(),
+      window.aiGameStudio.workspace.snapshot(),
+    ]);
+    if (!actions.current()) return;
+    setChangeSets(unwrap(changes));
+    setWorkspace(unwrap(snapshot));
+    await refreshAssetJobs();
+  };
 
   const rejectAssetCandidate = (jobId: string, candidateId: string) =>
     void guarded(async () => {
+      const actions = assetJobsSession.actionsForCurrentLifetime();
       const reason = await requestText('拒绝候选', '', {
         label: '拒绝原因',
         confirmLabel: '拒绝',
       });
       if (!reason?.trim()) return;
-      unwrap(
-        await window.aiGameStudio.workspace.assetJobs.reject(
-          jobId,
-          candidateId,
-          reason.trim(),
-        ),
-      );
-      await refreshAssetJobs();
+      await actions.reject(jobId, candidateId, reason.trim());
     });
 
   const regenerateAssetCandidate = (jobId: string, candidateId: string) =>
     void guarded(async () => {
+      const actions = assetJobsSession.actionsForCurrentLifetime();
       const instruction = await requestText('重新生成候选', '', {
         label: '修改要求',
         confirmLabel: '创建新任务',
       });
       if (!instruction?.trim()) return;
-      unwrap(
-        await window.aiGameStudio.workspace.assetJobs.regenerate(
-          jobId,
-          candidateId,
-          instruction.trim(),
-        ),
-      );
-      await refreshAssetJobs();
+      await actions.regenerate(jobId, candidateId, instruction.trim());
     });
 
   const runProjectSearch = () =>
@@ -1742,12 +1899,15 @@ export function Workbench({
     )
       return;
     void guarded(async () => {
-      await execute('project.replace', {
-        query: searchText,
-        replacement: replaceText,
-      });
-      setSearchResults([]);
-      setBuffers({});
+      await documentSession.replaceText(searchText, replaceText, async () => {
+        const result = await execute('project.replace', {
+          query: searchText,
+          replacement: replaceText,
+        });
+        const { files } = result.data as { files: string[] };
+        setSearchResults([]);
+        return files;
+      }, async path => unwrap(await window.aiGameStudio.workspace.readText(path, workspace.root)));
     });
   };
 
@@ -1787,7 +1947,7 @@ export function Workbench({
           modifiedLabel: '工作区',
         },
       }));
-      setDocuments((current) =>
+      documentSession.updateDocuments((current) =>
         current.some((item) => item.path === documentPath)
           ? current
           : [
@@ -1800,27 +1960,20 @@ export function Workbench({
               },
             ],
       );
-      setActiveDocument(documentPath);
+      documentSession.activateDocument(documentPath);
     });
 
   const openChangeSetDiff = (change: StudioChangeSet, path: string) => {
     const file = change.files.find((candidate) => candidate.path === path);
     if (!file) return;
     const documentPath = `studio://changeset/${change.id}/${path}`;
-    setDiffs((current) => ({
-      ...current,
-      [documentPath]: {
-        path,
-        before: file.beforeText ?? '',
-        after: file.afterText ?? '',
-        source: 'changeset',
-        changeSetId: change.id,
-        context: change.summary,
-        originalLabel: '变更前',
-        modifiedLabel: '变更后',
-      },
-    }));
-    setDocuments((current) =>
+    setResourceDiffs({});
+    setDiffs((current) => {
+      if (!current[documentPath]) return current;
+      const next = { ...current }; delete next[documentPath]; return next;
+    });
+    setDiffReadAttempt(value => value + 1);
+    documentSession.updateDocuments((current) =>
       current.some((item) => item.path === documentPath)
         ? current
         : [
@@ -1833,15 +1986,41 @@ export function Workbench({
             },
           ],
     );
-    setActiveDocument(documentPath);
+    documentSession.activateDocument(documentPath);
   };
 
+  // Closed tabs must not keep large review strings alive in Workbench state.
   useEffect(() => {
-    if (activeTab?.kind !== 'diff' || diffs[activeTab.path]) return;
-    if (diffRestoreInFlight.current.has(activeTab.path)) return;
+    const paths = new Set(documents.filter(document => document.kind === 'diff').map(document => document.path));
+    const prune = <T,>(current: Record<string, T>): Record<string, T> => {
+      if (Object.keys(current).every(path => paths.has(path))) return current;
+      return Object.fromEntries(Object.entries(current).filter(([path]) => paths.has(path)));
+    };
+    setDiffs(prune);
+    setDiffRestoreErrors(prune);
+  }, [documents]);
+
+  // Resource bytes and media URLs are retained only by the active review.
+  useEffect(()=>{
+    setResourceDiffs(current=>{
+      const active=activeTab?.kind==='diff'?current[activeTab.path]:undefined;
+      if(active && Object.keys(current).length===1)return current;
+      return active?{[activeTab!.path]:active}:Object.keys(current).length?{}:current;
+    });
+  },[activeTab?.path,activeTab?.kind]);
+
+  const activeDiff = activeTab?.kind === 'diff' ? diffs[activeTab.path] ?? resourceDiffs[activeTab.path] : undefined;
+  useEffect(() => {
+    if (activeTab?.kind !== 'diff' || activeDiff) return;
     const documentPath = activeTab.path;
-    diffRestoreInFlight.current.add(documentPath);
+    const controller = new AbortController();
+    const requestId = crypto.randomUUID();
     let cancelled = false;
+    let fileReadStarted = false;
+    setDiffRestoreErrors(current => {
+      if (!current[documentPath]) return current;
+      const next = { ...current }; delete next[documentPath]; return next;
+    });
 
     const restoreDiff = async () => {
       try {
@@ -1890,12 +2069,29 @@ export function Workbench({
           );
           if (!change || !file)
             throw new Error('原 ChangeSet 已不存在，无法恢复此 Diff。');
+          fileReadStarted = true;
+          if(changeSetResourceMime(path)) {
+            const response=await window.aiGameStudio.workspace.changeSets.readResourceReview({id:change.id,proposalHash:change.proposalHash,path},requestId);
+            if(cancelled)return;
+            const resource=await validateChangeSetResourceReview(change,path,unwrap(response),controller.signal);
+            if(cancelled)return;
+            setResourceDiffs({[documentPath]:resource});
+            return;
+          }
+          const response = await window.aiGameStudio.workspace.changeSets.readFileReview(
+            { id: change.id, proposalHash: change.proposalHash, path }, requestId,
+          );
+          if (cancelled) return;
+          if (!response.ok && response.error.code === 'CHANGESET_REVIEW_BINARY')
+            throw new Error('此文件是二进制资源，无法显示为文本差异；尚未完成资源内容审阅。');
+          const content = await validateChangeSetFileReview(change, path, unwrap(response), controller.signal);
+          if (cancelled) return;
           setDiffs((current) => ({
             ...current,
             [documentPath]: {
               path,
-              before: file.beforeText ?? '',
-              after: file.afterText ?? '',
+              before: content.before,
+              after: content.after,
               source: 'changeset',
               changeSetId,
               context: change.summary,
@@ -1918,32 +2114,24 @@ export function Workbench({
             ...current,
             [documentPath]: String(reason),
           }));
-      } finally {
-        diffRestoreInFlight.current.delete(documentPath);
       }
     };
 
     void restoreDiff();
     return () => {
       cancelled = true;
+      controller.abort();
+      if (fileReadStarted)
+        void window.aiGameStudio.workspace.cancelModelImportPreview(requestId);
     };
-  }, [activeTab, diffs]);
+  }, [activeTab?.path, activeTab?.kind, activeDiff, diffReadAttempt, project.root]);
 
   const runChangeSetAction = (
     change: StudioChangeSet,
-    action: 'approve' | 'apply' | 'test' | 'rollback',
+    action: 'test' | 'rollback',
   ) =>
     void guarded(async () => {
-      if (action === 'approve')
-        unwrap(
-          await window.aiGameStudio.workspace.changeSets.approve(
-            change.id,
-            change.operations.map((operation) => operation.id),
-          ),
-        );
-      else if (action === 'apply')
-        unwrap(await window.aiGameStudio.workspace.changeSets.apply(change.id));
-      else if (action === 'test')
+      if (action === 'test')
         unwrap(await window.aiGameStudio.workspace.changeSets.test(change.id));
       else
         unwrap(
@@ -2037,33 +2225,6 @@ export function Workbench({
       (candidate) => candidate.id === diff.changeSetId,
     );
     if (!change) return [];
-    if (change.status === 'awaitingApproval')
-      return [
-        {
-          id: 'approve',
-          label: '批准变更集',
-          title: '批准此文件所属 ChangeSet 的全部语义操作',
-          tone: 'positive',
-          onInvoke: () => runChangeSetAction(change, 'approve'),
-        },
-        {
-          id: 'reject',
-          label: '拒绝变更集',
-          title: '拒绝此文件所属的整个 ChangeSet',
-          tone: 'danger',
-          onInvoke: () => setChangeReview(change),
-        },
-      ];
-    if (change.status === 'approved')
-      return [
-        {
-          id: 'apply',
-          label: '应用变更集',
-          title: '应用已经批准的 ChangeSet',
-          tone: 'positive',
-          onInvoke: () => runChangeSetAction(change, 'apply'),
-        },
-      ];
     if (['applied', 'failed'].includes(change.status))
       return [
         {
@@ -2100,12 +2261,12 @@ export function Workbench({
   };
 
   const openBuildReport = (
-    profile: 'development' | 'release',
+    profile: 'development' | 'release' | 'Android',
     report: Record<string, unknown>,
   ) => {
     const path = `studio://build-report/${profile}`;
     setBuildReports((current) => ({ ...current, [path]: report }));
-    setDocuments((current) =>
+    documentSession.updateDocuments((current) =>
       current.some((item) => item.path === path)
         ? current
         : [
@@ -2118,16 +2279,146 @@ export function Workbench({
             },
           ],
     );
-    setActiveDocument(path);
+    documentSession.activateDocument(path);
   };
 
-  const openFile = async (file: WorkspaceFile) => {
+  const [uploadNavigation, setUploadNavigation] = useState<UploadSourceTarget | MeshUploadComponentTarget | null>(null);
+  useEffect(() => {
+    if (!uploadNavigation || activeTab?.path !== uploadNavigation.source.path || selectedEntityId !== uploadNavigation.objectId) return;
+    const component = document.querySelector<HTMLElement>(`[data-inspector-component="${CSS.escape(uploadNavigation.componentId)}"]`);
+    const fieldName = 'field' in uploadNavigation ? uploadNavigation.field : null;
+    const field = fieldName === null ? component : component?.querySelector<HTMLElement>(`[data-component-field="${CSS.escape(fieldName)}"]`);
+    if (field) { field.scrollIntoView({ block: 'center' }); field.querySelector<HTMLElement>('input:not([type="color"]):not(:disabled),select:not(:disabled),textarea:not(:disabled)')?.focus({ preventScroll: true }); }
+  }, [uploadNavigation, activeTab?.path, selectedEntityId]);
+
+  const openStaticUploadResource = async (target: StaticUploadSourceTarget | MeshUploadResourceTarget, ownerCurrent: () => boolean) => {
+    const path = target.resource.path, root = workspace.root;
+    const generation = documentSession.generation(path);
+    const current = () => ownerCurrent() && staticResourceLife.current.alive && staticResourceLife.current.root === root && documentSession.isCurrent(path, generation);
+    const assertClean = () => {
+      const buffer = documentSession.getSnapshot().buffers[path];
+      if (buffer && buffer.source !== buffer.savedSource) throw Error('STATIC_UPLOAD_RESOURCE_DIRTY: 请先保存或取消此文件的草稿。');
+    };
+    if (!current()) return;
+    assertClean();
+    const prepared = 'category' in target
+      ? await prepareStaticResourceDocument(unwrap(await window.aiGameStudio.workspace.staticUploadResource(target, root)), target, current)
+      : await prepareMeshResourceDocument(unwrap(await window.aiGameStudio.workspace.meshUploadResource(target, root)), target, current);
+    if (!prepared) return;
+    let installed = false;
+    try {
+      if (!current()) return;
+      assertClean();
+      const previous = staticResourceRef.current;
+      const document = { ...prepared, projectRoot: root };
+      staticResourceRef.current = document;
+      setStaticResourceDocument(document);
+      setStaticResourcePaths(paths => new Set([...paths, path]));
+      documentSession.updateDocuments(documents => documents.some(d => d.path === path)
+        ? documents.map(d => d.path === path ? { ...d, kind: 'resource' as const } : d)
+        : [...documents, { path, title: path.split('/').at(-1) ?? path, kind: 'resource', pinned: false }]);
+      documentSession.activateDocument(path);
+      installed = true;
+      disposeStaticResourceDocument(previous);
+    } finally { if (!installed) disposeStaticResourceDocument(prepared); }
+  };
+  const openFrameImageResource = async (target: FrameImageSourceTarget, receipt: FrameImageSourceVerification, ownerCurrent: () => boolean) => {
+    const path = receipt.resolved.path, root = workspace.root;
+    const generation = documentSession.generation(path);
+    const current = () => ownerCurrent() && staticResourceLife.current.alive && staticResourceLife.current.root === root && documentSession.isCurrent(path, generation);
+    const assertClean = () => {
+      const buffer = documentSession.getSnapshot().buffers[path];
+      if (buffer && buffer.source !== buffer.savedSource) throw Error('STATIC_UPLOAD_RESOURCE_DIRTY: 请先保存或取消此文件的草稿。');
+    };
+    if (!current()) return;
+    assertClean();
+    const prepared=await prepareFrameImageResourceDocument(unwrap(await window.aiGameStudio.workspace.frameImageUploadResource(target,root)),target,receipt,current);
+    if (!prepared) return;
+    let installed = false;
+    try {
+      if (!current()) return;
+      assertClean();
+      const previous = staticResourceRef.current;
+      const document = { ...prepared, projectRoot: root };
+      staticResourceRef.current = document;
+      setStaticResourceDocument(document);
+      setStaticResourcePaths(paths => new Set([...paths, path]));
+      documentSession.updateDocuments(documents => documents.some(d => d.path === path)
+        ? documents.map(d => d.path === path ? { ...d, kind: 'resource' as const } : d)
+        : [...documents, { path, title: path.split('/').at(-1) ?? path, kind: 'resource', pinned: false }]);
+      documentSession.activateDocument(path);
+      installed = true;
+      disposeStaticResourceDocument(previous);
+    } finally { if (!installed) disposeStaticResourceDocument(prepared); }
+  };
+  const openAnimationUploadResource = async (target: AnimationUploadSourceTarget, receipt: AnimationUploadSourceVerification, ownerCurrent: () => boolean) => {
+    const path = receipt.resolved.path, root = workspace.root;
+    const generation = documentSession.generation(path);
+    const current = () => ownerCurrent() && staticResourceLife.current.alive && staticResourceLife.current.root === root && documentSession.isCurrent(path, generation);
+    const assertClean = () => {
+      const buffer = documentSession.getSnapshot().buffers[path];
+      if (buffer && buffer.source !== buffer.savedSource) throw Error('STATIC_UPLOAD_RESOURCE_DIRTY: 请先保存或取消此文件的草稿。');
+    };
+    if (!current()) return;
+    assertClean();
+    const prepared=await prepareAnimationResourceDocument(unwrap(await window.aiGameStudio.workspace.animationUploadResource(target,root,receipt.sessionId)),target,receipt,current);
+    if (!prepared) return;
+    let installed = false;
+    try {
+      if (!current()) return;
+      assertClean();
+      const previous = staticResourceRef.current;
+      const document = { ...prepared, projectRoot: root };
+      staticResourceRef.current = document;
+      setStaticResourceDocument(document);
+      setStaticResourcePaths(paths => new Set([...paths, path]));
+      documentSession.updateDocuments(documents => documents.some(d => d.path === path)
+        ? documents.map(d => d.path === path ? { ...d, kind: 'resource' as const } : d)
+        : [...documents, { path, title: path.split('/').at(-1) ?? path, kind: 'resource', pinned: false }]);
+      documentSession.activateDocument(path);
+      installed = true;
+      disposeStaticResourceDocument(previous);
+    } finally { if (!installed) disposeStaticResourceDocument(prepared); }
+  };
+  const openControllerUploadResource = async (target: ControllerUploadSourceTarget, receipt: ControllerUploadSourceVerification, ownerCurrent: () => boolean) => {
+    const path = receipt.resolved.path, root = workspace.root;
+    const generation = documentSession.generation(path);
+    const current = () => ownerCurrent() && staticResourceLife.current.alive && staticResourceLife.current.root === root && documentSession.isCurrent(path, generation);
+    const assertClean = () => {
+      const buffer = documentSession.getSnapshot().buffers[path];
+      if (buffer && buffer.source !== buffer.savedSource) throw Error('STATIC_UPLOAD_RESOURCE_DIRTY: 请先保存或取消此文件的草稿。');
+    };
+    if (!current()) return;
+    assertClean();
+    const prepared=await prepareControllerResourceDocument(unwrap(await window.aiGameStudio.workspace.controllerUploadResource(target,root)),target,receipt,current);
+    if (!prepared) return;
+    let installed = false;
+    try {
+      if (!current()) return;
+      assertClean();
+      const previous = staticResourceRef.current;
+      const document = { ...prepared, projectRoot: root };
+      staticResourceRef.current = document;
+      setStaticResourceDocument(document);
+      setStaticResourcePaths(paths => new Set([...paths, path]));
+      documentSession.updateDocuments(documents => documents.some(d => d.path === path)
+        ? documents.map(d => d.path === path ? { ...d, kind: 'resource' as const } : d)
+        : [...documents, { path, title: path.split('/').at(-1) ?? path, kind: 'resource', pinned: false }]);
+      documentSession.activateDocument(path);
+      installed = true;
+      disposeStaticResourceDocument(previous);
+    } finally { if (!installed) disposeStaticResourceDocument(prepared); }
+  };
+  const openFile = (file: WorkspaceFile, requestedUpload?: { target: UploadSourceTarget | MeshUploadComponentTarget; isCurrent: () => boolean }) => documentSession.openFile(file.path, async generation => {
+    const uploadTarget = requestedUpload && { target: structuredClone(requestedUpload.target), isCurrent: requestedUpload.isCurrent };
     let kind = documentKind(file);
     let textValue: { path: string; source: string; hash: string } | null = null;
     if (
+      uploadTarget ||
       file.kind === 'scene' ||
       file.kind === 'prefab' ||
       kind === 'code' ||
+      kind === 'model' ||
       kind === 'material' ||
       kind === 'animation'
     ) {
@@ -2135,7 +2426,21 @@ export function Workbench({
         await window.aiGameStudio.workspace.readText(file.path),
       );
     }
-    if (file.kind === 'scene' && textValue) {
+    if (!documentSession.isCurrent(file.path, generation)) return;
+    if (uploadTarget) {
+      if (!uploadTarget.isCurrent()) return;
+      const buffer = documentSession.getSnapshot().buffers[file.path];
+      if (buffer && buffer.source !== buffer.savedSource) throw Error('PLAYER_UPLOAD_SOURCE_DIRTY: 请先保存或取消此文件的草稿。');
+      if (!textValue || textValue.hash !== uploadTarget.target.source.sourceSha256) throw Error('PLAYER_UPLOAD_SOURCE_STALE: 来源文件已改变，未打开其他修订。');
+      if(uploadTarget.target.format === 'native-player-mesh-upload-source-target/1') {
+        if(!await verifyMeshSourceDocument(textValue,uploadTarget.target,()=>uploadTarget.isCurrent()&&documentSession.isCurrent(file.path,generation)))return;
+        if(!uploadTarget.isCurrent()||!documentSession.isCurrent(file.path,generation))return;
+        const latest=documentSession.getSnapshot().buffers[file.path];
+        if(latest&&latest.source!==latest.savedSource)throw Error('PLAYER_MESH_UPLOAD_SOURCE_DIRTY: 请先保存或取消此文件的草稿。');
+      }
+
+    }
+    if ((file.kind === 'scene' || uploadTarget) && textValue) {
       const scene = JSON.parse(textValue.source) as SceneDocument;
       if (scene.schemaVersion === '2.0.0-alpha.1') {
         setSceneDocuments((current) => ({ ...current, [file.path]: scene }));
@@ -2153,31 +2458,42 @@ export function Workbench({
       kind,
       pinned: false,
     };
-    setDocuments((current) =>
+    documentSession.updateDocuments((current) =>
       current.some((document) => document.path === file.path)
-        ? current
+        ? uploadTarget ? current.map(document => document.path === file.path ? { ...document, kind } : document) : current
         : [...current, tab],
     );
-    setActiveDocument(file.path);
+    documentSession.activateDocument(file.path);
+    if (uploadTarget) {
+      selectEntity(uploadTarget.target.objectId);
+      setUploadNavigation(uploadTarget.target);
+    }
     if (kind === 'resource') {
       await guarded(async () => {
-        const preview = unwrap(
-          await window.aiGameStudio.workspace.assetPreview(file.path),
-        );
-        const dependencies = (
-          await execute('resource.dependencies', { path: file.path })
-        ).data as { referencedBy: string[]; references: string[] };
-        setAssetPreviews((current) => ({
-          ...current,
-          [file.path]: preview.dataUrl,
-        }));
-        setResourceDependencies((current) => ({
-          ...current,
-          [file.path]: dependencies,
-        }));
+        const path = file.path;
+        const currentRead = () => documentSession.isCurrent(path, generation);
+        setResourceDependencies(current => ({ ...current, [path]: undefined }));
+        const [preview, relations] = await Promise.allSettled([
+          window.aiGameStudio.workspace.assetPreview(path).then(result => {
+            const { dataUrl } = unwrap(result);
+            if (currentRead()) setAssetPreviews(current => ({ ...current, [path]: dataUrl }));
+          }),
+          execute('resource.dependencies', { path }).then(result => {
+            if (currentRead()) setResourceDependencies(current => ({
+              ...current, [path]: result.data as ResourceDependencies,
+            }));
+          }),
+        ]);
+        if (!currentRead()) return;
+        if (relations.status === 'rejected') {
+          setResourceDependencies(current => ({ ...current, [path]: null }));
+          throw relations.reason;
+        }
+        if (preview.status === 'rejected') throw preview.reason;
       });
     } else if (
       kind === 'code' ||
+      kind === 'model' ||
       kind === 'material' ||
       kind === 'animation' ||
       kind === 'prefab'
@@ -2186,19 +2502,95 @@ export function Workbench({
         const value =
           textValue ??
           unwrap(await window.aiGameStudio.workspace.readText(file.path));
-        setBuffers((current) => ({
-          ...current,
-          [file.path]: {
-            source: value.source,
-            savedSource: value.source,
-            baseHash: value.hash,
-          },
-        }));
+        documentSession.installRead(file.path, generation, value);
       });
     }
+  });
+
+  const persistBuffer = async (path: string, buffer: EditorBuffer) => {
+      const material =
+        path.startsWith('assets/materials/') && path.endsWith('.material.json');
+      if (material) {
+        const current = (await execute('material.query', { path })).data as {
+          manifestHash: string;
+        };
+        await execute('material.edit', {
+          path,
+          material: parseMaterialSource(buffer.source),
+          expectedSourceHash: buffer.baseHash,
+          expectedManifestHash: current.manifestHash,
+        });
+      } else {
+        await execute('project.file.write', {
+          path,
+          content: buffer.source,
+          baseHash: buffer.baseHash,
+        });
+      }
+      const saved = unwrap(await window.aiGameStudio.workspace.readText(path, workspace.root));
+      return {
+        ...saved,
+        ...(material
+          ? {
+              normalizedSource:
+                JSON.stringify(parseMaterialSource(buffer.source), null, 2) +
+                '\n',
+            }
+          : {}),
+      };
+    };
+  const saveBuffer = (path: string, buffer: EditorBuffer) =>
+    documentSession.save(path, buffer, () => persistBuffer(path, buffer));
+  const sourceHandoff = useSourceHandoff(documentSession, workspace.root, async (path, buffer) => {
+    let receipt: { source: string } | undefined;
+    const accepted = await documentSession.save(path, buffer, async () => {
+      const saved = await persistBuffer(path, buffer);
+      receipt = saved;
+      return saved;
+    });
+    return accepted && receipt ? { source: receipt.source } : false;
+  });
+  const runPreview = async (action: 'start' | 'pause' | 'resume' | 'step' | 'restart' | 'stop') => {
+    if (action === 'start' || action === 'restart') {
+      return sourceHandoff.run(action === 'start' ? '运行' : '重启', async source => {
+        await nativePreview.run(action, undefined, source);
+        appendConsole(`[source] 已确认 ${source.files.length} 个文档的保存版本。`);
+        return true;
+      });
+    }
+    if (action === 'stop') sourceHandoff.cancel();
+    await nativePreview.run(action);
+    return true;
   };
+  const runBuild = (profile: 'development' | 'release') => sourceHandoff.run(
+    profile === 'release' ? 'Release 构建' : 'Development 构建',
+    async source => unwrap(await window.aiGameStudio.workspace.builds.run(profile, source)),
+  );
+
+  const openDiagnostic = (path:string,line?:number,column?:number) => {
+    const file=workspace.files.find(f=>f.path===path);if(!file)return;
+    void openFile(file);
+    if(line&&column)setEditorNavigation({path,line,column,nonce:(editorNavigation?.nonce??0)+1});
+  };
+  const startDebug = (restart:boolean) => sourceHandoff.run('调试',async source=>{
+    await execute(restart?'runtime.restart':'runtime.start',{ticks:1,continuous:false,recordInputs:true,source});
+    return true;
+  });
+  const startSourceDebug=(world=false)=>sourceHandoff.run('源码调试',async source=>{
+    await execute('runtime.script_debug.start',{source,saveEvolution:SAVE_EVOLUTION_SOURCE_DEBUG,...(world?{worldDebug:SCRIPT_DEBUG_WORLD}:{})});return true;
+  });
 
   const saveActive = async () => {
+    const queued =
+      activeTab?.kind === 'model' &&
+      documentSession.requestValidatedSave(activeTab.path);
+    if (queued) {
+      if (queued === 'new')
+        appendConsole('[model] 已排队保存，等待当前模型校验完成。');
+      return;
+    }
+    if (activeTab?.kind.startsWith('scene') && !await documentSession.saveInspectorDrafts(activeTab.path)) return;
+    if (documentSession.saving) return;
     if (
       !activeTab ||
       !activeBuffer ||
@@ -2206,169 +2598,129 @@ export function Workbench({
     )
       return;
     await guarded(async () => {
-      const result = await execute('project.file.write', {
-        path: activeTab.path,
-        content: activeBuffer.source,
-        baseHash: activeBuffer.baseHash,
-      });
-      const saved = unwrap(
-        await window.aiGameStudio.workspace.readText(activeTab.path),
-      );
-      setBuffers((current) => ({
-        ...current,
-        [activeTab.path]: {
-          source: saved.source,
-          savedSource: saved.source,
-          baseHash: saved.hash,
-        },
-      }));
-      setWorkspace(result.snapshot);
+      await saveBuffer(activeTab.path, activeBuffer);
     });
   };
 
-  const saveAll = async () => {
+  const replayActiveMaterial = (direction: 'undo' | 'redo') => {
+    if (!activeTab || busy) return;
+    const path = activeTab.path;
+    documentSession.updateBuffers((current) => {
+      const buffer = current[path];
+      if (!buffer) return current;
+      const next = replayMaterialDraft(buffer, direction);
+      return next === buffer ? current : { ...current, [path]: next };
+    });
+  };
+
+  const saveAll = async (includeInspector = true) => {
+    const queued = documentSession.requestValidatedSave();
+    if (queued === 'new')
+      appendConsole('[model] 已排队保存，等待当前模型校验完成。');
+    const operation = documentSession.pendingValidation;
+    if (includeInspector && !await documentSession.saveInspectorDrafts()) return;
+    if (documentSession.saving) return;
     const dirty = Object.entries(buffers).filter(
-      ([, buffer]) => buffer.source !== buffer.savedSource,
+      ([path, buffer]) =>
+        buffer.source !== buffer.savedSource &&
+        !(operation && !operation.settled && operation.path === path),
     );
     if (dirty.length === 0) return;
     await guarded(async () => {
-      const next = { ...buffers };
-      let latest: WorkspaceSnapshot | null = null;
+      let savedCount = 0;
       for (const [path, buffer] of dirty) {
-        const result = unwrap(
-          await window.aiGameStudio.workspace.execute('project.file.write', {
-            path,
-            content: buffer.source,
-            baseHash: buffer.baseHash,
-          }),
-        );
-        latest = result.snapshot;
-        const saved = unwrap(
-          await window.aiGameStudio.workspace.readText(path),
-        );
-        next[path] = {
-          source: saved.source,
-          savedSource: saved.source,
-          baseHash: saved.hash,
-        };
+        if (await saveBuffer(path, buffer)) savedCount++;
       }
-      setBuffers(next);
-      if (latest) setWorkspace(latest);
-      appendConsole(`[files] 已保存全部 ${dirty.length} 个文档。`);
+      appendConsole(
+        `[files] 已保存 ${savedCount} 个文档；期间发生新修改的文档保持未保存状态。`,
+      );
     });
   };
 
-  // The save callback intentionally follows the current editor buffers.
+  // Consume only after React has committed the validated result into buffers.
+  // A queued save is tied to the original document generation, not the active tab.
   // oxlint-disable react-hooks/exhaustive-deps
   useEffect(() => {
-    if (studioPreferences.autosave !== 'focus') return;
-    const saveOnBlur = () => void saveAll();
-    window.addEventListener('blur', saveOnBlur);
-    return () => window.removeEventListener('blur', saveOnBlur);
-  }, [buffers, studioPreferences.autosave]);
-  // oxlint-enable react-hooks/exhaustive-deps
-
-  // The delayed save is restarted whenever the current buffers change.
-  // oxlint-disable react-hooks/exhaustive-deps
-  useEffect(() => {
-    if (studioPreferences.autosave !== 'delay' || dirtyPaths.length === 0)
+    if (modelBusy) return;
+    const operation = documentSession.consumeValidatedSave();
+    if (!operation) return;
+    const latest = documentSession.getSnapshot().buffers[operation.path];
+    if (
+      !operation.resultSource ||
+      !latest ||
+      latest.source !== operation.resultSource ||
+      latest.baseHash !== operation.baseHash ||
+      documentSession.generation(operation.path) !== operation.generation
+    ) {
+      appendConsole(
+        '[model] 已取消排队保存：校验失败或文档已改变；未写入旧草稿。',
+      );
       return;
-    const timer = window.setTimeout(() => void saveAll(), 1_000);
-    return () => window.clearTimeout(timer);
-  }, [buffers, studioPreferences.autosave]);
+    }
+    if (latest.source === latest.savedSource) return;
+    void guarded(async () => {
+      if (!(await saveBuffer(operation.path, latest)))
+        appendConsole(
+          '[model] 排队保存未执行：文档已改变或另一次保存正在进行。',
+        );
+    });
+  }, [modelBusy, buffers]);
   // oxlint-enable react-hooks/exhaustive-deps
 
-  const refreshExternalChanges = async () => {
-    const snapshotResult = await window.aiGameStudio.workspace.snapshot();
-    if (!snapshotResult.ok) return;
-    setWorkspace(snapshotResult.value);
-    for (const [path, buffer] of Object.entries(buffers)) {
+  useDocumentSynchronization(documentSession, studioPreferences.autosave, {
+    snapshot: async () => {
+      const result = await window.aiGameStudio.workspace.metadata();
+      return result.ok ? result.value : null;
+    },
+    publishSnapshot: (metadata) => setWorkspace(current =>
+      current.root === metadata.root ? { ...metadata, runtime: current.runtime } : current),
+    readText: async (path) => {
       const result = await window.aiGameStudio.workspace.readText(path);
-      if (!result.ok || result.value.hash === buffer.baseHash) continue;
-      setBuffers((current) => {
-        const latest = current[path];
-        if (!latest || latest.baseHash === result.value.hash) return current;
-        if (latest.source === latest.savedSource) {
-          return {
-            ...current,
-            [path]: {
-              source: result.value.source,
-              savedSource: result.value.source,
-              baseHash: result.value.hash,
-            },
-          };
-        }
-        return {
-          ...current,
-          [path]: {
-            ...latest,
-            externalConflict: true,
-            externalSource: result.value.source,
-            externalHash: result.value.hash,
-          },
-        };
-      });
-    }
-  };
+      return result.ok ? result.value : null;
+    },
+    saveAll: () => saveAll(false),
+    onError: (error) =>
+      onError(error instanceof Error ? error.message : String(error)),
+    onExternalChange: (listener) =>
+      window.aiGameStudio.workspace.onExternalChange(listener),
+  });
 
-  // The watcher must compare external files with the current buffer set.
-  // oxlint-disable react-hooks/exhaustive-deps
-  useEffect(() => {
-    const unsubscribe = window.aiGameStudio.workspace.onExternalChange(() => {
-      void refreshExternalChanges();
-    });
-    const fallback = window.setInterval(
-      () => void refreshExternalChanges(),
-      10_000,
-    );
-    return () => {
-      unsubscribe();
-      window.clearInterval(fallback);
-    };
-  }, [buffers]);
-  // oxlint-enable react-hooks/exhaustive-deps
-
-  const closeDocuments = (paths: string[], preferredPath?: string) => {
+  const retireDocumentViews = (paths: string[]) => {
     const closeSet = new Set(paths);
-    if (closeSet.size === 0) {
-      setDocumentTabMenu(null);
-      return;
+    if (staticResourceRef.current && closeSet.has('resolved' in staticResourceRef.current ? staticResourceRef.current.resolved.path : staticResourceRef.current.target.resource.path)) {
+      disposeStaticResourceDocument(staticResourceRef.current);
+      staticResourceRef.current = null;
+      setStaticResourceDocument(null);
     }
-    const dirtyDocuments = documents.filter(
-      (document) =>
-        closeSet.has(document.path) &&
-        buffers[document.path]?.source !== buffers[document.path]?.savedSource,
+    setStaticResourcePaths(current => new Set([...current].filter(path => !closeSet.has(path))));
+    for (const path of closeSet) modelClient.current?.close(path);
+    setModelHistory((current) =>
+      Object.fromEntries(
+        Object.entries(current).filter(([path]) => !closeSet.has(path)),
+      ),
     );
-    if (
-      dirtyDocuments.length > 0 &&
-      !window.confirm(
-        dirtyDocuments.length === 1
-          ? `“${dirtyDocuments[0]!.path}”尚未保存，仍要关闭吗？`
-          : `${dirtyDocuments.length} 个文档尚未保存，仍要关闭吗？`,
-      )
-    ) {
+  };
+  const closeDocuments = (paths: string[], preferredPath?: string) => {
+    const close = () => {
+      const closed = documentSession.close(
+        paths,
+        (dirty) =>
+          window.confirm(
+            dirty.length === 1
+              ? `“${dirty[0]!.path}”尚未保存，仍要关闭吗？`
+              : `${dirty.length} 个文档尚未保存，仍要关闭吗？`,
+          ),
+        preferredPath,
+      );
+      if (closed) retireDocumentViews(paths);
       setDocumentTabMenu(null);
-      return;
-    }
-
-    const firstClosedIndex = documents.findIndex((document) =>
-      closeSet.has(document.path),
-    );
-    const next = documents.filter((document) => !closeSet.has(document.path));
-    let nextActive = activeDocument;
-    if (
-      preferredPath &&
-      next.some((document) => document.path === preferredPath)
-    ) {
-      nextActive = preferredPath;
-    } else if (activeDocument && closeSet.has(activeDocument)) {
-      nextActive =
-        next[Math.min(Math.max(firstClosedIndex, 0), next.length - 1)]?.path ??
-        null;
-    }
-    setDocuments(next);
-    setActiveDocument(nextActive);
-    setDocumentTabMenu(null);
+    };
+    const pending = documentSession.pendingInspectorWrites(paths);
+    if (!pending.length) { close(); return; }
+    const generations = paths.map(path => documentSession.generation(path));
+    void Promise.all(pending).then(results => {
+      if (results.every(Boolean) && paths.every((path,i) => documentSession.isCurrent(path,generations[i]!))) close();
+    }).catch(error => onError(String(error)));
   };
 
   const closeDocument = (path: string) => closeDocuments([path]);
@@ -2383,15 +2735,150 @@ export function Workbench({
     await guarded(async () => {
       const result = await execute('project.file.create', {
         path: normalizedPath,
-        content: '',
+        content: normalizedPath.toLowerCase().endsWith('.json') ? '{}\n' : '',
       });
-      const file = result.snapshot.files.find(
+      const file = authoringSnapshot(result).files.find(
         (candidate) => candidate.path === normalizedPath,
       );
       if (file) await openFile(file);
     });
   };
 
+  const createModel = async () => {
+    const path = await requestText('新建模型', 'models/new-model.model.json', {
+      label: '模型源文件路径',
+      confirmLabel: '创建模型',
+    });
+    if (!path?.trim()) return;
+    await guarded(async () => {
+      const result = await execute('model.create', {
+        path: path.trim(),
+        expectedSourceHash: null,
+        recipe: {
+          schemaVersion: '1.0.0',
+          generatorVersion: 'forgepilot-static-1',
+          modelId: `model:${crypto.randomUUID()}`,
+          name:
+            path
+              .trim()
+              .split('/')
+              .at(-1)
+              ?.replace(/\.model\.json$/u, '') ?? '新模型',
+          units: 'meters',
+          coordinateSystem: 'right-handed-y-up',
+          parameters: [],
+          parts: [],
+          materials: [
+            {
+              id: 'material:default',
+              name: '默认材质',
+              baseColor: [0.6, 0.65, 0.7, 1],
+            },
+          ],
+        },
+      });
+      const file = authoringSnapshot(result).files.find(
+        (candidate) => candidate.path === path.trim(),
+      );
+      if (file) await openFile(file);
+    });
+  };
+
+  const duplicateModel = async () => {
+    if (
+      !activeTab ||
+      activeTab.kind !== 'model' ||
+      !activeBuffer ||
+      modelBusy ||
+      busy ||
+      activeBuffer.source !== activeBuffer.savedSource ||
+      activeBuffer.externalConflict
+    )
+      return;
+    const sourcePath = activeTab.path;
+    const expected = activeBuffer;
+    const generation = documentSession.generation(sourcePath);
+    if (activeImport) {
+      const source = activeImport;
+      const importId = await requestText(
+        '创建导入模型独立副本',
+        `import:copy-${crypto.randomUUID()}`,
+        {
+          label: '副本导入 ID（源文件、编辑与贴图独立；需单独发布）',
+          confirmLabel: '创建独立副本',
+        },
+      );
+      if (!importId?.trim()) return;
+      await guarded(async () => {
+        if (
+          !sameEditorRevision(
+            documentSession.getSnapshot().buffers[sourcePath],
+            expected,
+          ) ||
+          documentSession.generation(sourcePath) !== generation
+        )
+          throw new Error('源模型已变化，请重新创建副本。');
+        const identity = crypto.randomUUID();
+        const result = await execute('model.import.duplicate', {
+          sourceImportId: source.importId,
+          expectedDescriptorHash: source.descriptorHash,
+          importId: importId.trim(),
+          modelId: `model:${identity}`,
+          resourceId: `resource:${identity}`,
+        });
+        const target = (result.data as { descriptorPath?: string })
+          ?.descriptorPath;
+        const file = authoringSnapshot(result).files.find(
+          (candidate) => candidate.path === target,
+        );
+        if (file) await openFile(file);
+      });
+      return;
+    }
+    const path = await requestText(
+      '创建独立模型副本',
+      sourcePath.replace(/\.model\.json$/u, '-copy.model.json'),
+      {
+        label: '副本路径（配方独立，引用图片仍共享）',
+        confirmLabel: '创建独立副本',
+      },
+    );
+    if (!path?.trim()) return;
+    await guarded(async () => {
+      if (
+        !sameEditorRevision(
+          documentSession.getSnapshot().buffers[sourcePath],
+          expected,
+        ) ||
+        documentSession.generation(sourcePath) !== generation
+      )
+        throw new Error('源模型已变化，请重新创建副本。');
+      const target = path.trim();
+      const result = await execute('model.duplicate', {
+        sourcePath,
+        path: target,
+        expectedSourceHash: expected.baseHash,
+        modelId: `model:${crypto.randomUUID()}`,
+        name:
+          target
+            .split('/')
+            .at(-1)
+            ?.replace(/\.model\.json$/u, '') ?? '独立副本',
+      });
+      const file = authoringSnapshot(result).files.find(
+        (candidate) => candidate.path === target,
+      );
+      if (file) await openFile(file);
+    });
+  };
+  const moveFile = async (from: string, to: string) => {
+    await documentSession.moveFile(from, to, async () => {
+      const result = await execute('project.file.rename', { from, to });
+      const file = authoringSnapshot(result).files.find(candidate => candidate.path === to);
+      return file && documentKind(file);
+    });
+    retireDocumentViews([from]);
+  };
   const fileAction = async (
     action: 'rename' | 'duplicate' | 'trash',
     path: string,
@@ -2416,13 +2903,8 @@ export function Workbench({
     if (!target?.trim() || target.trim() === path) return;
     const normalizedTarget = target.trim();
     await guarded(async () => {
-      await execute(
-        action === 'rename' ? 'project.file.rename' : 'project.file.duplicate',
-        action === 'rename'
-          ? { from: path, to: normalizedTarget }
-          : { from: path, to: normalizedTarget },
-      );
-      if (action === 'rename') closeDocument(path);
+      if (action === 'rename') await moveFile(path, normalizedTarget);
+      else await execute('project.file.duplicate', { from: path, to: normalizedTarget });
     });
   };
 
@@ -2456,8 +2938,8 @@ export function Workbench({
           initialWorkspace.files.some((file) => file.path === document.path),
       );
       if (validDocuments.length > 0) {
-        setDocuments(validDocuments);
-        setActiveDocument(
+        documentSession.updateDocuments(validDocuments);
+        documentSession.activateDocument(
           validDocuments.some(
             (document) => document.path === state.activeDocument,
           )
@@ -2466,18 +2948,44 @@ export function Workbench({
         );
       }
     });
-  }, [initialWorkspace.files]);
+  }, [initialWorkspace.files, documentSession]);
 
-  useEffect(
-    () =>
-      window.aiGameStudio.workspace.onRuntimeState((runtime) => {
-        setWorkspace((current) => ({ ...current, runtime }));
-      }),
-    [],
-  );
+  useEffect(() => {
+    const owner = ownWorkbenchRuntimeSubscription(() =>
+      subscribeWorkbenchRuntimePort(initialWorkspace.root, runtimeStore.publish, onError),
+    );
+    runtimeSubscription.current = owner;
+    return () => {
+      owner.dispose();
+      if (runtimeSubscription.current === owner) runtimeSubscription.current = null;
+    };
+  }, [initialWorkspace.root, runtimeStore, onError]);
+
+  const closeProject = () => {
+    const owner = runtimeSubscription.current;
+    if (!owner) return;
+    try {
+      if (!documentSession.prepareClose((paths) => window.confirm(
+        `${paths.length} 个文档有未保存修改。取消可返回保存；确定将放弃这些修改并关闭项目。`,
+      ))) return;
+    } catch (reason) {
+      onError(String(reason));
+      return;
+    }
+    sourceHandoff.cancel();
+    setProjectClosing(true);
+    void owner.closeProject(onClose).catch((reason: unknown) => {
+      if (runtimeSubscription.current === owner) {
+        documentSession.cancelClose();
+        setProjectClosing(false);
+      }
+      if (runtimeSubscription.current === owner) onError(String(reason));
+    });
+  };
 
   useEffect(() => {
     for (const path of projectedAssetPaths) {
+      if (/\.(glb|obj)$/iu.test(path)) continue;
       if (assetPreviews[path]) continue;
       void window.aiGameStudio.workspace.assetPreview(path).then((result) => {
         if (!result.ok) return;
@@ -2489,131 +2997,23 @@ export function Workbench({
     }
   }, [assetPreviews, projectedAssetPaths]);
 
-  const observationFramePath =
-    workspace.runtime.latestObservation?.frameArtifact.path;
-  useEffect(() => {
-    if (!observationFramePath || assetPreviews[observationFramePath]) return;
-    void window.aiGameStudio.workspace
-      .assetPreview(observationFramePath)
-      .then((result) => {
-        if (!result.ok) return;
-        setAssetPreviews((current) => ({
-          ...current,
-          [observationFramePath]: result.value.dataUrl,
-        }));
-      });
-  }, [assetPreviews, observationFramePath]);
-
-  useEffect(() => {
-    for (const bus of workspace.audioBuses ?? []) {
-      audioBusesRef.current.set(bus.id, {
-        volume: Math.max(0, Math.min(1, bus.volume)),
-        muted: bus.muted,
-      });
-    }
-  }, [workspace.audioBuses]);
-
-  useEffect(() => {
-    const effectiveVolume = (busId: string, baseVolume: number) => {
-      const bus = audioBusesRef.current.get(busId) ?? {
-        volume: 1,
-        muted: false,
-      };
-      return bus.muted ? 0 : baseVolume * bus.volume;
-    };
-    const refreshBus = (busId: string) => {
-      for (const instance of audioInstancesRef.current.values()) {
-        if (instance.busId === busId) {
-          instance.element.volume = effectiveVolume(busId, instance.baseVolume);
-        }
-      }
-    };
-    for (const event of workspace.runtime.audioEvents ?? []) {
-      const payload = event.payload;
-      if (processedAudioEventsRef.current.has(payload.eventId)) continue;
-      if (payload.action === 'play') {
-        const source = payload.clip
-          ? assetPreviews[payload.clip.projectPath]
-          : undefined;
-        if (!source || !payload.instanceId) continue;
-        const element = new Audio(source);
-        const busId = payload.busId || 'audio:bus/master';
-        const baseVolume = Math.max(0, Math.min(1, payload.volume ?? 1));
-        element.loop = payload.loop === true;
-        element.volume = effectiveVolume(busId, baseVolume);
-        element.addEventListener(
-          'ended',
-          () => audioInstancesRef.current.delete(payload.instanceId!),
-          { once: true },
-        );
-        audioInstancesRef.current.get(payload.instanceId)?.element.pause();
-        audioInstancesRef.current.set(payload.instanceId, {
-          element,
-          busId,
-          baseVolume,
-        });
-        void element.play().catch((reason: unknown) => {
-          onError(`音频播放失败：${String(reason)}`);
-        });
-      } else if (payload.action === 'stop' && payload.instanceId) {
-        const instance = audioInstancesRef.current.get(payload.instanceId);
-        instance?.element.pause();
-        audioInstancesRef.current.delete(payload.instanceId);
-      } else if (payload.action === 'pause' && payload.instanceId) {
-        audioInstancesRef.current.get(payload.instanceId)?.element.pause();
-      } else if (payload.action === 'resume' && payload.instanceId) {
-        const instance = audioInstancesRef.current.get(payload.instanceId);
-        if (instance) void instance.element.play();
-      } else if (payload.action === 'set-volume') {
-        const current = audioBusesRef.current.get(payload.busId) ?? {
-          volume: 1,
-          muted: false,
-        };
-        audioBusesRef.current.set(payload.busId, {
-          ...current,
-          volume: Math.max(0, Math.min(1, payload.volume ?? 1)),
-        });
-        refreshBus(payload.busId);
-      } else if (payload.action === 'set-muted') {
-        const current = audioBusesRef.current.get(payload.busId) ?? {
-          volume: 1,
-          muted: false,
-        };
-        audioBusesRef.current.set(payload.busId, {
-          ...current,
-          muted: payload.muted === true,
-        });
-        refreshBus(payload.busId);
-      }
-      processedAudioEventsRef.current.add(payload.eventId);
-    }
-    if (workspace.runtime.status === 'stopped') {
-      for (const instance of audioInstancesRef.current.values()) {
-        instance.element.pause();
-      }
-      audioInstancesRef.current.clear();
-      processedAudioEventsRef.current.clear();
-    }
-  }, [
-    assetPreviews,
-    onError,
-    workspace.runtime.audioEvents,
-    workspace.runtime.status,
-  ]);
-
   useEffect(() => {
     void window.aiGameStudio.workspace
-      .execute('project.references', {})
+      .projectReferences()
       .then((result) => {
-        if (result.ok)
-          setReferenceIndex(result.value.data as ProjectReferenceIndex);
+        if (result.ok) setReferenceIndex(result.value);
       });
   }, [workspace.files]);
 
   useEffect(() => {
     if (!activeTab || buffers[activeTab.path]) return;
-    if (!['code', 'material', 'animation', 'prefab'].includes(activeTab.kind))
+    if (
+      !['code', 'model', 'material', 'animation', 'prefab'].includes(
+        activeTab.kind,
+      )
+    )
       return;
+    const generation = documentSession.generation(activeTab.path);
     void window.aiGameStudio.workspace
       .readText(activeTab.path)
       .then((result) => {
@@ -2621,28 +3021,19 @@ export function Workbench({
           onError(`${result.error.code}: ${result.error.message}`);
           return;
         }
-        setBuffers((current) =>
-          current[activeTab.path]
-            ? current
-            : {
-                ...current,
-                [activeTab.path]: {
-                  source: result.value.source,
-                  savedSource: result.value.source,
-                  baseHash: result.value.hash,
-                },
-              },
-        );
+        documentSession.installRead(activeTab.path, generation, result.value);
       });
-  }, [activeTab, buffers, onError]);
+  }, [activeTab, buffers, onError, documentSession]);
   // oxlint-enable react/react-compiler
 
   useEffect(() => {
     if (!activeTab?.kind.startsWith('scene')) return;
     if (sceneDocuments[activeTab.path]) return;
+    let current = true;
     void window.aiGameStudio.workspace
       .readText(activeTab.path)
       .then((result) => {
+        if (!current) return;
         if (!result.ok) {
           onError(`${result.error.code}: ${result.error.message}`);
           return;
@@ -2654,8 +3045,9 @@ export function Workbench({
         }));
       })
       .catch((reason: unknown) => {
-        onError(`无法读取 Scene：${String(reason)}`);
+        if (current) onError(`无法读取 Scene：${String(reason)}`);
       });
+    return () => { current = false; };
   }, [activeTab, sceneDocuments, onError]);
 
   useEffect(() => {
@@ -2694,7 +3086,7 @@ export function Workbench({
       activity,
       rightPanel,
       bottomPanel,
-      openDocuments: documents,
+      openDocuments: documents.map((document) => ({ ...document })),
       activeDocument,
       selectedEntityId,
       collapsedFolders,
@@ -2879,6 +3271,14 @@ export function Workbench({
         event.preventDefault();
         void saveAll();
       } else if (
+        !event.defaultPrevented &&
+        (event.ctrlKey || event.metaKey) &&
+        !event.altKey &&
+        event.key.toLowerCase() === 's'
+      ) {
+        event.preventDefault();
+        void saveActive();
+      } else if (
         (event.ctrlKey || event.metaKey) &&
         event.shiftKey &&
         event.key.toLowerCase() === 'w'
@@ -2919,13 +3319,13 @@ export function Workbench({
   useEffect(() => {
     void window.aiGameStudio.window.setCloseState({
       dirtyDocuments: dirtyPaths.length,
-      runtimeActive: workspace.runtime.status === 'running',
+      runtimeActive: runtimeLifecycle.status === 'running',
       buildActive,
       agentActive: codex?.activeTurn?.status === 'inProgress',
     });
   }, [
     dirtyPaths.length,
-    workspace.runtime.status,
+    runtimeLifecycle.status,
     buildActive,
     codex?.activeTurn?.status,
   ]);
@@ -2933,90 +3333,53 @@ export function Workbench({
   useEffect(() => {
     if (activity !== 'settings' && activeDocument !== 'studio://settings')
       return;
-    void window.aiGameStudio.settings.get(settingsScope).then((result) => {
-      if (result.ok) setSettings(result.value);
-      else onError(`${result.error.code}: ${result.error.message}`);
-    });
-  }, [activity, activeDocument, settingsScope, onError]);
+    void settingsSession
+      .load(settingsScope)
+      .catch((error) => onError(String(error)));
+  }, [activity, activeDocument, settingsScope, onError, settingsSession]);
 
   useEffect(() => {
     void Promise.all([
-      window.aiGameStudio.settings.get('studio'),
-      window.aiGameStudio.settings.get('agent'),
-      window.aiGameStudio.settings.get('ai-tools'),
-    ]).then(([studioResult, agentResult, aiToolsResult]) => {
-      if (studioResult.ok) setStudioPreferences(studioResult.value.values);
-      if (agentResult.ok) {
-        setAgentPreferences(agentResult.value.values);
-        const mode = agentResult.value.values.defaultMode;
+      settingsSession.load('studio'),
+      settingsSession.load('agent'),
+      settingsSession.load('ai-tools'),
+    ])
+      .then(([, agent]) => {
+        const mode = agent?.values.defaultMode;
         if (['ask', 'plan', 'agent', 'goal'].includes(String(mode)))
           setCopilotMode(mode as CodexTurnMode);
-        const budget = Number(agentResult.value.values.goalTokenBudget ?? 0);
-        if (Number.isSafeInteger(budget) && budget > 0)
-          setGoalBudget(String(budget));
-      }
-      if (aiToolsResult.ok) {
-        setAiToolPreferences(aiToolsResult.value.values);
-      }
-    });
-  }, []);
-
-  // Asset refresh is asynchronous and reports failures through the shared error surface.
-  // oxlint-disable react-hooks/exhaustive-deps, react/react-compiler
-  useEffect(() => {
-    if (activity !== 'assets') return;
-    const requests = assetPanelRequests.current;
-    requests?.setPreviewActive(true);
-    const stop = pollAfterCompletion(refreshAssetJobs, (reason: unknown) => {
-      onError(`资源任务刷新失败：${String(reason)}`);
-    });
-    return () => {
-      stop();
-      requests?.setPreviewActive(false);
-    };
-  }, [activity]);
-  // oxlint-enable react-hooks/exhaustive-deps, react/react-compiler
+      })
+      .catch((error) => onError(String(error)));
+  }, [settingsSession, setCopilotMode, onError]);
 
   // Source-control refresh is deferred so the effect itself does not synchronously
   // drive the guarded busy state.
   // oxlint-disable react-hooks/exhaustive-deps
   useEffect(() => {
-    if (activity !== 'source-control') return;
-    const timer = window.setTimeout(refreshGitWorkspace, 0);
-    let cancelled = false;
-    let running = false;
-    let refreshAgain = false;
-    const refreshReviews = async () => {
-      if (running) {
-        refreshAgain = true;
-        return;
-      }
-      running = true;
-      try {
-        do {
-          refreshAgain = false;
-          const result = await window.aiGameStudio.workspace.changeSets.list();
-          if (!cancelled) {
-            if (result.ok) setChangeSets(result.value);
-            else onError(`${result.error.code}: ${result.error.message}`);
-          }
-        } while (refreshAgain && !cancelled);
-      } catch (error) {
-        if (!cancelled) onError(`审核记录刷新失败：${String(error)}`);
-      } finally {
-        running = false;
-      }
-    };
+    const timer =
+      activity === 'source-control'
+        ? window.setTimeout(refreshGitWorkspace, 0)
+        : undefined;
+    const api = window.aiGameStudio.workspace.changeSets;
+    const refresh = new ChangeSetRefreshQueue({
+      projectRoot: project.root,
+      readAll: async () => unwrap(await api.list()),
+      readSelected: async ids => unwrap(await api.readSelected({ projectRoot: project.root, ids })),
+      publish: setChangeSets,
+      onError: error => onError(`审核记录刷新失败：${String(error)}`),
+    });
+    changeSetRefresh.current = refresh;
     const unsubscribe = window.aiGameStudio.workspace.changeSets.onChanged(
-      () => void refreshReviews(),
+      notification => { void refresh.request(notification); },
     );
-    void refreshReviews();
+    void refresh.requestFull();
     return () => {
-      cancelled = true;
+      refresh.dispose();
+      if (changeSetRefresh.current === refresh) changeSetRefresh.current = null;
       unsubscribe();
       window.clearTimeout(timer);
     };
-  }, [activity, onError]);
+  }, [activity, onError, project.root]);
   // oxlint-enable react-hooks/exhaustive-deps
 
   // Provider state comes from Electron and intentionally refreshes when the
@@ -3024,32 +3387,17 @@ export function Workbench({
   // oxlint-disable react-hooks/exhaustive-deps, react/react-compiler
   useEffect(() => {
     if (settingsScope !== 'ai-tools' && activity !== 'assets') return;
-    void Promise.all([
-      window.aiGameStudio.settings.credentials.providers(),
-      window.aiGameStudio.settings.credentials.list(),
-      refreshAssetJobs(),
-    ]).then(([providersResult, credentialsResult]) => {
-      if (providersResult.ok) setCredentialProviders(providersResult.value);
-      else
-        onError(
-          `${providersResult.error.code}: ${providersResult.error.message}`,
-        );
-      if (credentialsResult.ok) {
-        setCredentials(credentialsResult.value);
-        for (const credential of credentialsResult.value) {
+    void Promise.all([settingsSession.refreshCredentials(), refreshAssetJobs()])
+      .then(([next]) => {
+        for (const credential of next ?? [])
           void refreshCredentialModels(
             credential.provider,
             credential.id,
             false,
           );
-        }
-      } else {
-        onError(
-          `${credentialsResult.error.code}: ${credentialsResult.error.message}`,
-        );
-      }
-    });
-  }, [activity, settingsScope, onError]);
+      })
+      .catch((error) => onError(String(error)));
+  }, [activity, settingsScope, onError, settingsSession]);
   // oxlint-enable react-hooks/exhaustive-deps, react/react-compiler
 
   const updateSetting = async (
@@ -3058,20 +3406,13 @@ export function Workbench({
     companionPatch: Record<string, unknown> = {},
   ) => {
     await guarded(async () => {
-      const updated = unwrap(
-        await window.aiGameStudio.settings.update(settingsScope, {
-          [key]: value,
-          ...companionPatch,
-        }),
-      );
-      setSettings(updated);
-      if (settingsScope === 'studio') setStudioPreferences(updated.values);
-      if (settingsScope === 'agent') setAgentPreferences(updated.values);
+      const updated = await settingsSession.update(settingsScope, {
+        [key]: value,
+        ...companionPatch,
+      });
+      if (!updated) return;
       if (settingsScope === 'agent' && key === 'goalEnabled' && value === false)
         setCopilotMode((current) => (current === 'goal' ? 'agent' : current));
-      if (settingsScope === 'ai-tools') {
-        setAiToolPreferences(updated.values);
-      }
       appendConsole(`[settings] 已更新 ${settingsScope}.${key}`);
     });
   };
@@ -3101,7 +3442,7 @@ export function Workbench({
         )}\n`,
         baseHash: file.hash,
       });
-      setAssetRoutes((current) => ({ ...current, [kind]: route }));
+      settingsSession.acknowledgeAssetRoute(kind, route);
       appendConsole(
         `[asset-route] ${kind} -> ${route.providerId}/${route.modelId}`,
       );
@@ -3109,148 +3450,124 @@ export function Workbench({
 
   const saveCredential = () =>
     void guarded(async () => {
-      const provider = credentialProviders.find(
-        (candidate) => candidate.id === credentialDraft.provider,
-      );
-      if (!provider) throw new Error('请先选择凭证供应商。');
-      const missing = provider.fields.find(
-        (field) => field.required && !credentialDraft.fields[field.id]?.trim(),
-      );
-      if (missing) throw new Error(`请填写${missing.label}。`);
-      const configuration = Object.fromEntries(
-        provider.fields
-          .filter((field) => !field.secret)
-          .map((field) => [field.id, credentialDraft.fields[field.id] ?? '']),
-      );
-      const secrets = Object.fromEntries(
-        provider.fields
-          .filter((field) => field.secret)
-          .map((field) => [field.id, credentialDraft.fields[field.id] ?? '']),
-      );
-      const saved = unwrap(
-        await window.aiGameStudio.settings.credentials.set({
-          provider: credentialDraft.provider,
-          label: credentialDraft.label,
-          configuration,
-          secrets,
-        }),
-      );
-      setCredentialDraft({ provider: '', label: '', fields: {} });
-      const nextCredentials = unwrap(
-        await window.aiGameStudio.settings.credentials.list(),
-      );
-      setCredentials(nextCredentials);
+      const saved = await settingsSession.saveCredential();
+      if (!saved) return;
       void refreshCredentialModels(saved.provider, saved.id, true);
       appendConsole('[credentials] 已保存到操作系统加密存储；项目中只有引用。');
     });
 
-  const removeCredential = (id: string) => {
-    if (!window.confirm('删除这个系统凭据？使用该引用的生成任务将无法运行。'))
-      return;
-    void guarded(async () => {
-      unwrap(await window.aiGameStudio.settings.credentials.remove(id));
-      setCredentials(
-        unwrap(await window.aiGameStudio.settings.credentials.list()),
-      );
-    });
+  const removeCredential = async (id: string) => {
+    if (!(await settingsSession.removeCredential(id))) return;
+    requestAnimationFrame(() =>
+      document
+        .querySelector('.credential-form')
+        ?.querySelector('select')
+        ?.focus(),
+    );
   };
 
-  const renderTree = (nodes: TreeNode[], depth = 0): React.ReactNode =>
-    nodes.map((node) => {
-      const isFolder = node.children.length > 0;
-      const collapsed = collapsedFolders.includes(node.path);
-      const gitStatus = treeGitStatus(node);
-      const gitStatusLabel = gitDecoration[gitStatus].label;
-      const Icon = node.file
-        ? fileIcon(node.file)
-        : collapsed
-          ? Folder
-          : FolderOpen;
-      return (
-        <div key={node.path}>
-          <button
-            className={`tree-row ${activeDocument === node.path ? 'selected' : ''}`}
-            data-git-status={gitStatus === 'clean' ? undefined : gitStatus}
-            style={{ paddingLeft: 8 + depth * 14 }}
-            title={`${node.path}${gitStatus === 'clean' ? '' : ` · Git：${gitStatusLabel}`}`}
-            draggable={Boolean(node.file)}
-            onDragStart={(event) => {
-              if (node.file)
-                event.dataTransfer.setData('text/plain', node.file.path);
-            }}
-            onDragOver={(event) => {
-              if (isFolder) event.preventDefault();
-            }}
-            onDrop={(event) => {
-              if (!isFolder) return;
-              event.preventDefault();
-              const from = event.dataTransfer.getData('text/plain');
-              const name = from.split('/').at(-1);
-              if (from && name && from !== `${node.path}/${name}`) {
-                void guarded(async () => {
-                  await execute('project.file.rename', {
-                    from,
-                    to: `${node.path}/${name}`,
+  // Runtime publications do not invalidate project navigation. Keep handlers
+  // bound to the latest committed workspace without rebuilding every tree row.
+  const treeActions = useRef({ guarded, moveFile, openFile });
+  useLayoutEffect(() => {
+    treeActions.current = { guarded, moveFile, openFile };
+  });
+  const fileTreeContent = useMemo(() => {
+    if (activity !== 'explorer' || filesCollapsed) return null;
+    const renderTree = (nodes: TreeNode[], depth = 0): React.ReactNode =>
+      nodes.map((node) => {
+        const isFolder = node.children.length > 0;
+        const collapsed = collapsedFolders.includes(node.path);
+        const gitStatus = treeGitStatus(node);
+        const gitStatusLabel = gitDecoration[gitStatus].label;
+        const Icon = node.file
+          ? fileIcon(node.file)
+          : collapsed
+            ? Folder
+            : FolderOpen;
+        return (
+          <div key={node.path}>
+            <button
+              className={`tree-row ${activeDocument === node.path ? 'selected' : ''}`}
+              data-git-status={gitStatus === 'clean' ? undefined : gitStatus}
+              style={{ paddingLeft: 8 + depth * 14 }}
+              title={`${node.path}${gitStatus === 'clean' ? '' : ` · Git：${gitStatusLabel}`}`}
+              draggable={Boolean(node.file)}
+              onDragStart={(event) => {
+                if (node.file)
+                  event.dataTransfer.setData('text/plain', node.file.path);
+              }}
+              onDragOver={(event) => {
+                if (isFolder) event.preventDefault();
+              }}
+              onDrop={(event) => {
+                if (!isFolder) return;
+                event.preventDefault();
+                const from = event.dataTransfer.getData('text/plain');
+                const name = from.split('/').at(-1);
+                if (from && name && from !== `${node.path}/${name}`) {
+                  void treeActions.current.guarded(async () => {
+                    await treeActions.current.moveFile(from, `${node.path}/${name}`);
                   });
-                  closeDocument(from);
+                }
+              }}
+              onContextMenu={(event) => {
+                if (!node.file) return;
+                event.preventDefault();
+                setFileMenu({
+                  path: node.file.path,
+                  x: event.clientX,
+                  y: event.clientY,
                 });
-              }
-            }}
-            onContextMenu={(event) => {
-              if (!node.file) return;
-              event.preventDefault();
-              setFileMenu({
-                path: node.file.path,
-                x: event.clientX,
-                y: event.clientY,
-              });
-            }}
-            onClick={() => {
-              if (isFolder) {
-                setCollapsedFolders((current) =>
-                  collapsed
-                    ? current.filter((path) => path !== node.path)
-                    : [...current, node.path],
-                );
-              } else if (node.file) {
-                void openFile(node.file);
-              }
-            }}
-          >
-            {isFolder ? (
-              collapsed ? (
-                <ChevronRight />
+              }}
+              onClick={() => {
+                if (isFolder) {
+                  setCollapsedFolders((current) =>
+                    collapsed
+                      ? current.filter((path) => path !== node.path)
+                      : [...current, node.path],
+                  );
+                } else if (node.file) {
+                  void treeActions.current.openFile(node.file);
+                }
+              }}
+            >
+              {isFolder ? (
+                collapsed ? (
+                  <ChevronRight />
+                ) : (
+                  <ChevronDown />
+                )
               ) : (
-                <ChevronDown />
-              )
-            ) : (
-              <span className="tree-spacer" />
-            )}
-            <Icon className="tree-item-icon" />
-            <span className="tree-label">{node.name}</span>
-            {node.file?.diagnosticCount ? (
-              <span className="tree-badge error" title="文件诊断">
-                {node.file.diagnosticCount}
-              </span>
-            ) : null}
-            {node.file && node.file.aiActivity !== 'none' && (
-              <span
-                className="tree-badge ai"
-                title={`AI ChangeSet: ${node.file.aiActivity}`}
-              >
-                AI
-              </span>
-            )}
-            {node.file && node.file.gitStatus !== 'clean' && (
-              <span className="tree-badge git" title={`Git：${gitStatusLabel}`}>
-                {gitDecoration[gitStatus].badge}
-              </span>
-            )}
-          </button>
-          {isFolder && !collapsed && renderTree(node.children, depth + 1)}
-        </div>
-      );
-    });
+                <span className="tree-spacer" />
+              )}
+              <Icon className="tree-item-icon" />
+              <span className="tree-label">{node.name}</span>
+              {node.file?.diagnosticCount ? (
+                <span className="tree-badge error" title="文件诊断">
+                  {node.file.diagnosticCount}
+                </span>
+              ) : null}
+              {node.file && node.file.aiActivity !== 'none' && (
+                <span
+                  className="tree-badge ai"
+                  title={`AI ChangeSet: ${node.file.aiActivity}`}
+                >
+                  AI
+                </span>
+              )}
+              {node.file && node.file.gitStatus !== 'clean' && (
+                <span className="tree-badge git" title={`Git：${gitStatusLabel}`}>
+                  {gitDecoration[gitStatus].badge}
+                </span>
+              )}
+            </button>
+            {isFolder && !collapsed && renderTree(node.children, depth + 1)}
+          </div>
+        );
+      });
+    return renderTree(tree);
+  }, [tree, collapsedFolders, activeDocument, activity, filesCollapsed]);
 
   const renderObjectOutline = (
     parentId: string | null,
@@ -3331,158 +3648,135 @@ export function Workbench({
       ));
   };
 
-  const assetJobCredentials = credentials.filter(
-    (credential) => credential.provider === assetJobDraft.providerId,
-  );
-  const assetJobCredentialId = assetJobCredentials.some(
-    (credential) => credential.id === assetJobDraft.credentialRef,
-  )
-    ? assetJobDraft.credentialRef
-    : (assetJobCredentials[0]?.id ?? '');
-  const assetJobCapability: GenerationToolId = assetJobDraft.kind;
-  const assetJobCatalog = assetJobCredentialId
-    ? modelCatalogs[assetJobCredentialId]
-    : undefined;
-  const assetJobCatalogModels = providerCatalogModels(
-    assetJobCatalog,
-    assetJobDraft.providerId,
-    assetJobCredentialId,
-    assetJobCapability,
-  );
-  const assetJobStaticModels =
-    assetProviders
-      .find((provider) => provider.id === assetJobDraft.providerId)
-      ?.models.filter((model) => model.kind === assetJobDraft.kind) ?? [];
-  const assetJobIsLocal = assetJobDraft.providerId === 'local-placeholder';
-  const assetJobModelOptions = assetJobIsLocal
-    ? assetJobStaticModels.map((model) => ({
-        id: model.id,
-        label: model.label,
-      }))
-    : assetJobCatalogModels;
-  const assetJobModelInCatalog = assetJobModelOptions.some(
-    (model) => model.id === assetJobDraft.modelId,
-  );
-  const assetJobUsesManualModel =
-    !assetJobIsLocal &&
-    (assetJobManualModel ||
-      Boolean(
-        assetJobDraft.modelId &&
-        (assetJobCatalog || modelCatalogErrors[assetJobCredentialId]) &&
-        !assetJobModelInCatalog,
-      ));
-  const assetJobCatalogLoading =
-    modelCatalogLoading.includes(assetJobCredentialId);
-  const assetJobCatalogError = modelCatalogErrors[assetJobCredentialId];
-  const assetJobModelSource = assetJobIsLocal
-    ? 'local-catalog'
-    : assetJobUsesManualModel
-      ? 'manual'
-      : (assetJobCatalog?.source ??
-        (assetJobCatalogError ? 'error' : 'pending'));
-  const visibleAssetJobs = useMemo(
-    () => assetJobs.filter((job) => assetJobMatchesView(job, assetJobView)),
-    [assetJobView, assetJobs],
-  );
-  const assetJobViewCounts = useMemo(
-    () =>
-      Object.fromEntries(
-        assetJobViews.map((view) => [
-          view.id,
-          assetJobs.filter((job) => assetJobMatchesView(job, view.id)).length,
-        ]),
-      ) as Record<AssetJobView, number>,
-    [assetJobs],
-  );
+  const settingsPanels = createSettingsToolPanels({
+    session: settingsSession,
+    projectRoot: project.root,
+    assetProviders,
+    codex,
+    busy,
+    updateSetting,
+    updateAssetRoute,
+    refreshCredentialModels,
+    removeCredential,
+    saveCredential,
+    guarded,
+    onKnowledgeProposed: (change) => {
+      setChangeSets((current) => [
+        change,
+        ...current.filter((item) => item.id !== change.id),
+      ]);
+      setActivity('source-control');
+      appendConsole(`[knowledge] 已生成待审查提案 ${change.id}`);
+    },
+  });
 
   const renderLeftPanel = () => {
     if (activity === 'explorer') {
       return (
         <>
-          <section className="outline-section">
-            <div className="panel-section-title">
-              <button
-                className="section-toggle"
-                onClick={() => setOutlineCollapsed((value) => !value)}
-              >
-                {outlineCollapsed ? <ChevronRight /> : <ChevronDown />}
-                <span title="场景大纲">Scene 与对象</span>
-              </button>
-              <button title="新建 Scene" onClick={createScene}>
-                +
-              </button>
-            </div>
-            {!outlineCollapsed &&
-              (activeWorld ? (
-                <div className="outline-tree">
-                  <div className="scene-picker-row">
-                    <select
-                      value={
-                        activeTab?.kind.startsWith('scene')
-                          ? activeTab.path
-                          : ''
-                      }
-                      onChange={(event) => {
-                        const file = workspace.files.find(
-                          (candidate) => candidate.path === event.target.value,
+          {modelActions ? (
+            <ModelPartsTree {...modelActions} />
+          ) : activeImport ? (
+            <ImportedModelParts
+              model={activeImportSummary}
+              selected={activeModelSelection}
+              onSelect={(id, additive) =>
+                setModelSelections((current) => ({
+                  ...current,
+                  [activeTab!.path]: additive
+                    ? toggleModelSelection(current[activeTab!.path] ?? [], id)
+                    : [id],
+                }))
+              }
+            />
+          ) : (
+            <section className="outline-section">
+              <div className="panel-section-title">
+                <button
+                  className="section-toggle"
+                  onClick={() => setOutlineCollapsed((value) => !value)}
+                >
+                  {outlineCollapsed ? <ChevronRight /> : <ChevronDown />}
+                  <span title="场景大纲">Scene 与对象</span>
+                </button>
+                <button title="新建 Scene" onClick={createScene}>
+                  +
+                </button>
+              </div>
+              {!outlineCollapsed &&
+                (activeWorld ? (
+                  <div className="outline-tree">
+                    <div className="scene-picker-row">
+                      <select
+                        value={
+                          activeTab?.kind.startsWith('scene')
+                            ? activeTab.path
+                            : ''
+                        }
+                        onChange={(event) => {
+                          const file = workspace.files.find(
+                            (candidate) =>
+                              candidate.path === event.target.value,
+                          );
+                          if (file) void openFile(file);
+                        }}
+                      >
+                        <option value="" disabled>
+                          选择 Scene
+                        </option>
+                        {(workspace.scenes ?? []).map((scene) => (
+                          <option key={scene.path} value={scene.path}>
+                            {scene.startup ? '★ ' : ''}
+                            {scene.name} · {scene.space}
+                          </option>
+                        ))}
+                      </select>
+                      <button title="添加对象" onClick={addSceneObject}>
+                        +
+                      </button>
+                    </div>
+                    <div className="scene-actions">
+                      <button onClick={renameActiveScene}>重命名</button>
+                      <button onClick={() => duplicateActiveScene()}>复制</button>
+                      <button disabled={busy} onClick={() => duplicateActiveScene(true)} title="复制已保存运行配置并登记场景目录">复制运行场景</button>
+                      <button onClick={setStartupScene}>设为启动</button>
+                      <button onClick={trashActiveScene}>
+                        <Trash2 />
+                      </button>
+                    </div>
+                    <div
+                      className="outline-root-drop"
+                      onDragOver={(event) => event.preventDefault()}
+                      onDrop={(event) => {
+                        const objectId = event.dataTransfer.getData(
+                          'application/x-aigame-object',
                         );
-                        if (file) void openFile(file);
+                        if (objectId && activeTab?.kind.startsWith('scene'))
+                          void guarded(async () => {
+                            await runAuthoring('scene.object.set_parent', {
+                              scene: activeTab.path,
+                              objectId,
+                              parentId: null,
+                            });
+                          });
                       }}
                     >
-                      <option value="" disabled>
-                        选择 Scene
-                      </option>
-                      {(workspace.scenes ?? []).map((scene) => (
-                        <option key={scene.path} value={scene.path}>
-                          {scene.startup ? '★ ' : ''}
-                          {scene.name} · {scene.space}
-                        </option>
-                      ))}
-                    </select>
-                    <button title="添加对象" onClick={addSceneObject}>
-                      +
-                    </button>
+                      <Layers3 /> {activeWorld.name}
+                    </div>
+                    {renderObjectOutline(null)}
+                    {activeWorld.entities.length === 0 && (
+                      <p>此场景还没有对象。</p>
+                    )}
+                    <div className="scene-actions">
+                      <button onClick={addSceneObject}>+ 对象</button>
+                      <button onClick={instantiatePrefab}>实例化 Prefab</button>
+                    </div>
                   </div>
-                  <div className="scene-actions">
-                    <button onClick={renameActiveScene}>重命名</button>
-                    <button onClick={duplicateActiveScene}>复制</button>
-                    <button onClick={setStartupScene}>设为启动</button>
-                    <button onClick={trashActiveScene}>
-                      <Trash2 />
-                    </button>
-                  </div>
-                  <div
-                    className="outline-root-drop"
-                    onDragOver={(event) => event.preventDefault()}
-                    onDrop={(event) => {
-                      const objectId = event.dataTransfer.getData(
-                        'application/x-aigame-object',
-                      );
-                      if (objectId && activeTab?.kind.startsWith('scene'))
-                        void guarded(async () => {
-                          await runAuthoring('scene.object.set_parent', {
-                            scene: activeTab.path,
-                            objectId,
-                            parentId: null,
-                          });
-                        });
-                    }}
-                  >
-                    <Layers3 /> {activeWorld.name}
-                  </div>
-                  {renderObjectOutline(null)}
-                  {activeWorld.entities.length === 0 && (
-                    <p>此场景还没有对象。</p>
-                  )}
-                  <div className="scene-actions">
-                    <button onClick={addSceneObject}>+ 对象</button>
-                    <button onClick={instantiatePrefab}>实例化 Prefab</button>
-                  </div>
-                </div>
-              ) : (
-                <p className="panel-empty">打开 Scene 后显示对象层级。</p>
-              ))}
-          </section>
+                ) : (
+                  <p className="panel-empty">打开 Scene 后显示对象层级。</p>
+                ))}
+            </section>
+          )}
           <section className="files-section">
             <div className="panel-section-title">
               <button
@@ -3495,9 +3789,29 @@ export function Workbench({
               <button title="新建文件" onClick={() => void createFile()}>
                 +
               </button>
+              <button title="新建模型" onClick={() => void createModel()}>
+                <Box />
+              </button>
+              <button
+                title="导入模型"
+                aria-label="导入模型"
+                onClick={() => {
+                  setModelReimportTarget(undefined);
+                  setModelImportOpen(true);
+                }}
+              >
+                <Import />
+              </button>
+              <button
+                title="导入动画 GLB"
+                aria-label="导入动画 GLB"
+                onClick={() => setAnimationImportOpen(true)}
+              >
+                动画
+              </button>
             </div>
             {!filesCollapsed && (
-              <div className="file-tree">{renderTree(tree)}</div>
+              <div className="file-tree">{fileTreeContent}</div>
             )}
           </section>
         </>
@@ -3775,20 +4089,12 @@ export function Workbench({
                   </details>
                 )}
                 <footer>
-                  {change.status === 'awaitingApproval' && (
-                    <>
-                      <button
-                        data-change-action="reject"
-                        onClick={() => setChangeReview(change)}
-                      >
-                        拒绝
-                      </button>
-                      <button
-                        onClick={() => runChangeSetAction(change, 'approve')}
-                      >
-                        批准
-                      </button>
-                    </>
+                  {change.status === 'awaitingApproval' && change.reviewProtocol === 'changeset-review/2' && (
+                    <button data-change-action="complete-review" onClick={() => void guarded(async () => {
+                      unwrap(await window.aiGameStudio.workspace.changeSets.requestApproval(change.id));
+                      const applied = unwrap(await window.aiGameStudio.workspace.changeSets.apply(change.id));
+                      await changeSetRefresh.current?.request({ format: 'changeset-refresh/1', projectRoot: project.root, scope: 'records', ids: [applied.id] });
+                    })}>审阅并应用</button>
                   )}
                   {change.status === 'rejected' &&
                     !change.rejectionFeedback && (
@@ -3799,11 +4105,6 @@ export function Workbench({
                         补充审核意见
                       </button>
                     )}
-                  {change.status === 'approved' && (
-                    <button onClick={() => runChangeSetAction(change, 'apply')}>
-                      应用
-                    </button>
-                  )}
                   {change.status === 'applied' && (
                     <button onClick={() => runChangeSetAction(change, 'test')}>
                       测试
@@ -3828,701 +4129,31 @@ export function Workbench({
     }
     if (activity === 'assets')
       return (
-        <div className="side-tool asset-workflow">
-          <button
-            onClick={() =>
-              void guarded(async () => {
-                const imported = unwrap(
-                  await window.aiGameStudio.workspace.importAsset(),
-                );
-                if (imported) setWorkspace(imported.snapshot);
-              })
-            }
-          >
-            <Image /> 导入资源
-          </button>
-          <button onClick={scanMissingResources}>
-            <CircleAlert /> 扫描缺失引用
-          </button>
-          <section className="asset-generation-form">
-            <header>
-              <Sparkles />
-              <div>
-                <strong>AI 资源生成</strong>
-                <small>候选先进入草稿，审阅后才写入资源清单</small>
-              </div>
-            </header>
-            <select
-              aria-label="资源生成 Provider"
-              value={assetJobDraft.providerId}
-              onChange={(event) => {
-                const provider = assetProviders.find(
-                  (item) => item.id === event.target.value,
-                );
-                const credentialRef =
-                  credentials.find(
-                    (credential) => credential.provider === provider?.id,
-                  )?.id ?? '';
-                const discovered = providerCatalogModels(
-                  modelCatalogs[credentialRef],
-                  provider?.id ?? '',
-                  credentialRef,
-                  assetJobCapability,
-                )[0];
-                const model = provider?.models.find(
-                  (item) => item.kind === assetJobDraft.kind,
-                );
-                if (!provider) return;
-                const isLocal = provider.id === 'local-placeholder';
-                assetJobManualModelRef.current = false;
-                setAssetJobManualModel(false);
-                setAssetJobDraft((current) => ({
-                  ...current,
-                  providerId: provider.id,
-                  credentialRef,
-                  modelId: isLocal ? (model?.id ?? '') : (discovered?.id ?? ''),
-                  parameters: model
-                    ? structuredClone(model.defaults)
-                    : current.parameters,
-                  variants: model
-                    ? Math.min(current.variants, model.maxVariants)
-                    : current.variants,
-                  outputName:
-                    (model?.kind ?? current.kind) === 'image'
-                      ? 'generated-asset.png'
-                      : 'generated-audio.wav',
-                }));
-                if (credentialRef)
-                  void refreshCredentialModels(provider.id, credentialRef);
-              }}
-            >
-              {assetProviders.map((provider) => (
-                <option key={provider.id} value={provider.id}>
-                  {provider.id}
-                  {provider.testOnly
-                    ? ' · 仅测试'
-                    : provider.paid
-                      ? ' · 付费'
-                      : ''}
-                </option>
-              ))}
-            </select>
-            <label>
-              调用凭证
-              <select
-                aria-label="资源生成调用凭证"
-                disabled={assetJobDraft.providerId === 'local-placeholder'}
-                value={
-                  assetJobDraft.providerId === 'local-placeholder'
-                    ? ''
-                    : assetJobCredentialId
-                }
-                onChange={(event) => {
-                  const credentialRef = event.target.value;
-                  const discovered = providerCatalogModels(
-                    modelCatalogs[credentialRef],
-                    assetJobDraft.providerId,
-                    credentialRef,
-                    assetJobCapability,
-                  )[0];
-                  assetJobManualModelRef.current = false;
-                  setAssetJobManualModel(false);
-                  setAssetJobDraft((current) => ({
-                    ...current,
-                    credentialRef,
-                    modelId: discovered?.id ?? '',
-                  }));
-                  void refreshCredentialModels(
-                    assetJobDraft.providerId,
-                    credentialRef,
-                  );
-                }}
-              >
-                <option value="">
-                  {assetJobDraft.providerId === 'local-placeholder'
-                    ? '不需要凭证'
-                    : '选择凭证'}
-                </option>
-                {assetJobCredentials.map((credential) => (
-                  <option key={credential.id} value={credential.id}>
-                    {credential.label}
-                  </option>
-                ))}
-              </select>
-              {assetJobDraft.providerId !== 'local-placeholder' && (
-                <button
-                  disabled={
-                    !assetJobCredentialId ||
-                    modelCatalogLoading.includes(assetJobCredentialId)
-                  }
-                  onClick={() =>
-                    void refreshCredentialModels(
-                      assetJobDraft.providerId,
-                      assetJobCredentialId,
-                      true,
-                    )
-                  }
-                >
-                  <RotateCcw />
-                  {modelCatalogLoading.includes(assetJobCredentialId)
-                    ? '读取模型中'
-                    : '刷新供应商模型'}
-                </button>
-              )}
-            </label>
-            {assetProviders
-              .filter((provider) => provider.id === assetJobDraft.providerId)
-              .map((provider) => (
-                <div
-                  className={`provider-health ${provider.available ? 'ready' : 'unavailable'}`}
-                  key={provider.id}
-                >
-                  <strong>{provider.available ? '可用' : '不可用'}</strong>
-                  <small>{provider.reason}</small>
-                  <span>
-                    {assetJobModelOptions.length} 个当前能力模型 ·
-                    凭证配置存于用户安全存储
-                  </span>
-                </div>
-              ))}
-            <select
-              aria-label="资源类型"
-              value={assetJobDraft.kind}
-              onChange={(event) => {
-                const kind = event.target.value as AssetGenerationCapability;
-                const provider = assetProviders.find(
-                  (item) => item.id === assetJobDraft.providerId,
-                );
-                const capability = kind;
-                const discovered = providerCatalogModels(
-                  modelCatalogs[assetJobCredentialId],
-                  assetJobDraft.providerId,
-                  assetJobCredentialId,
-                  capability,
-                )[0];
-                const model = provider?.models.find(
-                  (item) => item.kind === kind,
-                );
-                assetJobManualModelRef.current = false;
-                setAssetJobManualModel(false);
-                setAssetJobDraft((current) => ({
-                  ...current,
-                  kind,
-                  modelId:
-                    current.providerId === 'local-placeholder'
-                      ? (model?.id ?? '')
-                      : (discovered?.id ?? ''),
-                  parameters: model
-                    ? structuredClone(model.defaults)
-                    : current.parameters,
-                  variants: model
-                    ? Math.min(current.variants, model.maxVariants)
-                    : current.variants,
-                  outputName:
-                    kind === 'image'
-                      ? 'generated-asset.png'
-                      : 'generated-audio.wav',
-                }));
-              }}
-            >
-              <option value="image">图片</option>
-              <option value="soundEffect">游戏音效</option>
-              <option value="music">音乐</option>
-              <option value="speechGeneration">语音生成</option>
-            </select>
-            <label
-              className="asset-generation-model-field"
-              data-model-source={assetJobModelSource}
-            >
-              <span className="asset-generation-model-heading">
-                <span>模型</span>
-                {!assetJobIsLocal && (
-                  <button
-                    type="button"
-                    className="model-mode-button"
-                    disabled={
-                      !assetJobCredentialId ||
-                      (assetJobUsesManualModel &&
-                        assetJobModelOptions.length === 0)
-                    }
-                    onClick={() => {
-                      const manual = !assetJobUsesManualModel;
-                      assetJobManualModelRef.current = manual;
-                      setAssetJobManualModel(manual);
-                      if (!manual) {
-                        setAssetJobDraft((current) => ({
-                          ...current,
-                          modelId: assetJobModelOptions[0]?.id ?? '',
-                        }));
-                      }
-                    }}
-                  >
-                    {assetJobUsesManualModel ? '使用接口目录' : '手动模型 ID'}
-                  </button>
-                )}
-              </span>
-              {assetJobUsesManualModel ? (
-                <input
-                  className="asset-generation-model-manual"
-                  aria-label="资源生成手动模型 ID"
-                  placeholder="输入供应商接受的模型 ID"
-                  value={assetJobDraft.modelId}
-                  onChange={(event) => {
-                    assetJobManualModelRef.current = true;
-                    setAssetJobManualModel(true);
-                    setAssetJobDraft((current) => ({
-                      ...current,
-                      modelId: event.target.value,
-                    }));
-                  }}
-                />
-              ) : (
-                <select
-                  className="asset-generation-model"
-                  aria-label="资源生成供应商接口模型"
-                  disabled={
-                    !assetJobIsLocal &&
-                    (!assetJobCredentialId || assetJobCatalogLoading)
-                  }
-                  value={assetJobModelInCatalog ? assetJobDraft.modelId : ''}
-                  onChange={(event) => {
-                    const model = assetJobStaticModels.find(
-                      (item) => item.id === event.target.value,
-                    );
-                    setAssetJobDraft((current) => ({
-                      ...current,
-                      modelId: event.target.value,
-                      parameters: model
-                        ? structuredClone(model.defaults)
-                        : current.parameters,
-                      variants: model
-                        ? Math.min(current.variants, model.maxVariants)
-                        : current.variants,
-                    }));
-                  }}
-                >
-                  <option value="">
-                    {assetJobCatalogLoading
-                      ? '正在读取供应商模型…'
-                      : assetJobModelOptions.length === 0
-                        ? '没有接口返回的兼容模型'
-                        : '选择接口返回的模型'}
-                  </option>
-                  {assetJobModelOptions.map((model) => (
-                    <option key={model.id} value={model.id}>
-                      {model.label === model.id
-                        ? model.id
-                        : `${model.label} · ${model.id}`}
-                    </option>
-                  ))}
-                </select>
-              )}
-              <small className="asset-generation-model-source">
-                {assetJobIsLocal
-                  ? `来源：内置本地测试目录 · ${assetJobModelOptions.length} 个模型`
-                  : assetJobUsesManualModel
-                    ? assetJobManualModel
-                      ? '来源：手动模型 ID · 不作为接口返回模型显示'
-                      : '当前项目值（供应商接口未返回）· 已进入手动模式'
-                    : assetJobCatalogError
-                      ? `供应商接口读取失败：${assetJobCatalogError}`
-                      : assetJobCatalogLoading
-                        ? '正在调用供应商模型目录接口'
-                        : assetJobCatalog
-                          ? `来源：供应商接口 · 当前能力 ${assetJobModelOptions.length} / 全部 ${assetJobCatalog.models.length} · ${providerCatalogTime(assetJobCatalog.fetchedAt)}`
-                          : '尚未读取供应商模型目录'}
-              </small>
-              {assetProviders
-                .find((item) => item.id === assetJobDraft.providerId)
-                ?.models.filter((model) => model.id === assetJobDraft.modelId)
-                .map((model) => (
-                  <small key={model.id}>
-                    {model.costConfigured
-                      ? `项目估价：¥${model.costPerCandidateCny.toFixed(2)}/候选`
-                      : '未配置人民币估价 · 费用以供应商账单为准'}
-                  </small>
-                ))}
-              {!assetJobIsLocal &&
-                !assetJobStaticModels.some(
-                  (model) => model.id === assetJobDraft.modelId,
-                ) && <small>当前无本地估价，费用以供应商账单为准</small>}
-            </label>
-            {assetJobDraft.kind === 'image' ? (
-              <label>
-                输出尺寸
-                <input
-                  aria-label="图片输出尺寸"
-                  value={String(assetJobDraft.parameters.size ?? '1280*1280')}
-                  onChange={(event) =>
-                    setAssetJobDraft((current) => ({
-                      ...current,
-                      parameters: {
-                        ...current.parameters,
-                        size: event.target.value,
-                      },
-                    }))
-                  }
-                />
-              </label>
-            ) : assetJobDraft.kind === 'speechGeneration' ? (
-              <label>
-                音色 ID
-                <input
-                  aria-label="百炼音色 ID"
-                  value={String(
-                    assetJobDraft.parameters.voice ?? 'longanhuan_v3.6',
-                  )}
-                  onChange={(event) =>
-                    setAssetJobDraft((current) => ({
-                      ...current,
-                      parameters: {
-                        ...current.parameters,
-                        voice: event.target.value,
-                      },
-                    }))
-                  }
-                />
-              </label>
-            ) : assetJobDraft.kind === 'soundEffect' ? (
-              <label>
-                音效时长（秒）
-                <input
-                  aria-label="音效时长"
-                  type="number"
-                  min="0.5"
-                  max="30"
-                  step="0.5"
-                  value={Number(assetJobDraft.parameters.durationSeconds ?? 1)}
-                  onChange={(event) =>
-                    setAssetJobDraft((current) => ({
-                      ...current,
-                      parameters: {
-                        ...current.parameters,
-                        durationSeconds: event.target.valueAsNumber,
-                      },
-                    }))
-                  }
-                />
-              </label>
-            ) : (
-              <label>
-                音乐时长（毫秒）
-                <input
-                  aria-label="音乐时长"
-                  type="number"
-                  min="3000"
-                  max="600000"
-                  step="1000"
-                  value={Number(
-                    assetJobDraft.parameters.musicLengthMs ?? 30000,
-                  )}
-                  onChange={(event) =>
-                    setAssetJobDraft((current) => ({
-                      ...current,
-                      parameters: {
-                        ...current.parameters,
-                        musicLengthMs: event.target.valueAsNumber,
-                      },
-                    }))
-                  }
-                />
-              </label>
-            )}
-            <textarea
-              aria-label="资源提示词"
-              value={assetJobDraft.prompt}
-              placeholder="描述资源内容、构图、风格和透明背景要求"
-              onChange={(event) =>
-                setAssetJobDraft((current) => ({
-                  ...current,
-                  prompt: event.target.value,
-                }))
-              }
-            />
-            <input
-              aria-label="资源输出名"
-              value={assetJobDraft.outputName}
-              onChange={(event) =>
-                setAssetJobDraft((current) => ({
-                  ...current,
-                  outputName: event.target.value,
-                }))
-              }
-            />
-            <label>
-              候选数
-              <input
-                type="number"
-                min="1"
-                max="4"
-                value={assetJobDraft.variants}
-                onChange={(event) =>
-                  setAssetJobDraft((current) => ({
-                    ...current,
-                    variants: event.target.valueAsNumber,
-                  }))
-                }
-              />
-            </label>
-            <button
-              disabled={
-                !assetJobDraft.prompt.trim() ||
-                !assetJobDraft.modelId.trim() ||
-                (assetJobDraft.providerId !== 'local-placeholder' &&
-                  !assetJobCredentialId)
-              }
-              onClick={submitAssetJob}
-            >
-              创建生成任务
-            </button>
-          </section>
-          <section className="asset-job-browser" aria-label="生成任务筛选">
-            <header>
-              <strong>生成任务</strong>
-              <small>
-                显示 {visibleAssetJobs.length} / {assetJobs.length}
-              </small>
-            </header>
-            <fieldset aria-label="按任务状态筛选">
-              {assetJobViews.map((view) => (
-                <button
-                  key={view.id}
-                  aria-label={`${view.label}任务 ${assetJobViewCounts[view.id]} 个`}
-                  aria-pressed={assetJobView === view.id}
-                  onClick={() => setAssetJobView(view.id)}
-                >
-                  <span>{view.label}</span>
-                  <output>{assetJobViewCounts[view.id]}</output>
-                </button>
-              ))}
-            </fieldset>
-          </section>
-          {visibleAssetJobs.length === 0 && (
-            <output className="asset-job-empty">
-              当前筛选没有任务；可切换“全部”查看历史记录。
-            </output>
-          )}
-          {visibleAssetJobs.map((job) => (
-            <article
-              className="asset-job-card"
-              key={job.id}
-              data-status={job.status}
-            >
-              <header>
-                <strong>{job.outputName}</strong>
-                <span>{job.status}</span>
-              </header>
-              <small>
-                {job.providerId} · {job.modelId} · {job.kind} ·{' '}
-                {job.costEstimateConfigured
-                  ? `预估 ¥${Number(job.estimatedCostCny ?? 0).toFixed(2)}`
-                  : '费用以供应商账单为准'}
-              </small>
-              <small>
-                {job.progress.message} · 尝试 {job.attemptHistory.length} 次 ·
-                幂等键 {job.idempotencyKey}
-              </small>
-              {typeof job.progress.fraction === 'number' && (
-                <progress
-                  aria-label={`${job.outputName} 生成进度`}
-                  max={1}
-                  value={job.progress.fraction}
-                />
-              )}
-              <p>{job.prompt}</p>
-              <small>参数：{JSON.stringify(job.parameters)}</small>
-              {job.failure && (
-                <code>
-                  {job.failure.category} · {job.failure.code} ·{' '}
-                  {job.failure.message}
-                </code>
-              )}
-              <div className="asset-job-actions">
-                {['queued', 'awaitingApproval'].includes(job.status) && (
-                  <button onClick={() => runAssetJob(job)}>运行生成</button>
-                )}
-                {job.status === 'running' && (
-                  <button
-                    onClick={() =>
-                      void guarded(async () => {
-                        unwrap(
-                          await window.aiGameStudio.workspace.assetJobs.cancel(
-                            job.id,
-                          ),
-                        );
-                        await refreshAssetJobs();
-                      })
-                    }
-                  >
-                    取消
-                  </button>
-                )}
-                {['failed', 'cancelled'].includes(job.status) && (
-                  <button
-                    disabled={job.failure?.category === 'timeout-ambiguous'}
-                    onClick={() => runAssetJob(job, true)}
-                  >
-                    重试
-                  </button>
-                )}
-                {job.failure?.category === 'timeout-ambiguous' && (
-                  <>
-                    <button
-                      onClick={() =>
-                        void guarded(async () => {
-                          unwrap(
-                            await window.aiGameStudio.workspace.assetJobs.reconcile(
-                              job.id,
-                              'confirmed-not-run',
-                            ),
-                          );
-                          await refreshAssetJobs();
-                        })
-                      }
-                    >
-                      确认原请求未执行
-                    </button>
-                    <button
-                      onClick={() =>
-                        void guarded(async () => {
-                          if (
-                            !window.confirm(
-                              '确认供应商已执行原请求？确认后会继续禁止重复调用，等待找回原结果。',
-                            )
-                          )
-                            return;
-                          unwrap(
-                            await window.aiGameStudio.workspace.assetJobs.reconcile(
-                              job.id,
-                              'confirmed-run',
-                            ),
-                          );
-                          await refreshAssetJobs();
-                        })
-                      }
-                    >
-                      确认原请求已执行
-                    </button>
-                  </>
-                )}
-              </div>
-              {job.candidates.length > 0 && (
-                <div className="asset-candidates">
-                  {job.candidates.map((candidate) => (
-                    <div key={candidate.id}>
-                      {assetCandidatePreviews[candidate.id] &&
-                      candidate.mime.startsWith('audio/') ? (
-                        // Draft music/SFX can have no speech transcript.
-                        // oxlint-disable-next-line jsx-a11y/media-has-caption
-                        <audio
-                          controls
-                          aria-label={`试听音频候选 ${candidate.path}`}
-                          preload="metadata"
-                          src={assetCandidatePreviews[candidate.id]}
-                        />
-                      ) : assetCandidatePreviews[candidate.id] ? (
-                        // oxlint-disable-next-line next/no-img-element
-                        <img
-                          src={assetCandidatePreviews[candidate.id]}
-                          alt={candidate.path}
-                        />
-                      ) : (
-                        <Image />
-                      )}
-                      <small>{candidate.path}</small>
-                      <small>
-                        {candidate.media.kind === 'image'
-                          ? `${candidate.media.width}×${candidate.media.height} · ${candidate.media.format} · ${candidate.media.hasAlpha ? '透明通道' : '无透明通道'}`
-                          : `${(candidate.media.durationMs / 1000).toFixed(2)}s · ${candidate.media.codec} · ${candidate.media.sampleRateHz}Hz · ${candidate.media.channels}ch`}
-                      </small>
-                      <small>
-                        SHA-256 {candidate.sha256.slice(0, 12)}… ·{' '}
-                        {candidate.reviewState}
-                      </small>
-                      {candidate.recommendation?.recommended && (
-                        <small>
-                          Copilot 推荐：
-                          {candidate.recommendation.reasons.join('；')}
-                        </small>
-                      )}
-                      <button
-                        disabled={
-                          job.status === 'imported' ||
-                          job.status === 'awaitingImportApproval' ||
-                          candidate.reviewState === 'rejected'
-                        }
-                        onClick={() =>
-                          selectAssetCandidate(job.id, candidate.id)
-                        }
-                      >
-                        {job.status === 'awaitingImportApproval' &&
-                        job.selectedCandidateId === candidate.id
-                          ? '等待 ChangeSet 审批'
-                          : job.selectedCandidateId === candidate.id &&
-                              job.status === 'imported'
-                            ? '已导入'
-                            : '选择并提议导入'}
-                      </button>
-                      <button
-                        disabled={
-                          candidate.reviewState === 'rejected' ||
-                          job.status === 'imported'
-                        }
-                        onClick={() =>
-                          rejectAssetCandidate(job.id, candidate.id)
-                        }
-                      >
-                        拒绝
-                      </button>
-                      <button
-                        disabled={
-                          candidate.reviewState !== 'rejected' ||
-                          job.status === 'imported'
-                        }
-                        onClick={() =>
-                          regenerateAssetCandidate(job.id, candidate.id)
-                        }
-                      >
-                        按意见再生成
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </article>
-          ))}
-          <h3>已导入资源</h3>
-          {workspace.assets.map((asset, index) => {
-            const assetId =
-              typeof asset.id === 'string' ? asset.id : `asset-${index}`;
-            const path = typeof asset.path === 'string' ? asset.path : null;
-            const file = path
-              ? workspace.files.find((candidate) => candidate.path === path)
-              : undefined;
-            return (
-              <button
-                key={assetId}
-                onClick={() => file && void openFile(file)}
-                title={path ?? assetId}
-              >
-                <Image />
-                <span>{path ?? assetId}</span>
-                <small>{displayValue(asset.status ?? 'unknown')}</small>
-              </button>
-            );
-          })}
-          {missingResources.map((missing) => (
-            <button
-              key={missing.path}
-              className="missing-resource"
-              onClick={() => repairMissingResource(missing.path)}
-            >
-              <CircleAlert />
-              <span>{missing.path}</span>
-              <small>{missing.referencedBy.length} 个引用 · 点击修复</small>
-            </button>
-          ))}
-        </div>
+        <AssetJobsPanel
+          session={assetJobsSession}
+          onOpenLibrary={() => onOpenLibrary(async () => setWorkspace(unwrap(await window.aiGameStudio.workspace.snapshot())))}
+          settingsSession={settingsSession}
+          workspace={workspace}
+          guarded={guarded}
+          scanMissingResources={scanMissingResources}
+          repairMissingResource={repairMissingResource}
+          missingResources={missingResources}
+          openFile={openFile}
+          refreshCredentialModels={refreshCredentialModels}
+          submitAssetJob={submitAssetJob}
+          runAssetJob={runAssetJob}
+          onAssetImported={onAssetImported}
+          rejectAssetCandidate={rejectAssetCandidate}
+          regenerateAssetCandidate={regenerateAssetCandidate}
+          importAsset={() =>
+            void guarded(async () => {
+              const imported = unwrap(
+                await window.aiGameStudio.workspace.importAsset(),
+              );
+              if (imported) setWorkspace(authoringSnapshot(imported));
+            })
+          }
+        />
       );
     if (activity === 'tests')
       return (
@@ -4560,20 +4191,33 @@ export function Workbench({
     if (activity === 'build')
       return (
         <div className="side-tool">
+          <label className="build-platform-select">构建目标
+            <select data-build-target aria-label="构建目标" value={buildTarget} disabled={buildActive || sourceHandoff.pending}
+              onChange={event=>setBuildTarget(event.target.value==='android'?'android':'desktop')}>
+              <option value="desktop">本机桌面</option><option value="android">Android · APK</option>
+            </select>
+          </label>
+          {buildTarget==='android'?<AndroidBuildPanel key={workspace.root} disabled={buildActive || sourceHandoff.pending}
+            saveVersions={(versions,configHash)=>sourceHandoff.run('保存 Android SDK 设置', async source =>
+              unwrap(await window.aiGameStudio.workspace.builds.androidSaveSdkVersions(versions,configHash,source)))}
+            installPackages={(configHash)=>sourceHandoff.run('下载 Android SDK 组件', async source =>
+              unwrap(await window.aiGameStudio.workspace.builds.androidInstallSdkPackages(source,configHash)))}
+            run={async configHash=>{
+            setBuildActive(true);
+            try {return await sourceHandoff.run('Android APK 构建',async source=>unwrap(await window.aiGameStudio.workspace.builds.androidBuild(source,configHash)));}
+            finally {setBuildActive(false);}
+          }} showReport={report=>{appendConsole('[build] '+report.artifact);openBuildReport('Android',{...report});}}/>:<>
           <p>
-            <Wrench /> Windows 构建
+            <Wrench /> 本机构建
           </p>
           <button
-            disabled={buildActive}
+            disabled={buildActive || sourceHandoff.pending}
             onClick={() =>
               void guarded(async () => {
                 setBuildActive(true);
                 try {
-                  const report = unwrap(
-                    await window.aiGameStudio.workspace.builds.run(
-                      'development',
-                    ),
-                  );
+                  const report = await runBuild('development');
+                  if (!report) return;
                   appendConsole(`[build] ${report.packageName} ready`);
                   openBuildReport(
                     'development',
@@ -4588,14 +4232,13 @@ export function Workbench({
             Development
           </button>
           <button
-            disabled={buildActive}
+            disabled={buildActive || sourceHandoff.pending}
             onClick={() =>
               void guarded(async () => {
                 setBuildActive(true);
                 try {
-                  const report = unwrap(
-                    await window.aiGameStudio.workspace.builds.run('release'),
-                  );
+                  const report = await runBuild('release');
+                  if (!report) return;
                   appendConsole(`[build] ${report.packageName} ready`);
                   openBuildReport(
                     'release',
@@ -4613,7 +4256,7 @@ export function Workbench({
             <button
               key={profile}
               data-verify-package={profile}
-              disabled={buildActive}
+              disabled={buildActive || sourceHandoff.pending}
               onClick={() =>
                 void guarded(async () => {
                   setBuildActive(true);
@@ -4661,6 +4304,7 @@ export function Workbench({
           >
             {packageFeedback.text}
           </output>
+          </>}
         </div>
       );
     if (activity === 'extensions')
@@ -4712,934 +4356,41 @@ export function Workbench({
       );
     return (
       <div className="side-tool settings-nav">
-        {(['studio', 'project', 'agent', 'ai-tools'] as const).map((scope) => (
+        {settingsPanels.map((panel) => (
           <button
-            className={settingsScope === scope ? 'selected' : ''}
-            key={scope}
+            className={panel.isSelected(activeDocument) ? 'selected' : ''}
+            key={panel.id}
             onClick={() => {
-              setSettingsScope(scope);
-              setActiveDocument('studio://settings');
+              panel.activate();
+              documentSession.activateDocument(panel.documentPath);
               if (
                 !documents.some(
-                  (document) => document.path === 'studio://settings',
+                  (document) => document.path === panel.documentPath,
                 )
               )
-                setDocuments((current) => [
+                documentSession.updateDocuments((current) => [
                   ...current,
                   {
-                    path: 'studio://settings',
-                    title: '设置',
+                    path: panel.documentPath,
+                    title: panel.documentTitle,
                     kind: 'overview',
                     pinned: true,
                   },
                 ]);
             }}
           >
-            {scope === 'studio'
-              ? 'Studio 设置'
-              : scope === 'project'
-                ? '项目设置'
-                : scope === 'agent'
-                  ? 'Agent 设置'
-                  : 'AI 工具'}
+            {panel.label}
           </button>
         ))}
       </div>
     );
   };
 
-  const renderSettings = () => {
-    const selectedCredentialProvider = credentialProviders.find(
-      (provider) => provider.id === credentialDraft.provider,
-    );
-    const credentialDraftComplete = Boolean(
-      selectedCredentialProvider &&
-      credentialDraft.label.trim() &&
-      selectedCredentialProvider.fields.every(
-        (field) => !field.required || credentialDraft.fields[field.id]?.trim(),
-      ),
-    );
-    const generationProviderIds = [
-      ...credentialProviders.map((provider) => provider.id),
-      ...assetProviders
-        .filter((provider) => provider.testOnly)
-        .map((provider) => provider.id),
-    ].filter(
-      (providerId, index, values) => values.indexOf(providerId) === index,
-    );
-    const modelsForTool = (
-      tool: GenerationToolDefinition,
-      providerId: string,
-      credentialId: string,
-    ): ProviderModelDescriptor[] => {
-      if (providerId !== 'local-placeholder')
-        return providerCatalogModels(
-          modelCatalogs[credentialId],
-          providerId,
-          credentialId,
-          tool.id,
-        );
-      if (!tool.modelKind) return [];
-      return (
-        assetProviders
-          .find((provider) => provider.id === providerId)
-          ?.models.filter((model) => model.kind === tool.modelKind)
-          .map((model) => ({
-            id: model.id,
-            label: model.label,
-            author: providerId,
-            capabilities: [tool.id],
-          })) ?? []
-      );
-    };
-
-    return (
-      <div className="settings-editor">
-        <header>
-          <Settings />
-          <div>
-            <h2>
-              {settingsScope === 'studio'
-                ? 'Studio 设置'
-                : settingsScope === 'project'
-                  ? '项目设置'
-                  : settingsScope === 'agent'
-                    ? 'Agent 设置'
-                    : 'AI 工具'}
-            </h2>
-            <p>
-              {settingsScope === 'studio'
-                ? '全局用户作用域 · 保存在系统应用数据目录'
-                : settingsScope === 'project'
-                  ? '版本化项目作用域 · 可由人类和 Codex 审查'
-                  : settingsScope === 'agent'
-                    ? '模型、权限、上下文、Goal 与 Plan 默认值'
-                    : 'MCP、Skills、生成提供商与系统凭据引用'}
-            </p>
-          </div>
-        </header>
-        {settingsScope === 'studio' && (
-          <>
-            <label>
-              <span>
-                界面语言
-                <small>
-                  0.3.0 Preview 仅提供简体中文；其他语言明确不可用。
-                </small>
-              </span>
-              <select
-                value={settingString('locale', 'zh-CN')}
-                disabled
-                title="0.3.0 Preview 仅提供简体中文界面"
-              >
-                <option value="zh-CN">简体中文</option>
-              </select>
-            </label>
-            <label>
-              <span>
-                自动保存<small>切换文档或失去焦点时保存。</small>
-              </span>
-              <select
-                value={settingString('autosave', 'off')}
-                onChange={(event) =>
-                  void updateSetting('autosave', event.target.value)
-                }
-              >
-                <option value="off">关闭</option>
-                <option value="focus">失去焦点</option>
-                <option value="delay">延迟保存</option>
-              </select>
-            </label>
-          </>
-        )}
-        {settingsScope === 'project' && (
-          <>
-            <label>
-              <span>
-                固定 Tick 频率<small>权威模拟每秒执行次数。</small>
-              </span>
-              <input
-                type="number"
-                min="1"
-                max="1000"
-                value={Number(settings?.values.tickRate ?? 60)}
-                onChange={(event) =>
-                  void updateSetting('tickRate', event.target.valueAsNumber)
-                }
-              />
-            </label>
-            <label>
-              <span>
-                启动 Scene<small>运行 Game 时首先载入。</small>
-              </span>
-              <input
-                value={settingString('startupScene', '')}
-                onChange={(event) =>
-                  void updateSetting('startupScene', event.target.value)
-                }
-              />
-            </label>
-            <label>
-              <span>
-                Renderer adapter
-                <small>
-                  Studio 预览使用 WebGL2，Player 使用 wgpu；共享
-                  RenderSnapshot。
-                </small>
-              </span>
-              <select disabled title="0.3.0 Preview 的渲染适配器固定">
-                <option>WebGL2 / wgpu（固定）</option>
-              </select>
-            </label>
-            <label>
-              <span>
-                构建目标
-                <small>0.3.0 Preview 只交付 Windows x86_64。</small>
-              </span>
-              <select disabled title="其他导出目标尚未交付">
-                <option>Windows x86_64（固定）</option>
-              </select>
-            </label>
-          </>
-        )}
-        {settingsScope === 'agent' && (
-          <>
-            <label>
-              <span>
-                Agent 默认模式
-                <small>新对话使用 Ask、Plan、Agent 或 Goal。</small>
-              </span>
-              <select
-                value={settingString('defaultMode', 'agent')}
-                onChange={(event) =>
-                  void updateSetting('defaultMode', event.target.value)
-                }
-              >
-                <option value="ask">Ask</option>
-                <option value="plan">Plan</option>
-                <option value="agent">Agent</option>
-                <option value="goal">Goal</option>
-              </select>
-            </label>
-            <label>
-              <span>
-                审批策略<small>AI 写入必须走可审查 ChangeSet。</small>
-              </span>
-              <select
-                value={settingString('approvalPolicy', 'on-request')}
-                onChange={(event) =>
-                  void updateSetting('approvalPolicy', event.target.value)
-                }
-              >
-                <option value="on-request">按需审批</option>
-                <option value="never">只读</option>
-              </select>
-            </label>
-            <label>
-              <span>
-                推理强度<small>新 turn 的默认 reasoning effort。</small>
-              </span>
-              <select
-                value={settingString('reasoningEffort', 'medium')}
-                onChange={(event) =>
-                  void updateSetting('reasoningEffort', event.target.value)
-                }
-              >
-                {['low', 'medium', 'high', 'xhigh'].map((effort) => (
-                  <option key={effort} value={effort}>
-                    {effort}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              <span>
-                Goal token budget<small>留空表示不限制项目 Goal。</small>
-              </span>
-              <input
-                type="number"
-                min="1"
-                value={Number(settings?.values.goalTokenBudget ?? 0) || ''}
-                placeholder="不限制"
-                onChange={(event) =>
-                  void updateSetting(
-                    'goalTokenBudget',
-                    event.target.value ? event.target.valueAsNumber : null,
-                  )
-                }
-              />
-            </label>
-            <label>
-              <span>
-                Goal 模式<small>控制 Copilot 是否允许新建持久 Goal。</small>
-              </span>
-              <select
-                value={settings?.values.goalEnabled === false ? 'off' : 'on'}
-                onChange={(event) =>
-                  void updateSetting('goalEnabled', event.target.value === 'on')
-                }
-              >
-                <option value="on">启用</option>
-                <option value="off">停用</option>
-              </select>
-            </label>
-            <label>
-              <span>
-                显示 Plan<small>控制 Copilot 顶部是否显示执行计划。</small>
-              </span>
-              <select
-                value={settings?.values.planVisible === false ? 'off' : 'on'}
-                onChange={(event) =>
-                  void updateSetting('planVisible', event.target.value === 'on')
-                }
-              >
-                <option value="on">显示</option>
-                <option value="off">隐藏</option>
-              </select>
-            </label>
-            <label>
-              <span>
-                上下文范围<small>选择默认附加项目、Scene 或当前文件。</small>
-              </span>
-              <select
-                value={settingString('contextScope', 'project')}
-                onChange={(event) =>
-                  void updateSetting('contextScope', event.target.value)
-                }
-              >
-                <option value="project">整个项目</option>
-                <option value="scene">当前 Scene</option>
-                <option value="file">当前文件</option>
-              </select>
-            </label>
-          </>
-        )}
-        {settingsScope === 'ai-tools' && (
-          <div className="ai-tools-settings">
-            <section className="settings-section">
-              <header className="settings-section-header">
-                <div>
-                  <strong>Agent 工具接入</strong>
-                  <small>控制 Codex 是否获取引擎工具和项目工作流。</small>
-                </div>
-              </header>
-              <label className="settings-field-row">
-                <span>
-                  Engine MCP
-                  <small>切换后保留旧对话，新对话采用新配置。</small>
-                </span>
-                <select
-                  value={settings?.values.mcpEnabled === false ? 'off' : 'on'}
-                  onChange={(event) =>
-                    void updateSetting(
-                      'mcpEnabled',
-                      event.target.value === 'on',
-                    )
-                  }
-                >
-                  <option value="on">启用</option>
-                  <option value="off">停用</option>
-                </select>
-              </label>
-              <label className="settings-field-row">
-                <span>
-                  项目 Skills<small>加载项目内引擎与美术工作流说明。</small>
-                </span>
-                <select
-                  value={
-                    settings?.values.projectSkillsEnabled === false
-                      ? 'off'
-                      : 'on'
-                  }
-                  onChange={(event) =>
-                    void updateSetting(
-                      'projectSkillsEnabled',
-                      event.target.value === 'on',
-                    )
-                  }
-                >
-                  <option value="on">启用</option>
-                  <option value="off">停用</option>
-                </select>
-              </label>
-            </section>
-
-            <section className="settings-section credential-vault-section">
-              <header className="settings-section-header">
-                <div>
-                  <strong>凭证管理</strong>
-                  <small>
-                    选择供应商后填写对应表单；同一供应商可保存多个命名凭证。
-                  </small>
-                </div>
-                <button
-                  className="settings-section-action"
-                  onClick={() => setShowCredentialManager((value) => !value)}
-                >
-                  {showCredentialManager ? '收起' : '管理凭据'}
-                </button>
-              </header>
-              <p className="settings-section-summary">
-                已保存 {credentials.length} 个凭据，密文不会写入游戏项目或传给
-                Agent。
-              </p>
-              {showCredentialManager && (
-                <div className="credential-manager">
-                  <header>
-                    <ShieldCheck />
-                    <div>
-                      <strong>系统安全凭据</strong>
-                      <small>
-                        密文保存在 Studio 用户目录，保存后不可回读。
-                      </small>
-                    </div>
-                  </header>
-                  {credentials.map((credential) => (
-                    <div className="credential-row" key={credential.id}>
-                      <div>
-                        <strong>{credential.label}</strong>
-                        <small>
-                          {providerDisplayName(credential.provider)} ·{' '}
-                          {credential.configuredSecretFields.join('、')} 已设置
-                        </small>
-                        {Object.entries(credential.configuration)
-                          .filter(([, value]) => value)
-                          .slice(0, 2)
-                          .map(([key, value]) => (
-                            <small key={key}>
-                              {key}: {value}
-                            </small>
-                          ))}
-                      </div>
-                      <button onClick={() => removeCredential(credential.id)}>
-                        <Trash2 /> 删除
-                      </button>
-                    </div>
-                  ))}
-                  {credentials.length === 0 && <p>尚未配置凭据。</p>}
-                  <div className="credential-form">
-                    <select
-                      aria-label="凭据所属供应商"
-                      value={credentialDraft.provider}
-                      onChange={(event) => {
-                        const providerId = event.target.value;
-                        const definition = credentialProviders.find(
-                          (provider) => provider.id === providerId,
-                        );
-                        setCredentialDraft((value) => ({
-                          ...value,
-                          provider: providerId,
-                          fields: Object.fromEntries(
-                            (definition?.fields ?? []).map((field) => [
-                              field.id,
-                              field.defaultValue ?? '',
-                            ]),
-                          ),
-                        }));
-                      }}
-                    >
-                      <option value="">选择供应商</option>
-                      {credentialProviders.map((provider) => (
-                        <option key={provider.id} value={provider.id}>
-                          {provider.label}
-                        </option>
-                      ))}
-                    </select>
-                    <input
-                      aria-label="凭据名称"
-                      placeholder="显示名称"
-                      value={credentialDraft.label}
-                      onChange={(event) =>
-                        setCredentialDraft((value) => ({
-                          ...value,
-                          label: event.target.value,
-                        }))
-                      }
-                    />
-                    {selectedCredentialProvider && (
-                      <div className="credential-provider-fields">
-                        <p>{selectedCredentialProvider.description}</p>
-                        {selectedCredentialProvider.fields.map((field) => (
-                          <label key={field.id}>
-                            <span>{field.label}</span>
-                            {field.kind === 'select' ? (
-                              <select
-                                aria-label={field.label}
-                                value={credentialDraft.fields[field.id] ?? ''}
-                                onChange={(event) =>
-                                  setCredentialDraft((value) => ({
-                                    ...value,
-                                    fields: {
-                                      ...value.fields,
-                                      [field.id]: event.target.value,
-                                    },
-                                  }))
-                                }
-                              >
-                                {field.options?.map((option) => (
-                                  <option
-                                    key={option.value}
-                                    value={option.value}
-                                  >
-                                    {option.label}
-                                  </option>
-                                ))}
-                              </select>
-                            ) : (
-                              <input
-                                aria-label={field.label}
-                                type={
-                                  field.kind === 'password'
-                                    ? 'password'
-                                    : 'text'
-                                }
-                                autoComplete="off"
-                                placeholder={field.placeholder}
-                                value={credentialDraft.fields[field.id] ?? ''}
-                                onChange={(event) =>
-                                  setCredentialDraft((value) => ({
-                                    ...value,
-                                    fields: {
-                                      ...value.fields,
-                                      [field.id]: event.target.value,
-                                    },
-                                  }))
-                                }
-                              />
-                            )}
-                          </label>
-                        ))}
-                        <small>
-                          密钥保存后仅显示“已设置”，不会回读到界面。
-                        </small>
-                      </div>
-                    )}
-                    <button
-                      disabled={!credentialDraftComplete || busy}
-                      onClick={saveCredential}
-                    >
-                      <ShieldCheck /> 加密保存
-                    </button>
-                  </div>
-                </div>
-              )}
-            </section>
-
-            <section className="settings-section generation-tools-section">
-              <header className="settings-section-header">
-                <div>
-                  <strong>生成工具</strong>
-                  <small>
-                    供应商、调用凭证和模型分别选择；模型目录由所选供应商接口读取。
-                  </small>
-                </div>
-              </header>
-              <div className="generation-tool-list">
-                {generationTools.map((tool) => {
-                  const route = assetRoutes[tool.id];
-                  const providerId = route?.providerId ?? '';
-                  const providerCredentials = credentials.filter(
-                    (credential) => credential.provider === providerId,
-                  );
-                  const credentialId = providerCredentials.some(
-                    (credential) => credential.id === route?.credentialRef,
-                  )
-                    ? (route?.credentialRef ?? '')
-                    : (providerCredentials[0]?.id ?? '');
-                  const providerModels = modelsForTool(
-                    tool,
-                    providerId,
-                    credentialId,
-                  );
-                  const isLocal = providerId === 'local-placeholder';
-                  const catalog = credentialId
-                    ? modelCatalogs[credentialId]
-                    : undefined;
-                  const loading = modelCatalogLoading.includes(credentialId);
-                  const catalogError = modelCatalogErrors[credentialId];
-                  const modelId = route?.modelId ?? '';
-                  const modelInCatalog = providerModels.some(
-                    (model) => model.id === modelId,
-                  );
-                  const usesManualModel =
-                    !isLocal &&
-                    (Boolean(manualGenerationModels[tool.id]) ||
-                      Boolean(
-                        modelId && (catalog || catalogError) && !modelInCatalog,
-                      ));
-                  const modelSource = isLocal
-                    ? 'local-catalog'
-                    : usesManualModel
-                      ? 'manual'
-                      : (catalog?.source ??
-                        (catalogError ? 'error' : 'pending'));
-                  const adapterReady = generationToolAdapterReady({
-                    toolId: tool.id,
-                    providerId,
-                    modelId,
-                    hasStaticModelKind: Boolean(
-                      tool.modelKind &&
-                      assetProviders
-                        .find((provider) => provider.id === providerId)
-                        ?.models.some((model) => model.kind === tool.modelKind),
-                    ),
-                  });
-                  const canApply = Boolean(
-                    providerId && modelId.trim() && (isLocal || credentialId),
-                  );
-                  return (
-                    <div
-                      className="generation-tool-row"
-                      data-tool-capability={tool.id}
-                      key={tool.id}
-                    >
-                      <div>
-                        <strong>{tool.label}</strong>
-                        <small>{tool.description}</small>
-                      </div>
-                      <div className="generation-tool-control">
-                        <label>
-                          <span>供应商</span>
-                          <select
-                            className="generation-tool-provider"
-                            aria-label={`${tool.label}供应商`}
-                            value={providerId}
-                            onChange={(event) => {
-                              const nextProviderId = event.target.value;
-                              const nextCredentialId =
-                                credentials.find(
-                                  (credential) =>
-                                    credential.provider === nextProviderId,
-                                )?.id ?? '';
-                              const nextModels = modelsForTool(
-                                tool,
-                                nextProviderId,
-                                nextCredentialId,
-                              );
-                              manualGenerationModelsRef.current = {
-                                ...manualGenerationModelsRef.current,
-                                [tool.id]: false,
-                              };
-                              setManualGenerationModels((current) => ({
-                                ...current,
-                                [tool.id]: false,
-                              }));
-                              setAssetRoutes((current) => ({
-                                ...current,
-                                [tool.id]: {
-                                  providerId: nextProviderId,
-                                  credentialRef: nextCredentialId || undefined,
-                                  modelId: nextModels[0]?.id ?? '',
-                                },
-                              }));
-                              if (nextCredentialId)
-                                void refreshCredentialModels(
-                                  nextProviderId,
-                                  nextCredentialId,
-                                );
-                            }}
-                          >
-                            <option value="">选择供应商</option>
-                            {generationProviderIds.map((candidate) => (
-                              <option key={candidate} value={candidate}>
-                                {providerDisplayName(candidate)}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
-                        <label>
-                          <span>调用凭证</span>
-                          <select
-                            className="generation-tool-credential"
-                            aria-label={`${tool.label}调用凭证`}
-                            disabled={!providerId || isLocal}
-                            value={isLocal ? '' : credentialId}
-                            onChange={(event) => {
-                              const nextCredentialId = event.target.value;
-                              const nextModels = modelsForTool(
-                                tool,
-                                providerId,
-                                nextCredentialId,
-                              );
-                              manualGenerationModelsRef.current = {
-                                ...manualGenerationModelsRef.current,
-                                [tool.id]: false,
-                              };
-                              setManualGenerationModels((current) => ({
-                                ...current,
-                                [tool.id]: false,
-                              }));
-                              setAssetRoutes((current) => ({
-                                ...current,
-                                [tool.id]: {
-                                  providerId,
-                                  credentialRef: nextCredentialId,
-                                  modelId: nextModels[0]?.id ?? '',
-                                },
-                              }));
-                              void refreshCredentialModels(
-                                providerId,
-                                nextCredentialId,
-                              );
-                            }}
-                          >
-                            <option value="">
-                              {isLocal ? '不需要凭证' : '选择凭证'}
-                            </option>
-                            {providerCredentials.map((credential) => (
-                              <option key={credential.id} value={credential.id}>
-                                {credential.label}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
-                        <div
-                          className="generation-tool-model-field"
-                          data-model-source={modelSource}
-                        >
-                          <span className="generation-tool-model-heading">
-                            <span>模型</span>
-                            {!isLocal && (
-                              <button
-                                type="button"
-                                className="model-mode-button"
-                                disabled={
-                                  !credentialId ||
-                                  (usesManualModel &&
-                                    providerModels.length === 0)
-                                }
-                                onClick={() => {
-                                  const manual = !usesManualModel;
-                                  manualGenerationModelsRef.current = {
-                                    ...manualGenerationModelsRef.current,
-                                    [tool.id]: manual,
-                                  };
-                                  setManualGenerationModels((current) => ({
-                                    ...current,
-                                    [tool.id]: manual,
-                                  }));
-                                  if (!manual) {
-                                    setAssetRoutes((current) => ({
-                                      ...current,
-                                      [tool.id]: {
-                                        providerId,
-                                        credentialRef:
-                                          credentialId || undefined,
-                                        modelId: providerModels[0]?.id ?? '',
-                                      },
-                                    }));
-                                  }
-                                }}
-                              >
-                                {usesManualModel
-                                  ? '使用接口目录'
-                                  : '手动模型 ID'}
-                              </button>
-                            )}
-                          </span>
-                          {usesManualModel ? (
-                            <input
-                              className="generation-tool-model generation-tool-model-manual"
-                              aria-label={`${tool.label}手动模型 ID`}
-                              placeholder="输入供应商接受的模型 ID"
-                              value={modelId}
-                              onChange={(event) => {
-                                manualGenerationModelsRef.current = {
-                                  ...manualGenerationModelsRef.current,
-                                  [tool.id]: true,
-                                };
-                                setManualGenerationModels((current) => ({
-                                  ...current,
-                                  [tool.id]: true,
-                                }));
-                                setAssetRoutes((current) => ({
-                                  ...current,
-                                  [tool.id]: {
-                                    providerId,
-                                    credentialRef: credentialId || undefined,
-                                    modelId: event.target.value,
-                                  },
-                                }));
-                              }}
-                            />
-                          ) : (
-                            <select
-                              className="generation-tool-model"
-                              aria-label={`${tool.label}供应商接口模型`}
-                              disabled={!isLocal && (!credentialId || loading)}
-                              value={modelInCatalog ? modelId : ''}
-                              onChange={(event) =>
-                                setAssetRoutes((current) => ({
-                                  ...current,
-                                  [tool.id]: {
-                                    providerId,
-                                    credentialRef: credentialId || undefined,
-                                    modelId: event.target.value,
-                                  },
-                                }))
-                              }
-                            >
-                              <option value="">
-                                {loading
-                                  ? '正在读取供应商模型…'
-                                  : providerModels.length === 0
-                                    ? '没有接口返回的兼容模型'
-                                    : '选择接口返回的模型'}
-                              </option>
-                              {providerModels.map((model) => (
-                                <option key={model.id} value={model.id}>
-                                  {model.label === model.id
-                                    ? model.id
-                                    : `${model.label} · ${model.id}`}
-                                </option>
-                              ))}
-                            </select>
-                          )}
-                          <small className="generation-tool-model-source">
-                            {isLocal
-                              ? `来源：内置本地测试目录 · ${providerModels.length} 个模型`
-                              : usesManualModel
-                                ? manualGenerationModels[tool.id]
-                                  ? '来源：手动模型 ID · 不作为接口返回模型显示'
-                                  : '当前项目值（供应商接口未返回）· 已进入手动模式'
-                                : catalogError
-                                  ? `供应商接口读取失败：${catalogError}`
-                                  : loading
-                                    ? '正在调用供应商模型目录接口'
-                                    : catalog
-                                      ? `来源：供应商接口 · 当前能力 ${providerModels.length} / 全部 ${catalog.models.length} · ${providerCatalogTime(catalog.fetchedAt)}`
-                                      : '尚未读取供应商模型目录'}
-                          </small>
-                        </div>
-                        <div className="generation-tool-actions">
-                          <button
-                            disabled={!credentialId || loading || isLocal}
-                            title="重新调用供应商模型列表接口"
-                            onClick={() =>
-                              void refreshCredentialModels(
-                                providerId,
-                                credentialId,
-                                true,
-                              )
-                            }
-                          >
-                            <RotateCcw /> {loading ? '读取中' : '刷新模型'}
-                          </button>
-                          <button
-                            disabled={!canApply || busy}
-                            onClick={() =>
-                              updateAssetRoute(tool.id, {
-                                providerId,
-                                credentialRef: credentialId || undefined,
-                                modelId: modelId.trim(),
-                              })
-                            }
-                          >
-                            应用
-                          </button>
-                        </div>
-                        <small
-                          className={`generation-tool-status ${canApply && adapterReady ? 'ready' : 'unavailable'}`}
-                          title={catalogError}
-                        >
-                          {!providerId
-                            ? '请选择供应商'
-                            : !isLocal && !credentialId
-                              ? '该供应商还没有凭证'
-                              : catalogError && !usesManualModel
-                                ? '模型目录读取失败，可切换手动模型 ID'
-                                : loading
-                                  ? '正在从供应商读取模型目录'
-                                  : !modelId
-                                    ? `已发现 ${providerModels.length} 个兼容模型`
-                                    : adapterReady
-                                      ? usesManualModel
-                                        ? '手动模型路由已就绪'
-                                        : `已就绪 · ${providerModels.length} 个接口模型`
-                                      : '路由可配置 · 执行适配器待接入'}
-                        </small>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
-            <section className="settings-section generation-policy-section">
-              <header className="settings-section-header">
-                <div>
-                  <strong>执行策略</strong>
-                  <small>仅控制远程生成调用；候选素材导入仍可审阅。</small>
-                </div>
-              </header>
-              <label className="settings-field-row">
-                <span>
-                  生成审批策略
-                  <small>可选每次确认、预算内自动或全部自动。</small>
-                </span>
-                <select
-                  aria-label="生成审批策略"
-                  value={settingString('generationApprovalMode', 'always')}
-                  onChange={(event) =>
-                    void updateSetting(
-                      'generationApprovalMode',
-                      event.target.value,
-                    )
-                  }
-                >
-                  <option value="always">每次询问</option>
-                  <option value="budget">预算内自动</option>
-                  <option value="auto">自动执行</option>
-                </select>
-              </label>
-              {settingString('generationApprovalMode', 'always') ===
-                'budget' && (
-                <label className="settings-field-row">
-                  <span>
-                    单任务自动批准上限
-                    <small>未知价格的调用仍会等待确认。</small>
-                  </span>
-                  <input
-                    aria-label="单任务自动批准上限"
-                    type="number"
-                    min="0"
-                    step="0.1"
-                    value={Number(
-                      settings?.values.generationAutoApproveMaxCny ?? 1,
-                    )}
-                    onChange={(event) =>
-                      void updateSetting(
-                        'generationAutoApproveMaxCny',
-                        Math.max(0, event.target.valueAsNumber || 0),
-                      )
-                    }
-                  />
-                </label>
-              )}
-            </section>
-          </div>
-        )}
-        <button
-          className="settings-reset"
-          onClick={() => {
-            if (window.confirm(`重置 ${settingsScope} 设置？`))
-              void guarded(async () => {
-                setSettings(
-                  unwrap(
-                    await window.aiGameStudio.settings.reset(settingsScope),
-                  ),
-                );
-              });
-          }}
-        >
-          <RotateCcw /> 重置当前作用域
-        </button>
-      </div>
-    );
-  };
-
   const renderCenter = () => {
-    if (activeDocument === 'studio://settings') return renderSettings();
+    const toolPanel = settingsPanels.find(
+      (panel) => panel.documentPath === activeDocument,
+    );
+    if (toolPanel) return toolPanel.render();
     if (activeDocument === 'studio://help') {
       return (
         <div className="help-editor">
@@ -5693,6 +4444,8 @@ export function Workbench({
       );
     }
     if (activeTab?.kind === 'diff') {
+      const resource=resourceDiffs[activeTab.path];
+      if(resource)return <ChangeSetResourceReview key={`${resource.id}:${resource.proposalHash}:${resource.path}`} review={resource}/>;
       const diff = diffs[activeTab.path];
       if (diff) {
         const file = workspace.files.find(
@@ -5713,15 +4466,18 @@ export function Workbench({
       return (
         <div className="diff-loading" data-error={Boolean(restoreError)}>
           {restoreError ? <CircleAlert /> : <RotateCcw />}
-          <strong>{restoreError ? '无法恢复 Diff' : '正在恢复 Diff'}</strong>
+          <strong>{restoreError ? '无法读取 Diff' : '正在读取 Diff'}</strong>
           <span>
             {restoreError ?? '正在重新读取项目版本与 ChangeSet 快照…'}
           </span>
           {restoreError && (
-            <button onClick={() => closeDocument(activeTab.path)}>
-              关闭此标签
+            <button onClick={() => setDiffReadAttempt(value => value + 1)}>
+              重新读取
             </button>
           )}
+          <button onClick={() => closeDocument(activeTab.path)}>
+            关闭此标签
+          </button>
         </div>
       );
     }
@@ -5742,41 +4498,90 @@ export function Workbench({
       );
     }
     if (activeTab?.kind === 'game') {
-      const runtimeProjection =
-        workspace.runtime.renderSnapshot ?? activeSceneProjection;
-      const observation = workspace.runtime.latestObservation;
-      const observationErrors =
-        observation?.diagnostics.filter((item) => item.severity === 'error') ??
-        [];
-      const observationWarnings =
-        observation?.diagnostics.filter(
-          (item) => item.severity === 'warning',
-        ) ?? [];
+      // Stable across the RuntimeView Tick subscription; diagnostic rows update only on their own state.
+      const openDiagnosticResource = (path: string) => { const file = workspace.files.find(f => f.path === path); if (file) void openFile(file); else onError(`项目中找不到资源：${path}`); };
+      const diagnosticPanel = (<PlayerDiagnosticPanel key={workspace.root} projectRoot={workspace.root} frameUploadCache={frameUploadCache} onOpenAnimationSource={openAnimationUploadResource} onOpenFrameImageResource={openFrameImageResource} controllerUploadCache={controllerUploadCache} onOpenControllerUploadSource={openControllerUploadResource} staticUploadCache={staticUploadCache} meshUploadCache={meshUploadCache} onOpenMeshUploadSource={async(target,isCurrent)=>{
+            if(!isCurrent())return;
+            if(target.kind==='resource'){await openStaticUploadResource(target,isCurrent);return;}
+            const file=workspace.files.find(f=>f.path===target.source.path);
+            if(!file)throw Error('PLAYER_MESH_UPLOAD_SOURCE_MISSING: 项目中找不到来源文件。');
+            await openFile(file,{target,isCurrent});
+          }} onOpenResource={openDiagnosticResource} onOpenStaticUploadSource={openStaticUploadResource} onOpenUploadSource={async (target, isCurrent) => {
+            if (!isCurrent()) return;
+            const file = workspace.files.find(f => f.path === target.source.path);
+            if (!file) throw Error('PLAYER_UPLOAD_SOURCE_MISSING: 项目中找不到来源文件。');
+            await openFile(file, { target, isCurrent });
+          }} />);
+      if (nativePreview.status && nativePreview.status.status !== 'idle' && !['running','paused','failed'].includes(runtimeLifecycle.status)) {
+        const preview = nativePreview.status;
+        const labels = {idle:'尚未运行',preparing:'正在准备游戏',running:'运行中',paused:'已暂停',stopping:'正在停止',stopped:'已停止',failed:'运行失败'};
+        return <div className="game-runtime-editor" data-native-preview={preview.status}>
+          <header><Play /><div><h2>Game Runtime</h2><p>游戏在独立原生窗口中运行。Scene 编辑状态保持不变。</p></div>
+            <span data-status={preview.status}>{labels[preview.status]}</span></header>
+          <div className="runtime-summary-grid"><article><div className="runtime-summary-content"><small>Tick</small><strong>{preview.tick}</strong></div></article>
+            <article><div className="runtime-summary-content"><small>会话</small><strong>{labels[preview.status]}</strong></div></article>
+            <article><div className="runtime-summary-content"><small>游戏画质</small><strong>{preview.renderQuality ? ({low:'低',medium:'中',high:'高'}[preview.renderQuality]) : '待确认'}</strong></div></article></div>
+          <NativePreviewProblems preview={preview} open={openDiagnostic}/>
+          <div className="runtime-document-details">{diagnosticPanel}</div>
+        </div>;
+      }
+      return <WorkbenchRuntimeView store={runtimeStore}>{(runtime) => {
+      const runtimeProjection = runtimeGameProjection(
+        runtime,
+        activeSceneProjection,
+      );
+      const runtimeInputIdentity = `${workspace.root}:${runtime.sessionId}:${runtime.generation}`;
+      const observation = runtime.latestObservation;
       return (
-        <div className="game-runtime-editor">
+        <div className="game-runtime-editor" data-preview-expanded={runtimePreviewExpanded}>
           <header>
             <Play />
             <div>
               <h2>Game Runtime</h2>
               <p>
                 Scene 设计状态保持不变；这里显示沙箱 TypeScript
-                运行产生的临时快照、断点和诊断。
+                运行产生的提交快照和可用诊断；功能调试入口位于底部工具。
               </p>
             </div>
-            <span data-status={workspace.runtime.status}>
-              {workspace.runtime.status}
+            <span data-status={runtime.status}>
+              {runtime.status}
             </span>
+            <button
+              className="runtime-preview-toggle"
+              aria-pressed={runtimePreviewExpanded}
+              aria-controls="runtime-document-details"
+              onClick={() => setRuntimePreviewExpanded((expanded) => !expanded)}
+            >
+              {runtimePreviewExpanded ? <Minimize2 /> : <Maximize2 />}
+              {runtimePreviewExpanded ? '恢复布局' : '展开预览'}
+            </button>
           </header>
           {runtimeProjection ? (
             <EngineViewport
               snapshot={runtimeProjection}
+              inputPresentationRevision={runtime.nativeInput?.applied ? `${runtime.nativeInput.id}:${runtime.nativeInput.applied}` : undefined}
+              projectRoot={workspace.root}
               mode="game"
+              nativeUi={runtime.backend === 'game-runtime' &&
+                (runtime.status === 'running' || runtime.status === 'paused')
+                ? { projectRoot: workspace.root,
+                    identity: `${workspace.root}:${runtime.sessionId}:${runtime.generation}`,
+                    onError }
+                : undefined}
               showGrid={false}
               assetSources={assetPreviews}
+              onRefreshResources={refreshViewportResources}
               onInput={(input) => {
+                const ownsInput = () => {
+                  const current = runtimeStore.getLifecycle();
+                  return current.sessionId === runtime.sessionId &&
+                    current.generation === runtime.generation &&
+                    (current.status === 'running' || current.status === 'paused');
+                };
                 if (
-                  workspace.runtime.status !== 'running' &&
-                  workspace.runtime.status !== 'paused'
+                  !ownsInput() ||
+                  runtime.status !== 'running' &&
+                  runtime.status !== 'paused'
                 )
                   return;
                 const raw =
@@ -5793,47 +4598,65 @@ export function Workbench({
                     action,
                     value: input.value,
                     source: input.source,
-                  })
+                  }, runtime.sessionId && runtime.generation !== undefined ? {
+                    projectRoot: workspace.root,
+                    sessionId: runtime.sessionId,
+                    generation: runtime.generation,
+                  } : undefined)
                   .then((result) => {
-                    if (result.ok) return;
+                    if (result.ok || !ownsInput()) return;
                     const message = `${result.error.code}: ${result.error.message}`;
+                    setRuntimeInputFailure({ identity: runtimeInputIdentity, message });
                     onError(message);
                     appendConsole(`[error] ${message}`);
                     setBottomPanel('problems');
+                    setBottomHeight((current) => Math.max(110, current));
                   })
                   .catch((reason: unknown) => {
+                    if (!ownsInput()) return;
                     const message = `运行时输入失败：${String(reason)}`;
+                    setRuntimeInputFailure({ identity: runtimeInputIdentity, message });
                     onError(message);
                     appendConsole(`[error] ${message}`);
                     setBottomPanel('problems');
+                    setBottomHeight((current) => Math.max(110, current));
                   });
               }}
             />
           ) : (
             <div className="engine-viewport-unavailable">
-              尚无 RenderSnapshot；请先运行项目。
+              尚无运行画面，请运行项目或查看下方诊断。
             </div>
           )}
+          <div id="runtime-document-details" className="runtime-document-details" hidden={runtimePreviewExpanded}>
           <div className="runtime-summary-grid">
             <article>
-              <small>Tick</small>
-              <strong>{workspace.runtime.tick}</strong>
+              <div className="runtime-summary-content">
+                <small>Tick</small>
+                <strong>{runtime.tick}</strong>
+              </div>
             </article>
             <article>
-              <small>权威状态哈希</small>
-              <code>{workspace.runtime.stateHash?.slice(0, 16) ?? '—'}</code>
+              <div className="runtime-summary-content">
+                <small>权威状态哈希</small>
+                <code>{runtime.stateHash?.slice(0, 16) ?? '—'}</code>
+              </div>
             </article>
             <article>
-              <small>脚本内存</small>
-              <strong>
-                {workspace.runtime.memoryUsedBytes
-                  ? `${(workspace.runtime.memoryUsedBytes / 1024).toFixed(1)} KiB`
-                  : '—'}
-              </strong>
+              <div className="runtime-summary-content">
+                <small>脚本内存</small>
+                <strong>
+                  {runtime.memoryUsedBytes
+                    ? `${(runtime.memoryUsedBytes / 1024).toFixed(1)} KiB`
+                    : '—'}
+                </strong>
+              </div>
             </article>
             <article>
-              <small>Events</small>
-              <strong>{workspace.runtime.events ?? 0}</strong>
+              <div className="runtime-summary-content">
+                <small>Events</small>
+                <strong>{runtime.events ?? 0}</strong>
+              </div>
             </article>
           </div>
           <section
@@ -5851,7 +4674,7 @@ export function Workbench({
                 onClick={() =>
                   void guarded(async () => {
                     await execute('runtime.capture_frame', {
-                      checkpointId: `manual-tick-${workspace.runtime.tick}`,
+                      checkpointId: `manual-tick-${runtime.tick}`,
                     });
                   })
                 }
@@ -5859,119 +4682,16 @@ export function Workbench({
                 捕获当前帧
               </button>
             </header>
-            {observation ? (
-              <div className="runtime-observation-body">
-                <div className="runtime-observation-preview">
-                  {assetPreviews[observation.frameArtifact.path] ? (
-                    /* oxlint-disable-next-line next/no-img-element */ <img
-                      src={assetPreviews[observation.frameArtifact.path]}
-                      alt={`${observation.checkpointId} 运行观察`}
-                    />
-                  ) : (
-                    <Image />
-                  )}
-                </div>
-                <div className="runtime-observation-metrics">
-                  <span>
-                    <small>检查点</small>
-                    <code>{observation.checkpointId}</code>
-                  </span>
-                  <span>
-                    <small>画面</small>
-                    <strong>
-                      {observation.drawables.length} Drawable ·{' '}
-                      {observation.ui.length} UI
-                    </strong>
-                  </span>
-                  <span>
-                    <small>声音</small>
-                    <strong>{observation.audio.events.length} Event</strong>
-                  </span>
-                  <span>
-                    <small>诊断</small>
-                    <strong
-                      data-severity={
-                        observationErrors.length
-                          ? 'error'
-                          : observationWarnings.length
-                            ? 'warning'
-                            : 'ok'
-                      }
-                    >
-                      {observationErrors.length} 错误 ·{' '}
-                      {observationWarnings.length} 警告
-                    </strong>
-                  </span>
-                  <span>
-                    <small>帧哈希</small>
-                    <code>{observation.frameArtifact.sha256.slice(0, 16)}</code>
-                  </span>
-                </div>
-                <div className="runtime-observation-diagnostics">
-                  {observation.diagnostics.slice(0, 5).map((diagnostic) => (
-                    <code
-                      key={`${diagnostic.code}:${diagnostic.objectId ?? diagnostic.assetId ?? diagnostic.tick}`}
-                      data-severity={diagnostic.severity}
-                      title={diagnostic.message}
-                    >
-                      {diagnostic.code} ·{' '}
-                      {diagnostic.objectId ??
-                        diagnostic.componentId ??
-                        diagnostic.assetId ??
-                        `Tick ${diagnostic.tick}`}
-                    </code>
-                  ))}
-                  {observation.diagnostics.length === 0 && (
-                    <p>该检查点未发现资源、布局或音频诊断。</p>
-                  )}
-                </div>
-              </div>
-            ) : (
-              <p className="runtime-observation-empty">
-                捕获后可在 Studio 与 Copilot 中按稳定 ID 查看同一份证据。
-              </p>
-            )}
+            <WorkbenchObservationDetails observation={observation}
+              preview={observation ? assetPreviews[observation.frameArtifact.path] : undefined} />
           </section>
-          {workspace.runtime.pausedAt && (
-            <section className="runtime-break-card">
-              <Bug />
-              <div>
-                <strong>已命中语义断点</strong>
-                <code>{JSON.stringify(workspace.runtime.pausedAt)}</code>
-              </div>
-            </section>
-          )}
-          <section className="runtime-watch-grid">
-            <div>
-              <strong>状态监视</strong>
-              {(workspace.runtime.watches ?? []).slice(-20).map((watch) => (
-                <code key={`${watch.tick}:${watch.path}`}>
-                  T{watch.tick} {watch.path} = {JSON.stringify(watch.value)}
-                </code>
-              ))}
-              {(workspace.runtime.watches ?? []).length === 0 && (
-                <p>从调试命令或 Copilot 添加稳定状态路径。</p>
-              )}
-            </div>
-            <div>
-              <strong>System trace</strong>
-              {(workspace.runtime.systemTrace ?? [])
-                .slice(-20)
-                .map((trace, index) => (
-                  <code
-                    key={`${String(trace.tick)}:${String(trace.systemId)}:${index}`}
-                  >
-                    T{String(trace.tick)} · {String(trace.phase)} ·{' '}
-                    {String(trace.systemId)} · {String(trace.status)}
-                  </code>
-                ))}
-              {(workspace.runtime.systemTrace ?? []).length === 0 && (
-                <p>项目没有运行 System，或尚未开始运行。</p>
-              )}
-            </div>
-          </section>
+          {diagnosticPanel}
+          <WorkbenchRuntimeDebug pausedAt={runtime.pausedAt}
+            watches={runtime.watches} systemTrace={runtime.systemTrace} />
+          </div>
         </div>
       );
+      }}</WorkbenchRuntimeView>;
     }
     if (!activeTab) {
       return (
@@ -5981,6 +4701,12 @@ export function Workbench({
           <span>从左侧项目文件中打开 Scene、脚本或资源。</span>
         </div>
       );
+    }
+    if (staticResourceDocument?.projectRoot === workspace.root && ('resolved' in staticResourceDocument ? staticResourceDocument.resolved.path : staticResourceDocument.target.resource.path) === activeTab.path) {
+      return <StaticResourceView key={staticResourceDocument.contentSha256 + ':' + activeTab.path} document={staticResourceDocument} />;
+    }
+    if (staticResourcePaths.has(activeTab.path)) {
+      return <section className="static-resource-view"><p>此资源的校验预览已释放。请返回诊断记录重新校验打开。</p></section>;
     }
     if (activeTab.kind === 'overview') {
       return (
@@ -6030,6 +4756,14 @@ export function Workbench({
       activeTab.kind === 'ui'
     ) {
       const threeDimensional = activeTab.kind === 'scene-3d';
+      const engineFrame = nativeSceneFrame;
+      const targets = selectedEntityIds.map(gizmoTarget);
+      const hasTransforms = targets.length > 0 && targets.every(Boolean);
+      const showZAxis = hasTransforms ? targets.every(target => target?.space === '3d') : threeDimensional;
+      const object = activeSceneDocument?.space === 'mixed' && selectedEntityIds.length === 1
+        ? sceneObjectsById.get(selectedEntityIds[0]) : undefined;
+      const transformChoices = object?.components.filter(component => sceneTransformSpace(component.type));
+      const viewportPreview = engineFrame ? sceneResourceContext : scenePreview;
       return (
         <div
           className={`scene-editor ${threeDimensional ? 'scene-editor-3d' : ''}`}
@@ -6058,7 +4792,7 @@ export function Workbench({
                   setSceneTransformPreview(null);
                   setSceneTool(tool);
                 }}
-                disabled={activeTab.kind === 'ui' && tool === 'rotate'}
+                disabled={sceneTransformCommitCount > 0 || activeTab.kind === 'ui' && tool === 'rotate'}
               >
                 {tool === 'select'
                   ? '选择'
@@ -6071,6 +4805,21 @@ export function Workbench({
             ))}
             <button onClick={addSceneObject}>+ 对象</button>
             <button onClick={instantiatePrefab}>Prefab</button>
+            {object && transformChoices && transformChoices.length > 1 && transformChoices.map(component => (
+              <button key={component.id} aria-pressed={targets[0]?.componentId === component.id}
+                className={targets[0]?.componentId === component.id ? 'active' : ''}
+                disabled={sceneTransformCommitCount > 0}
+                onClick={() => {
+                  setSceneTransformPreview(null);
+                  setGizmoChoice({ root: workspace.root, scene: activeTab.path, objectId: object.id, componentId: component.id });
+                }}>
+                {sceneTransformSpace(component.type)?.toUpperCase()} 变换
+              </button>
+            ))}
+            {threeDimensional && <>
+              <button aria-pressed={!engineFrame} className={!engineFrame ? 'active' : ''} onClick={() => setSceneRenderMode('edit')}>编辑视图</button>
+              <button aria-pressed={engineFrame} className={engineFrame ? 'active' : ''} disabled={sceneTransformCommitCount > 0 || (!sceneResourceContext.data || sceneResourceRenderSelection(sceneResourceContext.data)?.version !== 'native-scene-render/1')} onClick={() => { setSceneTransformPreview(null); setSceneTool('select'); setSceneRenderMode('engine'); }}>引擎画面</button>
+            </>}
             {selectedEntityIds.length > 1 && (
               <small>{selectedEntityIds.length} 个对象已多选</small>
             )}
@@ -6081,7 +4830,9 @@ export function Workbench({
             <small>
               {activeSceneDocument?.space?.toUpperCase()} · 文件即权威状态
             </small>
-            <button onClick={() => setActiveDocument('studio://help')}>
+            <button
+              onClick={() => documentSession.activateDocument('studio://help')}
+            >
               帮助
             </button>
           </div>
@@ -6089,33 +4840,58 @@ export function Workbench({
             className="scene-canvas"
             data-scene-tool={sceneTool}
             data-projection="render.snapshot"
+            data-socket-preview={socketPreview.status}
+            data-scene-resource-context={sceneResourceContext.status}
             data-transform-preview={
               sceneTransformPreview?.scenePath === activeTab.path
                 ? 'previewing'
                 : 'idle'
             }
           >
-            {activeSceneProjection && (
+            {(viewportPreview.status === 'loading' ||
+              viewportPreview.status === 'error') && (
+              <div
+                className="scene-socket-status"
+                role={viewportPreview.status === 'error' ? 'alert' : 'status'}
+              >
+                <span>
+                  {viewportPreview.status === 'loading'
+                    ? '正在加载场景预览…'
+                    : viewportPreview.error}
+                </span>
+                {viewportPreview.status === 'error' && (
+                  <button type="button" onClick={refreshViewportResources}>
+                    刷新场景预览
+                  </button>
+                )}
+              </div>
+            )}
+            {engineFrame && <SceneRenderPreview key={activeTab.path} projectRoot={workspace.root} path={activeTab.path} sourceHash={sceneResourceContext.status==='ready' ? sceneResourceContext.data?.source.rawSha256 : undefined} contextError={sceneResourceContext.status==='error' ? sceneResourceContext.error : undefined} scene={activeSceneDocument} tool={sceneTool} onTransformCommit={(edit,hash)=>queueSceneTransformCommit(activeTab.path,edit.objectId,edit.tool,edit.delta,hash)} selectedObjectIds={selectedEntityIds} selectableObjectIds={activeSceneDocument?.objects.map(object => object.id) ?? []} onPick={selectEntity} />}
+            {!engineFrame && activeSceneProjection && (
               <EngineViewport
                 key={activeTab.path}
                 snapshot={activeSceneProjection}
+                projectRoot={workspace.root}
                 mode="scene"
+                sceneTexturePreview
                 assetSources={assetPreviews}
+                onRefreshResources={refreshViewportResources}
                 selectedObjectIds={selectedEntityIds}
                 onPick={selectEntity}
                 onTransformPreview={
                   sceneTool !== 'select'
                     ? (objectId, delta) => {
+                        const target = gizmoTarget(objectId);
                         setSceneTransformPreview(
-                          delta
+                          delta && target
                             ? {
                                 scenePath: activeTab.path,
                                 objectId,
+                                componentId: target.componentId,
                                 tool: sceneTool,
                                 delta: sceneTransformDeltaFromPointer(
                                   sceneTool,
-                                  activeSceneDocument?.space ??
-                                    (threeDimensional ? '3d' : '2d'),
+                                  target.space,
                                   delta,
                                 ),
                               }
@@ -6127,11 +4903,12 @@ export function Workbench({
                 onTransformDelta={
                   sceneTool !== 'select'
                     ? (objectId, delta) => {
+                        const target = gizmoTarget(objectId);
+                        if (!target) return;
                         const tool = sceneTool;
                         const semanticDelta = sceneTransformDeltaFromPointer(
                           tool,
-                          activeSceneDocument?.space ??
-                            (threeDimensional ? '3d' : '2d'),
+                          target.space,
                           delta,
                         );
                         setSceneTransformPreview(null);
@@ -6145,6 +4922,7 @@ export function Workbench({
                               {
                                 scenePath: activeTab.path,
                                 objectId,
+                                componentId: target.componentId,
                                 tool,
                                 delta: semanticDelta,
                               },
@@ -6156,29 +4934,31 @@ export function Workbench({
                           objectId,
                           tool,
                           semanticDelta,
+                          undefined,
+                          target.componentId,
                         );
                       }
                     : undefined
                 }
               />
             )}
-            <div className="scene-controls-hint">
+            {!engineFrame && <div className="scene-controls-hint">
               左键选择 · 拖动变换 · 中/右键或 Space+左键平移 · 滚轮缩放 ·
               Q/W/E/R 切换工具
-            </div>
-            <div className="scene-axis">
-              {threeDimensional ? 'X · Y · Z' : 'X · Y'}
-            </div>
-            <div className="scene-empty-hint">
+            </div>}
+            {!engineFrame && <div className="scene-axis">
+              {showZAxis ? 'X · Y · Z' : 'X · Y'}
+            </div>}
+            {!engineFrame && <div className="scene-empty-hint">
               {activeWorld?.entities.length
                 ? `${activeWorld.name} · ${activeWorld.entities.length} objects`
                 : '空 Scene · 使用“+ 对象”开始搭建'}
-            </div>
-            {sceneTool !== 'select' && selectedEntityIds.length > 0 && (
+            </div>}
+            {!engineFrame && sceneTool !== 'select' && hasTransforms && (
               <div className="scene-gizmo" data-tool={sceneTool}>
                 <strong>{sceneTool.toUpperCase()} Gizmo</strong>
                 {(
-                  ['x', 'y', ...(threeDimensional ? ['z'] : [])] as Array<
+                  ['x', 'y', ...(showZAxis ? ['z'] : [])] as Array<
                     'x' | 'y' | 'z'
                   >
                 ).map((axis) => (
@@ -6197,8 +4977,148 @@ export function Workbench({
         </div>
       );
     }
+    if (activeTab.kind === 'model' && activeBuffer) {
+      return (
+        <ModelEditor
+          key={activeTab.path}
+          activePart={controlPart}
+          recipe={activeModel}
+          animationPaths={workspace.files.filter(file => file.path.endsWith('.animation.json')).map(file => file.path)}
+          path={activeTab.path}
+          source={activeBuffer.source}
+          imported={activeImport}
+          onImportedPreview={(model) => {
+            if (
+              documentSession.getSnapshot().buffers[activeTab.path]
+                ?.baseHash === model.descriptorHash
+            )
+              setImportedPreview({ path: activeTab.path, model });
+          }}
+          assets={workspace.assets}
+          dirty={activeBuffer.source !== activeBuffer.savedSource}
+          disabled={busy}
+          selectedPartId={activeModelSelection.at(-1) ?? null}
+          selectedPartIds={activeModelSelection}
+          controlSelection={activeControlSelection}
+          onControlSelect={selectControl}
+          pathSelection={activeTab ? sweepPathSelections[activeTab.path] : null}
+          onPathSelect={selectSweepPath}
+          onSelectParts={(ids) =>
+            setModelSelections((current) => ({
+              ...current,
+              [activeTab.path]: ids,
+            }))
+          }
+          onTransform={async (operations, expectedSource) => {
+            if (
+              documentSession.getSnapshot().buffers[activeTab.path]?.source !==
+              expectedSource
+            ) {
+              setModelError('模型已在拖动期间改变，未提交陈旧变换。');
+              return false;
+            }
+            return editModel('edit', operations);
+          }}
+          onSelectPart={(id) =>
+            setModelSelections((current) => ({
+              ...current,
+              [activeTab.path]: id ? [id] : [],
+            }))
+          }
+          editing={modelBusy}
+          editError={modelError}
+          canUndo={modelHistory[activeTab.path]?.canUndo ?? false}
+          canRedo={modelHistory[activeTab.path]?.canRedo ?? false}
+          onUndo={() => void editModel('undo')}
+          onRedo={() => void editModel('redo')}
+          onCancelEdit={() => modelClient.current?.dispose()}
+          onSave={() => void saveActive()}
+          onDelete={() => void fileAction('trash', activeTab.path)}
+          onDuplicate={() => void duplicateModel()}
+          onReimport={
+            activeImport
+              ? () => {
+                  if (
+                    !activeBuffer ||
+                    !activeImportSummary ||
+                    activeImportSummary.descriptorHash !==
+                      activeImport.descriptorHash ||
+                    activeBuffer.source !== activeBuffer.savedSource
+                  )
+                    return;
+                  const descriptor = JSON.parse(activeBuffer.source);
+                  setModelReimportTarget({
+                    importId: activeImport.importId,
+                    modelId: activeImportSummary.modelId,
+                    resourceId: activeImport.resourceId,
+                    expectedDescriptorHash: activeImport.descriptorHash,
+                    settings: descriptor.settings,
+                  });
+                  setModelImportOpen(true);
+                }
+              : undefined
+          }
+          onDiagnostics={(diagnostics) =>
+            setEditorDiagnostics((current) => ({
+              ...current,
+              [activeTab.path]: diagnostics,
+            }))
+          }
+          externalConflict={activeBuffer.externalConflict}
+          onReload={() => {
+            if (!window.confirm('放弃此模型的未保存修改并重新载入磁盘版本？'))
+              return;
+            const path = activeTab.path;
+            const expected = activeBuffer;
+            const generation = documentSession.generation(path);
+            void guarded(async () => {
+              const saved = unwrap(
+                await window.aiGameStudio.workspace.readText(path),
+              );
+              if (
+                documentSession.generation(path) !== generation ||
+                !sameEditorRevision(
+                  documentSession.getSnapshot().buffers[path],
+                  expected,
+                )
+              )
+                throw new Error(
+                  '重载期间文档已关闭或发生新修改；已保留当前内容，请重新确认重载。',
+                );
+              modelClient.current?.close(path);
+              setModelHistory((current) => ({
+                ...current,
+                [path]: { canUndo: false, canRedo: false },
+              }));
+              documentSession.updateBuffers((current) => {
+                if (
+                  documentSession.generation(path) !== generation ||
+                  !sameEditorRevision(current[path], expected)
+                )
+                  return current;
+                return {
+                  ...current,
+                  [path]: {
+                    source: saved.source,
+                    savedSource: saved.source,
+                    baseHash: saved.hash,
+                  },
+                };
+              });
+            });
+          }}
+          onChange={(source) =>
+            documentSession.updateBuffers((current) => ({
+              ...current,
+              [activeTab.path]: { ...current[activeTab.path], source },
+            }))
+          }
+        />
+      );
+    }
     if (activeTab.kind === 'resource') {
       const dependencies = resourceDependencies[activeTab.path];
+      const preview = assetPreviews[activeTab.path];
       return (
         <div className="resource-editor">
           <header>
@@ -6210,32 +5130,103 @@ export function Workbench({
             <button onClick={configureActiveResource}>导入设置</button>
             <button onClick={reimportActiveResource}>重新导入</button>
           </header>
-          <div className="resource-preview">
-            {assetPreviews[activeTab.path] ? (
-              /* oxlint-disable-next-line next/no-img-element */ <img
-                src={assetPreviews[activeTab.path]}
-                alt={activeTab.title}
-              />
-            ) : (
-              <Image />
-            )}
-          </div>
-          <section>
+          {preview?.startsWith('data:audio/') ? (
+            <section className="resource-preview resource-audition" aria-label={`试听 ${activeTab.title}`}>
+              <AudioPreviewControls key={activeTab.path} source={preview} />
+            </section>
+          ) : (
+            <div className="resource-preview">
+              {preview ? (
+                /* oxlint-disable-next-line next/no-img-element */ <img src={preview} alt={activeTab.title} />
+              ) : <Image />}
+            </div>
+          )}
+          <section className="resource-dependencies">
             <strong>依赖</strong>
             <p>
               被引用：
-              {dependencies?.referencedBy.length
-                ? dependencies.referencedBy.join('、')
-                : '无'}
+              {resourcePathsLabel(dependencies, 'referencedBy')}
             </p>
             <p>
               引用：
-              {dependencies?.references.length
-                ? dependencies.references.join('、')
-                : '无'}
+              {resourcePathsLabel(dependencies, 'references')}
             </p>
           </section>
         </div>
+      );
+    }
+    if (
+      activeTab.kind === 'material' &&
+      activeBuffer &&
+      activeTab.path.startsWith('assets/materials/') &&
+      activeTab.path.endsWith('.material.json')
+    ) {
+      return (
+        <MaterialEditor
+          key={activeTab.path}
+          path={activeTab.path}
+          source={activeBuffer.source}
+          assets={workspace.assets}
+          modelPaths={workspace.files
+            .filter((file) => file.path.endsWith('.model.json'))
+            .map((file) => file.path)}
+          canUndo={materialHistoryAvailable(activeBuffer).undo}
+          canRedo={materialHistoryAvailable(activeBuffer).redo}
+          historyTruncated={activeBuffer.materialHistory?.truncated ?? false}
+          onUndo={() => replayActiveMaterial('undo')}
+          onRedo={() => replayActiveMaterial('redo')}
+          onGenerate={(name, channel) => {
+            if (
+              assetJobDraft.prompt.trim() &&
+              !window.confirm(
+                '资源生成面板已有未提交的描述。用这份材质贴图草稿替换吗？',
+              )
+            )
+              return;
+            const route = assetRoutes.image;
+            setAssetJobDraft({
+              ...materialGenerationRequest(activeTab.path, name, channel),
+              providerId: route?.providerId ?? '',
+              credentialRef: route?.credentialRef ?? '',
+              modelId: route?.modelId ?? '',
+              parameters: {},
+              variants: 1,
+            });
+            setAssetJobManualModel(false);
+            setActivity('assets');
+            setAssetJobView('all');
+            void refreshAssetJobs();
+          }}
+          dirty={activeBuffer.source !== activeBuffer.savedSource}
+          disabled={busy}
+          conflict={!!activeBuffer.externalConflict}
+          onChange={(source) =>
+            documentSession.updateBuffers((current) => ({
+              ...current,
+              [activeTab.path]: editMaterialDraft(
+                current[activeTab.path],
+                source,
+              ),
+            }))
+          }
+          onSave={() => void saveActive()}
+          onDelete={() => void fileAction('trash', activeTab.path)}
+          onReload={() =>
+            void guarded(async () => {
+              const value = unwrap(
+                await window.aiGameStudio.workspace.readText(activeTab.path),
+              );
+              documentSession.updateBuffers((current) => ({
+                ...current,
+                [activeTab.path]: {
+                  source: value.source,
+                  savedSource: value.source,
+                  baseHash: value.hash,
+                },
+              }));
+            })
+          }
+        />
       );
     }
     if (activeTab.kind === 'material' && activeBuffer) {
@@ -6321,7 +5312,7 @@ export function Workbench({
               onSave={() => void saveActive()}
               onDelete={() => void fileAction('trash', activeTab.path)}
               onChange={(source) =>
-                setBuffers((current) => ({
+                documentSession.updateBuffers((current) => ({
                   ...current,
                   [activeTab.path]: { ...activeBuffer, source },
                 }))
@@ -6338,10 +5329,22 @@ export function Workbench({
       );
     }
     if (activeTab.kind === 'animation' && activeBuffer) {
-      const duration = Math.max(0.001, Number(activeAnimation?.duration ?? 1));
-      const tracks = Array.isArray(activeAnimation?.tracks)
-        ? (activeAnimation.tracks as Array<Record<string, unknown>>)
-        : [];
+      let timeline: ReturnType<typeof animationTimelineView> = null;
+      let timelineError = '';
+      try {
+        timeline = animationTimelineView(activeAnimation, animationClipId);
+      } catch (error) {
+        timelineError = error instanceof Error ? error.message : String(error);
+      }
+      const duration = Math.max(
+        0.001,
+        Number(timeline?.duration ?? activeAnimation?.duration ?? 1),
+      );
+      const tracks: Array<Record<string, unknown>> =
+        timeline?.tracks ??
+        (Array.isArray(activeAnimation?.tracks)
+          ? (activeAnimation.tracks as Array<Record<string, unknown>>)
+          : []);
       return (
         <div className="specialized-editor animation-editor">
           <aside>
@@ -6350,17 +5353,52 @@ export function Workbench({
               <div>
                 <strong>Animation Timeline</strong>
                 <small>
-                  {duration.toFixed(2)} s · {tracks.length} tracks
+                  {duration.toFixed(2)} s ·{' '}
+                  {timeline?.totalTracks ?? tracks.length} tracks
                 </small>
               </div>
             </header>
+            {timeline && (
+              <label className="animation-scrubber">
+                <span>片段</span>
+                <select
+                  aria-label="时间轴动画片段"
+                  value={timeline.clipId}
+                  disabled={timeline.clips.length === 0}
+                  onChange={(event) => {
+                    setAnimationClipId(event.target.value);
+                    setAnimationPlayhead(0);
+                  }}
+                >
+                  {timeline.clips.length === 0 && (
+                    <option value="">没有片段</option>
+                  )}
+                  {timeline.clips.map((id) => (
+                    <option key={id} value={id}>
+                      {id}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {timelineError && <p role="alert">{timelineError}</p>}
+            {timeline?.truncated && (
+              <p>
+                当前显示前 256 条轨道及每轨前 1000
+                个关键帧；完整内容可查看源文件。
+              </p>
+            )}
             <label className="animation-scrubber">
               <span>时间 {animationPlayhead.toFixed(2)} s</span>
               <input
                 type="range"
                 min="0"
                 max={duration}
-                step={Math.max(0.001, duration / 240)}
+                step={
+                  timeline
+                    ? 1 / Number(activeAnimation?.ticksPerSecond)
+                    : Math.max(0.001, duration / 240)
+                }
                 value={Math.min(animationPlayhead, duration)}
                 onChange={(event) =>
                   setAnimationPlayhead(event.target.valueAsNumber)
@@ -6375,24 +5413,44 @@ export function Workbench({
                 return (
                   <div
                     className="animation-track"
-                    key={`${stringValue(track.target, 'track')}:${trackIndex}`}
+                    key={stringValue(
+                      track.id,
+                      `${stringValue(track.target, 'track')}:${trackIndex}`,
+                    )}
                   >
                     <strong>
                       {stringValue(track.target, 'object')} ·{' '}
                       {stringValue(track.property, 'value')}
                     </strong>
                     <div>
+                      <span
+                        className="animation-playhead"
+                        aria-hidden="true"
+                        style={{
+                          left: `${Math.min(100, Math.max(0, (animationPlayhead / duration) * 100))}%`,
+                        }}
+                      />
                       {keyframes.map((keyframe, keyIndex) => {
                         const time = Number(keyframe.time ?? 0);
                         return (
                           <button
                             aria-label={`关键帧 T=${time} 秒`}
-                            key={`${time}:${keyIndex}`}
+                            key={stringValue(
+                              keyframe.id,
+                              `${time}:${keyIndex}`,
+                            )}
                             title={`T=${time}s · ${JSON.stringify(keyframe.value)}`}
                             style={{
                               left: `${Math.max(0, Math.min(100, (time / duration) * 100))}%`,
                             }}
-                            onClick={() => setAnimationPlayhead(time)}
+                            onClick={() => {
+                              setAnimationKeyEditing(true);
+                              setAnimationPlayhead(time);
+                              setAnimationKeySelection({
+                                trackId: String(track.id),
+                                keyId: String(keyframe.id),
+                              });
+                            }}
                           />
                         );
                       })}
@@ -6401,11 +5459,214 @@ export function Workbench({
                 );
               })}
               {tracks.length === 0 && (
-                <p>在 JSON 中添加 tracks/keyframes 后显示时间轴。</p>
+                <p>
+                  {timeline
+                    ? '当前片段没有轨道。'
+                    : '在 JSON 中添加 tracks/keyframes 后显示时间轴。'}
+                </p>
               )}
             </div>
           </aside>
           <section>
+            <details
+              className="animation-key-details"
+              open={animationKeyEditing}
+              onToggle={(event) =>
+                setAnimationKeyEditing(event.currentTarget.open)
+              }
+            >
+              <summary>关键帧编辑</summary>
+              {timeline && (
+                <AnimationKeyEditor
+                  key={activeTab.path}
+                  path={activeTab.path}
+                  sourceText={activeBuffer.savedSource}
+                  sourceHash={activeBuffer.baseHash}
+                  clipId={timeline.clipId}
+                  tick={
+                    animationPlayhead * Number(activeAnimation?.ticksPerSecond)
+                  }
+                  selection={animationKeySelection}
+                  onSelect={setAnimationKeySelection}
+                  disabled={
+                    busy || activeBuffer.source !== activeBuffer.savedSource
+                  }
+                  onChanged={async () => {
+                    const path = activeTab.path;
+                    const value = unwrap(
+                      await window.aiGameStudio.workspace.readText(path),
+                    );
+                    documentSession.updateBuffers((current) =>
+                      current[path]?.source !== current[path]?.savedSource
+                        ? current
+                        : {
+                            ...current,
+                            [path]: {
+                              source: value.source,
+                              savedSource: value.source,
+                              baseHash: value.hash,
+                            },
+                          },
+                    );
+                  }}
+                />
+              )}
+            </details>
+            <details className="animation-key-details">
+              <summary>动画压缩与误差</summary>
+              <AnimationCompressionEditor
+                path={activeTab.path}
+                sourceHash={activeBuffer.baseHash}
+                disabled={
+                  busy ||
+                  activeBuffer.source !== activeBuffer.savedSource ||
+                  !!activeBuffer.externalConflict
+                }
+                onChanged={async () => {
+                  const path = activeTab.path;
+                  const value = unwrap(
+                    await window.aiGameStudio.workspace.readText(path),
+                  );
+                  documentSession.updateBuffers((current) =>
+                    current[path]?.source !== current[path]?.savedSource
+                      ? current
+                      : {
+                          ...current,
+                          [path]: {
+                            source: value.source,
+                            savedSource: value.source,
+                            baseHash: value.hash,
+                          },
+                        },
+                  );
+                }}
+              />
+            </details>
+            <details className="animation-key-details">
+              <summary>变形目标与动画</summary>
+              <AnimationMorphEditor
+                path={activeTab.path}
+                sourceText={activeBuffer.savedSource}
+                sourceHash={activeBuffer.baseHash}
+                files={workspace.files.map((f) => f.path)}
+                disabled={
+                  busy ||
+                  activeBuffer.source !== activeBuffer.savedSource ||
+                  !!activeBuffer.externalConflict
+                }
+              />
+            </details>
+            <details className="animation-retarget-details">
+              <summary>动作重定向</summary>
+              <AnimationRetargetEditor
+                path={activeTab.path}
+                sourceText={activeBuffer.savedSource}
+                sourceHash={activeBuffer.baseHash}
+                files={workspace.files.map((f) => f.path)}
+                disabled={
+                  busy ||
+                  activeBuffer.source !== activeBuffer.savedSource ||
+                  !!activeBuffer.externalConflict
+                }
+              />
+            </details>
+            <details className="animation-retarget-details">
+              <summary>表情重定向</summary>
+              <AnimationMorphRetargetEditor
+                path={activeTab.path}
+                sourceHash={activeBuffer.baseHash}
+                files={workspace.files.map((f) => f.path)}
+                disabled={
+                  busy ||
+                  activeBuffer.source !== activeBuffer.savedSource ||
+                  !!activeBuffer.externalConflict
+                }
+              />
+            </details>
+            <details className="animation-constraint-details">
+              <summary>IK 与约束</summary>
+              <AnimationConstraintEditor
+                path={activeTab.path}
+                sourceText={activeBuffer.savedSource}
+                sourceHash={activeBuffer.baseHash}
+                files={workspace.files.map((f) => f.path)}
+                disabled={
+                  busy ||
+                  activeBuffer.source !== activeBuffer.savedSource ||
+                  !!activeBuffer.externalConflict
+                }
+              />
+            </details>
+            <details className="animation-weight-details">
+              <summary>蒙皮权重绘制</summary>
+              <AnimationWeightEditor
+                path={activeTab.path}
+                sourceText={activeBuffer.savedSource}
+                sourceHash={activeBuffer.baseHash}
+                disabled={
+                  busy || activeBuffer.source !== activeBuffer.savedSource
+                }
+                onChanged={async () => {
+                  const path = activeTab.path;
+                  const value = unwrap(
+                    await window.aiGameStudio.workspace.readText(path),
+                  );
+                  documentSession.updateBuffers((current) =>
+                    current[path]?.source !== current[path]?.savedSource
+                      ? current
+                      : {
+                          ...current,
+                          [path]: {
+                            source: value.source,
+                            savedSource: value.source,
+                            baseHash: value.hash,
+                          },
+                        },
+                  );
+                }}
+              />
+            </details>
+            <details className="animation-skeleton-details">
+              <summary>骨架与绑定编辑</summary>
+              <AnimationSkeletonEditor
+                path={activeTab.path}
+                sourceText={activeBuffer.savedSource}
+                sourceHash={activeBuffer.baseHash}
+                disabled={
+                  busy || activeBuffer.source !== activeBuffer.savedSource
+                }
+                onChanged={async () => {
+                  const path = activeTab.path;
+                  const value = unwrap(
+                    await window.aiGameStudio.workspace.readText(path),
+                  );
+                  documentSession.updateBuffers((current) =>
+                    current[path]?.source !== current[path]?.savedSource
+                      ? current
+                      : {
+                          ...current,
+                          [path]: {
+                            source: value.source,
+                            savedSource: value.source,
+                            baseHash: value.hash,
+                          },
+                        },
+                  );
+                }}
+              />
+            </details>
+            {timeline && (
+              <AnimationTimelinePose
+                path={activeTab.path}
+                sourceHash={activeBuffer.baseHash}
+                clipId={timeline.clipId}
+                time={Math.min(animationPlayhead, duration)}
+                frequency={Number(activeAnimation?.ticksPerSecond)}
+                duration={duration}
+                dirty={activeBuffer.source !== activeBuffer.savedSource}
+                onSeek={setAnimationPlayhead}
+              />
+            )}
             <SourceEditor
               path={activeTab.path}
               source={activeBuffer.source}
@@ -6414,7 +5675,7 @@ export function Workbench({
               onSave={() => void saveActive()}
               onDelete={() => void fileAction('trash', activeTab.path)}
               onChange={(source) =>
-                setBuffers((current) => ({
+                documentSession.updateBuffers((current) => ({
                   ...current,
                   [activeTab.path]: { ...activeBuffer, source },
                 }))
@@ -6465,7 +5726,7 @@ export function Workbench({
               onSave={() => void saveActive()}
               onDelete={() => void fileAction('trash', activeTab.path)}
               onChange={(source) =>
-                setBuffers((current) => ({
+                documentSession.updateBuffers((current) => ({
                   ...current,
                   [activeTab.path]: { ...activeBuffer, source },
                 }))
@@ -6489,12 +5750,80 @@ export function Workbench({
     if (activeBuffer) {
       return (
         <div className="editor-with-conflict">
+          {/^animations\/layers\/[a-z0-9][a-z0-9_-]*\.layers\.json$/.test(
+            activeTab.path,
+          ) && (
+            <AnimationLayerEditor
+              key={activeTab.path}
+              path={activeTab.path}
+              sourceText={activeBuffer.savedSource}
+              sourceHash={activeBuffer.baseHash}
+              files={workspace.files.map((f) => f.path)}
+              disabled={
+                busy ||
+                activeBuffer.source !== activeBuffer.savedSource ||
+                !!activeBuffer.externalConflict
+              }
+              onChanged={async () => {
+                const path = activeTab.path;
+                const value = unwrap(
+                  await window.aiGameStudio.workspace.readText(path),
+                );
+                documentSession.updateBuffers((current) =>
+                  current[path]?.source !== current[path]?.savedSource
+                    ? current
+                    : {
+                        ...current,
+                        [path]: {
+                          source: value.source,
+                          savedSource: value.source,
+                          baseHash: value.hash,
+                        },
+                      },
+                );
+              }}
+            />
+          )}
+          {/^animations\/machines\/[a-z0-9][a-z0-9_-]*\.machine\.json$/.test(
+            activeTab.path,
+          ) && (
+            <AnimationMachineEditor
+              key={activeTab.path}
+              path={activeTab.path}
+              sourceText={activeBuffer.savedSource}
+              sourceHash={activeBuffer.baseHash}
+              files={workspace.files.map((f) => f.path)}
+              disabled={
+                busy ||
+                activeBuffer.source !== activeBuffer.savedSource ||
+                !!activeBuffer.externalConflict
+              }
+              onChanged={async () => {
+                const path = activeTab.path;
+                const value = unwrap(
+                  await window.aiGameStudio.workspace.readText(path),
+                );
+                documentSession.updateBuffers((current) =>
+                  current[path]?.source !== current[path]?.savedSource
+                    ? current
+                    : {
+                        ...current,
+                        [path]: {
+                          source: value.source,
+                          savedSource: value.source,
+                          baseHash: value.hash,
+                        },
+                      },
+                );
+              }}
+            />
+          )}
           {activeBuffer.externalConflict && (
             <div className="external-conflict-banner">
               <CircleAlert /> 文件已被外部修改。
               <button
                 onClick={() =>
-                  setBuffers((current) => ({
+                  documentSession.updateBuffers((current) => ({
                     ...current,
                     [activeTab.path]: {
                       source: activeBuffer.externalSource ?? '',
@@ -6510,25 +5839,16 @@ export function Workbench({
               <button
                 onClick={() =>
                   void guarded(async () => {
-                    const result = await execute('project.file.write', {
-                      path: activeTab.path,
-                      content: activeBuffer.source,
-                      baseHash: activeBuffer.externalHash,
+                    const path = activeTab.path;
+                    const buffer = activeBuffer;
+                    await documentSession.save(path, buffer, async () => {
+                      await execute('project.file.write', {
+                        path,
+                        content: buffer.source,
+                        baseHash: buffer.externalHash,
+                      });
+                      return unwrap(await window.aiGameStudio.workspace.readText(path, workspace.root));
                     });
-                    const saved = unwrap(
-                      await window.aiGameStudio.workspace.readText(
-                        activeTab.path,
-                      ),
-                    );
-                    setBuffers((current) => ({
-                      ...current,
-                      [activeTab.path]: {
-                        source: saved.source,
-                        savedSource: saved.source,
-                        baseHash: saved.hash,
-                      },
-                    }));
-                    setWorkspace(result.snapshot);
                   })
                 }
               >
@@ -6536,15 +5856,40 @@ export function Workbench({
               </button>
             </div>
           )}
+          {isNativeUiDocument && <NativeUiDocumentPreview
+            key={`${workspace.root}:${activeTab.path}:${activeBuffer.baseHash}:${runtimeLifecycle.sessionId}:${runtimeLifecycle.generation}`}
+            projectRoot={workspace.root} source={activeTab.path}
+            onError={onError}
+            available={runtimeLifecycle.backend === 'game-runtime' && ['running', 'paused'].includes(runtimeLifecycle.status)}
+            dirty={activeBuffer.source !== activeBuffer.savedSource || !!activeBuffer.externalConflict}
+          />}
+          {isNativeUiDocument2 && <NativeUiDocumentEditor
+            key={`${workspace.root}:${activeTab.path}`}
+            projectRoot={workspace.root} path={activeTab.path} source={activeBuffer.source} baseHash={activeBuffer.baseHash}
+            disabled={busy||!!activeBuffer.externalConflict} onError={onError}
+            componentFiles={workspace.files.filter(file=>file.path.endsWith('.ui-component.json')).map(file=>file.path)}
+            onCreateComponent={async(path,content)=>{await execute('project.file.create',{path,content});}}
+            onOpenSource={path=>{const file=workspace.files.find(file=>file.path===path);if(file)void openFile(file);else onError(`项目中找不到资源：${path}`);}}
+            onHistory={command=>setUiEditHistory({path:activeTab.path,command,nonce:Date.now()})}
+            onChange={source=>documentSession.updateBuffers(current=>({...current,[activeTab.path]:{...activeBuffer,source}}))}
+          />}
           <SourceEditor
             path={activeTab.path}
             source={activeBuffer.source}
+            externalEditsUndoable={isNativeUiDocument2}
+            onBreakpoint={activeTab.path.endsWith('.ts')?(line)=>{
+              if(activeBuffer.source!==activeBuffer.savedSource){appendConsole('[debug] 请保存源码后再设置断点。');return;}
+              setBottomPanel('debug');setSourceBreakpointRequest({path:activeTab.path,line,nonce:Date.now()});
+            }:undefined}
+            breakpointLines={sourceDebugView?.configuration.breakpoints.filter(b=>b.source===activeTab.path).flatMap(b=>sourceDebugView.modules.find(m=>m.source===b.source)?.sites.filter(s=>s.id===b.site).map(s=>s.line)??[])}
+            pausedLine={sourceDebugView?.snapshot.state==='paused'&&sourceDebugView.snapshot.source===activeTab.path?sourceDebugView.snapshot.site?.line:undefined}
+            editHistory={isNativeUiDocument2&&uiEditHistory?.path===activeTab.path?uiEditHistory:undefined}
             dirty={activeBuffer.source !== activeBuffer.savedSource}
             disabled={busy}
             onSave={() => void saveActive()}
             onDelete={() => void fileAction('trash', activeTab.path)}
             onChange={(source) =>
-              setBuffers((current) => ({
+              documentSession.updateBuffers((current) => ({
                 ...current,
                 [activeTab.path]: { ...activeBuffer, source },
               }))
@@ -6574,159 +5919,132 @@ export function Workbench({
 
   const loginCodex = () =>
     void guarded(async () => {
-      unwrap(await window.aiGameStudio.codex.login());
+      unwrap(await copilotSession.login());
     });
+  const prepareCopilotContext = async () => {
+    const scope = stringValue(agentPreferences.contextScope, 'project');
+    const modelPath = activeTab?.kind === 'model' ? activeTab.path : null;
+    const modelBuffer = modelPath
+      ? documentSession.getSnapshot().buffers[modelPath]
+      : null;
+    const generation = modelPath ? documentSession.generation(modelPath) : 0;
+    const modelContext =
+      modelPath && modelBuffer
+        ? await modelDocumentContext({
+            path: modelPath,
+            source: modelBuffer.source,
+            savedSource: modelBuffer.savedSource,
+            baseHash: modelBuffer.baseHash,
+            externalConflict: modelBuffer.externalConflict,
+            selectedPartIds: modelSelections[modelPath] ?? [],
+            importedModel: activeImportSummary
+              ? {
+                  descriptorHash: activeImportSummary.descriptorHash,
+                  modelId: activeImportSummary.modelId,
+                  partIds: activeImportSummary.nodes.map((node) => node.id),
+                }
+              : undefined,
+          })
+        : null;
+    let modelReferenceContext: unknown = {
+      complete: false,
+      diagnostics: [{ code: 'MODEL_CONTEXT_UNAVAILABLE' }],
+    };
+    if (modelPath && modelBuffer) {
+      const result = await window.aiGameStudio.workspace.execute(
+        'model.context.references',
+        { path: modelPath, expectedSourceHash: modelBuffer.baseHash },
+      );
+      modelReferenceContext = result.ok
+        ? result.value.data
+        : { complete: false, diagnostics: [result.error] };
+    }
+    if (
+      modelPath &&
+      (!modelBuffer ||
+        documentSession.getSnapshot().buffers[modelPath]?.source !==
+          modelBuffer.source ||
+        documentSession.generation(modelPath) !== generation)
+    )
+      throw new Error('模型文档已变化，请重新发送以更新上下文。');
+    const automaticContext = modelPath
+      ? [
+          `current-file: ${modelPath}`,
+          `model-context-data: ${JSON.stringify({ ...modelContext, referencingScenes: modelReferenceContext })}`,
+        ]
+      : scope === 'file'
+        ? [`current-file: ${activeTab?.path ?? '(none)'}`]
+        : scope === 'scene'
+          ? [
+              `current-scene: ${activeSceneDocument ? activeTab?.path : workspace.entryScene}`,
+              `selected-object: ${selectedEntityId ?? '(none)'}`,
+            ]
+          : [
+              `project-root: ${project.root}`,
+              `entry-scene: ${workspace.entryScene}`,
+              `current-file: ${activeTab?.path ?? '(none)'}`,
+            ];
+    const contextItems = [
+      ...automaticContext,
+      `engine-mcp: ${aiToolPreferences.mcpEnabled === false ? 'disabled' : 'enabled'}`,
+      `project-skills: ${aiToolPreferences.projectSkillsEnabled === false ? 'disabled' : 'enabled'}`,
+    ];
+    const context = `\n\nAttached Studio context (${scope}):\n${contextItems
+      .map((item) => `- ${item}`)
+      .join('\n')}`;
+    return context;
+  };
   const sendToCodex = () =>
     void guarded(async () => {
-      const scope = stringValue(agentPreferences.contextScope, 'project');
-      const automaticContext =
-        scope === 'file'
-          ? [`current-file: ${activeTab?.path ?? '(none)'}`]
-          : scope === 'scene'
-            ? [
-                `current-scene: ${activeSceneDocument ? activeTab?.path : workspace.entryScene}`,
-                `selected-object: ${selectedEntityId ?? '(none)'}`,
-              ]
-            : [
-                `project-root: ${project.root}`,
-                `entry-scene: ${workspace.entryScene}`,
-                `current-file: ${activeTab?.path ?? '(none)'}`,
-              ];
-      const contextItems = [
-        ...automaticContext,
-        ...attachments,
-        `engine-mcp: ${aiToolPreferences.mcpEnabled === false ? 'disabled' : 'enabled'}`,
-        `project-skills: ${aiToolPreferences.projectSkillsEnabled === false ? 'disabled' : 'enabled'}`,
-      ];
-      const context = `\n\nAttached Studio context (${scope}):\n${contextItems
-        .map((item) => `- ${item}`)
-        .join('\n')}`;
-      if (copilotMode === 'goal' && !codex?.goal) {
-        const defaultBudget = Number(agentPreferences.goalTokenBudget ?? 0);
-        const budget = goalBudget
-          ? Number(goalBudget)
-          : Number.isSafeInteger(defaultBudget) && defaultBudget > 0
-            ? defaultBudget
-            : null;
-        unwrap(
-          await window.aiGameStudio.codex.setGoal(copilotPrompt.trim(), budget),
-        );
-      }
-      unwrap(
-        await window.aiGameStudio.codex.startTurn(
-          copilotMode,
-          `${copilotPrompt}${context}`,
-        ),
+      await copilotSession.send(
+        prepareCopilotContext,
+        agentPreferences.goalTokenBudget,
       );
-      setCopilotPrompt('');
     });
 
   const renderComponentField = (
-    component: Record<string, unknown>,
+    component: SceneComponentDocument,
     field: ComponentField,
-  ) => {
-    const componentId = String(component.id);
-    const value = componentValue(component, field.name);
-    if (field.type === 'boolean') {
-      return (
-        <label className="component-field" key={field.name}>
-          <span>{field.name}</span>
-          <input
-            type="checkbox"
-            checked={Boolean(value)}
-            onChange={(event) =>
-              updateComponent(componentId, field.name, event.target.checked)
-            }
-          />
-        </label>
-      );
-    }
-    if (field.type === 'vec2' || field.type === 'vec3') {
-      const vector =
-        value && typeof value === 'object'
-          ? (value as Record<string, unknown>)
-          : {};
-      const axes = field.type === 'vec3' ? ['x', 'y', 'z'] : ['x', 'y'];
-      return (
-        <label className="component-field vector-field" key={field.name}>
-          <span>{field.name}</span>
-          <span>
-            {axes.map((axis) => (
-              <input
-                key={axis}
-                aria-label={`${field.name}.${axis}`}
-                type="number"
-                value={Number(vector[axis] ?? 0)}
-                onChange={(event) =>
-                  updateComponent(componentId, field.name, {
-                    ...vector,
-                    [axis]: event.target.valueAsNumber,
-                  })
-                }
-              />
-            ))}
-          </span>
-        </label>
-      );
-    }
-    if (field.type === 'number') {
-      return (
-        <label className="component-field" key={field.name}>
-          <span>
-            {field.name}
-            {field.unit === 'degrees' ? ' (°)' : ''}
-          </span>
-          <input
-            type="number"
-            value={Number(value ?? 0)}
-            onChange={(event) =>
-              updateComponent(
-                componentId,
-                field.name,
-                event.target.valueAsNumber,
-              )
-            }
-          />
-        </label>
-      );
-    }
-    if (field.type === 'color') {
-      return (
-        <label className="component-field color-field" key={field.name}>
-          <span>{field.name}</span>
-          <span>
-            <input
-              type="color"
-              value={typeof value === 'string' ? value : '#ffffff'}
-              onChange={(event) =>
-                updateComponent(componentId, field.name, event.target.value)
-              }
-            />
-            <input
-              value={inputText(value)}
-              onChange={(event) =>
-                updateComponent(componentId, field.name, event.target.value)
-              }
-            />
-          </span>
-        </label>
-      );
-    }
-    return (
-      <label className="component-field" key={field.name}>
-        <span>{field.name}</span>
-        <input
-          value={inputText(value)}
-          placeholder={field.type === 'resource' ? '项目资源路径' : ''}
-          onChange={(event) =>
-            updateComponent(componentId, field.name, event.target.value)
-          }
-        />
-      </label>
-    );
-  };
+  ) => (
+    <ComponentFieldEditor
+      key={`${activeTab?.path}:${selectedEntity?.id}:${String(component.id)}:${field.name}`}
+      field={field}
+      scenePath={activeTab?.path}
+      documentSession={documentSession}
+      value={componentValue(component, field.name)}
+      choices={component.type === 'render:reflection-probes' && field.name === 'resource'
+        ? sceneResourceContext.data?.resources.filter(r=>r.kind==='reflection-probes').map(r=>({value:r.id,label:r.id})) ?? []
+        : ['render:reflection-probes','render:camera-exposure','render:exposure-zone'].includes(String(component.type)) && field.constraints?.enum
+          ? field.constraints.enum.map(value=>({value,label:value})) : undefined}
+      choiceError={component.type === 'render:reflection-probes' && field.name === 'resource'
+        ? sceneResourceContext.status !== 'ready' ? sceneResourceContext.error ?? '项目资源目录尚未就绪。'
+          : !sceneResourceContext.data?.resources.some(r=>r.kind==='reflection-probes') ? '项目尚无局部反射资源，请先捕获并加入目录。' : undefined
+        : undefined}
+      disabled={busy || sceneTransformCommitCount > 0}
+      onCommit={(value) => updateComponent(String(component.id), field.name, value)}
+    />
+  );
 
   const renderRight = () => {
+    if (rightPanel === 'inspector' && activeImport)
+      return (
+        <ImportedModelInspector
+          key={activeImport.importId}
+          importId={activeImport.importId}
+          disabled={
+            busy ||
+            modelBusy ||
+            !!activeBuffer?.externalConflict ||
+            activeImportSummary?.descriptorHash !== activeImport.descriptorHash
+          }
+          model={activeImportSummary}
+          selected={activeModelSelection.at(-1) ?? null}
+          selectedIds={activeModelSelection}
+          assets={workspace.assets}
+        />
+      );
+    if (rightPanel === 'inspector' && modelActions)
+      return <ModelInspector {...modelActions} />;
     if (rightPanel === 'inspector') {
       return (
         <div className="right-content inspector-content">
@@ -6743,6 +6061,7 @@ export function Workbench({
                 <Box />
                 <div>
                   <input
+                    key={`${activeTab?.path}:${selectedEntity.id}:${selectedEntity.name}`}
                     aria-label="对象名称"
                     defaultValue={selectedEntity.name}
                     onBlur={(event) => {
@@ -6900,6 +6219,7 @@ export function Workbench({
                 return (
                   <section
                     className="generic-component"
+                    data-inspector-component={String(component.id)}
                     key={String(component.id ?? component.type)}
                     data-inspector-editor={
                       descriptor?.inspectorEditor ?? 'generated:fields'
@@ -6931,6 +6251,124 @@ export function Workbench({
                       >
                         {descriptor.fields.map((field) =>
                           renderComponentField(component, field),
+                        )}
+                        {component.type === 'render:directional-light' &&
+                          activeTab?.kind.startsWith('scene') && (
+                            <DirectionalShadowEditor
+                              key={`${activeTab.path}:${selectedEntity.id}:${String(component.id)}`}
+                              scene={activeTab.path}
+                              objectId={selectedEntity.id}
+                              componentId={String(component.id)}
+                              value={componentValue(component, 'shadow')}
+                              disabled={busy || sceneTransformCommitCount > 0}
+                              onChanged={async () => {
+                                setWorkspace(
+                                  unwrap(
+                                    await window.aiGameStudio.workspace.snapshot(),
+                                  ),
+                                );
+                                await loadSceneDocument(activeTab.path);
+                              }}
+                            />
+                          )}
+                        {component.type === 'render:directional-light' &&
+                          activeTab?.kind.startsWith('scene') && (
+                            <AmbientLightEditor
+                              key={`ambient:${activeTab.path}:${selectedEntity.id}:${String(component.id)}`}
+                              scene={activeTab.path}
+                              objectId={selectedEntity.id}
+                              componentId={String(component.id)}
+                              value={componentValue(
+                                component,
+                                'ambientIntensity',
+                              )}
+                              disabled={busy || sceneTransformCommitCount > 0}
+                              onChanged={async () => {
+                                setWorkspace(
+                                  unwrap(
+                                    await window.aiGameStudio.workspace.snapshot(),
+                                  ),
+                                );
+                                await loadSceneDocument(activeTab.path);
+                              }}
+                            />
+                          )}
+                        {component.type === 'render:mesh3d' &&
+                          activeTab?.kind.startsWith('scene') && (
+                            <SceneAnimationEditor
+                              key={`animation:${activeTab.path}:${selectedEntity.id}:${String(component.id)}`}
+                              scene={activeTab.path}
+                              objectId={selectedEntity.id}
+                              componentId={String(component.id)}
+                              meshId={stringValue(
+                                componentValue(component, 'mesh'),
+                                '',
+                              )}
+                              value={componentValue(component, 'animation')}
+                              morph={componentValue(component, 'morph')}
+                              animationLod={componentValue(
+                                component,
+                                'animationLod',
+                              )}
+                              boneLod={componentValue(component, 'boneLod')}
+                              constraints={componentValue(
+                                component,
+                                'constraints',
+                              )}
+                              rootMotion={componentValue(
+                                component,
+                                'rootMotion',
+                              )}
+                              eventBinding={componentValue(
+                                component,
+                                'eventBinding',
+                              )}
+                              files={workspace.files.map((file) => file.path)}
+                              disabled={busy || sceneTransformCommitCount > 0}
+                              onChanged={async () => {
+                                setWorkspace(
+                                  unwrap(
+                                    await window.aiGameStudio.workspace.snapshot(),
+                                  ),
+                                );
+                                await loadSceneDocument(activeTab.path);
+                              }}
+                            />
+                          )}
+                        {component.type === 'render:mesh3d' &&
+                          activeTab?.kind.startsWith('scene') &&
+                          activeSceneDocument && (
+                            <SceneSocketEditor
+                              key={`socket:${activeTab.path}:${selectedEntity.id}:${String(component.id)}`}
+                              scene={activeTab.path}
+                              document={activeSceneDocument}
+                              objectId={selectedEntity.id}
+                              componentId={String(component.id)}
+                              value={componentValue(component, 'socketBinding')}
+                              files={workspace.files.map((file) => file.path)}
+                              disabled={busy || sceneTransformCommitCount > 0}
+                              onChanged={async () => {
+                                setWorkspace(
+                                  unwrap(
+                                    await window.aiGameStudio.workspace.snapshot(),
+                                  ),
+                                );
+                                await loadSceneDocument(activeTab.path);
+                              }}
+                            />
+                          )}
+                        {component.type === 'render:mesh3d' && (
+                          <button
+                            className="model-binding-entry"
+                            aria-label="选择模型资源绑定"
+                            disabled={busy || sceneTransformCommitCount > 0}
+                            title="选择已发布配方模型，检查版本后预览并绑定。旧资源引用也可使用上方 mesh 字段编辑。"
+                            onClick={() =>
+                              chooseModelResource(String(component.id))
+                            }
+                          >
+                            选择已发布模型…
+                          </button>
                         )}
                       </div>
                     ) : (
@@ -6987,9 +6425,7 @@ export function Workbench({
               </dl>
               <p>
                 被引用：
-                {resourceDependencies[activeTab.path]?.referencedBy.join(
-                  '、',
-                ) || '无'}
+                {resourcePathsLabel(resourceDependencies[activeTab.path], 'referencedBy')}
               </p>
               <div className="file-inspector-actions">
                 <button onClick={configureActiveResource}>导入设置</button>
@@ -7002,6 +6438,14 @@ export function Workbench({
               <FileCode2 />
               <strong>{activeTab?.title}</strong>
               <code>{activeFile.path}</code>
+              {activeFile.path.endsWith('.animation.json') && activeBuffer && (
+                <AnimationSourceInspector
+                  key={`${activeFile.path}:${activeBuffer.baseHash}:${activeBuffer.source !== activeBuffer.savedSource}`}
+                  path={activeFile.path}
+                  sourceHash={activeBuffer.baseHash}
+                  dirty={activeBuffer.source !== activeBuffer.savedSource}
+                />
+              )}
               <dl>
                 <dt>类型</dt>
                 <dd>{activeFile.kind}</dd>
@@ -7051,564 +6495,49 @@ export function Workbench({
         </div>
       );
     }
-    const planPresentation = copilotPlanPresentation(codex);
+    const openDevelopmentPermissions = () => {
+      setActivity('settings');
+      setSettingsScope('agent');
+      documentSession.activateDocument('studio://settings');
+      documentSession.updateDocuments((current) =>
+        current.some((document) => document.path === 'studio://settings')
+          ? current
+          : [
+              ...current,
+              {
+                path: 'studio://settings',
+                title: '设置',
+                kind: 'overview',
+                pinned: true,
+              },
+            ],
+      );
+    };
     return (
-      <div className="right-content copilot-content">
-        <header>
-          <Bot />
-          <div>
-            <strong>Codex Copilot</strong>
-            <span>
-              {codex?.account
-                ? `${codex.status} · ${codex.model ?? '默认模型'}`
-                : '未登录'}
-            </span>
-          </div>
-          <button
-            title="更多设置"
-            onClick={() => setShowCopilotSettings((value) => !value)}
-          >
-            <MoreHorizontal />
-          </button>
-        </header>
-        {!codex?.account ? (
-          <div className="copilot-login">
-            <Sparkles />
-            <h2>让 Codex 进入这个项目</h2>
-            <p>
-              登录后，Codex 会读取项目的 AGENTS.md、Skills 和 Engine
-              MCP，并通过可审查 ChangeSet 工作。
-            </p>
-            <button onClick={loginCodex}>使用 ChatGPT 登录</button>
-            <small>
-              <ShieldCheck /> 凭据由 Codex 管理，不写入游戏项目。
-            </small>
-          </div>
-        ) : (
-          <>
-            <div className="copilot-threadbar">
-              <select
-                aria-label="Codex 项目对话"
-                value={codex.threadId ?? ''}
-                onChange={(event) =>
-                  void window.aiGameStudio.codex.selectConversation(
-                    event.target.value,
-                  )
-                }
-              >
-                {codex.threadId &&
-                  !codex.conversations.some(
-                    (conversation) => conversation.id === codex.threadId,
-                  ) && <option value={codex.threadId}>当前项目对话</option>}
-                {codex.conversations.map((conversation) => (
-                  <option key={conversation.id} value={conversation.id}>
-                    {conversation.title}
-                  </option>
-                ))}
-              </select>
-              <button
-                title="新建项目对话"
-                onClick={() =>
-                  void window.aiGameStudio.codex.createConversation()
-                }
-              >
-                + 对话
-              </button>
-            </div>
-            <CopilotTranscript
-              key={`conversation:${codex.threadId}`}
-              firstEntryId={codex.transcript[0]?.id}
-            >
-              {(codex.history?.hasMore || codex.history?.loading) && (
-                <button
-                  className="copilot-history-more"
-                  disabled={codex.history.loading}
-                  aria-busy={codex.history.loading}
-                  onClick={() =>
-                    void window.aiGameStudio.codex.loadOlderHistory()
-                  }
-                >
-                  {codex.history.loading ? '正在加载对话…' : '加载较早的对话'}
-                </button>
-              )}
-              {codex.transcript.map((entry) => (
-                <article
-                  key={entry.id}
-                  data-role={entry.role}
-                  data-transcript-entry={entry.id}
-                >
-                  <span>
-                    {entry.role} {entry.status ? `· ${entry.status}` : ''}
-                  </span>
-                  {entry.activity ? (
-                    <CopilotActivityRow item={entry.activity} />
-                  ) : (
-                    <pre>{entry.text}</pre>
-                  )}
-                </article>
-              ))}
-              {codex.activeTurn ? (
-                <article data-role="active">
-                  <span>
-                    {codex.activeTurn.mode} ·{' '}
-                    {copilotTurnStatusLabels[codex.activeTurn.status]}
-                  </span>
-                  <strong>{codex.activeTurn.prompt}</strong>
-                  {codex.activeTurn.text && <pre>{codex.activeTurn.text}</pre>}
-                  {codex.activeTurn.feedback?.items.map((item) => (
-                    <CopilotActivityRow key={item.id} item={item} />
-                  ))}
-                  {codex.activeTurn.status !== 'inProgress' && (
-                    <button
-                      className="copilot-retry"
-                      onClick={() => void window.aiGameStudio.codex.retryTurn()}
-                    >
-                      <RotateCcw /> 重试此请求
-                    </button>
-                  )}
-                </article>
-              ) : codex.transcript.length === 0 ? (
-                <div className="copilot-welcome">
-                  <MessageSquare />
-                  <p>
-                    描述要制作、检查或修复的内容。可以附加当前文件、对象和诊断。
-                  </p>
-                </div>
-              ) : null}
-            </CopilotTranscript>
-            {showCopilotSettings && (
-              <div className="copilot-settings">
-                <label>
-                  模型
-                  <select
-                    value={codex.model ?? ''}
-                    onChange={(event) =>
-                      void window.aiGameStudio.codex.setModel(
-                        event.target.value,
-                      )
-                    }
-                  >
-                    {codex.models.map((model) => (
-                      <option key={model.model} value={model.model}>
-                        {model.displayName}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  推理
-                  <select
-                    value={codex.reasoningEffort}
-                    onChange={(event) =>
-                      void window.aiGameStudio.codex.setReasoningEffort(
-                        event.target.value,
-                      )
-                    }
-                  >
-                    {(
-                      codex.models.find((model) => model.model === codex.model)
-                        ?.supportedReasoningEfforts ?? []
-                    ).map((option) => (
-                      <option
-                        key={option.reasoningEffort}
-                        value={option.reasoningEffort}
-                      >
-                        {option.reasoningEffort}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  权限
-                  <select
-                    value={codex.permission}
-                    onChange={(event) =>
-                      void window.aiGameStudio.codex.setPermission(
-                        event.target.value as 'read-only' | 'on-request',
-                      )
-                    }
-                  >
-                    <option value="read-only">只读</option>
-                    <option value="on-request">项目写入需审批</option>
-                  </select>
-                </label>
-                <div className="copilot-runtime-info">
-                  <span>
-                    MCP{' '}
-                    {codex.mcpServers.reduce(
-                      (count, server) => count + server.toolCount,
-                      0,
-                    )}{' '}
-                    tools
-                  </span>
-                  <span>Skills · 项目 .agents/skills</span>
-                </div>
-                {!codex.goal && agentPreferences.goalEnabled !== false && (
-                  <section className="copilot-goal-create">
-                    <input
-                      aria-label="Goal objective"
-                      value={goalDraft}
-                      placeholder="建立这个项目的 Goal"
-                      onChange={(event) => setGoalDraft(event.target.value)}
-                    />
-                    <input
-                      aria-label="Goal token budget"
-                      type="number"
-                      min="1"
-                      value={goalBudget}
-                      placeholder="可选 token budget"
-                      onChange={(event) => setGoalBudget(event.target.value)}
-                    />
-                    <button
-                      disabled={!goalDraft.trim()}
-                      onClick={() => {
-                        void window.aiGameStudio.codex.setGoal(
-                          goalDraft,
-                          goalBudget ? Number(goalBudget) : null,
-                        );
-                        setGoalDraft('');
-                        setGoalBudget('');
-                      }}
-                    >
-                      开启 Goal
-                    </button>
-                  </section>
-                )}
-                <button
-                  onClick={() => {
-                    setActivity('settings');
-                    setSettingsScope('agent');
-                  }}
-                >
-                  打开 Agent 设置
-                </button>
-                <button onClick={() => void window.aiGameStudio.codex.logout()}>
-                  退出 Codex 登录
-                </button>
-              </div>
-            )}
-            {codex.pendingApprovals.length > 0 && (
-              <div className="copilot-approvals">
-                {codex.pendingApprovals.map((approval) => (
-                  <article key={String(approval.id)}>
-                    <strong>需要审批 · {approval.method}</strong>
-                    <p>
-                      {approval.reason ??
-                        approval.itemId ??
-                        'Codex 请求执行操作'}
-                    </p>
-                    <div>
-                      <button
-                        onClick={() =>
-                          void window.aiGameStudio.codex.decideApproval(
-                            approval.id,
-                            'decline',
-                          )
-                        }
-                      >
-                        拒绝
-                      </button>
-                      <button
-                        disabled={approval.canAccept === false}
-                        onClick={() =>
-                          void window.aiGameStudio.codex.decideApproval(
-                            approval.id,
-                            'accept',
-                          )
-                        }
-                      >
-                        批准
-                      </button>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-            <div className="attachment-chips">
-              {attachments.map((attachment) => (
-                <button
-                  key={attachment}
-                  onClick={() =>
-                    setAttachments((current) =>
-                      current.filter((item) => item !== attachment),
-                    )
-                  }
-                >
-                  {attachment}
-                  <X />
-                </button>
-              ))}
-            </div>
-            {(codex.goal ||
-              (agentPreferences.planVisible !== false &&
-                codex.goalPlan.length > 0) ||
-              (codex.activeTurn && codex.activeTurn.mode !== 'ask')) && (
-              <CopilotProgressCard
-                key={`progress:${codex.threadId}`}
-                summary={
-                  <>
-                    {codex.goal && (
-                      <span>
-                        Goal ·{' '}
-                        {goalStatusLabels[codex.goal.status] ??
-                          codex.goal.status}
-                      </span>
-                    )}
-                    {agentPreferences.planVisible !== false && (
-                      <span>Plan · {planPresentation.label}</span>
-                    )}
-                    <small
-                      title={
-                        codex.goal?.objective ?? planPresentation.description
-                      }
-                    >
-                      {codex.goal?.objective ??
-                        planPresentation.steps.find(
-                          (step) => step.status === 'inProgress',
-                        )?.step ??
-                        planPresentation.description}
-                    </small>
-                  </>
-                }
-                actions={
-                  codex.goal ? (
-                    <>
-                      {codex.goal.status !== 'active' &&
-                      codex.goal.status !== 'complete' ? (
-                        <button
-                          onClick={() =>
-                            void window.aiGameStudio.codex.setGoalStatus(
-                              'active',
-                            )
-                          }
-                        >
-                          <Play /> 继续
-                        </button>
-                      ) : codex.goal.status === 'active' ? (
-                        <button
-                          onClick={() =>
-                            void window.aiGameStudio.codex.stopGoal()
-                          }
-                        >
-                          <Square /> 停止
-                        </button>
-                      ) : null}
-                      <button
-                        className="danger"
-                        disabled={
-                          Boolean(codex.completionRun) &&
-                          !['stopped', 'succeeded', 'failed'].includes(
-                            codex.completionRun?.status ?? '',
-                          )
-                        }
-                        title={
-                          codex.completionRun &&
-                          !['stopped', 'succeeded', 'failed'].includes(
-                            codex.completionRun.status,
-                          )
-                            ? '请先停止或完成 Goal；移除只隐藏记录，不删除审计。'
-                            : '从面板移除，保留审计和项目结果'
-                        }
-                        onClick={() =>
-                          void window.aiGameStudio.codex.clearGoal()
-                        }
-                      >
-                        <Trash2 /> 移除
-                      </button>
-                    </>
-                  ) : codex.activeTurn?.status === 'inProgress' ? (
-                    <button
-                      onClick={() =>
-                        void window.aiGameStudio.codex.interruptTurn()
-                      }
-                    >
-                      <Square /> 停止
-                    </button>
-                  ) : codex.activeTurn &&
-                    ['failed', 'interrupted'].includes(
-                      codex.activeTurn.status,
-                    ) ? (
-                    <button
-                      onClick={() => void window.aiGameStudio.codex.retryTurn()}
-                    >
-                      <RotateCcw /> 重试
-                    </button>
-                  ) : null
-                }
-              >
-                <section className="copilot-progress">
-                  {codex.goal && (
-                    <article
-                      className="copilot-running-goal"
-                      data-status={codex.goal.status}
-                    >
-                      <header>
-                        <span>GOAL</span>
-                        <strong>
-                          {goalStatusLabels[codex.goal.status] ??
-                            codex.goal.status}
-                        </strong>
-                      </header>
-                      <p>{codex.goal.objective}</p>
-                      {codex.completionRun && (
-                        <dl className="copilot-completion-run">
-                          <div>
-                            <dt>恢复状态</dt>
-                            <dd>
-                              {completionRunStatusLabels[
-                                codex.completionRun.status
-                              ] ?? codex.completionRun.status}
-                            </dd>
-                          </div>
-                          {codex.completionRun.activePlanStepId && (
-                            <div>
-                              <dt>当前等待</dt>
-                              <dd>
-                                {completionWaitLabels[
-                                  codex.completionRun.planSteps.find(
-                                    (step) =>
-                                      step.id ===
-                                      codex.completionRun?.activePlanStepId,
-                                  )?.waitReason ?? ''
-                                ] ?? '可继续执行'}
-                              </dd>
-                            </div>
-                          )}
-                          <div>
-                            <dt>预算</dt>
-                            <dd>
-                              {codex.completionRun.budget.committed.toFixed(2)}{' '}
-                              /{' '}
-                              {codex.completionRun.budget.limit > 0
-                                ? codex.completionRun.budget.limit.toFixed(2)
-                                : '不限额'}{' '}
-                              {codex.completionRun.budget.currency}
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>恢复点</dt>
-                            <dd>#{codex.completionRun.checkpoint.sequence}</dd>
-                          </div>
-                        </dl>
-                      )}
-                      <small>
-                        {codex.goal.tokensUsed}
-                        {codex.goal.tokenBudget
-                          ? ` / ${codex.goal.tokenBudget}`
-                          : ''}{' '}
-                        tokens · {codex.goal.timeUsedSeconds}s
-                      </small>
-                    </article>
-                  )}
-                  {agentPreferences.planVisible !== false &&
-                    ((codex.activeTurn && codex.activeTurn.mode !== 'ask') ||
-                      codex.goalPlan.length > 0) && (
-                      <article
-                        className="copilot-running-plan"
-                        data-status={planPresentation.status}
-                      >
-                        <header>
-                          <span>PLAN</span>
-                          <strong title={planPresentation.description}>
-                            {planPresentation.label}
-                          </strong>
-                        </header>
-                        {planPresentation.steps.length > 0 ? (
-                          <ol>
-                            {planPresentation.steps.map((step, index) => (
-                              <li
-                                key={`${step.step}-${index}`}
-                                data-status={step.status}
-                              >
-                                <span>{index + 1}</span>
-                                <p>{step.step}</p>
-                                <small>
-                                  {planStatusLabels[step.status] ?? step.status}
-                                </small>
-                              </li>
-                            ))}
-                          </ol>
-                        ) : (
-                          <p>{planPresentation.emptyMessage}</p>
-                        )}
-                      </article>
-                    )}
-                </section>
-              </CopilotProgressCard>
-            )}
-            <div className="copilot-composer">
-              {codex.activeTurn && (
-                <CopilotExecutionStatus
-                  feedback={codex.activeTurn.feedback}
-                  status={codex.activeTurn.status}
-                  waiting={codex.pendingApprovals.length > 0}
-                />
-              )}
-              <textarea
-                value={copilotPrompt}
-                onChange={(event) => setCopilotPrompt(event.target.value)}
-                placeholder="向当前游戏项目提问或分配任务…"
-              />
-              <div>
-                <button
-                  title="附加当前上下文"
-                  onClick={() =>
-                    activeTab &&
-                    setAttachments((current) =>
-                      current.includes(activeTab.path)
-                        ? current
-                        : [...current, activeTab.path],
-                    )
-                  }
-                >
-                  <Paperclip />
-                </button>
-                <select
-                  value={copilotMode}
-                  onChange={(event) =>
-                    setCopilotMode(event.target.value as CodexTurnMode)
-                  }
-                >
-                  <option value="ask">Ask</option>
-                  <option value="plan">Plan</option>
-                  <option value="agent">Agent</option>
-                  <option
-                    value="goal"
-                    disabled={agentPreferences.goalEnabled === false}
-                  >
-                    Goal
-                  </option>
-                </select>
-                {codex.activeTurn?.status === 'inProgress' ? (
-                  <button
-                    onClick={() =>
-                      void window.aiGameStudio.codex.interruptTurn()
-                    }
-                  >
-                    <Square /> 停止
-                  </button>
-                ) : (
-                  <button
-                    disabled={!copilotPrompt.trim()}
-                    onClick={sendToCodex}
-                  >
-                    <Sparkles /> 发送
-                  </button>
-                )}
-              </div>
-            </div>
-          </>
-        )}
-      </div>
+      <CopilotPanel
+        session={copilotSession}
+        agentPreferences={agentPreferences}
+        onSend={sendToCodex}
+        onLogin={loginCodex}
+        onOpenPermissions={openDevelopmentPermissions}
+      />
     );
   };
 
   return (
     <main className="ide-shell-v2">
+      <WorkbenchRuntimeEffects store={runtimeStore} root={workspace.root}
+        buses={workspace.audioBuses} assetPreviews={assetPreviews}
+        setAssetPreviews={setAssetPreviews} onError={onError} />
       <header className="studio-titlebar workbench-titlebar">
         <div className="titlebar-left">
           <div className="titlebar-brand">
-            <span className="brand-mark">AG</span>
+            {/* oxlint-disable-next-line next/no-img-element -- Electron loads the packaged local SVG directly. */}
+            <img
+              className="brand-mark"
+              src="./brand/forgepilot-icon.svg"
+              alt="ForgePilot Studio"
+            />
             <strong>{project.manifest.name}</strong>
           </div>
           <nav className="main-menu" aria-label="主菜单">
@@ -7644,7 +6573,7 @@ export function Workbench({
             <button onClick={() => setRightPanel('copilot')}>Agent</button>
             <button
               onClick={() => {
-                setDocuments((current) =>
+                documentSession.updateDocuments((current) =>
                   current.some((item) => item.path === 'studio://help')
                     ? current
                     : [
@@ -7657,7 +6586,7 @@ export function Workbench({
                         },
                       ],
                 );
-                setActiveDocument('studio://help');
+                documentSession.activateDocument('studio://help');
               }}
             >
               帮助
@@ -7681,6 +6610,14 @@ export function Workbench({
                     }}
                   >
                     新建文件
+                  </button>
+                  <button
+                    onClick={() => {
+                      setMainMenu(null);
+                      void createModel();
+                    }}
+                  >
+                    新建模型
                   </button>
                   <button
                     onClick={() => {
@@ -7709,7 +6646,7 @@ export function Workbench({
                   <button
                     onClick={() => {
                       setMainMenu(null);
-                      void onClose();
+                      closeProject();
                     }}
                   >
                     关闭项目
@@ -7721,7 +6658,13 @@ export function Workbench({
                   <button
                     onClick={() => {
                       setMainMenu(null);
-                      void execute('history.undo');
+                      if (activeTab?.kind === 'model') void editModel('undo');
+                      else if (
+                        activeTab?.kind === 'material' &&
+                        activeTab.path.endsWith('.material.json')
+                      )
+                        replayActiveMaterial('undo');
+                      else void execute('history.undo');
                     }}
                   >
                     撤销语义事务
@@ -7729,7 +6672,13 @@ export function Workbench({
                   <button
                     onClick={() => {
                       setMainMenu(null);
-                      void execute('history.redo');
+                      if (activeTab?.kind === 'model') void editModel('redo');
+                      else if (
+                        activeTab?.kind === 'material' &&
+                        activeTab.path.endsWith('.material.json')
+                      )
+                        replayActiveMaterial('redo');
+                      else void execute('history.redo');
                     }}
                   >
                     重做语义事务
@@ -7827,7 +6776,7 @@ export function Workbench({
                       setMainMenu(null);
                       setActivity('settings');
                       setSettingsScope('project');
-                      setActiveDocument('studio://settings');
+                      documentSession.activateDocument('studio://settings');
                     }}
                   >
                     项目设置
@@ -7844,10 +6793,44 @@ export function Workbench({
               )}
               {mainMenu === 'run' && (
                 <>
+                  <fieldset style={{border: 0, padding: 0, margin: 0, minWidth: 0}} aria-label="游戏画质（下次启动）">
+                    {([['low', '低'], ['medium', '中'], ['high', '高']] as const).map(([value, label]) => (
+                      <button key={value} aria-pressed={nativePreview.quality === value}
+                        title="下次启动或重启游戏时生效" onClick={() => {
+                          nativePreview.setQuality(value);
+                          setMainMenu(null);
+                        }}>
+                        游戏画质：{label}{nativePreview.quality === value ? ' ✓' : ''}
+                      </button>
+                    ))}
+                  </fieldset>
                   <button
                     onClick={() => {
                       setMainMenu(null);
-                      void execute('runtime.start');
+                      documentSession.updateDocuments((current) =>
+                        current.some((item) => item.path === 'studio://game')
+                          ? current
+                          : [
+                              ...current,
+                              {
+                                path: 'studio://game',
+                                title: 'Game Runtime',
+                                kind: 'game',
+                                pinned: false,
+                              },
+                            ],
+                      );
+                      documentSession.activateDocument('studio://game');
+                    }}
+                  >
+                    Player 诊断
+                  </button>
+                  <button
+                    onClick={() => {
+                      setMainMenu(null);
+                      void guarded(async () => {
+                        await runPreview(nativePreview.status?.status === 'paused' ? 'resume' : 'start');
+                      });
                     }}
                   >
                     运行 / 继续
@@ -7855,7 +6838,7 @@ export function Workbench({
                   <button
                     onClick={() => {
                       setMainMenu(null);
-                      void execute('runtime.pause');
+                      void guarded(async () => { await runPreview('pause'); });
                     }}
                   >
                     暂停
@@ -7863,7 +6846,7 @@ export function Workbench({
                   <button
                     onClick={() => {
                       setMainMenu(null);
-                      void execute('runtime.step_tick');
+                      void guarded(async () => { await runPreview('step'); });
                     }}
                   >
                     单 Tick
@@ -7871,7 +6854,7 @@ export function Workbench({
                   <button
                     onClick={() => {
                       setMainMenu(null);
-                      void execute('runtime.restart');
+                      void guarded(async () => { await runPreview('restart'); });
                     }}
                   >
                     重启
@@ -7879,7 +6862,7 @@ export function Workbench({
                   <button
                     onClick={() => {
                       setMainMenu(null);
-                      void execute('runtime.stop');
+                      void guarded(async () => { await runPreview('stop'); });
                     }}
                   >
                     停止
@@ -7898,18 +6881,19 @@ export function Workbench({
           )}
         </div>
         <div className="titlebar-run">
+          {sourceHandoff.pending && !sourceHandoff.prompt && <>
+            <output>正在确认制作来源…</output>
+            <button title="取消制作来源交接" onClick={sourceHandoff.cancel}>取消交接</button>
+          </>}
           <button
+            disabled={sourceHandoff.pending || nativePreview.busy || ['running','preparing','stopping'].includes(nativePreview.status?.status ?? '')}
             title={
-              workspace.runtime.status === 'paused' ? '继续游戏' : '运行游戏'
+              nativePreview.status?.status === 'paused' ? '继续游戏' : '运行游戏'
             }
             onClick={() =>
               void guarded(async () => {
-                await execute(
-                  workspace.runtime.status === 'paused'
-                    ? 'runtime.resume'
-                    : 'runtime.start',
-                );
-                setDocuments((current) =>
+                if (!await runPreview(nativePreview.status?.status === 'paused' ? 'resume' : 'start')) return;
+                documentSession.updateDocuments((current) =>
                   current.some((item) => item.path === 'studio://game')
                     ? current
                     : [
@@ -7922,36 +6906,40 @@ export function Workbench({
                         },
                       ],
                 );
-                setActiveDocument('studio://game');
+                documentSession.activateDocument('studio://game');
               })
             }
           >
             <Play />
           </button>
-          <button title="暂停" onClick={() => void execute('runtime.pause')}>
+          <button disabled={nativePreview.busy || nativePreview.status?.status !== 'running'} title="暂停" onClick={() => void guarded(async () => { await runPreview('pause'); })}>
             <Pause />
           </button>
           <button
+            disabled={nativePreview.busy || nativePreview.status?.status !== 'paused'}
             title="单步执行一个固定 Tick"
-            onClick={() => void execute('runtime.step_tick')}
+            onClick={() => void guarded(async () => { await runPreview('step'); })}
           >
             <ChevronRight />
           </button>
           <button
-            title="重新编译项目脚本并按策略重启"
-            onClick={() => void execute('runtime.hot_reload')}
+            disabled={sourceHandoff.pending || nativePreview.busy}
+            title="重新编译项目脚本并重启原生预览"
+            onClick={() => void guarded(async () => { await runPreview('restart'); })}
           >
             <RotateCcw />
           </button>
           <button
+            disabled={sourceHandoff.pending || nativePreview.busy}
             title="从初始 Scene 重新启动运行会话"
-            onClick={() => void execute('runtime.restart')}
+            onClick={() => void guarded(async () => { await runPreview('restart'); })}
           >
             <Play />
           </button>
-          <button title="停止" onClick={() => void execute('runtime.stop')}>
+          <button disabled={!nativePreview.status || nativePreview.status.processRetired || nativePreview.status.status === 'stopping'} title="停止" onClick={() => void guarded(async () => { await runPreview('stop'); })}>
             <Square />
           </button>
+          <StudioAudioControl nativePreview={!!nativePreview.status && !nativePreview.status.processRetired} />
         </div>
         <WindowControls />
       </header>
@@ -7968,28 +6956,7 @@ export function Workbench({
           } as CSSProperties
         }
       >
-        <nav className="activity-bar" aria-label="主要工具">
-          {activityItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.id}
-                className={activity === item.id ? 'active' : ''}
-                title={item.label}
-                aria-label={item.label}
-                aria-pressed={activity === item.id}
-                onClick={() => setActivity(item.id)}
-                onKeyDown={(event) => {
-                  if (!['Enter', ' '].includes(event.key)) return;
-                  event.preventDefault();
-                  setActivity(item.id);
-                }}
-              >
-                <Icon />
-              </button>
-            );
-          })}
-        </nav>
+        <ActivityBar activity={activity} onSelect={setActivity} />
         <aside className="left-dock" aria-label="项目导航">
           <div className="dock-title">
             <strong>
@@ -7997,7 +6964,11 @@ export function Workbench({
             </strong>
             <MoreHorizontal />
           </div>
-          {renderLeftPanel()}
+          {
+            // Ref-backed model callbacks are passed to children, not executed during render.
+            // oxlint-disable-next-line react/react-compiler
+            renderLeftPanel()
+          }
         </aside>
         <input
           type="range"
@@ -8028,7 +6999,7 @@ export function Workbench({
                 className={`document-tab ${activeDocument === document.path ? 'active' : ''}`}
                 onContextMenu={(event) => {
                   event.preventDefault();
-                  setActiveDocument(document.path);
+                  documentSession.activateDocument(document.path);
                   setDocumentTabMenu({
                     path: document.path,
                     x: Math.min(event.clientX, window.innerWidth - 204),
@@ -8043,7 +7014,9 @@ export function Workbench({
                   role="tab"
                   aria-selected={activeDocument === document.path}
                   title={document.path}
-                  onClick={() => setActiveDocument(document.path)}
+                  onClick={() =>
+                    documentSession.activateDocument(document.path)
+                  }
                 >
                   <span>
                     {dirtyPaths.includes(document.path) ? '● ' : ''}
@@ -8061,7 +7034,9 @@ export function Workbench({
               </div>
             ))}
           </div>
-          <div className="document-editor">{renderCenter()}</div>
+          <div className="document-editor">
+            <ProjectSourceModels documents={documents}>{renderCenter()}</ProjectSourceModels>
+          </div>
         </section>
 
         <aside className="right-dock" aria-label="属性与 AI 助手">
@@ -8080,10 +7055,22 @@ export function Workbench({
               aria-selected={rightPanel === 'copilot'}
               onClick={() => setRightPanel('copilot')}
             >
-              <Bot /> Copilot
+              <Bot /> Copilot{' '}
+              {pendingApprovalCount > 0 && (
+                <span
+                  className="copilot-approval-count"
+                  aria-label={pendingApprovalCount + ' 项待审批'}
+                >
+                  {pendingApprovalCount}
+                </span>
+              )}
             </button>
           </div>
-          {renderRight()}
+          {
+            // The Inspector invokes ref-backed model operations only from input events.
+            // oxlint-disable-next-line react/react-compiler
+            renderRight()
+          }
         </aside>
         <input
           type="range"
@@ -8106,46 +7093,38 @@ export function Workbench({
           }}
         />
 
+        <WorkbenchRuntimePanelView store={runtimeStore} panel={bottomPanel}>{(runtime) => {
+          const runtimeDiagnostics = runtime.diagnostics ?? [];
+          return (
         <section className="bottom-dock" aria-label="诊断与调试工具">
-          <nav aria-label="底部工具">
-            {bottomItems.map((item) => (
-              <button
-                key={item.id}
-                className={bottomPanel === item.id ? 'active' : ''}
-                aria-pressed={bottomPanel === item.id}
-                onClick={() => {
-                  setBottomPanel(item.id);
-                  setBottomHeight((current) => Math.max(110, current));
-                }}
-              >
-                {item.label}
-                {item.id === 'problems' && (
-                  <span>
-                    {Object.values(editorDiagnostics).flat().length +
-                      runtimeDiagnostics.length}
-                  </span>
-                )}
-              </button>
-            ))}
-            <button
-              className="bottom-close"
-              aria-label="折叠底部工具"
-              title="折叠底部工具"
-              onClick={() => setBottomHeight(32)}
-            >
-              <X />
-            </button>
-          </nav>
+          <WorkbenchBottomNavigation
+            selected={bottomPanel}
+            problems={Object.values(editorDiagnostics).flat().length +
+              runtime.diagnosticCount + (runtimeInputError ? 1 : 0) + (nativePreview.status?.error ? 1 : 0)}
+            onSelect={setBottomPanel}
+            onHeight={setBottomHeight}
+          />
           <div className="bottom-output">
             {bottomPanel === 'console' && <pre>{consoleLines.join('\n')}</pre>}
             {bottomPanel === 'problems' &&
               (Object.values(editorDiagnostics).flat().length === 0 &&
-              runtimeDiagnostics.length === 0 ? (
+              runtimeDiagnostics.length === 0 && !runtimeInputError && !nativePreview.status?.error ? (
                 <div className="tool-empty">
                   <CircleAlert /> 当前没有结构化问题。
                 </div>
               ) : (
                 <div className="problems-list">
+                  <NativePreviewProblems preview={nativePreview.status} open={openDiagnostic}/>
+                  {runtimeInputError && (
+                    <button
+                      data-severity="error"
+                      data-runtime-input-error
+                      title="清除这条输入错误"
+                      onClick={() => setRuntimeInputFailure(null)}
+                    >
+                      输入 · {runtimeInputError} · 清除
+                    </button>
+                  )}
                   {Object.values(editorDiagnostics)
                     .flat()
                     .map((diagnostic, index) => (
@@ -8173,12 +7152,13 @@ export function Workbench({
                     <button
                       key={`runtime:${diagnostic.file}:${diagnostic.line}:${index}`}
                       data-severity={diagnostic.severity}
+                      disabled={!diagnostic.file}
                       onClick={() => {
                         const file = workspace.files.find(
                           (candidate) => candidate.path === diagnostic.file,
                         );
                         if (file) void openFile(file);
-                        setEditorNavigation({
+                        if(diagnostic.line>0&&diagnostic.column>0)setEditorNavigation({
                           path: diagnostic.file,
                           line: diagnostic.line,
                           column: diagnostic.column,
@@ -8187,7 +7167,7 @@ export function Workbench({
                       }}
                     >
                       T{diagnostic.tick} · {diagnostic.phase} ·{' '}
-                      {diagnostic.file}:{diagnostic.line}:{diagnostic.column} —{' '}
+                      {diagnostic.file||'文件不可得'}{diagnostic.line>0&&diagnostic.column>0?`:${diagnostic.line}:${diagnostic.column}`:' · 位置不可得（UNAVAILABLE）'} —{' '}
                       {diagnostic.message}
                     </button>
                   ))}
@@ -8221,57 +7201,10 @@ export function Workbench({
               </div>
             )}
             {bottomPanel === 'debug' && (
-              <div className="debug-panel">
-                <section>
-                  <strong>Call Stack</strong>
-                  {(
-                    (workspace.runtime.pausedAt?.callStack as
-                      | Array<Record<string, unknown>>
-                      | undefined) ?? []
-                  ).map((frame, index) => (
-                    <button
-                      key={`${stringValue(frame.file)}:${Number(frame.line ?? 1)}:${index}`}
-                      onClick={() => {
-                        const path = stringValue(frame.file);
-                        const file = workspace.files.find(
-                          (item) => item.path === path,
-                        );
-                        if (file) void openFile(file);
-                        setEditorNavigation({
-                          path,
-                          line: Number(frame.line ?? 1),
-                          column: Number(frame.column ?? 1),
-                          nonce: (editorNavigation?.nonce ?? 0) + 1,
-                        });
-                      }}
-                    >
-                      {stringValue(frame.name, 'frame')} ·{' '}
-                      {stringValue(frame.file)}:{Number(frame.line ?? 1)}
-                    </button>
-                  ))}
-                  {!workspace.runtime.pausedAt && (
-                    <small>运行到源码断点后显示。</small>
-                  )}
-                </section>
-                <section>
-                  <strong>Scopes</strong>
-                  <pre>
-                    {JSON.stringify(
-                      workspace.runtime.pausedAt?.scopes ?? {},
-                      null,
-                      2,
-                    )}
-                  </pre>
-                </section>
-                <section>
-                  <strong>Watches</strong>
-                  {(workspace.runtime.watches ?? []).slice(-30).map((watch) => (
-                    <code key={`${watch.tick}:${watch.path}`}>
-                      T{watch.tick} {watch.path} = {JSON.stringify(watch.value)}
-                    </code>
-                  ))}
-                </section>
-              </div>
+              <RuntimeDebugPanel key={workspace.root} store={runtimeStore} preview={nativePreview.status}
+                startSource={startSourceDebug} breakpointRequest={sourceBreakpointRequest} onSourceView={setSourceDebugView}
+                actions={workspace.inputActions??[]} open={openDiagnostic} start={startDebug}
+                command={async(name,args)=>{if(name==='runtime.stop')sourceHandoff.cancel();return name==='runtime.script_debug.save_world'||name==='runtime.script_debug.load_world'||name===SCRIPT_DEBUG_PROGRESS_COMMAND||name===SCRIPT_DEBUG_SAVE_COMMAND?sourceHandoff.run(name.endsWith('save_world')?'保存完整 World':name.endsWith('load_world')?'恢复完整 World':name===SCRIPT_DEBUG_SAVE_COMMAND?'保存已提交进度':'加载存档进度',async source=>(await execute(name,{...args,source})).data):(await execute(name,args)).data;}}/>
             )}
             {bottomPanel === 'tasks' && (
               <pre className="task-output" aria-label="受限任务输出">
@@ -8285,21 +7218,23 @@ export function Workbench({
                   '任务输出只显示 Studio 注册任务；Preview 不开放任意 Shell，避免项目脚本绕过权限边界。'}
               </pre>
             )}
-            {bottomPanel === 'profiler' && (
+            {bottomPanel === 'profiler' && nativePreview.status && nativePreview.status.status !== 'idle' && !['running','paused','failed'].includes(runtimeLifecycle.status) ? (
+              <div className="tool-empty"><Cpu />原生游戏 · Tick {nativePreview.status.tick} · 此面板尚未采集原生帧耗时。</div>
+            ) : bottomPanel === 'profiler' && (
               <div className="tool-empty">
                 <Cpu /> Runtime{' '}
-                {workspace.runtime.durationMs?.toFixed(2) ?? '—'} ms · Tick{' '}
-                {workspace.runtime.tick} ·{' '}
-                {workspace.runtime.memoryUsedBytes
-                  ? `${(workspace.runtime.memoryUsedBytes / 1024).toFixed(1)} KiB`
+                {runtime.durationMs?.toFixed(2) ?? '—'} ms · Tick{' '}
+                {runtime.tick} ·{' '}
+                {runtime.memoryUsedBytes
+                  ? `${(runtime.memoryUsedBytes / 1024).toFixed(1)} KiB`
                   : '—'}{' '}
-                · {workspace.runtime.operations ?? 0} operations ·{' '}
-                {workspace.runtime.events ?? 0} Events
+                · {runtime.operations ?? 0} operations ·{' '}
+                {runtime.events ?? 0} Events · 功能执行观察，非原生帧采集或性能验收
               </div>
             )}
             {bottomPanel === 'event-timeline' && (
               <div className="event-timeline-list">
-                {(workspace.runtime.timeline ?? [])
+                {(runtime.timeline ?? [])
                   .filter((entry) =>
                     [
                       'command',
@@ -8328,7 +7263,7 @@ export function Workbench({
                       </span>
                     </div>
                   ))}
-                {(workspace.runtime.timeline ?? []).length === 0 && (
+                {(runtime.timeline ?? []).length === 0 && (
                   <div className="tool-empty">
                     <Bug /> 运行 Game 后显示 Command、生命周期、System 和
                     Event。
@@ -8338,6 +7273,8 @@ export function Workbench({
             )}
           </div>
         </section>
+          );
+        }}</WorkbenchRuntimePanelView>
         <input
           type="range"
           className="dock-resizer bottom-resizer"
@@ -8437,6 +7374,7 @@ export function Workbench({
         )}
       </div>
 
+      <CompleteChangeReview key={project.root} />
       {changeReview && (
         <ChangeSetReviewDialog
           key={changeReview.id}
@@ -8462,6 +7400,7 @@ export function Workbench({
           }}
         />
       )}
+      {sourceHandoff.prompt && <SourceHandoffDialog prompt={sourceHandoff.prompt} choose={sourceHandoff.choose} />}
       {textPrompt && (
         <div className="studio-dialog-backdrop">
           <dialog
@@ -8538,6 +7477,57 @@ export function Workbench({
         </div>
       )}
 
+      {modelBinding && (
+        <ModelResourceDialog
+          path={modelBinding.path}
+          initialResourceId={modelBinding.resourceId}
+          binding={modelBinding}
+          dirty={false}
+          onChanged={async () => {
+            setWorkspace(
+              unwrap(await window.aiGameStudio.workspace.snapshot()),
+            );
+            await loadSceneDocument(modelBinding.scene);
+          }}
+          onClose={() => setModelBinding(null)}
+        />
+      )}
+      {animationImportOpen && (
+        <AnimationImportDialog
+          files={workspace.files.map((file) => file.path)}
+          onClose={() => setAnimationImportOpen(false)}
+          onChanged={async () =>
+            setWorkspace(unwrap(await window.aiGameStudio.workspace.snapshot()))
+          }
+          onImported={async (path) => {
+            const updated = unwrap(
+              await window.aiGameStudio.workspace.snapshot(),
+            );
+            setWorkspace(updated);
+            const file = updated.files.find((item) => item.path === path);
+            if (!file)
+              throw new Error('动画源未出现在项目文件中，请刷新后重试。');
+            await openFile(file);
+          }}
+        />
+      )}
+      {modelImportOpen && (
+        <ModelImportDialog
+          reimport={modelReimportTarget}
+          files={workspace.files.map((file) => file.path)}
+          onClose={() => setModelImportOpen(false)}
+          onImported={async (importId) => {
+            const result = await execute('model.import.query', { importId });
+            const path = (result.data as { descriptorPath: string })
+              .descriptorPath;
+            const file = authoringSnapshot(result).files.find(
+              (candidate) => candidate.path === path,
+            );
+            if (file) await openFile(file);
+            else throw new Error('导入描述未出现在项目文件中，请刷新后重试。');
+          }}
+        />
+      )}
       <footer className="status-bar">
         <button onClick={() => setActivity('source-control')}>
           <GitBranch /> main
@@ -8545,13 +7535,13 @@ export function Workbench({
         <span>0 errors · 0 warnings</span>
         <span className="status-spacer" />
         <span>{project.manifest.defaultTarget}</span>
-        <span>
-          {workspace.runtime.status} · Tick {workspace.runtime.tick}
-        </span>
+        <WorkbenchRuntimeView store={runtimeStore}>{(runtime) => (
+          <span>{nativePreview.status && nativePreview.status.status !== 'idle' && !['running','paused','failed'].includes(runtime.status) ? `${nativePreview.status.status} · Tick ${nativePreview.status.tick}` : `${runtime.status} · Tick ${runtime.tick}`}</span>
+        )}</WorkbenchRuntimeView>
         <button onClick={() => setRightPanel('copilot')}>
           <Bot /> {codex?.account ? codex.status : '登录 Codex'}
         </button>
-        <button onClick={() => void onClose()}>关闭项目</button>
+        <button onClick={closeProject}>关闭项目</button>
       </footer>
     </main>
   );

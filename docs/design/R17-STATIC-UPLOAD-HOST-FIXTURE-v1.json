@@ -1,0 +1,12 @@
+{
+  "identity": "r17-static-upload-host-fixture/1",
+  "status": "FROZEN_BEFORE_REVISED_FIXTURE_RUN",
+  "parent": "docs/design/R17-PLAYER-DIAGNOSTIC-COMMANDS-v10.json",
+  "reason": "One sprite changing every5Ticks produced no captured call in all4 first64-read journeys although every read was valid. Independent same-root64-read diagnostic captured2 calls and cumulative18 real uploads; sparse call occurrence and observation/logging gaps cannot be reclassified as passing event delivery.",
+  "preservedFailure": "artifacts/engine-functional/R17/player-diagnostic-commands-v10/run-xX7xyY/result.json",
+  "diagnostic": "artifacts/engine-functional/r17-player-diagnostic-commands-v10/cadence-KT4Vta/result.json",
+  "fixture": "Five ordinary sprite objects each alternate atlas and their own content-distinct64x64 PNG every5Ticks, with per-object phase offset0..4. Assets are ordinary catalog/3 inputs and installed SDK writeField calls. Remaining59 sprites keep atlas; no private renderer APIs, flush, forced GPU writes, or fake event. Default cache admission/lifetime owns actual uploads. Two source variants, same64 reads and25ms spacing, synchronous original transcript flushing, two normal closes and all inherited/error assertions unchanged.",
+  "acceptance": "Each human/source/private-MCP journey must retain at least one actual static upload; all empty records remain in transcript. No numeric performance qualification and no weakening/removal of original failed4 rows.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

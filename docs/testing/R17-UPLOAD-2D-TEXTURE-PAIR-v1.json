@@ -1,0 +1,22 @@
+{
+  "identity": "r17-upload-2d-texture-pair/1",
+  "status": "FROZEN_BEFORE_FIXTURE_AND_MEASURED_ACTORS",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "originalCase": "P88-02-C4",
+  "parent": "artifacts/engine-functional/r17-player-upload-observer-pair/ready-analysis-jd_mx494/audit.json",
+  "presets": [
+    {"id":"sprite-atlas","sprites":64,"textures":1,"width":64,"height":64,"textureLogicalPayloadBytes":16384},
+    {"id":"texture-64","sprites":64,"textures":64,"width":256,"height":256,"textureLogicalPayloadBytes":16777216}
+  ],
+  "construction": [
+    "Create fresh neutral sprite fixtures using the existing historical SDK9 helper, then explicitly migrate only these fresh private copies to game-project/10 and native-ui-catalog/5 with one status panel. Compile through current ordinary compiler and image inspector. Preserve historical helpers, sources, evidence and installed contracts. Bind all generated source/package/compiler dependencies before measurement.",
+    "Both presets retain64 sprites with ordinary atlas/filter/material variety and the same two ordinary SDK tint/rotation writes per Tick. Sprite-atlas uses the existing64x64 shared image. Texture-64 uses64 deterministic unique256x256 PNGs, one per sprite with existing64x64 quarter-atlas coordinates scaled by4; this is a declared16MiB logical image workload, not maximum capacity or physical VRAM. Do not flush caches, force uploads, resize windows or change live clients.",
+    "Generate a separate immutable runtime measurement profile per preset after compiler preparation, before measured actors. Keep v5 paired method, off/uploads orders, five operations,8warm+100measured100ms slots and bounds. Exactly6 ordinary SDK10 windows per preset; no rerun on numeric result. Stop and retain a failed cell.",
+    "Before fixed sampling, both modes require two successive complete renderer-resources/3 snapshots with stable sourceSession/generation/device, advancing sourceTick/frame, all expected image path/hash/width*height*4 standalone allocations, and positive spriteInstances payload. Readiness is post-submission logical resource presence, not physical GPU completion, state equivalence or thermal steady state. Every readiness request is preserved. Control owner is checked separately. Existing100attempt/30second bound remains.",
+    "Prebind interpreter/native/source identities and hardware metadata, verify owned window title/PID/birth with96DPI and1280x720 before/after. Preserve raw slots, wire, dropped events, observer CPU, lateness, endpoint GPU reply and normal close. Report each preset/category/repetition independently;20requests per category is not100sample qualification. Full CPU/GPU-frame, state parity, physical memory and human/MCP/GUI overhead remain separate."
+  ],
+  "functionalCollection": "NOT_RUN",
+  "workloadCapacity": "NOT_QUALIFIED",
+  "performanceQualification": "NOT_RUN",
+  "formalAdmission": false
+}

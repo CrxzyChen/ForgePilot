@@ -1,0 +1,23 @@
+{
+  "identity": "r16-glyph-pair-failure-retirement/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": [
+    "P86-02-C1",
+    "P86-02-C2",
+    "P91-01-C3"
+  ],
+  "scope": "A failed glyph prepare releases every lease acquired by that call, including the current glyph if pair measureText throws. Existing independently held runs keep their leases. Preserve thrown error identity, successful geometry/pixels, original capacity and failure-session contracts.",
+  "cases": [
+    "cold-pair-failure",
+    "cached-pair-failure-with-held-run",
+    "late-pair-failure"
+  ],
+  "expected": [
+    "Original injected measurement error propagates by identity",
+    "Failed prepare restores entry lease sum to pre-call value before dispose",
+    "Independent held run remains releasable exactly once",
+    "Restored measurement can prepare/release normally with no hidden lease",
+    "Dispose leaves zero entries/leases/bytes"
+  ],
+  "limits": "No new budgets, no retry or failed-session continuation policy change, no RSS or whole-round qualification."
+}

@@ -1,0 +1,8 @@
+{
+  "identity": "r16-font-replacement-candidate/1",
+  "authority": "P85-01-C2;docs/design/R16-IMPLEMENTATION-STATUS.json pendingFontDecision",
+  "baseline": "Pinned NotoSansSC17772300bytes/SHA256a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da lacksU+FFFD. The inspected unmodified Sans2.004CJK candidate also lacks it. Frozen replacement policy currently rejects unsupported text explicitly.",
+  "construction": "Create an isolated renamed candidate retaining original CJK mappings,glyph identities,outlines,metrics and variable axes. Append a genuine U+FFFD contour from a separately downloaded,hashed,OFL-licensed NotoSans donor fixed at weight400/width100. Scale only the donor to the target units-per-em. Preserve existing hint/variation tables and add a constant replacement glyph. Retain both copyright/license notices and rename derived family/PostScript metadata. Do not map replacement to glyph0,an empty contour,OS fallback or generated bitmap.",
+  "checks": ["donor-license-and-real-replacement-outline", "original-font-mappings-outlines-and-metrics-preserved", "candidate-replacement-raster-and-coverage", "original-runtime-and-frozen-font-unchanged"],
+  "limits": "Candidate preparation only,not SDK adoption or font-policy approval. Owner must select replacement-font upgrade versus retained-font rejection before any frozen identity/semantics change. No install,publication,Studio chrome redesign,generated project maintenance or formal C2PASS. Candidate glyph raster does not prove both installed backends or the physical DPI matrix. All missing decisions remain pending."
+}

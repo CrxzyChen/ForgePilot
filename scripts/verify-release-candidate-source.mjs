@@ -1,10 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import {
-  captureReleaseSource,
-  qualifyReleaseSource,
-} from './release-source-provenance.mjs';
+import { captureReleaseSource, qualifyReleaseSource } from './release-source-provenance.mjs';
 
 const archive = resolve(process.argv[2] ?? '');
 const root = resolve(process.argv[3] ?? process.cwd());

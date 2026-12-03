@@ -1,0 +1,13 @@
+{
+  "identity": "native-scene-resume-boundary/1",
+  "task": "N08-05",
+  "status": "FROZEN_BEFORE_FIX",
+  "baseline": [
+    "artifacts/engine-product/N08/native-preview-input-persistence-JCcF72/result.json",
+    "artifacts/engine-product/N08/native-preview-input-persistence-E5eAcm/result.json"
+  ],
+  "sourceSnapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-scene-paused-baseline-2oo5tfzn",
+  "failure": "Actual SDK scene replacement reaches Tick0 and remains paused, no failed state; new scene save never runs. Prior input focus-loss and save acknowledgement succeeded.",
+  "cause": "Dispatcher samples core.paused after a persistence flight; core.decision continues charging old-world debt while the worker constructs replacement, and can auto-pause after100ms. Replacement clears debt but inherits that automatic pause.",
+  "required": "Capture user pause intent at persistence admission. Explicit Pause during flight or awaiting admission overrides resume. Fresh replacement resets old timeline only after validated replacement ACK. Non-replacement save, failure, delivery backpressure and existing overload policy remain unchanged. No early new-world Tick and no skipped reliable save receipt."
+}

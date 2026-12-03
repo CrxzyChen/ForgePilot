@@ -1,0 +1,16 @@
+{
+  "version": "r10-native-ui-player-scene-persistence/1",
+  "scope": "Ordinary catalog/4 multi-scene export with fresh-process dynamic UI disk restoration",
+  "rounds": 3,
+  "assertions": [
+    "Writer starts in entry scene, receives missing, switches to second scene and saves at its Tick 2",
+    "Fresh readers load the secondary scene from disk without executing entry scene beyond its load request",
+    "Restored Tick 2 displays 第二场景 · 已保存; continued Tick 6 displays 第二场景 · 第5帧",
+    "Current document is ui:second, state node is second:title, and menu:start binds input:next rather than the old input:move",
+    "Freshly mounted secondary UI has no focus and zero activation counters",
+    "All nine processes exit successfully and capture GPU surfaces, read processes keep slot bytes unchanged",
+    "Writer and continued reader match semantic presentation, with distinct process and session identities"
+  ],
+  "qualification": "NOT_RUN",
+  "notCovered": ["posted or physical input activation after restore", "corrupt saves", "full lifecycle or performance qualification"]
+}

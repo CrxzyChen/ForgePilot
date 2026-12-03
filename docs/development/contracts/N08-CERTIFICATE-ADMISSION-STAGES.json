@@ -1,0 +1,64 @@
+{
+  "identity": "n08-certificate-admission-stages/1",
+  "status": "FROZEN_BEFORE_BUILD_CAPTURE",
+  "createdAt": "2026-10-20T05:42:17.796370+00:00",
+  "basis": "artifacts/engine-product/N08/studio-engine-profile-prepared-jVOUbN/capture-UuIFRB/certificate-submit-stages-analysis.json",
+  "method": "Original 256RAF scalar observer with 16384 event limit. Existing certificate enqueue boundaries only, 12 consecutive subintervals. No new GL calls, browser trace, forced GC, screenshot polling or timing thresholds. Preserve original 4200 callbacks, 12 negative controls and process retirement. Refine admission into lifetime, actual TRANSFORM_FEEDBACK_ACTIVE query, JS capacity/range construction, nonempty check.",
+  "groups": {
+    "submit-renderer": [
+      "material",
+      "context",
+      "retention-matrices",
+      "camera-controls",
+      "budget-shadow",
+      "requests-demand",
+      "animation-budget"
+    ],
+    "submit-controller": [
+      "validation-actors",
+      "model-bindings"
+    ],
+    "submit-model": [
+      "model-plan",
+      "skin-list"
+    ],
+    "submit-pool": [
+      "admission",
+      "batch-plan",
+      "storage",
+      "deformation-submit",
+      "gather",
+      "certificate-submit"
+    ]
+  },
+  "invariants": [
+    "preserveDrawingBuffer=true,desynchronized=false,RAF-only,0/4msmax2tasks,oneinputreplacement;allvalidationandmainfencebarrier retained."
+  ],
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\prepare-animation-submit-stages.mjs": "a92f7d6eec5decc3ea23dad25ae1f5f9f382beb69547f1b370a398b63347fe3e",
+    "D:\\game-creator\\scripts\\engine-product\\capture-animation-submit-stages.mjs": "bd98671771c8e1900bcdeb3484123cca004f860007e37e34de6a91375116ed56",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-cadence-window.mjs": "3ff683ed8b6cd1128e8b67f055a35e7f11d36ba02956db2d365962ebc4e39311",
+    "D:\\game-creator\\scripts\\engine-product\\capture-cadence-passive.mjs": "eb98d91ace7aa0984b484b272f83b9cbb03710cbfafeddbbf4918c7fca8c71b7",
+    "D:\\game-creator\\scripts\\engine-product\\cadence-observer.mjs": "4e006e55ba447f49ad6273b5bca3181c11fcb26e193eaff76a8210745d5d0f4b",
+    "D:\\game-creator\\scripts\\engine-product\\cadence-passive-observer.mjs": "b26163689f5a7082c865db950eb785e0c45457a44237a555a9d5f9920008824f",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "7bba0126570b53158cba861e4b60d152c46ba458f1835fd53d06b48df0de9528",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-controller-model-resource.ts": "b6991cc172c7caf499f8e58f2ae3a69ac9258a8b70d999b14805f5e9c8f93ada",
+    "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-model-resource.ts": "8bebe5b7ad62117a758eed6701a8945c856c612d74bd6d6b4f8414a87112b1c4",
+    "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts": "44aa4507985f8d42dd5d1b70fb276d16105b7bd5f20d4df598f65bbfa3e6a541",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78",
+    "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb",
+    "D:\\game-creator\\studio\\animation\\native-controller-palette.ts": "935941eaebc80a7d4abe027b0865597030adaab058cef66878b61c688771f51f",
+    "D:\\game-creator\\studio\\animation\\native-controller-bounds.ts": "c7ba1b0b8b5bc34e2b5fc73427006fd1b21e1f6cd1080807c1f0ccf016cc1159",
+    "D:\\game-creator\\studio\\electron\\renderer\\controller-frame-bounds-cache.ts": "99e57e240ea36a8599cc2d312ad38acef9737d792bfe3e1a299e23f57449e25b",
+    "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts": "6f5fb7291d133abdcfd69184f3404f14f02564b97e854eb898f057cdcad1cb60",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-certificate-submit-stages.mjs": "f70b74c5f65ad1f92eaccd306b36ff28192837bcff4e170a440754d3a90a7179",
+    "D:\\game-creator\\scripts\\engine-product\\capture-certificate-submit-stages.mjs": "94abda5d64e8832ef8beab8d3fd6146e43603e73a11a6139acbbc32bd8db2109",
+    "D:\\game-creator\\scripts\\engine-product\\analyze-certificate-submit-stages.py": "13b9bd94a4a9068d55f8c52fcba7281eb4decb1398c7b1922e94a26971fd5847",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\bounds-joint-reuse-final-verification.json": "df045777c86284b650eb5fc6c1c5664f806a7ffe1d14ad0e87dd27e68996651e",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-certificate-admission-stages.mjs": "df269dae012d0d7c1a4fbe8352996f5f2078bafc466193518152e94295ebefe0",
+    "D:\\game-creator\\scripts\\engine-product\\capture-certificate-admission-stages.mjs": "7406b4303a086699c2b0644b7d8b7ae429fc7b48a38cd3635632ad39ac3c67ac",
+    "D:\\game-creator\\scripts\\engine-product\\analyze-certificate-admission-stages.py": "ae8b3d69c986be34be64ca39791b907382156c40cb70349e6977243abe57ee24",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-jVOUbN\\capture-UuIFRB\\certificate-submit-stages-analysis.json": "f843ce120edc776d102d74bb09baff6cee0e942bdb4bf61e0ab7d7fa9583121d"
+  }
+}

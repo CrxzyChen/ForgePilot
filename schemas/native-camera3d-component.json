@@ -1,0 +1,11 @@
+{
+ "type":"render:camera3d","label":"Camera 3D","fields":[
+  {"name":"fieldOfView","type":"number","default":60,"constraints":{"minimum":1,"maximum":179,"gpuFinite":true}},
+  {"name":"primary","type":"boolean","default":true},
+  {"name":"near","type":"number","default":0.1,"constraints":{"maximum":100,"positiveNormal":true}},
+  {"name":"far","type":"number","default":100,"constraints":{"maximum":1000,"positiveNormal":true}},
+  {"name":"clearColor","type":"color","default":"#08121f","constraints":{"opaqueColor":true}},
+  {"name":"projection","type":"string","default":"perspective","constraints":{"enum":["perspective","orthographic"]}},
+  {"name":"orthographicHeight","type":"number","default":30,"constraints":{"minimum":0.1,"maximum":100000,"positiveNormal":true}}
+ ]
+}

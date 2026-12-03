@@ -1,0 +1,22 @@
+/** Actual GPU experiment against isolated source overrides; default files untouched. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname,basename} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const manifest=resolve(process.argv[2]),spec=JSON.parse(readFileSync(manifest,'utf8'));
+const candidates=Object.fromEntries(spec.sources.map(r=>{assert.equal(hashFile(r.candidate),r.sha256);return[basename(r.path),r.candidate.replaceAll('\\','/')];}));
+const source=resolve('scripts/engine-product/check-draw-ready-cutover-gpu.mjs');let code=readFileSync(source,'utf8');const edits=[];
+const replace=(before,after)=>{assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});};
+code=code.replaceAll('N08-DRAW-READY-CUTOVER.json','N08-PENDING-INPUT-CUTOVER.json');
+replace("'draw-ready-cutover-gpu','ACTUAL_CANDIDATE_READY_TRANSITION_IN_RAF_CUTOVER_NOT_PERFORMANCE'","'pending-input-cutover-gpu','ISOLATED_ACTUAL_GPU_PENDING_CANCELLATION_WHOLE_LATEST_PIXELS'");
+const lookup=JSON.stringify(candidates)+"[args.path.replaceAll(String.fromCharCode(92),'/').split('/').at(-1)]";
+replace("let contents=readFileSync(args.path,'utf8');",`let contents=readFileSync(${lookup}??args.path,'utf8');`);
+replace("setup(api){api.onLoad({filter:/webgl3d-renderer",`setup(api){api.onLoad({filter:/EngineViewport[.]tsx$|viewport-frame-source[.]ts$/},args=>({contents:readFileSync(${lookup}??args.path,'utf8'),loader:args.path.endsWith('.tsx')?'tsx':'ts',resolveDir:dirname(args.path)}));api.onLoad({filter:/webgl3d-renderer`);
+replace("assert(after.samples.at(-1).heldForRaf>0,'GPU_PREPARATION_NOT_HELD_FOR_RAF');assert(replacements.every(r=>r.stage==='draw-ready'&&r.nextTick>r.previousTick));", "assert(replacements.some(r=>r.stage==='gpu-pending'),'GPU_PENDING_REPLACEMENT_NOT_EXERCISED');assert(replacements.every(r=>r.nextTick>r.previousTick));");
+replace("forcedGpuCompletionInRaf:true", "forcedGpuPendingCancellation:true");
+replace("[import.meta.filename,source,'docs/development/contracts/N08-PENDING-INPUT-CUTOVER.json'", "[import.meta.filename,"+[import.meta.filename,manifest,...spec.sources.map(r=>r.candidate)].map(p=>JSON.stringify(p)).join(',')+",source,'docs/development/contracts/N08-PENDING-INPUT-CUTOVER.json'");
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/pending-input-gpu-adapter-')),generated=join(out,'check.mjs');
+writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),manifest,manifestSha256:hashFile(manifest),edits,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

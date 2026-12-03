@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('artifacts/engine-product/N08/runtime-control-capture-adapter-QetCSL/capture.mjs');
+const priorPath=resolve('artifacts/engine-functional/N08/runtime-control-window/run-TIHDeM/result.json'),prior=JSON.parse(readFileSync(priorPath,'utf8'));
+assert.equal(prior.status,'PASS');assert.deepEqual(prior.failures,[]);assert.deepEqual(prior.changedInputs,[]);assert.equal(hashFile(source),prior.hashes[source]);
+const contract=resolve('docs/development/contracts/N08-CONTROL-RENDERER-CPU.json');
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/control-renderer-capture-adapter-'));
+let code=readFileSync(source,'utf8');const edits=[];
+function replace(before,after){assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});}
+replace("'runtime-control-window','ORDINARY_TOOLBAR_MENU_CONTROL_AND_GPU_DIAGNOSTIC_NOT_QUALIFICATION'","'control-renderer-cpu','ORDINARY_CURRENT_RENDERER_CPU_AND_GPU_DIAGNOSTIC_NOT_QUALIFICATION'");
+replace('    await delay(15000);',`    await cdp.call('Profiler.enable');await cdp.call('Profiler.setSamplingInterval',{interval:1000});await cdp.call('Profiler.start');
+    await delay(15000);const cpu=await cdp.call('Profiler.stop');await cdp.call('Profiler.disable');
+    const cpuPath=join(out,'renderer-cpu.json'),cpuText=JSON.stringify(cpu.profile);writeFileSync(cpuPath,cpuText);artifacts.push(cpuPath);state.cpu={path:cpuPath,sha256:hashFile(cpuPath),samples:cpu.profile.samples.length,durationMs:(cpu.profile.endTime-cpu.profile.startTime)/1000};saveState();
+    assert(cpu.profile.samples.length>0&&cpu.profile.samples.length<=40000);assert(Buffer.byteLength(cpuText)<=32*1024*1024);`);
+replace("state.measurement={status:'TIMELINE_CAPTURED',", "state.measurement={status:'CPU_AND_TIMELINE_CAPTURED',cpu:state.cpu,");
+replace('state.pause={roundTripMs:performance.now()-pauseStart,','state.pause={pausedStateReadRoundTripMs:performance.now()-pauseStart,');
+replace(JSON.stringify(resolve('scripts/engine-product/capture-runtime-control-ack.mjs')),JSON.stringify(resolve('artifacts/engine-product/N08/capture-runtime-control-ack-first.mjs')));
+replace('[process.argv[1],import.meta.filename,','[process.argv[1],import.meta.filename,'+[import.meta.filename,source,priorPath,contract].map(p=>JSON.stringify(p)).join(',')+',');
+const generated=join(out,'capture.mjs');writeFileSync(generated,code);
+writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),priorPath,priorSha256:hashFile(priorPath),contract,contractSha256:hashFile(contract),edits,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

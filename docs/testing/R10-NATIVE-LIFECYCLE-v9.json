@@ -1,0 +1,43 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-lifecycle/9",
+  "status": "FROZEN_EXPECTATIONS",
+  "previousRevision": "R10-NATIVE-LIFECYCLE-v8.json",
+  "fixture": {
+    "objects": 512,
+    "active": 256,
+    "cycles": 100,
+    "repetitions": 3,
+    "settleSeconds": 5,
+    "steadyWindowSeconds": 60,
+    "sampleIntervalMs": 500,
+    "retention": "Closed session wrappers retained for each trial to detect payload retention; no forced GC",
+    "warmupSeconds": 10,
+    "build": "release",
+    "idleWorkerPolicy": "R10-NATIVE-WORKER-IDLE-v1.json: 30000ms idle timeout. Observe natural expiration and wait five seconds before each 60-second steady window. Record 500ms memory observations during expiration; no forced cache drain.",
+    "diagnostics": "observeSdkAccess=true and observeSdkSpatial=true; presentation-components/4; current Studio diagnostic selection, no game UI or render surface instantiated"
+  },
+  "budgets": {
+    "privatePeakMiB": 1024,
+    "privateSteadyMiB": 768,
+    "privateGrowthMiB": 16
+  },
+  "expectations": [
+    "Each cycle opens an observed /5 project with presentation-components/4 with observeSdkAccess=true and observeSdkSpatial=true, runs 8 ticks, checkpoints/restores and runs 8 more, then queries active and static custom components through bounded native observation and closes",
+    "Restore keeps authoritative state and changes session identity; final active updates=16",
+    "After close plus five seconds, session worker lease released, native child exited, parent requests empty, transport/observer disposed and presentation cleared; one bounded idle worker normally remains during short cycles. Timeout policy applies to all sessions, not just the final cycle.",
+    "Three independent Node trials each run100 cycles; all recorded native PIDs have exited",
+    "Windows parent and native child private memory sampled while resident; parent first/last60-second steady-window median growth <=16MiB; peak <=1024MiB and final steady <=768MiB",
+    "No GPU path is instantiated; GPU counters N/A for this headless world/session test; QuickJS process memory included in native private bytes, not separately claimed VM-heap qualification",
+    "Before BOTH baseline and final steady windows, observe natural idle expiration plus five-second settle. Every steady sample asserts idle=0 and retiring=0; native and parent peaks include all resident and expiration samples. Keep 100 closed wrappers. Explicit pool shutdown only after final measurement or on failure.",
+    "Before and after checkpoint restore, each eight-Tick advance reports native-sdk-access-counters/1 with 16384 readField and 2048 writeField entries, no batch/view entries and no overflow; restored world counters reset instead of accumulating the prior eight ticks",
+    "Both pre-restore and resumed receipts contain native-sdk-spatial-counters/1 with query_spatial_snapshot=0 and overflowed=false: this unchanged /5 component workload performs no spatial queries. Nonzero spatial calls and physical/automatic replacement are tested separately by R10-NATIVE-SDK-SPATIAL-RESTORE-v1.json, not inferred here."
+  ],
+  "commands": [
+    "node scripts/check-r10-native-idle-memory.ts"
+  ],
+  "report": "artifacts/r10-native-lifecycle-v9/run-*/result.json",
+  "qualification": "NOT_RUN",
+  "scope": "P59-02 host/world/observer lifecycle; not Player/GPU/resource/audio/UI lifecycle or30-minute P63 soak",
+  "change": "Add the current Studio spatial observer alongside access observation, preserve the exact /5 512/256 component workload, three 100-cycle trials, windows, idle policy and all v8 memory budgets. Assert and archive both pre/post-restore spatial DTOs. Zero is expected because this fixture has no spatial calls; do not claim spatial-index memory qualification."
+}

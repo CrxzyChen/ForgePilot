@@ -1,0 +1,78 @@
+{
+  "identity": "n08-native-run-loop/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-20T18:51:17.686147+00:00",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\game-runtime.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-before-mi7g1s2o\\crates\\engine-runtime\\src\\bin\\game-runtime.rs",
+      "sha256": "e41a91ec6b3828ea9e95f9ddedf86c205a2b76caf1145e320d574f8f46a58952"
+    },
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\native-runtime\\session_schedule.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-before-mi7g1s2o\\crates\\engine-runtime\\src\\bin\\native-runtime\\session_schedule.rs",
+      "sha256": "1178d880c631a90b549733e5682c5f4786a4e2a5ff1f37da9b1049205ba80e00"
+    },
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\native_session.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-before-mi7g1s2o\\crates\\engine-runtime\\src\\native_session.rs",
+      "sha256": "c528cf1db6db103831b9d2d7f88acb803b0b0d3ad25c74239beffc77bf7bace8"
+    },
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\host_schedule.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-before-mi7g1s2o\\crates\\engine-runtime\\src\\host_schedule.rs",
+      "sha256": "3a23ebbb354f4fc88107ff142932e7a3ff999f8e38f1bc962888b9654e004a81"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\adapters\\native-runtime-client.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-before-mi7g1s2o\\studio\\runtime-host\\adapters\\native-runtime-client.ts",
+      "sha256": "cc7f1f97e88beebee07e1ce3bcd03c9e2323a940e3d9bfb4d295540b0136df3f"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-project-session.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-before-mi7g1s2o\\studio\\runtime-host\\native-project-session.ts",
+      "sha256": "8f1ebafa20fb511778e84e60460188b231492f806a139ef8de39c2ff28379951"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-before-mi7g1s2o\\studio\\workspace\\runtime-control-service.ts",
+      "sha256": "0f4ab7041be833c9d6db3d6a3c9168d1427f97c2ddd313dda058883d3546f899"
+    },
+    {
+      "source": "D:\\game-creator\\docs\\development\\ENGINE-PLAN.json",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-before-mi7g1s2o\\docs\\development\\ENGINE-PLAN.json",
+      "sha256": "4085cf921a7665c42c9ef60ef436ccdd0c5072b36b47514d663d11f2b25987a8"
+    }
+  ],
+  "baselineRuntime": "D:\\game-creator\\artifacts\\engine-product\\N08\\session-schedule-build-i7g0p8_7\\game-runtime.exe",
+  "baselineRuntimeSha256": "7e6485a6dafb18aa7b0fcfe123baa6be154cfb5365fd2f9a45171f5f4a0a8ce0",
+  "evidence": {
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-rejection-final-verification.json": "86be8d893ed9ef749a1e34eeaa55962db90a6f1375f5c8b0dc902eb5609ff79f",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\runtime-owner-timeline-final-verification.json": "c2ea28f27a1118ea139b735481abb6a2a6babce41d4fa62f982eb6cc7261c35e",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-BHL3nb\\capture-jFXI1O\\result.json": "92cd879a5f9f68dcedbcfa845eb123e3166d49aed79b9129c117c4cc333598bb"
+  },
+  "scope": "Explicit private --run-loop port in the existing game-runtime process. Resident world, QuickJS and shared HostSchedule remain on one native owner thread. Initial port delivery is not ordinary Studio adoption or performance qualification.",
+  "protocol": "native-run-loop/1",
+  "invariants": [
+    "One configure and resume initiate ordered native Ticks. No per-Tick request, permission or host receipt completion is necessary; cumulative bounded output credits are transport admission, not simulation authority.",
+    "A bounded stdin reader wakes the native owner during deadline waits. Inputs are schema validated, ordered, assigned actual target Tick in native admission, and reported on commit. No input replacement or silent dropping.",
+    "At most 256 ordinary queued inputs plus 256 verified boolean/number release entries; at most 256 inputs per Tick. Release reserve overflow fails closed. Regular overflow rejects before acceptance.",
+    "Only byte buffers cross native transport threads; ECS, VM and pose ownership never leave the native owner thread. Execution remains same NativeSession advance/controller paths with existing resource/pose/input validation.",
+    "Strict version, monotonic command and input identities, session/revision and expected sequence/Tick. No fallback to a different protocol. All response frames use explicit NBF1 with typed run-loop envelopes; raw f64 body remains exact.",
+    "Input frames <=256MiB, at most 16 queued frames and <=256MiB aggregate. Output <=4MiB/frame, 16 queued frames/64MiB; at most 64 unacknowledged commit frames/64MiB with 5000ms timeout. Overflow, malformed/truncated stream, EOF, output failure or invalid acknowledgement retires the process without retry.",
+    "Pause is a native commit boundary; no commit follows its acknowledgement until resume/step. Manual steps repay unchanged shared debt. Overload pauses preserving debt; only explicit restore resets authority.",
+    "Persistence requests pause before subsequent Tick unless matching outcomes are present; external I/O remains host owned. Restore/replacement only while paused with queued inputs explicitly cancelled. Failed execution cannot resume without replacement.",
+    "Close reports cancelled queued input identities, drains bounded replies, and terminates. Native I/O threads are process scoped; bounded shutdown reports uncertain delivery rather than hanging or claiming flush.",
+    "Ordinary Studio/Player, no-flicker renderer settings and adopted binary remain unchanged until real integration, lifecycle, complete ledger, 4200 draw and 120 input acceptance. Stable60Hz/60FPS remains unqualified."
+  ],
+  "acceptance": [
+    "Real binary autonomous commits with zero per-Tick requests",
+    "Input admitted during native deadline wait and observed in committed checkpoint; exact target receipts",
+    "Pause/resume/step, close/EOF, stale identities, malformed frames, input/release bounds",
+    "Credit exhaustion, bad ACK, consumer/write failure and failed guest cannot continue",
+    "Persistence wait and restore boundaries; binary pose framing",
+    "Ordinary integration and same fixed-load window/input measurement before adoption"
+  ],
+  "qualification": "NOT_RUN",
+  "productionAdopted": false
+}

@@ -1,0 +1,89 @@
+{
+  "identity": "engine-memory-acceptance/3",
+  "date": "2026-10-17",
+  "status": "ACTIVE",
+  "adoption": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\memory-v3-adoption\\adopted-2nboo_na\\approval.json",
+    "sha256": "7f2288df5b2c1aa40f911a960cb1b76edf48c9fe58f28eafaa1acd08d2e831ff"
+  },
+  "baseAcceptancePolicy": {
+    "path": "D:\\game-creator\\docs\\design\\ENGINE-ACCEPTANCE-POLICY-v2.json",
+    "sha256": "17235509eff96614c912684c8725bfc89ac75b45ba06132bd52a8b8ae0fe4669"
+  },
+  "supersedes": "Future memory qualification method only: replace independent universal platform-retention bounds with the owner-adopted finite-workload capacity-risk envelope. v2 functional/work/latency/capacity/retirement requirements and all original cases/dependencies remain. Old reports and proposal trials are historical, not qualification.",
+  "riskChoice": {
+    "reserveFraction": 0.2,
+    "reserveWindows": 10,
+    "growthFraction": 0.02
+  },
+  "memoryEnvelopesMiB": [
+    {
+      "scope": "runtime",
+      "existingRssHardCap": 512,
+      "proposedPrivateCommitHardCap": 512,
+      "qualificationPeakCeiling": 409.6,
+      "privateDriftBudgetPerWindow": 10.24
+    },
+    {
+      "scope": "Player",
+      "existingRssHardCap": 1024,
+      "proposedPrivateCommitHardCap": 1024,
+      "qualificationPeakCeiling": 819.2,
+      "privateDriftBudgetPerWindow": 20.48
+    },
+    {
+      "scope": "Studio owned viewport process tree",
+      "existingRssHardCap": 1536,
+      "proposedPrivateCommitHardCap": 1536,
+      "qualificationPeakCeiling": 1228.8,
+      "privateDriftBudgetPerWindow": 30.72
+    },
+    {
+      "scope": "R17 control process only",
+      "existingRssHardCap": 1024,
+      "proposedPrivateCommitHardCap": 1024,
+      "qualificationPeakCeiling": 819.2,
+      "privateDriftBudgetPerWindow": 20.48
+    }
+  ],
+  "hardRequirements": [
+    "All original work, input/order, close deadline, audio/font/canvas/native-child retirement and failure assertions pass; known retained retired owners fail even when numerically tiny.",
+    "Caches, active/retired pending operations and queues remain within declared owner limits; logical reservations reconcile to actual tracked backing storage where measurable. Missing material owner/child coverage is INCOMPLETE, never implicitly zero.",
+    "RSS and private commit stay inside their admitted peak envelopes with the declared reserve. No summation of different-time individual peaks.",
+    "Complete source/binary/runtime/fixture/observer/hardware identity;100ms finite native sampling (existingR16; new observer integration required forR18) with explicit missed-transient limitation, valid writer sealing and no original coverage failures.",
+    "Exact persistent PID/birth cohorts; missing/replaced persistent owners reject. Existing narrow verified finite-helper lifecycle proof may classify absent helper samples, but retains all helper bytes in tree samples and peaks.",
+    "No forced GC, cache trim, extra idle, adaptive warmup, process restart, omitted work or favorable rerun inside qualification. Diagnostic GC/snapshots remain separate and cannot substitute their resulting counters."
+  ],
+  "privateCommitDriftRule": {
+    "r16CycleWindow": "Keep original9warm+30measured cycles,3independent parents, all3finalDPIs. For each DPI use all ten after-close privateBytes observations. D=last-three median minus first-three median; S=Theil-Sen slope per original global reopen index multiplied by30. Require max(0,D,S)<=G for the tree, plus the no-cancellation guard below. Warmup remains fixed; no post-hoc plateau search.",
+    "noCancellation": "For each same-DPI persistent cohort compute Dp and Sp identically. Require sum(max(0,Dp))<=G AND sum(max(0,Sp))<=G. These are deliberately conservative growth-risk indices; they are not simultaneous physical peaks or a decomposition of the aggregate median. No shrinkage in one owner offsets another owner's growth. Finite helpers have no invented trend and remain included in aggregate/peak/resource checks.",
+    "sixtyMinuteWindow": "Keep originalR18duration and prescribed recovery/resource/device events. After the already frozen warmup, retain the full60minutes with a separately validated100ms native observer (legacy30second snapshots are insufficient). For each predeclared comparable workload/DPI/phase, form fixed one-minute private-commit medians, not chosen minima. Evaluate D between first/last three comparable bins and Theil-Sen slope against real minute timestamps times60, with the same tree and owner positive-sum guards. Each required stratum needs at least six non-overlapping comparable bins spanning at least30minutes; otherwise that comparison is INCOMPLETE and requires an explicitly frozen stratum schedule, not phase mixing or a claim of zero growth. All transient peaks remain under the whole-window cap.",
+    "rss": "Preserve original16/32/64MiB alerts and all RSS slopes/deltas. RSS-only growth does not fail the private-drift guard; RSS peak/reserve and resource failures remain blocking. Report such growth alongside commit/heap/owner observations without claiming a leak or a proven allocator cause.",
+    "statistics": "Deterministic engineering guard, not a statistical confidence statement. Do not treat adjacent native samples or ten per-DPI boundaries as independent experiments; do not pool repetitions or subtract idle slopes. Every required independent run must pass."
+  },
+  "r18CadenceCorrection": "Existing functional long runs used30second snapshots.100ms continuous native memory sampling is a new numeric measurement obligation, requiring its own observer equivalence and source-bound collection. Do not relabel or interpolate historical samples.",
+  "originalCases": [
+    "P86-02-C2",
+    "P89-02-C2",
+    "P91-01-C3",
+    "P91-02-C3"
+  ],
+  "methodCase": "P90-02-C4",
+  "readiness": {
+    "r16NumericEvaluator": "IMPLEMENTED_SUBCHECK_ONLY",
+    "r18NumericEvaluator": "IMPLEMENTED_SUBCHECK_ONLY",
+    "r17ControlGrowthWindow": "NOT_FROZEN",
+    "r18ObserverAndStratumSchedule": "NOT_VALIDATED",
+    "wholeProfileAdmission": "NOT_IMPLEMENTED"
+  },
+  "admissionRules": [
+    "Policy adoption is not qualification; all original assertions, lifetime, peak,margin,drift,identity,coverage and repetitions must pass.",
+    "New qualifying measurements must start after this adoption and their own workload/method freeze. Proposal reference trials cannot become qualifying runs.",
+    "Unknown or missing method/version/owner/phase input fails closed. Do not fall back to v2 independent-theoretical-calibration or declare a missing numeric dimension passed.",
+    "R17control1024MiB remains each control process only; no worker/tree budget inheritance. Freeze an explicit R17workload window before growth qualification.",
+    "R16requires9warm+30measured and3independent parents; R18keeps original fixture,warmup,duration andevents. Do not shrink work to achieve a comparable phase.",
+    "Do not promote P90-02-C4 from a numeric subcheck; method completeness is separate from future performance success."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

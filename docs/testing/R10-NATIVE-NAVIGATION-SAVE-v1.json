@@ -1,0 +1,24 @@
+{
+  "version": "r10-native-navigation-save/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Versioned bounded navigation state encoding and source-bound reconstruction without serializing native pointers or trusting saved derived routes",
+  "limits": {"bytes": 524288, "agents": 128, "pathPoints": 128, "replayIterationsPerAgent": 4096, "obstacles": 16},
+  "semantics": [
+    "Save binds semantic world ID, exact source/config hash and declared agents; no backend pointer, polygon handle or compact field is stored",
+    "Preserve obstacle catalog, mesh/destination revisions, task state, bounded follow cursor and shared pending queue order",
+    "Recreate each active native query against rebuilt geometry and reproduce its recorded iterations; compare derived path/state before accepting",
+    "A queued or searching task resumes at the same logical search progress; ready/cancelled/failed states do not become new destinations",
+    "Parse/admission/checksum/source/schema failures reject without mutating any live world; restore returns a separate candidate",
+    "Work counters describe the new instance, not fabricated restored historical work; host measures cold reconstruction separately",
+    "JSON integrity digest detects corruption, not authenticity; edited payloads still undergo independent structural and recomputation validation"
+  ],
+  "checks": [
+    "Round-trip queued, searching, ready-following, unreachable, outside, cancelled and source-invalidated states",
+    "Two active agents preserve round-robin order and subsequent per-step observations exactly",
+    "Obstacle-bearing navigation plus real physics checkpoint continue with identical movement/state from a mid-route save",
+    "Fresh-process decode/rebuild returns the same continued navigation trace for the same source and save",
+    "Truncated, oversized, checksum-mismatched, wrong schema/source/world/agent catalog, invalid tokens/queue/cursor and tampered derived routes reject",
+    "Validly rehashed malformed payload must not bypass admission; rejected restores leave existing world usable"
+  ],
+  "qualification": "NOT_RUN; core navigation persistence is not complete physics disk saves, production mailbox integration or full P60/P61 acceptance"
+}

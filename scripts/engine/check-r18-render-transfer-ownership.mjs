@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {MessageChannel} from 'node:worker_threads';
+import {deserialize} from 'node:v8';
+import {pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+import {mkdirSync,mkdtempSync,writeFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {build} from 'esbuild';
+import {readJson,hashFile,runEngineGate} from './evidence.ts';
+import {applyRuntimePublication,createRuntimeRenderPayloadOwner} from '../../studio/workspace/native-runtime-publication.ts';
+import {subscribeRuntimePublications} from '../../studio/workspace/runtime-publication-subscription.ts';
+
+if(!process.versions.electron){
+ const base=resolve('artifacts/engine-functional/r18-render-transfer-ownership');mkdirSync(base,{recursive:true});const out=mkdtempSync(base+'/check-'),bundle=out+'/check.mjs';
+ const built=await build({entryPoints:[process.argv[1]],outfile:bundle,platform:'node',format:'esm',bundle:true,metafile:true,external:['esbuild']});
+ writeFileSync(out+'/inputs.json',JSON.stringify(Object.fromEntries(Object.keys(built.metafile.inputs).map(p=>[resolve(p),hashFile(p)])),null,2)+'\n');
+ // The retained stream uses Electron's V8 serialization version. Run its real
+ // decoder rather than translating away undefined/typed/sparse values via JSON.
+ execFileSync(createRequire(import.meta.url)('electron'),[bundle],{env:{...process.env,ELECTRON_RUN_AS_NODE:'1'},windowsHide:true,stdio:'inherit'});
+ process.exit(0);
+}
+const frozenPath=resolve('artifacts/engine-functional/r18-render-transfer-ownership/baseline-38UGPB/frozen.json'),frozen=readJson(frozenPath);
+assert.equal(hashFile(frozenPath),'13ed2583428d414d1615d69a218de04424fb0bf177b73a25be61b27a737a8e91');
+assert.equal(hashFile(frozen.oracle.path),frozen.oracle.sha256);
+const original=await import(pathToFileURL(frozen.oracle.path).href);
+const capturePath='artifacts/engine-functional/R16/runtime-port-stream/run-wlFMxt/result.json',capture=readJson(capturePath),packetPath=capture.cases[0].details.packetFile;
+assert.equal(hashFile(packetPath),capture.artifactHashes[packetPath]);
+const packets=readJson(packetPath).map(p=>deserialize(Buffer.from(p,'base64')));
+const transfer=async value=>{const{port1,port2}=new MessageChannel();try{return await new Promise((yes,no)=>{port2.once('message',yes);port2.once('messageerror',no);port1.postMessage(value);});}finally{port1.close();port2.close();}};
+const freezeCheck=value=>{if(value&&typeof value==='object'){assert(Object.isFrozen(value));for(const child of Object.values(value))freezeCheck(child);}};
+function apply(module,owner,previous,packet){const next=module.applyRuntimePublication(previous,packet);if(next.renderSnapshot){const payload=owner(next.renderSnapshot.payload);return{...next,renderSnapshot:{...next.renderSnapshot,payload}};}return next;}
+const inputs=[process.argv[1],process.execPath,'scripts/engine/check-r18-render-transfer-ownership.mjs',frozenPath,frozen.oracle.path,capturePath,packetPath,...frozen.sources.map(s=>s.source)];
+await runEngineGate('R18','r18-render-transfer-ownership/1','render-transfer-ownership','PRIVATE_TRANSFER_FUNCTIONAL_AND_WORK_NOT_WINDOW_QUALIFICATION',[
+ {id:'real-port-historical-stream-complete-snapshot-oracle',async run(){let before,after;const oldOwn=original.createRuntimeRenderPayloadOwner(),own=createRuntimeRenderPayloadOwner('message-port-transfer/1');let frames=0;const kinds={};for(const p of packets){const message=await transfer(p);before=apply(original,oldOwn,before,structuredClone(p));after=apply({applyRuntimePublication},own,after,message);assert.deepEqual(after,before);if(after.renderSnapshot){freezeCheck(after.renderSnapshot.payload);frames++;}kinds[p.render.kind]=(kinds[p.render.kind]??0)+1;}return{messages:packets.length,frames,kinds,scope:'Historical128-message stream tests transport semantics only; current mixed workload qualification is separate.'};}},
+ {id:'transfer-isolation-sparse-values-and-invalid-graphs',async run(){const own=createRuntimeRenderPayloadOwner('message-port-transfer/1');const source={nested:{value:2},array:[1,,3],nan:NaN,zero:-0};const clone=await transfer(source);const result=own(clone);assert.equal(result,clone);freezeCheck(result);source.nested.value=9;assert.equal(result.nested.value,2);assert(!(1 in result.array));assert(Object.is(result.zero,-0));assert(Number.isNaN(result.nan));assert.equal(own(result),result);let rejects=0;for(const bad of[{x:new Date()},{x:new Map()},(()=>{const x={};x.x=x;return x;})()]){const old=original.createRuntimeRenderPayloadOwner(),next=createRuntimeRenderPayloadOwner('message-port-transfer/1');let expected;try{old(await transfer(bad));}catch(e){expected=e.message;}assert(expected);assert.throws(()=>next(structuredClone(bad)),e=>e.message===expected);rejects++;const good=own(await transfer({value:1}));assert.equal(good.value,1);}assert.throws(()=>createRuntimeRenderPayloadOwner('unknown'),/OWNERSHIP/);return{invalidGraphControls:rejects,failedGraphDoesNotPoisonNext:true,sparseAndNegativeZero:true,detached:true};}},
+ {id:'default-caller-copy-and-accessor-semantics-unchanged',run(){let oldReads=0,newReads=0;const old={get value(){oldReads++;return{n:oldReads};}},next={get value(){newReads++;return{n:newReads};}};const oldOwn=original.createRuntimeRenderPayloadOwner(),own=createRuntimeRenderPayloadOwner();for(let i=0;i<3;i++)assert.deepEqual(own(next),oldOwn(old));assert.equal(newReads,oldReads);assert(!Object.isFrozen(next));const source={a:{b:1}},copied=own(source);source.a.b=3;assert.equal(copied.a.b,1);assert(!Object.isFrozen(source.a));freezeCheck(copied);return{getterReads:newReads,callerUnfrozen:true,callerMutationIsolated:true};}},
+ {id:'subscription-refresh-missing-base-and-cancellation',async run(){let listener,refreshes=0;const published=[];const cancel=subscribeRuntimePublications(fn=>{listener=fn;return()=>{listener=undefined};},async()=>{refreshes++;},v=>published.push(v),'message-port-transfer/1');await Promise.resolve();await Promise.resolve();let count=0;for(const p of packets){listener(await transfer(p));count++;}assert.equal(published.length,count);const delta=packets.find(p=>p.render.kind==='reuse'||p.render.kind==='delta');assert(delta);const invalid=structuredClone(delta);invalid.render.baseSequence=-1;listener(await transfer(invalid));assert.equal(published.length,count);await Promise.resolve();await Promise.resolve();assert(refreshes>=2);const fresh=packets.find(p=>p.render.kind==='replace'&&p.render.snapshot);assert(fresh);listener(await transfer(fresh));assert.equal(published.length,count+1);const late=listener;cancel();late(await transfer(fresh));assert.equal(published.length,count+1);assert.equal(listener,undefined);return{messages:count,refreshes,failedDeltaNotPublished:true,freshBaselineRecovered:true,lateDeliveryIgnored:true};}},
+ {id:'ownership-descriptor-work-reduction',async run(){const seed=await transfer({drawables:Array.from({length:1024},(_,i)=>({id:'mesh:'+i,world:Array.from({length:16},(_,j)=>j%5===0?1:0),material:{r:0.5,g:0.6,b:0.7}})),activeSceneId:'scene'});const ownOriginal=original.createRuntimeRenderPayloadOwner(),own=createRuntimeRenderPayloadOwner('message-port-transfer/1');const oldGraph=structuredClone(seed),newGraph=await transfer(seed);const intrinsic=Object.getOwnPropertyDescriptor;let calls=0;Object.getOwnPropertyDescriptor=(...args)=>{calls++;return intrinsic(...args);};let oldResult,newResult,oldCalls,newCalls;try{const deepFreeze=o=>{if(o&&typeof o==='object'){for(const child of Object.values(o))deepFreeze(child);Object.freeze(o);}};deepFreeze(oldGraph);deepFreeze(newGraph);oldResult=ownOriginal(oldGraph);oldCalls=calls;calls=0;newResult=own(newGraph);newCalls=calls;}finally{Object.getOwnPropertyDescriptor=intrinsic;}assert.deepEqual(newResult,oldResult);assert(oldCalls>20000);assert.equal(newCalls,0);assert.equal(own(newResult),newResult);return{objects:1024,originalDescriptorReads:oldCalls,transferredDescriptorReads:newCalls,scope:'Frozen1024-mesh ownership work only; actual renderer latency and current mixed recovery remain separate.'};}}
+],inputs);

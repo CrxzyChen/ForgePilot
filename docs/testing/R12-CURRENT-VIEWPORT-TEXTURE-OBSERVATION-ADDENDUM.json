@@ -1,0 +1,10 @@
+{
+  "version": "r12-current-viewport-texture-observation/1",
+  "frozen": true,
+  "parent": "docs/testing/R12-CURRENT-VIEWPORT-REVALIDATION-CONTRACT.json",
+  "failure": "artifacts/engine-functional/R12/P74-01/run-pYWXly/result.json",
+  "observed": "Both actual600-frame windows pass all1024 main submissions,8 actual image requests,static upload and release assertions. Alias binding assertion fails11!==9: current linear composite allocates2 null-pixel framebuffer textures in addition to original white plus8 decoded content uploads.",
+  "routing": "Count texImage2D calls with9 arguments and explicitnull finalpixel argument as framebufferAllocations; imageUploads counts the remaining actualnonnull pixel-content calls. Record rawTextureUploads for every call and verify raw=image+framebuffer. Never derive counts from requested assets or exclude actualpixel uploads.",
+  "addedAssertions": "Raw texImage2D calls cannot recur in any hot frame. Original alias assertion9 and all original case identities/assertions remain unchanged. Per-frame actual mainCandidates1024 and mainSubmissions1024 remain required.",
+  "scope": "Versioned correctness observer update only. No production changes, fixture reductions, assertion weakening or performance acceptance. Originalfailed receipt/raw window results remain immutable."
+}

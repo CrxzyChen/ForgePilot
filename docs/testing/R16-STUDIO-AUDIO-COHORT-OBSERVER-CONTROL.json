@@ -1,0 +1,38 @@
+{
+  "identity": "r16-studio-audio-cohort-observer-control/1",
+  "status": "FROZEN_BEFORE_INSTRUMENTATION_CONTROL",
+  "failureBaseline": "artifacts/engine-functional/r16-audio-source-work/audit-sdsx3yxr/result.json",
+  "rawCapture": "artifacts/engine-functional/r16-studio-audio-source-work/run-2ZJIp3/result.json",
+  "originalSignalFailure": "artifacts/engine-functional/r16-studio-audio-signal-analysis/run-p84uvom4/result.json",
+  "purpose": "Separate rich work-observer timing from ordinary32voice startup/resume gain behavior before adopting instrumentation or claiming a product fix.",
+  "failureFacts": {
+    "originalSignals": {
+      "passed": 12,
+      "failed": 3,
+      "cases": ["resumed", "post-seek-gain-only", "master-half-once"]
+    },
+    "toneHz": 880,
+    "observedInitialPreCallContextTimes": [
+      0.032, 0.034666666666666665, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04
+    ],
+    "resumePreCallClockPhasorPrediction": 1.201972317803423,
+    "measuredResumeGainRatio": 1.5741865568859208,
+    "quantitativeCausalReproduction": "NOT_ESTABLISHED; prediction does not match measurement. Pre-call contextTime is not the actual source render-start frame."
+  },
+  "method": {
+    "parents": 2,
+    "order": ["rich-observer-off", "rich-observer-on"],
+    "journey": "Same ordinaryProject10/GameSDK2/fourclip/32voice700Tick journey in each independently owned current Studio process. Never shorten action windows or reduce workload.",
+    "commonObservation": "Retain original source-call/independent publication clocks, real WASAPI packets, QPC/UTC bridge and minimal load/decode pending flags on both sides. Exact original source parameters/calls/returns/throws remain unchanged.",
+    "independentVariable": "Existing rich source/work ledger serialization and prototype work wrappers enabled versus disabled; no product state/SDK/PCM/gain/scheduling change.",
+    "input": "Same normal addressed runtimeInput automation call on both sides while minimal actual pending flag is set; report if timing misses applicability, never substitute forced I/O stalls or a direct injected snapshot.",
+    "analysis": "Run all original15 signal assertions and original source-clock assertions without changed windows, tolerance or gain expectation. Retain both groups' failures and overhead separately. No repeat of the same pair to obtain green.",
+    "neutrality": "Compare exact32voice/96start/96stop/4decode, tick controls, endpoint and original signal outcomes. Passing one side is not proof of neutrality or whole-case acceptance.",
+    "counterCapacity": { "events": 8192, "bytes": 2097152, "overflow": "FAIL" }
+  },
+  "criteriaBudgetsWorkloadsOrSdkChanged": false,
+  "installationOrPublication": false,
+  "actualDistinctDeviceSwitch": "NOT_RUN",
+  "implementation": "NOT_IMPLEMENTED",
+  "qualification": "NOT_RUN"
+}

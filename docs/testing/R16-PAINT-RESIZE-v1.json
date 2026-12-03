@@ -1,0 +1,20 @@
+{
+  "identity": "r16-paint-resize/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "source": "D:\\game-creator\\artifacts\\engine-functional\\r16-paint-resize\\frozen-qh4_2geb\\surface.ts",
+  "sha256": "ea34d217e14bae2ea0bc9ee4928c90409c2d2760a0be372e90c0c8e11a608baf",
+  "originalCases": [
+    "P86-02-C1",
+    "P86-02-C2",
+    "P91-01-C3"
+  ],
+  "cases": [
+    "resize-dpi-1",
+    "resize-dpi-1.5",
+    "resize-dpi-2",
+    "staging-failure-atomicity",
+    "200-node-staging-bound"
+  ],
+  "requirement": "For each two-axis canvas resize, every intermediate logical RGBA area must be no larger than max(old area, target area). Setters must still run at most once per axis. Preserve exact completed pixels and geometric dimensions, bounded two-paint ownership, active-glyph leases, atomic visible frame on preparation failure and zero canvas storage at close.",
+  "scope": "Real Electron DOM canvas requested backing dimensions, not physical GPU allocations or whole-process memory qualification. Real receiver and pinned font, isolated host resource adapter. No budgets or failed-session continuation changed."
+}

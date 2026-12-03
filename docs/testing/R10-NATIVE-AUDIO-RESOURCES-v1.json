@@ -1,0 +1,14 @@
+{
+  "fixtureRevision": "native-audio-resource-admission/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "acceptanceId": "P62-01",
+  "expectations": [
+    "Explicit native-resource-catalog/2 admits content-hashed WAV audio metadata in native-project/6, /7 and /8; catalog /1 retains mesh-only and /7-/8 restrictions",
+    "Existing entry, catalog, file and total budgets, relative-path validation, unique semantic IDs and content fingerprints apply unchanged",
+    "Asset bytes stay out of simulation open; same-size content mutation rejects stale hashes and a new hash changes project revision",
+    "Single-scene audio metadata uses native-player/5; audio-capable scene catalogs use /6 and accept /2, /3, /5 children, without broadening /3 or /4",
+    "Ordinary project packaging includes declared audio paths in reachability; malformed or missing resources reject",
+    "This is resource admission and package metadata only, not codec validation, playback, SDK or audio qualification"
+  ],
+  "qualification": "NOT_RUN"
+}

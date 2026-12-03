@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {regionalFixture} from './fixture.mjs';
+import {prepareNativePlayerPackage} from '../../../studio/workspace/player-build-service.ts';
+import {prepareWebPlayerPackage} from '../../../studio/workspace/web-player-service.ts';
+const out=resolve('artifacts/engine-product/N13',`navigation-world-web-rejection-${process.argv[2]}`);mkdirSync(out);
+const root=join(out,'project');mkdirSync(root);regionalFixture(root);
+const manifest=JSON.parse(readFileSync(join(root,'project.aigame.json')));
+const native=prepareNativePlayerPackage(root,{id:manifest.id,name:manifest.name,version:'test'},manifest.entry.scene,manifest.engine.version);
+assert.equal(native.payload.runtime.native.program.navigation.version,'native-navigation/4');
+assert.equal(native.payload.runtime.native.program.navigation.regions.regions.length,96);
+assert.throws(()=>prepareWebPlayerPackage(root,{width:640,height:360,inputBindings:{}}),e=>e.code==='WEB_CAPABILITY_UNSUPPORTED');
+const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+writeFileSync(join(out,'result.json'),JSON.stringify({status:'PASS',cases:[{name:'valid-native-region-graph-source',status:'PASS'},{name:'web-navigation-rejected-before-export',status:'PASS'}],hashes:Object.fromEntries(['studio/workspace/web-player-service.ts','studio/compiler/native-navigation.ts','studio/compiler/native-navigation-regional.ts','scripts/engine-product/navigation-world/fixture.mjs','scripts/engine-product/navigation-world/web-rejection.mjs'].map(p=>[p,sha(p)])),scope:'A valid source compiling to native-navigation/4 is explicitly unsupported by Web; no new Web navigation support.'},null,2)+'\n',{flag:'wx'});
+console.log('PASS valid native regional navigation; explicit Web rejection');

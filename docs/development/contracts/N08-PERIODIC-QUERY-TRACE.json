@@ -1,0 +1,8 @@
+{
+  "identity": "n08-periodic-query-trace/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "before": "artifacts/engine-product/N08/pose-source-progress-3y3ogkvo/result.json",
+  "question": "With current source-pose reuse, does a synchronous full workspace snapshot overlap the remaining ordinary-window overload? Prior native/worker diagnostics changed high-frequency overhead; do not infer a unique cause from those timings or a single run length.",
+  "method": "Use the existing isolated full ordinary builder with only registry snapshot, query-copy and overload scalar hooks. Remove scheduled advance, publication, scheduler acknowledgement and Worker hooks. Capture256bounded rows with explicit drop count, no payload retention or additional reads; flush at existing retirement. Include the current sole-waiter metadata clone. Keep1198objects32actors,1280x720,4200draw requirement and100ms protection. No profiler or parallel build during capture.",
+  "scope": "One diagnostic attempt; original window assertions and failure remain authoritative. Overlap can establish a local contributor, not all failure causes, CPU time or complete performance qualification."
+}

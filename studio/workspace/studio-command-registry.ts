@@ -1,95 +1,213 @@
+import { projectTrashPath } from '../contracts/project-trash.ts';
+import { SceneResourceContextReader } from './scene-resource-context.ts';
+import {WORLD_COMMANDS} from '../contracts/script-debug-world.ts';
+import {SCRIPT_DEBUG_SAVE_COMMAND} from '../contracts/script-debug-save.ts';
+import {SCRIPT_DEBUG_PROGRESS_COMMAND} from '../contracts/script-debug-progress.ts';
+import type { FileState } from '../contracts/project-transaction.ts';
+import { prepareLocalAudioImport } from './local-audio-import.ts';
+import { planSharedAssetInstall } from '../asset-library/project-install.ts';
+import { planEnvironmentApply } from '../environment/project.ts';
+import { readNativePreviewObservation } from './native-preview-observation.ts';
+import { NATIVE_PREVIEW_COMMANDS } from '../contracts/native-preview.ts';
+import {
+  NativePreviewService,
+  validatePreviewArguments,
+} from './native-preview-service.ts';
+import {
+  workspaceSyncCostPhase,
+  workspaceAsyncCostPhase,
+} from './workspace-command-cost.ts';
+import { PLAYER_DIAGNOSTIC_COMMANDS } from '../commands/player-diagnostic-commands.ts';
+import { PlayerDiagnosticService } from './player-diagnostic-service.ts';
+import {
+  changeSetResourceMime,
+  isImportedModelSourceReviewPath,
+} from '../contracts/changeset-resource-review.ts';
+import {
+  prepareNativeReplayAdmission,
+  assertNativeReplayAdmissionCurrent,
+} from './native-replay-admission.ts';
+import {
+  prepareNativeTestAdmission,
+  assertNativeTestAdmissionCurrent,
+} from './native-test-admission.ts';
+import { NATIVE_LIVE_TOOLS } from '../commands/native-live-tools.ts';
+import { NativeUiPublicationQueue } from '../presentation/native-ui-publication.ts';
+import type { NativeUiPresentationPublication } from '../contracts/native-ui-view-v2.ts';
+import { NativeUiPublicationDeliveryV2 } from '../presentation/native-ui-delivery-v2.ts';
+import { usesNativeRuntime } from '../compiler/native-project-contract.ts';
+import { startAnimationQuery } from '../animation/animation-query-client.ts';
+import { NativeStudioRuntime } from './runtime-control-service.ts';
+import { NativeRuntimeOwnerHost } from './runtime-owner-host.ts';
+import { NATIVE_UI_COMMANDS } from '../commands/native-ui-commands.ts';
+import {
+  RuntimePublicationEncoder,
+  type RuntimePublication,
+  type RuntimePublicationOwnership,
+} from './native-runtime-publication.ts';
+import { resolveWorkspacePath } from '../compiler/project-path.ts';
+import { assertWorkspaceFilePaths } from '../compiler/resource-path.ts';
+import { assertChangeSetProposalBudget } from './changesets/proposal-admission.ts';
+import { WorkspaceGitStatus, parseGitStatus, projectGitStatus } from './workspace-git-status.ts';
+import {
+  SOURCE_CONTROL_READ_COMMANDS,
+  WorkspaceSourceControlReads,
+} from './source-control-reads.ts';
+import { NativeUiAuthoringService } from './native-ui-authoring-service.ts';
+import { WorkspaceJsonDiagnostics } from './workspace-json-diagnostics.ts';
+import { sceneComponentFieldDiagnostics } from './scene-component-diagnostics.ts';
+import { WorkspaceTransactions } from './transactions/index.ts';
+import { hasPendingWorkspaceTransaction } from './transactions/read-guard.ts';
+import { validateNativeAuthoringSource } from './native-authoring-source-validation.ts';
+import { defineInputAction } from './input-action-authoring.ts';
+
+import { ANIMATION_BACKGROUND_COMMANDS } from '../animation/animation-background-commands.ts';
+import type { ProjectAsset } from '../contracts/commands/asset-jobs.ts';
+import { describeRuntimeSdk } from '../capabilities/game-sdk-description.ts';
+import {NATIVE_DEBUG_UNAVAILABLE} from '../contracts/native-debug-capabilities.ts';
+import {SCRIPT_DEBUG_COMMANDS} from '../contracts/script-debug.ts';
+import { assertDescriptorReturnBudget } from '../capabilities/descriptor-return-admission.ts';
+import { bundledCapabilityReferences } from '../capabilities/capability-runtime-catalog.ts';
+import {
+  type TransactionIdentity,
+  type TransactionReceipt,
+} from './workspace-transaction-receipts.ts';
+import { previewAnimationBoneLod } from '../animation/animation-bone-lod-authoring.ts';
+import { scanAnimationReferences } from '../animation/animation-reference-scan.ts';
+import { previewAnimationEvents } from '../animation/animation-events-authoring.ts';
+import { previewAnimationSockets } from '../animation/animation-socket-authoring.ts';
+import { previewAnimationConstraints } from '../animation/animation-constraints-authoring.ts';
+import { previewAnimationLod } from '../animation/animation-lod-authoring.ts';
+import { previewAnimationRetarget } from '../animation/animation-retarget-authoring.ts';
+import { previewAnimationMorph } from '../animation/animation-morph-command.ts';
+import { previewAnimationMorphRetarget } from '../animation/animation-morph-retarget-command.ts';
+import { previewAnimationMorphMigration } from '../animation/animation-morph-migration.ts';
+import { previewAnimationMachine } from '../animation/animation-machine-authoring.ts';
+import { previewAnimationLayerStack } from '../animation/animation-layer-stack-authoring.ts';
+import type { AnimationResourcePreviewInput } from '../animation/animation-resource-preview.ts';
 import { createHash, randomUUID } from 'node:crypto';
+import { animationQueries } from '../commands/domains/animation-queries.ts';
+import { assertAnimationSourcePath } from '../animation/animation-source-path.ts';
+import { parseAnimationSource } from '../resource-validation/animation-source.ts';
+import { animationProjectDependencies } from '../animation/animation-project-dependencies.ts';
+import {
+  modelPreviewSettingsHash,
+  MODEL_PREVIEW_SETTINGS_PATH,
+  parseModelPreviewSettings,
+} from '../model/model-preview-settings.ts';
+import { modelObservationFocus } from '../model/model-observation-focus.ts';
+import { modelObservationSelection } from '../model/model-observation-views.ts';
+import { modelObservationLighting } from '../model/model-observation-lighting.ts';
 import { spawnSync } from 'node:child_process';
 import {
-  copyFileSync,
   existsSync,
   mkdirSync,
   readFileSync,
+  realpathSync,
   readdirSync,
   renameSync,
-  rmSync,
   statSync,
   writeFileSync,
 } from 'node:fs';
+import { basename, dirname, extname, join, relative, resolve } from 'node:path';
+import { localProjectNamespace, parseProjectManifest, readProjectManifest } from '../project/project-schema.ts';
 import {
-  basename,
-  dirname,
-  extname,
-  isAbsolute,
-  join,
-  relative,
-  resolve,
-} from 'node:path';
-
-import { readProjectManifest } from '../project/project-schema.ts';
-import { ProjectError } from '../project/project-types.ts';
+  installedModelKnowledgeTemplates,
+  planModelKnowledgeUpgrade,
+} from '../project/model-knowledge-plan.ts';
+import {
+  ModelAuthoringService,
+  MODEL_MUTATING_COMMANDS,
+  MODEL_READ_COMMANDS,
+} from '../model/model-authoring-service.ts';
+import { buildModelArtifact } from '../model/model-build.ts';
+import { parseModelRecipe, MODEL_LIMITS } from '../model/model-recipe.ts';
+import { readAuthoringDocument } from '../model/authoring-document-read.ts';
+import { loadProjectMaterialDependencies } from '../model/project-material-dependencies.ts';
+import { parseMaterialSource } from '../model/material-source.ts';
+import { MaterialAuthoringService } from '../model/material-authoring-service.ts';
+import { captureModelObservation } from '../model/model-observation-capture.ts';
+import { modelObservationDiagnostic } from '../model/model-observation-diagnostic.ts';
+import {
+  startAnimationApproval,
+  startAnimationImportInspection,
+  startModelObservationPrepare,
+} from '../model/model-import-preview-executor.ts';
+import { assertModelTransactionPaths } from '../compiler/resource-path.ts';
+import { hasModelTransactionFiles } from '../model/model-transaction-paths.ts';
+import { modelJobCommands } from '../commands/domains/model-jobs.ts';
+import { historyCommands } from '../commands/domains/history.ts';
+import { ProjectError } from '../contracts/project.ts';
 import type {
   WorkspaceCommandResult,
+  WorkspaceCommandReceipt,
   WorkspaceFile,
   WorkspaceFileKind,
-  WorkspaceHistorySummary,
   WorkspaceSnapshot,
+  WorkspaceMetadataSnapshot,
   StudioWorkspaceState,
 } from './workspace-types.ts';
 import { StudioLanguageService } from './studio-language-service.ts';
 import {
   SCENE_AUTHORING_COMMANDS,
+  type AuthoringFileState,
+  parseSceneDocument,
+  prefabInstanceSource,
   SceneAuthoringService,
-  type SceneDocument,
 } from './scene-authoring-service.ts';
+import {prepareSceneFileMove,assertRuntimeSourceTrash} from './scene-runtime-authoring.ts';
+import { planComponentFieldDefaults } from './component-field-upgrade.ts';
+import { sceneProjectComponents } from './scene-component-registry.ts';
+import { sameRuntimeSource } from './scene-runtime-sources.ts';
+import { inspectGameRuntimeSelection } from '../capabilities/runtime-support.ts';
+import { type SceneDocument } from '../contracts/scene-documents.ts';
 import {
   capabilitiesFor,
   capabilitiesForProject,
+  projectComponents,
   parseProjectComponents,
 } from '../capabilities/capability-registry.ts';
 import {
-  ProjectScriptRuntime,
   type ProjectRuntimeResult,
   type RunProjectOptions,
   type RuntimeBreakpoint,
-} from '../runtime/project-script-runtime.ts';
-import { RuntimeSessionService } from '../runtime/runtime-session-service.ts';
+} from '../contracts/runtime-observation-types.ts';
+import { startChangeSetPreview } from './changesets/preview-task.ts';
 import {
   RuntimeTestReportStore,
   persistRuntimeTestReport,
-} from '../runtime/runtime-test-reports.ts';
-import {
-  readRuntimeInputLog,
-  saveRuntimeInputLog,
-} from '../runtime/runtime-input-log.ts';
-import {
-  parseRuntimeAssertions,
-  type RuntimeTestAssertion,
-} from '../runtime/runtime-test-assertions.ts';
-import { projectSceneToRenderSnapshot } from '../runtime/runtime-projection.ts';
+} from './runtime-test-reports.ts';
+import { readRuntimeInputLog } from '../runtime-host/runtime-input-log.ts';
+import { assertGameSdkProject } from '../compiler/game-sdk-contract.ts';
+import { installedCapabilityTests } from '../capabilities/installed-capability-test-catalog.ts';
+import { parseRuntimeAssertions } from './runtime-test-assertions.ts';
+import { type RuntimeTestAssertion } from '../contracts/runtime-test-data.ts';
+import { validateSceneSocketBindings } from '../animation/animation-socket-authoring-binding.ts';
 import {
   RuntimeObservationService,
-  runtimeStateHash,
   type RuntimeObservation,
-} from '../runtime/runtime-observation-service.ts';
-
-type FileState = {
-  path: string;
-  content: string | null;
-  encoding?: 'utf8' | 'base64';
-};
-type HistoryEntry = {
-  id: string;
-  label: string;
-  createdAt: string;
-  before: FileState[];
-  after: FileState[];
-};
-type HistoryFile = {
-  schemaVersion: '1.0.0';
-  cursor: number;
-  entries: HistoryEntry[];
-};
-type PendingTransaction = {
-  schemaVersion: '1.0.0';
-  phase: 'prepared' | 'applied';
-  entry: HistoryEntry;
-};
+} from './runtime-observation-service.ts';
+import { ModelResourceService } from '../model/model-resource-service.ts';
+import { verifyModelQueryReceipt } from '../model/model-query-receipt.ts';
+import { queryModelResourceReferences } from '../model/model-resource-references.ts';
+import { queryModelContextReferences } from '../model/model-context-references.ts';
+import { ModelImportService } from '../model/model-import-service.ts';
+import { planImportInputRetirement } from '../model/model-import-input-retirement.ts';
+import { admitSharedAssetVersionCandidate } from '../asset-library/version-candidate-admission.ts';
+import { nativeUiCompilerBackendV2 } from '../compiler/native-ui-backend-v2.ts';
+import { workspaceFingerprint } from './workspace-fingerprint.ts';
+import { tmpdir } from 'node:os';
+import { AnimationImportService } from '../animation/animation-import-service.ts';
+import { queryAnimationImport } from '../animation/animation-import-query.ts';
+import {
+  startImportedPreview,
+  startImportedInspection,
+  startImportedReimport,
+  startStagedImportInspection,
+  startModelResourcePreview,
+  startAnimationResourcePreview,
+  startModelResourceQuery,
+} from '../model/model-import-preview-executor.ts';
 
 const EXCLUDED_DIRECTORIES = new Set([
   '.git',
@@ -100,7 +218,16 @@ const EXCLUDED_DIRECTORIES = new Set([
 ]);
 const MAX_TEXT_BYTES = 4 * 1024 * 1024;
 export const STUDIO_COMMANDS = [
+  ...SCRIPT_DEBUG_COMMANDS,...WORLD_COMMANDS,
+  SCRIPT_DEBUG_PROGRESS_COMMAND,
+  SCRIPT_DEBUG_SAVE_COMMAND,
+  'environment.preset.apply',
+  'asset.library.install',
+  'capability.test.list',
+  'capability.test.run',
   'project.refresh',
+  'project.model_knowledge.preview',
+  'project.model_knowledge.install',
   'project.validate',
   'diagnostics.list',
   'project.search',
@@ -122,9 +249,12 @@ export const STUDIO_COMMANDS = [
   'source-control.remote.list',
   'source-control.remote.fetch',
   'scene.list',
+  'model.observe',
   'scene.inspect',
+  'scene.sockets.read',
   'scene.object.pick',
   'component.types',
+  'runtime.sdk.describe',
   'resource.dependencies',
   'resource.missing',
   'prefab.overrides',
@@ -133,6 +263,7 @@ export const STUDIO_COMMANDS = [
   'test.discover',
   'capability.set',
   'asset.generated.import',
+  'asset.local_audio.import',
   'project.file.write',
   'project.file.create',
   'project.file.rename',
@@ -147,10 +278,15 @@ export const STUDIO_COMMANDS = [
   'runtime.pause',
   'runtime.step_tick',
   'runtime.advance_ticks',
+  'runtime.switch_scene',
+  ...NATIVE_UI_COMMANDS,
   'runtime.export_input_log',
   'runtime.input',
   'runtime.run_replay',
   'runtime.read_trace',
+  'runtime.read_costs',
+  ...PLAYER_DIAGNOSTIC_COMMANDS,
+  ...NATIVE_PREVIEW_COMMANDS,
   'runtime.capture_frame',
   'runtime.navigate_checkpoint',
   'runtime.observation.read',
@@ -160,12 +296,60 @@ export const STUDIO_COMMANDS = [
   'debug.breakpoint.remove',
   'debug.watch.set',
   'debug.watch.remove',
-  'history.undo',
-  'history.redo',
+  ...historyCommands.commands,
   ...SCENE_AUTHORING_COMMANDS,
+  ...MODEL_MUTATING_COMMANDS,
+  ...MODEL_READ_COMMANDS,
+  ...animationQueries.commands,
+  'animation.import.reimport',
+  'animation.import.create',
+  'animation.machine.write',
+  'animation.layer_stack.write',
+  'animation.sockets.write',
+  'animation.constraints.write',
+  'animation.bone_lod.write',
+  'animation.lod.write',
+  'animation.retarget.write',
+  'animation.morph.write',
+  'animation.morph.migrate',
+  'animation.morph.retarget.write',
+  'animation.events.write',
+  ...modelJobCommands.commands,
+  'model.resource.publish',
+  'model.resource.query',
+  'model.resource.references',
+  'model.context.references',
+  'model.resource.bind',
+  'model.import.inspect',
+  'model.import.query',
+  'model.import.preview_edit',
+  'model.import.preview_reimport',
+  'model.import.reimport',
+  'model.import.edit',
+  'model.import.create',
+  'model.import.duplicate',
+  'model.import.preview_duplicate',
+  'model.import.preview_retire_inputs',
+  'model.import.retire_inputs',
 ] as const;
 
 export const STUDIO_MUTATING_COMMANDS = new Set<string>([
+  'environment.preset.apply',
+  'asset.library.install',
+  'animation.morph.write',
+  'animation.morph.migrate',
+  'animation.morph.retarget.write',
+  'animation.retarget.write',
+  'animation.import.reimport',
+  'animation.import.create',
+  'animation.machine.write',
+  'animation.layer_stack.write',
+  'animation.sockets.write',
+  'animation.constraints.write',
+  'animation.bone_lod.write',
+  'animation.lod.write',
+  'animation.events.write',
+  'project.model_knowledge.install',
   'project.file.write',
   'project.file.create',
   'project.file.rename',
@@ -173,17 +357,40 @@ export const STUDIO_MUTATING_COMMANDS = new Set<string>([
   'project.file.trash',
   'project.replace',
   ...SCENE_AUTHORING_COMMANDS,
+  ...MODEL_MUTATING_COMMANDS,
+  'model.resource.publish',
+  'model.resource.bind',
+  'model.import.create',
+  'model.import.duplicate',
   'input.define_action',
+  'model.import.edit',
+  'model.import.reimport',
+  'model.import.retire_inputs',
   'collision.define_rule',
   'capability.set',
   'asset.generated.import',
+  'asset.local_audio.import',
 ]);
 
 export type StudioCommandRegistryOptions = {
+  /** Desktop host selects asynchronous ownership; never a project/tool argument. */
+  runtimeOwner?: 'studio-runtime-owner/1';
+  runtimeExecution?: 'native-run-loop/1';
+  /** Trusted measurement port; never accepted from tool/project arguments. */
+  nativeCommitCollection?: import('../contracts/native-commit-ledger.ts').NativeStudioCommitCollection;
   projectRoot: string;
   kernelCliPath: string;
-  scriptHostPath?: string;
+  worldRuntimePath?: string;
   playerExecutablePath?: string;
+  /** Trusted deployed engine font, never project data. */
+  uiFontPath?: string;
+  /** Trusted original project root for input-cache reads in ChangeSet preview clones. */
+  modelInputProjectRoot?: string;
+  /** Host-supplied context, never accepted from model tool arguments. */
+  getModelCompletionContext?: () => {
+    completionRunId: string;
+    planStepId: string | null;
+  } | null;
 };
 
 function hash(source: string): string {
@@ -250,6 +457,8 @@ function mimeFor(path: string): string {
       return 'audio/wav';
     case '.ogg':
       return 'audio/ogg';
+    case '.glb':
+      return 'model/gltf-binary';
     case '.obj':
       return 'model/obj';
     default:
@@ -257,52 +466,156 @@ function mimeFor(path: string): string {
   }
 }
 
+type ImportedAssetRegistration = {
+  id?: string;
+  path?: string;
+  source?: { type?: string; originalName?: string };
+};
+
+function importedAssetTarget(
+  root: string,
+  namespace: string,
+  originalName: string,
+  safeName: string,
+  assets: ImportedAssetRegistration[],
+): { id: string; path: string; index: number } {
+  const stem = safeName
+    .replace(/\.[^.]+$/u, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/gu, '-');
+  const qualifiedStem = `asset-${hash(originalName)}`;
+  const candidates = [
+    { id: `${namespace}:asset/${stem}`, path: `assets/imported/${safeName}` },
+    {
+      id: `${namespace}:asset/${qualifiedStem}`,
+      path: `assets/imported/${qualifiedStem}${extname(safeName)}`,
+    },
+  ];
+  let available: (typeof candidates)[number] | undefined;
+  for (const candidate of candidates) {
+    const pathKey = candidate.path.toLowerCase();
+    const owners = assets.filter(
+      asset => asset.id === candidate.id ||
+        (typeof asset.path === 'string' && asset.path.toLowerCase() === pathKey),
+    );
+    const owner = owners[0];
+    if (
+      owners.length === 1 &&
+      owner.id === candidate.id &&
+      owner.path === candidate.path &&
+      owner.source?.type === 'import' &&
+      owner.source.originalName === originalName
+    ) {
+      // A reimport keeps its assigned ID even if the shorter name has since become free.
+      return { ...candidate, index: assets.indexOf(owner) };
+    }
+    if (!available && owners.length === 0 && !existsSync(resolveWorkspacePath(root, candidate.path))) {
+      available = candidate;
+    }
+  }
+  if (available) return { ...available, index: -1 };
+  throw new ProjectError('WORKSPACE_ASSET_IMPORT_CONFLICT', `资源名称或路径已被占用：${originalName}`);
+}
+
 export class StudioCommandRegistry {
+  readonly #options: StudioCommandRegistryOptions;
   readonly #root: string;
+  readonly #gitStatus: WorkspaceGitStatus;
+  readonly #sourceControlReads: WorkspaceSourceControlReads;
+  readonly #jsonDiagnostics = new WorkspaceJsonDiagnostics();
+  readonly #sceneResourceContext = new SceneResourceContextReader();
+  #snapshotQuery: { promise: Promise<WorkspaceSnapshot>; readers: number } | undefined;
+  #metadataQuery: Promise<WorkspaceMetadataSnapshot> | undefined;
   readonly #kernelCliPath: string;
-  readonly #historyPath: string;
-  readonly #pendingPath: string;
+  readonly #modelInspectorPath: string;
+  readonly #modelInputProjectRoot: string;
+  // Set only by createPreviewRegistry: the outer ChangeSet owns this scratch,
+  // including cleanup after its worker is cancelled during cold compilation.
+  #modelCandidateScratchRoot: string | undefined;
+  readonly #modelTextureAbort = new AbortController();
+  #modelTextureTail: Promise<unknown> = Promise.resolve();
+  #modelTextureRequests = 0;
+  readonly #historyPersistence: 'disk' | 'memory';
+  #transactionOwner: WorkspaceTransactions | undefined;
+  get #transactions(): WorkspaceTransactions {
+    return (this.#transactionOwner ??= new WorkspaceTransactions(
+      this.#root,
+      (path, source, candidates) => {
+        this.#validateCandidate(path, source, candidates);
+        if (candidates)
+          new MaterialAuthoringService(this.#root).validateApprovedSource(path, source, candidates);
+      },
+      this.#historyPersistence,
+    ));
+  }
+  #ensureReadableSources(): void {
+    // A different Studio or MCP process may have left a prepared write since open.
+    // Only an outstanding journal needs history or the cross-process write lock.
+    if (this.#transactionOwner) this.#transactionOwner.ensureReadable();
+    else if (hasPendingWorkspaceTransaction(this.#root)) void this.#transactions;
+  }
+  readonly #capabilityReferences = bundledCapabilityReferences(STUDIO_COMMANDS);
+
   readonly #workspaceStatePath: string;
   readonly #languageService: StudioLanguageService;
   readonly #authoring: SceneAuthoringService;
-  readonly #scriptRuntime: ProjectScriptRuntime;
-  readonly #runtimeSession: RuntimeSessionService;
+  #nativeRuntime: NativeStudioRuntime | NativeRuntimeOwnerHost | undefined;
+  #runtimeOwnerGeneration = 0;
+  #playerDiagnostics: PlayerDiagnosticService | undefined;
+  #nativePreview: NativePreviewService | undefined;
+  #previewTransition = false;
+  #previewCancelled = false;
+  #nativeTestRunning = false;
+  #uiPublication: NativeUiPublicationQueue | undefined;
+  #uiDelivery2: NativeUiPublicationDeliveryV2 | undefined;
+  #uiAuthoringDelivery: NativeUiPublicationDeliveryV2 | undefined;
+  #uiAuthoring: NativeUiAuthoringService | undefined;
   readonly #runtimeObservations: RuntimeObservationService;
   readonly #testReports: RuntimeTestReportStore;
-  #history: HistoryFile;
-  #lastRuntimeResult: ProjectRuntimeResult | null = null;
   #breakpoints: RuntimeBreakpoint[] = [];
   #watches: string[] = [];
   #runtime: WorkspaceSnapshot['runtime'];
-  #runtimeTimer: ReturnType<typeof setInterval> | null = null;
   #runtimeObserver: ((runtime: WorkspaceSnapshot['runtime']) => void) | null =
     null;
+  #runtimePublication:
+    | {
+        encoder: RuntimePublicationEncoder;
+        observer: (update: RuntimePublication) => void;
+        ownership: RuntimePublicationOwnership;
+      }
+    | undefined;
 
-  constructor(options: StudioCommandRegistryOptions) {
+  constructor(
+    options: StudioCommandRegistryOptions,
+    historyPersistence: 'disk' | 'memory' = 'disk',
+  ) {
+    this.#options = { ...options };
     this.#root = resolve(options.projectRoot);
+    this.#historyPersistence = historyPersistence;
+    this.#ensureReadableSources();
+    assertGameSdkProject(this.#root);
+    this.#gitStatus = new WorkspaceGitStatus(this.#root);
+    this.#sourceControlReads = new WorkspaceSourceControlReads(this.#root, this.lifetimeSignal, {
+      text: path => this.readText(path).source,
+      files: git => this.#listFiles(git),
+    });
+    this.#modelInputProjectRoot = resolve(
+      options.modelInputProjectRoot ?? this.#root,
+    );
     this.#testReports = new RuntimeTestReportStore(this.#root);
     this.#kernelCliPath = resolve(options.kernelCliPath);
+    this.#modelInspectorPath =
+      options.playerExecutablePath ??
+      join(
+        dirname(this.#kernelCliPath),
+        process.platform === 'win32' ? 'ai-game-player.exe' : 'ai-game-player',
+      );
     const local = join(this.#root, '.aigame', 'local');
     mkdirSync(local, { recursive: true });
-    this.#historyPath = join(local, 'workspace-history.json');
-    this.#pendingPath = join(local, 'pending-workspace-transaction.json');
+
     this.#workspaceStatePath = join(local, 'workspace.json');
     this.#languageService = new StudioLanguageService(this.#root);
-    this.#authoring = new SceneAuthoringService(this.#root);
-    this.#scriptRuntime = new ProjectScriptRuntime({
-      projectRoot: this.#root,
-      scriptHostPath:
-        options.scriptHostPath ??
-        join(
-          process.cwd(),
-          'target',
-          'debug',
-          process.platform === 'win32'
-            ? 'project-script-host.exe'
-            : 'project-script-host',
-        ),
-    });
-    this.#runtimeSession = new RuntimeSessionService(this.#scriptRuntime);
+    this.#authoring = new SceneAuthoringService(this.#root, this.#modelInspectorPath);
     this.#runtimeObservations = new RuntimeObservationService({
       projectRoot: this.#root,
       playerExecutablePath:
@@ -316,7 +629,6 @@ export class StudioCommandRegistry {
     });
     this.#runtime = {
       status: 'stopped',
-      sessionId: this.#runtimeSession.sessionId,
       generation: 0,
       sequence: 0,
       tick: 0,
@@ -324,10 +636,30 @@ export class StudioCommandRegistry {
       stateHash: null,
       durationMs: null,
     };
-    this.#history = this.#loadHistory();
-    this.#recoverPending();
   }
 
+  onNativeUiPublication(send: (value: NativeUiPresentationPublication) => void) {
+    this.#uiPublication?.watch(undefined);
+    this.#uiPublication = new NativeUiPublicationQueue(send);
+    this.#uiDelivery2?.watch(undefined);
+    this.#uiDelivery2 = new NativeUiPublicationDeliveryV2(send);
+    this.#uiAuthoringDelivery?.watch(undefined);
+    this.#uiAuthoringDelivery = new NativeUiPublicationDeliveryV2(send);
+  }
+  watchNativeUi(token: string, active = true) {
+    if (this.#uiAuthoring?.owns(token)) {
+      if(active)this.#uiAuthoringDelivery?.watch(token);else this.#uiAuthoringDelivery?.unwatch(token);
+      return;
+    }
+    if (active) this.#uiPublication?.watch(token);
+    else this.#uiPublication?.unwatch(token);
+    if(active)this.#uiDelivery2?.watch(token);else this.#uiDelivery2?.unwatch(token);
+  }
+  ackNativeUi(token: string, sequence: number) {
+    this.#uiAuthoringDelivery?.ack(token, sequence);
+    this.#uiPublication?.ack(token, sequence);
+    this.#uiDelivery2?.ack(token, sequence);
+  }
   onRuntimeUpdate(
     observer: (runtime: WorkspaceSnapshot['runtime']) => void,
   ): () => void {
@@ -337,9 +669,68 @@ export class StudioCommandRegistry {
     };
   }
 
+  onRuntimePublication(
+    observer: (update: RuntimePublication) => void,
+    ownership:RuntimePublicationOwnership='mutable-copy',
+  ): () => void {
+    const subscription = { encoder: new RuntimePublicationEncoder(ownership), observer, ownership };
+    this.#runtimePublication = subscription;
+    observer(subscription.encoder.encode(this.#runtime));
+    return () => {
+      if (this.#runtimePublication === subscription)
+        this.#runtimePublication = undefined;
+    };
+  }
+
+  refreshRuntimePublication(): void {
+    const publication = this.#runtimePublication;
+    if (!publication) return;
+    publication.encoder = new RuntimePublicationEncoder(publication.ownership);
+    publication.observer(publication.encoder.encode(this.#runtime));
+  }
+
+  /** Read-only workspace lifetime; domain work cannot outlive its owner. */
+  get lifetimeSignal(): AbortSignal {
+    return this.#modelTextureAbort.signal;
+  }
+
+  async retireNativePreview(): Promise<void> {
+    await Promise.all([this.#nativePreview?.dispose(),this.#uiAuthoring?.close()]);
+  }
+
+  #runtimeRetirement: Promise<void> | undefined;
+  /** Workspace close/switch must await both game owners, including preparation. */
+  retireRuntimeSessions(): Promise<void> {
+    if(this.#runtimeRetirement)return this.#runtimeRetirement;
+    this.#modelTextureAbort.abort();
+    this.#previewCancelled = true;
+    const native=this.#nativeRuntime;
+    this.#runtimeRetirement=Promise.all([
+      this.retireNativePreview(),
+      native instanceof NativeRuntimeOwnerHost ? native.dispose() : native?.stop(),
+    ]).then(()=>{});
+    return this.#runtimeRetirement;
+  }
+
   dispose(): void {
-    this.#stopRuntimeLoop();
+    void this.#uiAuthoring?.close().catch(() => {});
+    this.#uiAuthoringDelivery?.watch(undefined);
+    this.#uiAuthoringDelivery = undefined;
+    this.#gitStatus.dispose();
+    this.#jsonDiagnostics.dispose();
+    this.#modelTextureAbort.abort();
+    this.#playerDiagnostics?.dispose();
+    void this.#nativePreview?.dispose().catch(() => {});
+    const native = this.#nativeRuntime;
+    this.#nativeRuntime = undefined;
+    this.#uiPublication?.watch(undefined);
+    this.#uiPublication = undefined;
+    this.#uiDelivery2?.watch(undefined);
+    this.#uiDelivery2 = undefined;
+    if (native instanceof NativeRuntimeOwnerHost) void native.dispose().catch(() => {});
+    else void native?.stop();
     this.#runtimeObserver = null;
+    this.#runtimePublication = undefined;
   }
 
   getWorkspaceState(): StudioWorkspaceState {
@@ -392,29 +783,88 @@ export class StudioCommandRegistry {
   }
 
   readInputLog(inputLogId: string) {
-    return readRuntimeInputLog(this.#root, inputLogId);
+    return Promise.resolve(readRuntimeInputLog(this.#root, inputLogId));
   }
 
   resolveRuntimeReplay(args: Record<string, unknown>): RunProjectOptions {
+    this.#ensureReadableSources();
     return this.#runtimeOptions(
       'runtime.start',
       args,
-      stringValue(args.scene ?? this.snapshot().entryScene, 'scene'),
+      stringValue(args.scene ?? readProjectManifest(join(this.#root, 'project.aigame.json')).entry.scene, 'scene'),
     );
   }
 
+  /** Fresh transport query. Coalesces only an in-flight Git read, not completed results. */
+  async querySnapshot(): Promise<WorkspaceSnapshot> {
+    const query = this.#snapshotQuery ?? {
+      readers: 0,
+      promise: this.#gitStatus
+        .refresh()
+        .then(() => workspaceSyncCostPhase('registry-snapshot', () => this.snapshot()))
+        .finally(() => {
+          this.#snapshotQuery = undefined;
+        }),
+    };
+    this.#snapshotQuery = query;
+    query.readers++;
+    const snapshot = await query.promise;
+    if (this.#modelTextureAbort.signal.aborted)
+      throw new ProjectError(
+        'WORKSPACE_CLOSED',
+        'Workspace closed during snapshot query.',
+      );
+    if (query.readers === 1) {
+      // snapshot() already detached runtime from the live owner. Once this
+      // in-flight query is cleared, its sole waiter owns that copy exclusively.
+      // Other metadata still needs detachment (for example command descriptors).
+      const { runtime, ...metadata } = snapshot;
+      return { ...structuredClone(metadata), runtime };
+    }
+    return structuredClone(snapshot);
+  }
+
+  /** Owner-side projection; Git annotations are from the last completed query. */
   snapshot(): WorkspaceSnapshot {
+    return { ...this.#metadataSnapshot(), runtime: structuredClone(this.#runtime) };
+  }
+
+  /** Detached runtime-only state; no authoring or Git projection. */
+  runtimeSnapshot(): WorkspaceSnapshot['runtime'] {
+    return structuredClone(this.#runtime);
+  }
+
+  /** Fresh authoring query without traversing the separately published runtime. */
+  async queryMetadata(): Promise<WorkspaceMetadataSnapshot> {
+    const query = this.#metadataQuery ?? this.#gitStatus.refresh()
+      .then(() => this.#metadataSnapshot())
+      .finally(() => { this.#metadataQuery = undefined; });
+    this.#metadataQuery = query;
+    const metadata = await query;
+    if (this.#modelTextureAbort.signal.aborted)
+      throw new ProjectError('WORKSPACE_CLOSED', 'Workspace closed during metadata query.');
+    return structuredClone(metadata);
+  }
+
+  #metadataSnapshot(): WorkspaceMetadataSnapshot {
+    this.#ensureReadableSources();
     const files = this.#listFiles();
     const manifest = readProjectManifest(
       join(this.#root, 'project.aigame.json'),
     );
     const assetManifest = JSON.parse(
-      readFileSync(this.#path('assets/asset-manifest.json'), 'utf8'),
-    ) as { assets?: Array<Record<string, unknown>> };
+      readFileSync(
+        resolveWorkspacePath(this.#root, 'assets/asset-manifest.json'),
+        'utf8',
+      ),
+    ) as { assets?: ProjectAsset[] };
     const inputManifest = JSON.parse(
-      readFileSync(this.#path('input/actions.json'), 'utf8'),
+      readFileSync(
+        resolveWorkspacePath(this.#root, 'input/actions.json'),
+        'utf8',
+      ),
     ) as { actions?: Array<{ id: string; bindings: string[] }> };
-    const audioBusPath = this.#path('audio/buses.json');
+    const audioBusPath = resolveWorkspacePath(this.#root, 'audio/buses.json');
     const audioBuses = existsSync(audioBusPath)
       ? ((
           JSON.parse(readFileSync(audioBusPath, 'utf8')) as {
@@ -422,6 +872,9 @@ export class StudioCommandRegistry {
           }
         ).buses ?? [])
       : [];
+    const selection = inspectGameRuntimeSelection(this.#root);
+    const entryComponents = selection.scene && !sameRuntimeSource(this.#root, manifest.entry.scene, selection.scene)
+      ? projectComponents(this.#root) : undefined;
     return {
       root: this.#root,
       files,
@@ -434,14 +887,36 @@ export class StudioCommandRegistry {
       capabilities: capabilitiesForProject(
         this.#root,
         manifest.capabilities,
+        this.#capabilityReferences,
+        {selection, components: entryComponents},
       ) as unknown as Array<Record<string, unknown>>,
       assets: structuredClone(assetManifest.assets ?? []),
       inputActions: structuredClone(inputManifest.actions ?? []),
       audioBuses: structuredClone(audioBuses),
-      runtime: structuredClone(this.#runtime),
-      history: this.#historySummary(),
+      history: this.#transactions.historySummary(),
       commands: [...STUDIO_COMMANDS],
     };
+  }
+
+  readSceneResourceContext(path: unknown, isCurrent: () => boolean = () => true) {
+    return this.#sceneResourceContext.read(this.#root, path, () => !this.lifetimeSignal.aborted && isCurrent());
+  }
+
+  /** Desktop document read: large typed sources use the bounded authoring owner.
+   * Synchronous/internal ordinary text contracts and their limits stay unchanged. */
+  async readDocumentText(relativePath: string) {
+    try { return this.readText(relativePath); }
+    catch (error) {
+      if (!(error instanceof ProjectError) || error.code !== 'WORKSPACE_FILE_NOT_TEXT' ||
+        !/^(models\/.+\.model|animations\/.+\.animation)\.json$/u.test(relativePath)) throw error;
+    }
+    const { startAuthoringDocumentRead } = await import('../model/model-import-preview-executor.ts');
+    const signal = this.#modelTextureAbort.signal;
+    signal.throwIfAborted();
+    const result = await startAuthoringDocumentRead({ kind: 'authoring-document-read', requestId: randomUUID(), projectRoot: this.#root, path: relativePath }, { signal }).result;
+    signal.throwIfAborted();
+    await verifyModelQueryReceipt(this.#root, [{ path: relativePath, sha256: result.hash, bytes: Buffer.byteLength(result.source) }], signal);
+    return { path: result.path, source: result.source, hash: result.hash };
   }
 
   readText(relativePath: string): {
@@ -449,23 +924,430 @@ export class StudioCommandRegistry {
     source: string;
     hash: string;
   } {
-    const path = this.#path(relativePath);
+    this.#ensureReadableSources();
+    const path = resolveWorkspacePath(this.#root, relativePath);
+    assertWorkspaceFilePaths(this.#root, [relativePath]);
     const stats = statSync(path);
-    if (!stats.isFile() || stats.size > MAX_TEXT_BYTES) {
+    const relative = this.#relative(path);
+    const limit =
+      relative.startsWith('models/') && relative.endsWith('.model.json')
+        ? MODEL_LIMITS.sourceBytes
+        : MAX_TEXT_BYTES;
+    if (!stats.isFile() || stats.size > limit) {
       throw new ProjectError(
         'WORKSPACE_FILE_NOT_TEXT',
-        '文件不存在、不是普通文件或超过 4 MiB 文本编辑上限。',
+        `文件不存在、不是普通文件或超过 ${limit} 字节读取上限。`,
       );
     }
     const source = readFileSync(path, 'utf8');
     return { path: this.#relative(path), source, hash: hash(source) };
   }
 
+  /** Same trusted toolchain, different isolated project; caller owns disposal. */
+  createPreviewRegistry(projectRoot: string) {
+    const identity = (path: string) =>
+      process.platform === 'win32'
+        ? realpathSync(path).toLowerCase()
+        : realpathSync(path);
+    if (identity(projectRoot) === identity(this.#root))
+      throw new ProjectError(
+        'CHANGESET_PREVIEW_ROOT_INVALID',
+        'Preview requires an isolated project copy.',
+      );
+    const registry = new StudioCommandRegistry(
+      {
+        ...this.#options,
+        projectRoot,
+        kernelCliPath: this.#kernelCliPath,
+        playerExecutablePath: this.#modelInspectorPath,
+        modelInputProjectRoot: this.#modelInputProjectRoot,
+      },
+      'memory',
+    );
+    registry.#modelCandidateScratchRoot = dirname(projectRoot);
+    return registry;
+  }
+  async readChangeSetFileReview(
+    input: import('../contracts/commands/changesets.ts').ChangeSetFileReviewInput,
+    options: { signal?: AbortSignal } = {},
+  ) {
+    const { parseChangeSetFileReviewInput } = await workspaceAsyncCostPhase('review-input-module-load', () => import('./changesets/file-review-input.ts'));
+    const { startChangeSetFileReviewWorker } = await workspaceAsyncCostPhase('review-worker-module-load', () => import('./changesets/preview-executor.ts'));
+    const review = parseChangeSetFileReviewInput(input);
+    const signal = options.signal ? AbortSignal.any([options.signal, this.#modelTextureAbort.signal]) : this.#modelTextureAbort.signal;
+    signal.throwIfAborted();
+    const result = await workspaceAsyncCostPhase('review-worker-request', () => startChangeSetFileReviewWorker({
+      kind: 'changeset-file-review', requestId: randomUUID(), projectRoot: this.#root,
+      kernelCliPath: this.#kernelCliPath, inspectorExecutable: this.#modelInspectorPath, review,
+    }, { signal }).result);
+    signal.throwIfAborted();
+    return result.review;
+  }
+
+  async readChangeSetResourceReview(
+    input: import('../contracts/commands/changesets.ts').ChangeSetFileReviewInput,
+    options: { signal?: AbortSignal } = {},
+  ): Promise<import('../contracts/changeset-resource-review.ts').ChangeSetResourceReview> {
+    const {parseChangeSetFileReviewInput}=await import('./changesets/file-review-input.ts');
+    const review=parseChangeSetFileReviewInput(input);
+    const signal=options.signal ? AbortSignal.any([options.signal,this.#modelTextureAbort.signal]) : this.#modelTextureAbort.signal;
+    signal.throwIfAborted();
+    const mime=changeSetResourceMime(review.path);
+    if(!mime)throw new ProjectError('CHANGESET_REVIEW_BINARY','No supported resource decoder for this path.');
+    const {startChangeSetResourceBytesWorker}=await import('./changesets/preview-executor.ts');
+    const {review:bytes}=await startChangeSetResourceBytesWorker({kind:'changeset-resource-bytes',requestId:randomUUID(),projectRoot:this.#root,kernelCliPath:this.#kernelCliPath,inspectorExecutable:this.#modelInspectorPath,review},{signal}).result;
+    const {inspectBinaryReview}=await import('./binary-review-inspection.ts');
+    const sourceModel=isImportedModelSourceReviewPath(review.path) ? await this.readChangeSetResourceModelReview(review,{signal}) : null;
+    const inspect=async(side:typeof bytes.before|typeof bytes.after)=>{
+      if(sourceModel){
+        const prepared=sourceModel[side.side];
+        if(prepared.fileHash!==side.fileHash || (side.bytes===null)!==(prepared.model===null))
+          throw new ProjectError('CHANGESET_REVIEW_STALE','Source model and exact bytes disagree.');
+        const model=prepared.model;
+        return {...side,inspection:model ? {kind:'static-glb' as const,admission:'authoring-source' as const,parts:model.draw.geometry.meshes.length,triangles:model.draw.geometry.triangleCount,images:model.images.length,gpuRendered:false as const} : null};
+      }
+      return {...side,inspection:side.bytes===null ? null : await inspectBinaryReview(review.path,Buffer.from(side.bytes),this.#modelInspectorPath,signal)};
+    };
+    // Native decoders are directly owned by this request, never orphaned by
+    // terminating the byte-reading worker. Each awaits its process close.
+    const before=await inspect(bytes.before),after=await inspect(bytes.after);
+    signal.throwIfAborted();
+    const {StudioChangeSetService}=await import('./changesets/index.ts');
+    const current=new StudioChangeSetService({projectRoot:this.#root,kernelCliPath:this.#kernelCliPath,registry:this}).read(review.id);
+    if(current.proposalHash!==review.proposalHash)throw new ProjectError('CHANGESET_REVIEW_STALE','Proposal changed while inspecting resource evidence.');
+    return {...review,mime,before,after};
+  }
+
+  async readChangeSetResourceModelReview(
+    input: import('../contracts/commands/changesets.ts').ChangeSetFileReviewInput,
+    options: { signal?: AbortSignal } = {},
+  ) {
+    const { parseChangeSetFileReviewInput } = await import('./changesets/file-review-input.ts');
+    const review = parseChangeSetFileReviewInput(input);
+    if (changeSetResourceMime(review.path) !== 'model/gltf-binary')
+      throw new ProjectError('CHANGESET_REVIEW_BINARY', 'Model shape review requires static GLB.');
+    const signal = options.signal ? AbortSignal.any([options.signal, this.#modelTextureAbort.signal]) : this.#modelTextureAbort.signal;
+    const { StudioChangeSetService } = await import('./changesets/index.ts');
+    const changes = new StudioChangeSetService({ projectRoot: this.#root, kernelCliPath: this.#kernelCliPath, registry: this });
+    const current = () => {
+      signal.throwIfAborted();
+      if (changes.read(review.id).proposalHash !== review.proposalHash)
+        throw new ProjectError('CHANGESET_REVIEW_STALE', 'Proposal changed while preparing model review.');
+    };
+    current();
+    const { startChangeSetResourceModelImagesWorker, startChangeSetResourceModelGeometryWorker } = await import('./changesets/preview-executor.ts');
+    const worker = { requestId: randomUUID(), projectRoot: this.#root, kernelCliPath: this.#kernelCliPath, inspectorExecutable: this.#modelInspectorPath, review };
+    const extracted = (await startChangeSetResourceModelImagesWorker({ ...worker, kind: 'changeset-resource-model-images' }, { signal }).result).review;
+    current();
+    const { inspectBinaryReview } = await import('./binary-review-inspection.ts');
+    const evidence: import('./changesets/resource-model-review.ts').ModelReviewImageEvidencePair = { before: [], after: [] };
+    const inspections = new Map<string, Extract<import('../contracts/changeset-resource-review.ts').ChangeSetResourceInspection, {kind: 'static-glb'}>>();
+    const authoringSource = isImportedModelSourceReviewPath(review.path);
+    for (const side of ['before', 'after'] as const) {
+      const value = extracted[side];
+      if (!value.bytes) continue;
+      if (!authoringSource) {
+        const inspection = await inspectBinaryReview(review.path, Buffer.from(value.bytes), this.#modelInspectorPath, signal);
+        current();
+        if (inspection.kind !== 'static-glb' || inspection.images !== value.logicalImageCount)
+          throw new ProjectError('CHANGESET_REVIEW_BINARY', 'Native model inspection disagrees with the exact image table.');
+        inspections.set(side, inspection);
+      }
+      for (const image of value.images) {
+        const decoded = await inspectBinaryReview(image.mimeType === 'image/png' ? 'embedded.png' : 'embedded.jpg', Buffer.from(image.bytes), this.#modelInspectorPath, signal);
+        current();
+        if (decoded.kind !== 'model-image' || decoded.sha256 !== image.sha256 || decoded.mimeType !== image.mimeType)
+          throw new ProjectError('CHANGESET_REVIEW_STALE', 'Native image inspection does not match the extracted content.');
+        evidence[side].push(decoded);
+      }
+    }
+    const result = (await startChangeSetResourceModelGeometryWorker({ ...worker, kind: 'changeset-resource-model-geometry', evidence }, { signal }).result).review;
+    current();
+    for (const side of ['before', 'after'] as const) {
+      const model = result[side].model, native = inspections.get(side);
+      if (result[side].fileHash !== extracted[side].fileHash || (model === null)!==(extracted[side].bytes===null) || (!authoringSource && (model === null ? native !== undefined : !native || model.draw.geometry.triangleCount !== native.triangles || model.draw.geometry.meshes.length !== native.parts)))
+        throw new ProjectError('CHANGESET_REVIEW_STALE', 'Prepared geometry disagrees with native proposal inspection.');
+    }
+    return result;
+  }
+
+  async prepareChangeSetApproval(
+    changeId: string,
+    expectedProposalHash: string,
+    selectedOperationIds?: string[],
+    options: { signal?: AbortSignal; onProgress?: (phase: 'reading' | 'building') => void } = {},
+  ) {
+    const signal = options.signal
+      ? AbortSignal.any([options.signal, this.#modelTextureAbort.signal])
+      : this.#modelTextureAbort.signal;
+    signal.throwIfAborted();
+    const { startChangeSetApprovalWorker } = await import('./changesets/preview-executor.ts');
+    signal.throwIfAborted();
+    const result = await startChangeSetApprovalWorker({
+      kind: 'changeset-approval', requestId: randomUUID(), projectRoot: this.#root,
+      kernelCliPath: this.#kernelCliPath, inspectorExecutable: this.#modelInspectorPath,
+      changeId, expectedProposalHash, selectedOperationIds,
+    }, { signal, onProgress: options.onProgress, uiFontPath: this.#options.uiFontPath }).result;
+    signal.throwIfAborted();
+    return result.prepared;
+  }
+
+  async prepareAnimationApproval(
+    changeId: string,
+    expectedProposalHash: string,
+    selectedOperationIds?: string[],
+    options: { signal?: AbortSignal } = {},
+  ) {
+    const signal = options.signal
+      ? AbortSignal.any([options.signal, this.#modelTextureAbort.signal])
+      : this.#modelTextureAbort.signal;
+    const result = await startAnimationApproval(
+      {
+        kind: 'animation-approval',
+        requestId: randomUUID(),
+        projectRoot: this.#root,
+        kernelCliPath: this.#kernelCliPath,
+        inspectorExecutable: this.#modelInspectorPath,
+        changeId,
+        expectedProposalHash,
+        selectedOperationIds,
+      },
+      { signal },
+    ).result;
+    signal.throwIfAborted();
+    return result.prepared;
+  }
+  async prepareChangeSetProposal(
+    proposal: Parameters<
+      import('./changesets/index.ts').StudioChangeSetService['propose']
+    >[0],
+    options: { signal?: AbortSignal; inverse?: boolean } = {},
+  ) {
+    assertChangeSetProposalBudget(proposal);
+    const signal = options.signal
+      ? AbortSignal.any([options.signal, this.#modelTextureAbort.signal])
+      : this.#modelTextureAbort.signal;
+    const result = await startChangeSetPreview(
+      {
+        kind: 'changeset-preview',
+        inverse: options.inverse ?? false,
+        requestId: randomUUID(),
+        projectRoot: this.#root,
+        kernelCliPath: this.#kernelCliPath,
+        inspectorExecutable: this.#modelInspectorPath,
+        proposal: structuredClone(proposal),
+      },
+      { signal },
+    ).result;
+    signal.throwIfAborted();
+    return result.proposal;
+  }
+
+  async readImportedModelPreview(
+    importId: string,
+    expectedDescriptorHash: string,
+    options: {
+      signal?: AbortSignal;
+      onProgress?: (phase: 'reading' | 'building') => void;
+    } = {},
+  ) {
+    this.#ensureReadableSources();
+    return await startImportedPreview(
+      {
+        projectRoot: this.#root,
+        importId,
+        expectedDescriptorHash,
+        inspectorExecutable: this.#modelInspectorPath,
+      },
+      {
+        signal: options.signal
+          ? AbortSignal.any([options.signal, this.#modelTextureAbort.signal])
+          : this.#modelTextureAbort.signal,
+        onProgress: options.onProgress,
+      },
+    ).result;
+  }
+  async previewImportedReimport(
+    requestId: string,
+    source: Record<string, unknown> & {
+      importId: string;
+      expectedDescriptorHash: string;
+    },
+    options: {
+      signal?: AbortSignal;
+      onProgress?: (phase: 'reading' | 'building') => void;
+    } = {},
+  ) {
+    this.#ensureReadableSources();
+    return await startImportedReimport(
+      {
+        kind: 'reimport',
+        requestId,
+        source,
+        projectRoot: this.#root,
+        inspectorExecutable: this.#modelInspectorPath,
+        inputProjectRoot: this.#modelInputProjectRoot,
+      },
+      {
+        signal: options.signal
+          ? AbortSignal.any([options.signal, this.#modelTextureAbort.signal])
+          : this.#modelTextureAbort.signal,
+        onProgress: options.onProgress,
+      },
+    ).result;
+  }
+  async inspectImportedModel(
+    requestId: string,
+    source: Record<string, unknown>,
+    options: {
+      signal?: AbortSignal;
+      onProgress?: (phase: 'reading' | 'building') => void;
+    } = {},
+  ) {
+    this.#ensureReadableSources();
+    return await startImportedInspection(
+      {
+        kind: 'inspect',
+        requestId,
+        source,
+        projectRoot: this.#root,
+        inspectorExecutable: this.#modelInspectorPath,
+      },
+      {
+        signal: options.signal
+          ? AbortSignal.any([options.signal, this.#modelTextureAbort.signal])
+          : this.#modelTextureAbort.signal,
+        onProgress: options.onProgress,
+      },
+    ).result;
+  }
+  /** Host-only file selection; this is deliberately not a public command. */
+  async inspectSelectedModel(
+    requestId: string,
+    selectedFile: string,
+    identity: {
+      importId: string;
+      modelId: string;
+      resourceId: string;
+      missingNormals?: 'reject' | 'generate-flat';
+      objSettings?: { metersPerUnit: number; upAxis: 'Y' | 'Z' };
+      materialPolicy?: 'strict' | 'base-color-only';
+    },
+    options: {
+      signal?: AbortSignal;
+      onProgress?: (phase: 'reading' | 'building') => void;
+    } = {},
+  ) {
+    return await startStagedImportInspection(
+      {
+        ...identity,
+        kind: 'staged-inspect',
+        requestId,
+        selectedFile,
+        projectRoot: this.#modelInputProjectRoot,
+        inspectorExecutable: this.#modelInspectorPath,
+      },
+      {
+        signal: options.signal
+          ? AbortSignal.any([options.signal, this.#modelTextureAbort.signal])
+          : this.#modelTextureAbort.signal,
+        onProgress: options.onProgress,
+      },
+    ).result;
+  }
+  async readAnimationResourcePreview(
+    input: Omit<
+      AnimationResourcePreviewInput,
+      'projectRoot' | 'inspectorExecutable' | 'uiFontPath' | 'kind'
+    >,
+    options: {
+      signal?: AbortSignal;
+      onProgress?: (phase: 'reading' | 'building') => void;
+    } = {},
+  ) {
+    this.#ensureReadableSources();
+    const signal = options.signal
+      ? AbortSignal.any([options.signal, this.#modelTextureAbort.signal])
+      : this.#modelTextureAbort.signal;
+    const result = await startAnimationResourcePreview(
+      {
+        ...input,
+        kind: 'animation-resource-preview',
+        projectRoot: this.#root,
+        inspectorExecutable: this.#modelInspectorPath,
+        uiFontPath: this.#options.uiFontPath,
+      },
+      { ...options, signal },
+    ).result;
+    await verifyModelQueryReceipt(this.#root, result.guards, signal);
+    signal.throwIfAborted();
+    return result;
+  }
+  async readModelResourcePreview(
+    requestId: string,
+    resourceId: string,
+    expectedArtifactHash: string,
+    options: {
+      signal?: AbortSignal;
+      onProgress?: (phase: 'reading' | 'building') => void;
+    } = {},
+  ) {
+    this.#ensureReadableSources();
+    return await startModelResourcePreview(
+      {
+        kind: 'resource-preview',
+        requestId,
+        resourceId,
+        expectedArtifactHash,
+        projectRoot: this.#root,
+        inspectorExecutable: this.#modelInspectorPath,
+      },
+      {
+        signal: options.signal
+          ? AbortSignal.any([options.signal, this.#modelTextureAbort.signal])
+          : this.#modelTextureAbort.signal,
+        onProgress: options.onProgress,
+      },
+    ).result;
+  }
+  async readModelTexturePreview(resourceId: string, expectedSha256: string) {
+    if (this.#modelTextureRequests >= 16)
+      throw new ProjectError(
+        'MODEL_TEXTURE_PREVIEW_BUSY',
+        '贴图检查队列已满，请稍后重试。',
+      );
+    this.#modelTextureRequests++;
+    const job = this.#modelTextureTail
+      .catch(() => {})
+      .then(() => {
+        this.#ensureReadableSources();
+        return new ModelResourceService(
+          this.#root,
+          this.#modelInspectorPath,
+        ).previewTexture(
+          resourceId,
+          expectedSha256,
+          this.#modelTextureAbort.signal,
+        );
+      });
+    this.#modelTextureTail = job;
+    try {
+      return await job;
+    } finally {
+      this.#modelTextureRequests--;
+    }
+  }
+
   readAssetPreview(relativePath: string): { path: string; dataUrl: string } {
+    this.#ensureReadableSources();
     const localRuntimeObservation = relativePath.startsWith(
       '.aigame/local/runtime-observations/',
     );
-    const path = this.#path(relativePath, localRuntimeObservation);
+    const path = resolveWorkspacePath(
+      this.#root,
+      relativePath,
+      localRuntimeObservation,
+    );
     const stats = statSync(path);
     if (!stats.isFile() || stats.size > 8 * 1024 * 1024) {
       throw new ProjectError(
@@ -490,7 +1372,7 @@ export class StudioCommandRegistry {
     };
   }
 
-  importAsset(sourcePath: string): WorkspaceCommandResult {
+  importAsset(sourcePath: string): Extract<WorkspaceCommandResult, { refresh: 'authoring' }> {
     const source = resolve(sourcePath);
     const stats = statSync(source);
     if (!stats.isFile() || stats.size > 32 * 1024 * 1024) {
@@ -507,21 +1389,18 @@ export class StudioCommandRegistry {
         '资源文件名无效。',
       );
     }
-    const target = `assets/imported/${safeName}`;
     const manifestPath = 'assets/asset-manifest.json';
     const manifestSource = this.readText(manifestPath).source;
     const manifest = JSON.parse(manifestSource) as {
-      assets: Array<Record<string, unknown>>;
+      assets: ImportedAssetRegistration[];
     };
     const bytes = readFileSync(source);
-    const namespace = readProjectManifest(
-      join(this.#root, 'project.aigame.json'),
-    ).id.replace(/^local:/u, '');
-    const stem = safeName
-      .replace(/\.[^.]+$/u, '')
-      .toLowerCase()
-      .replace(/[^a-z0-9_-]+/gu, '-');
-    const id = `${namespace}:asset/${stem}`;
+    const namespace = localProjectNamespace(
+      readProjectManifest(join(this.#root, 'project.aigame.json')).id,
+    );
+    const { id, path: target, index } = importedAssetTarget(
+      this.#root, namespace, originalName, safeName, manifest.assets,
+    );
     const asset = {
       id,
       path: target,
@@ -536,14 +1415,15 @@ export class StudioCommandRegistry {
       source: { type: 'import', originalName },
       status: 'ready',
     };
-    const index = manifest.assets.findIndex((item) => item.id === id);
     if (index >= 0) manifest.assets[index] = asset;
     else manifest.assets.push(asset);
     const nextManifest = `${JSON.stringify(manifest, null, 2)}\n`;
-    const existing = existsSync(this.#path(target))
-      ? readFileSync(this.#path(target)).toString('base64')
+    const existing = index >= 0 && existsSync(resolveWorkspacePath(this.#root, target))
+      ? readFileSync(resolveWorkspacePath(this.#root, target)).toString(
+          'base64',
+        )
       : null;
-    this.#mutate(
+    this.#transactions.commit(
       `导入资源 ${id}`,
       [
         { path: target, content: existing, encoding: 'base64' },
@@ -556,6 +1436,7 @@ export class StudioCommandRegistry {
     );
     return {
       command: 'asset.import',
+      refresh: 'authoring',
       changed: true,
       message: `已导入 ${originalName}`,
       data: asset,
@@ -563,66 +1444,698 @@ export class StudioCommandRegistry {
     };
   }
 
-  queueRuntimeInput(input: unknown = {}): {
+  queueRuntimeInput(
+    input: unknown = {},
+    expected?: { projectRoot: string; sessionId: string; generation: number },
+  ): {
     tick: number;
     action: string;
     value: number;
     source: 'keyboard' | 'pointer' | 'gamepad' | 'replay' | 'automation';
+    auditId?: string;
+    inputSequence?: number;
   } {
-    if (this.#runtimeSession.generation === 0) {
-      throw new ProjectError(
-        'WORKSPACE_RUNTIME_NOT_STARTED',
-        '请先运行一次预览。',
-      );
-    }
-    const args = object(input, '运行时输入');
-    const targetTick =
-      args.tick === undefined
-        ? this.#runtimeSession.tick
-        : integer(args.tick, 'tick');
-    const action = stringValue(args.action, 'action');
-    const value = Number(args.value ?? 1);
-    if (!Number.isFinite(value)) {
-      throw new ProjectError(
-        'WORKSPACE_RUNTIME_INPUT_INVALID',
-        'value 必须是有限数值。',
-      );
-    }
-    const source =
-      args.source === undefined
-        ? 'automation'
-        : stringValue(args.source, 'source');
+    const runtime = this.#nativeFor('runtime.input')!;
     if (
-      !['keyboard', 'pointer', 'gamepad', 'replay', 'automation'].includes(
-        source,
-      )
-    ) {
+      expected &&
+      (resolve(expected.projectRoot) !== this.#root ||
+        !runtime.ownsInputSession(expected.sessionId, expected.generation))
+    )
       throw new ProjectError(
-        'WORKSPACE_RUNTIME_INPUT_SOURCE_INVALID',
-        'source 必须是 keyboard、pointer、gamepad、replay 或 automation。',
+        'WORKSPACE_RUNTIME_INPUT_STALE',
+        '输入所属运行会话已切换。',
       );
+    return runtime.queueInput(object(input, '运行时输入'));
+  }
+
+  /** Admit input in its actual runtime owner, not against a cached main Tick. */
+  async queueRuntimeInputAsync(
+    input: unknown = {},
+    expected?: { projectRoot: string; sessionId: string; generation: number },
+  ) {
+    if (expected && resolve(expected.projectRoot) !== this.#root)
+      throw new ProjectError('WORKSPACE_RUNTIME_INPUT_STALE', '输入所属项目已切换。');
+    const runtime = this.#nativeFor('runtime.input')!;
+    if (runtime instanceof NativeRuntimeOwnerHost)
+      return runtime.queueInputAsync(object(input, '运行时输入'), expected);
+    if(expected&&!runtime.ownsInputSession(expected.sessionId,expected.generation))
+      throw new ProjectError('WORKSPACE_RUNTIME_INPUT_STALE','输入所属运行会话已切换。');
+    return runtime.queueInputAsync(object(input,'运行时输入'));
+  }
+
+  /** Read/control only the owned native world, without constructing a workspace snapshot. */
+  async executeNativeLive(name: string, input: unknown = {}): Promise<unknown> {
+    if (!NATIVE_LIVE_TOOLS.has(name))
+      throw new ProjectError(
+        'RUNTIME_BRIDGE_TOOL_UNSUPPORTED',
+        'Unsupported live command.',
+      );
+    if ((NATIVE_PREVIEW_COMMANDS as readonly string[]).includes(name)) return this.#nativePreviewCommand(name, object(input, '命令参数'));
+    if ((PLAYER_DIAGNOSTIC_COMMANDS as readonly string[]).includes(name)) return this.#playerDiagnosticCommand(name, object(input, '命令参数'));
+    const native = this.#nativeFor(name);
+    if (!native)
+      throw new ProjectError(
+        'RUNTIME_BRIDGE_BACKEND_UNSUPPORTED',
+        'Live bridge requires the native backend.',
+      );
+    const args = object(input, '命令参数');
+    if (name === 'runtime.connection.describe') {
+      if (Object.keys(args).length)
+        throw new ProjectError(
+          'RUNTIME_CONNECTION_ARGUMENT',
+          'Connection description takes no arguments.',
+        );
+      const state = native instanceof NativeRuntimeOwnerHost ? await native.readSummary() : native.summary();
+      return {
+        status: state.status,
+        sessionId: state.sessionId ?? null,
+        backend: state.backend,
+        generation: state.generation,
+        tick: state.tick,
+        sequence: state.sequence,
+      };
     }
-    this.#runtimeSession.queueInput({
-      tick: targetTick,
-      action,
-      value,
-    });
-    this.#runtime.sequence = this.#runtimeSession.sequence;
-    this.#publishRuntime();
+    return this.#executeNativeOwner(
+      name === 'runtime.run' ? 'runtime.start' : name,
+      args,
+    );
+  }
+  /** UI interaction must not enumerate or serialize the workspace per event. */
+  async nativeUiResource(token: string, id: string) {
+    if(this.#uiAuthoring?.owns(token))return this.#uiAuthoring.resource(token,id);
+    const native = this.#nativeFor('runtime.ui.current');
+    if (!native)
+      throw new ProjectError('NATIVE_UI_BACKEND_UNSUPPORTED', 'Native UI requires a native runtime project.');
+    return native.ui2Resource(token, id);
+  }
+
+  async nativeUiFontVerification(token: string, id: string) {
+    if(this.#uiAuthoring?.owns(token))return this.#uiAuthoring.font(token,id);
+    const native = this.#nativeFor('runtime.ui.current');
+    if (!native)
+      throw new ProjectError('NATIVE_UI_BACKEND_UNSUPPORTED', 'Native UI requires a native runtime project.');
+    return native.ui2VerifyFont(token, id);
+  }
+
+  async executeNativeUi(
+    command: string,
+    input: unknown = {},
+  ): Promise<unknown> {
+    if(command.startsWith('authoring.ui.')) {
+      if(this.lifetimeSignal.aborted)throw new ProjectError('WORKSPACE_CLOSED','工作区已关闭。');
+      this.#ensureReadableSources();
+      this.#uiAuthoring ??= new NativeUiAuthoringService(this.#root,
+        join(dirname(this.#options.worldRuntimePath ?? this.#kernelCliPath),process.platform==='win32'?'ui-runtime-v2.exe':'ui-runtime-v2'),
+        {imageInspectorExecutable:this.#modelInspectorPath,uiFontPath:this.#options.uiFontPath},this.lifetimeSignal,
+        (value,signal)=>this.#uiAuthoringDelivery?.push(value,signal));
+      return this.#uiAuthoring.execute(command,input);
+    }
+    if (!(NATIVE_UI_COMMANDS as readonly string[]).includes(command))
+      throw new ProjectError(
+        'NATIVE_UI_COMMAND_ARGUMENT',
+        'Expected a native UI command.',
+      );
+    const native = this.#nativeFor(command);
+    if (!native)
+      throw new ProjectError(
+        'NATIVE_UI_BACKEND_UNSUPPORTED',
+        'Native UI requires a native runtime project.',
+      );
+    return native.execute(command, object(input, '命令参数'));
+  }
+
+  async executeAsync(
+    command: string,
+    input: unknown = {},
+    options: { signal?: AbortSignal; onObservationProgress?: (message: string) => void } = {},
+  ): Promise<WorkspaceCommandResult> {
+    if (this.lifetimeSignal.aborted)
+      throw new ProjectError('WORKSPACE_CLOSED', '工作区已关闭。');
+    options.signal?.throwIfAborted();
+    const result = await this.#executeAsyncReceipt(command, input, options);
+    if (this.lifetimeSignal.aborted)
+      throw new ProjectError('WORKSPACE_CLOSED', '工作区已关闭。');
+    options.signal?.throwIfAborted();
+    if (result.refresh === 'authoring') {
+      const snapshot = await this.querySnapshot();
+      options.signal?.throwIfAborted();
+      return { ...result, snapshot };
+    }
+    if (result.refresh === 'runtime')
+      return { ...result, runtime: this.runtimeSnapshot() };
+    return result;
+  }
+
+  async #executeAsyncReceipt(
+    command: string,
+    input: unknown = {},
+    options: {
+      signal?: AbortSignal;
+      onObservationProgress?: (message: string) => void;
+    } = {},
+  ): Promise<WorkspaceCommandReceipt> {
+    if ((NATIVE_PREVIEW_COMMANDS as readonly string[]).includes(command)) {
+      const data = await this.#nativePreviewCommand(command, object(input, '命令参数'));
+      return { command, changed: false, data, message: '已执行原生游戏预览命令。', refresh: 'none' };
+    }
+    if ((PLAYER_DIAGNOSTIC_COMMANDS as readonly string[]).includes(command)) {
+      const data = await this.#playerDiagnosticCommand(command, object(input, '命令参数'));
+      return { command, changed: false, data, message: '已执行独立 Player 诊断命令。', refresh: 'none' };
+    }
+    if (SOURCE_CONTROL_READ_COMMANDS.has(command)) {
+      this.#ensureReadableSources();
+      const result = await this.#sourceControlReads.read(command, object(input, '命令参数'), options.signal);
+      return command === 'source-control.status'
+        ? { command, changed: false, ...result, refresh: 'files', files: (result.data as { files: WorkspaceFile[] }).files }
+        : { command, changed: false, ...result, refresh: 'none' };
+    }
+    if (command === 'capability.test.run') {
+      const args = object(input, '命令参数');
+      if (Object.keys(args).some((key) => key !== 'id'))
+        throw new ProjectError(
+          'CAPABILITY_TEST_ARGUMENT',
+          'Only an installed recipe ID is accepted.',
+        );
+      const id = stringValue(args.id, 'id');
+      if (this.#nativeTestRunning)
+        throw new ProjectError(
+          'NATIVE_TEST_BUSY',
+          'A native test is already running in this workspace.',
+        );
+      this.#nativeTestRunning = true;
+      try {
+        const signal = options.signal
+          ? AbortSignal.any([this.lifetimeSignal, options.signal])
+          : this.lifetimeSignal;
+        signal.throwIfAborted();
+        const { runInstalledCapabilityTest } = await import('../capabilities/installed-capability-test-runner.ts');
+        signal.throwIfAborted();
+        const result = await runInstalledCapabilityTest(
+          id,
+          this.#options.worldRuntimePath ??
+            join(
+              dirname(this.#kernelCliPath),
+              process.platform === 'win32'
+                ? 'game-runtime.exe'
+                : 'game-runtime',
+            ),
+          signal,
+        );
+        const report = persistRuntimeTestReport(
+          this.#root,
+          `engine-tests/${id}`,
+          result,
+        );
+        return {
+          command,
+          changed: false,
+          message:
+            result.status === 'completed'
+              ? '引擎配方测试通过。'
+              : '引擎配方测试失败。',
+          data: {
+            ...result,
+            passed: result.status === 'completed',
+            testRunId: report.testRunId,
+            detailTool: {
+              name: 'test.result',
+              arguments: { id: report.testRunId },
+            },
+          },
+          refresh: 'authoring',
+        };
+      } finally {
+        this.#nativeTestRunning = false;
+      }
+    }
+    if (command === 'test.run' || command === 'runtime.run_replay') this.#ensureReadableSources();
+    if (command === 'test.run' && usesNativeRuntime(this.#root)) {
+      if (this.#nativeTestRunning)
+        throw new ProjectError(
+          'NATIVE_TEST_BUSY',
+          'A native project test is already running in this workspace.',
+        );
+      const args = object(input, '命令参数');
+      if (Object.keys(args).some((key) => key !== 'test'))
+        throw new ProjectError(
+          'NATIVE_TEST_ARGUMENT',
+          'Native tests accept only a test file; execution options belong in its versioned definition.',
+        );
+      const tests = this.#listFiles().filter((file) => file.kind === 'test');
+      if (args.test === undefined && tests.length !== 1)
+        throw new ProjectError(
+          tests.length ? 'TEST_SELECTION_REQUIRED' : 'TEST_SUITE_EMPTY',
+          'Select one native test definition.',
+        );
+      const file = stringValue(args.test ?? tests[0]?.path, 'test');
+      this.#nativeTestRunning = true;
+      try {
+        const signal = options.signal
+          ? AbortSignal.any([this.lifetimeSignal, options.signal])
+          : this.lifetimeSignal;
+        signal.throwIfAborted();
+        const prepared = prepareNativeTestAdmission(this.#root, file);
+        const { runNativeProjectTest } = await import('./runtime-project-test-service.ts');
+        signal.throwIfAborted();
+        assertNativeTestAdmissionCurrent(prepared);
+        const data = await runNativeProjectTest(
+          this.#root,
+          this.#options.worldRuntimePath ??
+            join(
+              dirname(this.#kernelCliPath),
+              process.platform === 'win32'
+                ? 'game-runtime.exe'
+                : 'game-runtime',
+            ),
+          file,
+          signal,
+          { imageInspectorExecutable: this.#modelInspectorPath, uiFontPath: this.#options.uiFontPath },
+          prepared,
+        );
+        persistRuntimeTestReport(this.#root, file, data);
+        return {
+          command,
+          changed: false,
+          message:
+            data.status === 'completed'
+              ? '原生项目测试通过。'
+              : '原生项目测试失败。',
+          data,
+          refresh: 'authoring',
+        };
+      } finally {
+        this.#nativeTestRunning = false;
+      }
+    }
+    if (command === 'runtime.run_replay' && usesNativeRuntime(this.#root)) {
+      const args = object(input, '命令参数');
+      if (Object.keys(args).some(key => key !== 'replay' && key !== 'inputLogId') || (args.replay === undefined) === (args.inputLogId === undefined))
+        throw new ProjectError('NATIVE_REPLAY_ARGUMENT', 'Select one native replay source; parameters belong to its versioned definition.');
+      if (this.#nativeTestRunning)
+        throw new ProjectError('NATIVE_TEST_BUSY', 'A native test or replay is already running in this workspace.');
+      this.#nativeTestRunning = true;
+      try {
+        const source = stringValue(args.inputLogId ?? args.replay, args.inputLogId === undefined ? 'replay' : 'inputLogId');
+        const signal = options.signal ? AbortSignal.any([this.lifetimeSignal, options.signal]) : this.lifetimeSignal;
+        signal.throwIfAborted();
+        const compilerBackend = { imageInspectorExecutable: this.#modelInspectorPath, uiFontPath: this.#options.uiFontPath };
+        const prepared = prepareNativeReplayAdmission(this.#root, source, compilerBackend);
+        const { runNativeProjectReplay } = await import('./native-project-replay-service.ts');
+        signal.throwIfAborted();
+        assertNativeReplayAdmissionCurrent(this.#root, source, prepared, compilerBackend);
+        const data = await runNativeProjectReplay(this.#root,
+          this.#options.worldRuntimePath ?? join(dirname(this.#kernelCliPath), process.platform === 'win32' ? 'game-runtime.exe' : 'game-runtime'),
+          source,
+          signal,
+          compilerBackend, prepared);
+        return { command, changed: false, message: data.status === 'failed' ? '原生回放失败，请查看诊断。' : data.comparison === 'CHECKED' ? '原生回放哈希核对完成。' : '原生回放完成，尚未进行哈希核对。', data, refresh: 'authoring' };
+      } finally { this.#nativeTestRunning = false; }
+    }
+    const native = this.#nativeFor(command);
+    if (native) {
+      const data = await this.#executeNativeOwner(command, object(input, '命令参数'));
+      return {
+        command,
+        changed: false,
+        message: '已执行原生运行命令。',
+        data,
+        refresh: 'runtime',
+      };
+    }
+    this.#ensureReadableSources();
+    if (historyCommands.has(command))
+      historyCommands.validateInput(command, input);
+    else if (animationQueries.has(command))
+      animationQueries.validateInput(command, input);
+    else if (modelJobCommands.has(command))
+      modelJobCommands.validateInput(command, input);
+
+    if (
+      (ANIMATION_BACKGROUND_COMMANDS as readonly string[]).includes(command)
+    ) {
+      const signal = options.signal
+        ? AbortSignal.any([options.signal, this.#modelTextureAbort.signal])
+        : this.#modelTextureAbort.signal;
+      const receipt = await startAnimationQuery(
+        {
+          kind: 'animation-query',
+          requestId: randomUUID(),
+          projectRoot: this.#root,
+          command,
+          input: object(input, '命令参数'),
+        },
+        {
+          signal,
+          onProgress: (phase) =>
+            options.onObservationProgress?.(
+              phase === 'reading'
+                ? '准备读取动画依赖'
+                : '计算动画误差与派生结果',
+            ),
+        },
+      ).result;
+      await verifyModelQueryReceipt(this.#root, receipt.guards, signal);
+      return {
+        command,
+        changed: false,
+        message: '动画后台计算完成，依赖修订已校验。',
+        data: receipt.data,
+        refresh: 'none',
+      };
+    }
+    if (
+      command === 'animation.import.inspect' ||
+      command === 'animation.import.preview_reimport'
+    ) {
+      const signal = options.signal
+        ? AbortSignal.any([options.signal, this.#modelTextureAbort.signal])
+        : this.#modelTextureAbort.signal;
+      const receipt = await startAnimationImportInspection(
+        {
+          kind: 'animation-inspect',
+          mode:
+            command === 'animation.import.preview_reimport'
+              ? 'reimport'
+              : 'inspect',
+          requestId: randomUUID(),
+          projectRoot: this.#root,
+          inspectorExecutable: this.#modelInspectorPath,
+          source: object(input, '命令参数'),
+        },
+        {
+          signal,
+          onProgress: (phase) =>
+            options.onObservationProgress?.(
+              phase === 'reading'
+                ? '读取动画导入源'
+                : '构建骨架、蒙皮和模型候选',
+            ),
+        },
+      ).result;
+      await verifyModelQueryReceipt(this.#root, receipt.guards, signal);
+      return {
+        command,
+        changed: false,
+        message: '已在后台检查动画导入候选，尚未写入。',
+        data: receipt.data,
+        refresh: 'none',
+      };
+    }
+    if (command === 'model.observe') {
+      const args = object(input, '命令参数');
+      if (
+        Object.keys(args).some(
+          (key) =>
+            ![
+              'path',
+              'expectedSourceHash',
+              'views',
+              'previewSettingsHash',
+              'lighting',
+              'focus',
+              'diagnostic',
+            ].includes(key),
+        ) ||
+        typeof args.path !== 'string' ||
+        typeof args.expectedSourceHash !== 'string' ||
+        !/^[a-f0-9]{64}$/.test(args.expectedSourceHash)
+      )
+        throw new ProjectError(
+          'MODEL_OBSERVATION_ARGUMENT',
+          'Expected model path and exact source hash.',
+        );
+      const previewSettingsHash = modelPreviewSettingsHash(
+        args.previewSettingsHash,
+        args,
+      );
+      const signal = options.signal
+        ? AbortSignal.any([options.signal, this.#modelTextureAbort.signal])
+        : this.#modelTextureAbort.signal;
+      const prepared = await startModelObservationPrepare(
+        {
+          kind: 'observation-prepare',
+          requestId: randomUUID(),
+          projectRoot: this.#root,
+          inspectorExecutable: this.#modelInspectorPath,
+          path: args.path,
+          expectedSourceHash: args.expectedSourceHash,
+          ...(previewSettingsHash
+            ? { previewSettingsHash }
+            : { views: modelObservationSelection(args.views) }),
+          lighting: modelObservationLighting(args.lighting),
+          focus: modelObservationFocus(args.focus),
+          diagnostic: modelObservationDiagnostic(args.diagnostic),
+        },
+        {
+          signal,
+          onProgress: (phase) =>
+            options.onObservationProgress?.(
+              phase === 'reading' ? '读取模型源数据' : '构建观察几何',
+            ),
+        },
+      ).result;
+      const data = await captureModelObservation({
+        executable: this.#modelInspectorPath,
+        glb: Buffer.from(prepared.glb),
+        views: prepared.views,
+        signal,
+        onProgress: ({ view }) =>
+          options.onObservationProgress?.(`渲染模型视角：${view}`),
+        verifyCurrent: () =>
+          verifyModelQueryReceipt(this.#root, prepared.guards, signal),
+      });
+      options.onObservationProgress?.('模型图像及源版本校验完成');
+      return {
+        command,
+        changed: false,
+        message: '已捕获与模型源版本绑定的所选视角图像。',
+        data: {
+          ...data,
+          diagnostic: modelObservationDiagnostic(args.diagnostic) ?? null,
+        },
+        refresh: 'none',
+      };
+    }
+    if (command !== 'model.resource.query') {
+      if (process.platform === 'win32' && (STUDIO_MUTATING_COMMANDS.has(command) || historyCommands.has(command))) {
+        return this.#sceneResourceContext.afterFileClose(() => {
+          if (this.lifetimeSignal.aborted) throw new ProjectError('WORKSPACE_CLOSED', '工作区已关闭。');
+          options.signal?.throwIfAborted();
+          return this.#executeReceipt(command, input);
+        });
+      }
+      return this.#executeReceipt(command, input);
+    }
+    const args = object(input, '命令参数');
+    if (
+      typeof args.path !== 'string' ||
+      !args.path.endsWith('/model.import.json')
+    )
+      return this.#executeReceipt(command, input);
+    if (Object.keys(args).length !== 2 || typeof args.resourceId !== 'string')
+      throw new ProjectError(
+        'MODEL_RESOURCE_QUERY_INVALID',
+        'Expected path and resourceId.',
+      );
+    const receipt = await startModelResourceQuery(
+      {
+        kind: 'resource-query',
+        projectRoot: this.#root,
+        inspectorExecutable: this.#modelInspectorPath,
+        requestId: randomUUID(),
+        path: args.path,
+        resourceId: args.resourceId,
+      },
+      { signal: this.#modelTextureAbort.signal },
+    ).result;
+    await verifyModelQueryReceipt(
+      this.#root,
+      receipt.guards,
+      this.#modelTextureAbort.signal,
+    );
     return {
-      tick: targetTick,
-      action,
-      value,
-      source: source as
-        | 'keyboard'
-        | 'pointer'
-        | 'gamepad'
-        | 'replay'
-        | 'automation',
+      command,
+      changed: false,
+      message: '已校验模型资源状态和发布修订。',
+      data: receipt.data,
+      refresh: 'none',
     };
   }
 
+  projectReferences(args: Record<string, unknown> = {}) {
+    this.#ensureReadableSources();
+    return this.#languageService.references({
+      ...(args.id === undefined ? {} : { id: stringValue(args.id, 'id') }),
+      ...(args.path === undefined ? {} : { path: stringValue(args.path, 'path') }),
+    });
+  }
+
   execute(command: string, input: unknown = {}): WorkspaceCommandResult {
+    const result = this.#executeReceipt(command, input);
+    if (result.refresh === 'authoring')
+      return { ...result, snapshot: workspaceSyncCostPhase('registry-snapshot', () => this.snapshot()) };
+    if (result.refresh === 'runtime')
+      return { ...result, runtime: this.runtimeSnapshot() };
+    return result;
+  }
+
+  #executeReceipt(command: string, input: unknown): WorkspaceCommandReceipt {
+    const native = this.#nativeFor(command);
+    if (native) {
+      const data = native.sync(command, object(input, '命令参数'));
+      return {
+        command,
+        changed: false,
+        message: '已执行原生运行命令。',
+        data,
+        refresh: 'runtime',
+      };
+    }
+    if (ASYNC_RUNTIME_COMMANDS.has(command))
+      throw new ProjectError(
+        'WORKSPACE_ASYNC_REQUIRED',
+        'Runtime computation requires executeAsync.',
+      );
+    if (historyCommands.has(command))
+      historyCommands.validateInput(command, input);
+    else if (animationQueries.has(command))
+      animationQueries.validateInput(command, input);
+    else if (modelJobCommands.has(command))
+      modelJobCommands.validateInput(command, input);
+
+    if (STUDIO_MUTATING_COMMANDS.has(command) || historyCommands.has(command))
+      return this.#withWorkspaceWrite(() => this.#execute(command, input));
+    return this.#execute(command, input);
+  }
+
+  async #nativePreviewCommand(command: string, args: Record<string, unknown>) {
+    if (this.lifetimeSignal.aborted) throw new ProjectError('WORKSPACE_CLOSED', 'Workspace is closed.');
+    validatePreviewArguments(command, args);
+    this.#nativePreview ??= new NativePreviewService({ projectRoot: this.#root, executable: this.#modelInspectorPath, uiFontPath: this.#options.uiFontPath, observation: readNativePreviewObservation() });
+    if (command === 'player.preview.stop') this.#previewCancelled = true;
+    if (command !== 'player.preview.start' && command !== 'player.preview.restart') return this.#nativePreview.execute(command,args);
+    this.#ensureReadableSources();
+    if (this.#previewTransition) throw new ProjectError('NATIVE_PREVIEW_BUSY', '游戏预览正在切换。');
+    this.#previewTransition = true;
+    this.#previewCancelled = false;
+    try {
+      const native = this.#nativeRuntime;
+      if (native) {
+        if (native instanceof NativeRuntimeOwnerHost) await native.dispose();
+        else await native.stop();
+        if (this.#nativeRuntime === native) this.#nativeRuntime = undefined;
+        this.#runtime = { status:'stopped', backend:'game-runtime', generation:++this.#runtimeOwnerGeneration,
+          sequence:0, tick:0, seed:0, durationMs:null, stateHash:null, diagnostics:[] };
+        this.#publishRuntime();
+      }
+      if (this.lifetimeSignal.aborted) throw new ProjectError('WORKSPACE_CLOSED', 'Workspace is closed.');
+      if (this.#previewCancelled) throw new ProjectError('NATIVE_PREVIEW_CANCELLED', '预览启动已取消。');
+      return await this.#nativePreview.execute(command,args);
+    } finally { this.#previewTransition = false; }
+  }
+
+  #playerDiagnosticCommand(command: string, args: Record<string, unknown>) {
+    if (this.lifetimeSignal.aborted) throw new ProjectError('WORKSPACE_CLOSED', 'Workspace is closed.');
+    if (command === 'player.diagnostics.start') this.#ensureReadableSources();
+    this.#playerDiagnostics ??= new PlayerDiagnosticService({ projectRoot: this.#root, executable: this.#modelInspectorPath, uiFontPath: this.#options.uiFontPath });
+    return this.#playerDiagnostics.execute(command, args);
+  }
+  animationSourceOwner(sessionId:unknown):()=>boolean {
+    if(!this.#playerDiagnostics)throw new ProjectError('PLAYER_DIAGNOSTIC_SESSION_STALE','诊断会话已失效。');
+    return this.#playerDiagnostics.animationSourceOwner(sessionId);
+  }
+
+  async #executeNativeOwner(command: string, args: Record<string, unknown>): Promise<unknown> {
+    let native = this.#nativeFor(command)!;
+    if (native instanceof NativeRuntimeOwnerHost && native.failed && command === 'runtime.stop') {
+      if (Object.keys(args).length)
+        throw new ProjectError('NATIVE_STUDIO_ARGUMENT_UNSUPPORTED', 'Stop does not accept arguments.');
+      const generation = (native.summary().generation ?? this.#runtimeOwnerGeneration) + 1;
+      await native.dispose();
+      if (this.#nativeRuntime !== native || this.lifetimeSignal.aborted)
+        throw new ProjectError('RUNTIME_SESSION_STALE', 'Runtime owner retirement was superseded.');
+      this.#nativeRuntime = undefined;
+      this.#runtimeOwnerGeneration = generation;
+      this.#runtime = { status: 'stopped', backend: 'game-runtime', generation, sequence: 0,
+        tick: 0, seed: 0, durationMs: null, stateHash: null, diagnostics: [] };
+      this.#publishRuntime();
+      return this.#runtime;
+    }
+    if (native instanceof NativeRuntimeOwnerHost && native.failed && command === 'runtime.restart') {
+      const generation = (native.summary().generation ?? this.#runtimeOwnerGeneration) + 1;
+      await native.dispose();
+      if (this.#nativeRuntime !== native || this.lifetimeSignal.aborted)
+        throw new ProjectError('RUNTIME_SESSION_STALE', 'Runtime owner replacement was superseded.');
+      this.#nativeRuntime = undefined;
+      this.#runtimeOwnerGeneration = generation;
+      native = this.#nativeFor(command)!;
+    }
+    return native.execute(command, args);
+  }
+
+  #nativeFor(command: string): NativeStudioRuntime | NativeRuntimeOwnerHost | undefined {
+    // SDK metadata discovery must not start, stop or select a live runtime.
+    if (command === 'runtime.sdk.describe') return undefined;
+    if (
+      !command.startsWith('runtime.') &&
+      !command.startsWith('debug.') &&
+      command !== 'test.run'
+    )
+      return undefined;
+    // Authoring writes do not acquire a live World. Keep the exclusive preview
+    // owner check at the runtime boundary so saving before restart remains valid.
+    if (this.#previewTransition || (this.#nativePreview && !this.#nativePreview.snapshot().processRetired))
+      throw new ProjectError('NATIVE_PREVIEW_OWNS_GAME', '游戏正在原生预览窗口中运行，请使用游戏预览控制。');
+    if (this.lifetimeSignal.aborted)
+      throw new ProjectError(
+        'WORKSPACE_CLOSED',
+        '工作区已关闭，不能执行 Runtime 命令。',
+      );
+    if(NATIVE_DEBUG_UNAVAILABLE.includes(command))throw new ProjectError('NATIVE_STUDIO_COMMAND_UNSUPPORTED', command+' is not yet supported by the native runtime.');
+    if (!this.#nativeRuntime || command === 'runtime.start' || command === 'runtime.restart' ||
+        command === 'runtime.script_debug.start' || command === 'runtime.script_debug.load_progress' ||
+        command === 'runtime.script_debug.load_world')
+      this.#ensureReadableSources();
+    if (!this.#nativeRuntime) {
+      assertGameSdkProject(this.#root);
+      const RuntimeOwner = this.#options.runtimeOwner === 'studio-runtime-owner/1' ? NativeRuntimeOwnerHost : NativeStudioRuntime;
+      this.#nativeRuntime = new RuntimeOwner(
+        this.#root,
+        this.#options.worldRuntimePath ??
+          join(
+            dirname(this.#kernelCliPath),
+            process.platform === 'win32' ? 'game-runtime.exe' : 'game-runtime',
+          ),
+        (runtime) => {
+          if (this.lifetimeSignal.aborted) return;
+          this.#runtime = runtime;
+          this.#publishRuntime();
+        },
+        (value) => {
+          if (!this.lifetimeSignal.aborted) this.#uiPublication?.push(value);
+        },
+        {
+          imageInspectorExecutable: this.#modelInspectorPath,
+          uiFontPath: this.#options.uiFontPath,
+        },
+        (value, signal) => {
+          if(this.lifetimeSignal.aborted)throw new ProjectError('WORKSPACE_CLOSED', 'UI2 workspace closed.');
+          return this.#uiDelivery2?.push(value, signal);
+        },
+        this.#options.nativeCommitCollection,
+        this.#runtimeOwnerGeneration,
+        this.#options.runtimeExecution?{version:this.#options.runtimeExecution}:undefined,
+      );
+    }
+    return this.#nativeRuntime;
+  }
+
+  #withWorkspaceWrite<T>(action: () => T): T {
+    return this.#transactions.write(action);
+  }
+
+  #execute(command: string, input: unknown): WorkspaceCommandReceipt {
+    this.#ensureReadableSources();
     if (!(STUDIO_COMMANDS as readonly string[]).includes(command)) {
       throw new ProjectError(
         'WORKSPACE_COMMAND_UNKNOWN',
@@ -634,21 +2147,84 @@ export class StudioCommandRegistry {
     let message = '已刷新项目。';
     let data: unknown;
     switch (command) {
+      case 'capability.test.list':
+        if (Object.keys(args).length)
+          throw new ProjectError(
+            'CAPABILITY_TEST_ARGUMENT',
+            'Test discovery accepts no arguments.',
+          );
+        data = installedCapabilityTests();
+        message = '已读取随引擎交付的验收配方。';
+        break;
       case 'project.refresh':
         break;
+      case 'project.model_knowledge.preview':
+      case 'project.model_knowledge.install': {
+        const installing = command === 'project.model_knowledge.install';
+        const allowed = installing ? ['expectedRevision'] : [];
+        if (Object.keys(args).some((key) => !allowed.includes(key)))
+          throw new ProjectError(
+            'MODEL_KNOWLEDGE_ARGUMENT_INVALID',
+            '知识升级不接受外部模板路径或任意文件内容。',
+          );
+        const plan = planModelKnowledgeUpgrade(
+          this.#root,
+          installedModelKnowledgeTemplates(),
+        );
+        if (installing) {
+          if (args.expectedRevision !== plan.revision)
+            throw new ProjectError(
+              'MODEL_KNOWLEDGE_REVISION_CONFLICT',
+              '项目指令或模板已变化，请重新预览知识升级。',
+            );
+          const missing = plan.files.filter(
+            (file) => file.status === 'missing',
+          );
+          if (missing.length) {
+            this.#transactions.commit(
+              '补齐建模项目知识（保留已有内容）',
+              missing.map(({ path }) => ({ path, content: null })),
+              missing.map(({ path, candidateContent }) => ({
+                path,
+                content: candidateContent,
+              })),
+            );
+            changed = true;
+          }
+        }
+        data = { ...plan, changed };
+        message = installing
+          ? '已补齐缺失建模知识；已有冲突文件保持原样。'
+          : '已预览建模知识升级，未修改项目。';
+        break;
+      }
       case 'scene.list':
         data = this.#authoring.listScenes();
         message = '已读取 Scene 列表。';
         break;
       case 'scene.inspect':
         data = this.#authoring.readScene(
-          stringValue(args.path ?? this.snapshot().entryScene, 'path'),
+          stringValue(args.path ?? readProjectManifest(join(this.#root, 'project.aigame.json')).entry.scene, 'path'),
         );
         message = '已读取 Scene。';
         break;
+      case 'scene.sockets.read': {
+        const path = stringValue(
+          args.path ?? readProjectManifest(join(this.#root, 'project.aigame.json')).entry.scene,
+          'path',
+        );
+        const scene = this.#authoring.readScene(path);
+        data = {
+          path,
+          scene,
+          ...validateSceneSocketBindings(this.#root, scene),
+        };
+        message = '已读取场景挂点预览。';
+        break;
+      }
       case 'scene.object.pick': {
         const scene = this.#authoring.readScene(
-          stringValue(args.scene ?? this.snapshot().entryScene, 'scene'),
+          stringValue(args.scene ?? readProjectManifest(join(this.#root, 'project.aigame.json')).entry.scene, 'scene'),
         );
         const objectId = stringValue(args.objectId, 'objectId');
         const selected = scene.objects.find((object) => object.id === objectId);
@@ -668,10 +2244,17 @@ export class StudioCommandRegistry {
         data = capabilitiesForProject(
           this.#root,
           manifest.capabilities,
+          this.#capabilityReferences,
+          {components: sceneProjectComponents(this.#root, args.scene === undefined ? manifest.entry.scene : stringValue(args.scene, 'scene'))},
         ).flatMap((capability) => capability.components);
+        assertDescriptorReturnBudget(data, 'component.types');
         message = '已读取可用 Component 类型。';
         break;
       }
+      case 'runtime.sdk.describe':
+        data = describeRuntimeSdk(this.#root);
+        message = '已读取选定后端的 SDK 操作、成本与限制。';
+        break;
       case 'resource.dependencies':
         data = this.#authoring.dependencies(stringValue(args.path, 'path'));
         message = '已读取资源依赖关系。';
@@ -682,7 +2265,7 @@ export class StudioCommandRegistry {
         break;
       case 'prefab.overrides': {
         const scenePath = stringValue(
-          args.scene ?? this.snapshot().entryScene,
+          args.scene ?? readProjectManifest(join(this.#root, 'project.aigame.json')).entry.scene,
           'scene',
         );
         const objectId = stringValue(args.objectId, 'objectId');
@@ -695,19 +2278,7 @@ export class StudioCommandRegistry {
             'PREFAB_INSTANCE_NOT_FOUND',
             `Scene 中不存在对象：${objectId}`,
           );
-        const marker = instance.components.find(
-          (component) => component.type === 'core:prefab-instance',
-        );
-        const prefabPath = marker?.data.path;
-        const sourceObjectId = marker?.data.sourceObjectId;
-        if (
-          typeof prefabPath !== 'string' ||
-          typeof sourceObjectId !== 'string'
-        )
-          throw new ProjectError(
-            'PREFAB_INSTANCE_REQUIRED',
-            '所选对象不是 Prefab 根实例。',
-          );
+        const { path: prefabPath, sourceObjectId } = prefabInstanceSource(instance);
         const prefab = JSON.parse(this.readText(prefabPath).source) as {
           objects?: SceneDocument['objects'];
         };
@@ -767,9 +2338,11 @@ export class StudioCommandRegistry {
       }
       case 'project.validate':
         data = this.#validate(
-          stringValue(args.path ?? this.snapshot().entryScene, 'path'),
+          stringValue(args.path ?? readProjectManifest(join(this.#root, 'project.aigame.json')).entry.scene, 'path'),
         );
-        message = '项目入口场景验证通过。';
+        message = (data as { diagnostics?: unknown[] }).diagnostics?.length
+          ? '场景结构检查通过；组件字段有待核对项，请查看 diagnostics。'
+          : '项目入口场景验证通过。';
         break;
       case 'diagnostics.list':
         data = this.#languageService.diagnostics(
@@ -784,12 +2357,7 @@ export class StudioCommandRegistry {
         break;
       }
       case 'project.references': {
-        data = this.#languageService.references({
-          ...(args.id === undefined ? {} : { id: stringValue(args.id, 'id') }),
-          ...(args.path === undefined
-            ? {}
-            : { path: stringValue(args.path, 'path') }),
-        });
+        data = this.projectReferences(args);
         message = '已读取 Scene、Component、脚本、System 与 Event 双向引用。';
         break;
       }
@@ -810,18 +2378,17 @@ export class StudioCommandRegistry {
           path: file.path,
           content: file.content?.replaceAll(query, replacement) ?? '',
         }));
-        for (const file of after)
-          this.#validateCandidate(file.path, file.content ?? '');
-        if (matches.length > 0) this.#mutate(`替换“${query}”`, before, after);
+        if (matches.length > 0)
+          this.#commitTextEdits(`替换“${query}”`, before, after);
         changed = matches.length > 0;
-        data = { replacements: matches.length, files: paths };
+        data = { replacements: matches.length, files: after.map(file => file.path) };
         message = `已在 ${paths.length} 个文件替换 ${matches.length} 处。`;
         break;
       }
       case 'source-control.diff': {
         const path = stringValue(args.path, 'path');
-        this.#path(path, true);
-        const after = existsSync(this.#path(path))
+        resolveWorkspacePath(this.#root, path, true);
+        const after = existsSync(resolveWorkspacePath(this.#root, path))
           ? this.readText(path).source
           : '';
         const previous = spawnSync('git', ['show', `HEAD:${path}`], {
@@ -849,8 +2416,10 @@ export class StudioCommandRegistry {
           before: previous.status === 0 ? previous.stdout : '',
           after,
           gitStatus:
-            this.#listFiles().find((file) => file.path === path)?.gitStatus ??
-            'deleted',
+            parseGitStatus(gitStatus.stdout, false).get(path) ??
+            (existsSync(resolveWorkspacePath(this.#root, path))
+              ? 'clean'
+              : 'deleted'),
           tracked: previous.status === 0,
           staged:
             statusCode.length === 2 &&
@@ -865,7 +2434,7 @@ export class StudioCommandRegistry {
       }
       case 'source-control.stage': {
         const path = stringValue(args.path, 'path');
-        this.#path(path, true);
+        resolveWorkspacePath(this.#root, path, true);
         this.#runGit(['add', '-A', '--', path], 'SOURCE_CONTROL_STAGE_FAILED');
         changed = true;
         data = { path, staged: true };
@@ -874,7 +2443,7 @@ export class StudioCommandRegistry {
       }
       case 'source-control.unstage': {
         const path = stringValue(args.path, 'path');
-        this.#path(path, true);
+        resolveWorkspacePath(this.#root, path, true);
         this.#runGit(
           ['restore', '--staged', '--', path],
           'SOURCE_CONTROL_UNSTAGE_FAILED',
@@ -886,7 +2455,7 @@ export class StudioCommandRegistry {
       }
       case 'source-control.restore': {
         const path = stringValue(args.path, 'path');
-        this.#path(path, true);
+        resolveWorkspacePath(this.#root, path, true);
         const tracked = spawnSync(
           'git',
           ['ls-files', '--error-unmatch', '--', path],
@@ -920,10 +2489,15 @@ export class StudioCommandRegistry {
           ['status', '--porcelain=v1', '--branch', '--untracked-files=all'],
           'SOURCE_CONTROL_STATUS_FAILED',
         );
+        const prefix = this.#runGit(['rev-parse', '--show-prefix'], 'SOURCE_CONTROL_STATUS_FAILED');
+        const status = this.#runGit(
+          ['--literal-pathspecs', 'status', '--porcelain=v1', '-z', '--untracked-files=all', '--', '.'],
+          'SOURCE_CONTROL_STATUS_FAILED',
+        );
         data = {
           branch: branch || '(detached)',
           summary: porcelain,
-          files: this.#listFiles(),
+          files: this.#listFiles(projectGitStatus(status, prefix)),
         };
         message = `已刷新 Git 状态：${branch || '(detached)'}`;
         break;
@@ -1053,7 +2627,17 @@ export class StudioCommandRegistry {
           'SOURCE_CONTROL_STASH_CONFLICT',
         );
         changed = true;
-        data = { output: output.trim(), files: this.#listFiles() };
+        data = {
+          output: output.trim(),
+          files: this.#listFiles(
+            parseGitStatus(
+              this.#runGit(
+                ['status', '--porcelain=v1', '-z', '--untracked-files=all'],
+                'SOURCE_CONTROL_STATUS_FAILED',
+              ),
+            ),
+          ),
+        };
         message = `已应用 ${reference}；请检查冲突标记。`;
         break;
       }
@@ -1085,16 +2669,7 @@ export class StudioCommandRegistry {
         break;
       }
       case 'audit.list':
-        data = {
-          cursor: this.#history.cursor,
-          events: this.#history.entries.map((entry, index) => ({
-            sequence: index + 1,
-            id: entry.id,
-            label: entry.label,
-            createdAt: entry.createdAt,
-            applied: index < this.#history.cursor,
-          })),
-        };
+        data = this.#transactions.audit();
         message = '已读取项目事务审计。';
         break;
       case 'test.discover': {
@@ -1105,7 +2680,10 @@ export class StudioCommandRegistry {
             let ticks: number | null = null;
             try {
               const document = JSON.parse(
-                readFileSync(this.#path(file.path), 'utf8'),
+                readFileSync(
+                  resolveWorkspacePath(this.#root, file.path),
+                  'utf8',
+                ),
               ) as {
                 name?: string;
                 ticks?: number;
@@ -1140,7 +2718,7 @@ export class StudioCommandRegistry {
         manifest.capabilities = [...values];
         const content = `${JSON.stringify(manifest, null, 2)}\n`;
         this.#validateCandidate('project.aigame.json', content);
-        this.#mutate(
+        this.#transactions.commit(
           `${enabled ? '启用' : '停用'}能力 ${id}`,
           [{ path: 'project.aigame.json', content: current.source }],
           [{ path: 'project.aigame.json', content }],
@@ -1150,6 +2728,7 @@ export class StudioCommandRegistry {
         message = `已${enabled ? '启用' : '停用'} ${id} 能力。`;
         break;
       }
+      case 'asset.local_audio.import':
       case 'asset.generated.import': {
         const sourcePath = stringValue(args.sourcePath, 'sourcePath');
         const expectedSha256 = stringValue(
@@ -1163,28 +2742,36 @@ export class StudioCommandRegistry {
             '候选资源哈希格式无效。',
           );
         }
-        const source = resolve(sourcePath);
-        const normalizedSource = source.replaceAll('\\', '/');
-        if (!normalizedSource.includes('/.aigame/local/asset-candidates/')) {
-          throw new ProjectError(
-            'GENERATED_ASSET_SOURCE_REJECTED',
-            '只能从 Studio 的受控候选目录导入生成资源。',
-          );
-        }
-        const sourceStats = statSync(source);
-        if (!sourceStats.isFile() || sourceStats.size > 32 * 1024 * 1024) {
-          throw new ProjectError(
-            'GENERATED_ASSET_SOURCE_INVALID',
-            '生成候选必须是小于 32 MiB 的普通文件。',
-          );
-        }
-        const bytes = readFileSync(source);
-        const actualSha256 = createHash('sha256').update(bytes).digest('hex');
-        if (actualSha256 !== expectedSha256) {
-          throw new ProjectError(
-            'GENERATED_ASSET_HASH_MISMATCH',
-            '候选资源在审核后发生变化，已拒绝导入。',
-          );
+        const local = command === 'asset.local_audio.import'
+          ? prepareLocalAudioImport(this.#modelInputProjectRoot, args, this.#modelInspectorPath)
+          : null;
+        let bytes: Buffer;
+        if (local) {
+          bytes = local.bytes;
+        } else {
+          const source = resolve(sourcePath);
+          const normalizedSource = source.replaceAll('\\', '/');
+          if (!normalizedSource.includes('/.aigame/local/asset-candidates/')) {
+            throw new ProjectError(
+              'GENERATED_ASSET_SOURCE_REJECTED',
+              '只能从 Studio 的受控候选目录导入生成资源。',
+            );
+          }
+          const sourceStats = statSync(source);
+          if (!sourceStats.isFile() || sourceStats.size > 32 * 1024 * 1024) {
+            throw new ProjectError(
+              'GENERATED_ASSET_SOURCE_INVALID',
+              '生成候选必须是小于 32 MiB 的普通文件。',
+            );
+          }
+          bytes = readFileSync(source);
+          const actualSha256 = createHash('sha256').update(bytes).digest('hex');
+          if (actualSha256 !== expectedSha256) {
+            throw new ProjectError(
+              'GENERATED_ASSET_HASH_MISMATCH',
+              '候选资源在审核后发生变化，已拒绝导入。',
+            );
+          }
         }
         const safeOutputName = basename(outputName).replace(
           /[^a-zA-Z0-9._-]+/gu,
@@ -1201,9 +2788,9 @@ export class StudioCommandRegistry {
             '生成资源输出名必须是安全文件名。',
           );
         }
-        const namespace = readProjectManifest(
-          join(this.#root, 'project.aigame.json'),
-        ).id.replace(/^local:/u, '');
+        const namespace = localProjectNamespace(
+          readProjectManifest(join(this.#root, 'project.aigame.json')).id,
+        );
         const stem = safeOutputName
           .replace(/\.[^.]+$/u, '')
           .toLowerCase()
@@ -1217,8 +2804,8 @@ export class StudioCommandRegistry {
         const manifest = JSON.parse(manifestSource) as {
           assets: Array<Record<string, unknown>>;
         };
-        const provenance = object(args.provenance, 'provenance');
-        const allowedProvenance = {
+        const provenance = local ? {} : object(args.provenance, 'provenance');
+        const allowedProvenance = local?.provenance ?? {
           schemaVersion: '1.0.0',
           type: 'generated',
           providerId: stringValue(provenance.providerId, 'providerId'),
@@ -1253,7 +2840,7 @@ export class StudioCommandRegistry {
             /^[a-f0-9]{64}$/u.test(provenance.assetBriefHash)
               ? provenance.assetBriefHash
               : null,
-          source: 'provider-output',
+          source: provenance.source === 'external-authoring-tool' ? 'external-authoring-tool' : 'provider-output',
           transformations: Array.isArray(provenance.transformations)
             ? structuredClone(provenance.transformations)
             : [],
@@ -1299,7 +2886,7 @@ export class StudioCommandRegistry {
               ? 'audio'
               : 'binary',
           mime: mimeFor(safeOutputName),
-          bytes: sourceStats.size,
+          bytes: bytes.length,
           sha256: expectedSha256,
           source: allowedProvenance,
           importSettings,
@@ -1313,19 +2900,21 @@ export class StudioCommandRegistry {
         else manifest.assets.push(asset);
         const textState = (path: string): FileState => ({
           path,
-          content: existsSync(this.#path(path, true))
-            ? readFileSync(this.#path(path, true), 'utf8')
+          content: existsSync(resolveWorkspacePath(this.#root, path, true))
+            ? readFileSync(resolveWorkspacePath(this.#root, path, true), 'utf8')
             : null,
         });
         const binaryState = (path: string): FileState => ({
           path,
-          content: existsSync(this.#path(path, true))
-            ? readFileSync(this.#path(path, true)).toString('base64')
+          content: existsSync(resolveWorkspacePath(this.#root, path, true))
+            ? readFileSync(
+                resolveWorkspacePath(this.#root, path, true),
+              ).toString('base64')
             : null,
           encoding: 'base64',
         });
-        this.#mutate(
-          `事务导入生成资源 ${assetId}`,
+        this.#transactions.commit(
+          `事务导入${local ? '本地音频' : '生成资源'} ${assetId}`,
           [
             binaryState(targetPath),
             { path: manifestPath, content: manifestSource },
@@ -1361,17 +2950,256 @@ export class StudioCommandRegistry {
         message = `已事务导入 ${assetId}`;
         break;
       }
+      case 'animation.machine.write': {
+        assertAnimationSourcePath(stringValue(args.path, 'path'));
+        const plan = previewAnimationMachine(args, (path) =>
+          existsSync(resolveWorkspacePath(this.#root, path))
+            ? this.readText(path)
+            : null,
+        );
+        this.#transactions.commit(
+          '保存动画状态机',
+          [{ path: plan.path, content: plan.prior }],
+          [{ path: plan.path, content: plan.content }],
+        );
+        changed = true;
+        data = { path: plan.path, valid: true };
+        message = '已保存动画状态机。';
+        break;
+      }
+      case 'animation.layer_stack.write': {
+        assertAnimationSourcePath(stringValue(args.path, 'path'));
+        const plan = previewAnimationLayerStack(args, (path) =>
+          existsSync(resolveWorkspacePath(this.#root, path))
+            ? this.readText(path)
+            : null,
+        );
+        this.#transactions.commit(
+          '保存动画分层',
+          [{ path: plan.path, content: plan.prior }],
+          [{ path: plan.path, content: plan.content }],
+        );
+        changed = true;
+        data = { path: plan.path, valid: true };
+        message = '已保存动画分层。';
+        break;
+      }
+      case 'animation.sockets.write': {
+        assertAnimationSourcePath(stringValue(args.path, 'path'));
+        const plan = previewAnimationSockets(args, (path) =>
+          existsSync(resolveWorkspacePath(this.#root, path))
+            ? this.readText(path)
+            : null,
+        );
+        this.#transactions.commit(
+          '保存动画挂点',
+          [{ path: plan.path, content: plan.prior }],
+          [{ path: plan.path, content: plan.content }],
+        );
+        changed = true;
+        data = { path: plan.path, valid: true };
+        message = '已保存动画挂点。';
+        break;
+      }
+      case 'animation.constraints.write': {
+        assertAnimationSourcePath(stringValue(args.path, 'path'));
+        const plan = previewAnimationConstraints(args, (path) =>
+          existsSync(resolveWorkspacePath(this.#root, path))
+            ? this.readText(path)
+            : null,
+        );
+        this.#transactions.commit(
+          '保存动画约束',
+          [{ path: plan.path, content: plan.prior }],
+          [{ path: plan.path, content: plan.content }],
+        );
+        changed = true;
+        data = { path: plan.path, valid: true };
+        message = '已保存动画约束。';
+        break;
+      }
+      case 'animation.bone_lod.write': {
+        const plan = previewAnimationBoneLod(args, (path) =>
+          existsSync(resolveWorkspacePath(this.#root, path))
+            ? this.readText(path)
+            : null,
+        );
+        const guards = plan.guards.map((file) => ({
+          path: file.path,
+          content: file.source,
+        }));
+        this.#transactions.commit(
+          '保存骨骼 LOD',
+          [...guards, { path: plan.path, content: plan.prior }],
+          [...guards, { path: plan.path, content: plan.content }],
+        );
+        changed = true;
+        data = { path: plan.path, valid: true };
+        message = '已保存骨骼 LOD 策略。';
+        break;
+      }
+      case 'animation.lod.write': {
+        assertAnimationSourcePath(stringValue(args.path, 'path'));
+        const plan = previewAnimationLod(args, (path) =>
+          existsSync(resolveWorkspacePath(this.#root, path))
+            ? this.readText(path)
+            : null,
+        );
+        const guards = plan.guards.map((file) => ({
+          path: file.path,
+          content: file.source,
+        }));
+        this.#transactions.commit(
+          '保存动画 LOD',
+          [...guards, { path: plan.path, content: plan.prior }],
+          [...guards, { path: plan.path, content: plan.content }],
+        );
+        changed = true;
+        data = { path: plan.path, valid: true };
+        message = '已保存动画 LOD 策略。';
+        break;
+      }
+      case 'animation.retarget.write': {
+        assertAnimationSourcePath(stringValue(args.sourcePath, 'sourcePath'));
+        assertAnimationSourcePath(stringValue(args.targetPath, 'targetPath'));
+        const plan = previewAnimationRetarget(args, (path) =>
+          existsSync(resolveWorkspacePath(this.#root, path))
+            ? this.readText(path)
+            : null,
+        );
+        this.#transactions.commit(
+          '保存动画重定向',
+          [{ path: plan.path, content: plan.prior }],
+          [{ path: plan.path, content: plan.content }],
+        );
+        changed = true;
+        data = { path: plan.path, valid: true };
+        message = '已保存动画重定向映射。';
+        break;
+      }
+      case 'animation.morph.write': {
+        assertAnimationSourcePath(stringValue(args.sourcePath, 'sourcePath'));
+        const plan = previewAnimationMorph(args, (path) =>
+          existsSync(resolveWorkspacePath(this.#root, path))
+            ? this.readText(path)
+            : null,
+        );
+        const guards = plan.guards.map((file) => ({
+          path: file.path,
+          content: file.source,
+        }));
+        this.#transactions.commit(
+          '保存变形动画',
+          [...guards, { path: plan.path, content: plan.prior }],
+          [...guards, { path: plan.path, content: plan.content }],
+        );
+        changed = true;
+        data = { path: plan.path, valid: true };
+        message = '已保存变形动画。';
+        break;
+      }
+      case 'animation.morph.migrate': {
+        assertAnimationSourcePath(stringValue(args.sourcePath, 'sourcePath'));
+        const plan = previewAnimationMorphMigration(
+          args,
+          (path) =>
+            existsSync(resolveWorkspacePath(this.#root, path))
+              ? this.readText(path)
+              : null,
+          (ids) => scanAnimationReferences(this.#root, ids),
+          true,
+        );
+        const candidates = new Map(
+          plan.files.map((f) => [f.path, Buffer.from(f.content)]),
+        );
+        for (const file of plan.files)
+          this.#validateCandidate(file.path, file.content, candidates);
+        this.#transactions.commit(
+          '迁移变形目标引用',
+          plan.files.map((f) => ({ path: f.path, content: f.prior })),
+          plan.files.map((f) => ({ path: f.path, content: f.content })),
+        );
+        changed = true;
+        data = { path: plan.path, valid: true, references: plan.references };
+        message = '已迁移变形目标和绑定引用。';
+        break;
+      }
+      case 'animation.morph.retarget.write': {
+        const plan = previewAnimationMorphRetarget(args, (path) =>
+          existsSync(resolveWorkspacePath(this.#root, path))
+            ? this.readText(path)
+            : null,
+        );
+        const guards = plan.guards.map((f) => ({
+          path: f.path,
+          content: f.source,
+        }));
+        this.#transactions.commit(
+          '保存表情重定向',
+          [...guards, { path: plan.path, content: plan.prior }],
+          [...guards, { path: plan.path, content: plan.content }],
+        );
+        changed = true;
+        data = { path: plan.path, valid: true };
+        message = '已保存表情重定向映射。';
+        break;
+      }
+      case 'animation.events.write': {
+        assertAnimationSourcePath(stringValue(args.path, 'path'));
+        const plan = previewAnimationEvents(args, (path) =>
+          existsSync(resolveWorkspacePath(this.#root, path))
+            ? this.readText(path)
+            : null,
+        );
+        this.#transactions.commit(
+          '保存动画事件',
+          [{ path: plan.path, content: plan.prior }],
+          [{ path: plan.path, content: plan.content }],
+        );
+        changed = true;
+        data = { path: plan.path, valid: true };
+        message = '已保存动画事件。';
+        break;
+      }
+      case 'environment.preset.apply': {
+        if(this.#historyPersistence!=='memory')throw new ProjectError('ENVIRONMENT_CHANGESET_REQUIRED','AI 环境应用必须通过 ChangeSet 预览与确认。');
+        const mutation=planEnvironmentApply(this.#root,args as unknown as import('../contracts/environment-preset.ts').EnvironmentApplyInput);
+        this.#transactions.commit(mutation.label,mutation.before,mutation.after);
+        changed=true;data=mutation.data;message=mutation.message;break;
+      }
+      case 'asset.library.install': {
+        if (this.#historyPersistence !== 'memory')
+          throw new ProjectError('ASSET_LIBRARY_CHANGESET_REQUIRED', '素材引入和版本切换必须通过 ChangeSet 预览与确认。');
+        const mutation = planSharedAssetInstall(this.#root, this.#modelInputProjectRoot,
+          args as unknown as import('../contracts/shared-assets.ts').SharedAssetInstallInput, this.#modelInspectorPath);
+        this.#transactions.commit(mutation.label, mutation.before, mutation.after);
+        changed = true;
+        data = mutation.data;
+        message = mutation.message;
+        break;
+      }
       case 'project.file.write': {
         const path = stringValue(args.path, 'path');
         const content = stringValue(args.content, 'content', true);
-        if (!existsSync(this.#path(path))) {
+        if (!existsSync(resolveWorkspacePath(this.#root, path))) {
           throw new ProjectError(
             'WORKSPACE_FILE_NOT_FOUND',
             `文件不存在：${path}。新建文件请使用 project.file.create；更新已有文件使用 project.file.write 并提供 baseHash。`,
             { path, suggestedCommand: 'project.file.create' },
           );
         }
-        const current = this.readText(path);
+        // The physical spelling selects the same resource owner for aliases on
+        // case-insensitive volumes. Validate each segment before resolving it.
+        assertWorkspaceFilePaths(this.#root, [path]);
+        const sourcePath = relative(
+          realpathSync.native(this.#root),
+          realpathSync.native(resolveWorkspacePath(this.#root, path)),
+        ).replaceAll('\\', '/');
+        const current =
+          /^models\/.+\.model\.json$/u.test(sourcePath) &&
+          statSync(resolveWorkspacePath(this.#root, sourcePath)).size > MODEL_LIMITS.sourceBytes
+            ? readAuthoringDocument({kind:'authoring-document-read',requestId:randomUUID(),projectRoot:this.#root,path:sourcePath})
+            : this.readText(path);
         const baseHash = stringValue(args.baseHash, 'baseHash');
         if (current.hash !== baseHash) {
           throw new ProjectError(
@@ -1379,11 +3207,10 @@ export class StudioCommandRegistry {
             '文件已被其他操作修改，请重新载入后再保存。',
           );
         }
-        this.#validateCandidate(path, content);
-        this.#mutate(
+        this.#commitTextEdits(
           `保存 ${path}`,
-          [{ path, content: current.source }],
-          [{ path, content }],
+          [{ path: sourcePath, content: current.source }],
+          [{ path: sourcePath, content }],
         );
         changed = true;
         message = `已保存 ${path}`;
@@ -1392,14 +3219,13 @@ export class StudioCommandRegistry {
       case 'project.file.create': {
         const path = stringValue(args.path, 'path');
         const content = stringValue(args.content ?? '', 'content', true);
-        if (existsSync(this.#path(path))) {
+        if (existsSync(resolveWorkspacePath(this.#root, path))) {
           throw new ProjectError(
             'WORKSPACE_FILE_EXISTS',
             `文件已存在：${path}`,
           );
         }
-        this.#validateCandidate(path, content);
-        this.#mutate(
+        this.#commitTextEdits(
           `创建 ${path}`,
           [{ path, content: null }],
           [{ path, content }],
@@ -1409,21 +3235,44 @@ export class StudioCommandRegistry {
         break;
       }
       case 'project.file.rename': {
-        const from = stringValue(args.from, 'from');
-        const to = stringValue(args.to, 'to');
-        const source = this.readText(from).source;
-        if (existsSync(this.#path(to))) {
+        const requestedFrom = stringValue(args.from, 'from');
+        const to = this.#relative(resolveWorkspacePath(this.#root, stringValue(args.to, 'to')));
+        if (hasModelTransactionFiles([{ path: requestedFrom }, { path: to }]))
+          assertModelTransactionPaths(this.#root, [requestedFrom, to]);
+        const bytes = this.#fileOperationBytes(requestedFrom, to);
+        const from = relative(realpathSync.native(this.#root), realpathSync.native(resolveWorkspacePath(this.#root, requestedFrom))).replaceAll('\\', '/');
+        if (existsSync(resolveWorkspacePath(this.#root, to))) {
           throw new ProjectError('WORKSPACE_FILE_EXISTS', `目标已存在：${to}`);
         }
-        this.#mutate(
+        const move = prepareSceneFileMove(this.#root, from, to, bytes);
+        if (move) {
+          const candidates = new Map(move.after.map(file => [file.path, file.content === null ? null : Buffer.from(file.content)]));
+          for (const file of move.after)
+            if (file.content !== null) this.#validateCandidate(file.path, file.content, candidates);
+          this.#transactions.commit(move.label, move.before, move.after);
+          changed = true;
+          message = move.message;
+          break;
+        }
+        if (extname(to) === '.json' || this.#isSceneSource(to)) this.#validateFileDestination(to, bytes);
+        const references = this.#authoring.planResourceMove(from, to);
+        const candidates = new Map<string, Buffer | null>(references.after.map(file => [file.path, file.content === null ? null : Buffer.from(file.content)]));
+        candidates.set(from, null);
+        candidates.set(to, bytes);
+        for (const file of references.after)
+          if (file.content !== null) this.#validateCandidate(file.path, file.content, candidates);
+        const source = bytes.toString('base64');
+        this.#transactions.commit(
           `移动 ${from} → ${to}`,
           [
-            { path: from, content: source },
+            { path: from, content: source, encoding: 'base64' },
             { path: to, content: null },
+            ...references.before,
           ],
           [
             { path: from, content: null },
-            { path: to, content: source },
+            { path: to, content: source, encoding: 'base64' },
+            ...references.after,
           ],
         );
         changed = true;
@@ -1432,66 +3281,59 @@ export class StudioCommandRegistry {
       }
       case 'project.file.duplicate': {
         const from = stringValue(args.from, 'from');
-        const to = stringValue(args.to, 'to');
-        const source = this.readText(from).source;
-        if (existsSync(this.#path(to))) {
+        const target = resolveWorkspacePath(this.#root, stringValue(args.to, 'to'));
+        const to = this.#relative(target);
+        const bytes = this.#fileOperationBytes(from, to);
+        if (existsSync(target)) {
           throw new ProjectError('WORKSPACE_FILE_EXISTS', `目标已存在：${to}`);
         }
-        this.#mutate(
+        if (to.endsWith('.animation.json') || this.#isSceneSource(to)) this.#validateFileDestination(to, bytes);
+        this.#transactions.commit(
           `复制 ${from} → ${to}`,
           [{ path: to, content: null }],
-          [{ path: to, content: source }],
+          [{ path: to, content: bytes.toString('base64'), encoding: 'base64' }],
         );
         changed = true;
         message = `已复制到 ${to}`;
         break;
       }
       case 'project.file.trash': {
-        const path = stringValue(args.path, 'path');
-        const source = this.readText(path).source;
-        const trashPath = `.aigame/trash/${Date.now()}-${this.#relative(this.#path(path)).replaceAll('/', '__')}`;
-        this.#mutate(
+        const path = this.#relative(resolveWorkspacePath(this.#root, stringValue(args.path, 'path')));
+        assertRuntimeSourceTrash(this.#root, path);
+        const source = this.#fileOperationBytes(path, path).toString('base64');
+        const trashPath = projectTrashPath(path, randomUUID());
+        this.#transactions.commit(
           `移到回收站 ${path}`,
           [
-            { path, content: source },
+            { path, content: source, encoding: 'base64' },
             { path: trashPath, content: null },
           ],
           [
             { path, content: null },
-            { path: trashPath, content: source },
+            { path: trashPath, content: source, encoding: 'base64' },
           ],
         );
         changed = true;
         message = `已移到项目回收站：${trashPath}`;
+        data = { sourcePath: path, trashPath };
         break;
       }
       case 'input.define_action': {
-        const path = 'input/actions.json';
-        const current = this.readText(path);
-        const document = JSON.parse(current.source) as {
-          actions?: Array<{ id: string; bindings: string[] }>;
-        };
-        document.actions ??= [];
         const id = stringValue(args.id, 'id');
         const bindings = Array.isArray(args.bindings)
           ? args.bindings.map((value) => stringValue(value, 'binding'))
           : [];
-        const existing = document.actions.find((action) => action.id === id);
-        if (existing) existing.bindings = bindings;
-        else document.actions.push({ id, bindings });
-        const content = `${JSON.stringify(document, null, 2)}\n`;
-        this.#mutate(
-          `定义输入动作 ${id}`,
-          [{ path, content: current.source }],
-          [{ path, content }],
-        );
+        const { before, after } = defineInputAction(this.#root, id, bindings, this.readText('input/actions.json').source);
+        this.#transactions.commit(`定义输入动作 ${id}`, before, after);
         changed = true;
         message = `已定义输入动作 ${id}`;
         break;
       }
       case 'collision.define_rule': {
         const path = 'physics/collision-layers.json';
-        const existingSource = existsSync(this.#path(path))
+        const existingSource = existsSync(
+          resolveWorkspacePath(this.#root, path),
+        )
           ? this.readText(path).source
           : '{"schemaVersion":"1.0.0","rules":[]}\n';
         const document = JSON.parse(existingSource) as {
@@ -1514,12 +3356,14 @@ export class StudioCommandRegistry {
         if (existing) existing.response = response;
         else document.rules.push({ a, b, response });
         const content = `${JSON.stringify(document, null, 2)}\n`;
-        this.#mutate(
+        this.#transactions.commit(
           `定义碰撞 ${a} × ${b}`,
           [
             {
               path,
-              content: existsSync(this.#path(path)) ? existingSource : null,
+              content: existsSync(resolveWorkspacePath(this.#root, path))
+                ? existingSource
+                : null,
             },
           ],
           [{ path, content }],
@@ -1528,471 +3372,315 @@ export class StudioCommandRegistry {
         message = `已定义 ${a} × ${b} = ${response}`;
         break;
       }
-      case 'runtime.start':
-      case 'test.run':
-      case 'runtime.run_replay': {
-        const scene = stringValue(
-          args.scene ?? this.snapshot().entryScene,
-          'scene',
-        );
-        const sceneDocument = JSON.parse(
-          readFileSync(this.#path(scene), 'utf8'),
-        ) as { schemaVersion?: string };
-        if (sceneDocument.schemaVersion === '2.0.0-alpha.1') {
-          const options = this.#runtimeOptions(command, args, scene);
-          const startedAt = performance.now();
-          const result =
-            command === 'runtime.start'
-              ? (() => {
-                  this.#stopRuntimeLoop();
-                  return this.#runtimeSession.start(options);
-                })()
-              : this.#scriptRuntime.run(options);
-          this.#lastRuntimeResult = result;
-          this.#captureProjectRuntime(
-            result,
-            performance.now() - startedAt,
-            command === 'runtime.start' && result.status === 'completed'
-              ? 'running'
-              : undefined,
-          );
-          if (
-            command === 'runtime.start' &&
-            result.status === 'completed' &&
-            args.continuous !== false
-          ) {
-            this.#startRuntimeLoop();
-          }
-          data = result;
-          if (command === 'test.run' && options.testFile)
-            persistRuntimeTestReport(this.#root, options.testFile, result);
-          message =
-            result.status === 'failed'
-              ? `运行失败：${result.diagnostics[0]?.message ?? '未知脚本错误'}`
-              : command === 'test.run'
-                ? options.assertions?.length || options.expectedHashes?.length
-                  ? `项目 TypeScript 测试通过：${result.tick} Tick，${options.assertions?.length ?? 0} 个状态断言 / ${options.expectedHashes?.length ?? 0} 个哈希断言`
-                  : `项目 TypeScript 冒烟运行完成：${result.tick} Tick（未配置行为断言）`
-                : `项目 TypeScript 已运行 ${result.tick} Tick`;
-        } else {
-          const replay = stringValue(
-            args.replay ?? 'replays/smoke.input.json',
-            'replay',
-          );
-          this.#runtime.status = 'running';
-          let replayPath = this.#path(replay);
-          if (command === 'runtime.start' && args.seed !== undefined) {
-            const seed = integer(args.seed, 'seed');
-            if (seed < 0) {
-              throw new ProjectError(
-                'WORKSPACE_SEED_INVALID',
-                'seed 必须是非负整数。',
-              );
-            }
-            const input = JSON.parse(
-              readFileSync(replayPath, 'utf8'),
-            ) as Record<string, unknown>;
-            input.seed = seed;
-            replayPath = join(
-              this.#root,
-              '.aigame',
-              'local',
-              'preview.input.json',
-            );
-            writeFileSync(replayPath, `${JSON.stringify(input, null, 2)}\n`);
-          }
-          data = this.#runKernel(['run', this.#path(scene), replayPath]);
-          this.#captureRuntime(data, 'completed');
-          message =
-            command === 'test.run'
-              ? `旧版 Example 回归通过：${replay}`
-              : `旧版 Example 已运行 ${replay}`;
-        }
-        break;
-      }
-      case 'runtime.stop':
-        this.#stopRuntimeLoop();
-        if (this.#runtimeSession.generation > 0) this.#runtimeSession.stop();
-        this.#lastRuntimeResult = null;
-        this.#runtime = {
-          status: 'stopped',
-          sessionId: this.#runtimeSession.sessionId,
-          generation: this.#runtimeSession.generation,
-          sequence: this.#runtimeSession.sequence,
-          tick: 0,
-          seed: this.#runtime.seed,
-          stateHash: null,
-          durationMs: null,
-        };
-        this.#publishRuntime();
-        message = '已停止预览会话。';
-        break;
-      case 'runtime.pause':
-        if (this.#runtime.status === 'stopped') {
-          throw new ProjectError(
-            'WORKSPACE_RUNTIME_NOT_STARTED',
-            '请先运行一次预览。',
-          );
-        }
-        this.#stopRuntimeLoop();
-        if (this.#runtimeSession.generation > 0) this.#runtimeSession.pause();
-        this.#runtime.status = 'paused';
-        this.#runtime.sequence = this.#runtimeSession.sequence;
-        this.#publishRuntime();
-        message = `已在 Tick ${this.#runtime.tick} 暂停。`;
-        break;
-      case 'runtime.resume': {
-        if (this.#runtimeSession.generation === 0) {
-          throw new ProjectError(
-            'WORKSPACE_RUNTIME_NOT_STARTED',
-            '请先运行一次预览。',
-          );
-        }
-        const startedAt = performance.now();
-        const result = this.#runtimeSession.resume(
-          args.ticks === undefined ? 1 : integer(args.ticks, 'ticks'),
-        );
-        this.#lastRuntimeResult = result;
-        this.#captureProjectRuntime(
-          result,
-          performance.now() - startedAt,
-          result.status === 'completed' ? 'running' : undefined,
-        );
-        if (result.status === 'completed') this.#startRuntimeLoop();
-        data = result;
-        message = `已从 Tick ${this.#runtime.tick} 继续播放。`;
-        break;
-      }
-      case 'runtime.restart': {
-        this.#stopRuntimeLoop();
-        const startedAt = performance.now();
-        const result = this.#runtimeSession.restart(
-          args.ticks === undefined ? undefined : integer(args.ticks, 'ticks'),
-        );
-        this.#lastRuntimeResult = result;
-        this.#captureProjectRuntime(
-          result,
-          performance.now() - startedAt,
-          result.status === 'completed' ? 'running' : undefined,
-        );
-        if (result.status === 'completed') this.#startRuntimeLoop();
-        data = result;
-        message = `已重新启动 Runtime Session，第 ${this.#runtimeSession.generation} 代。`;
-        break;
-      }
-      case 'runtime.input': {
-        const receipt = this.queueRuntimeInput(args);
-        data = receipt;
-        message = `已把 ${receipt.action} 输入排入 Tick ${receipt.tick}。`;
-        break;
-      }
-      case 'runtime.advance_ticks': {
-        const sessionId = stringValue(args.sessionId, 'sessionId');
-        const generation = integer(args.generation, 'generation');
-        const expectedTick = integer(args.expectedTick, 'expectedTick');
-        const ticks = integer(args.ticks, 'ticks');
-        if (
-          sessionId !== this.#runtimeSession.sessionId ||
-          generation !== this.#runtimeSession.generation ||
-          expectedTick !== this.#runtimeSession.tick
-        ) {
-          throw new ProjectError(
-            'RUNTIME_CHECKPOINT_CONFLICT',
-            'Runtime Session、Generation 或 Tick 冲突；请重新读取状态，勿重复推进。',
-          );
-        }
-        const startedAt = performance.now();
-        let result: ProjectRuntimeResult;
-        try {
-          result = this.#runtimeSession.advancePaused(ticks);
-        } catch (error) {
-          if (this.#runtimeSession.state === 'failed') {
-            this.#runtime.status = 'failed';
-            this.#runtime.sequence = this.#runtimeSession.sequence;
-            this.#publishRuntime();
-          }
-          throw error;
-        }
-        this.#lastRuntimeResult = result;
-        this.#captureProjectRuntime(
-          result,
-          performance.now() - startedAt,
-          result.status === 'failed' ? 'failed' : 'paused',
-        );
-        data = result;
-        message =
-          result.status === 'failed'
-            ? `有界推进在 Tick ${result.tick} 失败；请查看诊断后重启。`
-            : `已从 Tick ${expectedTick} 有界推进到 ${result.tick}，会话保持暂停。`;
-        break;
-      }
-      case 'runtime.export_input_log': {
-        if (
-          args.sessionId !== this.#runtimeSession.sessionId ||
-          args.generation !== this.#runtimeSession.generation ||
-          args.expectedTick !== this.#runtimeSession.tick
-        )
-          throw new ProjectError(
-            'RUNTIME_CHECKPOINT_CONFLICT',
-            '导出要求匹配当前 Session、Generation 和 Tick。',
-          );
-        data = saveRuntimeInputLog(
-          this.#root,
-          this.#runtimeSession.exportInputLog(),
-        );
-        message = '已导出内容寻址的完整输入记录，未修改游戏权威文件。';
-        break;
-      }
-      case 'runtime.step_tick': {
-        const scene = stringValue(
-          args.scene ?? this.snapshot().entryScene,
-          'scene',
-        );
-        const sceneDocument = JSON.parse(
-          readFileSync(this.#path(scene), 'utf8'),
-        ) as { schemaVersion?: string };
-        if (sceneDocument.schemaVersion === '2.0.0-alpha.1') {
-          this.#stopRuntimeLoop();
-          const startedAt = performance.now();
-          const result =
-            this.#runtimeSession.generation === 0
-              ? (() => {
-                  const started = this.#runtimeSession.start({
-                    ...this.#runtimeOptions('runtime.start', args, scene),
-                    ticks: 1,
-                    breakpoints: [],
-                  });
-                  this.#runtimeSession.pause();
-                  return started;
-                })()
-              : this.#runtimeSession.step();
-          result.status = result.status === 'failed' ? 'failed' : 'paused';
-          this.#lastRuntimeResult = result;
-          this.#captureProjectRuntime(
-            result,
-            performance.now() - startedAt,
-            result.status,
-          );
-          data = result;
-        } else {
-          const replayPath = stringValue(
-            args.replay ?? 'replays/smoke.input.json',
-            'replay',
-          );
-          const input = JSON.parse(
-            readFileSync(this.#path(replayPath), 'utf8'),
-          ) as {
-            seed: number;
-            ticks: number;
-            commands: Array<{ tick: number }>;
-          };
-          const nextTick = Math.min(
-            Math.max(2, this.#runtime.tick + 1),
-            input.ticks,
-          );
-          const stepped = {
-            ...input,
-            ticks: nextTick,
-            commands: input.commands.filter((item) => item.tick <= nextTick),
-          };
-          const stagedReplay = join(
-            this.#root,
-            '.aigame',
-            'local',
-            'step.input.json',
-          );
-          writeFileSync(stagedReplay, `${JSON.stringify(stepped, null, 2)}\n`);
-          data = this.#runKernel(['run', this.#path(scene), stagedReplay]);
-          this.#captureRuntime(data, 'paused');
-        }
-        message = `已单步执行到 Tick ${this.#runtime.tick}`;
-        break;
-      }
-      case 'runtime.read_trace':
-        data = this.#lastRuntimeResult;
-        message = this.#lastRuntimeResult
-          ? '已读取最新 Runtime trace。'
-          : '尚无 Runtime trace。';
-        break;
-      case 'runtime.capture_frame': {
-        const observation = this.#captureRuntimeObservation(args);
-        this.#runtime.latestObservation = structuredClone(observation);
-        this.#publishRuntime();
-        data = observation;
-        message = `已捕获 ${observation.checkpointId} 的可寻址运行帧 ${observation.observationId}。`;
-        break;
-      }
-      case 'runtime.navigate_checkpoint': {
-        const scene = stringValue(
-          args.scene ?? this.snapshot().entryScene,
-          'scene',
-        );
-        const checkpoint = stringValue(args.checkpointId, 'checkpointId');
-        const options = this.#runtimeOptions('runtime.start', args, scene);
-        if (
-          args.bounded === true &&
-          (!Number.isSafeInteger(options.ticks) || (options.ticks ?? 0) > 10000)
-        )
-          throw new ProjectError(
-            'RUNTIME_REPLAY_TICKS_INVALID',
-            '有界对照只接受 1–10000 Tick；更长路线请拆为独立验收。',
-          );
-        this.#stopRuntimeLoop();
-        const startedAt = performance.now();
-        let result = this.#runtimeSession.start({
-          ...options,
-          ...(args.bounded === true
-            ? { ticks: Math.min(200, options.ticks ?? 1) }
-            : {}),
-          persistTrace: true,
-        });
-        if (args.bounded === true) {
-          const audioEvents = [...result.audioEvents];
-          while (
-            result.status === 'completed' &&
-            result.tick < (options.ticks ?? 1)
-          ) {
-            this.#runtimeSession.pause();
-            result = this.#runtimeSession.advancePaused(
-              Math.min(200, (options.ticks ?? 1) - result.tick),
-            );
-            audioEvents.push(...result.audioEvents);
-          }
-          result.audioEvents = audioEvents;
-        }
-        this.#lastRuntimeResult = result;
-        this.#captureProjectRuntime(
-          result,
-          performance.now() - startedAt,
-          result.status === 'completed' ? 'paused' : result.status,
-        );
-        if (result.status !== 'failed') this.#runtimeSession.pause();
-        const observation = this.#captureRuntimeObservation({
-          ...args,
-          checkpointId: checkpoint,
-        });
-        this.#runtime.latestObservation = structuredClone(observation);
-        this.#publishRuntime();
-        data = { result, observation };
-        message = `已确定性导航到 ${observation.checkpointId}，Tick ${result.tick}。`;
-        break;
-      }
-      case 'runtime.observation.read': {
-        const id = stringValue(args.observationId, 'observationId');
-        data = this.#runtimeObservations.read(id);
-        message = `已读取运行观察 ${id}。`;
-        break;
-      }
-      case 'runtime.observation.compare': {
-        const left = this.#runtimeObservations.read(
-          stringValue(args.leftObservationId, 'leftObservationId'),
-        );
-        const right = this.#runtimeObservations.read(
-          stringValue(args.rightObservationId, 'rightObservationId'),
-        );
-        data = this.#runtimeObservations.compare(left, right);
-        message = `已比较 ${left.observationId} 与 ${right.observationId}。`;
-        break;
-      }
-      case 'runtime.hot_reload': {
-        this.#stopRuntimeLoop();
-        if (this.#runtimeSession.generation > 0) {
-          const report = this.#runtimeSession.hotReload();
-          this.#lastRuntimeResult = this.#runtimeSession.result;
-          if (this.#lastRuntimeResult) {
-            this.#captureProjectRuntime(
-              this.#lastRuntimeResult,
-              0,
-              this.#runtimeSession.state === 'playing' ? 'running' : 'paused',
-            );
-          }
-          data = report;
-          message = `热重载已${report.outcome === 'restarted' ? '重启权威状态' : '仅替换展示状态'}：Generation ${report.previousGeneration} → ${report.generation}。`;
-        } else {
-          const compiled = this.#scriptRuntime.compile();
-          data = {
-            policy: compiled.manifest.hotReload ?? 'restart-authoritative',
-            outcome: 'compiled-no-session',
-            bundle: compiled.metadata,
-          };
-          message = '脚本已重新编译；当前没有运行中的权威状态。';
-        }
-        break;
-      }
-      case 'debug.breakpoint.set': {
-        const breakpoint: RuntimeBreakpoint = {
-          id: stringValue(args.id, 'id'),
-          enabled: args.enabled === undefined ? true : Boolean(args.enabled),
-          moduleId:
-            args.moduleId === undefined
-              ? undefined
-              : stringValue(args.moduleId, 'moduleId'),
-          systemId:
-            args.systemId === undefined
-              ? undefined
-              : stringValue(args.systemId, 'systemId'),
-          objectId:
-            args.objectId === undefined
-              ? undefined
-              : stringValue(args.objectId, 'objectId'),
-          hook:
-            args.hook === undefined
-              ? undefined
-              : stringValue(args.hook, 'hook'),
-          line:
-            args.line === undefined ? undefined : integer(args.line, 'line'),
-          column:
-            args.column === undefined
-              ? undefined
-              : integer(args.column, 'column'),
-        };
-        this.#breakpoints = [
-          ...this.#breakpoints.filter((item) => item.id !== breakpoint.id),
-          breakpoint,
-        ];
-        data = structuredClone(this.#breakpoints);
-        message = `已设置断点 ${breakpoint.id}`;
-        break;
-      }
-      case 'debug.breakpoint.remove': {
-        const id = stringValue(args.id, 'id');
-        this.#breakpoints = this.#breakpoints.filter((item) => item.id !== id);
-        data = structuredClone(this.#breakpoints);
-        message = `已移除断点 ${id}`;
-        break;
-      }
-      case 'debug.watch.set': {
-        const path = stringValue(args.path, 'path');
-        if (!this.#watches.includes(path)) this.#watches.push(path);
-        data = structuredClone(this.#watches);
-        message = `已监视 ${path}`;
-        break;
-      }
-      case 'debug.watch.remove': {
-        const path = stringValue(args.path, 'path');
-        this.#watches = this.#watches.filter((item) => item !== path);
-        data = structuredClone(this.#watches);
-        message = `已移除监视 ${path}`;
-        break;
-      }
-      case 'history.undo':
-        this.#undo();
-        changed = true;
-        message = '已撤销最近事务。';
-        break;
-      case 'history.redo':
-        this.#redo();
-        changed = true;
-        message = '已重做最近事务。';
-        break;
       default:
+        if (historyCommands.has(command)) {
+          historyCommands.execute(command, args, {
+            undo: () => this.#transactions.undo(),
+            redo: () => this.#transactions.redo(),
+          });
+          changed = true;
+          message =
+            command === 'history.undo'
+              ? '已撤销最近事务。'
+              : '已重做最近事务。';
+          break;
+        }
+        if (animationQueries.has(command)) {
+          data = animationQueries.execute(command, args, {
+            read: (path) =>
+              existsSync(resolveWorkspacePath(this.#root, path))
+                ? this.readText(path)
+                : null,
+            scanReferences: (ids) => scanAnimationReferences(this.#root, ids),
+            imports: {
+              inspect: (input) =>
+                new AnimationImportService(
+                  this.#root,
+                  this.#modelInspectorPath,
+                ).inspect(input).data,
+              query: (input) =>
+                queryAnimationImport(
+                  this.#root,
+                  input,
+                  this.#modelInspectorPath,
+                ),
+              previewReimport: (input) =>
+                new AnimationImportService(
+                  this.#root,
+                  this.#modelInspectorPath,
+                ).previewReimport(input),
+            },
+          });
+          message = '已读取动画源与 CPU 姿态。';
+          break;
+        }
+        if (modelJobCommands.has(command)) {
+          data = modelJobCommands.execute(command, args, {
+            projectRoot: this.#root,
+            signal: this.lifetimeSignal,
+            getCurrentCompletion: this.#options.getModelCompletionContext,
+          });
+          message = '已处理模型构建任务。';
+          break;
+        }
+        if ((MODEL_READ_COMMANDS as readonly string[]).includes(command)) {
+          data = new ModelAuthoringService(this.#root).read(command, args);
+          message = '已读取模型数据。';
+          break;
+        }
+        if (command === 'model.resource.query') {
+          data = new ModelResourceService(
+            this.#root,
+            this.#modelInspectorPath,
+          ).query(args);
+          message = '已校验模型资源状态和发布修订。';
+          break;
+        }
+        if (command === 'model.resource.references') {
+          data = queryModelResourceReferences(this.#root, args);
+          message =
+            '已按稳定资源 ID 查询场景与 Prefab 引用；请检查完整性诊断。';
+          break;
+        }
+        if (command === 'model.context.references') {
+          data = queryModelContextReferences(this.#root, args);
+          message = '已读取模型的已保存资源身份与引用上下文。';
+          break;
+        }
+        if (command === 'animation.import.reimport') {
+          const mutation = new AnimationImportService(
+            this.#root,
+            this.#modelInspectorPath,
+          ).reimport(args);
+          this.#transactions.commit(
+            mutation.label,
+            mutation.before,
+            mutation.after,
+          );
+          data = mutation.data;
+          message = mutation.message;
+          changed = true;
+          break;
+        }
+        if (command === 'animation.import.create') {
+          const service = new AnimationImportService(
+            this.#root,
+            this.#modelInspectorPath,
+          );
+          const mutation = service.create(args);
+          this.#transactions.commit(
+            mutation.label,
+            mutation.before,
+            mutation.after,
+          );
+          changed = true;
+          data = mutation.data;
+          message = mutation.message;
+          break;
+        }
+        if (command === 'model.import.inspect') {
+          data = new ModelImportService(
+            this.#root,
+            this.#modelInspectorPath,
+            this.#modelInputProjectRoot,
+          ).inspect(args);
+          message = '已检查项目内暂存的模型源和依赖。';
+          break;
+        }
+        if (command === 'model.import.query') {
+          data = new ModelImportService(
+            this.#root,
+            this.#modelInspectorPath,
+            this.#modelInputProjectRoot,
+          ).query(args);
+          message = '已从项目快照重新构建导入模型。';
+          break;
+        }
+        if (
+          command === 'model.import.preview_retire_inputs' ||
+          command === 'model.import.retire_inputs'
+        ) {
+          const baseFingerprint = workspaceFingerprint(this.#root);
+          const mutation = planImportInputRetirement(
+            this.#root,
+            args as unknown as Parameters<typeof planImportInputRetirement>[1],
+          );
+          let admission;
+          if (command === 'model.import.retire_inputs') {
+            const backend = nativeUiCompilerBackendV2({
+              imageInspectorExecutable: this.#modelInspectorPath,
+              uiFontPath: this.#options.uiFontPath,
+            });
+            admission = admitSharedAssetVersionCandidate(
+              this.#root, mutation, baseFingerprint,
+              { cacheRoot: this.#modelCandidateScratchRoot ?? tmpdir(),
+                inspectorExecutable: backend.imageInspectorExecutable,
+                uiFontPath: backend.uiFontPath },
+              this.lifetimeSignal,
+            );
+            if (admission.capturedSourceHash !== mutation.baseFingerprint)
+              throw new ProjectError('CHANGESET_BASE_CHANGED', '输入退休计划与完整编译来源不一致。');
+            const bytes = (file: FileState) => file.content === null
+              ? null : Buffer.from(file.content, file.encoding ?? 'utf8');
+            const digest = (value: Buffer | null) => value === null
+              ? null : createHash('sha256').update(value).digest('hex');
+            const before = new Map(mutation.before.map(file => [file.path, digest(bytes(file))]));
+            const files = mutation.after.flatMap(file => {
+              const content = bytes(file);
+              return before.get(file.path) === digest(content) ? [] : [{ path: file.path, content }];
+            });
+            this.#transactions.applyApprovedFiles(
+              mutation.label, files, Object.fromEntries(before), baseFingerprint,
+            );
+            changed = true;
+          } else if (workspaceFingerprint(this.#root) !== baseFingerprint) {
+            throw new ProjectError('CHANGESET_BASE_CHANGED', '输入退休预览期间项目已变化。');
+          }
+          data = { ...mutation.data, ...(admission ? { admission } : {}), candidateAdmitted: !!admission };
+          message = changed ? mutation.message : '已检查重复输入与来源保留计划，尚未写入或完成候选编译。';
+          break;
+        }
+        if (
+          command === 'model.import.edit' ||
+          command === 'model.import.preview_edit'
+        ) {
+          const mutation = new ModelImportService(
+            this.#root,
+            this.#modelInspectorPath,
+            this.#modelInputProjectRoot,
+          ).edit(args);
+          if (command === 'model.import.edit') {
+            this.#transactions.commit(
+              mutation.label,
+              mutation.before,
+              mutation.after,
+            );
+            changed = true;
+          }
+          data = mutation.data;
+          message = changed
+            ? mutation.message
+            : '已预览导入模型覆盖层，尚未写入。';
+          break;
+        }
+        if (
+          command === 'model.import.reimport' ||
+          command === 'model.import.preview_reimport'
+        ) {
+          const mutation = new ModelImportService(
+            this.#root,
+            this.#modelInspectorPath,
+            this.#modelInputProjectRoot,
+          ).reimport(args, command === 'model.import.preview_reimport');
+          if (command === 'model.import.reimport') {
+            this.#transactions.commit(
+              mutation.label,
+              mutation.before,
+              mutation.after,
+            );
+            changed = true;
+          }
+          data = mutation.data;
+          message = mutation.message;
+          break;
+        }
+        if (
+          command === 'model.import.duplicate' ||
+          command === 'model.import.preview_duplicate'
+        ) {
+          const mutation = new ModelImportService(
+            this.#root,
+            this.#modelInspectorPath,
+          ).duplicate(args);
+          if (command === 'model.import.duplicate') {
+            this.#transactions.commit(
+              mutation.label,
+              mutation.before,
+              mutation.after,
+            );
+            changed = true;
+          }
+          data = mutation.data;
+          message = changed ? mutation.message : '已预览独立副本，尚未写入。';
+          break;
+        }
+        if (command === 'model.import.create') {
+          const mutation = new ModelImportService(
+            this.#root,
+            this.#modelInspectorPath,
+            this.#modelInputProjectRoot,
+          ).create(args);
+          this.#transactions.commit(
+            mutation.label,
+            mutation.before,
+            mutation.after,
+          );
+          changed = true;
+          data = mutation.data;
+          message = mutation.message;
+          break;
+        }
+        if (command === 'model.resource.bind') {
+          const mutation = new ModelResourceService(
+            this.#root,
+            this.#modelInspectorPath,
+          ).bind(args);
+          const scene = mutation.after.find(
+            (file) => file.path === args.scene,
+          )!;
+          this.#validateCandidate(scene.path, scene.content!);
+          this.#transactions.commit(
+            mutation.label,
+            mutation.before,
+            mutation.after,
+          );
+          changed = true;
+          data = mutation.data;
+          message = mutation.message;
+          break;
+        }
+        if (command === 'model.resource.publish') {
+          const mutation = new ModelResourceService(
+            this.#root,
+            this.#modelInspectorPath,
+          ).publish(args);
+          this.#transactions.commit(
+            mutation.label,
+            mutation.before,
+            mutation.after,
+          );
+          changed = true;
+          data = mutation.data;
+          message = mutation.message;
+          break;
+        }
+        if ((MODEL_MUTATING_COMMANDS as readonly string[]).includes(command)) {
+          const mutation = new ModelAuthoringService(this.#root).mutate(
+            command,
+            args,
+          );
+          this.#transactions.commit(
+            mutation.label,
+            mutation.before,
+            mutation.after,
+          );
+          changed = true;
+          message = mutation.message;
+          data = mutation.data;
+          break;
+        }
         if ((SCENE_AUTHORING_COMMANDS as readonly string[]).includes(command)) {
           const mutation = this.#authoring.mutate(command, args);
+          const candidates = new Map(mutation.after.map(file => [file.path, file.content === null ? null : Buffer.from(file.content)]));
           for (const file of mutation.after) {
             if (file.content !== null)
-              this.#validateCandidate(file.path, file.content);
+              this.#validateCandidate(file.path, file.content, candidates);
           }
-          this.#mutate(mutation.label, mutation.before, mutation.after);
+          this.#transactions.commit(
+            mutation.label,
+            mutation.before,
+            mutation.after,
+          );
           changed = true;
           message = mutation.message;
           data = mutation.data;
@@ -2003,55 +3691,43 @@ export class StudioCommandRegistry {
           `未知 Studio 命令：${command}`,
         );
     }
+    if (command === 'source-control.status')
+      return { command, changed, message, data, refresh: 'files', files: (data as { files: WorkspaceFile[] }).files };
     return {
-      command,
-      changed,
-      message,
-      data,
-      snapshot: this.snapshot(),
+      command, changed, message, data,
+      refresh: changed || STUDIO_MUTATING_COMMANDS.has(command) ||
+        historyCommands.has(command) || command === 'project.refresh' ? 'authoring' : 'none',
     };
   }
-
   applyApprovedFiles(
     label: string,
     files: Array<{ path: string; content: Buffer | null }>,
-  ): void {
-    if (!label.trim() || files.length === 0)
-      throw new ProjectError(
-        'WORKSPACE_APPROVED_FILES_INVALID',
-        '已审批文件事务需要标签和至少一个文件。',
-      );
-    const paths = new Set<string>();
-    const before: FileState[] = [];
-    const after: FileState[] = [];
-    for (const file of files) {
-      if (paths.has(file.path))
-        throw new ProjectError(
-          'WORKSPACE_APPROVED_FILES_DUPLICATE',
-          `已审批事务包含重复路径：${file.path}`,
-        );
-      paths.add(file.path);
-      const target = this.#path(file.path, true);
-      before.push(
-        existsSync(target)
-          ? {
-              path: file.path,
-              content: readFileSync(target).toString('base64'),
-              encoding: 'base64',
-            }
-          : { path: file.path, content: null },
-      );
-      after.push(
-        file.content
-          ? {
-              path: file.path,
-              content: file.content.toString('base64'),
-              encoding: 'base64',
-            }
-          : { path: file.path, content: null },
-      );
-    }
-    this.#mutate(label.trim(), before, after);
+    expectedHashes?: Record<string, string | null>,
+    expectedBaseFingerprint?: string,
+    identity?: TransactionIdentity,
+    validateInputs?: () => void,
+  ): string | null {
+    return this.#transactions.applyApprovedFiles(
+      label,
+      files,
+      expectedHashes,
+      expectedBaseFingerprint,
+      identity,
+      validateInputs,
+    );
+  }
+
+  withTransactionReceipts<T>(
+    identities: TransactionIdentity[],
+    reconcile: (receipts: Array<TransactionReceipt | null>) => T,
+  ): T {
+    return this.#transactions.withTransactionReceipts(identities, reconcile);
+  }
+  compensateTransaction(
+    transactionId: string,
+    identity?: TransactionIdentity,
+  ): string {
+    return this.#transactions.compensateTransaction(transactionId, identity);
   }
 
   captureExternalRuntimeObservation(input: {
@@ -2132,36 +3808,8 @@ export class StudioCommandRegistry {
     return this.#runtimeObservations.compare(left, right);
   }
 
-  #listFiles(): WorkspaceFile[] {
-    const git = new Map<string, WorkspaceFile['gitStatus']>();
-    const status = spawnSync(
-      'git',
-      ['status', '--porcelain=v1', '--untracked-files=all'],
-      { cwd: this.#root, encoding: 'utf8', windowsHide: true, timeout: 5_000 },
-    );
-    if (status.status === 0) {
-      for (const line of status.stdout.split(/\r?\n/u)) {
-        if (line.length < 4) continue;
-        const code = line.slice(0, 2);
-        const rawPath = line.slice(3).split(' -> ').at(-1) ?? '';
-        const path = rawPath.replace(/^"|"$/gu, '').replaceAll('\\', '/');
-        const conflicted = ['DD', 'AU', 'UD', 'UA', 'DU', 'AA', 'UU'].includes(
-          code,
-        );
-        const state: WorkspaceFile['gitStatus'] = conflicted
-          ? 'conflicted'
-          : code === '??'
-            ? 'untracked'
-            : code.includes('R')
-              ? 'renamed'
-              : code.includes('D')
-                ? 'deleted'
-                : code.includes('A')
-                  ? 'added'
-                  : 'modified';
-        git.set(path, state);
-      }
-    }
+  #listFiles(git = this.#gitStatus.values()): WorkspaceFile[] {
+    const jsonFiles = new Set<string>();
     const ai = new Map<string, WorkspaceFile['aiActivity']>();
     const changesRoot = join(this.#root, '.aigame', 'local', 'changes');
     if (existsSync(changesRoot)) {
@@ -2198,8 +3846,9 @@ export class StudioCommandRegistry {
         const projectPath = this.#relative(path);
         let diagnosticCount = 0;
         if (extname(path).toLowerCase() === '.json') {
+          jsonFiles.add(path);
           try {
-            JSON.parse(readFileSync(path, 'utf8'));
+            diagnosticCount = this.#jsonDiagnostics.read(path);
           } catch {
             diagnosticCount = 1;
           }
@@ -2215,28 +3864,133 @@ export class StudioCommandRegistry {
           },
         ];
       });
-    return walk(this.#root).sort((left, right) =>
+    const files = walk(this.#root).sort((left, right) =>
       left.path.localeCompare(right.path),
     );
+    this.#jsonDiagnostics.retain(jsonFiles);
+    return files;
   }
 
   #validate(path: string): unknown {
-    const source = this.readText(this.#relative(this.#path(path))).source;
-    const value = JSON.parse(source) as {
-      schemaVersion?: string;
-      objects?: unknown;
+    const source = this.readText(
+      this.#relative(resolveWorkspacePath(this.#root, path)),
+    ).source;
+    const scene = parseSceneDocument(source, path);
+    const descriptors = sceneProjectComponents(this.#root, path);
+    return {
+      ...this.#validateSceneDocument(scene),
+      diagnostics: sceneComponentFieldDiagnostics(scene, descriptors, path),
     };
-    if (
-      value.schemaVersion === '2.0.0-alpha.1' &&
-      Array.isArray(value.objects)
-    ) {
-      return this.#validateSceneDocument(value as SceneDocument);
-    }
-    return this.#runKernel(['validate', this.#path(path)]);
   }
 
-  #validateCandidate(path: string, content: string): void {
-    if (extname(path) === '.json') JSON.parse(content);
+  #fileOperationBytes(from: string, destination: string): Buffer {
+    assertWorkspaceFilePaths(this.#root, [from, destination]);
+    const absolute = resolveWorkspacePath(this.#root, from);
+    const info = statSync(absolute);
+    const limit = destination.endsWith('.model.json') ? MODEL_LIMITS.sourceBytes : 32 * 1024 * 1024;
+    if (!info.isFile() || info.size > limit)
+      throw new ProjectError('WORKSPACE_FILE_MOVE_BUDGET', '文件超过目标格式的容量上限或不是普通文件。');
+    const bytes = readFileSync(absolute);
+    if (bytes.length !== info.size)
+      throw new ProjectError('WORKSPACE_FILE_CHANGED', '准备操作期间文件已改变。');
+    return bytes;
+  }
+
+  #commitTextEdits(label: string, before: AuthoringFileState[], after: AuthoringFileState[]): void {
+    new MaterialAuthoringService(this.#root).planTextEdits(before, after);
+    planComponentFieldDefaults(this.#root, before, after);
+    const candidates = new Map(after.map(file => [
+      file.path, file.content === null ? null : Buffer.from(file.content),
+    ]));
+    for (const file of after) {
+      if (file.content !== null) this.#validateCandidate(file.path, file.content, candidates);
+    }
+    this.#transactions.commit(label, before, after);
+  }
+
+  #validateFileDestination(path: string, bytes: Buffer): void {
+    const text = bytes.toString('utf8');
+    if (!Buffer.from(text, 'utf8').equals(bytes))
+      throw new ProjectError('WORKSPACE_FILE_NOT_TEXT', 'JSON 目标文件必须使用有效的 UTF-8 编码。');
+    this.#validateCandidate(path, text);
+  }
+
+  #validateCandidate(
+    requestedPath: string,
+    content: string,
+    candidateFiles?: ReadonlyMap<string, Buffer | null>,
+  ): void {
+    const path = this.#relative(resolveWorkspacePath(this.#root, requestedPath));
+    if (path.endsWith('.animation.json')) {
+      assertAnimationSourcePath(path);
+      const source = parseAnimationSource(content);
+      if (existsSync(resolveWorkspacePath(this.#root, path))) {
+        const prior = parseAnimationSource(this.readText(path).source);
+        const retained = new Set(
+          source.skeletons.flatMap((s) => [s.id, ...s.bones.map((b) => b.id)]),
+        );
+        const removed = prior.skeletons
+          .flatMap((s) => [s.id, ...s.bones.map((b) => b.id)])
+          .filter((id) => !retained.has(id));
+        if (removed.length) {
+          const report = scanAnimationReferences(
+            this.#root,
+            removed,
+            [path],
+            candidateFiles,
+          );
+          if (!report.complete || report.references.length)
+            throw new ProjectError(
+              'ANIMATION_REFERENCE_IN_USE',
+              '骨架删除需要完整且无外部引用的项目扫描。',
+              { path, removedIds: removed, ...report },
+            );
+        }
+      }
+      if (source.skins.length)
+        animationProjectDependencies(source, (dependencyPath) => {
+          const absolute = resolveWorkspacePath(this.#root, dependencyPath);
+          if (candidateFiles?.has(dependencyPath)) {
+            const bytes = candidateFiles.get(dependencyPath);
+            return bytes
+              ? {
+                  path: dependencyPath,
+                  source: bytes.toString('utf8'),
+                  hash: createHash('sha256').update(bytes).digest('hex'),
+                }
+              : null;
+          }
+          return existsSync(absolute) ? this.readText(dependencyPath) : null;
+        });
+      return;
+    }
+    if (path === MODEL_PREVIEW_SETTINGS_PATH) {
+      assertModelTransactionPaths(this.#root, [path]);
+      parseModelPreviewSettings(content);
+      return;
+    }
+    if (path.endsWith('.material.json')) {
+      assertModelTransactionPaths(this.#root, [path]);
+      parseMaterialSource(content);
+      return;
+    }
+    if (path.endsWith('.model.json')) {
+      new ModelAuthoringService(this.#root).path(path);
+      const dependencies = loadProjectMaterialDependencies(
+        this.#root,
+        [parseModelRecipe(content)],
+        candidateFiles,
+      );
+      buildModelArtifact(content, { materialSources: dependencies.sources });
+      return;
+    }
+    const scene = this.#isSceneSource(path, candidateFiles) ? parseSceneDocument(content, path) : undefined;
+    if (!scene && extname(path) === '.json') JSON.parse(content);
+    validateNativeAuthoringSource(this.#root, path, content, candidateFiles, !!scene);
+    if (scene) {
+      this.#validateSceneDocument(scene);
+      return;
+    }
     if (path === 'capabilities/components.json') {
       const custom = parseProjectComponents(content);
       const manifest = readProjectManifest(
@@ -2255,29 +4009,30 @@ export class StudioCommandRegistry {
         );
       return;
     }
-    if (!path.endsWith('.game.json') && !path.endsWith('.scene.json')) return;
-    const value = JSON.parse(content) as {
-      schemaVersion?: string;
-      objects?: unknown;
-    };
-    if (
-      value.schemaVersion === '2.0.0-alpha.1' &&
-      Array.isArray(value.objects)
-    ) {
-      this.#validateSceneDocument(value as SceneDocument);
-      return;
-    }
-    const stage = join(
-      this.#root,
-      '.aigame',
-      'local',
-      `validate-${randomUUID()}.game.json`,
-    );
-    writeFileSync(stage, content, 'utf8');
+  }
+
+  #isSceneSource(path: string, candidates?: ReadonlyMap<string, Buffer | null>): boolean {
+    if (/\.(?:game|scene)\.json$/iu.test(path)) return true;
+    const projectPath = 'project.aigame.json';
+    if (path === projectPath) return false;
+    // Entry scenes may use a custom filename. A multi-file edit selects its final manifest.
     try {
-      this.#runKernel(['validate', stage]);
-    } finally {
-      rmSync(stage, { force: true });
+      const candidate = candidates?.get(projectPath);
+      if (candidate === null) return false;
+      const manifest = candidate === undefined
+        ? readProjectManifest(join(this.#root, projectPath))
+        : parseProjectManifest(candidate.toString('utf8'));
+      const target = join(this.#root, path);
+      const entry = join(this.#root, manifest.entry.scene);
+      if (relative(target, entry) === '') return true;
+      if (target.toLowerCase() !== entry.toLowerCase()) return false;
+      // A macOS volume can resolve both spellings even when path.relative differs.
+      const targetFile = statSync(target, { bigint: true });
+      const entryFile = statSync(entry, { bigint: true });
+      return targetFile.dev === entryFile.dev && targetFile.ino === entryFile.ino;
+    } catch {
+      // Other files can still be edited while an absent or invalid manifest is repaired.
+      return false;
     }
   }
 
@@ -2309,42 +4064,6 @@ export class StudioCommandRegistry {
       scene: scene.id,
       objects: scene.objects.length,
     };
-  }
-
-  #runKernel(args: string[]): unknown {
-    if (!existsSync(this.#kernelCliPath)) {
-      throw new ProjectError(
-        'WORKSPACE_KERNEL_MISSING',
-        'Studio 安装中缺少 kernelctl。',
-      );
-    }
-    const startedAt = performance.now();
-    const result = spawnSync(this.#kernelCliPath, args, {
-      cwd: this.#root,
-      encoding: 'utf8',
-      windowsHide: true,
-      timeout: 60_000,
-      maxBuffer: 32 * 1024 * 1024,
-    });
-    let response: unknown;
-    try {
-      response = JSON.parse(result.stdout);
-    } catch {
-      response = { ok: false, stdout: result.stdout, stderr: result.stderr };
-    }
-    if (result.status !== 0) {
-      throw new ProjectError(
-        'WORKSPACE_KERNEL_COMMAND_FAILED',
-        '内核命令失败。',
-        response,
-      );
-    }
-    return response && typeof response === 'object' && !Array.isArray(response)
-      ? {
-          ...(response as Record<string, unknown>),
-          performance: { durationMs: performance.now() - startedAt },
-        }
-      : response;
   }
 
   #runGit(args: string[], code: string): string {
@@ -2401,11 +4120,11 @@ export class StudioCommandRegistry {
           '请选择 .test.json 测试定义；场景 fixture 不是可运行测试。',
         );
       testFile = testPath;
-      if (!existsSync(this.#path(testPath)))
+      if (!existsSync(resolveWorkspacePath(this.#root, testPath)))
         throw new ProjectError('TEST_FILE_MISSING', `测试不存在：${testPath}`);
-      if (existsSync(this.#path(testPath))) {
+      if (existsSync(resolveWorkspacePath(this.#root, testPath))) {
         const test = JSON.parse(
-          readFileSync(this.#path(testPath), 'utf8'),
+          readFileSync(resolveWorkspacePath(this.#root, testPath), 'utf8'),
         ) as Partial<Omit<RunProjectOptions, 'assertions'>> & {
           replay?: string;
           assertions?: unknown;
@@ -2423,7 +4142,7 @@ export class StudioCommandRegistry {
       replayPath = stringValue(args.replay, 'replay');
     }
     if (replayPath) {
-      if (!existsSync(this.#path(replayPath)))
+      if (!existsSync(resolveWorkspacePath(this.#root, replayPath)))
         throw new ProjectError(
           'SCRIPT_REPLAY_MISSING',
           `Replay 不存在：${replayPath}`,
@@ -2431,7 +4150,7 @@ export class StudioCommandRegistry {
       replay = {
         ...replay,
         ...(JSON.parse(
-          readFileSync(this.#path(replayPath), 'utf8'),
+          readFileSync(resolveWorkspacePath(this.#root, replayPath), 'utf8'),
         ) as Partial<RunProjectOptions>),
       };
     }
@@ -2460,6 +4179,8 @@ export class StudioCommandRegistry {
       inputs: (args.inputs ??
         replay.inputs ??
         []) as RunProjectOptions['inputs'],
+      saveReceiptInputs: (args.saveReceiptInputs ??
+        replay.saveReceiptInputs) as RunProjectOptions['saveReceiptInputs'],
       controls: (args.controls ??
         replay.controls ??
         []) as RunProjectOptions['controls'],
@@ -2471,367 +4192,35 @@ export class StudioCommandRegistry {
     };
   }
 
-  #captureRuntimeObservation(
-    args: Record<string, unknown>,
-  ): RuntimeObservation {
-    const checkpoint =
-      args.checkpointId === undefined
-        ? `tick-${this.#runtime.tick}`
-        : stringValue(args.checkpointId, 'checkpointId');
-    const width =
-      args.width === undefined ? 1280 : integer(args.width, 'width');
-    const height =
-      args.height === undefined ? 720 : integer(args.height, 'height');
-    if (width < 1 || height < 1 || width > 4096 || height > 4096) {
-      throw new ProjectError(
-        'RUNTIME_OBSERVATION_VIEWPORT_INVALID',
-        '观察视口宽高必须在 1–4096 之间。',
-      );
-    }
-    const inputLog =
-      args.inputLogId === undefined
-        ? undefined
-        : stringValue(args.inputLogId, 'inputLogId');
-    const workspace = this.snapshot();
-    const common = {
-      source: 'studio' as const,
-      checkpointId: checkpoint,
-      sessionId: this.#runtimeSession.sessionId,
-      generation: Math.max(1, this.#runtimeSession.generation),
-      ...(inputLog ? { inputLogId: inputLog } : {}),
-      viewport: [width, height] as const,
-      audioBuses: workspace.audioBuses ?? [],
-    };
-    if (this.#lastRuntimeResult && args.projectState !== true) {
-      return this.#runtimeObservations.captureResult(this.#lastRuntimeResult, {
-        ...common,
-      });
-    }
-    const scenePath = stringValue(
-      args.scene ?? workspace.activeScene ?? workspace.entryScene,
-      'scene',
-    );
-    const scene = JSON.parse(
-      readFileSync(this.#path(scenePath), 'utf8'),
-    ) as SceneDocument;
-    const snapshot = projectSceneToRenderSnapshot({
-      scene,
-      assets: workspace.assets,
-      sessionId: this.#runtimeSession.sessionId,
-      generation: Math.max(1, this.#runtimeSession.generation),
-      sequence: this.#runtimeSession.sequence,
-      tick: this.#runtime.tick,
-    });
-    return this.#runtimeObservations.capture({
-      ...common,
-      snapshot,
-      scene,
-      tick: this.#runtime.tick,
-      stateHash: runtimeStateHash(scene),
-    });
-  }
-
-  #captureProjectRuntime(
-    result: ProjectRuntimeResult,
-    durationMs: number,
-    statusOverride?: WorkspaceSnapshot['runtime']['status'],
-  ): void {
-    const latestObservation =
-      this.#runtime.latestObservation?.sessionId ===
-        result.renderSnapshot.sessionId &&
-      this.#runtime.latestObservation.generation ===
-        result.renderSnapshot.generation
-        ? this.#runtime.latestObservation
-        : undefined;
-    this.#runtime = {
-      status: statusOverride ?? result.status,
-      sessionId: this.#runtimeSession.sessionId,
-      generation: this.#runtimeSession.generation,
-      sequence: this.#runtimeSession.sequence,
-      tick: result.tick,
-      seed: result.seed,
-      activeScene: result.activeScene,
-      stateHash: result.stateHash,
-      durationMs,
-      memoryUsedBytes: result.budgets.memoryUsedBytes,
-      operations: result.budgets.operations,
-      events: result.timeline.filter((entry) => entry.kind === 'event:emit')
-        .length,
-      diagnostics: result.diagnostics.map((diagnostic) => ({
-        code: diagnostic.code,
-        severity: diagnostic.severity,
-        message: diagnostic.message,
-        tick: diagnostic.tick,
-        phase: diagnostic.phase,
-        systemId: diagnostic.systemId,
-        objectId: diagnostic.objectId,
-        moduleId: diagnostic.moduleId,
-        file: diagnostic.file,
-        line: diagnostic.line,
-        column: diagnostic.column,
-      })),
-      timeline: structuredClone(result.timeline),
-      systemTrace: structuredClone(result.systemTrace),
-      watches: structuredClone(result.watches),
-      pausedAt: structuredClone(result.pausedAt),
-      renderSnapshot: structuredClone(result.renderSnapshot),
-      debugSnapshot: structuredClone(result.debugSnapshot),
-      audioEvents: structuredClone(result.audioEvents),
-      ...(latestObservation
-        ? { latestObservation: structuredClone(latestObservation) }
-        : {}),
-    };
-    this.#publishRuntime();
-  }
-
-  #captureRuntime(
-    data: unknown,
-    status: WorkspaceSnapshot['runtime']['status'],
-  ): void {
-    const envelope = data as {
-      result?: {
-        snapshot?: { tick?: unknown; stateHash?: unknown; seed?: unknown };
-      };
-      performance?: { durationMs?: unknown };
-    };
-    const snapshot = envelope.result?.snapshot;
-    this.#runtime = {
-      status,
-      sessionId: this.#runtimeSession.sessionId,
-      generation: this.#runtimeSession.generation,
-      sequence: this.#runtimeSession.sequence,
-      tick: typeof snapshot?.tick === 'number' ? snapshot.tick : 0,
-      seed:
-        typeof snapshot?.seed === 'number' ? snapshot.seed : this.#runtime.seed,
-      stateHash:
-        typeof snapshot?.stateHash === 'string' ? snapshot.stateHash : null,
-      durationMs:
-        typeof envelope.performance?.durationMs === 'number'
-          ? envelope.performance.durationMs
-          : null,
-    };
-    this.#publishRuntime();
-  }
-
-  #startRuntimeLoop(): void {
-    if (this.#runtimeTimer) return;
-    this.#runtimeTimer = setInterval(() => {
-      if (this.#runtimeSession.state !== 'playing') return;
-      const startedAt = performance.now();
-      try {
-        const result = this.#runtimeSession.advance(1);
-        this.#lastRuntimeResult = result;
-        this.#captureProjectRuntime(
-          result,
-          performance.now() - startedAt,
-          result.status === 'completed' ? 'running' : undefined,
-        );
-        if (result.status !== 'completed') this.#stopRuntimeLoop();
-      } catch (reason) {
-        this.#stopRuntimeLoop();
-        this.#runtime = {
-          ...this.#runtime,
-          status: 'failed',
-          durationMs: performance.now() - startedAt,
-          diagnostics: [
-            {
-              code:
-                reason instanceof ProjectError
-                  ? reason.code
-                  : 'RUNTIME_SESSION_ADVANCE_FAILED',
-              severity: 'error',
-              message:
-                reason instanceof Error ? reason.message : String(reason),
-              tick: this.#runtime.tick,
-              phase: 'engine:host',
-              systemId: null,
-              objectId: null,
-              moduleId: null,
-              file: 'scripts/runtime.json',
-              line: 1,
-              column: 1,
-            },
-          ],
-        };
-        this.#publishRuntime();
-      }
-    }, 50);
-    this.#runtimeTimer.unref();
-  }
-
-  #stopRuntimeLoop(): void {
-    if (!this.#runtimeTimer) return;
-    clearInterval(this.#runtimeTimer);
-    this.#runtimeTimer = null;
-  }
-
   #publishRuntime(): void {
     this.#runtimeObserver?.(structuredClone(this.#runtime));
-  }
-
-  #mutate(label: string, before: FileState[], after: FileState[]): void {
-    const entry: HistoryEntry = {
-      id: randomUUID(),
-      label,
-      createdAt: new Date().toISOString(),
-      before,
-      after,
-    };
-    this.#writePending({ schemaVersion: '1.0.0', phase: 'prepared', entry });
-    this.#applyStates(after);
-    this.#writePending({ schemaVersion: '1.0.0', phase: 'applied', entry });
-    this.#history.entries = this.#history.entries.slice(
-      0,
-      this.#history.cursor,
-    );
-    this.#history.entries.push(entry);
-    this.#history.cursor = this.#history.entries.length;
-    this.#saveHistory();
-    rmSync(this.#pendingPath, { force: true });
-  }
-
-  #undo(): void {
-    if (this.#history.cursor === 0) {
-      throw new ProjectError('WORKSPACE_NOTHING_TO_UNDO', '没有可撤销事务。');
-    }
-    const entry = this.#history.entries[this.#history.cursor - 1];
-    this.#applyStates(entry.before);
-    this.#history.cursor -= 1;
-    this.#saveHistory();
-  }
-
-  #redo(): void {
-    if (this.#history.cursor >= this.#history.entries.length) {
-      throw new ProjectError('WORKSPACE_NOTHING_TO_REDO', '没有可重做事务。');
-    }
-    const entry = this.#history.entries[this.#history.cursor];
-    this.#applyStates(entry.after);
-    this.#history.cursor += 1;
-    this.#saveHistory();
-  }
-
-  #applyStates(states: FileState[]): void {
-    for (const state of states) {
-      const target = this.#path(state.path, true);
-      if (state.content === null) {
-        rmSync(target, { force: true });
-        continue;
-      }
-      mkdirSync(dirname(target), { recursive: true });
-      const temporary = join(dirname(target), `.${randomUUID()}.aigame-tmp`);
-      writeFileSync(temporary, state.content, state.encoding ?? 'utf8');
-      // Readers in the owner Studio remain active while MCP applies a
-      // ChangeSet. Never move the canonical file aside: that creates an
-      // ENOENT interval for resource and completion-state polling. History
-      // already preserves the before image for transaction recovery.
-      try {
-        renameSync(temporary, target);
-      } catch (error) {
-        rmSync(temporary, { force: true });
-        throw error;
-      }
-    }
-  }
-
-  #loadHistory(): HistoryFile {
-    if (!existsSync(this.#historyPath)) {
-      return { schemaVersion: '1.0.0', cursor: 0, entries: [] };
-    }
-    try {
-      const history = JSON.parse(
-        readFileSync(this.#historyPath, 'utf8'),
-      ) as HistoryFile;
-      if (
-        history.schemaVersion === '1.0.0' &&
-        Array.isArray(history.entries) &&
-        Number.isSafeInteger(history.cursor) &&
-        history.cursor >= 0 &&
-        history.cursor <= history.entries.length
-      ) {
-        return history;
-      }
-    } catch {
-      // Replaceable local editor history may be rebuilt without touching sources.
-    }
-    return { schemaVersion: '1.0.0', cursor: 0, entries: [] };
-  }
-
-  #recoverPending(): void {
-    if (!existsSync(this.#pendingPath)) return;
-    const pending = JSON.parse(
-      readFileSync(this.#pendingPath, 'utf8'),
-    ) as PendingTransaction;
-    if (pending.phase === 'prepared') {
-      this.#applyStates(pending.entry.before);
-    } else if (
-      !this.#history.entries.some((entry) => entry.id === pending.entry.id)
-    ) {
-      this.#history.entries = this.#history.entries.slice(
-        0,
-        this.#history.cursor,
-      );
-      this.#history.entries.push(pending.entry);
-      this.#history.cursor = this.#history.entries.length;
-      this.#saveHistory();
-    }
-    rmSync(this.#pendingPath, { force: true });
-  }
-
-  #saveHistory(): void {
-    this.#atomicJson(this.#historyPath, this.#history);
-  }
-
-  #writePending(pending: PendingTransaction): void {
-    this.#atomicJson(this.#pendingPath, pending);
-  }
-
-  #atomicJson(path: string, value: unknown): void {
-    mkdirSync(dirname(path), { recursive: true });
-    const temporary = `${path}.${randomUUID()}.tmp`;
-    writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
-    if (existsSync(path)) copyFileSync(temporary, path);
-    else renameSync(temporary, path);
-    rmSync(temporary, { force: true });
-  }
-
-  #historySummary(): WorkspaceHistorySummary {
-    return {
-      canUndo: this.#history.cursor > 0,
-      canRedo: this.#history.cursor < this.#history.entries.length,
-      undoLabel:
-        this.#history.cursor > 0
-          ? this.#history.entries[this.#history.cursor - 1].label
-          : null,
-      redoLabel:
-        this.#history.cursor < this.#history.entries.length
-          ? this.#history.entries[this.#history.cursor].label
-          : null,
-      transactionCount: this.#history.entries.length,
-    };
-  }
-
-  #path(relativePath: string, allowLocal = false): string {
-    if (
-      !relativePath ||
-      isAbsolute(relativePath) ||
-      relativePath.includes('\\') ||
-      relativePath.split('/').includes('..') ||
-      (!allowLocal && relativePath.startsWith('.aigame/'))
-    ) {
-      throw new ProjectError(
-        'WORKSPACE_PATH_INVALID',
-        `路径不在可编辑项目空间：${relativePath}`,
-      );
-    }
-    const path = resolve(this.#root, relativePath);
-    const fromRoot = relative(this.#root, path);
-    if (fromRoot.startsWith('..') || isAbsolute(fromRoot)) {
-      throw new ProjectError('WORKSPACE_PATH_ESCAPE', '路径逃逸项目目录。');
-    }
-    return path;
+    const publication = this.#runtimePublication;
+    if (publication)
+      publication.observer(publication.encoder.encode(this.#runtime));
   }
 
   #relative(path: string): string {
     return relative(this.#root, path).replaceAll('\\', '/');
   }
 }
+
+const ASYNC_RUNTIME_COMMANDS = new Set([
+  ...SCRIPT_DEBUG_COMMANDS,...WORLD_COMMANDS,
+  SCRIPT_DEBUG_PROGRESS_COMMAND,
+  SCRIPT_DEBUG_SAVE_COMMAND,
+  'runtime.read_costs',
+  ...PLAYER_DIAGNOSTIC_COMMANDS,
+  ...NATIVE_PREVIEW_COMMANDS,
+  'capability.test.run',
+  'runtime.switch_scene',
+  'runtime.export_input_log',
+  'runtime.start',
+  'test.run',
+  'runtime.run_replay',
+  'runtime.resume',
+  'runtime.restart',
+  'runtime.advance_ticks',
+  'runtime.step_tick',
+  'runtime.navigate_checkpoint',
+  'runtime.hot_reload',
+]);

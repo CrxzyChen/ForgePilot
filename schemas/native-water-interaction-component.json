@@ -1,0 +1,14 @@
+{
+  "type":"render:water-interaction", "label":"Water interaction /1",
+  "fields":[
+    {"name":"version","type":"string","default":"native-water-interaction/1","constraints":{"enum":["native-water-interaction/1"]}},
+    {"name":"startTick","type":"number","default":-1,"constraints":{"minimum":-1,"maximum":9007199254740991}},
+    {"name":"durationTicks","type":"number","default":120,"constraints":{"minimum":1,"maximum":600}},
+    {"name":"radius","type":"number","default":1,"constraints":{"minimum":0.05,"maximum":30,"gpuFinite":true}},
+    {"name":"speed","type":"number","default":3,"constraints":{"minimum":0,"maximum":20,"gpuFinite":true}},
+    {"name":"strength","type":"number","default":0.35,"constraints":{"minimum":0,"maximum":1,"gpuFinite":true}},
+    {"name":"foam","type":"number","default":0.7,"constraints":{"minimum":0,"maximum":1,"gpuFinite":true}},
+    {"name":"surfaceY","type":"number","default":0,"constraints":{"minimum":-10000,"maximum":10000,"gpuFinite":true}},
+    {"name":"maxImpulses","type":"number","default":4,"constraints":{"minimum":1,"maximum":4}}
+  ]
+}

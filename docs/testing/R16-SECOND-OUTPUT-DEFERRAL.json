@@ -1,0 +1,19 @@
+{
+  "identity": "r16-second-output-deferral/1",
+  "date": "2026-10-10",
+  "authority": "DIRECT_OWNER_INSTRUCTION",
+  "ownerInstruction": "没有 先跳过",
+  "status": "TEMPORARILY_DEFERRED_BY_OWNER",
+  "deferredObservation": "P85-02-C3 actual distinct physical output A-to-B-to-A on Studio and ordinary Player; a second actual output endpoint is unavailable.",
+  "preservedCaseResult": "P85-02-C3 remains FAIL/INCOMPLETE in the current four-case assembly; its physical switch observation remains NOT_RUN. Existing pause/recovery/lifecycle results and all failures are retained.",
+  "workOrder": {
+    "nextTask": "P86-01",
+    "allowed": "Continue SDK, compiler, Studio, ordinary Player and human/AI integration work and its non-deferred checks. P85-01 and current P85-02 C1/C2/C4 supporting evidence remain subject to exact source applicability. A new integration result must list the deferred device observation explicitly.",
+    "dependencyException": "Permit P86-01 work to start while P85-02 remains ACTIVE solely for the owner-deferred physical-device observation. Original dependency edges and completion conditions stay intact. This is a work-order exception, not acceptance of P85-02 or R16.",
+    "notAuthorizedByThisDeferral": "Do not waive another failed/ignored/unmeasured case, weaken budgets, declare R16 or a full performance profile complete, install a virtual device, change system settings, publish or replace the active client."
+  },
+  "resumeCondition": "The owner asks to resume the physical test or provides a second available real output. Use fresh actual inventory and the already prepared versioned collectors; no automatic repeated hardware prompting.",
+  "criteriaWorkloadCountsOrSdkChanged": false,
+  "formalProgress": "33/48;R16accepted3/6;P85-02ACTIVE;R16_NOT_COMPLETE",
+  "qualification": "NOT_RUN"
+}

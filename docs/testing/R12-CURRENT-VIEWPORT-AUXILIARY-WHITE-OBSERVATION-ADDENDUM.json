@@ -1,0 +1,10 @@
+{
+  "version": "r12-current-viewport-auxiliary-white-observation/1",
+  "frozen": true,
+  "parent": "docs/testing/R12-CURRENT-VIEWPORT-TEXTURE-OBSERVATION-ADDENDUM.json",
+  "failure": "artifacts/engine-functional/R12/P74-01/run-viVP4q/result.json",
+  "observed": "Actual warm11 rawuploads = original3D white1 + contentimages8 + linear framebuffer null allocation1 + mixed2D shader fallbackwhite1. The previous observation classified only the null allocation, so original alias assertion10!==9 still failed. Both600-frame windows passed1024 actual main submissions and8 requested decoded contentimages.",
+  "routing": "Report auxiliaryWhiteUploads only for the actual9-argument texImage2D call withRGBA8 internalformat,1x1 extent and four255 bytes, exactly the current webgl2d-sprites.ts white initialization. Original3D white usesRGBA internalformat; all8 fixed256x256 PNG contentuploads use the6-argument actualimage upload. Count every rawcall and verify raw=image+framebuffer+auxiliary. No count derives from declared asset count.",
+  "assertions": "Originalalias9 and all previousassertions unchanged. Hot rawupload recurrence forbidden, including auxiliarywhite/framebuffer. Rawwork reports all11 coldcalls; no hiddenperformancecost or gatePASS.",
+  "scope": "Narrow fixed R12 neutral fixture observer correction, no production/schema/content/parameter changes. Priorfailure and incompleteobserver definitions remain preserved; final currentoriginalcommand execution required."
+}

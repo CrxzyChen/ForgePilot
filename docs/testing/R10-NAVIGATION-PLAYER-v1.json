@@ -1,0 +1,15 @@
+{
+  "version": "r10-navigation-player/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Ordinary /7 and /8 project compilation, native Player package and independent executable navigation parity",
+  "fixture": "R10-NAVIGATION-OBSTACLE-SDK-v1 and check-r10-navigation-project --obstacles fixture: 501 fixed Ticks, destination, deferred box update, no-op update, cancel, remove wall and obstacle, retarget",
+  "checks": [
+    "Compile normal typed /7 and mixed /8 projects and preserve navigation geometry/config/agents/obstacle writer authority in the package",
+    "For each project run three fresh native hosts in 1/8/8 Tick batches and three independent Player processes; compare final physical component state exactly",
+    "Player runs from a directory containing only executable, package and request, with no Node or project source in PATH or working directory",
+    "Guest assertions prove arrival within .15, destination revision preserved during replan, deferred mesh visibility, unchanged revision on no-op, cancel and retarget",
+    "Player observation identifies physical checkpoint as unavailable; do not claim complete physical saves from observation"
+  ],
+  "deadlineTicks": 1200,
+  "qualification": "NOT_RUN; this is independent executable headless execution, not rendered window/input/AI or release/performance qualification"
+}

@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 
 const repository = resolve(process.cwd());
 const temporary = mkdtempSync(join(tmpdir(), 'aigame-agent-asset-bridge-'));
@@ -14,12 +14,19 @@ let received: {
   name?: string;
   arguments?: Record<string, unknown>;
 } | null = null;
+let child: ReturnType<typeof spawn> | undefined;
+let childClosed: Promise<void> | undefined;
+let server: ReturnType<typeof createServer> | undefined;
 
 try {
-  cpSync(join(repository, 'examples', 'tank-arena'), projectRoot, {
+  cpSync(join(repository, 'fixtures', 'authoring', 'tank-arena'), projectRoot, {
     recursive: true,
+    filter: (source) =>
+      !['.git', '.aigame', 'out', 'dist'].includes(
+        source.split(/[\\/]/u).at(-1) ?? '',
+      ),
   });
-  const server = createServer(async (request, response) => {
+  server = createServer(async (request, response) => {
     const chunks: Buffer[] = [];
     for await (const chunk of request) chunks.push(Buffer.from(chunk));
     received = JSON.parse(
@@ -42,15 +49,17 @@ try {
     response.end(body);
   });
   await new Promise<void>((resolveListen, reject) => {
-    server.once('error', reject);
-    server.listen(0, '127.0.0.1', resolveListen);
+    server!.once('error', reject);
+    server!.listen(0, '127.0.0.1', resolveListen);
   });
   const address = server.address();
   assert.ok(address && typeof address !== 'string');
-  const child = spawn(
+  child = spawn(
     process.execPath,
     [
-      join(repository, 'dist', 'electron', 'engine-mcp', 'server.js'),
+      process.argv.includes('--source')
+        ? join(repository, 'studio', 'server', 'engine-mcp-server.ts')
+        : join(repository, 'dist', 'electron', 'engine-mcp', 'server.js'),
       '--project',
       projectRoot,
     ],
@@ -65,6 +74,10 @@ try {
       windowsHide: true,
     },
   );
+  childClosed = new Promise<void>((resolveClose) =>
+    child!.once('close', () => resolveClose()),
+  );
+  assert(child.stdin && child.stdout && child.stderr, 'MCP pipes required');
   let stderr = '';
   child.stderr.setEncoding('utf8');
   child.stderr.on('data', (chunk) => (stderr += String(chunk)));
@@ -75,16 +88,16 @@ try {
         10_000,
       );
       let stdout = '';
-      child.stdout.setEncoding('utf8');
-      child.stdout.on('data', (chunk) => {
+      child!.stdout!.setEncoding('utf8');
+      child!.stdout!.on('data', (chunk) => {
         stdout += String(chunk);
         const line = stdout.split(/\r?\n/u).find((item) => item.trim());
         if (!line) return;
         clearTimeout(timer);
         resolveResponse(JSON.parse(line) as Record<string, unknown>);
       });
-      child.once('error', reject);
-      child.once('exit', (code) => {
+      child!.once('error', reject);
+      child!.once('exit', (code) => {
         if (code && code !== 0)
           reject(new Error(`MCP exited ${code}: ${stderr}`));
       });
@@ -123,11 +136,17 @@ try {
     ).structuredContent?.modelId,
     'gpt-image-2',
   );
-  child.kill();
-  await new Promise<void>((resolveClose) => server.close(() => resolveClose()));
   console.log(
     '[p26-agent-asset-bridge] capability-only MCP request reached the secure main-process broker',
   );
 } finally {
+  child?.kill();
+  await childClosed;
+  if (server?.listening)
+    await new Promise<void>((resolveClose) =>
+      server!.close(() => resolveClose()),
+    );
+  assert.equal(dirname(resolve(temporary)), resolve(tmpdir()));
+  assert(basename(temporary).startsWith('aigame-agent-asset-bridge-'));
   rmSync(temporary, { recursive: true, force: true });
 }

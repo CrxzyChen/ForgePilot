@@ -1,0 +1,10 @@
+{
+  "identity": "r15-worker-wire-buffer-ownership/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "remainingDecisions": [],
+  "baseline": "MHMsIr default Studio three120transition input runs pass97.9055/97.8579/98.7623ms. QyMtRW nine same-host cycles retain one32.7421875MiB failure, of which browser20.2461MiB and tab12.6406MiB grew. The Worker already transfers a fresh controller buffer and detaches its own copy. Main decoder nevertheless allocates and byte-copies another complete buffer before full validation.",
+  "construction": "Only the installed native Worker receiver decoder may consume that already-transferred private buffer. Move its ArrayBuffer ownership with structuredClone transfer, detaching the input alias rather than copying bytes. Validate every original encoded field, finite lane, semantic identity, quaternion, affine matrix, pin and budget before publication. Keep all ordinary/public decoder and admission defaults copying; preserve caller mutation, late getter, clone and transfer isolation. The retained immutable packet owns the buffer privately; forwarding still returns a fresh copy, never the backing buffer. Failed admission may retire the input buffer, but cannot expose partial actors, mutate previous accepted state or continue a failed host. No resizable/shared buffer, SDK/wire/pose/cadence/fixture/idle/GC change.",
+  "acceptance": "Freeze original sources, actual full parent packets and the current failure. Baseline counts complete numeric byte copies made by the installed receiver. Compare exact full bytes and all semantic values; actual Worker transfer detaches sender then decoder detaches receiver input and forwards only independent copies. Test all original malformed last-actor/late-getter/caller mutation cases under unchanged public defaults, failed candidate preserves previous frame, restart/close/identity and maximum bounds. Retain original31 assertions. Run default current input, same-host cycles and affected complete-frame/whole-image proofs serially; no qualification from transfer/copy counts."
+}

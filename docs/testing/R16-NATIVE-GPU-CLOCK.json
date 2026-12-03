@@ -1,0 +1,12 @@
+{
+  "identity": "r16-native-gpu-clock/1",
+  "baseline": "artifacts/engine-functional/r16-fresh-etl/run-y0cyg1uh/result.json",
+  "trace": "artifacts/engine-functional/r16-studio-wpr-window/export-retry-r5oqehkr/wpr-control/studio.etl",
+  "providers": {"dxgi": "ca11c036-0102-4a2d-a6ad-f03cfed5d3c9", "dxgkrnl": "802ec45a-1e99-4b83-9920-87c98277ba9d"},
+  "dxgkrnlTasks": [6, 8, 9, 18, 19, 20, 108, 141, 255],
+  "procedure": "Read existing ETL twice through the native reader: default converted timestamps and documented ETW_PROCESS_TRACE_MODE_RAW_TIMESTAMP=1. Preserve every selected event, raw payload, TDH schema, header, group count and error. Require both full-file totals/buffers and selected provider/task/opcode/version counts to match the independent retained tracerpt summary. Require matching event identities and payloads between modes. Inspect clock metadata before relating raw timestamps to Chrome WIN_QPC.",
+  "cases": ["bound-inputs", "two-complete-native-replays", "independent-selected-cardinality", "timestamp-mode-payload-equivalence"],
+  "bounds": "Each owned child is bounded at 120 seconds. No installation, recorder, session mutation, elevation, service start or OS change. Prior scripts and capture bindings remain unchanged.",
+  "limits": "This supplies exact raw clock records and decoded scalar fields, not causal frame joins or main-pass GPU durations. Unknown structured properties remain explicitly unsupported with raw event/schema bytes preserved. Original capture597/600FAIL, control719frames and all other pending gates retain their scope.",
+  "timestampReference": "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-etw_open_trace_options"
+}

@@ -1,0 +1,145 @@
+{
+  "identity": "n08-react-stable-cpu/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\analyze-current-presentation-queue.py",
+      "sha256": "bc733fc4efb16a50343643882bb15325b00c6f81fb833b559238ea31509b9a9f"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\analyze-native-execution-cpu.py",
+      "sha256": "4f395ec2ac889e1626b1be57d0b7cec8c3376830bc50a0240b660db95b4f7997"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-cache-task-cpu.mjs",
+      "sha256": "3abd7d4d49ad7ff50950ffa1ed3d8b099216a0d28c5f366ea3fcde89dad46aee"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-current-presentation-queue.mjs",
+      "sha256": "8e828c8e8cf095d7e4083a6c45d6008d1f0e0a16125b486811ac4b39816c2c57"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-fence-callback-trace.mjs",
+      "sha256": "0b04144a71cbf53c22724434e57febc0dc1392dac64b1c2883d2b8b03dba5181"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\gpu-service-trace-observer.mjs",
+      "sha256": "e1b336a58f112d355e53461c8505c1769937cc5a7b56b2e9c828f73f92e1eace"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\input-host-stages.mjs",
+      "sha256": "a05fafaa96f204de9a60766bcd93e9415f3e054009454407827aecee7b4b7db8"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\input-publication-waits.mjs",
+      "sha256": "4048270ee94fc4f7d76c2699c935c966066a8b5600d5766c529f879739e6d15d"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-current-presentation-queue.mjs",
+      "sha256": "e462f71e72daed8d9720418721a8467d8f780216422cf1ae89bc0d77a45c5f64"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\WorkbenchRuntimeEffects.tsx",
+      "sha256": "d2a5c745d956d1dc61be5596f9cb7bc2b4fa828caa304aa85f359a9ee870b654"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\runtime-publication-port.ts",
+      "sha256": "11f6f90fb745dbc01206612121cfe0db8a52fc3ce066f625a4e65f1164f83362"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-effects-source.ts",
+      "sha256": "7abf45ca299ae60f4a2e818e2af46d6e4d8948ec5ecf4e1bc5de269eceff6966"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-store.ts",
+      "sha256": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\runtime-controller-port-layout.ts",
+      "sha256": "b2511c0057e5feb030ea71fc4d1eebfa8f3c1f3f59d70a11ef6aac8e1fc67263"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-render-projection.ts",
+      "sha256": "8f11a178d55e682a3349ea2ff67b42eefd2f43cac6a50319b2331619d448b816"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\native-runtime-publication.ts",
+      "sha256": "24f880a2d07e8e8ef3dcf9d0d1ed19af92a3d21c62f5d5d14d651c40a5fbe333"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts",
+      "sha256": "cfc12c8f1b9d6d612b07f8d6fe6f24ba4acaf30ca925b9436c8afff41c6550e0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\runtime-publication-subscription.ts",
+      "sha256": "be2c5e0f9d1cb1008b7fcc258690e14101481e06d858b4d33e4fcad049b196e0"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-receiver-native-scopes.mjs",
+      "sha256": "503585cc4e058111998e5e44d27ee7ead63cfa03ff06e0eb4e75be43688142d0"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\analyze-current-cache-task-cpu.mjs",
+      "sha256": "4d454599fc3cb72d53d0819abcd66d59591495a96c1a1f1b2c56a1e7c292b118"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\receiver-native-scopes.mjs",
+      "sha256": "9a58db121b901c4dd8d033201341c0203e65c651fe673548b1ffbdb48a6bf779"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\Workbench.tsx",
+      "sha256": "51799a9f35c6fa922c79dc33a23d17201b79922517a380f81a2bdad08625311a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\WorkbenchRuntimeView.tsx",
+      "sha256": "6e003ebe9e4eb790856a71e8b4edcc9bd00bab427b2ca8693edfadbb1f207af8"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "D:\\game-creator\\node_modules\\react-dom\\cjs\\react-dom-client.production.js",
+      "sha256": "e7e8275ddedd11991183aec736095ba33e90fd4ce04a8dbb413efce1dae6050b"
+    }
+  ],
+  "method": "Current receiver-scopes ordinary build. First8inputs simultaneous250us CPU sampling with explicit start-before/start-after/stop-before/stop-after markers. Preserve entire original profile and timestamp anomalies. Analyze supplementary stable interval only after start acknowledgement and before stop call, partition against exact React callback spans and current source maps. Full120input/13process lifecycle. No production edits.",
+  "invariants": [
+    "stable UI presenter",
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "RAF-only publication",
+    "0/4ms max2 preparation tasks",
+    "all validation and ownership unchanged"
+  ],
+  "observer": {
+    "capacity": 2048,
+    "inactiveClockReads": 0,
+    "deferredMarks": true
+  },
+  "qualification": "NOT_RUN",
+  "parent": {
+    "path": "D:\\game-creator\\docs\\development\\contracts\\N08-RECEIVER-NATIVE-SCOPES.json",
+    "sha256": "7ed6fd501cff22a471f76294e2c76e8399ff2901651efbe87e1bb457f1a11813"
+  }
+}

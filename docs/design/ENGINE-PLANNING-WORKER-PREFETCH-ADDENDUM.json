@@ -1,0 +1,25 @@
+{
+  "identity": "engine-planning-worker-prefetch/1",
+  "status": "FROZEN_BEFORE_CORRECTION",
+  "parent": "docs/design/ENGINE-PLANNING-BOUNDED-PREFETCH-CONTRACT.json",
+  "snapshot": {
+    "path": "artifacts/engine-functional/planning-prefetch-async-before/v1/checked-evidence-digests.ts",
+    "sha256": "f060d4fb58aed60eafb09c65c314538b15d11dda0147905b40dc4e43f9264edc"
+  },
+  "failure": {
+    "path": "artifacts/engine-functional/planning-bounded-prefetch-current/run-hNikY9/result.json",
+    "sha256": "c5e93fd571c2b65924e91c58afe3b3aabcb1beaf2a500b3e6def403d215a6bc3"
+  },
+  "diagnostic": {
+    "path": "artifacts/engine-functional/planning-bounded-prefetch-diagnostic/run-4s75yX/result.json",
+    "sha256": "63c99d543e509acd238be0748fb731c4d6016e2c7a558a42e8f8a0cefc04c804"
+  },
+  "observation": "Four asynchronous I/O loops still exceed the original30s. Diagnostic processes32768 files/15.58GB by11.58s then reaches34816/16.18GB at29.16s without first pass completion. No specific hardware cause is asserted.",
+  "correction": "Use four dedicated worker threads, each with one reusable1MiB buffer and at most one synchronously opened file. SHA computation and I/O both run in those bounded owners. Track actual concurrent open handles/buffers with atomic shared counters. Return indexed digest/error results and enforce original order in parent. Workers terminate before async method settles, including infrastructure failure. No persistent cache or skipped second byte read.",
+  "additionalAcceptance": [
+    "Worker closure included in planning and all four closing checkers.",
+    "Real counters prove bounded handles/buffers and cleanup after successful and failed reads.",
+    "All original and added helper tests plus unchanged complete planner under original30000ms."
+  ],
+  "qualification": "NOT_RUN"
+}

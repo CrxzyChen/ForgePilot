@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/prepare-pose-lead-profile.mjs');let code=readFileSync(source,'utf8');
+const changes=[];const patch=(a,b)=>{assert.equal(code.split(a).length,2,a);code=code.replace(a,()=>b);changes.push([a,b]);};
+patch("'N08-POSE-LEAD.json'","'N08-POSE-DEPENDENCY.json'");
+const before='    if(!consumePrepared){cancelPreparedControllerModels(gl);';
+const after='    (globalThis as any).__n08PoseDependency?.(preparedController.token,consumePrepared,preparedController.inputRevision,input.inputPresentationRevision,selectedPresenter.frame,snapshot.tick);'+before;
+const hook="\n if(resolve(file)===resolve('studio/electron/renderer/webgl3d-renderer.ts')&&${JSON.stringify(arm)}==='B'){const a="+JSON.stringify(before)+",b="+JSON.stringify(after)+";assert.equal(code.split(a).length,2);code=code.replace(a,()=>b);}\n";
+patch('const observe=`','const observe=`'+hook.replaceAll('${','\\${'));
+patch(' __n08LeadQueue:'," __n08PoseDependency:(token:object,consumed:boolean,before:string|undefined,after:string|undefined,presentationFrame:number,clockTick:number)=>{const row=records.get(token);if(!row){errors++;return;}add({event:'dependency',...row,consumed,changedInput:before!==after,presentationFrame,clockTick});},\n __n08LeadQueue:");
+patch('N08/pose-lead-profile-adapter-','N08/pose-dependency-profile-adapter-');
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/pose-dependency-profile-wrapper-')),generated=join(out,'prepare.mjs');writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sha256:hashFile(source),changes,generated,generatedSha256:hashFile(generated)},null,2));await import(pathToFileURL(generated).href);

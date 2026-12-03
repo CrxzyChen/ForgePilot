@@ -1,0 +1,15 @@
+{
+  "identity": "r18-transferred-render-proof/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Avoid re-proving deep immutability of ordinary render entries already consumed and recursively frozen by the installed private Worker decoder. No new SDK/public mode or renderer protocol.",
+  "requirements": [
+    "Only the existing native-worker-transfer/1 route may produce the weak read-only proof; generic decoder and public applyNativeRenderPatch keep original behavior.",
+    "Use one module-private WeakSet for frozen graph nodes, no strong retained snapshots, per-frame queue or exposed mutation/registration API. Proof is invalidated naturally by new node identity; clearing decoder releases its payload.",
+    "The private owner relies on actual structured-clone transfer for plain own data properties, like the existing private MessagePort receiver; frozen ordinary DTOs/accessors must not gain this proof. This is not semantic render or controller validation.",
+    "All original controller numeric, catalog, identity, size and failure checks precede publication; failed patch admission cannot replace the last accepted payload.",
+    "Validate complete full/delta/reorder/removal/refresh/reuse/reset values, mutable and shallow-frozen detachment, getters/cycles/prototypes, generic decode and new owner isolation; preserve original test IDs/assertions.",
+    "Freeze work baseline on actual captured 32-actor transferred messages before source edits; measure whole receive-plus-publish cost so work shifting is not mistaken for removal. Run current native and ordinary 720p ledger/lifetime checks."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,47 @@
+{
+  "identity": "n08-native-run-loop-wait/1",
+  "status": "FROZEN_BEFORE_REPAIR",
+  "createdAt": "2026-10-20T18:58:32.530636+00:00",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\native-runtime\\run_loop.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-wait-before-z0wothm3\\crates\\engine-runtime\\src\\bin\\native-runtime\\run_loop.rs",
+      "sha256": "3e21c97644d9b0fbed96f4d67cb029da9f10da02e7970d26c2265aa0759c6030"
+    },
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\native-runtime\\host_schedule_port.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-wait-before-z0wothm3\\crates\\engine-runtime\\src\\bin\\native-runtime\\host_schedule_port.rs",
+      "sha256": "d3f1fad1e6e90b1c8d69c25c1f58fdd14fee05eb63995b1d0b84a9a3ad8745a3"
+    },
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\native-runtime\\host_schedule_port\\wait.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-wait-before-z0wothm3\\crates\\engine-runtime\\src\\bin\\native-runtime\\host_schedule_port\\wait.rs",
+      "sha256": "1bd71cd009cce87c762b4b225c0f617e9d868a6109828b9434bea019b89aacd6"
+    },
+    {
+      "source": "D:\\game-creator\\scripts\\engine-product\\check-native-run-loop.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-wait-before-z0wothm3\\scripts\\engine-product\\check-native-run-loop.mjs",
+      "sha256": "a4c374a935967db5e1f455ebf236b0318925068c46356628accefb0b062c7152"
+    },
+    {
+      "source": "D:\\game-creator\\scripts\\engine-product\\build-native-run-loop.py",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-wait-before-z0wothm3\\scripts\\engine-product\\build-native-run-loop.py",
+      "sha256": "48ed5e2710f13fcfb5a6c126f928064e031adf8a26ee2c6a3b84fe9387a4fedb"
+    }
+  ],
+  "evidence": {
+    "D:\\game-creator\\artifacts\\engine-functional\\N08\\native-run-loop\\run-ZsI16R\\result.json": "3d5d9844d59c85eee41be507e7948ae4ad816ca03596b79ff188e87cbe66e414"
+  },
+  "finding": "First real native port: 9/11 cases pass; autonomous empty fixture mean gap16.6805ms/P95 30.197ms/max31.2952ms. Channel timeout candidate is not adopted. Existing native host schedule already has a Windows-specific high-resolution std::thread::sleep wait.",
+  "change": "Reuse the existing bounded native wait. Windows drains a queued command before and after at most one period of high-resolution sleep; commands are not promised immediate interruption during that sleep. Input reader remains concurrent; accepted inputs still enter the next not-yet-admitted native Tick. No busy spin, additional timer thread, dependency or system timer resolution setting.",
+  "testRepairs": [
+    "Failed-session fixture must close the old native session before opening a different program, preserving existing open validation.",
+    "EOF may be detected by receiver disconnection or reader failure flag; both are terminal. Assert exact malformed/version/ACK errors independently with stdin held open."
+  ],
+  "unchanged": [
+    "All original successful assertions retained",
+    "Production ordinary Studio unchanged",
+    "No performance qualification"
+  ],
+  "qualification": "NOT_RUN"
+}

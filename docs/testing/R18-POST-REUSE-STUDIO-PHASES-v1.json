@@ -1,0 +1,27 @@
+{
+  "identity": "r18-post-reuse-studio-phase-diagnostic/1",
+  "kind": "BOUNDED_COST_DIAGNOSTIC_NOT_QUALIFICATION",
+  "originalCases": ["P91-02-C1", "P91-02-C3"],
+  "baseline": "artifacts/engine-functional/r18-current-studio-phases/prepared-Jgz5gK/renderer-review.json",
+  "baselineSha256": "3ced1a1256e7449ad74eeb905c184c903313b04ab517cdf1b732d9ba6528c778",
+  "repairs": [
+    "artifacts/engine-functional/r18-renderer-controller-ownership/review-3odzexuj/record.json",
+    "artifacts/engine-functional/r18-pose-decoder-ownership/review-3iEaVd/record.json",
+    "artifacts/engine-functional/r18-material-admission-reuse/review-5j8ky0oa/record.json",
+    "artifacts/engine-functional/r18-primitive-group-reuse/review-wy2vlgk3/record.json"
+  ],
+  "preset": "mixed",
+  "continuousSeconds": 30,
+  "maximumRetainedAdvances": 4096,
+  "method": "Reuse the existing phase observers and original full mixed fixture with five recovery events. Rebuild current main, native session worker and renderer in a separate copied application after validating every approved source epoch from the immutable collector application. Retain its pinned Release runtime and explicit historical scope for other helpers. Record actual canvas, runtime identity and normal owner retirement.",
+  "purpose": "The previous diagnostic predates pose decoder ownership, material validation reuse and primitive grouping reuse. One new current-source run determines the remaining dominant cost and the next actual product change. Do not infer end-to-end improvement from the already-proven local work reductions.",
+  "stopCondition": "One valid current mixed run with all original functional assertions, complete bounded phase rows and matching source identities. Use the result to choose the next repair; no repeated duration or18window matrix.",
+  "limits": [
+    "Uncalibrated phase and CPU observers; no complete-frame,GPU,input or memory qualification.",
+    "Client1280x720 at96DPI does not imply a1280x720 game canvas; record actual dimensions.",
+    "Other native helpers and copied bundles retain their prior scope; no whole Release Studio claim.",
+    "No forced GC, altered heap flags, reduced content, skipped Tick, changed budgets, privileged recorder, installation or active-client replacement."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

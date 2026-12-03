@@ -1,0 +1,21 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": 1,
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Native events, seeded random and per-system persistent state joined to component Tick transactions",
+  "command": "cargo test --offline -p ai-game-script-host native_execution",
+  "seed": 7,
+  "randomAlgorithm": "u32 LCG: state = state * 1664525 + 1013904223 with wrapping arithmetic; not cryptographic",
+  "limits": { "eventsPerTick": 256, "eventPayloadChargePerTick": 1048576, "stateValueBytes": 65536, "systems": 256 },
+  "expectations": [
+    "Events emitted on Tick 0 arrive on Tick 1 in emitter system order and emission order",
+    "All onEvent callbacks for the incoming queue run before fixed updates; emits during delivery wait until next Tick",
+    "getState/setState is private to the current system and survives module re-instantiation",
+    "Identical seeds yield identical random sequence and state; different seeds differ",
+    "Exception after component/state/random/event changes restores all authoritative data and Tick",
+    "Event overflow rejects before appending; no silently dropped events",
+    "SDK contexts retained into a later system callback are expired, including event and random methods"
+  ],
+  "report": "artifacts/r10-native-state-v1/result.json",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,10 @@
+{
+  "version": "r10-native-startup-ownership/1",
+  "assertions": [
+    "Stop closes an opened native host even while input metadata preparation remains pending",
+    "Restart can publish a new session while the old metadata continuation is held",
+    "Releasing the old continuation rejects stale startup without replacing or failing the new session",
+    "Three repetitions each of stop and restart use real native hosts"
+  ],
+  "scope": "Deterministically delayed metadata boundary and real native host lifecycle; not OS input latency or general cancellation qualification"
+}

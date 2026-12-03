@@ -1,0 +1,18 @@
+{
+  "identity": "r16-audio-residency/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "originalCases": ["P85-02-C4", "P86-02-C2"],
+  "problem": "The ordinary audio2 output exposes operation and byte work counters but no explicit retained/queued clip snapshot. Clearing the catalog must not hide an outstanding resource/decode lane.",
+  "scope": "Explicit internal renderer-owner residency query, not a public SDK/protocol or physical-memory measurement. No polling or extra scan is added to ordinary work/state reads.",
+  "requirements": [
+    "Report retained clip entries and queued unique clips from the current owned cache, with original1024clip/256MiB/1lane/4queued-operation limits unchanged.",
+    "Report a pending lane after logical clear until the actual resource/decode promise settles, including late rejection.",
+    "Terminal completion reports zero pending lanes, entries, byte reservations, resident PCM, voices and device operations.",
+    "Reading residency does not start, stop, decode, mutate ordinary work or advance authoritative state.",
+    "Original pending-retirement assertions and failed-session handling remain intact."
+  ],
+  "validation": "Four controlled actual-output paths: held load/decode, each succeeding or rejecting after close. Preserve the missing-getter failure baseline, then run original pending-retirement cases. These are lifecycle/counter tests, not ordinary Workbench memory qualification.",
+  "remaining": ["Full mixed Workbench counter collection", "Other resource owners", "Independent memory trend calibration and observer admission", "Physical memory and GPU qualification"],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

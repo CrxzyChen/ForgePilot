@@ -1,0 +1,22 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "resource-pool/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "workers": 2,
+  "queueCapacity": 8,
+  "commands": [
+    "cargo test -p ai-game-player --bin ai-game-player resource_pool --offline -- --nocapture",
+    "cargo test -p ai-game-player --bin ai-game-player resource_lane --offline -- --nocapture",
+    "cargo test -p ai-game-player --bin ai-game-player static_resource --offline -- --include-ignored --nocapture"
+  ],
+  "expectations": [
+    "All mesh and standalone texture lanes use one process-wide two-worker pool; renderer destruction does not create replacement threads",
+    "Hold both workers, enqueue eight live jobs, then reject another with STATIC_RESOURCE_QUEUE_FULL without running it",
+    "Cancelled queued jobs release closures and mark completion before replacement admission; no obsolete work runs",
+    "One hundred cancelled lane generations while two jobs remain held never grow the queue beyond eight or active execution beyond two",
+    "After release, remaining jobs drain and the same workers accept new work; shutdown of a test-owned pool releases worker state",
+    "Existing nonblocking cancellation, reordered delivery, warm reuse, content hashes and GPU budget checks remain correct"
+  ],
+  "qualification": "NOT_RUN",
+  "limitations": "Bounded task/thread counts are not a total CPU allocation budget or memory qualification. Active filesystem/decoder calls remain cooperatively non-interruptible. GPU upload and animation paths are outside this pool. Test-owned pool shutdown is diagnostic; production pool is process-resident."
+}

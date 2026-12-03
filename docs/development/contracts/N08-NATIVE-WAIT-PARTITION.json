@@ -1,0 +1,9 @@
+{
+  "identity": "n08-native-wait-partition/1",
+  "status": "FROZEN_BEFORE_ANALYSIS",
+  "scope": "Offline analysis of the two existing no-CPU-profiler traces capture-Y6nA8J and capture-Y5n8KO. Join exact renderer pid/tid, original service marker bounds, message getter markers and validated cache-task intervals. No new product or collection changes.",
+  "method": "Partition the union of cache waits using an exclusive priority: explicit main-thread GC, explicit SerializedScriptValueFactory::deserialize, synchronous GPU client wait, remaining message getter, GPU client work, browser layout/paint, JavaScript callback scope, other specific browser spans, task residual, untraced. Subtract nested GC from deserializer spans; do not call callback enclosure native self time. Also retain whole-window and individual-wait partitions and enclosing task identities.",
+  "validation": "Verify input hashes and original 9 fence plus 5 message negative controls. Check partition conservation, overlap and nesting, GC priority, deserialize priority, callback classification, reversed intervals, missing decoder evidence, foreign-thread rejection and missing getter marker rejection. Preserve boundary and unassociated events explicitly.",
+  "invariants": "Production unchanged: preserveDrawingBuffer true, desynchronized false, RAF-only visible publication, two preparation tasks at 0/4 ms, current fixed UI presenter and original checks.",
+  "qualification": "NOT_RUN. Trace wall occupancy is neither native instruction CPU nor hardware GPU time. No-CPU-profiler traces still contain tracing and getter observers; observed waits do not establish a counterfactual latency saving. Retain both faster and slower windows."
+}

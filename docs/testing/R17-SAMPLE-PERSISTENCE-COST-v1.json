@@ -1,0 +1,38 @@
+{
+  "identity": "r17-sample-persistence-cost/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "originalCases": ["P87-02-C3", "P88-02-C4", "P89-01-C4"],
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "preparedDelivery": "artifacts/engine-functional/r17-mcp-output-native/prepared-irKaof/prepared.json",
+  "originalClient": "scripts/engine/r17-measurement-mcp-client.mjs",
+  "originalActor": "scripts/engine/measure-r17-query-replay-tail-v2.mjs",
+  "originalProfile": "docs/testing/R17-QUERY-REPLAY-TAIL-v2.json",
+  "oracle": "artifacts/engine-functional/R17/P88-02-native-source-replay/run-DmwCQh/result.json",
+  "entries": ["source-mcp", "packaged-mcp"],
+  "presets": ["2d", "3d", "mixed"],
+  "repetitions": [1, 2, 3],
+  "captureModes": ["sync", "final-only"],
+  "order": "Repetition/entry/preset; alternate capture order by (repetition+entryIndex+presetIndex)%2. Fresh observer and MCP process, project clone and compute directory for each of 36 cells; sequential execution.",
+  "categories": ["runtime.sdk.describe", "component.types", "replay.run"],
+  "warmCycles": 8,
+  "measuredCycles": 100,
+  "observerRequestTimeoutMs": 90000,
+  "observerWireBytesPerProcess": 67108864,
+  "requirements": [
+    "Both modes use the unchanged original measurement client, synchronous complete wire transcript and actual ordinary source/private packaged MCP. No deferred transcript transformation, product instrumentation or installation.",
+    "Load exact put(), groups() and flush() source slices from the original query/replay actor. Compile those unchanged slices against the same samples/session schema and three categories. Sync executes the original cumulative flush after every reply plus final cleanup; final-only executes it only once after cleanup. Record exact slice hashes and source bindings.",
+    "Keep original 325 sample fields, original group calculation and session insertion order. A separately stored observer trace records call start/return, flush start/end and prefix size; do not add instrumentation fields to the cumulative sample payload. Both modes retain all 325 replies and final sample files, 108 independent successful replays and all 2592 expected Tick hashes per cell.",
+    "One cold SDK call separately, then exactly 8 warm and 100 measured cycles, one SDK/component/replay per cycle. Verify selected descriptors, current partial/NOT_EVALUATED/NOT_BOUND SDK, original independent replay oracle, no full history, unique replay sessions and unchanged source bytes. No forced GC, adaptive warmup, replacement cells, discarded slow samples or pooled percentiles.",
+    "Compare original parse-completion request duration, outer call-return duration, original flush duration and call-through-flush duration per category and repetition. Per-group nearest-rank P50/P95/max, retain all raw timestamps and failures. These are descriptive contrasts, not causal disk-only costs or confidence intervals. Cold launch is separate.",
+    "Final-only is a bounded 325-sample/108-session test control, not proposed adoption: it changes crash-time evidence durability. Original sample persistence and all historical reports remain unchanged. No claim of RSS/GUI/build qualification; full R17 acceptance and R16 dependencies remain open."
+  ],
+  "dimensions": {
+    "functional": "Complete query descriptors and replay hashes/source preservation in both observer modes",
+    "workCapacity": "Fixed 325 sample/108 session observer control; original wire byte bound, no full project or process memory qualification",
+    "performance": "Descriptive observer disturbance for source/private packaged MCP query/replay only; not full round qualification",
+    "diagnostic": "Original flush code identity, timestamp boundaries, raw replies, reference machine and source/binary bindings"
+  },
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

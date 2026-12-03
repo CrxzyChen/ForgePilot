@@ -1,0 +1,26 @@
+{
+  "identity": "n08-present-tail-same-run/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\present-tail-diagnosis-9183r8vq\\baseline.json",
+  "scope": "Same-run ordinary-source isolated Player render, driver, GPU and dispatch attribution; 600 warmup + 3600 formal presentations. Fixed two baseline windows, preserve all failures and tails.",
+  "observations": [
+    "Shared monotonic clock for render/window admission/publication and CPU spans; per-presentation identity joins, previous-frame GPU and same-frame driver data.",
+    "EnableThreadProfiling DISPATCH on current measured threads, no hardware counters or system-wide configuration. ReadThreadProfilingData at span boundaries; retain every read because wait-reason bitmap resets at read. Nested parent spans aggregate intermediate reads.",
+    "Existing GPU main timestamps plus clear/mesh/overlay/resolve and an encoder-start timestamp for pre-main commands; excluded implicit uploads and separate compute remain explicit.",
+    "GetThreadTimes quantization and raw cycles are retained. Context-switch counts and reason bits do not measure exact ready/blocked durations; no inferred milliseconds from CPU cycles.",
+    "Read-only 500ms GPU clock telemetry is correlation only. Original 58.224ms tail cannot be retrospectively assigned from a different run."
+  ],
+  "invariants": [
+    "No present-mode, clock, power, priority, affinity, fences, validation, failure-retirement or window-thread waiting changes.",
+    "Original ordinary binary and local cargo registry remain unchanged. Isolated instrumented binary is not qualification evidence.",
+    "Freeze any correction separately after measurement; verify affected ordinary Player/Studio input, frame, lifecycle and window loop behavior."
+  ],
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-enablethreadprofiling",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-performance_data"
+  ],
+  "qualification": {
+    "stable60Hz": "NOT_QUALIFIED",
+    "physicalPhoton": "NOT_RUN"
+  }
+}

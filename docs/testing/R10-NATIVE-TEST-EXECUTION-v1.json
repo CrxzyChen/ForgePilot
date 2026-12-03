@@ -1,0 +1,20 @@
+{
+  "version": "r10-native-test-execution/1",
+  "acceptanceId": "P59-04",
+  "status": "FROZEN",
+  "command": "node scripts/check-r10-native-test-execution.mjs",
+  "expectations": [
+    "Human and real stdio MCP execute native-project-test/1 in independent native worlds and agree on revision and assertions",
+    "Semantic input before Tick 0 changes x from 0 to 3 and held input reaches 6 after two Ticks; resetting the numeric value to 0 before the second update leaves x at 3",
+    "Initial, final, compareTick, object existence and missing object assertions run at their specified boundaries",
+    "A mismatched assertion yields failed and a durable MCP report; no assertion-free or unsupported legacy definition can pass",
+    "Unknown fields, out-of-range assertions, over-budget ticks and malformed inputs are rejected",
+    "Concurrent runs in one registry are rejected; cancellation releases admission and allows a new test",
+    "The live preview retains its identity, Tick, component state and SDK work sample throughout all test operations",
+    "Frozen project/source inputs remain unchanged during verification",
+    "Default 2D/3D/mixed projects execute object existence tests; an actual native script exception fails with the unreachable assertion marked unavailable",
+    "Schema accepts the fixture; real MCP pages selected observations by Tick and object and preserves revision identity in summary"
+  ],
+  "scope": "Versioned single-world project-test executor, not installed engine acceptance recipes, UI geometry, scene/save journeys, performance or full P59-04 acceptance.",
+  "qualification": "NOT_RUN"
+}

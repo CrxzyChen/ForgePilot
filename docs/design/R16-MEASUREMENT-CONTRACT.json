@@ -1,0 +1,247 @@
+{
+  "identity": "r16-ui-audio-measurement/1",
+  "status": "FROZEN_TARGET_NOT_RUN",
+  "frozen": true,
+  "qualification": "NOT_RUN",
+  "parent": "docs/design/R16-GAME-UI-AUDIO-CONTRACT.json",
+  "reference": {
+    "id": "bfe49c926b66fc9441406ab53832193d6d964d4a12040cf79b18c4ccbf579508",
+    "receipt": "artifacts/engine-functional/r16-reference-preparation/run-rUc0Xm/result.json",
+    "cpu": "12th Gen Intel Core i7-12700H",
+    "memoryKiB": 33160836,
+    "osBuild": "26200",
+    "power": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "qualification": "Recorded identity only; actual adapter/device/driver/output format must additionally be recorded per run."
+  },
+  "fixture": {
+    "id": "neutral-ui-audio-v1",
+    "listItems": 200,
+    "visibleRows": 20,
+    "rowHeight": 24,
+    "audioVoices": 32,
+    "sharedClips": 4,
+    "clipFrames": 48000,
+    "clipSampleRate": 48000,
+    "clipChannels": 2,
+    "clipPcmBits": 16,
+    "frequenciesHz": [
+      440,
+      660,
+      880,
+      1100
+    ],
+    "sourcePeakPcm": [
+      16383,
+      8191
+    ],
+    "voiceVolume": 0.025,
+    "buses": [
+      "bus:master",
+      "bus:effects"
+    ],
+    "imageDimensions": [
+      16,
+      16
+    ],
+    "imagePixels": "Four opaque quadrants in source order red/green top, blue/white bottom.",
+    "cycles": 30,
+    "dpiScales": [
+      1,
+      1.5,
+      2
+    ],
+    "seed": 1601,
+    "logicalViewport": [
+      1280,
+      720
+    ],
+    "warmupTicks": 120,
+    "measuredTicks": 600,
+    "warmupFrames": 120,
+    "measuredFrames": 600,
+    "repetitions": 3,
+    "batches": [
+      1,
+      4,
+      8
+    ],
+    "tickRate": 60,
+    "steady": "All32 voices remain playing throughout the measured region; text row0 changes every60ticks. No list/voice count reduction.",
+    "journey": [
+      {
+        "tick": 0,
+        "action": "play32-looping"
+      },
+      {
+        "tick": 120,
+        "action": "effects-volume-0.5"
+      },
+      {
+        "tick": 180,
+        "action": "effects-muted"
+      },
+      {
+        "tick": 240,
+        "action": "effects-unmuted-volume1"
+      },
+      {
+        "tick": 300,
+        "action": "emitter-distance5.5-gain0.5"
+      },
+      {
+        "tick": 360,
+        "action": "emitter-distance10-gain0"
+      },
+      {
+        "tick": 420,
+        "action": "emitter-distance1-gain1"
+      },
+      {
+        "tick": 480,
+        "action": "pause32"
+      },
+      {
+        "tick": 510,
+        "action": "resume32"
+      },
+      {
+        "tick": 540,
+        "action": "seek32-frame12000"
+      },
+      {
+        "tick": 600,
+        "action": "master-volume0.5"
+      },
+      {
+        "tick": 660,
+        "action": "stop32"
+      }
+    ],
+    "resources": [
+      {
+        "id": "clip:tone-0",
+        "kind": "audio",
+        "projectPath": "assets/tone-0.wav",
+        "sourceHash": "a942b874aef062528b30955cf266c7ae6f1f0e281690bd17b1ba0236767c80f0",
+        "bytes": 192044
+      },
+      {
+        "id": "clip:tone-1",
+        "kind": "audio",
+        "projectPath": "assets/tone-1.wav",
+        "sourceHash": "edcd31e8ae14e7c2af26f0a1ec1e119246924cdb0cf448b9b08d87498f621efb",
+        "bytes": 192044
+      },
+      {
+        "id": "clip:tone-2",
+        "kind": "audio",
+        "projectPath": "assets/tone-2.wav",
+        "sourceHash": "573b98445a2708d1a44d3eee70d2e01e2a20439ff4a52192bf97f29fad3e41b3",
+        "bytes": 192044
+      },
+      {
+        "id": "clip:tone-3",
+        "kind": "audio",
+        "projectPath": "assets/tone-3.wav",
+        "sourceHash": "61b3890e8abf52a5f3bb351fdd615937097586ec608ac5d5fa6190c890512b9b",
+        "bytes": 192044
+      },
+      {
+        "id": "image:neutral",
+        "kind": "image",
+        "projectPath": "assets/neutral-ui.png",
+        "sourceHash": "7f24263fdefece8bc39eb63084bfb588767d00cb88b714ab83c04b24209b448e",
+        "bytes": 88
+      }
+    ],
+    "inputs": "artifacts/engine-functional/r16-contract-inputs/run-8zu9rq/result.json"
+  },
+  "budgets": {
+    "simulationP95Ms": 8,
+    "simulationP99Ms": 16.7,
+    "meanProcessCpuMsPerTick": 8,
+    "frameProcessingP95Ms": 16.7,
+    "gpuMainPassP95Ms": 8,
+    "inputToComposedPixelP95Ms": 100,
+    "coldReadyMaxMs": 5000,
+    "closeMaxMs": 2000,
+    "runtimePeakRssMiB": 512,
+    "playerPeakRssMiB": 1024,
+    "studioViewportPeakRssMiB": 1536,
+    "warmRssGrowthMiB": 16,
+    "postCycleRssGrowthMiB": 32,
+    "gpuPayloadMiB": 256,
+    "glyphEntries": 2048,
+    "glyphPayloadMiB": 32,
+    "imageDecodedMiB": 256,
+    "pcmDecodedMiB": 256,
+    "hostQueuedRequests": 16,
+    "hostAudioQueuedOperations": 4,
+    "decodeLanes": 1,
+    "decodeQueuedUniqueClips": 1024,
+    "deviceOperationTimeoutMs": 5000
+  },
+  "work": {
+    "hotFullWorldSnapshots": 0,
+    "hotModuleCompilations": 0,
+    "hotPcmDecodes": 0,
+    "hotImageDecodes": 0,
+    "hotUnchangedGlyphRasterizations": 0,
+    "hotStaticImageUploads": 0,
+    "hotFullUiTreeRebuilds": 0,
+    "textOnlyLayoutNodes": 1,
+    "listScrollVisitedNodesMax": 48,
+    "retainedRowsAligned": 20,
+    "retainedRowsFractionalMax": 21,
+    "maxFixtureRetainedNodes": 25,
+    "steadyActiveVoices": 32,
+    "sharedDecodedClips": 4,
+    "fixturePcmBytes": 1536000,
+    "liveSessionsAfterClose": 0,
+    "cursorsAfterClose": 0,
+    "loadsAfterClose": 0,
+    "queuedOperationsAfterClose": 0,
+    "retiredDeviceCallbacksPublishing": 0
+  },
+  "sampling": {
+    "identity": "Bind exact source, Cargo/npm locks, installed SDK, compiler/source closure, binary hashes, generated fixture and input trace hashes, OS/CPU/GPU/driver/power/device format, process PID+birth and lifecycle generation. No historical result silently relabelled current.",
+    "runtime": "Release game-runtime. For each batch1/4/8 and each3 repetitions, advance120warm+600measuredTicks. Store every raw receipt and timing. Repeat observed/off for exact authoritative checkpoints; observation is not a gameplay input. P95/P99 use nearest-rank sorted n values. Report process CPU independently of handler timing.",
+    "windows": "Ordinary Studio EngineViewport and ordinary Release Player, separate sequential runs. Logical1280x720 at actual devicePixelRatio1/1.5/2 (physical1280x720,1920x1080,2560x1440). Each scale and3 repetitions use120warm+600completedframes, preserving all32voices. Record actual presentation ticks and timings; frame CPU, GPU timestamp, composed capture and process CPU are distinct. Freeze source while sampling; no overlapping build/check jobs. The already-running progress panel stays open and must be idle.",
+    "uiTrace": "At each DPI verify menu/title/image,20 rows; wheel offset0,12,24,120,4320 and clamped extremes; click centers/half-open boundaries and clipped rows; Tab/ShiftTab/Enter/Space; hide/disable captured or focused row; blur, resize, source revision, close and reopen. All semantic events in order, one activation exactly, consumed events absent from gameplay. Record actual coordinates and host DPI conversion once.",
+    "text": "Actual bundled face bytes, Chinese raster output at all3DPI; unknown face permitted fallback/reject and missing U+10FFFF permitted replacement/reject. Compare both hosts against their explicit font metrics and manual screenshot inspection; text baseline/extent error <=1logicalpx, no clipped glyphs/overlap. Exact cross-engine antialias pixels are not required.",
+    "image": "Verify four quadrant center RGB channels within2/255 and opaque alpha; contain/stretch geometry within1physicalpx, clipping and resource hash identity. Different-source replacement and device recreation must invalidate image residency.",
+    "input": "At least20 accepted pointer/key actions per host/scale/repetition. Start at normal semantic host input dispatch; end at verified changed composed screenshot. Report P95<=100ms, rawtimestamps and event IDs. This does not claim physical keyboard-to-photon latency.",
+    "cycles": "Each host:3 repetitions of30 close/reopen cycles within same parent process PID+birth,120committedTicks and120completedframes each cycle. Rotate DPI1/1.5/2, alter a text field, include scene exit and source re-open, collect per-cycle close/liveness/work/RSS. Compare post-close RSS against warm first-cycle post-close; <=32MiB for every subsequent cycle, no cherry-picked final value.",
+    "glyphPressure": "3072 successive supported bundled CJK scalars U+4E00..U+59FF across ordinary bound text updates; at most2048 cached glyph entries and32MiB. Preserve current leased glyphs, evict incremental unleased entries. Unchanged repeated text after warmup adds0 rasterizations; changing one node does not clear all cached glyphs. Capacity errors explicit when no legal eviction can satisfy active set.",
+    "lifecycle": "30 voice pause/resume/stop/restart cycles and source/scene cancellation, pending decode completion after close, unavailable/lost device and explicit recovery. Distinct endpointA->B->A separately required; default/communications aliases of one endpoint do not satisfy it. Same endpoint recreation proves recovery only.",
+    "failures": "Keep each failed run and raw samples. A missing endpoint/fixture/device timestamp is NOT_RUN, not PASS or exclusion. A valid failure baseline may record FAIL/NOT_IMPLEMENTED without satisfying future performance qualification."
+  },
+  "endpointCapture": {
+    "method": "Use installed CPAL0.16 WASAPI output Device as input stream for endpoint loopback; this library sets AUDCLNT_STREAMFLAGS_LOOPBACK. Capture separately for ordinary Studio and Player. No WebAudio graph/offline render/fake device as sole endpoint evidence. Identified human listening can prove audible scenario only; numerical internal reference checks remain separate.",
+    "sourceAudit": [
+      "<user-home>/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cpal-0.16.0/src/host/wasapi/mod.rs",
+      "<user-home>/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cpal-0.16.0/src/host/wasapi/device.rs"
+    ],
+    "scope": "Loopback proves OS endpoint signal, not acoustic sound pressure. Record concrete endpoint identity/generation, sample format/rate/channel count, sample and QPC/monotonic timestamps, framecounts, clipping/discontinuity/overrun flags, originalWAV hashes and rawcapture hash.",
+    "captureSecondsMax": 30,
+    "baselineSilentSeconds": 0.5,
+    "windowSeconds": 0.25,
+    "transitionGuardSeconds": 0.2,
+    "normalization": "Measure each frequency amplitude per channel using least-squares sin/cos at440/660/880/1100Hz; same stable quarter-second window and same endpoint gain. Use initial all32-playing amplitude as that endpoint's reference; record absolute RMS and reject silent/clipped baseline. Do not normalize each phase independently.",
+    "minimumReferenceToneAmplitude": 0.001,
+    "maximumClippedSampleFraction": 0,
+    "maximumSilentBaselineRms": 0.001,
+    "gainRatioAbsoluteTolerance": 0.05,
+    "mutedToneRelativeAmplitudeMax": 0.01,
+    "stereoRightLeftRatio": 0.49996948055911616,
+    "stereoRatioAbsoluteTolerance": 0.05,
+    "transitionDeadlineMs": 200,
+    "discontinuitiesAllowed": 0,
+    "dropoutsAllowed": 0,
+    "expectation": "Each tone has8 simultaneous voices. At fullgain each left amplitude before OS gain =8*0.025*16383/32768, right=8*0.025*8191/32768. Effects/spatial controls affect660/1100Hz only;440/880Hz remain reference. Master scales all once. Pause/stop mute all. Seek changes phase without duplicate voice gain. Start/recovery counts and commit clocks independently prove same-generation exactly-once.",
+    "foreignOutput": "If unrelated endpoint output contaminates capture, preserve rawrun as ENVIRONMENT_CONTAMINATION/NOT_RUN; do not silently filter, trim unfavorable intervals or stop other user apps.",
+    "unavailable": "A missing second physical endpoint remains NOT_RUN for actual switching. No virtual-device installation or OS output configuration changes are authorized by this contract."
+  },
+  "remainingDecisions": [],
+  "qualificationLimits": "Numeric targets apply only to the declared fixture/reference machine and distinct measurement layers. Source/contract/baseline acceptance is not functionality, devices, stable60FPS, physical input/photon or long-run qualification. Do not relax after failures."
+}

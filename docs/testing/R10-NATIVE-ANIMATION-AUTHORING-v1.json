@@ -1,0 +1,15 @@
+{
+  "acceptanceId": "P59-04",
+  "revision": "native-animation-authoring/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "Human and actual MCP component discovery expose the compiler-owned animation:clock fields",
+    "Human scene.component.add and approved MCP change.propose/apply create equivalent clock data, normalizing only generated component IDs",
+    "Formal source transactions rebind catalog and system permissions to the authored semantic ID",
+    "Three independent native processes execute and restore the authored fixture with identical complete checkpoints",
+    "Legacy is unsupported, unselected native is not-selected, valid animation selection is available, invalid selection remains invalid-configuration",
+    "Capture explicit input hashes before authoring and verify unchanged inputs before PASS"
+  ],
+  "command": "node scripts/check-r10-native-animation-authoring.ts",
+  "limitations": "Clock authoring and deterministic runtime only; no advanced animation, mesh pose, GPU, performance or installed-package qualification"
+}

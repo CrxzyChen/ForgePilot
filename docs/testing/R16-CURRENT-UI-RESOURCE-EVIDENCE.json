@@ -1,0 +1,30 @@
+{
+  "identity": "r16-current-ui-resource-evidence/1",
+  "scope": "P85-01-C2 supporting font/image admission and explicit resource-host negatives; not formal acceptance or ordinary window/DPI qualification",
+  "originalResources": "artifacts/engine-functional/R16/ui-resources-v2/run-eLnol6/result.json",
+  "originalHost": "artifacts/engine-functional/R16/ui-resource-host-v2/run-9UKoiQ/result.json",
+  "originalProbe": "artifacts/engine-functional/r16-font-coverage/run-3WrN8i/result.json",
+  "resourceCases": [
+    "pinned-font-full-unicode-native-parity-and-owned-coverage",
+    "supported-text-face-policy-and-explicit-frozen-replacement-conflict",
+    "actual-player-decoding-target-dimensions-and-exact-budget",
+    "semantic-image-closure-verifies-physical-aliases-and-source-changes",
+    "unique-image-aggregate-capacity-and-alias-reuse"
+  ],
+  "hostCases": [
+    "resource-preflight-and-single-source-fallback-diagnostic",
+    "font-policy-rejects-before-native-write-and-keeps-batch-atomic",
+    "resource-owner-replacement-validates-before-retiring-live-token"
+  ],
+  "preservedFailures": [
+    "artifacts/engine-functional/R16/ui-session-v2/run-G7AjS6/result.json",
+    "artifacts/engine-functional/R16/ui-v2-layout/run-On4wVS/result.json"
+  ],
+  "limits": [
+    "Pinned U+FFFD is absent. Passing explicit rejection does not resolve the frozen replacement-policy decision.",
+    "Original historical catalog/5-unavailable assertion remains unchanged. Current process preparation is separately named and never labels that historical suite PASS.",
+    "Historical original suite reports 1/4 and nested layout 2/3. Missing-process/kill EINVAL cascading failures remain preserved, not successful session evidence.",
+    "Resource-host tests use explicit internal ports. Receipt-era NOT_INSTALLED/NOT_REGISTERED detail strings describe the original test scope and do not override current ordinary delivery evidence.",
+    "No hardware DPI, audible output, RSS, GPU timing, or formal roadmap promotion. Rust ignored cases remain unaccepted."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "acceptanceId": "P59-04",
+  "version": "r10-write-parity-matrix/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "command": "node scripts/check-r10-write-parity-matrix.mjs",
+  "rows": [
+    {
+      "id": "core-authoring",
+      "capability": "core",
+      "script": "scripts/check-r10-native-write-parity.ts",
+      "args": [],
+      "scope": "Object/component source authoring and approval/retry/stale guards in the default 2D project; not all core SDK operations"
+    },
+    {
+      "id": "2d-hierarchy",
+      "capability": "2d",
+      "script": "scripts/check-r10-native-write-parity.ts",
+      "args": ["--hierarchy"],
+      "scope": "Hierarchy source transaction parity, transforms and cycle rejection; not all physics/spatial/render operations"
+    },
+    {
+      "id": "3d-authoring",
+      "capability": "3d",
+      "script": "scripts/check-r10-native-write-parity.ts",
+      "args": ["--3d"],
+      "scope": "Transform/material/camera authoring parity and native numeric consumption; not all 3D operations"
+    },
+    {
+      "id": "ui-authoring",
+      "capability": "ui",
+      "script": "scripts/check-r10-native-ui-write-parity.ts",
+      "args": [],
+      "scope": "UI component/source transaction parity and three-process replay; not UI layout/input/GPU qualification"
+    }
+  ],
+  "requirements": [
+    "Execute every selected producer freshly and sequentially; preserve logs, exit codes, raw report paths and hashes",
+    "Every passing row must have correctness=PASS, hashesVerified=true, and each listed source/binary hash matching current bytes both after execution and after the entire group",
+    "A passing selected slice never marks its capability or P59-04 complete; installation execution and untested operations remain explicit gaps",
+    "Do not install, package or mutate the user's active project; producers use isolated fixture projects"
+  ],
+  "qualification": "NOT_RUN"
+}

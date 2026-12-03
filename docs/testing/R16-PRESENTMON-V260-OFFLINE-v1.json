@@ -1,0 +1,69 @@
+{
+  "identity": "r16-presentmon-v260-offline/1",
+  "status": "FROZEN_BEFORE_OFFLINE_EXECUTION",
+  "prepared": {
+    "path": "artifacts/engine-functional/r16-presentmon-v260-offline/prepared-tqvnu78z/prepared.json",
+    "sha256": "93cfd5e4519d9c35de7d137d1d54af7b14f375c5712526501a40e8958a4db320"
+  },
+  "tool": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-presentmon-v260-offline\\prepared-tqvnu78z\\PresentMon-2.6.0-x64.exe",
+    "sha256": "b2a706bc6ad475749e3b7e3409263aa1e6906d45bdcf993f6dbc0f660188f1af"
+  },
+  "trace": {
+    "path": "artifacts/engine-functional/r16-studio-wpr-window/export-retry-r5oqehkr/wpr-control/studio.etl",
+    "sha256": "de149eac719db467f181b80bc649aa359eb933f930cca206b67d8593959d8e12"
+  },
+  "references": [
+    {
+      "path": "artifacts/engine-functional/r16-presentmon-offline/run-1x7ogtn5/result.json",
+      "sha256": "207c83ba2b41260397802881fbc2ec8bcad829840ade45460c9caceb631471c0"
+    },
+    {
+      "path": "artifacts/engine-functional/r16-presentmon-console-diagnostic/run-mw6ff6w6/result.json",
+      "sha256": "9f3269d2297766fa8472022b10360b3e01da322721a62dca9431305089164643"
+    },
+    {
+      "path": "artifacts/engine-functional/r16-fresh-etl/run-y0cyg1uh/result.json",
+      "sha256": "b63477414e29c2a91c7e643b9e67102f20c1bfdcdb33fa1b8eaffb08abcb1c3e"
+    },
+    {
+      "path": "artifacts/engine-functional/r16-studio-wpr-window/export-retry-r5oqehkr/result.json",
+      "sha256": "aeea13f4983eeb75b027be8376769fbc0dc6c5c655278a1c0d2aad16f620b208"
+    }
+  ],
+  "historicalGpuPid": 33048,
+  "deadlineSeconds": 120,
+  "arguments": [
+    "--etl_file",
+    "TRACE",
+    "--process_id",
+    "33048",
+    "--output_file",
+    "OUTPUT",
+    "--no_console_stats",
+    "--qpc_time",
+    "--write_display_metadata"
+  ],
+  "hypothesis": "Official2.6.0 standalone event consumer may decode the same saved trace where the old installed NVIDIA fork exited1 without output. Different decoder/version and documented flags; no unchanged capture rerun.",
+  "requiredColumns": [
+    "ProcessID",
+    "SwapChainAddress",
+    "CPUStartQPC",
+    "MsGPUBusy",
+    "PresentId",
+    "VidPnSourceId",
+    "LayerIndex"
+  ],
+  "constraints": [
+    "Only explicit offline ETL mode. No live session, service, installer, driver, elevation, system setting or active client change.",
+    "Retain every exported row, including dropped/unavailable metrics; no nearest-time or ordinal frame join.",
+    "Verify official executable digest, trace identity, normal exit, raw CSV schema and all stderr before attribution."
+  ],
+  "limits": [
+    "CSV availability alone does not prove accurate GPU attribution or complete trace.",
+    "GPU process work and display association are not isolated main-pass device timestamps.",
+    "Historical source/workload and597/600complete-frame failure remain unchanged; no current-source or full-round performance qualification."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

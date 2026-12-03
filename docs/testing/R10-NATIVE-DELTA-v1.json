@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": 1,
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Explicit initial object membership and complete native Tick receipts",
+  "command": "cargo test --offline -p ai-game-script-host --lib",
+  "expectations": [
+    "Initial empty objects survive load; duplicate, invalid and missing parent IDs reject",
+    "Receipts contain ordered changed component values/deletions and object membership, including empty objects",
+    "Only touched records appear; no whole-world snapshot during commit",
+    "Receipt carries committed Tick, RNG, changed system state and next-Tick events",
+    "Applying successful receipts reconstructs component, membership and state snapshots; failed Ticks emit no receipt"
+  ],
+  "report": "artifacts/r10-native-delta-v1/result.json",
+  "qualification": "NOT_RUN"
+}

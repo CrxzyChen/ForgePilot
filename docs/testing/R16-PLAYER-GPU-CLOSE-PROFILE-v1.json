@@ -1,0 +1,29 @@
+{
+  "identity": "r16-player-gpu-close-profile/1",
+  "status": "FROZEN_BEFORE_CURRENT_BASELINE_AND_IMPLEMENTATION",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "parentContract": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+  "originalCases": ["P86-01-C4", "P86-02-C2", "P86-02-C3"],
+  "entry": "Ordinary native Player window with native-window-input-trace and optional existing --profile-frames3600; close through the original user window-close path after the fixed input journey. No smoke injection, synthetic surface or new public rendering handles.",
+  "historicalEvidence": "artifacts/engine-functional/r16-player-frame-observation-window/run-093w1u9z/result.json",
+  "historicalScope": "The original12 default/on parents preserve UI/input/pixel/audio/CPU-profile assertions. For example dpi1/repetition0/profile-on has303 CPU presentations and no terminal GPU report. Current window_gpu_profile.rs and complete_frame_profile.rs still match that receipt, but main.rs has changed. This is historical evidence, not a current whole-source qualification or current failure baseline.",
+  "currentBaselineRequired": "After the fixed R17 matrix and native-launcher baseline finish, verify a current Player build and rerun the smallest original profile-on explicit-close journey before editing product sources. Bind the current source closure, compiler/build mode, executable, fixture, display/DPI and observer. Preserve missing GPU export and any unrelated failure separately. Do not rebuild or mutate inputs while R17 measurement is active.",
+  "implementation": [
+    "Export opt-in GPU main-pass timestamp results on ordinary explicit close before dropping the renderer. Default profiling-off remains absent and allocates no query sets.",
+    "Associate each measured GPU query pair with an explicit private observation identity shared by its corresponding CPU/present-submitted record, including device generation and source scope. Do not join by array ordinal, nearest time or matching counts alone.",
+    "Preserve raw device timestamps, timestamp period, query coverage and phase. A submission that fails before presentation remains explicitly unpresented; a new device generation cannot reuse an old identity or hide a lost segment.",
+    "Read back only after the window loop, with a finite observation deadline and cleanup on every path. Do not add blocking GPU waits to input dispatch. Preserve original2s close/cancel requirements and report observer time separately without subtracting it from end-to-end close.",
+    "Unsupported timestamps, zero samples, map/device failures, incomplete segments or capacity exhaustion remain NOT_AVAILABLE/INCOMPLETE/FAIL with reasons. Never return fabricated zeros or MEASURED for an incomplete selection. Audio, UI, worker and renderer retirement must still complete on observation failure."
+  ],
+  "coverage": [
+    "Original fixed explicit-close input/pixel/audio/CPU ledger assertions remain intact.",
+    "Same-DPI profiling-off/on pairs compare the existing semantic and pixel projections; record actual100/200DPI separately and retain150DPI as unmeasured until actually available.",
+    "Actual profile-on close exports nonempty raw timestamps with finite positive period and ordered device timestamps, unique observation identities and exact associated CPU/presentation records.",
+    "Query capacity remains1..3600; test query-set boundary2048 and capacity3600, truncation, empty input and device-generation reuse without changing original tests.",
+    "Missing/duplicate/wrong-generation identities, unmatched queries, unpresented submissions, invalid timestamp period/order and incomplete readback must be rejected by the independent evidence audit.",
+    "Readback failure cannot skip resource retirement; exercise a targeted owned failure path and preserve the original close/cancel budgets."
+  ],
+  "limits": "This work covers the native Player's GPU main render pass and application present-submitted association only. It does not measure scanout/visible response, compositor GPU work, Studio Chromium GPU association, uploads/compute/queue wait outside the pass, full memory retention or full performance qualification. Existing1320-frame/720-compositor-capture evidence and all historical failures remain unchanged.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

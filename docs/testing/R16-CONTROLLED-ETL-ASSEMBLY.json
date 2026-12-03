@@ -1,0 +1,8 @@
+{
+  "identity": "r16-controlled-etl-assembly/1",
+  "decoder": "artifacts/engine-functional/r16-controlled-etl-integrity/run-6k6xu7cz/result.json",
+  "headerContract": "docs/testing/R16-ETL-HEADER-LOSS.json",
+  "requirements": "Verify all unchanged transitive input/artifact bindings of actual complete tracerpt conversion and actual header tests. Preserve the decoder audit's2PASS/1FAIL/BUFFER_LOSS:UNAVAILABLE result. Require its command exit0,no timeout/interruption,full summary/report and13755403actual events. Require separate native header losses0,861buffers matching complete summary,finalized timestamps and exact same ETL hash. Only assembled readability/reported-loss integrity may pass;never overwrite the original host/decoder failures.",
+  "cases": ["unchanged-complete-decoder-and-preserved-failures", "same-trace-native-loss-header-and-counts", "scope-separation-and-no-formal-promotion"],
+  "limits": "Read-only assembly,zero recorder/decoder replay. Reported merged-file/header loss counters do not establish every underlying provider/session's absence of dropped data,exact owned GPU/frame attribution,600completedframes or budget compliance. Native recorder success and hostFAIL remain distinct. Formal32/48,R16two ofsix unchanged."
+}

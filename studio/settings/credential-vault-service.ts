@@ -8,7 +8,7 @@ import {
 import { dirname } from 'node:path';
 import { randomUUID } from 'node:crypto';
 
-import { ProjectError } from '../project/project-types.ts';
+import { ProjectError } from '../contracts/project.ts';
 
 export type CredentialSummary = {
   id: string;

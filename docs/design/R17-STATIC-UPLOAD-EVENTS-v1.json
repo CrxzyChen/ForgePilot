@@ -1,0 +1,60 @@
+{
+  "identity": "r17-static-upload-events/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "scope": "Actual static resource CPU upload call attribution in ordinary Player. This extends remaining R17 resource categories, not full original-case acceptance.",
+  "selection": "Explicit native-player-control/9 inherits control8 operations unchanged and adds read-static-uploads -> STATIC_UPLOADS_OBSERVED/native-player-static-upload-events/1. Versions1..8 reject the new operation. Capture only next renderer preparation attempt upon explicit request. One pending request, existing2s deadline; no history or unconsumed serialization. Independent of sprite read; default rendering unchanged.",
+  "categories": [
+    "static-texture (ordinary standalone sRGB or linear material image, each actual write_texture)",
+    "static-mesh-texture (each actual imported texture mip write_texture, including sharing across imported material roles)",
+    "static-mesh-vertices (each actual create_buffer_init; no event for borrowed controller geometry)",
+    "static-mesh-material-settings (each actual16-byte imported material uniform create_buffer_init in static mesh load)"
+  ],
+  "attribution": "Each event carries admitted canonical project resource path and expected content SHA256 when available, not cache keys/slots/GPU handles. No resource hash is invented for unversioned inputs. The loader verifies expected content before upload. Shared resources are recorded once per actual call, not duplicated per referencing object. Scene source/Tick/session/generation describes committed presentation of the observed attempt, not original resource import time, an exact referring object/component, or proof of authored causality. Embedded part/image ordinal is not a semantic ID and is not exposed. Exact component/referrer attribution and source navigation remain pending.",
+  "eventFields": {
+    "operation": "texture-write or buffer-initialize (CPU API calls, not GPU completion)",
+    "category": "one of four scoped categories",
+    "resource": "path and contentSha256 nullable; unavailable reason for invalid/unversioned identity",
+    "payloadBytes": "actual slice length passed to call; texture includes each mip independently, no cumulative counter subtraction",
+    "texture": "width/height/mipLevel/colorSpace for texture writes; null for buffers. mipLevel is semantic texture coordinate, not internal resource index",
+    "context": "single detached source address, sourceTick, sourceSession, sourceGeneration, deviceGeneration, renderAttempt; same context applies to all events",
+    "outcome": "PRESENTED_OR_OFFSCREEN_RENDERED/DEFERRED/FAILED; retain calls before later error"
+  },
+  "bounds": {
+    "maxEvents": 256,
+    "maxReturnedBytes": 524288,
+    "maxReplyBytes": 540672,
+    "maxPendingRequests": 1,
+    "deadlineMs": 2000,
+    "maxResourcePathBytes": 4096,
+    "policy": "Precharge worst-case JSON escaping before copying identity/event. Overflow never changes rendering; complete=false and dropped count. Cancellation stops retention and expired request returns error. Source/error strings bounded before clone. No source reread or resource hashing purely for observation."
+  },
+  "acceptance": [
+    {
+      "id": "selection-baseline-and-live",
+      "requirement": "Before implementation actual binary control9 rejection and control8 regression. After normal build actual ordinary Player window control9 attach/read/close plus control8 unchanged; explicit old-version new-op rejection and owner/request/lifecycle controls."
+    },
+    {
+      "id": "actual-static-calls",
+      "requirement": "Actual GPU standalone texture and OBJ/GLB vertices/imported mip images/material settings. Exact byte/call expectations, warm zero, shared load zero, content revision reload, release/reload, recreated device fresh events, unversioned identity explicit; observer-on/off pixels and work equal. Imported texture sharing and borrowed geometry do not fabricate calls."
+    },
+    {
+      "id": "bounds-failure-lifecycle",
+      "requirement": "Escaped byte and event cap, oversized/malformed identity, unavailable source, cancelled/expired request; actual error after writes preserves calls, and errors before writes produce no fabricated event. Retain original test identities/assertions."
+    },
+    {
+      "id": "ordinary-source-context",
+      "requirement": "Compiler-indexed ordinary project using static resource assets, actual window sample and normal teardown; source context follows committed scene/session/Tick. Async loading may yield complete zero until actual upload; do not force uploads or call warm counters events."
+    }
+  ],
+  "notCovered": [
+    "mesh instance/dynamic material output events",
+    "controller palettes/dynamic geometry",
+    "internal default buffers/textures, UI raster and other uploads",
+    "exact static-resource referring component/field navigation",
+    "host/MCP/GUI delivery of new static interface",
+    "numeric observer overhead and R16/R18/full R17 qualification"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

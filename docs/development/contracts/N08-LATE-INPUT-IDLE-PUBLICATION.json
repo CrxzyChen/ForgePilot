@@ -1,0 +1,28 @@
+{
+  "identity": "n08-late-input-idle-publication/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-session-schedule.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-idle-before-4tjijwn2\\studio\\runtime-host\\native-session-schedule.ts",
+      "sha256": "fa47710712217c13045719ff4810bdaac70e914c723e191e925a5b65a04e2c21"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-idle-before-4tjijwn2\\studio\\workspace\\runtime-control-service.ts",
+      "sha256": "0f4ab7041be833c9d6db3d6a3c9168d1427f97c2ddd313dda058883d3546f899"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\committed-publication-owner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-idle-before-4tjijwn2\\studio\\workspace\\committed-publication-owner.ts",
+      "sha256": "25ae0014104d2cf17a7a157e735e3d9ce044dbc059b073b0fcfb2ffd39612f3d"
+    }
+  ],
+  "reason": "Existing input-free publication waits for next dispatch or16ms fallback. Delaying next dispatch would unnecessarily hold an already committed frame. Flush pending committed publication while waiting to sample next Tick, after arming its cancellable timer.",
+  "invariants": [
+    "Flush only when a future local sampling deadline provides idle time; if already due, keep original dispatch-before-publication overlap.",
+    "Use existing one-slot owner, immutable render cut and failure propagation; never coalesce or retry reliable data.",
+    "Cancel wake if idle publication throws; no orphan timer or extra native Tick.",
+    "Keep renderer preserveDrawingBuffer/desynchronized and RAF settings unchanged."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "identity": "r16-p85-audio-scheduled-implementation-admission/1",
+  "status": "IMPLEMENTATION_AUTHORIZED_BY_EXISTING_GOAL",
+  "additionalOwnerApprovalRequiredForImplementation": false,
+  "authority": [
+    {"path": "AGENTS.md", "instruction": "The owner has authorized a new Goal to complete R11–R18 ... Functional implementation is authorized within these new rounds."},
+    {"path": "docs/testing/ENGINE-FUNCTIONAL-ACCEPTANCE.md", "instruction": "原始断言/身份及既有F03/忽略必须保留或以有原因、有映射的新合同显式版本化"}
+  ],
+  "correction": "The previous assistant inferred an additional owner gate from Keep original test identities and assertions. Preserving the original gate and failures, and explicitly adding a mapped scheduled-source method, satisfies that requirement. No owner rejection or instruction to defer implementation exists. Withdraw this inferred implementation wait; do not fabricate a new human approval.",
+  "historicalProposal": "docs/testing/R16-P85-AUDIO-SCHEDULED-CLOCK-ADMISSION-PROPOSAL.json",
+  "historicalProposalSha256": "35d9b50f02b21f041c8cc42f57e24af77a339d6a4ccd3acb01392ba2358bb40d",
+  "historicalProposalDisposition": "Immutable preparation record remains OWNER_DECISION_PENDING. This authority correction supersedes its inferred additional implementation gate only. It is not OWNER_APPROVED and does not approve whole-case acceptance or a historical-cause waiver.",
+  "implementation": {
+    "candidateMethod": "artifacts/engine-functional/r16-scheduled-audio-cohort/candidate-qkczvdli/candidate-method.json",
+    "sources": {
+      "studio/electron/renderer/native-audio-output-v2.ts": "738b8f0602a0c354e8a572ab854f10c422a499549a864edde406bd61c6d5243e",
+      "studio/electron/renderer/native-audio-web-device-v2.ts": "c088fb5ae955b1b4cd89132a5d33085ec46b1353e23130acc7ec84872ad1b371"
+    },
+    "behavior": "One private cohort marker per reconcile, one common20ms future AudioContext deadline per cohort. Original manual five-argument calls stay immediate. Late scheduling fails through the existing output failure/retirement path; no partial success or implicit resume.",
+    "publicSdkOrGameIrChanged": false,
+    "originalCriteriaBudgetsWorkloadsOrDependenciesChanged": false
+  },
+  "measurementVersionMapping": {
+    "original": "r16-studio-audio-control-clocks/1; scripts/engine/studio_audio_control_clocks.py unchanged, including args[0]==0 and original failures.",
+    "scheduled": "Explicit scheduled-source inspection uses actual finite future when, commonwhen per actual cohort,first-source lead20ms,and192direct source associations. Preserve original packet fields,semantic/session/generation/phase/order/retirement assertions and all six original corruption identities; add five scheduled corruptions. Never project real when to0.",
+    "reason": "Default endpoint scheduling is intentionally future-based. The old immediate-start measurement remains applicable to manual immediate calls and historical captures, not the newly declared default scheduling contract.",
+    "currentDiagnostic": "artifacts/engine-functional/r16-scheduled-audio-cohort/candidate-qkczvdli/audit-c8wrqw_9/result.json",
+    "retainedFailures": "Original immediate-clock two FAIL; on input single-await FAIL; baseline signal neutrality FAIL; exclusive historical cause not established. No failure removed or whole-case promotion."
+  },
+  "requiredCurrentValidation": [
+    "Exact candidate source equality and reverse patch mapping, current targeted TypeScript/lint and original output assertions.",
+    "Current real default scheduling path, device/partial-failure/close controls and current source/binary/tool binding.",
+    "Actual TS/Cargo dependency guard; source-currency refresh after product edits, with old passes scoped to their revisions."
+  ],
+  "formalAcceptance": "P85-02 stays ACTIVE and four plan cases NOT_RUN until all frozen functional cases pass. Second physical output, historical failures and P86 performance remain explicit; no full acceptance or R17 admission from this implementation.",
+  "installationPublicationOrActiveClientRestart": false
+}

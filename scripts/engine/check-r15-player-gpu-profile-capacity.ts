@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,mkdtempSync,writeFileSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {runEngineGate} from './evidence.ts';
+import {retainedRustAssertions} from './rust-preservation.ts';
+mkdirSync('artifacts/engine-functional/r15-gpu-profile-capacity',{recursive:true});
+const output=mkdtempSync(resolve('artifacts/engine-functional/r15-gpu-profile-capacity/run-')),files:string[]=[];
+function run(name:string,executable:string,args:string[]){const process=spawnSync(executable,args,{encoding:'utf8',windowsHide:true,timeout:180000,maxBuffer:8*1024*1024}),path=join(output,name+'.process.json');writeFileSync(path,JSON.stringify({status:process.status,error:process.error?.message,stdout:process.stdout,stderr:process.stderr}));files.push(path);assert(!process.error,process.error?.message);assert.equal(process.status,0,process.stderr+process.stdout);return{path,process};}
+await runEngineGate('R15','r15-render-animation/1','player-gpu-profile-capacity','CONSTRUCTION',[
+ {id:'all-admitted-frame-slot-coverage-and-original-rust-source-assertions-preserved',run(){const {path,process}=run('boundary-unit','cargo',['test','--locked','-p','ai-game-player','--bin','ai-game-player','window_gpu_profile::tests::all_admitted_frame_pairs_fit_distinct_query_slots_and_aligned_contiguous_chunks','--','--exact','--nocapture']);assert(process.stdout.includes('running 1 test'));assert(process.stdout.includes('1 passed; 0 failed; 0 ignored'));return{path,actualUnitCases:1,admittedLimits:3600,preservedOriginalAssertions:retainedRustAssertions(),scope:'Unit mapping and source assertion preservation, not all Rust execution or window qualification.'};}},
+ {id:'real-device2048-boundary2400-original-failure3600-and-partial-last-chunk-complete-timestamps',run(){const {path,process}=run('real-device',resolve('target/debug/window-gpu-profile-probe.exe'),[]),receipt=JSON.parse(process.stdout.trim());assert.equal(receipt.status,'PASS');assert.equal(receipt.version,'r15-window-gpu-query-capacity/1');assert.deepEqual(receipt.invalidCapacitiesRejected,[0,3601]);assert.equal(receipt.emptyRejected,true);
+  assert.deepEqual(receipt.reports.map((r:any)=>[r.limit,r.submitted]),[[1,1],[2048,2048],[2049,2049],[2400,2400],[3600,3600],[3600,2049]]);
+  const reports=receipt.reports.map((r:any)=>{assert.equal(r.measured.status,'MEASURED');assert.equal(r.measured.readback,'AFTER_WINDOW_LOOP');assert.equal(r.measured.samples.length,r.submitted);assert.equal(r.writesBeforeExtra,r.submitted<r.limit);assert(r.measured.samples.every((s:any,i:number)=>s.frame===i+1&&Number.isFinite(s.renderPassMs)&&s.renderPassMs>=0));return{limit:r.limit,submitted:r.submitted,actualSamples:r.measured.samples.length,saturatedWritesNone:!r.writesBeforeExtra,firstFrame:r.measured.samples[0].frame,lastFrame:r.measured.samples.at(-1).frame};});
+  return{path,reports,adapter:receipt.adapter,scope:receipt.scope,original2400QueryLimitFailureFixedOnDevice:true,normalParentWindowRetest:'NOT_RUN',performanceQualification:'NOT_RUN'};
+ }}
+],['scripts/engine/check-r15-player-gpu-profile-capacity.ts','scripts/engine/rust-preservation.ts','crates/player/src/window_gpu_profile.rs','crates/player/src/bin/window-gpu-profile-probe.rs','crates/player/Cargo.toml','Cargo.lock','target/debug/window-gpu-profile-probe.exe','docs/design/R15-PLAYER-GPU-PROFILE-CAPACITY-CONTRACT.json','artifacts/engine-functional/R15/player-gpu-profile-capacity-before/run-aSSdYM/result.json'],()=>files);

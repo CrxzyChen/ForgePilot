@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-04",
+  "revision": "native-write-parity-input-identity/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Bind existing 2D, hierarchy and 3D write-parity runs to their implementation inputs before and after execution",
+  "expectations": [
+    "Record the explicit implementation, binary, fixture-contract and shared native input inventory before creating the test project",
+    "Missing initial inputs reject without executing authoring operations",
+    "Before emitting PASS, recalculate the same inventory and reject changed input bytes",
+    "Preserve original human/MCP, approval-byte, undo, retry, stale-source and runtime assertions",
+    "Keep per-run initial hashes and do not rewrite historical evidence"
+  ],
+  "commands": ["node scripts/check-r10-native-write-parity.ts", "node scripts/check-r10-native-write-parity.ts --hierarchy", "node scripts/check-r10-native-write-parity.ts --3d"],
+  "qualification": "NOT_RUN",
+  "limitations": "Explicit inventory only; not a complete transitive dependency proof, concurrent transient mutation detector, installed package identity or model-driven journey"
+}

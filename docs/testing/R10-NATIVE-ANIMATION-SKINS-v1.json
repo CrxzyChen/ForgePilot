@@ -1,0 +1,9 @@
+{
+  "version": "r10-native-animation-skins/1",
+  "sourceVersion": "native-animation-clocks/2",
+  "semantics": "Source-owned static render:animation definitions referencing protected clocks; source hash binds all definitions; open and restore validate exact definitions and complete binding sets",
+  "limits": {"bindings":4096},
+  "assertions": ["v1 source identity unchanged", "v2 binding keys and clock references validated", "generic writes to binding components denied", "forged binding values rejected before restore publication", "source definition edits invalidate save identity"],
+  "exclusions": ["ordinary compiler activation", "pose projection", "dynamic bindings", "P61-03 qualification"],
+  "qualification": "NOT_RUN"
+}

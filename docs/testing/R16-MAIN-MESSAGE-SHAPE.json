@@ -1,0 +1,14 @@
+{
+  "identity": "r16-main-message-shape/1",
+  "task": "P85-01-C4",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-wBBkEx/result.json",
+  "method": "Three original lifetimes/360distinctframes/96audio pairs/all3DPIstaticpixelpairs. Isolated probe wraps main Worker postMessage/incoming message emit, ipcMain.handle invoke/reply, WebContents.send, MessagePortMain postMessage and observer executeJavaScript/CDP request/reply. Preserve receivers, returned promises/values, transfer arguments and original callbacks. Collect only bounded per-label totals of calls, object/array/property counts, UTF16 units and binary view bytes; no raw payload retention. Original probe must reconstruct exactly by reversing recorded edits.",
+  "bounds": {
+    "labels": 256,
+    "depth": 64,
+    "nodesPerMessage": 100000,
+    "errors": 32
+  },
+  "limits": "Counts are structural units/call attempts, not actual wire bytes, allocation/retained bytes or RSS attribution. All traversal and additional promise observers add diagnostic overhead. Missing hooks/truncation/accessors/opaque values must be explicit; no extrapolation as actual V8 allocation bytes. No product change, GC, screenshot substitution or budget alteration. Original84.30859375MiBFAIL remains authoritative.",
+  "qualification": "NOT_RUN"
+}

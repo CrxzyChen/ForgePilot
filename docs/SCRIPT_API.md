@@ -1,168 +1,48 @@
-# AI Game Studio TypeScript API — 0.2.0 Alpha
+# Game SDK
 
-Project scripts are declared in `scripts/runtime.json` and import types and
-helpers from `@aigame/sdk`. The generated `scripts/game-sdk.d.ts` in every new
-project is the editor-readable API contract.
+Game SDK 是唯一正式玩法 SDK，契约 `game-sdk/2`。导入 `@aigame/sdk`，上下文为
+`GameContext`，执行后端为 `game-runtime`。旧 SDK、历史项目和自动兼容已移除。
+权责见 [ADR 0028](architecture/0028-single-game-sdk-and-engine-ownership.md)。
 
-For an older project, Engine MCP `script.api` returns the installed engine's
-canonical SDK, its hash, and `projectMatches`. Synchronize stale declarations
-with a reviewed ChangeSet rather than assuming an API is absent. See
-`docs/testing/P31-RUNTIME-ASSERTIONS.md` for executable test assertions;
-descriptive strings do not validate gameplay.
+安装声明：[game-sdk.d.ts](../sdk/game-sdk/game-sdk.d.ts)。项目副本为
+`scripts/game-sdk.d.ts`；`script.api` 读取安装版本，项目副本不能扩展引擎能力。
+用 `runtime.sdk.describe` 查询方法、成本、限制、能力选择和内容版本要求。
+发现不代表性能验收，保留 `NOT_EVALUATED` / `NOT_BOUND` 状态。
 
-## Behavior lifecycle
-
-Attach a behavior source to an object with the `core:script` Component. Its
-`data.path` must match a manifest module whose `kind` is `behavior`.
+`scripts/runtime.json` 的 `game-project/N` 清单声明模块、顺序系统、组件实例写权限、
+对象命名空间、输入类型、种子和可选资源/物理/导航/动画/音频/UI/保存能力。
+新项目默认 2D `/6`、3D `/7`、混合 `/8`。
 
 ```ts
-import { defineBehavior } from '@aigame/sdk';
+import { defineSystem } from '@aigame/sdk';
 
-export default defineBehavior({
-  onStart(context) {},
-  onEnable(context) {},
-  onFixedUpdate(context) {},
-  onFrame(context) {},
-  onInput(action, value, context) {},
-  onCommand(command, context) {},
-  onEvent(event, context) {},
-  onCollisionEnter(otherObject, context) {},
-  onCollisionExit(otherObject, context) {},
-  onDisable(context) {},
-  onDestroy(context) {},
-});
-```
-
-`onFixedUpdate` runs at `settings/project.json.tickRate` and may update
-registered Component data. `onFrame` is presentation-only and has no mutable
-API. Use fixed-Tick state for gameplay and frame interpolation only for visual
-presentation.
-
-## Context
-
-- `tick`, `deltaSeconds`, `objectId`: deterministic execution identity.
-- `get(component)` / `get(object, component)`: return a copied read-only value.
-- `set(component, value)` / `set(object, component, value)`: replace registered
-  Component data in authoritative callbacks.
-- `query(componentTypes)`: stable-ID-ordered enabled objects containing all
-  requested Components.
-- `emit(eventId, payload)`: enqueue an immutable declared Event.
-- `spawn(object)`: queue a complete, schema-valid object with an explicit stable
-  semantic ID. It becomes visible at `engine:post-update`.
-- `spawnPrefab(prefabPathOrId, options)`: materialize a packaged Prefab with an
-  explicit stable root ID, deterministic child/Component IDs, optional
-  Transform2D position, and typed Component overrides.
-  Each override shallow-merges fields into source data. Keep shared defaults in
-  the Prefab and pass only instance differences; nested values replace a whole
-  field, rather than deep-merging it.
-- `destroy(objectId)`: queue an object subtree for deterministic removal and run
-  `onDestroy` before removal.
-- `setEnabled(objectId, enabled)` / `setVisible(objectId, visible)`: queue
-  runtime lifecycle or presentation visibility changes. Enable transitions call
-  `onEnable`/`onDisable` as appropriate.
-- `loadScene(scenePathOrId, options?)`: switch at `engine:post-update` to another
-  packaged Scene. Optional `componentOverrides: [{ objectId, componentId, data }]`
-  addresses destination semantic IDs and shallow-merges selected data fields
-  before its `onStart` / `onEnable`. Unspecified destination fields and all IDs
-  remain unchanged. Nested values replace a whole field. Invalid shapes or
-  duplicate targets report `SCRIPT_SCENE_OVERRIDE_INVALID`; unavailable targets
-  report `SCRIPT_SCENE_OVERRIDE_TARGET_NOT_FOUND`. No partial destination switch
-  is committed on these errors. Calls without options retain authored defaults.
-  After destination validation, enabled Behavior components on all outgoing
-  objects (including disabled objects) receive `onDestroy` in stable ID order,
-  before destination `onStart`. Same-Scene restart follows this path too.
-  Release Behavior-owned looping audio with `stopAudio(instanceId, busId)` there.
-  `stopAudio`, `pauseAudio`, and `resumeAudio` accept an optional second Bus ID.
-  For custom buses, pass the same ID used by `playAudio`; omission preserves the
-  legacy `audio:bus/master` default. No hidden instance history or device timing
-  is inferred across script-host requests. Empty or non-string buses fail before
-  emitting an event. Use `script.api` to retrieve the installed SDK and migrate
-  project typings through a reviewed ChangeSet, not a direct file overwrite.
-  Continuous and one-Tick resumed execution preserve the same play/stop order.
-- `randomU32()`: deterministic seeded randomness. `Math.random()` is rejected.
-
-Lifecycle operations are ordered by their stable behavior/System execution and
-request sequence. Spawn never invents an ID, and a duplicate or unavailable ID
-is a structured runtime error. Snapshots and traces include the active Scene and
-queued/applied lifecycle records.
-
-Mutable module/global variables are not saved game state: the script host can
-recreate modules between requests. Store authoritative values in Components.
-To preserve session preferences across menu/play/restart, pass only those fields
-to the destination via `loadScene`; the transferred values then enter Scene
-snapshots and hashes. This does not write project files, save to disk, or retain
-state after a new runtime session. Validate both continuous replay and resumed
-single-Tick execution (`check:p21:tank-enablers` includes that regression).
-
-## Text and UI
-
-`render:text2d` provides dependency-free world-space text with `text`,
-world-unit `fontSize`, `color`, and `align`. `ui:text` uses the same fields with
-`core:ui-transform`; its font size is pixel-oriented and its anchor maps to the
-viewport. The Alpha player renders a deterministic built-in bitmap font for
-ASCII letters, digits, and basic punctuation, so scores, instructions, and game
-state remain available in independent Windows builds without a system font.
-The volume-control glyphs `%`, `[` and `]` are supported as well; unsupported
-characters still render the visible question-mark fallback.
-
-## Systems
-
-Systems are module exports registered in `scripts/runtime.json` with a phase,
-integer order, and Component query. `context.objects` is the stable ordered
-query result. Equal phase/order values are resolved by System ID.
-
-```ts
-export const movement = defineSystem({
-  onFixedUpdate(context) {
-    for (const object of context.objects) {
-      const transform = context.get(object, 'core:transform2d');
-      // Replace the complete schema-valid value with context.set(...).
-    }
+export const progress = defineSystem({
+  onFixedUpdate(ctx) {
+    const previous = ctx.getState() as { updates?: number } | null;
+    ctx.setState({ updates: (Number(previous?.updates) || 0) + 1 });
   },
 });
 ```
 
-## Commands, Events, and replay
+`defineSystem` / `defineBehavior` 注册同步 `onFixedUpdate(context)` 或
+`onEvent(event, context)`。长期状态进入组件或系统状态，不能依赖模块局部变量跨 Tick
+保留。环境是受控 QuickJS，没有 Node、直接文件/网络I/O、墙钟和线程。显式选择的`ctx.network`是Runtime管理的有界复制命名空间，不提供socket或任意RPC。
 
-Each Command/Event declaration names a project JSON payload Schema. Commands
-enter at `engine:input`; Events are delivered at
-`engine:gameplay-events`. Event delivery is non-reentrant: new Events emitted
-by a consumer are delivered on the next Tick.
+| 能力面 | 使用与边界 |
+| --- | --- |
+| 组件 | 语义对象/组件实例 ID；字段读写、批量访问、作用域视图、启用状态和按类型分页查询。写后视图失效，回调后句柄失效 |
+| 生命周期 | 受权实例化、结构变更、销毁，在回调安全点提交；Prefab、层级和能力选择以清单为准 |
+| 状态/事件/输入 | 系统状态、设种随机数、固定 Tick、语义动作、下一 Tick 有序事件；空输入不自动释放动作 |
+| 空间/物理/导航 | 引擎提供查询与运动请求；脚本选择游戏目标。混合空间查询必须指定维度 |
+| 动画/音频/UI | 参数、时钟、声音状态、UI 状态及表现请求；检查能力选择和 Studio/Player 交付范围 |
+| 保存/场景 | mailbox 请求、保存结果与场景请求；组件状态不是磁盘存档，宿主支持单独证明；联网会话显式拒绝在线保存、加载和场景替换 |
+| 联网复制 | `game-project/10`显式选择`network-session/1`并要求`server:network-session`合同1；Host绑定后才提供`ctx.network`的status/read/publish/send/messages。固定一权威端/一客户端、最多16个字段/意图；只有预声明系统可写，成功Tick提交后发送，回调外失效；普通Player/Studio支持，无头联网未提供 |
 
-A replay JSON may contain `ticks`, `seed`, `commands`, `inputs`, `collisions`,
-`controls`, and `expectedHashes`. Expected hashes address `{ tick,
-stateHash }`. Use the same file from Studio, Engine MCP, tests, and CI.
+详细签名、参数上限、可见性和成本以安装声明及发现接口为准，不维护第二套声明。
+组件回滚不证明求解器或保存 I/O 回滚，失败会话不能冒充可继续状态。
 
-## Debugging
+AI 与人工使用同一语义创作工具：提案、预览、校验、有效授权、应用、审计和精确创作
+撤销。性能由 [ADR 0027](architecture/0027-framework-owned-runtime-performance.md)
+约束，游戏无需自行补做引擎的普通高频计算。
 
-Use Studio's Game Runtime document, Problems, Profiler, and Event Timeline. The
-same information is exposed to Codex through `runtime.read_trace`.
-`debug.breakpoint.set` addresses stable module/System/object IDs and a hook;
-`debug.watch.set` records a Scene state path on each snapshot. Runtime failures
-include Tick, phase, System, object, module, project file, line, stack, and
-relevant Scene state.
-
-Hot reload uses `restart-authoritative` by default: source is recompiled and the
-Scene reruns from Tick 0. This prevents an unversioned VM heap from becoming
-game state.
-
-## Runtime resource budgets
-
-`scripts/runtime.json` keeps explicit memory, stack, instruction-per-Tick, and
-Event-per-Tick limits. New projects reserve 64 MiB of QuickJS memory so a
-medium Scene can retain deterministic per-Tick snapshots and Timeline evidence
-for normal headless replays. Projects may lower or raise that value through a
-reviewed ChangeSet; the runtime always enforces the project-declared limit.
-
-## Transform2D angle contract
-
-`core:transform2d.rotation` is in **degrees**, counter-clockwise in the Y-up
-world. `0` preserves the source image orientation. For art pointing upward,
-use `(Math.atan2(direction.y, direction.x) - Math.PI / 2) * 180 / Math.PI`.
-Up/down/left/right therefore use `0 / -180 / 90 / -90` degrees. Copy the
-angle at projectile spawn; subsequent tank turns must not change that projectile.
-`component.types` exposes `unit: "degrees"` on the rotation field. Never infer
-radians from a small numeric value: 1.57 is a legitimate angle in degrees.
-Sprite vertices rotate around their pivot; GPU shaders consume radians only
-after the renderer converts the public degree value. Snapshot equality alone
-does not establish visual correctness: verify asymmetric sprites in GPU frames.
+联网的传输、会话、Runtime权限、Host配置、发现状态及实际三平台验收范围见[N13-01合同](development/contracts/N13-01-NETWORKING.md)。`runtime.sdk.describe`列出可选`ctx.network`命名空间的版本、能力要求、成本和可见性；选择可用不代表Host已绑定或设备/性能资格。

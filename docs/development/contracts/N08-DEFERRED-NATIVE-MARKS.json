@@ -1,0 +1,10 @@
+{
+  "identity": "n08-deferred-native-marks/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "basis": "artifacts/engine-product/N08/input-capture-page-prepared-lZs7P3/capture-afAwae/cache-steady-native-analysis.json",
+  "finding": "Current CPU profiler estimates59.129ms performance.mark self weight during480.805ms steady cache-wait samples. This is diagnostic overhead, not application work.",
+  "change": "Diagnostic helper only. Queue the same mark name, explicit original startTime and scalar detail in the existing4096mark limit. At end record the original end timestamp, then flush all marks through the same Performance API before returning. Keep full scalar fence rows, getter intervals, identity, capacity, native trace,120input and process cleanup checks. No CPU profiler in this confirmation.",
+  "validation": "Run the unchanged native-cache analyzer and all9negative controls, requiring every fence row and input mark, exact details, rendererPID/TID and clock spread<=2us. Run unchanged message-data/GC analyzer and5negative controls. Reject timestamp drift or missing marks. Account for the flush callback as a boundary span; backdated user marks do not establish native emission time. Retain old captures.",
+  "limitations": "This reduces observer interference only; queue allocation and trace/getter overhead remain. Do not claim production performance improvement, ordinary input qualification or total elimination of measurement bias. No production/no-flicker source change.",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,18 @@
+{
+  "identity": "r16-bounded-trend-admission/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "originalCases": ["P86-02-C2", "P90-02-C4", "P91-02-C3"],
+  "scope": "Executable comparison and provenance admission for an independently justified, frozen calibration and subsequent three-parent qualification matrix. This contract supplies no numerical tolerance and does not approve the current reference drift.",
+  "preserves": ["Original9warmup+30measured cycles,3repetitions,finalDPI1/1.5/2", "All original samples,process PID/birth cohorts and Theil-Sen/endpoint-median definitions", "Original peak/resource/close budgets and historical failures", "Finite100ms sampling is the existing method with stated omission risk, not a new continuous-peak blocker"],
+  "inputs": {
+    "context": "Seven SHA256-addressed evidence files: source,binary,hardware,runtime,fixture,observer,capacity. All reference and qualification run receipts bind the same canonical context digest.",
+    "calibration": "SHA256-addressed r16-trend-calibration/1 receipt with context,basis,frozenAtUnixNs,limits and six reference runs (threeactive/threecontrol). Basis is a separate memory-retention-engineering-basis/1 review with JUSTIFIED status,matching context,independent platform/owner-capacity rationale and numeric ceilings. Limits cannot exceed those ceilings. This checker verifies bindings and declared review conditions, not the scientific truth of a rationale string.",
+    "runs": "SHA256-addressed r16-trend-run/1 receipts with role,repetition,start/end timestamps,contextSha256 and raw cycles reference. Each raw cycles file retains original39rows and native coherent process counters. Reference runs finish before freeze; all qualification runs start after freeze. Nine distinct parent PID/birth identities required.",
+    "limits": "Exactly RSS/private-commit entries for all3DPIs,each with finite nonnegative slopeMiBPerReopen and medianGrowthMiB. Compare aggregate and every persistent per-process cohort independently. Incomplete cohorts reject comparison; never zero-fill,splice identities or cancel process growth against another process."
+  },
+  "verdicts": "MISSING_CALIBRATION/INVALID_INPUT or CALIBRATION_OUTSIDE_LIMITS cannot admit qualification. Subsequent samples within limits yield WITHIN_DECLARED_TREND_LIMITS only; excess yields TREND_LIMIT_EXCEEDED. All outputs retain qualification NOT_RUN and formalAdmission false because resource/peak/observer/wholecase admission is separate. An addressed engineering review is necessary but not automatically validated by parsing it.",
+  "integration": "Optional --memory-trend-manifest on the existing R16v2 adapter attaches an addressed trend subprofile without replacing original statuses,failures,skips or current memory numerics. Default behavior is unchanged.",
+  "validation": "Controlled fixtures exercise valid admission,chronology,source/hash drift,parent reuse,missing calibration/basis,negative/NaN limits,failed reference fit,qualification excess,missing/reordered samples,process cancellation and unchanged original adapter behavior. Existing real reference with null tolerance must remain unadmitted. No GUI or repeated duration capture is needed.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

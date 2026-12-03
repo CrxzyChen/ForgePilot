@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { generationToolAdapterReady } from '../studio/electron/renderer/generation-tool-readiness.ts';
+import { generationTools } from '../studio/electron/renderer/features/settings/index.ts';
 
 const repository = resolve(process.cwd());
 const read = (path: string) => readFileSync(resolve(repository, path), 'utf8');
@@ -37,11 +38,80 @@ const designSystem = read('docs/design/STUDIO-UI-SYSTEM.md');
 const skill = read('.agents/skills/maintain-studio-ui/SKILL.md');
 const qualityGate = read('studio/electron/main.ts');
 const workbench = read('studio/electron/renderer/Workbench.tsx');
+const settingsSession = read(
+  'studio/electron/renderer/features/settings/settings-session.ts',
+);
+assert(workbench.includes('useSettingsSession()'));
+const settingsPanel = read(
+  'studio/electron/renderer/features/settings/SettingsPanel.tsx',
+);
+const assetPanel = read(
+  'studio/electron/renderer/features/asset-jobs/AssetJobsPanel.tsx',
+);
+assert(workbench.includes('createSettingsToolPanels('));
+assert(
+  read(
+    'studio/electron/renderer/features/settings/settings-tool-panels.ts',
+  ).includes('createElement(SettingsPanel, props)'),
+);
+assert(workbench.includes('<AssetJobsPanel'));
+assert(settingsPanel.includes('generationTools.map('));
+const copilot = read(
+  'studio/electron/renderer/features/copilot/CopilotPanel.tsx',
+);
+assert(workbench.includes('<CopilotPanel'));
+assert(
+  /<DevelopmentPermissionControls\s+key=\{`composer:[^]*?variant="composer"/u.test(
+    read('studio/electron/renderer/CopilotComposerToolbar.tsx'),
+  ),
+  'The composer must expose the shared project permission selector without a Goal',
+);
+assert(copilot.includes('data-goal-authorization-status'));
+assert(copilot.includes('data-development-permission-details'));
+assert(!workbench.includes('引用当前文件'));
+assert(
+  copilot.indexOf('<CopilotComposerToolbar') >
+    copilot.indexOf('<CopilotAttachments'),
+);
+
+assert(!workbench.includes('authorizeGoalChanges('));
+assert(!workbench.includes("updateSetting('approvalPolicy'"));
+assert(
+  copilot.includes('data-copilot-connection-error'),
+  'Copilot connection failures must be visible next to the composer',
+);
+assert(
+  copilot.includes('activityText(codex.error)'),
+  'Connection diagnostics must use the bounded redacted projection',
+);
+const brandSvg = read('assets/brand/forgepilot-icon.svg');
+assert.equal(read('public/favicon.svg'), brandSvg);
+assert.equal(
+  read('studio/electron/renderer/public/brand/forgepilot-icon.svg'),
+  brandSvg,
+);
+assert(brandSvg.includes('#49cddd') && brandSvg.includes('#090b10'));
+for (const file of ['App.tsx', 'Workbench.tsx']) {
+  const component = read(`studio/electron/renderer/${file}`);
+  assert(component.includes('src="./brand/forgepilot-icon.svg"'));
+  assert(!component.includes('>AG</span>'));
+}
+assert(/brandIcon\.loaded\s*&&\s*brandIcon\.width === 22/u.test(qualityGate));
 const rendererHtml = read('studio/electron/renderer/index.html');
+if (rendererHtml.includes('name="studio-local-media-policy" content="2"')) {
+  const mediaPolicy = JSON.parse(read('docs/design/STUDIO-LOCAL-MEDIA-POLICY-v2.json')) as {identity:string;directives:Record<string,string[]>};
+  assert.equal(mediaPolicy.identity,'studio-local-media-policy/2');
+  const sourcePolicy=rendererHtml.match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/u)?.[1];
+  assert(sourcePolicy,'Renderer must declare its enforced CSP');
+  const actual=Object.fromEntries(sourcePolicy.split(';').map(item=>item.trim().split(/\s+/u)).filter(item=>item[0]).map(([key,...values])=>[key,values]));
+  for(const [directive,values] of Object.entries(mediaPolicy.directives))assert.deepEqual(actual[directive],values,directive);
+} else {
+// Preserve the original v1 assertion for renderers declaring that policy.
 assert(
   rendererHtml.includes("media-src 'self' data:;"),
   'Reviewed local audio previews must be playable',
 );
+}
 assert(
   rendererHtml.includes("connect-src 'none';"),
   'Preview playback must not enable renderer networking',
@@ -148,8 +218,8 @@ assert(
   'P15 must retain real-renderer style and geometry assertions',
 );
 assert(
-  workbench.includes('credential-provider-fields') &&
-    workbench.includes('generation-tool-row'),
+  settingsPanel.includes('credential-provider-fields') &&
+    settingsPanel.includes('generation-tool-row'),
   'AI Tools must expose provider-specific credential forms and generation routes',
 );
 for (const capability of [
@@ -160,44 +230,45 @@ for (const capability of [
   '语音生成',
 ]) {
   assert(
-    workbench.includes(capability),
+    generationTools.some((tool) => tool.label === capability),
     `AI Tools is missing the ${capability} capability row`,
   );
 }
 assert(
-  workbench.includes('generation-tool-provider') &&
-    workbench.includes('generation-tool-credential') &&
-    workbench.includes('generation-tool-model') &&
-    workbench.includes('刷新模型'),
+  settingsPanel.includes('generation-tool-provider') &&
+    settingsPanel.includes('generation-tool-credential') &&
+    settingsPanel.includes('generation-tool-model') &&
+    settingsPanel.includes('刷新模型'),
   'Generation tools must independently select provider, credential, and provider-discovered model',
 );
 assert(
-  workbench.includes('来源：供应商接口') &&
-    workbench.includes('手动模型 ID') &&
-    workbench.includes('data-model-source={modelSource}'),
+  settingsPanel.includes('来源：供应商接口') &&
+    settingsPanel.includes('手动模型 ID') &&
+    settingsPanel.includes('data-model-source={modelSource}'),
   'Remote model controls must expose whether the visible choice came from the provider API or manual input',
 );
 assert(
-  !workbench.includes('list={dataListId}') &&
-    !workbench.includes('id="asset-generation-models"'),
+  !settingsPanel.includes('list={dataListId}') &&
+    !settingsPanel.includes('id="asset-generation-models"'),
   'Provider API models must use an explicit select and must not be mixed with manual IDs through a datalist',
 );
 assert(
-  workbench.includes('credentials.discoverModels') &&
-    workbench.includes('credential.provider === providerId'),
+  settingsSession.includes('credentials.discoverModels') &&
+    workbench.includes('settingsSession.discoverModels') &&
+    settingsPanel.includes('credential.provider === providerId'),
   'Generation models must be discovered through a matching provider credential',
 );
 assert(
-  workbench.includes('job.progress.message') &&
-    workbench.includes('job.idempotencyKey') &&
-    workbench.includes('assetJobs.reconcile') &&
+  assetPanel.includes('job.progress.message') &&
+    assetPanel.includes('job.idempotencyKey') &&
+    assetPanel.includes('.reconcile(job.id,') &&
     css.includes('.asset-job-card progress'),
   'Media jobs must expose durable progress, idempotency, ambiguous-timeout reconciliation, and themed progress UI',
 );
 assert(
-  workbench.includes('copilot-completion-run') &&
-    workbench.includes('completionRun.budget.committed') &&
-    workbench.includes('completionRun.checkpoint.sequence') &&
+  copilot.includes('copilot-completion-run') &&
+    copilot.includes('completionRun.budget.committed') &&
+    copilot.includes('completionRun.checkpoint.sequence') &&
     css.includes('.copilot-completion-run'),
   'Copilot Goal cards must expose durable recovery status, budget, and checkpoint identity in the approved shell grammar',
 );
@@ -251,4 +322,14 @@ console.log(
     null,
     2,
   ),
+);
+
+assert(copilot.includes('CopilotApprovalQueue'));
+assert(!workbench.includes('交给 Copilot 应用'));
+assert(!workbench.includes('requestCopilotApply'));
+assert(!workbench.includes("runChangeSetAction(change, 'apply')"));
+assert(!workbench.includes('codex.pendingApprovals.map'));
+assert(
+  /\{approvalQueue\}\s*<div className="copilot-composer">/.test(copilot),
+  'Pending reviews stay immediately above the composer',
 );

@@ -1,0 +1,20 @@
+{
+  "identity": "r15-mixed-render-delivery/1",
+  "parent": "docs/design/R15-RENDER-ANIMATION-CONTRACT.json",
+  "frozen": true,
+  "remainingDecisions": [],
+  "selection": "Existing selected game-project/9/render1 mixed source; ordinary semantic SDK and detached2D/3D projection, no new public operation/DTO or renderer handles",
+  "ordering": "Opaque/mask3D uses its selected camera and depth. Visible2D sprites/shapes use their own selected camera and full affine transform, sorted(layer,semanticID), after all3D even with a negative2D layer. General3D translucency remains unavailable. Native UI composition is a separate later capability.",
+  "color": "One owned WebGL2 context and linear composition. SRGB color images decoded once, tint/alpha and source atlas/filter policy retained; ordinary selected3D then2D overlay blended in linear space and encoded once at presentation. Never paint a Canvas approximation over selected GPU sprites.",
+  "ownership": "Renderer3D owns shared linear frame and presentation; sprite renderer owns its shader/image/vertex resources, draws into the already bound private frame without clearing3D. No shared public GPU references. Static repeats zero new image/buffer uploads. Pure2D/3D entry behavior retained; switches, resize, hidden/failed frames and dispose release all owned generations.",
+  "admission": "Exactly one primary camera per space, strict selected sprites and textures, source hash/decode/atlas/budget validation on both hosts. Existing invalid mixed geometry, transforms, unsupported transparency and missing resources continue to reject. No historical SDK or manifest fallback.",
+  "baseline": "Fresh64-sprite source combined with fresh eight-object3D directional source; selected compiler/SDK/independent Player is admitted, actual ordinary EngineViewport explicitly fails NATIVE_SELECTED_MIXED_SPRITE_DELIVERY_UNAVAILABLE. Capture immutable source/binaries and real failure, not static source matching.",
+  "scenario": [
+    "Ordinary mixed SDK atlas/tint/filter/visibility and3D light/mesh writes; save/new-process and independent Player state",
+    "Two-host1280x720 actual mixed pixels at frozen RMSE8/difference32fraction0.02/IoU0.98, overlapping alpha and negative2D layer preserve3D background",
+    "Pure3D/mixed/pure2D/mixed switches and viewport resize, actual image ports, unchanged uploads and final owned handles0",
+    "Full512static32actors plus64companion and120warm600frames3run performance remains required"
+  ],
+  "qualification": "NOT_RUN",
+  "ownerAccepted": false
+}

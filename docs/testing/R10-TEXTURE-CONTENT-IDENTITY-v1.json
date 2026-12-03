@@ -1,0 +1,15 @@
+{
+  "acceptanceId":"P60-02",
+  "fixtureRevision":"texture-content-identity/1",
+  "status":"FROZEN_EXPECTATIONS",
+  "command":"cargo test -p ai-game-player --bin ai-game-player static_resource --offline -- --include-ignored --nocapture",
+  "expectations":[
+    "Sprite/UI/override references retain explicit validated content hashes; image cache identity includes format and filter",
+    "Texture bytes are root-confined and bounded, checked against the declared hash before decode and GPU publication",
+    "Resident immutable version is reused; a different sampler cannot bypass first-load hash validation",
+    "Conflicting hashes for one path are independently validated; malformed and mismatched hashes reject",
+    "Sampler allocations are counted separately and released to zero"
+  ],
+  "qualification":"NOT_RUN",
+  "limitations":"No-hash legacy references retain explicit compatibility behavior; native image SDK, asynchronous texture I/O and full lifecycle qualification remain pending."
+}

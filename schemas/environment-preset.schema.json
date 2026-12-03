@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forgepilot.dev/schemas/environment-preset.schema.json",
+  "title": "Reusable environment preset /1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "presetId",
+    "name",
+    "dayNight",
+    "weather",
+    "nightLight"
+  ],
+  "properties": {
+    "version": {
+      "const": "environment-preset/1"
+    },
+    "presetId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]{0,159}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "dayNight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "periodTicks",
+        "anchorTick",
+        "startHour",
+        "azimuthDegrees",
+        "maxElevationDegrees",
+        "sunIntensity",
+        "nightAmbient",
+        "environmentIntensity"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "enum": ["native-day-night/1"]
+        },
+        "periodTicks": {
+          "type": "integer",
+          "minimum": 3600,
+          "maximum": 5184000
+        },
+        "anchorTick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "startHour": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 24
+        },
+        "azimuthDegrees": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "maxElevationDegrees": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 85
+        },
+        "sunIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "nightAmbient": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "environmentIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 8
+        }
+      }
+    },
+    "weather": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "mode",
+            "periodTicks",
+            "anchorTick",
+            "startPhase",
+            "intensity",
+            "windX",
+            "windZ",
+            "seed",
+            "dropCount"
+          ],
+          "properties": {
+            "version": {
+              "type": "string",
+              "enum": ["native-weather/1"]
+            },
+            "mode": {
+              "type": "string",
+              "enum": ["clear", "overcast", "rain", "cycle"]
+            },
+            "periodTicks": {
+              "type": "integer",
+              "minimum": 3600,
+              "maximum": 5184000
+            },
+            "anchorTick": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "startPhase": {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "intensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "windX": {
+              "type": "number",
+              "minimum": -8,
+              "maximum": 8
+            },
+            "windZ": {
+              "type": "number",
+              "minimum": -8,
+              "maximum": 8
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "dropCount": {
+              "type": "integer",
+              "minimum": 128,
+              "maximum": 4096
+            }
+          }
+        }
+      ]
+    },
+    "nightLight": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["version", "dayFactor"],
+          "properties": {
+            "version": {
+              "type": "string",
+              "enum": ["native-night-light/1"]
+            },
+            "dayFactor": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}

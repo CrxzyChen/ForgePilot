@@ -1,0 +1,21 @@
+{
+  "version": "r10-physics-save-numeric/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "backend": "rapier/0.36.0",
+  "scope": "Pre-deserialization physical state and fixed solver policy checks; not complete cache graph admission or external restoration",
+  "policy": {
+    "integration": "Exactly the engine-selected dimensional default IntegrationParameters, including fixed 1/60 dt; saved data cannot choose iteration budgets",
+    "floats": "Backend floats must be finite and exactly representable as f32; reject finite f64 values that overflow or change on conversion",
+    "rotationSquaredNormTolerance": 0.0001,
+    "shapes": "Existing engine contract only: ball/box in 2D and 3D, vertical capsule in 3D; extent 0.001..1000",
+    "dynamicState": "Do not apply authoring position/velocity limits to evolved simulation state; check finite representation and valid rotations without clamping",
+    "unsupportedState": "No added per-body solver iterations, soft bodies, custom/compound shapes or shape topology deserialization"
+  },
+  "checks": [
+    "Engine-produced 2D/3D active-contact, rotating and configured-body checkpoints pass",
+    "Resealed dt/iteration/gravity/damping/material/shape and rotation corruption rejects before Rapier deserialization",
+    "Unsupported shapes and f64-to-f32 overflow or precision changes reject",
+    "Rejection does not mutate the original world; successful preflight does not create a trusted Checkpoint"
+  ],
+  "qualification": "NOT_RUN; full solver cache graphs, derived mass consistency, host identity/authority and independent-process restore remain required"
+}

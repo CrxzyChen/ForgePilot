@@ -1,0 +1,31 @@
+{
+  "identity": "n08-native-tick-phases-validation/1",
+  "createdAt": "2026-10-20T02:01:33.291321+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-native-tick-phases-parity.mjs",
+      "sha256": "b4c76d2ad0f3f62cb035d463f288306cb80d26f7a341a67bf0a022ce2b660464"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-native-tick-phases.mjs",
+      "sha256": "14d6c303190ae6799e430d2501521910690bdeab6324c20b57f03880dbcccfc6"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\analyze-native-tick-phases.py",
+      "sha256": "7d73678f5457fbf8c405ac92c03f292276286cff85e4b966c5239e7d80ebf817"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\resume-native-tick-phases-build.py",
+      "sha256": "93d31113905fa4328c9b05d4177ceee572aee0b07a9c00dbaf40f1da0794779c"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-native-compound-cost.mjs",
+      "sha256": "3eaef541fe9a3cbc46af91c02ed474a7efcd81ee98792a19a3f15ec3b208fc76"
+    }
+  ],
+  "oracle": "Original complete presentation/audio/UI/physics/save comparison, extended66\u2192666Ticks. Quiet ordinary baseline vs isolated observed runtime; preserve all numerical/signedzero comparisons and exact stdoutbytecount assertions. New phasecounts exactly32+32.",
+  "capture": "Original120 real input/PNG/lifecycle checks. Trace linecount192 replaces128 to account for32Tick+32controller rows;65536byte bound unchanged.",
+  "analysis": "Native detailed Tick range601..632, existing compound601..664, exact joined inputsubset explicit; finite ordered phase partitions and nested cost consistency. Five negative controls.",
+  "qualification": "NOT_RUN",
+  "productionChanged": false
+}

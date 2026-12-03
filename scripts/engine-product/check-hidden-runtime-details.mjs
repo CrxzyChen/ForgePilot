@@ -1,0 +1,36 @@
+/** Real extracted game branch: hidden/visible state and preserved panel lifetime. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,dirname,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/check-diagnostic-callback-stability.mjs');let code=readFileSync(source,'utf8');const edits=[];
+function replace(a,b){assert.equal(code.split(a).length,2,a);code=code.replace(a,b);edits.push({before:a,after:b});}
+replace('N08-DIAGNOSTIC-CALLBACK-STABILITY.json','N08-HIDDEN-RUNTIME-DETAILS.json');
+replace('import {WorkbenchRuntimeView}', 'import {WorkbenchRuntimeView,WorkbenchRuntimeDetailsView}');
+replace('const runtimePreviewExpanded=true,busy=false,','let runtimePreviewExpanded=true;const busy=false,');
+replace("check(document.querySelector('.runtime-summary-grid strong')?.textContent==='600','Tick did not advance');","check(document.querySelector('.runtime-summary-grid strong')?.textContent===('ARM'==='original'?'600':'0'),'Hidden Tick subscription');");
+const before=" let current=true;const isCurrent=()=>current,component=";
+const extra=String.raw` const mountedPanel=document.querySelector('.player-diagnostic-panel');
+ const requestBefore=requests.length;(document.querySelector('[data-action="status"]') as HTMLButtonElement).click();await settle();check(requests.length===requestBefore+1,'Hidden local panel refresh was blocked');
+ runtimePreviewExpanded=false;flushSync(()=>root.render(<Fixture workspace={workspace}/>));await settle();
+ check(document.querySelector('.runtime-summary-grid strong')?.textContent==='600','Reveal did not read latest Tick');
+ check(document.querySelector('.player-diagnostic-panel')===mountedPanel,'Reveal remounted panel');
+ const visibleBefore=(globalThis as any).__panelRenders;
+ for(let tick=601;tick<=1200;tick++)flushSync(()=>{runtimeStore.publish({...initial,sequence:tick,tick});const cb=pending;pending=undefined;cb?.();});
+ const visibleRenders=(globalThis as any).__panelRenders-visibleBefore;
+ check(visibleRenders===600&&document.querySelector('.runtime-summary-grid strong')?.textContent==='1200','Visible details stopped updating');
+ runtimePreviewExpanded=true;flushSync(()=>root.render(<Fixture workspace={workspace}/>));
+ for(let tick=1201;tick<=1210;tick++)flushSync(()=>{runtimeStore.publish({...initial,sequence:tick,tick});const cb=pending;pending=undefined;cb?.();});
+ runtimePreviewExpanded=false;flushSync(()=>root.render(<Fixture workspace={workspace}/>));
+ check(document.querySelector('.runtime-summary-grid strong')?.textContent==='1210'&&document.querySelector('.player-diagnostic-panel')===mountedPanel,'Second reveal freshness/lifetime');
+`;
+replace(before,extra+before);
+replace(" workspace={...workspace,files:[{path:'scene.json',revision:2}]};", " runtimePreviewExpanded=true;flushSync(()=>root.render(<Fixture workspace={workspace}/>));\n workspace={...workspace,files:[{path:'scene.json',revision:2}]};");
+replace("}}});`.replace('BRANCH',branch);","}}});`.replace('BRANCH',branch).replaceAll('ARM',arm);");
+replace('return{updates:600,renders,tick:600,','return{updates:600,renders,tick:600,visibleRenders,finalTick:1210,hiddenRefresh:true,panelRetained:true,');
+replace("'diagnostic-callback-stability','ACTUAL_GAME_BRANCH_REACT_PANEL_AND_SOURCE_CALLBACKS'","'hidden-runtime-details','ACTUAL_GAME_BRANCH_HIDDEN_VISIBLE_AND_LOCAL_PANEL_LIFECYCLE'");
+replace('assert.equal(r.updates,600);','assert.equal(r.visibleRenders,600);assert.equal(r.finalTick,1210);assert(r.hiddenRefresh&&r.panelRetained);assert.equal(r.updates,600);');
+replace("from '../engine/evidence.ts'",'from '+JSON.stringify(pathToFileURL(resolve(dirname(source),'../engine/evidence.ts')).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/hidden-details-check-adapter-')),generated=join(out,'check.mjs');writeFileSync(generated,code);
+writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),edits,generated,generatedSha256:hashFile(generated)},null,2));await import(pathToFileURL(generated).href);

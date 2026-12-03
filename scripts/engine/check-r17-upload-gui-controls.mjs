@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {mkdirSync,mkdtempSync,writeFileSync,readdirSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {build} from 'esbuild';
+import {readJson,runEngineGate} from './evidence.ts';
+import {walk} from '../r10/architecture-inventory.ts';
+const base=resolve('artifacts/engine-functional/r17-upload-source-navigation');mkdirSync(base,{recursive:true});const out=mkdtempSync(join(base,'gui-'));
+const sample='artifacts/engine-functional/r17-sprite-upload-events/lifecycle-fixture-VHJIlA/run-56292-1791879780847010900/result.json';
+const inputs=[process.argv[1],sample,'docs/design/R17-UPLOAD-SOURCE-NAVIGATION-v1.json','scripts/engine/r17-upload-gui-controls-main.mjs',...walk('studio').filter(p=>/\.(ts|tsx|css|json)$/u.test(p))];
+const electron=createRequire(import.meta.url)('electron');inputs.push(electron);const artifacts=[];
+await runEngineGate('R17','r17-studio-ai-delivery/1','upload-gui-controls','BASELINE',[{id:'controlled-manual-upload-and-source-navigation',async run(){
+ for(const[entry,file,platform,format]of [['studio/electron/preload.ts','preload.cjs','node','cjs'],['scripts/engine/r17-upload-gui-controls-main.mjs','main/main.mjs','node','esm']])await build({entryPoints:[entry],outfile:join(out,file),bundle:true,platform,format,packages:'external',logLevel:'silent'});
+ await build({stdin:{contents:`import React from 'react';import{createRoot}from'react-dom/client';import{PlayerDiagnosticPanel}from'./studio/electron/renderer/PlayerDiagnosticPanel.tsx';import'./studio/electron/renderer/styles.css';const root=createRoot(document.getElementById('root'));window.opened=[];window.mount=(projectRoot)=>root.render(<PlayerDiagnosticPanel projectRoot={projectRoot} onOpenResource={path=>window.opened.push(path)} onOpenUploadSource={async(target,isCurrent)=>{if(window.holdNavigation)await new Promise(r=>window.releaseNavigation=r);if(isCurrent())window.opened.push(target);}}/>);`,resolveDir:process.cwd(),loader:'tsx'},outfile:join(out,'panel.js'),bundle:true,platform:'browser',format:'esm',jsx:'automatic',logLevel:'silent'});
+ writeFileSync(join(out,'index.html'),'<html><head><link rel="stylesheet" href="panel.css"></head><body><main id="root"></main><script type="module" src="panel.js"></script></body></html>');
+ writeFileSync(join(out,'config.json'),JSON.stringify({out,sample:resolve(sample)}));
+ const env={...process.env,NODE_OPTIONS:''};delete env.ELECTRON_RUN_AS_NODE;
+ const child=spawn(electron,[join(out,'main/main.mjs'),join(out,'config.json')],{windowsHide:true,env,stdio:['ignore','pipe','pipe']});let stdout='',stderr='';child.stdout.on('data',b=>stdout=(stdout+b).slice(-262144));child.stderr.on('data',b=>stderr=(stderr+b).slice(-262144));const timer=setTimeout(()=>child.kill(),90000);const code=await new Promise(r=>child.once('close',r));clearTimeout(timer);
+ writeFileSync(join(out,'stdout.txt'),stdout);writeFileSync(join(out,'stderr.txt'),stderr);for(const name of readdirSync(out))if(/\.(png|json|txt)$/u.test(name))artifacts.push(join(out,name));
+ assert.equal(code,0,stderr+stdout);const report=readJson(join(out,'observations.json'));assert.equal(report.status,'PASS');return report;
+}}],inputs,()=>artifacts);

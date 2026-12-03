@@ -1,0 +1,12 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Complete declarations require a host SDK catalog for their declared backend",
+    "Unknown or cross-backend SDK names reject complete registration; partial declarations report exact unresolved references",
+    "Bundled native operation names share their source with runtime.sdk.describe and remain available outside the repository",
+    "Mutating a returned catalog cannot alter later catalogs or SDK descriptions",
+    "Resolving an installed operation does not establish project manifest compatibility, execution evidence, measured cost or qualification"
+  ]
+}

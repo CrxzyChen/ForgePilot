@@ -1,0 +1,17 @@
+{
+  "identity": "r17-replay-definition-reuse/1",
+  "authority": "Authorized R17 performance construction under ADR0027 and engine-acceptance-policy/2",
+  "baselineProfile": "docs/testing/R17-BUILD-REPLAY-BASELINE-v2.json",
+  "problemCandidate": "Replay admission and both source-current checks call the public uncached preparation path, while session opening already uses the bounded validated immutable definition cache. Stable repeated replay therefore recompiles selected resource definitions at control boundaries.",
+  "owner": "studio/workspace/native-replay-admission.ts, using the existing studio/compiler/native-project-loader.ts session definition cache",
+  "key": "Existing canonical project root, manifest path, component observation selection and host compiler backend identity; no game-specific keys or fast paths",
+  "capacity": {"maxEntries": 4, "maxBytes": 8388608, "change": "NONE"},
+  "invalidation": "Reuse existing complete dependency-content/canonical-target validation, two passes, plus UI backend validity. Do not bypass source rechecks, recipe byte checks, input-log validation, cancellation, persistence rejection or native process isolation.",
+  "returnLifetime": "Replay admission retains internal recursively frozen source-derived data. Public prepareNativeProjectDefinition continues returning independent mutable results. No change to guest SDK or protocol.",
+  "workExpectation": "First admission loads at most one cache entry. Repeated admission and pre/post source checks on unchanged source hit the same validated entry without a new definition load. Each replay still starts and closes its own authoritative native session.",
+  "failures": "Same-length source edits with restored mtime invalidate; changed source rejects old admission. Bad resource content with unchanged catalog rejects. Exact restoration may re-admit. Failed validation removes stale cached entry. Cache hits do not establish solver or external-I/O rollback.",
+  "validation": ["Freeze pre-change original 8+24 timing baseline and targeted reuse work failure", "Three presets stable admission/recheck plus same-length source and resource invalidation", "Public preparation remains independently mutable", "Existing definition-cache and original replay/cancellation/source-conflict assertions", "Repeat unchanged timing workload on source and freshly prepared ordinary packaged entry"],
+  "performance": "1000ms hot target unchanged. 8+24 is baseline/regression only; full 3x100, internal stage attribution, observer overhead and memory remain separate.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

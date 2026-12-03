@@ -1,0 +1,43 @@
+{
+  "identity": "native-game-host/1",
+  "task": "N08-05",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/same-load-comparison-ch_d2u9w/result.json",
+  "scope": "Ordinary Player window reused by Studio preview. Dedicated lifecycle control, no diagnostic-render flags, no editor frame transport and no new runtime library.",
+  "transport": "Opt-in --native-host-stdio native-game-host/1 and unique --native-host-owner preview:<token>. UTF8 JSON lines, max4096 request bytes, max8192 reply bytes, single ordered command with exact increasing sequence. Owner and protocol mismatch reject and close owned session. EOF requests orderly shutdown. No pipe wait on window dispatch.",
+  "operations": [
+    "read-state",
+    "pause",
+    "resume",
+    "step",
+    "close"
+  ],
+  "semantics": {
+    "ready": "Window and ordinary dispatch attached; resource readiness remains ordinary renderer responsibility. Not performance qualification.",
+    "read-state": "On-demand scalar committed tick, paused/overloaded/failed/in-flight and bounded-delivery status. No full-world snapshot and no perTick editor acknowledgement.",
+    "pause": "Use shared ordinary dispatcher pause and wait off event loop until authoritative work and delivery settle; return actual stable tick or explicit timeout/failure.",
+    "resume": "Use ordinary dispatcher resume, preserve debt, overload, failed-session guards and wake window/audio handling.",
+    "step": "Only while paused and idle; execute exactly one authoritative Tick, await settled completion off event loop, leave paused.",
+    "close": "Request ordinary window close/cancellation; terminal response only after worker/audio/renderer/window teardown. Native window close emits same terminal witness. Host verifies process exit and removes only its own scratch directory.",
+    "restartScene": "Studio service closes old session completely, recompiles requested admitted scene and creates a new owner/process. No old async result can attach to replacement; no silent fallback to embedded simulation.",
+    "input": "OS keyboard/pointer/focus remain owned by Player window and ordinary input path. This protocol does not synthesize perTick input or expose internal handles."
+  },
+  "integration": "Keep editor scene viewport. Ordinary Run/Pause/Step/Restart/Stop controls use shared native preview once vertical validation passes; AI authoring transactions and existing explicit diagnostic APIs retain their contracts. Prevent concurrent preview worlds in same project.",
+  "verification": [
+    "strict parser/identity/sequence/size negative cases",
+    "real mixed Player ready/read/pause/hold/step/resume/close",
+    "EOF and native-window close retire owned process",
+    "rapid replacement and preparation failure leave no old owner",
+    "real Studio ordinary control integration",
+    "input/focus and scene lifecycle",
+    "same-load performance rerun after material changes"
+  ],
+  "qualification": "NOT_RUN",
+  "saveIsolation": {
+    "status": "FROZEN_BEFORE_IMPLEMENTATION",
+    "date": "2026-10-21",
+    "preview": "Host-only --save-root selects absolute per-project .aigame/local/native-preview-saves. Existing save-slot validation, bounded mailbox and ordered committed receipts remain unchanged. Scratch teardown never removes saves. No formal Player default-directory sharing.",
+    "standalone": "Without a preview save-root, ordinary standalone Player keeps its existing per-game user-data save location.",
+    "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-host-before-save-isolation-n1ngz2xm\\binding.json"
+  }
+}

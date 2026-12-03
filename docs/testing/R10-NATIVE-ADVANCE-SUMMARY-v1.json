@@ -1,0 +1,14 @@
+{
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-native-advance-summary.ts",
+  "expectations": [
+    "512 objects/256 active: four batches of eight ticks match full receipt state, work, identity revision, sequence, tick and failure fields",
+    "Explicit native-advance-summary/1 omits ticks and reports exact committedTicks; first batch JSON size is less than one tenth of full receipt",
+    "Restore preserves state; subsequent full advance still returns exact deltas",
+    "Ordinary movement input produces identical render payloads",
+    "Failed tick retains diagnostic and rolls back state with zero committed ticks",
+    "Closed host rejects summary requests"
+  ],
+  "scope": "Worker-to-owner control response only; no change to native execution, full advance contract, lifecycle fixtures or memory budgets. Serialized size is not a timing or steady-memory result."
+}

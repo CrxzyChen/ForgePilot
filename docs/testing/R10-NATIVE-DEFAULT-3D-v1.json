@@ -1,0 +1,25 @@
+{
+  "acceptanceIds": ["P59-02", "P60-01", "P61-04", "P62-03"],
+  "fixtureRevision": "native-default-3d/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Default empty-3d project creation, shared native SDK knowledge, ordinary controls/build and existing primitive 3D presentation; a development slice, not full AI or rendering acceptance",
+  "expectations": [
+    "An ordinary empty-3d creation without runtimeSdk override selects native-project/7, a native template lineage, matching shared SDK declarations and native gameplay/test skills, no legacy runtime manifest; a fresh empty project starts and stops successfully.",
+    "Default empty-2d remains native-project/3. Explicit legacy-v1 remains available for both dimensional presets. Mixed empty remains on its existing backend until its native presentation is implemented; explicitly selecting unsupported native mixed fails before project files are emitted.",
+    "Native lineage still selects native diagnostics, doctor and script.api after a native manifest is deleted; startup rejects rather than running legacy code. The original core:native-2d lineage remains recognized.",
+    "Source and relocated installed templates produce complete native SDK/skills with no unresolved tokens; the 3D modeling skills and references remain present. The two dimensional layers share one maintained declaration/input/gameplay/test source.",
+    "Create a 3D actor and camera with ordinary semantic scene commands, add a custom component/system, execute a semantic input and observe x=1 and updates=1 after one Tick; stop/reopen and startup-scene transaction remain native. Standard script.api over MCP matches the installed SDK and detects project declaration tampering.",
+    "An ordinary development build's independent Player observes the same deterministic movement, components and native backend; invalid builtins/overrides are rejected.",
+    "The existing three-cube hierarchical render fixture originates from a fresh empty-3d project without rewriting its manifest version or builtin selection. No-op Tick converts zero objects; changed parent/material convert only affected objects. Three fresh Player processes match the session checkpoint/render payload; an isolated Node-free Player window captures actual GPU pixels and three drawables. Inspect the captured image.",
+    "Existing native 2D template and SDK discovery checks continue to pass. Recompute source/binary/fixture hashes before and after checks; failures retain nonpassing evidence. No CPU, memory, mixed runtime, full AI journey or release qualification claim."
+  ],
+  "commands": [
+    "node scripts/check-r10-native-template.ts --3d",
+    "node scripts/check-r10-native-template.ts",
+    "node scripts/check-p38-project-knowledge-initialization.ts",
+    "node scripts/check-r10-native-sdk-description.ts",
+    "node scripts/check-r10-native-render3d.ts --default-template"
+  ],
+  "report": "artifacts/r10-native-template-3d-v1/run-*/result.json and artifacts/r10-native-default-render3d-v1/run-*/result.json",
+  "qualification": "NOT_RUN"
+}

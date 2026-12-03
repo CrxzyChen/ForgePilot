@@ -1,0 +1,31 @@
+{
+  "identity": "r17-build-replay-baseline/2",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "contract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "preparedDelivery": "artifacts/engine-functional/r17-mcp-output-native/prepared-hSm0EL/prepared.json",
+  "oracle": "artifacts/engine-functional/R17/P88-02-native-source-replay/run-FKYBc2/result.json",
+  "presets": ["2d", "3d", "mixed"],
+  "entries": ["source-mcp", "packaged-mcp"],
+  "coldBuildProfiles": ["development", "release"],
+  "coldBuildDeadlineMs": 60000,
+  "warmOperations": 8,
+  "measuredOperations": 24,
+  "hotCategories": ["runtime.sdk.describe", "component.types", "replay.run"],
+  "hotP95TargetMs": 1000,
+  "observerRequestTimeoutMs": 90000,
+  "observerWireBytesPerProcess": 67108864,
+  "recipe": {"seed": 1701, "ticks": 24, "inputs": "Each tick 0..23 has input:neutral/value = tick % 5; expected hashes are from the preserved original independent replay result."},
+  "coldDefinition": "Fresh MCP process and fresh source-only project clone for each build/profile/preset/entry. Measure both request-to-complete-result and launch-to-complete-result. No cache clearing, no OS filesystem-cold claim. Compiler/worker startup and archive generation remain inside the request.",
+  "hotDefinition": "Separate fresh process and clone per entry/preset. First SDK query is cold and separate. Then exactly 8 warm and 24 measured cycles, each SDK description, component description and independent 24-Tick replay. Replay worker admission is included every time. No trim, retry-for-best, forced GC, background load or pooling.",
+  "validation": "Every replay must match all 24 oracle hashes and actually report comparison PASS. Every build ZIP and reported payload file must hash correctly, with exact persisted report. All source bytes unchanged. All selected scene component types discoverable; SDK selection is not runtime qualification. Actor output writes and independent file validation occur outside request timing.",
+  "dimensions": {
+    "functional": "Measured and checked per actual case",
+    "workCapacity": "Only source preservation, complete reply and exact artifact integrity; full work/capacity qualification NOT_RUN",
+    "performance": "BASELINE_ONLY; original 8+24 regression sampling, not 3x100 tail qualification",
+    "diagnostic": "Request and process-cold timing with hardware/runtime identity; internal stages, observer perturbation and memory owners NOT_RUN"
+  },
+  "scope": "Ordinary local source and private packaged MCP calls. No UI timing, installation, publication, Player launch, GPU or audio-device qualification.",
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,51 @@
+{
+  "identity": "r17-workbench-authoring-cost-observer/2",
+  "status": "FROZEN_BEFORE_BOUNDARY_BASELINE_AND_IMPLEMENTATION",
+  "supersedes": "docs/testing/R17-WORKBENCH-AUTHORING-COST-OBSERVER-v1.json",
+  "priorPilot": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-workbench-authoring-cost\\observer-verified-wuue10d9\\verification.json",
+    "sha256": "2140e3ad7abf3c18afadfe96a29555447f089e1313c7d6503c7df6db24c11440"
+  },
+  "profile": "docs/testing/R17-WORKBENCH-AUTHORING-COST-v1.json",
+  "prepared": "artifacts/engine-functional/r17-workbench-authoring-cost/prepared-vtBdLq/prepared.json",
+  "contentSize": [
+    1440,
+    920
+  ],
+  "limits": {
+    "singleReplyBytes": 134217728,
+    "compressedRepliesBytes": 8589934592,
+    "actionSeconds": 90,
+    "baselineUndoSeconds": 10,
+    "cellSeconds": 5400,
+    "pilotCellSeconds": 1800,
+    "metadataJournalBytes": 268435456
+  },
+  "boundary": {
+    "baselinePresets": [
+      "2d"
+    ],
+    "presets": [
+      "2d",
+      "3d",
+      "mixed"
+    ],
+    "batches": 9,
+    "cycles": [
+      0,
+      1,
+      2
+    ],
+    "slots": 8,
+    "forwardPerPreset": 216,
+    "undoPerPreset": 216,
+    "schedule": "Nine ordinary three-cycle batches; approve every proposal through complete GUI review and reverse actual Edit-menu undo after each batch. Keep all216proposal/history entries and normal console. No console/history reset, extra unique messages or substituted commands. Stop only on failure or next-cell stop request."
+  },
+  "baseline": "Execute unchanged v1 renderer timing function for all actions, with a10second observer undo timeout only. New private receipt instrumentation can establish actual successful delivery despite unchanged console text. Preserve actual source hashes and last reply on failure. Expected failure is observer ambiguity at the200line boundary, not a claimed product failure or latency qualification.",
+  "newUndoEndpoint": "Observe the original ipcRenderer.invoke promise for studio:workspace:execute(history.undo) in an additional private session preload. Return the original promise unchanged. Record its unique sequence, actual isolated-renderer receive timestamp, complete reply and error, and notify a read-only test observer exposed beside the unchanged production API. Arm before the actual Edit-menu action. Require exactly the next completed undo reply, success/changed/message, match ordinary main IPC complete reply, then separately timestamp readiness of the visible ordinary console tail and two requestAnimationFrame callbacks. If text is unchanged, label delivery plus existing visible confirmation; never claim a new DOM mutation or compositor frame. Source restoration remains independently checked outside timing.",
+  "deliveryIsolation": "Session frame preload runs before production preload according to the installed Electron type documentation. Preserve sandbox/context isolation/production preload and handler. Intercept only history.undo; no synthetic response, API replacement, command injection, source edit or skipped review. All observation callbacks/copies/messages add overhead retained in renderer latency; observer equivalence remains pending.",
+  "persistence": "Append completed action/transaction/undo records incrementally; checkpoint only bounded counts and current failure. Full IPC replies remain immutable lossless gzip blobs with SHA256/length. Preserve partial started actions and failures. Avoid recurring whole-result rewrites and full-journal rereads in the actor. Final index is assembled once after normal cleanup.",
+  "fullMatrix": "This boundary validation is not the8warm/100measured/3repetition matrix. Before full actors, freeze per-slot grouping including prefab path variants and verify evidence completeness/current source. Prior full profile unchanged until a successor is frozen.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

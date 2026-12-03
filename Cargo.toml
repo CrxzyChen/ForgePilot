@@ -1,13 +1,40 @@
 [workspace]
 resolver = "2"
+exclude = ["third-party/cpal", "third-party/recastnavigation-rs", "third-party/rapier2d", "third-party/rapier3d", "third-party/parry3d", "third-party/accesskit-windows", "third-party/accesskit-atspi-common", "third-party/accesskit-macos"]
 members = [
   "examples/tank-legacy-regression/crates/kernel-core",
   "examples/tank-legacy-regression/crates/kernel-cli",
   "examples/tank-legacy-regression/crates/kernel-renderer",
   "examples/tank-legacy-regression/crates/kernel-runtime",
   "crates/engine-mcp",
-  "crates/script-host",
+  "crates/engine-runtime",
+  "crates/engine-core",
+  "crates/engine-world",
+  "crates/engine-script-quickjs",
+  "crates/compute-guard",
   "crates/player",
+  "crates/player/mobile-entry",
+  "crates/player/web-entry",
+  "crates/platform/drivers/wait",
+  "crates/platform/api",
+  "crates/platform/drivers",
+  "crates/engine-interaction",
+  "crates/engine-presentation",
+  "crates/engine-application",
+  "crates/servers/physics",
+  "crates/servers/navigation",
+  "crates/servers/animation",
+  "crates/servers/resources",
+  "crates/servers/rendering",
+  "crates/ui",
+  "crates/ui-host",
+  "crates/servers/text",
+  "crates/servers/audio",
+  "crates/servers/storage",
+  "crates/servers/networking",
+  "crates/servers/media",
+  "studio/runtime-host/native-clock",
+  "studio/electron/native-launcher",
 ]
 
 [workspace.package]
@@ -33,3 +60,140 @@ strip = "symbols"
 # in long deterministic replay checks. Per-request execution limits are unchanged.
 [profile.dev.package.rquickjs-sys]
 opt-level = 2
+
+# The development Studio embeds this Player in exported game packages too.
+# Keep symbols while optimizing its frame loop and JSON state boundary.
+[profile.dev.package.ai-game-player]
+opt-level = 3
+
+# Preserve the existing Player hot-path optimization when device adaptation
+# moves into its actual owners. Debug assertions and symbols remain enabled.
+[profile.dev.package.ai-game-platform-api]
+opt-level = 3
+
+[profile.dev.package.ai-game-platform-drivers]
+opt-level = 3
+
+[profile.dev.package.ai-game-core]
+opt-level = 3
+
+[profile.dev.package.ai-game-world]
+opt-level = 3
+
+[profile.dev.package.ai-game-script-quickjs]
+opt-level = 3
+
+# Ordinary barrage replay also exercises the SDK value/callback bridge heavily.
+# Optimize the same bridge as its runtime caller; retain all scope checks,
+# value budgets, rollback and debug assertions. The VM stays unchanged.
+[profile.dev.package.rquickjs-core]
+opt-level = 3
+
+[profile.dev.package.ai-game-runtime]
+opt-level = 3
+
+[profile.dev.package.ai-game-animation]
+opt-level = 3
+
+[patch.crates-io]
+# CA01: native read-only/action support and failure results must agree.
+accesskit_windows = { path = "third-party/accesskit-windows" }
+accesskit_atspi_common = { path = "third-party/accesskit-atspi-common" }
+accesskit_macos = { path = "third-party/accesskit-macos" }
+# Read-only ALSA endpoint identity; playback implementations unchanged.
+cpal = { path = "third-party/cpal" }
+# Upstream #10714: Windows acquire pacing fence applies only to FIFO modes.
+wgpu-hal = { path = "third-party/wgpu-hal" }
+# Release contact color ownership on collider-node deletion (see LOCAL-CHANGES).
+rapier2d = { path = "third-party/rapier2d" }
+rapier3d = { path = "third-party/rapier3d" }
+parry3d = { path = "third-party/parry3d" }
+
+[profile.dev.package.serde_json]
+opt-level = 3
+
+# Command replay/validation is CPU work in ordinary dev Studio/Player (N10-08).
+# Keep symbols, debug assertions and all wgpu validation; optimize the same backend.
+[profile.dev.package.wgpu]
+opt-level = 3
+
+[profile.dev.package.wgpu-core]
+opt-level = 3
+
+[profile.dev.package.wgpu-hal]
+opt-level = 3
+
+# N08-09 measured ordinary-dev character queries. Preserve assertions,
+# enhanced-determinism and the same solver; optimize the actual hot libraries.
+[profile.dev.package.ai-game-physics]
+opt-level = 3
+
+[profile.dev.package.rapier3d]
+opt-level = 3
+
+[profile.dev.package.parry3d]
+opt-level = 3
+
+# Ordinary-dev barrage sampling attributes 45-61ms to dynamic navmesh cooking.
+# Match the optimized host/physics profile without changing obstacle validation,
+# revision checks, atomic replacement or overload limits; retain debug assertions.
+[profile.dev.package.ai-game-navigation]
+opt-level = 3
+
+[profile.dev.package.rerecast]
+opt-level = 3
+
+# G02: cold versioned-resource verification dominates first-visible animation
+# preparation in ordinary dev Studio/Player. Keep the same SHA-256 implementation,
+# debug assertions and integrity checks; compile its compression loop like the host.
+[profile.dev.package.sha2]
+opt-level = 3
+
+# G03: ordinary-dev cold GLB attribute expansion spends measured time in this
+# reader. Keep the same parser, bounds checks and assertions as the optimized host.
+[profile.dev.package.gltf]
+opt-level = 3
+
+# Measured ordinary-dev cold character textures spend seconds in pixel decoding,
+# while the host is already optimized. Use the same codecs with debug assertions,
+# dimension/allocation budgets and content validation; no asset-specific preload.
+[profile.dev.package.image]
+opt-level = 3
+
+[profile.dev.package.zune-jpeg]
+opt-level = 3
+
+[profile.dev.package.png]
+opt-level = 3
+
+# C04-A2: measured ordinary-dev checkpoint decoding spends ~21ms in Base64
+# transport. Match the optimized host/JSON/SHA path, keeping debug assertions,
+# canonical decoding, integrity checks and the same resource budgets.
+[profile.dev.package.base64]
+opt-level = 3
+
+[profile.dev.package.ai-game-resources]
+opt-level = 3
+
+# Preserve the original Player optimization for extracted Rendering algorithms.
+[profile.dev.package.ai-game-rendering]
+opt-level = 3
+
+# CPU glyph algorithms preserve the original Player hot-path optimization.
+[profile.dev.package.ai-game-text]
+opt-level = 3
+
+# Audio playback preserves the original Player hot-path optimization.
+[profile.dev.package.ai-game-audio]
+opt-level = 3
+
+# Preserve the original Player optimization for container and pack algorithms.
+[profile.dev.package.ai-game-storage]
+opt-level = 3
+
+# Preserve the extracted Player projection hot-path optimization.
+[profile.dev.package.ai-game-presentation]
+opt-level = 3
+
+[profile.dev.package.ai-game-application]
+opt-level = 3

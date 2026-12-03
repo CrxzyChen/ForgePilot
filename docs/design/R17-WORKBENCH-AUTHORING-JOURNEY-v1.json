@@ -1,0 +1,18 @@
+{
+  "identity": "r17-workbench-authoring-journey/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "originalCases": ["P88-01-C1", "P88-02-C1", "P89-01-C2"],
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "scope": "Three isolated real App/Workbench projects, original 72 frozen semantic operations. Proposals enter through the production preload API. Actual source-control cards initiate complete review and apply; production dialog displays metadata and every file, confirms each, and approves. No direct approve/apply call or replacement review UI. Compare every source transaction against ordinary direct registry execution on a separate reference copy; require one human approval/apply audit. Close/reopen each completed project through real menus, run/pause/stop through real menus, and build Development through the real build panel. Inspect independent portable artifact without Studio/Node/AI service or source tree.",
+  "counts": {"presets": 3, "cyclesPerPreset": 3, "operationsPerCycle": 8, "totalSourceTransactions": 72},
+  "checks": [
+    "Bind current prepared full application, tool binaries and original fixture before execution; use separate user-data/project/compute roots and retire only owned test processes.",
+    "Proposing and metadata/file confirmations do not change source; approval is disabled until complete; actual application matches the reference files at every step and emits exactly one proposal, human approval and successful apply audit with original proposal hash.",
+    "Each preset must complete all 24 operations; no counting partial preset success. Record every observed failure and screenshot; keep actor assertions when fixing production defects.",
+    "Project reopen preserves every completed source file and all 24 applied proposals. Actual runtime reports running with advancing tick, pause and stop. GUI build report and portable output hashes must match; independent headless Player reaches 24 ticks and matches a fresh ordinary native session for selected semantic components and fixed input sequence.",
+    "Preserve original 48 tasks/192 cases, formal dependencies and roadmap. This contributes scoped evidence; it cannot establish full solver state, full GPU/resource cost attribution, physical input/DPI/audio coverage or performance qualification."
+  ],
+  "limitations": ["Automation submits structured proposals through preload; it does not manually edit every domain inspector or exercise a live AI conversation.", "CDP DOM clicks are not physical pointer/keyboard qualification.", "Preview tick count is observed, not fixed; deterministic comparison uses separate fixed-input headless native/portable sessions.", "Build time is recorded; no new performance tolerance is invented. Existing 60-second selected build bound remains.", "Second physical audio output remains DEFERRED_NOT_RUN; no installation/publication or active client replacement."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

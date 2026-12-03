@@ -1,0 +1,10 @@
+{
+  "version": "r10-native-evidence-sources/1",
+  "scope": "Source identity of native runtime acceptance evidence",
+  "assertions": [
+    "Every local transitive Cargo dependency of ai-game-script-host has its manifest and Rust sources in the inventory",
+    "Source inventory is duplicate-free and deterministic",
+    "Ordinary SDK access fixture retains 512 objects, 256 active, three observation modes, 1/8 tick batches and three repetitions"
+  ],
+  "qualification": "NOT_RUN; source coverage and correctness do not establish performance qualification"
+}

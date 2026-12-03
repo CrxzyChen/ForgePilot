@@ -1,0 +1,25 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "animation-source-residency/1",
+  "scope": "Renderer-owned parsed AnimationResource for scene binding versions 1.0 through 1.4; not file IO or complete animation residency qualification",
+  "ownership": "Immutable Arc per Renderer; frame-local poses and instance validation remain separate",
+  "key": "Exact source bytes, including derived bone LOD sources",
+  "capacity": { "entries": 16, "retainedSourceBytes": 16777216, "maximumSourceBytes": 4194304 },
+  "memoryMeaning": "Source-byte budget excludes parsed allocations, allocator overhead, frame-held Arcs and GPU memory; not a process memory qualification",
+  "invalidation": "Exact changed bytes parse and validate anew; unreferenced entries evicted after successful frame verification; release/device replacement clears all entries",
+  "assertions": [
+    "Same source across frames parses once while resident",
+    "Changed valid content obtains a different resource; malformed content still rejects",
+    "Entry and source-byte pressure falls back to ordinary parsing without changing content",
+    "Frame instance validation remains active on a resident hit",
+    "Two actor/four material neutral fixture produces identical cached and uncached pixels at ticks 0 and 30",
+    "Explicit presentation release leaves zero resident entries and bytes"
+  ],
+  "commands": [
+    "cargo test -p ai-game-player --bin ai-game-player animation_source_cache --offline -- --include-ignored --nocapture --test-threads=1",
+    "cargo test -p ai-game-player --bin ai-game-player animation_frame_batch::tests::source --offline"
+  ],
+  "environment": { "AIGAME_ANIMATION_SOURCE_FIXTURE": "copy of artifacts/r10-animation-fixture-FGuMvc/materials-4", "AIGAME_ANIMATION_SOURCE_OUTPUT": "fresh artifact directory" },
+  "pixelTolerance": 0,
+  "qualification": "NOT_RUN"
+}

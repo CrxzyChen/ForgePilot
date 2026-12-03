@@ -1,0 +1,25 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Framework idle compiler-worker lifetime; not formal memory qualification",
+  "policy": {
+    "maximumIdleWorkers": 1,
+    "idleTimeoutMs": 30000,
+    "expiration": "Only fully disposed idle leases expire. Native process already closed. Active leases never expire. Taking a lease cancels its timeout; stale timers cannot retire a later lease. Expiration awaits worker retirement through pool shutdown accounting. Timer is unreferenced.",
+    "reopen": "Reopen before expiry reuses compiler cache; after expiry creates a fresh worker and revalidates source. Live revision compilation rules unchanged."
+  },
+  "assertions": [
+    "Reuse before deadline preserves worker and module state",
+    "Active lease survives former idle deadline",
+    "Re-release starts new idle deadline",
+    "Expiration retires worker and returns residency to zero",
+    "Replacement, key mismatch, crash and shutdown cancel timers and preserve ownership",
+    "Real NativeSessionHost idle expiry followed by reopen preserves complete checkpoint and native query state",
+    "No forced GC, parent process replacement, test-only disposal or relaxed memory threshold"
+  ],
+  "commands": [
+    "node scripts/check-r10-native-worker-pool.ts",
+    "node scripts/check-r10-native-worker-idle.ts"
+  ],
+  "qualification": "NOT_RUN: historical lifecycle-v6 failure remains; subsequent lifecycle method must explicitly account for the production idle policy at both windows"
+}

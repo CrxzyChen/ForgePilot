@@ -1,0 +1,43 @@
+{
+  "identity": "n08-background-replacement-preparation/1",
+  "date": "2026-10-23",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "parent": "docs/development/contracts/N08-SERVICE-AUTONOMY.json",
+  "baseline": "artifacts/engine-product/N08/host-services-verification-pb1znn0f/after/build-binding.json",
+  "baselineScope": "Display-owner candidate; ordinary verification is still running. Existing save/load/scene assertions and failure handling remain authoritative. No load-preparation latency benefit has been measured.",
+  "scope": "Ordinary shared Studio/Player load and SDK scene replacement: file reads, envelope/checkpoint decoding, source/hash/catalog admission and separable native-program/presentation admission execute on the existing bounded storage/preparation owner. Actual VM/world construction, live-world snapshot-derived initialization and authoritative installation remain on SimulationRunner.",
+  "ownership": [
+    "Only immutable source values/catalog/index may use shared Arc ownership across services. No VM, world storage, renderer, solver or device handle is transferred. Public semantic IDs and installed SDK admission are unchanged.",
+    "Synchronous deterministic callers use the same prepare/install functions directly. They are explicit entry points, never fallback after an ordinary asynchronous failure.",
+    "The existing single storage owner processes one admitted save or replacement preparation at a time. A replacement remains an ordered control operation: later Tick/control/install cannot overtake it. Window control remains asynchronous.",
+    "Replacement preparation retains its origin session, execution revision, capture Tick, request ID, slot/scene and source selection. Installation rechecks that exact origin before changing authoritative state.",
+    "Background completion contains detached admitted inputs/checkpoints. Complete candidate VM/world creation and required validation finish before swapping the live NativePlayer. A failed read/decode/admission/install preserves the old world under its existing failed-session rules.",
+    "SDK mailbox completion, cached request receipts, same-slot ordering, pending-input cancellation and replacement-generation/audio/visual fences retain their existing semantics. Only successful explicit host restore can recover a failed Tick."
+  ],
+  "bounds": {
+    "storageOwners": 1,
+    "admittedJobs": 1,
+    "completionSlots": 1,
+    "saveFileBytes": 4194304,
+    "sourceCatalogAndIndexBytes": 67108864,
+    "policy": "Keep the original file/source/admission limits and single-operation ordering. Shared source references do not create recurring copies. These serialized limits are not a claimed process-RSS or typed-heap byte limit; transient typed preparation and a candidate world must be described separately. No unbounded preload or completion backlog. Existing reliable delivery reservations still apply to final receipts."
+  },
+  "lifecycleAndFailure": [
+    "Cancel before admission produces no I/O work. Cancel after admission waits for the actual operation/thread retirement, records the result/discard and never installs a late candidate.",
+    "Pause, close, source/world replacement, malformed or duplicate completion, worker exit/panic and output admission failure have explicit terminal or structured receipt behavior; no silent retry or stale-world fallback.",
+    "A filesystem operation cannot be declared retired merely because cancellation was requested. Keep the window responsive while the owner drains. Existing external-I/O outcomes are never described as world/solver rollback.",
+    "Input policy and user pause intent during a replacing control retain the established lifecycle boundary; background preparation does not authorize applying old-world inputs to a new world."
+  ],
+  "measurement": [
+    "Report capture, background read/decode/source preparation, owner installation and receipt/lifecycle waits separately with source-bound fixtures.",
+    "A shorter simulation callback or earlier admission is not proof of faster completed restore, input response or stable60Hz."
+  ],
+  "verification": {
+    "sameCheckpointSourceAndFailureAssertions": "NOT_RUN",
+    "ordinaryPlayerStudioLoadSceneLifecycle": "NOT_RUN",
+    "slowPreparationCancellationOriginAndOrdering": "NOT_RUN",
+    "inputAndCadence": "NOT_RUN",
+    "stable60Hz": "NOT_QUALIFIED",
+    "fullMatrixSixtyMinutesPhoton": "NOT_RUN"
+  }
+}

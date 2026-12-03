@@ -1,0 +1,11 @@
+{
+  "identity": "r15-selected-skin-mesh/1",
+  "parent": "r15-render-animation/1",
+  "frozen": true,
+  "baseline": "artifacts/engine-functional/R15/selected-full-before/run-A83rd3/result.json",
+  "observedBefore": "The admitted current 1.8.0 animation binding reads only asset.derivedHash although the fresh GLB's physical bytes exactly match asset.sourceHash. Both ordinary window processes fail before a captured frame.",
+  "selection": "Current admitted game-project/9 render/1 basic animation/2 with derived binding schemaVersion 1.8.0. Controller/3 remains unavailable.",
+  "ownership": "Player snapshot adapter passes the already validated selected physical mesh artifact hash into the existing animation resource reader. No new public DTO, SDK operation or historical project admission.",
+  "hash": "A present derivedHash takes precedence over sourceHash and must be valid lowercase SHA256. Otherwise sourceHash is required for the current binding. Missing, malformed, null or mismatching declared hashes reject; no content mismatch fallback. Existing source, path and frame integrity checks remain active.",
+  "acceptance": "Real snapshot adapter tests for source-only, derived precedence, missing and malformed hashes; fresh full512 static meshes plus32 actors with four material parts, actual ordinary windows, exact physical source hashes and negative physical content mutation. Headless save/restore and independent Player comparison remain required. Default LOD, resident-source zero hot I/O, Studio animated ports and 120warm/600x3 qualification remain pending."
+}

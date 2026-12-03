@@ -1,0 +1,10 @@
+{
+  "version": "n08-background-presentation-preparation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/host-services-verification-bzrgyrhs/simulation-owner-acceptance.json",
+  "scope": "One ordinary detached presentation preparation owner; no world/VM access and no window-thread join/wait during play. Initial/replacement/explicit observation barriers remain explicit.",
+  "ownership": ["The existing reliable queue owns each slot and its byte charge from simulation commit through preparation until consumer removal", "Preparation temporarily takes the owned frame but leaves its slot, FIFO position, age and complete prospective charge in place", "Only one preparation executes; later controls and reliable deliveries cannot overtake an unfinished slot", "The next Tick does not await preparation except existing bounded delivery backpressure", "Consumer poll returns immediately when the head is unfinished; readiness wakes the window"],
+  "failure": ["Identity, version and prospective-size checks remain in materialize", "Preparation error or panic fails and cancels the session, rejects later frame delivery and wakes consumers", "Cancellation interrupts simulation independently; shutdown joins simulation and preparation, preserving already committed receipt order", "No lock held while sampling, packing, expanding, invoking a callback or joining"],
+  "measurement": ["Bounded preparation count/elapsed/max observation is separate from redraw callback CPU accounting", "No assertion that off-thread work disappeared", "Existing ordinary frame, input and lifecycle budgets remain;60minute qualification remains separate"],
+  "required": ["Real queued preparation can be held while input and simulation progress", "FIFO and byte reservation remain charged while preparing", "Main poll does not execute preparation", "Late error/panic closes all owners without stale output", "Existing restore, pressure, expiry, cancellation and save tests retain their behavioral assertions", "Ordinary Player/Studio pose/material input, frames, lifecycle and fixed-image parity"]
+}

@@ -1,0 +1,19 @@
+{
+  "identity": "r16-memory-observer-pair/1",
+  "status": "FROZEN_BEFORE_PAIRED_COLLECTION",
+  "authority": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json#/measurement/observation",
+  "sourceGate": "artifacts/engine-functional/R16/bounded-observer-workbench/run-ZMyjY3/result.json",
+  "application": "artifacts/engine-functional/r17-navigation-material-workbench/prepared-GMk3Z6/prepared.json",
+  "purpose": "Measure the incremental timing cost of the continuous 100ms owned-process sampler using contemporaneous identical source/fixture parents. This is a missing comparison, not a repeat of the old three observed parents.",
+  "schedule": [["on", "off"], ["off", "on"], ["on", "off"]],
+  "workload": "Each of six independent sequential parents preserves all40 original assertions, fixed9 warmup+30 measured cycles,120 distinct captures per cycle,32voices,original three-DPI rotation and live transitions. No forced GC, allocation profiler, adaptive warmup, scale reduction or favorable retry. Same current full application and original neutral fixture bytes. Existing boundary samplers stay in both arms; only continuous sidecar differs.",
+  "observer": "Same suspended launcher for both arms. On: unchanged owned-memory-timeline/3 at100ms, first snapshot before resume and final snapshot after original retirement. Off: no continuous sampler. Both wait for parent acknowledgement only after writing the workload result; handshake never enters cycle timings. Record PID+birth and terminal exit. Stop on first failed arm, explicitly retain unrun scheduled arms.",
+  "analysis": "Preserve all warmup records. For each pair/mode/final-DPI, report all ten measured totalMs/closeMs, nearest-rank p50/p95/max and matched-cycle deltas/ratios. Also report committed ticks and capture retry counts: continuous simulation may advance additional ticks with elapsed time, so do not describe CPU work as identical or divide these away. Compare all six static DPI/capture RGBA pairs and original resource/work assertions. Report parent-level summaries; do not treat correlated cycles as independent parents or claim statistical confidence.",
+  "verdict": "The acceptance policy requires separately measured overhead and functional parity, not an invented percentage ceiling. No new numeric overhead threshold, memory growth tolerance or causal RSS subtraction. Timing observations remain explicit even if positive. Functional failure, missing work, sampler coverage failure, source/environment drift or pixel mismatch prevents completing this paired evidence.",
+  "limits": "This isolates incremental continuous-sampler cost over the existing instrumented workload. It does not measure all observer cost, establish no slowdown, qualify retained memory, physical input, complete GPU frames, other hosts or R18.",
+  "cycles": 39,
+  "repetitions": 3,
+  "childDeadlineSeconds": 1200,
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

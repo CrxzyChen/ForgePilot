@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aigame://schemas/component-runtime-support/1",
+  "title": "Installed runtime component support discovery",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "backend",
+    "manifestVersion",
+    "state",
+    "scope",
+    "limitations",
+    "qualification"
+  ],
+  "properties": {
+    "contract": {
+      "const": "component-runtime-support/1"
+    },
+    "backend": {
+      "enum": ["game-runtime"]
+    },
+    "manifestVersion": {
+      "type": ["string", "null"]
+    },
+    "state": {
+      "enum": [
+        "available",
+        "not-selected",
+        "unsupported",
+        "unverified",
+        "invalid-configuration"
+      ]
+    },
+    "scope": {
+      "enum": [
+        "data-and-2d-presentation",
+        "data-and-spatial-3d",
+        "data-and-3d-presentation",
+        "initial-scene-physics",
+        "data",
+        "authoring-only",
+        "unverified"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "qualification": {
+      "const": "NOT_EVALUATED"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "identity": "n08-post-cutover-trace-single-repeat/1",
+  "status": "FROZEN_BEFORE_REPEAT",
+  "createdAt": "2026-10-20T01:29:28.740838+00:00",
+  "reason": "Firstdiagnostic paused atTick478 duringwarmup with106350341nsdebt before inputmeasurement; preserve failure and perform exactlyone unchangedrepeat to check reproducibility. No scheduling/threshold/workload change and no production performance qualification from retry.",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-7OekJ4\\capture-BGI3Yq\\result.json",
+      "sha256": "7e3970354857816436d0fa703a9f60d415eba28220d0540d90db01b78736e9be"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\N08\\post-cutover-native-trace\\run-KzSkUl\\result.json",
+      "sha256": "c61bf051e9ef825145268c3b34495509b971c048d87a6aa4ee2bdbf7cd7049de"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-7OekJ4\\prepared.json",
+      "sha256": "f87f2d0b8eeb563b82da5d039ef2cf0cb2928a53f6b3c5431a1cd00a1c36a269"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-post-cutover-native-trace.mjs",
+      "sha256": "239b7345e927417f42cc124d0fe2aea277ac23676bd055587cd95f6921e9ddba"
+    }
+  ]
+}

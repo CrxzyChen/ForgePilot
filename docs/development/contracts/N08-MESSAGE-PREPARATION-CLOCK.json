@@ -1,0 +1,37 @@
+{
+  "identity": "n08-message-preparation-clock/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\message-preparation-before-_djlf2zw\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\message-preparation-before-_djlf2zw\\EngineViewport.tsx",
+      "sha256": "6069c0786511489788cc120326c539669b0ae3288ea53ae4b6a2320bd99c0bc7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\message-preparation-before-_djlf2zw\\webgl3d-renderer.ts",
+      "sha256": "3503fbb638b449b694c9c97a60ae1a4b484fbaa168bf4973bad4abc977e9da4c"
+    }
+  ],
+  "newSource": "studio/electron/renderer/viewport-preparation-clock.ts",
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-ywphOZ/capture-PW4Xcu/callback-queue-analysis.json",
+  "change": "Owned MessageChannel for delay0preparation only; positive4ms delay remains setTimeout. RAF drawing and max2preparation attempts unchanged. Clock owns private task handles and closes both ports/cancels timers on disposal. Injected test clock remains caller-owned. No publicprotocol changes.",
+  "evidence": "952 zero-delay preparations queued median3.5/P954.7ms in diagnostic ordinary window. This does not prove timer clamping or guarantee messages faster; compare actual same-load input and queue timing.",
+  "checks": [
+    "Original scheduler/owner/early-candidate assertions",
+    "Message/timer cancellation,stale delivery,exception cleanup and two-port disposal",
+    "Real whole-picture/pointer/Scene/idle/resize/device/zeroGPU ownership",
+    "Ordinary120input and passive queue comparison; retain100msbudget and allfailures"
+  ],
+  "invariants": [
+    "Normal composition,READ,all numeric/GL/fence/timeouts and1198objects/32actors/128parts/720p unchanged.",
+    "Only asynchronous preparation can use channel; never draw/publish in message task.",
+    "No extra preparation attempts or frame coalescing changes."
+  ],
+  "qualification": "NOT_RUN"
+}

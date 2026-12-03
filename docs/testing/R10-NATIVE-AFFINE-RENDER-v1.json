@@ -1,0 +1,27 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-affine-render/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "Studio and Player rectangular shapes use the same native world affine matrix including shear and reflection",
+    "Effective disabled objects do not produce cameras or shapes; visibility suppresses shapes without changing simulation",
+    "Only changed object states, transforms or render components invalidate render parts",
+    "Canvas pixels match transformed corners and pointer picking rejects points outside a sheared shape",
+    "Player GPU vertex inputs preserve affine basis rather than discarding rotation or shear",
+    "Ordinary native-project/5 sessions and Player packages retain parent relationships and reject unsupported camera basis explicitly",
+    "Existing flat project rendering remains equivalent"
+  ],
+  "cameraScope": "translation and existing orthographic zoom; nonidentity affine camera basis is explicitly unsupported pending view-matrix integration",
+  "pixelOracle": {
+    "viewport": [960, 640],
+    "parentScale": [2, 1],
+    "childRotationDegrees": 45,
+    "shapeSize": [2, 2],
+    "excludedBoundary": "abs(normalized diamond distance - 1) <= 0.05 for rasterizer edge differences",
+    "allowedInteriorExteriorMismatches": 0,
+    "centerTolerancePixels": 1,
+    "minimumOpaqueRedPixels": 1000,
+    "hiddenRedPixels": 0
+  },
+  "qualification": "NOT_RUN"
+}

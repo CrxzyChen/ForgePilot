@@ -1,0 +1,20 @@
+/** Apply the existing source-map attribution algorithm to an explicit current receipt. */
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { hashFile } from '../engine/evidence.ts';
+const source = resolve('scripts/engine-product/analyze-engine-renderer-cpu.mjs');
+const contract = resolve('docs/development/contracts/N08-CURRENT-INPUT-RENDERER-PROFILE.json');
+const receipt = resolve(process.argv[2]);
+const out = mkdtempSync(resolve('artifacts/engine-product/N08/current-input-renderer-analysis-'));
+let code = readFileSync(source, 'utf8');
+const before = "const receipt = resolve('artifacts/engine-functional/N08/studio-engine-profile-renderer-cpu/run-jo2G4m/result.json');";
+assert.equal(code.split(before).length, 2); code = code.replace(before, 'const receipt = ' + JSON.stringify(receipt) + ';');
+const marker = 'for (const [p, h] of Object.entries({ ...gate.hashes, ...gate.artifactHashes })) {';
+assert.equal(code.split(marker).length, 2);
+code = code.replace(marker, `for(const file of ${JSON.stringify([source, contract, import.meta.filename])})bindings[file]=hashFile(file);\n` + marker);
+code = code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm, (_m, prefix, _q, p) => prefix + JSON.stringify(pathToFileURL(resolve(dirname(source), p)).href));
+const generated = join(out, 'analyze.mjs'); writeFileSync(generated, code);
+writeFileSync(join(out, 'derivation.json'), JSON.stringify({ source, sourceSha256: hashFile(source), contract, contractSha256: hashFile(contract), receipt, receiptSha256: hashFile(receipt), generated, generatedSha256: hashFile(generated) }, null, 2));
+await import(pathToFileURL(generated).href);

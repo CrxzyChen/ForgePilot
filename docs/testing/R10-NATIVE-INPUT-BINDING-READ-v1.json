@@ -1,0 +1,13 @@
+{
+  "version": "r10-native-input-binding-read/1",
+  "maximumBytes": 1048576,
+  "maximumActions": 256,
+  "assertions": [
+    "Startup reads input bindings asynchronously and allocates only after checking file size",
+    "Empty, oversized, malformed, duplicate, undeclared and invalid binding records reject",
+    "Only bound number/boolean actions enter physical synchronization",
+    "Startup rechecks generation after asynchronous metadata read before publishing the session",
+    "Existing real Studio save-control input reconciliation checks continue passing"
+  ],
+  "scope": "Cold startup metadata and existing save-control regression; not OS input latency or full cancellation race qualification"
+}

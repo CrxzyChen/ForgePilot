@@ -1,0 +1,22 @@
+/** Negative controls for the preserved foreign-feedback device failure. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,dirname,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/check-gpu-summary-state.mjs');
+let code=readFileSync(source,'utf8');const edits=[];
+const replace=(before,after)=>{assert(code.includes(before),before);code=code.replaceAll(before,after);edits.push({before,after});};
+replace("'artifacts/engine-product/N08/gpu-summary-state-'","'artifacts/engine-product/N08/gpu-summary-feedback-control-'");
+replace("['neutral','vao','feedback','copy-bindings','unpack-buffer','texture-sampler','unpack-shape','unpack-flags','discard']","['feedback-no-work','feedback-fence','feedback-read','feedback-fence-isolated']");
+replace("mode==='feedback'","mode.startsWith('feedback-')");
+const start=code.indexOf("try{const candidate=q.submit("),end=code.indexOf("}catch(e){error=String(e);}",start);
+assert(start>0&&end>start);
+const before=code.slice(start,end);
+replace(before,`try{if(mode.startsWith('feedback-fence')){const isolated=mode==='feedback-fence-isolated';if(isolated){gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,null);gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER,null);}const sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();if(isolated){gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,feedback);gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER,dummy);}const deadline=performance.now()+5000;while(true){const status=gl.clientWaitSync(sync,0,0);if(status===gl.ALREADY_SIGNALED||status===gl.CONDITION_SATISFIED)break;if(status!==gl.TIMEOUT_EXPIRED||performance.now()>deadline)throw Error('Fence status:'+status);await new Promise(r=>setTimeout(r,0));}gl.deleteSync(sync);}if(mode==='feedback-read'){gl.bindBuffer(gl.COPY_READ_BUFFER,source);gl.getBufferSubData(gl.COPY_READ_BUFFER,0,new Uint32Array(data.length));}`);
+replace("'gpu-summary-state','INDIVIDUAL_FOREIGN_STATE_ISOLATION_RETAINS_FULL_PROBE_FAILURE'","'gpu-summary-feedback-control','NO_REDUCTION_FOREIGN_FEEDBACK_READ_AND_FENCE_CONTROLS'");
+replace("[import.meta.filename,source,failure,","[import.meta.filename,"+JSON.stringify(import.meta.filename)+","+JSON.stringify(source)+",source,failure,");
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,prefix,_q,p)=>prefix+JSON.stringify(pathToFileURL(resolve(dirname(source),p)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/gpu-summary-feedback-adapter-')),generated=join(out,'check.mjs');
+writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),edits,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

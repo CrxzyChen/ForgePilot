@@ -1,0 +1,22 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "sdk": "native-sdk-v2-batch-1",
+  "limits": {
+    "operations": 256,
+    "requestChargeBytes": 65536,
+    "requestNodes": 4096,
+    "readResultChargeBytes": 1048576
+  },
+  "expectations": [
+    "readBatch([{object,component,pointer}]) returns independent values in request order, including duplicates, without JSON text conversion",
+    "writeBatch([{object,component,pointer,value}]) stages the whole batch; bad schema, missing field or authority failure leaves stored data and views unchanged",
+    "Successful writes become visible immediately and expire previous component views; Tick rollback restores all changes",
+    "Both methods reject over 256 operations, malformed entries and expired callback scope; empty batches are allowed only in a live scope",
+    "Request conversion obeys existing bounded value rules and does not hold a world borrow across user getters; scope is checked again after conversion",
+    "readBatch rejects total conservative result charge above 1MiB before constructing output, with failing operation and key; no partial result is returned",
+    "Late write failure is reported with operation index and semantic key; duplicate writes to one field use request order",
+    "A real native executor callback can use both APIs, commit deltas and replay deterministically"
+  ],
+  "qualification": "NOT_RUN"
+}

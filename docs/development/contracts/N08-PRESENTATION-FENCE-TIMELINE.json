@@ -1,0 +1,9 @@
+{
+  "identity": "n08-presentation-fence-timeline/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "baseline": "artifacts/engine-product/N08/renderer-retention-progress-jcbtv_4o/result.json",
+  "hypothesis": "The ordinary EngineViewport resumes its suspended controller GPU transaction only from requestAnimationFrame. selectedSkinModelsTransaction always yields once after submission. Measure submission-to-first-poll, actual zero-timeout poll statuses, validation spans and viewport callback timing before changing scheduling. A ready first poll is only an upper bound on GPU completion and cannot establish when the GPU became ready.",
+  "method": "Isolated current ordinary mixed build, unchanged1198objects/32actors/60Hz/100ms/1280x720/DPI1. Inject numeric scalar events at existing fence creation/poll/validation and RAF draw boundaries, enabled only after cold readiness. Fifteen seconds, at most16384 rows, explicit overflow, no V8 profiler or extra fence polls. Keep original complete ledger, audio and normal process retirement checks. No heavy concurrent jobs.",
+  "events": "Rows [kind,rendererPerformanceNow,id,value,extra]. kind1=fence submitted,id=private monotonic diagnostic number;2=existing zero-timeout fence poll,value=GL status,extra=elapsed from candidate construction;3=validation begin;4=validation return;5=RAF draw begin,id0;6=RAF draw return,id0,value=published renderTick or-1,extra=pending0/1. No pointers/DTOs/handles enter the report. No events are removed, reordered or repaired.",
+  "limits": "Private diagnostic numbering is not game state or public protocol. No extra GPU query, readback, wait, timeout, transaction completion or publication. Overflow or malformed timings invalidate aggregate attribution. Diagnostic capture may pass with a preserved runtime overload; neither capture nor ready polls qualify GPU duration, OS/compositor presentation, physical input latency, or the full performance plan."
+}

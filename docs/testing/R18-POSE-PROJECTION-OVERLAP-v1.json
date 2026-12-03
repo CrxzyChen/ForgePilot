@@ -1,0 +1,17 @@
+{
+  "identity": "r18-pose-projection-overlap/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "finding": "Current ordinary mixed 720p native roundtrip includes synchronous post-commit presentation conversion followed by a separate native pose observation. The installed controller requests depend only on the already updated world and immutable admitted bindings/catalog, not on conversion output.",
+  "scope": "Overlap one native read-only committed pose request with synchronous render/audio/UI projection work for the same already committed Tick. Only an explicitly declared internal controller port permits pre-update pose requests. Other ports retain serial ordering. This is not parallel authoritative advancement or early UI publication.",
+  "requirements": [
+    "Run the original native receipt validation and complete world delta application before starting the request; never request from partial/uncommitted world state",
+    "Do not accept or publish the pose packet until render/audio/UI conversion completes successfully; full original packet admission, matching Tick and catalog remain required",
+    "Synchronous projection failure retains original error priority even if prefetched pose read fails; immediately handle promise rejection and retire native I/O before returning failure",
+    "At most one existing pose request per advance; no additional retained queue, skipped/reordered Tick, speculative next Tick or changed input deadline",
+    "Preserve manual/batched advance, persistence replacement, opening/restore serial refresh, close/failed-session handling, UI acknowledgement and pause completion",
+    "Validate actual installed native packets against the original canonical pose endpoint; inject projection/read/combined/close failures; verify original ledger and pause regressions with current dependencies",
+    "Measure a current ordinary 720p window after integration. Phase instrumentation must distinguish the overlapped wait from total request duration; do not mislabel the remainder as full pose calculation or claim 60Hz from host throughput"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

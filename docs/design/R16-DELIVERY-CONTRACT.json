@@ -1,0 +1,326 @@
+{
+  "identity": "r16-ui-audio-delivery/1",
+  "status": "FROZEN_TARGET_NOT_RUN",
+  "frozen": true,
+  "qualification": "NOT_RUN",
+  "parent": "docs/design/R16-GAME-UI-AUDIO-CONTRACT.json",
+  "versions": {
+    "manifest": "game-project/10",
+    "uiProtocol": "native-ui-session/2",
+    "uiBundle": "native-ui-bundle/3",
+    "uiPublication": "native-ui-publication/2",
+    "audioCompiled": "native-audio-controls/2",
+    "audioPayload": "native-audio-payload/2",
+    "audioPatch": "native-worker-audio/2",
+    "deviceProtocol": "native-audio-device/1",
+    "singlePlayer": "native-player/15",
+    "scenePlayer": "native-player/16"
+  },
+  "selection": "Project10 preserves the explicit admitted rendering/physics/navigation/controller contracts of project9 and selects at least one of catalog5/audio2; a selected UI must be catalog5/document2 and selected audio must be audio2/bindings2. No mixed older UI/audio envelopes in project10. Rendering1 remains required. Source and runtime independently verify selections; no new Game SDK method or fallback.",
+  "uiBundle": {
+    "fields": [
+      "version",
+      "entry",
+      "documents",
+      "font",
+      "images"
+    ],
+    "entry": "Semantic entry document ID; must occur exactly once.",
+    "documents": {
+      "fields": [
+        "id",
+        "sha256",
+        "bytes",
+        "text",
+        "bindings",
+        "stateBindings"
+      ],
+      "text": "Exact UTF-8 document2 bytes; hash and byte length checked independently by Player.",
+      "bindings": "Original exact node/action records, source buttons and declared number actions only.",
+      "stateBindings": "Original exact node/key/maxTextBytes records. Bound component descriptors and aggregate reservations revalidated at independent admission."
+    },
+    "font": {
+      "fields": [
+        "id",
+        "sha256",
+        "bytes",
+        "weight"
+      ],
+      "id": "font:noto-sans-sc",
+      "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+      "bytes": 17772300,
+      "weight": 400,
+      "transport": "Pinned engine-owned bundled resource, not a system font and not repeated base64 in UI messages. Both hosts verify deployed font bytes."
+    },
+    "images": {
+      "fields": [
+        "id",
+        "sha256",
+        "width",
+        "height",
+        "encodedBytes",
+        "decodedBytes"
+      ],
+      "ownership": "Resolve against admitted program resource catalog; same semantic ID/hash in source and deployment. Deduplicate image decode/GPU by hash and device generation; no arbitrary node path/URL.",
+      "limits": {
+        "count": 1024,
+        "width": 8192,
+        "height": 8192,
+        "encodedBytesPerImage": 26214400,
+        "decodedBytesPerImage": 67108864,
+        "aggregateDecodedBytes": 268435456
+      }
+    },
+    "limits": {
+      "documents": 64,
+      "sourceBytesPerDocument": 4194304,
+      "aggregateSourceBytes": 16777216
+    }
+  },
+  "uiProtocol": {
+    "envelope": [
+      "protocol",
+      "command"
+    ],
+    "selection": "protocol must be native-ui-session/2 for document2. Session1 keeps document1 meaning.",
+    "operations": "Keep exact semantic open/snapshot/observe/resize/wheel/scroll/patch/patch_batch/patch_document/input/close operations, request session and expected revision where already required. Protocol2 open adds required observe_work:boolean; remaining original operation fields and input event variants preserved. No numeric row handle. Maximum16 queued requests and8MiB serialized request/reply frame. Oversized frames reject before dispatch.",
+    "publication": {
+      "fields": [
+        "version",
+        "token",
+        "documentSha256",
+        "sequence",
+        "baseSequence",
+        "reset",
+        "updates",
+        "removed",
+        "order",
+        "focus",
+        "diagnostics",
+        "work"
+      ],
+      "token": "Opaque session token, never reused after close/reopen.",
+      "sequence": "Safe nonnegative integer, strictly ordered per token. Reset uses baseSequence=null; delta requires exact last sequence. New source/token requires reset, no cross-session delta.",
+      "updates": {
+        "fields": [
+          "id",
+          "kind",
+          "bounds",
+          "clipped",
+          "visible",
+          "enabled",
+          "text",
+          "text_style",
+          "image"
+        ],
+        "rectFields": [
+          "x",
+          "y",
+          "width",
+          "height"
+        ],
+        "meaning": "Only nodes in visible retained membership; geometry finite logical pixels, half-open clipping. Irrelevant fields null as source. All source bindings remain in engine-owned indexes."
+      },
+      "removed": "Unique semantic IDs previously retained; must not overlap updates.",
+      "order": "Full ordered retained semantic IDs when membership changes or reset; null when membership unchanged. No public paint index handles. Duplicate/missing/unknown IDs reject atomically.",
+      "reset": "Replaces derived membership from validated source, never authoritative component state.",
+      "focus": "Eligible semantic button ID or null. Removing/hiding/disabling capture owner releases capture before routing further input.",
+      "diagnostics": {
+        "maximum": 256,
+        "fields": [
+          "code",
+          "node",
+          "codepoint"
+        ],
+        "codes": [
+          "UI_FONT_FALLBACK",
+          "UI_GLYPH_REPLACEMENT"
+        ],
+        "codepoint": "Unicode scalar or null; diagnostics once per source/node/codepoint revision, no unbounded per-frame repeat."
+      },
+      "work": {
+        "fields": [
+          "layoutNodes",
+          "stateNodes",
+          "rangeSelections",
+          "maxVisibleNodes"
+        ],
+        "meaning": "Optional null unless explicitly observed; nonnegative safe cumulative integers with an explicit per-session origin. Overflow reports error, never wraps."
+      }
+    }
+  },
+  "audio": {
+    "compiled": {
+      "fields": [
+        "version",
+        "clips",
+        "buses",
+        "listener",
+        "voices"
+      ],
+      "clips": {
+        "fields": [
+          "id",
+          "sha256",
+          "sample_rate",
+          "channels",
+          "frames",
+          "decodedBytes"
+        ],
+        "limits": {
+          "count": 1024,
+          "channels": [
+            1,
+            2
+          ],
+          "sampleRate": [
+            8000,
+            192000
+          ],
+          "decodedBytesPerClip": 67108864,
+          "aggregateDecodedBytes": 268435456
+        },
+        "validation": "Actual header and full decode agree; decodedBytes=frames*channels*4. Hash verified before accepting decoded content."
+      },
+      "buses": "Exact source2 id/key records.",
+      "listener": "Exact semantic component key.",
+      "voices": "Exact source2 id/key/emitter records."
+    },
+    "payload": {
+      "fields": [
+        "version",
+        "source",
+        "resources",
+        "voices",
+        "buses",
+        "listener",
+        "emitters"
+      ],
+      "source": "Compiled controls2 or null when no selected audio.",
+      "resources": "Existing exact admitted RuntimeAssetReference records, same physical content hash closure.",
+      "voiceRows": {
+        "fields": [
+          "id",
+          "active",
+          "state"
+        ],
+        "state": "Original10-field native-audio-voice/1 or null when component absent. ID must equal bound voiceId."
+      },
+      "busRows": {
+        "fields": [
+          "id",
+          "active",
+          "state"
+        ],
+        "state": "Exact native-audio-bus/1 or null; ID equals bound busId."
+      },
+      "listenerRow": {
+        "fields": [
+          "key",
+          "active",
+          "state"
+        ],
+        "state": "Exact native-audio-listener/1 or null; whole row null if no source."
+      },
+      "emitterRows": {
+        "fields": [
+          "key",
+          "active",
+          "state"
+        ],
+        "state": "Exact native-audio-emitter/1 or null. Shared emitter appears once."
+      }
+    },
+    "patch": {
+      "commonFields": [
+        "version",
+        "session",
+        "execution",
+        "serial"
+      ],
+      "resetFields": [
+        "reset",
+        "payload"
+      ],
+      "deltaFields": [
+        "reset",
+        "baseSerial",
+        "voices",
+        "buses",
+        "listener",
+        "emitters"
+      ],
+      "rules": "Reset true carries full payload. Delta reset=false binds exact baseSerial and current session/execution. listener=null in delta means unchanged; an inactive listener is an explicit row. Source/resources/binding changes require reset. Same bound row identity appears at most once; failed/stale/duplicate/conflicting patches reject without partial installation."
+    },
+    "inactivePolicy": "Inactive/absent voice outputs nothing. Inactive master/child bus gives gain0 to affected voices. Missing/inactive listener or bound emitter gives spatial gain0 and structured unavailable diagnostic; nonspatial voices remain independent. Invalid component candidate or distance relation rejects before authoritative commit; do not publish NaN/gain from stale state."
+  },
+  "device": {
+    "requestFields": [
+      "protocol",
+      "requestId",
+      "hostSession",
+      "inventoryRevision",
+      "operation"
+    ],
+    "operationFields": {
+      "inventory": [
+        "op"
+      ],
+      "select": [
+        "op",
+        "device"
+      ],
+      "recover": [
+        "op",
+        "device"
+      ],
+      "close": [
+        "op"
+      ]
+    },
+    "replyFields": [
+      "protocol",
+      "requestId",
+      "hostSession",
+      "inventoryRevision",
+      "generation",
+      "status",
+      "selected",
+      "devices",
+      "error"
+    ],
+    "deviceRowFields": [
+      "id",
+      "label",
+      "isDefault",
+      "available"
+    ],
+    "statuses": [
+      "ready",
+      "unavailable",
+      "closed",
+      "failed"
+    ],
+    "errorFields": [
+      "code",
+      "device",
+      "generation"
+    ],
+    "identity": "Host-session-local opaque semantic audio-device IDs map privately to concrete endpoints. Inventory deduplicates default/communications aliases. Endpoint labels are not identity. No OS endpoint ID, pointer or numeric array index exposed. IDs may be retained across re-enumeration only if the native endpoint identity matches; process restart invalidates them.",
+    "admission": "Request hostSession and inventoryRevision must match. Unknown/stale device rejects before changing output. Default startup resolves one available concrete endpoint through this same controller. No selectAudioOutput dependency; Studio uses installed enumerateDevices plus AudioContext.setSinkId.",
+    "lifecycle": "Serialize select/recover/close. Retire old cursors and await device close before acknowledging or starting the new generation. Generation increases for every successful fresh device activation; pending loads carry session/source/device generations and cannot revive retired output. PCM can survive device switch under live resource ownership; scene exit/host close clears all scene/device owners and cancels pending work. Owner amendment2026-10-08 permits Studio renderer-owned project-scoped PCM warm cache (8MiB/32entries, LRU, content/rate/decoder-version keyed) across scene closes; project replacement/renderer destruction clears it. Every resource request still validates current bytes and metadata; cancelled work cannot admit cache entries; consumers cannot mutate cached PCM. This cache counts inside the original32MiB total growth budget; see docs/testing/R16-PCM-WARM-CACHE-ADOPTION.json. Failed retirement reports failed/unavailable and never overlaps outputs or claims closed.",
+    "clock": "Selection/recovery has no world mutation. Newly active generation starts each currently playing committed voice once at its current tick-derived sample phase. Pause/stop/seek/playSequence retain original meanings.",
+    "loss": "An actual stream/context loss moves host to unavailable, stops old cursors and rejects old-generation callbacks; no automatic invisible fallback to another endpoint. Explicit recover/select is required. Distinct-device switching evidence must name two real endpoints; recreating the same endpoint is separately tested recovery.",
+    "bounds": {
+      "queuedOperations": 4,
+      "activeOperations": 1,
+      "maxInventoryDevices": 64,
+      "labelBytes": 256,
+      "operationTimeoutMs": 5000
+    },
+    "measurement": "Read-only inventory is not audible delivery. Both hosts need WASAPI endpoint loopback or identified human listening evidence. Snapshot/counter/fake-device tests cover semantics only. No installation of virtual devices is authorized."
+  },
+  "failure": "UI/audio source validation, permission rollback, derived publication failure and external device failure are separate. Failed authoritative sessions are isolated; audio already emitted is never described as rolled back.",
+  "remainingDecisions": [],
+  "capabilityRegistration": "NOT_IMPLEMENTED_UNAVAILABLE"
+}

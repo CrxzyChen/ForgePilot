@@ -1,0 +1,12 @@
+{
+  "identity": "r16-studio-stable-poll/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/testing/R16-STUDIO-READBACK-RELEASE.json",
+  "baseline": "artifacts/engine-functional/R16/studio-readback-release-repetition-1/run-cYZkns/result.json",
+  "build": "artifacts/engine-functional/R16/studio-heap-state-repetition-1/run-Dm3Bme/result.json",
+  "question": "Does avoiding per-frame changing executeJavaScript source for the text wait reduce measurement-side compilation/retention? No existing result establishes compiled-code retention as the cause.",
+  "change": "The read IIFE stores exactly the returned state.text in one renderer-owned scalar. Reset it to empty immediately before each120-frame loop, matching prior main previousText initialization. Wait compares current aria-label with that scalar using one constant source expression, rather than injecting prior text into JavaScript source. Read always occurs before capture and no further read occurs before the next wait. Remove unused main previousText assignment.",
+  "unchanged": "Same image/capture/ink checks, buffer disposal, sixcycles,120 distinct captures eachcycle, static exact pairs, UI200/audio32, DPI changes, counters, process samples and original32MiB/2000ms budgets. No product changes or forcedGC/cache clear.",
+  "limits": "Runtime timing between separate processes is not exact state/observation equivalence. A lower single-run RSS is not causal proof or full30cycle qualification. Per-Tick unique wait-expression code is reduced by construction, but compilation/cache retention must not be claimed measured unless independently observed.",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,17 @@
+{
+  "revision": "r10-ui-hidden-paint/1",
+  "fixture": "tests/fixtures/r10-ui-source/list.ui.json",
+  "scope": "DOM paint calls for retained offscreen nodes; not virtualization, native layout complexity or latency qualification",
+  "budget": {
+    "firstToLastPaintCalls": 10,
+    "firstToLastDeferredNodes": 90,
+    "createdNodes": 101
+  },
+  "cases": [
+    "First-to-last jump paints only five departing and five arriving rows",
+    "Nodes that remain clipped retain current native data without DOM paint",
+    "A deferred text/state change is painted when the node becomes visible",
+    "Deferred nodes are hidden from visual and accessibility presentation",
+    "Existing wheel, keyboard, focus and pointer checks remain valid"
+  ]
+}

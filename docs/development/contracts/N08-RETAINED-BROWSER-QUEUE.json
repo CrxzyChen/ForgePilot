@@ -1,0 +1,73 @@
+{
+  "identity": "n08-retained-browser-queue/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "createdAt": "2026-10-19T23:13:37.227147+00:00",
+  "qualification": "NOT_RUN",
+  "baseline": "artifacts/engine-product/N08/static-leaf-sustained-progress-rdbnisdb/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-render-projection.ts",
+      "sha256": "5a7e02bf34b65519bb4120b1e526c23e11376c4453a7376a7b5e32f77e84da51"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-static-leaf-pool.ts",
+      "sha256": "3ca7064927fe38bfc3b57a76da676cf78c5a41fb4720c7bbc272ef2c85ea99ca"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-store.ts",
+      "sha256": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\browser-task-trace-observer.mjs",
+      "sha256": "7967d6ff12a55665dd986816e8ae2b200ef08f5724066cdd714c327d2752f834"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-retained-browser-queue.mjs",
+      "sha256": "853c43db9789b6211b6523bb407ccd1c745fdccb44f61a39c3f886ddcce42dd2"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-retained-browser-queue.mjs",
+      "sha256": "2d9d58aa7079431d548812627a3b8fee2482aeb5bd753934030c6133f3d753f4"
+    }
+  ],
+  "scope": "Current retained static leaf production. Existing schedule/scalar callbacks only, original120input collector; first20inputs bounded browser trace, no V8 CPU profiler/native-stage recorder/GPU queries. Retain input budget failures as diagnostic observations.",
+  "bounds": {
+    "scalarRows": 32768,
+    "traceBytes": 33554432,
+    "traceUsageRows": 64,
+    "inputMarks": 20
+  },
+  "analysis": "Exact renderer PID/TID and22explicit marks with<=2us clock-offset spread. Analyze complete adjacent draw gaps and individual RAF/task queue waits in sealed trace. Clip/union nested spans, exclusive GC/script/layout/other/uncovered priority; overlapping queue waits not added as wall time. No idle/GPU/native claim for uncovered or generic parent spans.",
+  "invariants": [
+    "No production source edits; fullvalidation and immutable ownership remain.",
+    "Native UI2,preserveDrawingBuffer true,desynchronized false,RAF-only publication and two0/4ms preparation tasks unchanged.",
+    "Original120input pixel/ledger/lifecycle/retirement assertions and budgets remain.",
+    "Current snapshot+presentationEpoch return shape preserved in observer source anchors."
+  ],
+  "checks": [
+    "Full120input original checks, explicit diagnostic budget result",
+    "Clock mapping/trace loss/capacity controls",
+    "Queue IDs/terminal types/monotonic clock and capture boundaries",
+    "Exclusive interval partition conservation and negative controls"
+  ]
+}

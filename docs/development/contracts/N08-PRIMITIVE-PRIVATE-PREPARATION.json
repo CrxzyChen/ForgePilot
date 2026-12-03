@@ -1,0 +1,26 @@
+{
+  "identity": "n08-primitive-private-preparation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-primitive-instance-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\primitive-private-before-75lzspup\\studio-primitive-instance-pool.ts",
+      "sha256": "1bfc8d038f81a11eb332f96b81a3698c200fa870bbcd7f38816408b944ed7595"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\primitive-private-before-75lzspup\\webgl3d-renderer.ts",
+      "sha256": "3503fbb638b449b694c9c97a60ae1a4b484fbaa168bf4973bad4abc977e9da4c"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/content-stable-cpu-progress-hap6i2j0/result.json",
+  "priorRejected": "artifacts/engine-product/N08/primitive-stable-progress-yzzphy_f/result.json",
+  "behavior": "Ordinary main primitive batches may reuse existing GPU buffer and validated copied records when every ordered drawable has the same receiver-private immutable identity and every model matrix has the same numeric-cache-owned read-only identity. Resolve current model matrices before reuse; changed/generic data retains existing prepare validation/upload/error path. Avoid constructing whole records/IDs and revalidating unchanged numeric lanes. No regrouping/reordering,resource/camera/culling or GL error checks changed.",
+  "ownership": "Proofs use weak drawable/matrix references only, attached to existing context-owned pool row. Charge conservative192bytes per item against existing combined16MiB and64rows; no extra retention budget. If proof overhead does not fit, retain original path. Recheck tightened GPU allowance even on hits. begin/finish/clear/dispose andgeneration/device failure release proofs with row. Copied numeric GPU data remains derived; no publicSDK/protocol handles.",
+  "checks": [
+    "Original14GPU/2allocationfailures unchanged;private warm proof,matrix/identity/order/tint/signedzero changes,generic mutable fallback,invalid numeric,allowance,absence,clear/dispose.",
+    "Actual private admittedGame/Scene before/after PNG/picking/sameTick/idle/resize/device and zeroowned resources; prove new path actually exercised and skipped construction.",
+    "Normal ordinary120input candidate/control; no acceptance solely from isolated work reduction. Restoreexactbaseline if noordinarybenefit. Types/lint/architecture targeted."
+  ],
+  "qualification": "NOT_RUN"
+}

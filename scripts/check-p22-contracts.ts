@@ -2,14 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-import {
-  PREVIEW_HOST_PROTOCOL_VERSION,
-  RUNTIME_PROTOCOL_VERSION,
-  assertRuntimeSequence,
-  isRuntimeSemanticId,
-  isRuntimeSessionId,
-  type RuntimeStateMessage,
-} from '../studio/runtime/runtime-session-protocol.ts';
+import { PREVIEW_HOST_PROTOCOL_VERSION, RUNTIME_PROTOCOL_VERSION, assertRuntimeSequence, isRuntimeSemanticId, isRuntimeSessionId, type RuntimeStateMessage } from '../studio/contracts/runtime-session-protocol.ts';
 
 const repository = resolve(import.meta.dirname, '..');
 const requiredDocuments = [

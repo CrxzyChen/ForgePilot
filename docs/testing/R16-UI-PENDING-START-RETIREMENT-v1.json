@@ -1,0 +1,10 @@
+{
+  "identity": "r16-ui-pending-start-retirement/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": ["P85-01-C3", "P85-01-C4", "P86-02-C1"],
+  "scope": "Production NativeUiViewV2 with actual Electron font/image resources and controlled pending resource, bitmap, subscription and snapshot operations. Terminal acknowledgement must wait for pending startup work; native close starts immediately. Failed subscription retirement and native close remain errors. No RSS, memory-trend or performance claim.",
+  "cases": ["font-read", "image-read", "image-decode", "subscription", "snapshot", "subscription-release-failure", "native-close-failure"],
+  "requirements": ["One shared disposal promise", "No acknowledgement before pending initialization settles", "One native close before pending startup settles", "No late font/image registration or presentation", "Preserve cleanup failures without deadlocking startup failure cleanup"],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

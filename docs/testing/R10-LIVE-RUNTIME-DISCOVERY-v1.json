@@ -1,0 +1,15 @@
+{
+  "version":"r10-live-runtime-discovery/1",
+  "scope":"Live native MCP runtime tool discovery and connection diagnosis",
+  "assertions":[
+    "Bound discovery excludes runtime operations without live adapters; direct calls still fail closed",
+    "Bound tools/list and capabilities.list expose the same tool names",
+    "Native advance/run/resume/restart schemas declare 1..8 ticks, not legacy 200",
+    "Native run schema excludes unsupported commands/inputs and allows continuous control",
+    "Connection describe probes owner state without starting or advancing it and exposes no URL/token",
+    "Bad connection diagnosis fails without claiming a live session",
+    "Unbound MCP explicitly describes independent ownership and retains its existing tool list",
+    "Connection description rejects unknown arguments"
+  ],
+  "qualification":"NOT_RUN"
+}

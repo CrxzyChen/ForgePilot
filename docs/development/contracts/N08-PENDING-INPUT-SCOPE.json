@@ -1,0 +1,29 @@
+{
+  "identity": "n08-pending-input-scope/1",
+  "status": "FROZEN_BEFORE_RUN",
+  "createdAt": "2026-10-20T01:12:52.654516+00:00",
+  "cases": [
+    "Actual121pending\u2192new135session/generation must cancel old work and publish exact135PNG",
+    "Actual121pending\u2192differentworkspace resource owner with identical content must cancel old work, publish exact135PNG and retire allGPUresources"
+  ],
+  "invariants": [
+    "Noinputcutoveracrossscope",
+    "OriginalRAFandcontextattributes",
+    "Zero unreadyreadback/blockingwait",
+    "Allfencesretired/ownedzero"
+  ],
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-pending-input-scope.mjs",
+      "sha256": "22537913dedd175d5fc593121686d5c3bd001efcec059fc398f36486523d0f08"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-candidate-gpu-FBdkgF\\capture.ts",
+      "sha256": "34a132b27821b23730b9bad6214bd52c7715094c4f5d1605187504dc3ae481c9"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-cutover-candidate-5wys4_16\\candidate.json",
+      "sha256": "8f1b28751ee799fffc6d8cfcf31a600208c647ba76f7ddf3c14f1966e1270af6"
+    }
+  ]
+}

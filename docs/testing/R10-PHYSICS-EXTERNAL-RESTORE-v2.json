@@ -1,0 +1,15 @@
+{
+  "version": "r10-physics-external-restore/2",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "format": "AIGPHYS2; SHA256 domain native-physics-save/2;rapier/0.36.0;engine-policy/1; existing bounded header layout and CBOR limits",
+  "compatibility": "Reject v1 containers: v1 was container/preflight development only and never admitted external restoration. Future incompatible solver policy changes must version this domain.",
+  "expectations": [
+    "World::restore_untrusted admits dimension, bounded syntax, storage, numeric/mass, body policy, membership, graphs, caches, BVH and state policy before backend Deserialize",
+    "Return a fresh world only; no mutation of any existing live world",
+    "Re-encoding the decoded candidate must reproduce the exact canonical payload; reject ignored fields, defaults or normalization rather than silently dropping state",
+    "2D/3D initial/contact/evolving/removal/reinsertion states restore with exact next-tick events, body state and complete checkpoint equality",
+    "Wrong dimension, legacy version, malformed state and noncanonical payload reject"
+  ],
+  "limits": {"payloadBytes":33554432,"depth":64,"nodes":1048576,"containerEntries":262144},
+  "boundary": "Physics-layer candidate only. Does not grant source permissions or authenticate historical state. Host disk persistence and new-process qualification remain separate."
+}

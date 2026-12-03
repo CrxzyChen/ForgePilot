@@ -1,0 +1,17 @@
+import {execFileSync} from 'node:child_process';
+import {mkdirSync,mkdtempSync,existsSync,readFileSync,writeFileSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+import {nativeRuntimeEvidenceSources} from '../r10/native-runtime-sources.ts';
+import {hashFile} from './evidence.ts';
+const priorPath=resolve('artifacts/engine-functional/r16-player-gpu-error-scope-build/prepared-8iip8ij7/build-binding.json');
+const prior=JSON.parse(readFileSync(priorPath,'utf8'));
+if(hashFile(prior.executable)!==prior.executableSha256)throw Error('Historical executable changed');
+const base=resolve('artifacts/engine-functional/r16-player-source-readmission');mkdirSync(base,{recursive:true});const out=mkdtempSync(join(base,'prepared-'));
+const paths=[...nativeRuntimeEvidenceSources(),'third-party/ai-game-sans-sc/AIGameSansSC.ttf','third-party/noto-sans-sc/NotoSansSC.ttf','third-party/noto-sans-sc/OFL.txt',process.argv[1]!, 'scripts/engine/build-r16-player-source-readmission.py','docs/testing/R16-PLAYER-SOURCE-READMISSION-v1.json','docs/testing/R16-PLAYER-GPU-CLOSE-PROFILE-v1.json','docs/testing/R16-PLAYER-GPU-CLOSE-DPI150-v1.json'];
+const sourceHashes=Object.fromEntries([...new Set(paths.map(p=>resolve(p)))].map(p=>[p,hashFile(p)]));
+const changedSources=Object.entries(sourceHashes).filter(([p,h])=>prior.sourceHashes[p]!==h).map(([p,h])=>({path:p,previous:prior.sourceHashes[p]??null,current:h}));
+const protectedPaths=[prior.executable,'target/debug/ai-game-player.exe','target/release/ai-game-player.exe'].filter(existsSync);
+const target=join(out,'cargo-target');
+const spec={identity:'r16-player-source-readmission/1',status:'FROZEN_BEFORE_BUILD',out,target,prior:priorPath,priorSha256:hashFile(priorPath),cacheSource:resolve(prior.cargoOutputExecutable,'../..'),sourceHashes,changedSources,protectedHashes:Object.fromEntries(protectedPaths.map(p=>[resolve(p),hashFile(p)])),versions:{cargo:execFileSync('cargo',['--version'],{encoding:'utf8',windowsHide:true}).trim(),rustc:execFileSync('rustc',['-Vv'],{encoding:'utf8',windowsHide:true}).trim(),node:process.version},compileEnvironmentHashes:Object.fromEntries(['RUSTFLAGS','CARGO_ENCODED_RUSTFLAGS','CC','CXX','CFLAGS','CXXFLAGS'].map(k=>[k,process.env[k]===undefined?null:createHash('sha256').update(process.env[k]!).digest('hex')])),command:['cargo','build','--locked','--offline','--release','-p','ai-game-player','--bin','ai-game-player','--target-dir',target,'--message-format=json-render-diagnostics'],productSourceChanged:changedSources.length>0,productEditedThisStage:false,qualification:'NOT_RUN',formalAdmission:false};
+writeFileSync(join(out,'contract.json'),JSON.stringify(spec,null,2)+'\n');console.log(JSON.stringify({out,sourceInputs:Object.keys(sourceHashes).length,changedOrNew:changedSources.length,cacheSource:spec.cacheSource}));

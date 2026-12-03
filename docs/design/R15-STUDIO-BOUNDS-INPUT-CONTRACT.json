@@ -1,0 +1,17 @@
+{
+  "identity": "r15-studio-bounds-projection/2",
+  "parent": "r15-studio-bounds-projection/1",
+  "task": "P82-01",
+  "frozen": true,
+  "remainingDecisions": [],
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "before": "artifacts/engine-functional/R15/studio-frame-after/run-wl0IVc/result.json",
+  "scope": "Allocation refinement within original bounds projection. Key is stable drawable semantic ID; object semantic ID is copied into compared values, preserving both original identities. One42-slot caller array belongs to synchronous frame invocation, overwritten before each call, never retained directly. Read all16 current projection/model values and six bounds values before each lookup. Cache copies successful retained values and detached results.",
+  "validation": "Same exact Object.is inputs, original model/resource checks and clipping/picking computation. No semantic identity removed and no weaker float comparison. Account copied string values as string bytes in original4MiB estimated total; original4096 rows, pressure, prune, scene/device/generation/dispose unchanged.",
+  "cases": [
+    "Original640 projection assertions retain; reused caller array/string identity mutation cannot change retained inputs or cause stale hit",
+    "Original two-host/cadence and actual Scene pointer checks remain required",
+    "Original120warm600x3 at16.7ms, including16.0/16.8/16.0 two-pass-one-fail previous revision"
+  ],
+  "acceptance": "Partial construction; P82 unaccepted until all applicable cases pass"
+}

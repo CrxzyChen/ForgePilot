@@ -1,0 +1,21 @@
+{
+  "identity": "r15-empty-animation-submit/1",
+  "status": "FROZEN_BEFORE_CONSTRUCTION",
+  "failure": "artifacts/engine-functional/R15/P82-01/run-gAvzfr/result.json",
+  "measurement": "artifacts/engine-functional/R15/selected-release-frames/run-6Nfdl3/result.json",
+  "phaseDiagnostic": "artifacts/engine-functional/r15-basic-player-phase-diagnostic/run-mb1yZy/result.json",
+  "finding": "FrameSkinCache reuses immutable frame-local GPU outputs, but animation_draw unconditionally finishes/submits a fresh encoder even when no skin work or bounds copy was encoded. Producer commands were submitted before cache consumers.",
+  "construction": "Preserve all validation, sampling, bounds, resource admission and publication. Submit if skin encoded count grew or a bounds readback copy exists. Otherwise discard the empty encoder. No frame/tick/scale/budget/cadence changes.",
+  "baselineSources": {
+    "draw": "4ad015475d2e075c406ba58ca11fa6961f853dc06722a1827f4a9a424cf63297",
+    "test": "d52b2907090b60de2e7668a772400aaed32ea6c14d2bd964b540bd934ab8e817"
+  },
+  "snapshots": "artifacts/engine-functional/r15-empty-animation-submit-before/v1",
+  "acceptance": [
+    "Extend existing original selected residency GPU test without changing identity, original assertions or ignore count: forced original empty submissions versus optimized path, two successive full32actor/4part frames, byte-exact PNGs and submission counters",
+    "Exact GPU bounds readback still submits copied bounds even when skin output is reused",
+    "Current full Rust regression, original assertion preservation and actual dependency guard",
+    "Original normal Release720frame three repetitions must meet unchanged16.7ms CPU and8ms GPU budgets; then refresh affected formal evidence"
+  ],
+  "qualification": "NOT_RUN"
+}

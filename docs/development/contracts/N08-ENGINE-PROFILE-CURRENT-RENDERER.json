@@ -1,0 +1,8 @@
+{
+  "identity": "n08-engine-profile-current-renderer-cpu/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "baseline": "artifacts/engine-product/N08/studio-engine-profile-prepared-MPJh9f/capture-gfZvPj/result.json",
+  "mainProfile": "artifacts/engine-functional/N08/studio-engine-profile-main-cpu/run-q062y5/result.json",
+  "method": "Same scalar-observer prepared ordinary mixed app, original source and bound companions. Use existing private renderer CDP for1ms sampled V8 CPU profile,15seconds beginning just before ordinary resume. Keep native ledger and partial draw evidence, read runtime status after profiler stops, preserve any overload. Up to40000samples/32MiB, no concurrent heavy work. No full-state progress subscription, extra main debugger, auto-resume, product change or relaxed assertion.",
+  "scope": "Complements main CPU profile whose exclusive sample weights contain62.52percent idle,9.47percent publication accounting and7.54percent transferred render ownership. Main sample weights alone do not identify overload cause. Renderer sample is diagnostic only, includes transition and profiling overhead; not original4200 capture or full-frame/GPU/input qualification. Retire all observed process owners normally."
+}

@@ -1,0 +1,8 @@
+{
+  "identity": "n08-schedule-worker-timeline/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "baseline": "artifacts/engine-product/N08/studio-engine-profile-prepared-ZpT7Q4/capture-R7ajdH/schedule-timeline.json",
+  "finding": "38scheduled advances before overload atTick39: advance median16.2962ms/P9524.1599ms, complete queue/ack median0.4961ms/P951.1516ms. Publication median2.5292ms. No inference that a single child acknowledgment or OS timer causes all debt.",
+  "method": "Extend the fixed4096scalar scheduler ring with the existing bounded Worker receive/pose decoder timing hooks from prepare-studio-receive-trace.mjs, excluding its obsolete workspace snapshot edit. Worker batches max64rows per existing reply, explicit dropped count rejected. Convert Worker performance timeOrigin once per reply into main origin; annotate numeric phase kinds7..17. Reuse exact phase boundaries and unchanged publication/SDK behavior. Fixed ring overwrites remain explicit; no extra runtime observer, new native protocol or scheduling change. Same ordinary workload/4200target and100ms protection.",
+  "scope": "Diagnostic intervals include execution and scheduling delay, not exact CPU cost. It may perturb timing and can fail. Resolve Worker native request/projection/pose-completion plus main render/reply admission before choosing product change. Not full-window/all-profile/performance qualification."
+}

@@ -1,0 +1,47 @@
+{
+  "identity": "r18-host-parity/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "originalCases": [
+    "P91-01-C1",
+    "P91-01-C4",
+    "P92-01-C1",
+    "P92-01-C4"
+  ],
+  "sourceJourney": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\run-hcrdXs\\observations.json",
+    "sha256": "e08d656f59843d3ba72035789256086f1e74a837624dea0bebdffaf8cf4fd37e"
+  },
+  "mcpDelivery": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-ordinary-approval-isolation\\delivery-hstDfb\\prepared.json",
+    "sha256": "381abf952454768fe326a35270d923593fabf3572ff3902be3e7afa564467c52"
+  },
+  "studioDelivery": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-ordinary-approval-isolation\\desktop-bzn8d2qq\\prepared.json",
+    "sha256": "72a3babe54c496b817c38747e056c5411352dcee5bdc5bf6e27e9a228dde9e68"
+  },
+  "observerAdapter": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-host-parity\\prepared-o88ahhjz\\envelope-client.mjs",
+    "sha256": "645c6ff80c960f499ba92fc5a7cb8fee61c0264808bd41ded6d5ffd4dbf750a1"
+  },
+  "observerAdapterSource": {
+    "path": "D:\\game-creator\\scripts\\engine\\r17-launcher-envelope-client.mjs",
+    "sha256": "ff892e9c85d5d93c6183396d976bc359ba24a8ff9ce547269794b1ab3fa593a6"
+  },
+  "seed": 1801,
+  "ticks": 144,
+  "batchSize": 8,
+  "componentPageSize": 256,
+  "mcpTranscriptBytes": 67108864,
+  "frames": "Tick0 has no input, matching the public paused start. For each Tick1..143, input:neutral value=tick%5. Queue explicit future Ticks in batches of at most8, then advance the exact guarded paused owner. Same recipe for direct native, actual Studio, MCP and Player.",
+  "scale": {
+    "staticObjects": 1024,
+    "actors": 32,
+    "partsPerActor": 4
+  },
+  "scope": "Complete semantic component state at identical seed/input/Tick across ordinary SDK/native, actual Studio public IPC with visible paused Game frame, production MCP launcher and existing standalone Player package. No rebuild of unchanged game packages.",
+  "reasonExistingEvidenceInsufficient": "Earlier Studio frames used live unaligned Ticks, and small R17 host fixtures did not cover full R18 composition. Tick0 omission is explicit across all paths, so earlier Tick0-input results are not reused as this reference.",
+  "budgets": "Native pages<=256 and batches<=8. Original per-tool/envelope limits unchanged. Only observer total transcript is64MiB for a full144Tick trace with up to19 large state replies; not a product limit or timing tolerance.",
+  "stopCondition": "One complete matching replay per preset/path and normal owned cleanup; preserve failures. No repeated approval/build journey.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

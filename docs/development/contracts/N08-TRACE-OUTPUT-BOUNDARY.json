@@ -1,0 +1,13 @@
+{
+  "identity": "n08-trace-output-boundary/1",
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\post-present-stall-baseline-h02w6heu\\baseline.json",
+  "status": "MEASUREMENT_BEFORE_CHANGE",
+  "scope": "Explicit existing development trace only; ordinary trace-off play unaffected",
+  "requirements": [
+    "Keep every original trace field, order, timestamps, overflow and failure assertion",
+    "Measure formatting/write elapsed separately per stage with bounded summary",
+    "Controlled slow sink proves observer interference only; never attributes historical failure without evidence",
+    "No raised scheduler debt or delivery budgets, no skipped authority ticks",
+    "Diagnostics are not performance qualification"
+  ]
+}

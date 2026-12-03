@@ -1,0 +1,24 @@
+{
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "fixture": "512 objects with256 active ordinary SDK update systems; one rendered actor and one camera added to existing objects",
+  "command": "node scripts/check-r10-native-input-delivery.ts",
+  "report": "artifacts/r10-native-input-delivery-v1/run-*/result.json",
+  "expectations": [
+    "Worker pauses for500ms before executing Tick121, after120 committed ticks",
+    "During the pause,257 ordered Winit input events carry values1..257 for the declared numeric action",
+    "256 events accepted in order and one rejected with NATIVE_INPUT_QUEUE_LIMIT; each reception latency <=100ms",
+    "Window queue peak=256; accepted/submitted/applied sequence lists exactly1..256; no audit truncation",
+    "All accepted inputs apply at Tick122, after the previously in-flight Tick121; no skipped Tick",
+    "The actor transform consumes the last accepted value256, never the rejected257; final rendered actor x=256",
+    "Window presents at least3 frames after input application and writes complete receipts and source hashes",
+    "Camera is centered at x256; captured gold actor bounds must center within2 pixels and have size within3 pixels of2/18 of viewport height, across3 independent Player processes"
+  ],
+  "scope": "Development build, controlled Winit events and actual window rendering; not OS keyboard input, release performance qualification or GPU input-to-visible timestamps",
+  "testDependencies": {
+    "platform": "Windows",
+    "python": "Python with Pillow12.3.0",
+    "playerBuild": "development"
+  }
+}

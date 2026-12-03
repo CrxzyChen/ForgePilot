@@ -1,0 +1,15 @@
+{
+  "revision": "r10-ui-input-routing/1",
+  "acceptanceId": "P62-02",
+  "scope": "Internal input ownership and keyboard activation; no OS or guest integration claim",
+  "cases": [
+    "Pointer press consumed by UI keeps repeat/release ownership after control removal; no activation",
+    "Pointer press outside UI remains game-owned when UI appears before release",
+    "Enter and Space activate focused controls exactly once on release; repeated downs do not activate",
+    "Tab and Shift-Tab navigate once per press and consume matching release",
+    "Focus changes, disabled targets and blur cancel held keyboard activation",
+    "Rejected layout revisions preserve held keyboard activation",
+    "4096 controls admit; 4097 reject without changing state"
+  ],
+  "command": "cargo test --locked --offline -p ai-game-ui"
+}

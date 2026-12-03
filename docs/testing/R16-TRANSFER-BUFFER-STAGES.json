@@ -1,0 +1,10 @@
+{
+  "identity": "r16-transfer-buffer-stages/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "qualification": "NOT_RUN",
+  "evidence": "Current same-build six-cycle native-memory run-YLizOC observes renderer gpu/transfer_buffer_memory20.0623MiB at closed0 then32.0623MiB at closed1..5. Each buffer free_size equals size at every closed sample. GPU counterparts overlap shared backing; sums are not unique RAM or leak proof.",
+  "hypothesis": "Locate capacity expansion between the first closed sample and second close: unchanged-scale shell state before reopening, ready UI/font/audio before frame capture, first completed frame, or the in-session DPR1.5->2 transition. No product change proposed until the trigger is observed.",
+  "method": "Use current hash-verified run-5ENrMq build and original first two complete mixed Workbench cycles, each120distinct composed frames and120+committedTicks,32voices/four resources,original live DPI transitions and exact static capture pairs. Collect six detailed nondeterministic memory-infra dumps at closed0,cycle1-before-open-after-scale,cycle1-ready,cycle1-first-captured-frame,cycle1-after-DPR-transition-before-capture,closed1. Record real geometry/DPR, fonts, live numeric audio state, precise heap/DOM and PID/birth trees with the dumps. Additional boundaries perturb scheduling. No forced GC, cache clearing, warm-baseline changes or qualification inference.",
+  "analysis": "Match the complete ordered six exported dumps to the six labelled requests with monotonic/wall-clock agreement. Verify exact size/free_size and shared ownership edges rather than summing hierarchical buckets. The first two cycles exclude final-DPR1; do not claim a full three-DPR static-pair matrix or lifecycle qualification. Preserve any failed attempt and do not choose samples by favorable RSS.",
+  "referenceLimit": "Available public Chromium implementation_base.cc describes free_size via GetFragmentedFreeSize and shared-memory ownership edges. Exact installed152.0.7977.65 source tag was unavailable, so external code is contextual evidence only; raw installed-runtime dumps are authoritative observations."
+}

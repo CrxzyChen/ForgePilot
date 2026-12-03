@@ -1,0 +1,89 @@
+.studio-audio-control {
+  position: relative;
+  display: flex;
+  margin-left: 6px;
+  padding-left: 6px;
+  border-left: 1px solid var(--line);
+}
+.titlebar-run .studio-audio-control button.studio-audio-trigger {
+  color: var(--muted);
+}
+.titlebar-run .studio-audio-trigger:hover,
+.titlebar-run .studio-audio-trigger[aria-expanded='true'] {
+  color: var(--text);
+  background: var(--surface-3);
+}
+.titlebar-run .studio-audio-trigger[data-error='true'] {
+  color: var(--warning);
+}
+.studio-audio-panel {
+  position: absolute;
+  top: 33px;
+  right: 0;
+  z-index: 200;
+  width: min(310px, calc(100vw - 24px));
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text);
+  box-shadow: 0 12px 32px #0008;
+  font-size: 12px;
+}
+.studio-audio-panel > strong {
+  font-weight: 600;
+}
+.studio-audio-panel p,
+.studio-audio-status {
+  display: block;
+  margin: 8px 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.studio-audio-panel label {
+  display: block;
+  margin: 10px 0 6px;
+}
+.studio-audio-panel select {
+  width: 100%;
+  height: 28px;
+  padding: 0 6px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}
+.studio-audio-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 10px;
+}
+.titlebar-run .studio-audio-panel button[type='button'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 28px;
+  height: auto;
+  padding: 4px 9px;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-3);
+}
+.titlebar-run .studio-audio-panel button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.studio-audio-panel :disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.studio-audio-panel .studio-audio-error {
+  color: var(--warning);
+}
+.studio-audio-error code {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  font-size: 10px;
+}

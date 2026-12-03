@@ -1,0 +1,61 @@
+{
+  "identity": "n08-run-loop-session-admission/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-20T19:16:45.151413+00:00",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-project-session.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-session-before-3cgsn14d\\studio\\runtime-host\\native-project-session.ts",
+      "sha256": "8f1ebafa20fb511778e84e60460188b231492f806a139ef8de39c2ff28379951"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-physics-projection.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-session-before-3cgsn14d\\studio\\runtime-host\\native-physics-projection.ts",
+      "sha256": "4b4776d1b86581f9dcc4c46ebadf7e9bbc393ec9a51f73f6b07434c7f143c4d5"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\adapters\\native-runtime-client.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-session-before-3cgsn14d\\studio\\runtime-host\\adapters\\native-runtime-client.ts",
+      "sha256": "cc7f1f97e88beebee07e1ce3bcd03c9e2323a940e3d9bfb4d295540b0136df3f"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\adapters\\native-run-loop-client.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-session-before-3cgsn14d\\studio\\runtime-host\\adapters\\native-run-loop-client.ts",
+      "sha256": "f094c95b99f1436e3235a98cc2b674e417a9b6dd1f8aa965e9c663885addc1d8"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-session-host.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-session-before-3cgsn14d\\studio\\runtime-host\\native-session-host.ts",
+      "sha256": "28c1c318845de46e2ec7b1d9e708ebbeb8847604b5488398f0d7dd438ea1b28e"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-session-worker.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-session-before-3cgsn14d\\studio\\workspace\\runtime-session-worker.ts",
+      "sha256": "6454b43db8bb9fcd44e160cb57a6741fb1336801ea7981599573367ba57907dd"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-session-before-3cgsn14d\\studio\\workspace\\runtime-control-service.ts",
+      "sha256": "0f4ab7041be833c9d6db3d6a3c9168d1427f97c2ddd313dda058883d3546f899"
+    },
+    {
+      "source": "D:\\game-creator\\docs\\development\\ENGINE-PLAN.json",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-session-before-3cgsn14d\\docs\\development\\ENGINE-PLAN.json",
+      "sha256": "fcdda7b0d89cb15cc8ef82e33b77ae6243388aaf96d6b09cdcf104c24f9fb934"
+    }
+  ],
+  "evidence": {
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\native-run-loop-final-verification.json": "f838777b0f3470d0b1c484e8507e9970bd38d8ecf7e42375d98e2ce3eb809c82"
+  },
+  "scope": "Integrate the explicit native run-loop into the existing NativeProjectSession and existing projection admission. Then wire the ordinary session Worker and controller before product adoption. No parallel implementation of gameplay/world/pose semantics.",
+  "invariants": [
+    "Cold native operations use the same native session protocol inside the explicit run-loop envelope. Capture source JSON numeric bytes when a cold host frame is requested; preserve negative zero on restore. No raw-frame re-encoding from parsed numbers.",
+    "Reuse the existing complete receipt, timing, work, persistence, world-delta and pose validation. Release cumulative transport credit only after successful owner admission; no per-Tick continuation request.",
+    "At most64 unread commit frames/64MiB; one active consumer. Input tokens retain their source values until native actual-Tick receipts are applied or explicitly cancelled. Reject mismatches and fail closed on loss or ambiguous outcome.",
+    "Pause must bypass a waiting stream consumer, confirm the native frontier, and drain all earlier commit serials through existing admission. Cold observation/checkpoint/restore cannot race ahead of this boundary.",
+    "Close joins in-flight admission and drains the confirmed native boundary before ledger closure, or records failure/unknown outcome. Restore/world replacement invalidates old input identities and selections explicitly.",
+    "Keep the parent-owned process transport factory available for ordinary Worker integration; no orphan native process on Worker failure.",
+    "Ordinary Studio remains on the adopted nonflickering entry until actual controller/Worker/lifecycle/fullwindow/input validation. Private session support alone is not ordinary adoption."
+  ],
+  "qualification": "NOT_RUN"
+}

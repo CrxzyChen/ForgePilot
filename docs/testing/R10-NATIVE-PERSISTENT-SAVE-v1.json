@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "NativeProjectSession host persistence with PlayerSaveStore; not SDK/Player UI or scene transition completion",
+  "expectations": [
+    "Save and load execute in the same ordered queue as native ticks; explicit host storage uses the existing bounded versioned atomic save store",
+    "Envelope binds source dependency revision and startup scene; changed source or incompatible envelope is rejected before restoration",
+    "Two-system state, held inputs, random state, pending events, components and tick survive cross-process save/load and continue identically",
+    "Signed zero survives checkpoint JSON encoding and restoration",
+    "Missing slots and corrupt, truncated, incompatible or invalid checkpoints leave the current world and existing slot bytes unchanged"
+  ],
+  "remaining": "Game SDK requests, request IDs and terminal receipt delivery, native Player persistence, resource-rich fixtures, fault injection during write, scene switching and stale-task cancellation"
+}

@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "fixtureRevision": "native-access-512-256-v1 plus input:move and deterministic infinite-loop system at Tick 1",
+  "scope": "Development shared Studio controls while real native QuickJS execution is blocked; not OS/GPU/release qualification",
+  "repetitions": 3,
+  "expectations": [
+    "Warm the Windows counter sampler before starting the probe; run ordinary Studio start and complete Tick 0 on 512 objects and 256 active counters",
+    "Submit one input to Tick 1, whose real native system runs an infinite loop under the existing one-second execution deadline; no mock reply, sleep or guest clock is used",
+    "After at least 150ms, verify the same native PID/start identity accumulated positive CPU time and advance is still pending; then accept 255 later-Tick inputs and reject the next one at the total 256 limit",
+    "Every accepted input and the overflow rejection return within 100ms; status-only trace completes within 100ms without waiting for the native Tick",
+    "At least 500ms after advance dispatch, obtain another CPU sample, verify native CPU delta is at least 50ms and advance remains pending, then request stop",
+    "Stop status acknowledgment takes at most 100ms and completed process/worker close at most 1000ms; native PID is gone and the pending advance is rejected",
+    "Final input accounting is accepted=256, applied=0, cancelled=255, unconfirmed=1, queued=0, inFlight=0; no lost input or false application claim",
+    "Retain raw counters, per-request durations and all failures. Source/binary hashes stay unchanged; these aggregate CPU deltas only prove process activity, not per-Tick CPU qualification"
+  ],
+  "command": "node scripts/check-r10-native-studio-slow-input.ts",
+  "qualification": "NOT_RUN"
+}

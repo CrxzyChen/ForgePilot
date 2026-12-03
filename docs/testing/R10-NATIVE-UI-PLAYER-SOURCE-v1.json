@@ -1,0 +1,14 @@
+{
+  "version":"r10-native-ui-player-source/1",
+  "scope":"Cold Player admission of embedded state-bound UI source",
+  "bundle":"native-ui-bundle/2",
+  "assertions":[
+    "Every embedded document keeps its source hash, layout and button validation",
+    "State bindings resolve actual source nodes with UTF-8 capacity and panel constraints",
+    "Computed static text and binding reservations exactly match the native-registry/3 authority",
+    "Old bundle versions reject stateBindings, including null fields",
+    "Window admission without a registry still rejects bundle/2 until its state consumer is implemented"
+  ],
+  "qualification":"NOT_RUN",
+  "notCovered":["ordinary Player export","committed state projection","Player window rendering","performance qualification"]
+}

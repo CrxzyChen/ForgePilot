@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-typed-query/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "api": "queryComponents(type, after = null, limit = 256) -> {keys, next}",
+  "expectations": [
+    "Stable object/component lexical order; independent semantic keys; no backend handles",
+    "Limit integer 1..256; invalid type/cursor/limit and stale scope reject; unknown valid type returns empty",
+    "Cursor is exclusive semantic ordering boundary, not a pinned snapshot; structure is visible after callback exit",
+    "Disabled components remain query members; field/flag writes do not update membership index",
+    "Index built at load/restore; add/remove/spawn/destroy and whole Tick rollback update only touched memberships; close clears index",
+    "2048 mixed records, 5 matching type: full type query visits 5 candidates; page limit2 visits at most3; unknown type visits0",
+    "After removals, additions and rollback, index equals independently filtered authoritative typed snapshot",
+    "Ordinary SDK project and independent Player use same typed query behavior and restore results"
+  ],
+  "qualification": "NOT_RUN"
+}

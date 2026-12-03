@@ -1,0 +1,24 @@
+{
+  "identity": "r15-enumerable-traversal-allocation/1",
+  "parent": "r15-render-animation/1",
+  "status": "FROZEN_BEFORE_CONSTRUCTION",
+  "failure": "artifacts/engine-functional/R15/P83-02/run-tHPFRd/result.json",
+  "numericFailures": [36.25, 33.42578125, 33.78515625],
+  "unchangedPostCycleBudgetMiB": 32,
+  "heapObservation": "artifacts/engine-functional/R15/studio-cycle-heap-observation/run-Sr5eIg/result.json",
+  "allocationDiagnostic": "artifacts/engine-functional/r15-studio-main-allocation-churn/run-j62E5L/result.json",
+  "sampleScope": "Statistical main-isolate allocations including collected objects, not exact allocated bytes or default qualification. Object.entries below ImmutableRenderTransport.copy accounts for the principal approximately300MB per-reopen temporary allocation stack.",
+  "baselineSource": "artifacts/engine-functional/r15-enumerable-traversal-before/v1/native-runtime-publication.ts",
+  "baselineSha256": "143dfa7e8ce6ad47f57dbf35529e3dabfa81752cda9e512bc42e15de713f3514",
+  "relationship": "The earlier immutable-traversal contract and its immutable baseline remain unchanged. This new allocation correction replaces its temporary Object.entries representation while preserving EnumerableOwnProperties ordering and values.",
+  "construction": "Capture Reflect.ownKeys once. In original key order, inspect the own enumerable descriptor through the bound intrinsic propertyIsEnumerable and read string-key values before any recursive copy. Compact accepted keys in the private key array and store values in a second private array, avoiding one temporary pair array per property. Recurse and compare identities in the same order, then perform the original Object.isFrozen decision, output allocation, defineProperty operations, freeze, ownership and finally cleanup.",
+  "preserved": ["No caller freeze or ownership shortcut", "Mutable-copy mode unchanged", "All prototypes, cycle errors and cleanup", "Getter order and eager parent value capture", "Getter deletion/enumerability changes, symbols, holes and array length", "Private immutable-controller ownership and output detachment", "No changes to validation, ticks, cadence, renderer, sampling, hardware or budgets"],
+  "acceptance": [
+    "Keep and execute both original immutable-traversal cases and both original96Tick immutable-transport cases with all original assertions",
+    "Differential tests against this exact source for descriptor changes, getter order, proxies, symbols, sparse/null-prototype values, cycles, exceptions and reused ownership",
+    "Deterministic complete-value comparison over fresh full512/32x4 source frames, with exact enumeration/copy work counters proving temporary pair-array elimination; counters do not grant RSS qualification",
+    "Targeted type and actual TS/Cargo dependency checks",
+    "Original nine-cycle Studio default32MiB qualification, then affected original/formal/current parent evidence and unchanged P83 closing budgets"
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.1.0",
+  "generatorVersion": "forgepilot-static-2",
+  "modelId": "model:analytic-strip",
+  "name": "R8 Analytic Deformation Strip",
+  "units": "meters",
+  "coordinateSystem": "right-handed-y-up",
+  "parameters": [],
+  "materials": [
+    {
+      "id": "material:strip",
+      "name": "Strip",
+      "baseColor": [0.2, 0.7, 0.9, 1],
+      "doubleSided": true
+    }
+  ],
+  "parts": [
+    {
+      "id": "part:strip",
+      "name": "Strip",
+      "parentId": null,
+      "materialId": "material:strip",
+      "transform": {
+        "translation": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "scale": [1, 1, 1]
+      },
+      "geometry": {
+        "kind": "controlMesh",
+        "mesh": {
+          "schemaVersion": "1.0.0",
+          "vertices": [
+            {
+              "id": "vertex:lower-left",
+              "position": [-0.2, 0, 0]
+            },
+            {
+              "id": "vertex:lower-right",
+              "position": [0.2, 0, 0]
+            },
+            {
+              "id": "vertex:joint-left",
+              "position": [-0.2, 1, 0]
+            },
+            {
+              "id": "vertex:joint-right",
+              "position": [0.2, 1, 0]
+            },
+            {
+              "id": "vertex:upper-left",
+              "position": [-0.2, 2, 0]
+            },
+            {
+              "id": "vertex:upper-right",
+              "position": [0.2, 2, 0]
+            }
+          ],
+          "edges": [
+            {
+              "id": "edge:e0",
+              "vertices": ["vertex:lower-left", "vertex:lower-right"]
+            },
+            {
+              "id": "edge:e1",
+              "vertices": ["vertex:lower-right", "vertex:joint-right"]
+            },
+            {
+              "id": "edge:e2",
+              "vertices": ["vertex:joint-right", "vertex:joint-left"]
+            },
+            {
+              "id": "edge:e3",
+              "vertices": ["vertex:joint-left", "vertex:lower-left"]
+            },
+            {
+              "id": "edge:e4",
+              "vertices": ["vertex:joint-right", "vertex:upper-right"]
+            },
+            {
+              "id": "edge:e5",
+              "vertices": ["vertex:upper-right", "vertex:upper-left"]
+            },
+            {
+              "id": "edge:e6",
+              "vertices": ["vertex:upper-left", "vertex:joint-left"]
+            }
+          ],
+          "faces": [
+            {
+              "id": "face:f0",
+              "vertices": [
+                "vertex:lower-left",
+                "vertex:lower-right",
+                "vertex:joint-right",
+                "vertex:joint-left"
+              ],
+              "edges": ["edge:e0", "edge:e1", "edge:e2", "edge:e3"]
+            },
+            {
+              "id": "face:f1",
+              "vertices": [
+                "vertex:joint-left",
+                "vertex:joint-right",
+                "vertex:upper-right",
+                "vertex:upper-left"
+              ],
+              "edges": ["edge:e2", "edge:e4", "edge:e5", "edge:e6"]
+            }
+          ]
+        },
+        "shading": "flat"
+      }
+    }
+  ]
+}

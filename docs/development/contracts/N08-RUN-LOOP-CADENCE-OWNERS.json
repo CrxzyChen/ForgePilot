@@ -1,0 +1,19 @@
+{
+  "identity": "n08-run-loop-cadence-owners/1",
+  "status": "FROZEN_BEFORE_ANALYSIS_REPAIR",
+  "createdAt": "2026-10-20T23:37:19.116896+00:00",
+  "failure": "Original analyzer requires the previous main fence to become ready inside the animation submission callback and every animation submission to complete inside capture. Current sealed capture has earlier-callback readiness and a terminal incomplete fence. Preserve failed analyzer/log, analyze identical data without collecting a favorable replacement.",
+  "invariants": [
+    "Pair unique callback/fence IDs by event index, never ambiguous equal timestamps.",
+    "Main fence observation may occur in an earlier completed callback; report it separately, do not charge that prior getError to the animation callback.",
+    "Require observed predecessor main fence ready before animation submission. Left boundary without observed submission is explicit, never invented.",
+    "Record all animation submissions: complete ones get observed readiness; terminal incomplete ones retain null readiness and are excluded from its quantiles only.",
+    "Validate missing/duplicate callbacks and fence events, wrong role/status, nonfinite/reversed time, overflow and missing readiness for observed predecessor. Add a truncation control proving incomplete end-boundary is retained, not classified ready."
+  ],
+  "hashes": {
+    "D:\\game-creator\\scripts\\engine-product\\analyze-animation-submission-owner.py": "93cfeb59e6fbbd2510bc8310a659a3c9755ddfcc1339ee70c6550161f3870976",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-cadence-submission.log": "10163c85d10749f946c6ddb682335bfc2a9c512ea1de91899c5eead0d082f68f",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-ZK0a2i\\capture-GRdSgB\\cadence-passive-result.json": "ee247b39675a1c30eeddb4737ce1c839fbe7da922a2194b625fa7deef0f4b793"
+  },
+  "qualification": "NOT_RUN"
+}

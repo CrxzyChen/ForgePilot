@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P61-01",
+  "version": "r10-native-physics-core/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Engine-owned Rust adapter core before QuickJS and authoring integration",
+  "expectations": [
+    "Public 2D/3D worlds accept stable semantic body IDs, validated ball/box shapes and fixed/dynamic/kinematic motion; no backend handle escapes",
+    "At most 256 commands per batch and configured body capacity at most 8192; reject invalid finite values, IDs, motion operations or capacity before any mutation",
+    "Ordered insert, velocity, impulse and removal commands are preflighted using touched-ID state rather than cloning or serializing the world",
+    "Fixed 60Hz steps require the exact expected Tick; mismatches leave bodies, Tick and work counters unchanged",
+    "Ordinary steps reuse the backend world; unchanged bodies are not reinserted; targeted reads copy only requested position and velocity",
+    "2D and 3D falling bodies rest on enabled collision layers, pass through excluded layers; same inputs produce exact repeated states",
+    "Removal invalidates the semantic ID and permits explicit reuse without leaking the old backend body"
+  ],
+  "limits": {"bodies":8192,"batchCommands":256,"absoluteCoordinate":10000,"absoluteVelocity":1000,"absoluteImpulse":1000,"shapeExtent":[0.001,1000],"density":[0.01,1000]},
+  "command": "cargo test --locked -p ai-game-physics",
+  "notCovered": ["SDK or editor integration", "physics save integration", "semantic collision events and shape queries", "character adapter", "performance qualification"],
+  "qualification": "NOT_RUN"
+}

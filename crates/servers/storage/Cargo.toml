@@ -1,0 +1,19 @@
+[package]
+name = "ai-game-storage"
+description = "Versioned save containers and bounded ordered storage jobs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+[features]
+inspection = []
+[dependencies]
+ai-game-core = { path = "../../engine-core" }
+ai-game-platform-api = { path = "../../platform/api" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "=0.10.9"
+[dev-dependencies]
+ai-game-platform-drivers = { path = "../../platform/drivers" }
+[lints]
+workspace = true

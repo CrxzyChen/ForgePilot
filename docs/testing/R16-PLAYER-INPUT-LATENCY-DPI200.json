@@ -1,0 +1,9 @@
+{
+  "identity": "r16-player-input-latency-dpi200/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/testing/R16-PLAYER-INPUT-LATENCY.json",
+  "measurementParent": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+  "scope": "Same original three20-action Release Player latency repetitions on actual attached192DPI. No product,OSscale,clock,budget,workload or input assertion changes. Full logical1280x720 client preserved. Decorated window may extend past monitor; original sampled text,full UI panel and all input points must be owned/visible. This is composed semantic input latency,not physical key-to-photon or whole-window-fit qualification.",
+  "specialization": "Runner changes only output/gate names,helper path/extra input bindings and required dpi==2. Helper executes original definitions/body byte-exactly; its wait(window) verifies owned PID/birth and moves/resizes only that window before original120Tick warm boundary. Monitor inventory is read-only; use existing192DPI helper placement geometry. All original negative/cursor/trace/pixel/stability assertions remain.",
+  "limits": "No RSS/steadyGPU/fullround acceptance. Preserve historical/current failures separately; no missing150DPI substitution."
+}

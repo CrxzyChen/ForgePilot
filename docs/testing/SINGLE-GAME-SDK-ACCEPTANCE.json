@@ -1,0 +1,65 @@
+{
+  "version": "single-game-sdk-acceptance/1",
+  "date": "2026-09-30",
+  "authority": "docs/architecture/0028-single-game-sdk-and-engine-ownership.md",
+  "scope": "sole-current-SDK-admission-execution-build-and-ownership",
+  "qualification": "NOT_EVALUATED",
+  "results": {
+    "sdkFlowCases": 11,
+    "installedContractCases": 79,
+    "rejectedTypeExamples": 20,
+    "worldRust": {
+      "passed": 261,
+      "failed": 0,
+      "ignored": 0
+    },
+    "playerRust": {
+      "passed": 165,
+      "failed": 0,
+      "ignored": 108,
+      "execution": "serial"
+    },
+    "hostTypecheck": "PASS",
+    "latestGateLint": "PASS",
+    "isolatedStudioBuild": "PASS",
+    "round10BoardAccepted": "1/15"
+  },
+  "evidenceReuse": {
+    "fullPipelineSdkFlowCases": 10,
+    "latestGateSdkFlowCases": 11,
+    "difference": "Added Studio semantic start/input/step/stop assertion only; relevant runner typecheck and lint passed, runtime binaries and production sources unchanged."
+  },
+  "limitations": [
+    "No visible-window, GPU-frame or CPU performance qualification in this gate.",
+    "Ignored Rust Player cases are not accepted coverage.",
+    "Historical games and retired SDK gates are not current acceptance.",
+    "CPU method lock REVIEW_REQUIRED; no performance budget relaxed."
+  ],
+  "verifiedInputHashes": 926,
+  "evidence": [
+    {
+      "path": "artifacts/single-game-sdk-v1/run-JnPHfM/result.json",
+      "sha256": "12cbd95ae3050695b1ccea8b249c19f62f0eab6b8df7d84e5f48a9b9e471eaa3"
+    },
+    {
+      "path": "artifacts/single-game-sdk-v1/run-JnPHfM/installed-contract.json",
+      "sha256": "1e799195b1987e52d4b920c06095a1c36bb044d37b1ba002678a486c27f2ec04"
+    },
+    {
+      "path": "artifacts/sdk-promotion-work/current-check.log",
+      "sha256": "7a15c7b7fff984cb5815f32892a37c91610747e769aa77facf197fd99100cee9"
+    },
+    {
+      "path": "artifacts/sdk-promotion-work/final-electron-build.log",
+      "sha256": "ecd2781e9fd4fa2baba7dfc060f428000cb54b8979ec2b119cd5b2c35a1d3631"
+    },
+    {
+      "path": "docs/testing/RETIRED-SDK-CHECKS.json",
+      "sha256": "b4ecc8de387ae7f61b0c993bf90a32534aa0e02ed0f27fccb209377e09cf0df9"
+    },
+    {
+      "path": "docs/testing/R10-NATIVE-CPU-BOUND-v3.lock.json",
+      "sha256": "8a8c3add45c0ec1c5d32f13490ec330d353aa17a9f69995a6f238f953b1e4314"
+    }
+  ]
+}

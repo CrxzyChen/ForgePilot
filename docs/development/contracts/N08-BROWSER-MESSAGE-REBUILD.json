@@ -1,0 +1,15 @@
+{
+  "identity": "n08-browser-message-rebuild/1",
+  "status": "FROZEN_BEFORE_REBUILD",
+  "qualification": "NOT_RUN",
+  "reason": "Existing xF2DDE prepared receipt rejects diagnostic helper type-only source update. Preserve receipt and failed invocation. Fresh build with same production sources and current typed helper; no assertion bypass or mutation of old artifact.",
+  "failures": [
+    "artifacts/engine-product/N08/browser-message-deserialization-capture.log",
+    "artifacts/engine-product/N08/browser-message-deserialization-capture-prepared.log"
+  ],
+  "sources": {
+    "D:\\game-creator\\scripts\\engine-product\\prepare-presentation-instances.mjs": "3dc8c7935c1234dd1f65bdb165518e52fe164058803a303bb3f648092eecf83a",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-browser-message-deserialization.mjs": "e5dbf1758753df1b1610d72fa77b21e3f5984fb5e02f9a695489ce1d118fd5a6",
+    "D:\\game-creator\\docs\\development\\contracts\\N08-BROWSER-MESSAGE-DESERIALIZATION.json": "a6f610a27a2b73ffaef69e49e3a20f2bc2ddb6af80945e300667735c0df87fc4"
+  }
+}

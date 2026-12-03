@@ -1,0 +1,12 @@
+{
+  "identity": "studio-paint-path-inventory/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "task": "N08-01",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-7SX3ES/candidate.json",
+  "allocationEvidence": "artifacts/engine-product/N08/studio-metric-flow-gpu-heap-L9MCLS/native-heap-analysis.json",
+  "question": "Map remaining rounded DrawPath commands to ordinary Studio geometry after metric clip/layout corrections. Current sparse GPU samples contain SkPathData::RRect -> DrawPathOp::Deserialize growth; this does not yet identify a DOM source or exact OS bytes.",
+  "collection": "Original three-lifetime async ordinary entry: 360 frames, six static pixel pairs, forty assertions, audio32, teardown and controlled 200ms observer write remain. At the existing paused pre-Stop boundary, capture one document-layer command log and visible element computed geometry per DPI. No injected CSS, product mutation, extra numeric window or GC.",
+  "bounds": "Three inventories; 4 MiB maximum command log and element table each; 15-second CDP deadline; every snapshot released in finally; existing workload watchdog retained.",
+  "analysis": "Track save/restore and transforms in command order. Retain ambiguous or unmatched paths; geometry association alone does not establish repeated repaint or whole-process allocation causality.",
+  "qualification": "DIAGNOSTIC_ONLY"
+}

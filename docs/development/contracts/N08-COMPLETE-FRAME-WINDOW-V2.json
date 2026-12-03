@@ -1,0 +1,15 @@
+{
+  "identity": "n08-complete-frame-window-selective/1",
+  "status": "FROZEN_BEFORE_SECOND_CAPTURE",
+  "createdAt": "2026-10-20T10:09:35.021403+00:00",
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\capture-complete-frame-window-v2.mjs": "3293324a6dd3d30274d73292d9f360bc3140ca4233e0c27568817517af542d86",
+    "D:\\game-creator\\scripts\\engine-product\\complete-frame-browser-trace-v2.mjs": "6cee9c5fb57bd8da93cb8df2e8f28f798aae20adfd8ed898e0c2ba76f349d32b",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-1Bqp5M\\prepared.json": "6b6c66abb92ca4de7900f77bc501a1999b7f8d4a1d43fdb4070604108450a32a",
+    "D:\\game-creator\\docs\\development\\contracts\\N08-COMPLETE-FRAME-WINDOW.json": "c5cad6e90bef4019c539949a7f8566ca8424d2bed66729a0e23e26e1f2cc05bc",
+    "D:\\game-creator\\artifacts\\engine-functional\\N08\\complete-frame-window\\run-O3dMe2\\result.json": "b100f7c74dc8159ea612b6f5ac91ab48e0b14abc799d919f0a664d0b60f9344b"
+  },
+  "priorFailure": "D:\\game-creator\\artifacts\\engine-functional\\N08\\complete-frame-window\\run-O3dMe2\\result.json",
+  "correction": "Remove gpu and toplevel trace categories. Retain devtools.timeline,blink.user_timing,blink for exact renderer AnimationFrame/Render/Presentation and clock marks. Same prepared build, native executable,128GPUframes/four stages,600warmup,4200callbacks,32MiB cap,all original assertions. No timing threshold or candidate changed. First window failed trace cap before full lifecycle and is NOT qualified.",
+  "qualification": "NOT_RUN"
+}

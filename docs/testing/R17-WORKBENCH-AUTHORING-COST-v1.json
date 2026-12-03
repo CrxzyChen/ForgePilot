@@ -1,0 +1,77 @@
+{
+  "identity": "r17-workbench-authoring-cost/1",
+  "status": "FROZEN_BEFORE_CURRENT_APP_BASELINE_AND_MEASUREMENT",
+  "originalCases": [
+    "P88-01-C1",
+    "P88-01-C2",
+    "P88-01-C3",
+    "P88-01-C4",
+    "P89-01-C2",
+    "P89-01-C4",
+    "P89-02-C2"
+  ],
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "authoringContract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "functionalJourney": "docs/design/R17-WORKBENCH-AUTHORING-JOURNEY-v1.json",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "operationSource": "scripts/engine/r17-authoring-fixture-v5.ts",
+  "referenceProfile": "docs/testing/R17-HUMAN-AUTHORING-TAIL-v1.json",
+  "currentFailureBaseline": {
+    "command": "node scripts/engine/check-r17-workbench-authoring-journey.mjs <current isolated prepared.json>",
+    "caseIds": [
+      "2d",
+      "3d",
+      "mixed"
+    ],
+    "sourceTransactions": 72,
+    "scope": "Original current-source functional journey and assertions before cost observer implementation; timing instrumentation and per-slot qualification remain NOT_RUN. Do not call this72-operation baseline an8warm/100measured qualification."
+  },
+  "presets": [
+    "2d",
+    "3d",
+    "mixed"
+  ],
+  "repetitions": [
+    1,
+    2,
+    3
+  ],
+  "slots": [
+    "prefab",
+    "transform",
+    "physics",
+    "navigation-or-shape",
+    "material-or-color",
+    "animation",
+    "ui",
+    "audio"
+  ],
+  "warmCycles": 8,
+  "measuredCycles": 100,
+  "operationsPerCycle": 8,
+  "referenceTargetMs": 1000,
+  "geometry": {
+    "contentSize": [
+      1440,
+      920
+    ],
+    "zoomFactor": 1,
+    "activation": "Actual DOM buttons/menu items, centered scroll, complete clipping-aware geometry and center hit-test before action; result summary/editor/confirmation visible after DOM readiness and two separately timestamped requestAnimationFrame callbacks. This is not physical input or compositor presentation."
+  },
+  "timingEndpoints": [
+    "Production preload structured propose call to complete reply and addressed card readiness; no LLM invocation or think-time claim.",
+    "Actual complete-review card button to metadata editor readiness and enabled confirmation, all metadata pages acknowledged under original review protocol.",
+    "Metadata confirm button to local confirmed state.",
+    "Each real file navigation button to loaded validated file editor and enabled confirmation, grouped by original slot/path.",
+    "Each file confirm button to confirmed DOM state and its real host confirmation receipt.",
+    "Actual approve button to closed review and addressed applied card; require exactly one human approval and applied audit per original proposal hash.",
+    "Actual Edit > Undo semantic transaction menu action to one new ordinary command console entry and complete workspace reply; original source hash restoration validated outside timed endpoint."
+  ],
+  "schedule": "Nine fresh private full-app sessions, repetition then preset. Fixed original cycles0,1,2 in batches, apply8original operations per cycle, undo batch in reverse order to exact initial source.8warm and100measured cycles, no history pruning, cache reset, adaptive warmup, truncated sample set or favorable retry. One outstanding authoring action. Histories and review implementation remain ordinary production behavior.",
+  "oracles": "Every proposal/metadata/file confirmation leaves source unchanged. Approve disabled before complete metadata and every file confirmation. Each forward source equals independent current registry reference and full scene/target oracle. Each ordinary undo restores exact addressed before-map, each batch original source. Keep complete policy/permission/approval/audit and failure details. Source restoration does not claim solver or external-I/O rollback.",
+  "measurementBoundaries": "Separate renderer clock, main IPC handler wall time, total reply bytes and observer persistence. Raw serialization/persistence may perturb later actions and is never subtracted as pure cost. Preserve all requests, failures and lateness. Ordinary history/list traffic remains enabled; do not replace it or clear it to make scale pass. Freeze concrete journal/timeout bounds with a versioned observer contract before cost actors, based on this functional baseline; no cost actors until those parameters are frozen.",
+  "stopping": "Private matrix stop-request.json prevents next cell after current actor normal cleanup. Record aborted or forced cleanup as unaccepted. No installation/publication or active user client replacement.",
+  "remaining": "Current private application preparation, unchanged original functional baseline, concrete observer/journal baseline, actual per-slot GUI measurements, independent verification and original case qualification. R16 formal dependency and second real audio deferral remain.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,20 @@
+{
+  "identity": "r15-studio-gpu-pass-timing/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-01-C4",
+  "frozen": true,
+  "remainingDecisions": [],
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "before": "artifacts/engine-functional/R15/studio-frame-after/run-7NwFSS/result.json",
+  "deviceProbe": "artifacts/engine-functional/R15/studio-gpu-timer-capability/run-ngQMsy/result.json",
+  "scope": "Opt-in actual WebGL2 main3D elapsed GPU query on ordinary production renderer. Start after visibility/light preparation, before original main weight/pipeline writes and main draws; end after original main draw loop before completion/error checks and overlay/composite. Shadow/skin/overlay separate and not claimed as total GPU frame. CPU query collection costs never stand in for GPU time.",
+  "ownership": "Private current context observer, explicit attachment; default renderer performs no timer allocation, query poll or device timing reads. Maximum16 pending query objects and4096 detached numeric sample rows, no resource/DTO references. Nonblocking availability polls only, no busy wait, finish or CPU fallback. Every create has delete on completed, failed, canceled, disabled and disposed paths. Frame failure/device disjoint invalidates affected measurements and is explicit, not zero duration or success.",
+  "validation": "Actual extension and current query ownership checked. Tick/frame identity and actual submission counts bound to query. Frame must complete original GL/program/device validation and cadence commit before sample eligible. Nonfinite/negative query results reject. Preserve legitimate timer resolution limits; a nonempty fixture returning only zero samples cannot establish8ms qualification. Missing extension, pending pressure, sample overflow and disjoint remain unavailable/invalid, never automatic PASS.",
+  "cases": [
+    "Actual GPU query completion on nonempty production main rendering, CPU timers separate; unchanged pixels/default GPU work, disabled observer performs no timing calls",
+    "Actual query lifetime, in-use target conflict, allocation/pressure/invalid result/disjoint/cancel/error/device/teardown; no failed frame samples",
+    "Full512/32x4 ordinary source with original120warm600 main GPU samplesx3 at8ms, original raw query IDs/frame identities retained without exposing handles to SDK",
+    "Current uninstrumented CPU baseline16.6/15.9/15.6ms preserved; shared-source default regression checks and formal scene/pointer coverage remain required"
+  ],
+  "acceptance": "Measurement mechanism and partial render GPU evidence only; no total GPU, stableFPS, controller3, full restore/RSS/input or P82 acceptance from single query/clear"
+}

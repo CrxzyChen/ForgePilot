@@ -1,0 +1,30 @@
+{
+  "identity": "r14-contact-work/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION_NOT_ACCEPTED",
+  "round": "r14-physics-navigation/1",
+  "selectedContent": "native-scene-physics/2",
+  "privateCompiledContent": "native-physics/4",
+  "hostDto": "native-contact-work/1",
+  "delivery": "Optional contact_work on NativeSession AdvanceReceipt, only when observe_sdk_access is selected and the admitted physics source enables contact stay. Absent on the default path and on physics/1; no guest SDK API, handles or graph arrays. Existing native-backend-work/1 remains unchanged.",
+  "counterLifetime": "Process-local cumulative work, reset with a new/restored solver/session. Not serialized in the authoritative save, no effect on source revision or world state. Repeated request receipts return the same sampled values.",
+  "fields": {
+    "active_contact_scans": "Attempted calls to resident active-contact collection.",
+    "contact_pair_candidates": "Actual resident contact-pair records visited before testing has_any_active_contact, including an attempted scan that fails.",
+    "intersection_pair_candidates": "Actual resident intersection-pair records visited before testing intersection, including an attempted scan that fails.",
+    "active_contacts_returned": "Semantic active pairs returned by successful complete collections; failed or truncated collections return none and do not increment this field.",
+    "changed_events_returned": "Start/end events returned after a successful bounded solver collection.",
+    "changed_events_emitted": "Successful runtime emissions to core:physics-contact, including successful emissions before a subsequent tick failure. This is work, not a committed-world guarantee.",
+    "continued_events_emitted": "Successful runtime emissions to core:physics-contact-stay, with the same successful-attempt scope."
+  },
+  "validation": "Exact version and field set; all fields nonnegative safe integers. Malformed, unsolicited or unexpectedly selected work DTOs are rejected by the host. Disabled diagnostics serialize no contact_work field.",
+  "cost": "O(P) visited resident candidate pairs plus existing bounded output sorting/filtering. Record visits while traversing the existing graph, not by scanning it a second time. Constant-size scalar DTO sampling. Dense P may be quadratic in admitted bodies; this is not an unconditional O(log B) claim or a new candidate-work budget.",
+  "unchangedBudgets": "R14-PHYSICS-NAVIGATION-CONTRACT.json and R14-PHYSICS-CONTENT-V2.json retain their original fixture size, event/command bounds, 120+600 Tick measurement, three repetitions and elapsed/CPU/RSS limits.",
+  "acceptance": [
+    "Freeze an actual selected-content host baseline showing the new DTO is absent before implementation.",
+    "Count sleeping physical/sensor pairs and actual graph visits without new solver captures; verify overflow attempts are counted while failed collections return no active-pair count.",
+    "Actual SDK host source selection, default-off behavior, exact malformed-field negatives, retry stability and encoded-save equality with diagnostics enabled/disabled.",
+    "Rerun the original full-size hot fixture and report candidate/returned/emitted work alongside current Release timings; partial receipts do not establish Player delivery or complete P79/R14 acceptance."
+  ],
+  "remainingDecisions": [],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "render:point-light",
+  "label": "Point light",
+  "fields": [
+    { "name": "color", "type": "color", "default": "#ffffff", "constraints": { "opaqueColor": true } },
+    { "name": "intensity", "type": "number", "default": 1, "constraints": { "minimum": 0, "maximum": 16, "gpuFinite": true } },
+    { "name": "radius", "type": "number", "default": 10, "constraints": { "maximum": 100, "positiveNormal": true } }
+  ]
+}

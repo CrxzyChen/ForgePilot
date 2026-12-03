@@ -1,0 +1,18 @@
+{
+  "identity": "n08-complete-frame-window-explicit-clock/1",
+  "status": "FROZEN_BEFORE_BUILD_CAPTURE",
+  "createdAt": "2026-10-20T10:12:21.811884+00:00",
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\prepare-complete-frame-window-v3.mjs": "52659628d6f9b40d6bf649a6138ad3f6d35d31f08bf937296a384237fcd87ab0",
+    "D:\\game-creator\\scripts\\engine-product\\capture-complete-frame-window-v3.mjs": "835325e08b4a4fb68c96b70d30c2d99a57a939d18e3951578f2fe2d220cb6d14",
+    "D:\\game-creator\\scripts\\engine-product\\complete-frame-browser-trace-v2.mjs": "6cee9c5fb57bd8da93cb8df2e8f28f798aae20adfd8ed898e0c2ba76f349d32b",
+    "D:\\game-creator\\scripts\\engine-product\\analyze-complete-frame-window.py": "6e7bdb6e531e8964a5c79d37dd613ea7544b887f590efdb4c3ed8a43ca85b2f1",
+    "D:\\game-creator\\scripts\\engine-product\\cadence-observer.mjs": "4e006e55ba447f49ad6273b5bca3181c11fcb26e193eaff76a8210745d5d0f4b",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\complete-frame-clock-failure-apqeosyr\\failure.json": "63140ecf65e29b1a796cb1b2e27e7d3797e1e71400cdf0eb9e6d0c09a95e0d72",
+    "D:\\game-creator\\docs\\development\\contracts\\N08-COMPLETE-FRAME-WINDOW.json": "c5cad6e90bef4019c539949a7f8566ca8424d2bed66729a0e23e26e1f2cc05bc",
+    "D:\\game-creator\\docs\\development\\contracts\\N08-COMPLETE-FRAME-WINDOW-V2.json": "ab4f846b8777a3f3dceba5d0da22b47041ac5184d38b91d17a7fbc086f889489"
+  },
+  "failure": "D:\\game-creator\\artifacts\\engine-product\\N08\\complete-frame-clock-failure-apqeosyr\\failure.json",
+  "correction": "Use existing cadence-observer performance.mark(name,{startTime:performance.now(),detail}) instead of implicit startTime. Original2us cross-clock spread unchanged, never expand tolerance. V2 selective categories/32MiB cap/600warm/128frames512queries/4200lifecycle unchanged. GPU-only V2 result remains valid within original scope; exact browser join failed.",
+  "qualification": "NOT_RUN"
+}

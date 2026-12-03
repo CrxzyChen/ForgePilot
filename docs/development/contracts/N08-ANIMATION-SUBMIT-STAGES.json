@@ -1,0 +1,66 @@
+{
+  "identity": "n08-animation-submit-stages/1",
+  "status": "FROZEN_BEFORE_BUILD_CAPTURE",
+  "createdAt": "2026-10-20T04:27:29.056087+00:00",
+  "basis": "artifacts/engine-product/N08/main-frame-gpu-final-verification.json",
+  "method": "Same256RAF scalar observer,capped16384rows. Existing synchronous source boundaries only; no newGPUcalls/timers/browsertrace/forcedGC. Four nested groups renderer/controller/model/pool; partition only consecutive synchronous markers before firstyield; bind submission by exacteventorder in sameowner. Missingpartialboundary samples stay explicit. Original4200callback/lifecycle/12negativecontrols retained.",
+  "groups": {
+    "submit-renderer": [
+      "material",
+      "context",
+      "retention-matrices",
+      "camera-controls",
+      "budget-shadow",
+      "requests-demand",
+      "animation-budget"
+    ],
+    "submit-controller": [
+      "validation-actors",
+      "model-bindings"
+    ],
+    "submit-model": [
+      "model-plan",
+      "skin-list"
+    ],
+    "submit-pool": [
+      "admission",
+      "batch-plan",
+      "storage",
+      "deformation-submit",
+      "gather",
+      "certificate-submit"
+    ]
+  },
+  "validation": [
+    "Analyzer verifies exactmarkerorder,uniqueeventidentities,monotonicclocks,nooverflow,matchingRAF/taskowner,actualanimationfences,andfullretirement census.",
+    "Report sampled synchronouswalltime only. Markerinterval mayinclude synchronousGLdrivercalls/GC,notpureCPU. Do notinvent browserwaiting fromuncoveredtime.",
+    "No productionoptimization or performancepromotion fromdiagnosticcapture alone."
+  ],
+  "invariants": [
+    "preserveDrawingBuffer=true,desynchronized=false,RAF-only,0/4msmax2tasks,oneinputreplacement;allvalidationandmainfencebarrier retained."
+  ],
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\prepare-animation-submit-stages.mjs": "a92f7d6eec5decc3ea23dad25ae1f5f9f382beb69547f1b370a398b63347fe3e",
+    "D:\\game-creator\\scripts\\engine-product\\capture-animation-submit-stages.mjs": "bd98671771c8e1900bcdeb3484123cca004f860007e37e34de6a91375116ed56",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-cadence-window.mjs": "3ff683ed8b6cd1128e8b67f055a35e7f11d36ba02956db2d365962ebc4e39311",
+    "D:\\game-creator\\scripts\\engine-product\\capture-cadence-passive.mjs": "eb98d91ace7aa0984b484b272f83b9cbb03710cbfafeddbbf4918c7fca8c71b7",
+    "D:\\game-creator\\scripts\\engine-product\\cadence-observer.mjs": "4e006e55ba447f49ad6273b5bca3181c11fcb26e193eaff76a8210745d5d0f4b",
+    "D:\\game-creator\\scripts\\engine-product\\cadence-passive-observer.mjs": "b26163689f5a7082c865db950eb785e0c45457a44237a555a9d5f9920008824f",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "7bba0126570b53158cba861e4b60d152c46ba458f1835fd53d06b48df0de9528",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-controller-model-resource.ts": "b6991cc172c7caf499f8e58f2ae3a69ac9258a8b70d999b14805f5e9c8f93ada",
+    "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-model-resource.ts": "8bebe5b7ad62117a758eed6701a8945c856c612d74bd6d6b4f8414a87112b1c4",
+    "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts": "44aa4507985f8d42dd5d1b70fb276d16105b7bd5f20d4df598f65bbfa3e6a541",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78",
+    "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+  },
+  "preCaptureCorrection": {
+    "before": {
+      "D:\\game-creator\\artifacts\\engine-product\\N08\\animation-submit-stages-anchor-repair-nm837buw\\prepare-animation-submit-stages.mjs": "c0eb9cacd33cbf606ab4990869515db8b4f5d630511cc71d23514ade77ed3509",
+      "D:\\game-creator\\artifacts\\engine-product\\N08\\animation-submit-stages-anchor-repair-nm837buw\\N08-ANIMATION-SUBMIT-STAGES.json": "4ec8c4f0b1c0f3e90bf66089e035d60301a247f32d74e35b4ae39d9a184a36a1"
+    },
+    "reason": "Build anchor uses LF but source uses CRLF. First private build failed at camera anchor before any capture; normalize inserted multiline anchors to source line endings. All unique-anchor assertions retained.",
+    "failedBuild": "artifacts/engine-product/N08/studio-engine-profile-prepared-SgK9Yg",
+    "failedLog": "artifacts/engine-product/N08/animation-submit-stages-build.log"
+  }
+}

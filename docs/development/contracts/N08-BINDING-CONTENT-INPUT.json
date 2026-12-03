@@ -1,0 +1,33 @@
+{
+  "identity": "n08-binding-content-input/1",
+  "status": "FROZEN_BEFORE_ORDINARY_TRIAL",
+  "createdAt": "2026-10-20T12:29:18.914308+00:00",
+  "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\binding-content-check-Gpfrq4\\candidate.ts",
+  "hashes": {
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\binding-content-check-Gpfrq4\\candidate.ts": "ddb5ee957db79d2445197c62294c37a0bab08c263be85852a3cc769e97fd5e42",
+    "D:\\game-creator\\docs\\development\\contracts\\N08-ANIMATION-BINDING-CONTENT.json": "c606dea27270f7ebeae2941e8285d3ff7f4ab07406b2ece7a8203ad0e42ad727",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-binding-content-input.mjs": "b3797209bb36e65ab73cbc258d1ee8ee0c04091fd3ebdd8f12b3ac55d70823db",
+    "D:\\game-creator\\scripts\\engine-product\\capture-binding-content-input.mjs": "a41fcb4ae5d1fba1446aaf740f389169587087bf2a968257fefe2954a936b162",
+    "D:\\game-creator\\scripts\\engine-product\\binding-content-patches.mjs": "847ea61053f0cb81719c126a1ebd74dcd12a5998a86294701532df537a79601b",
+    "D:\\game-creator\\studio\\electron\\renderer\\studio-animation-control-cache.ts": "5c3e0714bad2092b747b7288149e642880e483c056d1d54d7a47862f4a353d43",
+    "D:\\game-creator\\studio\\presentation\\selected-animation-actors.ts": "c68bb10d9c19eb4ae1d9b79e6d680cce23ea8ae25ad5aa4aff7e27063a1a1cae"
+  },
+  "order": [
+    "control",
+    "candidate",
+    "candidate",
+    "control"
+  ],
+  "inputsPerCapture": 120,
+  "criteria": {
+    "candidateP95MaxMs": 100,
+    "nonregressionOverMeanBracketingControlsMs": 5,
+    "bothCandidatesRequired": true,
+    "originalPixelLedgerLifecycleAssertions": true,
+    "normalRetirementCount": 13,
+    "noFavorableRetries": true
+  },
+  "invariants": "Preserved canvas, desynchronized false, RAF-only, main fence, ordinary 0/4ms max2 preparation tasks, full1198mixed and validation unchanged. No CPU sampling or trace during timing.",
+  "qualification": "NOT_RUN",
+  "productionChanged": false
+}

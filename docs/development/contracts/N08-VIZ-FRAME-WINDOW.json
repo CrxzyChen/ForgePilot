@@ -1,0 +1,23 @@
+{
+  "identity": "n08-viz-frame-window/1",
+  "status": "FROZEN_BEFORE_BUILD_CAPTURE",
+  "createdAt": "2026-10-20T10:21:05.833903+00:00",
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\prepare-viz-frame-window.mjs": "61286794d93a5b592a7c9e5ee559f60af5242096fe7b6056eaf20884b40e1598",
+    "D:\\game-creator\\scripts\\engine-product\\capture-viz-frame-window.mjs": "e04b54d57ebc53565e5a9c8add18ba33bac243885a1a6f887ed7ee00d919f592",
+    "D:\\game-creator\\scripts\\engine-product\\viz-frame-browser-trace.mjs": "5bba9f64735925b7d6445b6bb34cfece783d8d3f3b8c59d556330e5125a8a965",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-main-frame-gpu.mjs": "cce0916c2c2c33c7314147894048268804b3978b3f60cd553c86ddbb2c3f2693",
+    "D:\\game-creator\\scripts\\engine-product\\main-frame-gpu-observer.ts": "edf25aa68287690b235ad5d1ffb1f2f1b273a29c16d87a6ae4a1e2d4e895f6a9",
+    "D:\\game-creator\\scripts\\engine-product\\check-studio-engine-profile.mjs": "6503180f3dd2811dd14f97295fa41e389891de27d69c078e2ddc3c7b8b71e2d7",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-studio-engine-profile.mjs": "a333128280a58a1013c44db7096c1747690d37f67999536983b361d22604b0d0",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\complete-frame-final-verification.json": "3bdc2985b795a041280b29b52a8551d183b0a630e47e0c693e47f0c35039e9ef",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "7bba0126570b53158cba861e4b60d152c46ba458f1835fd53d06b48df0de9528",
+    "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+  },
+  "method": "Current ordinary mixed fixture and typed-clock native executable. Same full4200callback window, begin after600warm; bounded32GPUframes/four intervals128queries and32MiB trace. Add cc/viz/benchmark to explicit clock/devtools events; exclude gpu,blink,toplevel broad categories. No new fence/poll/forcedGC. Python exact integer parsing preserves64bit surface_frame_trace_id/display_trace_id.",
+  "analysis": "Join only exact identities: renderer PID from explicit performance marks, same-renderer BeginFrame sequence to PipelineReporter where supported, surface trace IDs across submit/receive/aggregation, display IDs across swap. Never substitute nearest timestamps for absent identity. Preserve missing/boundary/nonproduced/dropped frames. Report stage intervals and uncovered links, distinguish compositor submission from actual visible gameTick and physicalscanout. Original2us clock bound unchanged.",
+  "basis": "Previous127same-frame observations: GPUready-to-browserfeedback mean23.2699ms,game-submission feedbackcadenceP9533.375ms. Historicalviz trace confirms Graphics.Pipeline has surface/display IDs; not current latency evidence.",
+  "decision": "Diagnostic only; retain failed capacity/clock/lifecycle outcomes, no favorable timing retries. No settings/renderer optimization before causal evidence.",
+  "invariants": "Unchanged mainfence,RAF-only,preserveDrawingBuffer=true,desynchronized=false,0/4msmax2tasks,fullvalidation/load. Prior failures and device/hearing deferrals remain.",
+  "qualification": "NOT_RUN"
+}

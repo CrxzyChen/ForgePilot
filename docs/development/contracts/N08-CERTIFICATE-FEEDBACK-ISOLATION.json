@@ -1,0 +1,30 @@
+{
+  "identity": "n08-certificate-feedback-isolation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "source": {
+    "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts",
+    "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+  },
+  "basis": "Original and combined candidate both fail with an inactive foreign feedback object. Default and other six isolated binding groups pass. Previous complete-state failures and GPU exits retained.",
+  "change": "Own an empty transform feedback object for certificate drawing; capture and restore both foreign feedback binding and generic feedback buffer binding. Preserve every foreign-active guard and output/error check. Allocation/disposal failures must retire the additional object. No changes to publication, scheduler or context flags.",
+  "retention": "Correctness change requires actual foreign inactive/default indexed feedback restoration, original active rejection, errors and complete production lifetime/fault/loss/rebuild cases. After passing, ordinary control/two candidate120input each <=100ms and no more than5ms slower than control; original image window/lifecycle checks. Performance trial compares this fixed baseline against fixed plus combined owned batch; existing10percent complete-transaction and5ms ordinary optimization thresholds unchanged. The combined optimization must not be retained just to obtain the correctness fix.",
+  "priorAliases": {
+    "D:\\game-creator\\scripts\\engine-product\\check-certificate-owned-batch.mjs": {
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-feedback-isolation-before-hz1361n9\\check-certificate-owned-batch.mjs",
+      "sha256": "830e8a8e5e3309adccf08a0c316d277c421d6323d991466b5bf5cc2337670235"
+    },
+    "D:\\game-creator\\scripts\\engine-product\\certificate-owned-batch-probe.mjs": {
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-feedback-isolation-before-hz1361n9\\certificate-owned-batch-probe.mjs",
+      "sha256": "a8d84b440faaead4a1d4aa91cd278162f77023ae8c65da7612683549f5e6f73e"
+    },
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-owned-batch-check.log": {
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-feedback-isolation-before-hz1361n9\\certificate-owned-batch-check.log",
+      "sha256": "0bd93bd96b901eff2ce95e661a6c2af58faae434aaf13f0bf675775808b09405"
+    },
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-owned-batch-lint.log": {
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-feedback-isolation-before-hz1361n9\\certificate-owned-batch-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

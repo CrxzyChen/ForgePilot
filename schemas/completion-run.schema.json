@@ -153,7 +153,11 @@
         "candidateSelectionMode": {
           "enum": ["human-required", "configured-policy"]
         },
-        "changeSetApprovalMode": { "const": "human-required" },
+        "changeSetApprovalMode": {
+          "enum": ["human-required", "goal-policy", "project-policy"]
+        },
+        "changeSetGrantId": { "$ref": "#/$defs/StableId" },
+        "changeSetGrantExpiresAt": { "type": "integer", "minimum": 1 },
         "budgetCurrency": { "type": "string", "pattern": "^[A-Z]{3}$" },
         "budgetLimit": { "type": "number", "minimum": 0 },
         "policyHash": { "$ref": "#/$defs/Hash" }

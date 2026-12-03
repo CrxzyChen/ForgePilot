@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P59-04",
+  "revision": "bundled-component-discovery/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "Build actual MCP and component registry entry points with the Studio bundling rules into an isolated output",
+    "Copy only bundle, declared TypeScript dependency and fixture project outside the repository; execute there with unavailable native executable paths",
+    "Actual bundled stdio MCP component.types agrees exactly with bundled human registry for native unselected, native selected, invalid and legacy selections",
+    "UI state and animation clock fields survive bundling and expose their correct selection states; all qualification remains NOT_EVALUATED",
+    "Record explicit input hashes before build and bundle hashes before execution; reject changed bytes before PASS"
+  ],
+  "command": "node scripts/check-r10-bundled-component-discovery.mjs",
+  "limitations": "Isolated Node-based tool bundle discovery only; not full installed Studio, authoring execution, native Player or performance qualification"
+}

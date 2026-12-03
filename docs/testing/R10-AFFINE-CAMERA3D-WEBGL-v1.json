@@ -1,0 +1,11 @@
+{
+  "acceptanceId": "P61-04",
+  "fixtureRevision": "affine-camera3d-webgl/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Real isolated Electron WebGL drawWebGl3D camera/mesh affine equivalence; not native project delivery",
+  "input": "256x256 cube at z=-5; identity camera versus reflected/sheared/scaled camera and equally transformed mesh",
+  "expectations": "No GL errors, one hit region per frame, >=400 foreground pixels; RGB-distance>24 masks have intersection/union >=0.995. Singular camera rejects. Reflection changes front-face selection in both renderers.",
+  "commands": ["node scripts/check-r10-affine-camera3d-webgl.ts"],
+  "qualification": "NOT_RUN",
+  "report": "artifacts/r10-affine-camera3d-webgl-v1/run-*/result.json"
+}

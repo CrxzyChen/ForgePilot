@@ -1,0 +1,14 @@
+{
+  "version": "r10-navigation-player-save/1",
+  "fixtureSource": "R10-NAVIGATION-HOST-SAVE-v1.json",
+  "projects": ["3d", "mixed"],
+  "saveTicks": [11, 202, 203],
+  "continueTicks": 32,
+  "expectations": [
+    "Compile the ordinary navigation obstacle project through prepareNativePlayerPackage.",
+    "Independent embedded Player writer exits before reader starts for every project and save boundary.",
+    "Every continued Tick matches full checkpoint hash, components and presentation; final complete AIGEXEC2 bytes also equal the Studio direct and Worker reference.",
+    "Keep source/binary/fixture hashes, child process IDs, exit codes, save bytes and traces."
+  ],
+  "boundary": "Test executable processes, not actual Player window, installed release, GPU/OS input or performance qualification."
+}

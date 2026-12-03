@@ -1,0 +1,25 @@
+.studio-text-dialog.complete-change-review { position: fixed; inset: 0; margin: auto; width: min(1120px, 96vw); max-width: 96vw; height: min(800px, 92vh); max-height: 92vh; display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.complete-change-review::backdrop { background: rgb(9 11 16 / 72%); }
+.complete-change-review > header { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.complete-change-review > header > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.complete-change-review header small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.complete-review-body { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+.complete-review-body > nav { flex: 0 0 200px; overflow: auto; border-right: 1px solid var(--line); padding: 6px; }
+.complete-review-body > nav button { width: 100%; min-width: 0; display: flex; align-items: center; gap: 6px; text-align: left; margin-bottom: 4px; }
+.complete-review-body > nav button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.complete-review-body > nav button[aria-current='page'] { color: var(--accent); background: var(--accent-soft); }
+.complete-review-content { min-width: 0; min-height: 0; flex: 1; overflow: hidden; }
+.complete-review-content > .diff-editor { height: 100%; }
+.complete-review-content > .changeset-resource-review { height: 100%; box-sizing: border-box; overflow: auto; }
+.complete-review-loading { padding: 16px; color: var(--muted); }
+.complete-change-review > footer { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.complete-change-review > footer > span { flex: 1; min-width: 140px; color: var(--muted); font-size: 11px; }
+.complete-change-review > .change-review-error { flex: 0 0 auto; max-height: 80px; overflow: auto; margin: 8px 12px; }
+.complete-change-review svg { width: 14px; height: 14px; flex-shrink: 0; }
+@media (max-width: 800px) { .complete-review-body > nav { flex-basis: 140px; } }
+.paged-change-text { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.paged-change-text > header { display: flex; align-items: center; gap: 6px; padding: 8px; border-bottom: 1px solid var(--line); }
+.paged-change-text > header > span { flex: 1; color: var(--muted); font-size: 11px; }
+.paged-change-text > p { margin: 8px; color: var(--muted); font-size: 11px; }
+.paged-change-text > textarea { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 8px; border: 0; resize: none; color: inherit; background: transparent; font-size: 11px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.paged-change-text > textarea:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }

@@ -1,0 +1,10 @@
+{
+  "identity": "r16-long-lifecycle-observation/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/testing/R16-UI-AUDIO-CYCLE-MEASUREMENT.json",
+  "scope": "Carry the already measured six-cycle observer housekeeping into the original30-cycle runner before long-run measurement. Product and original acceptance thresholds are unchanged.",
+  "changes": ["Reuse the exact read IIFE from check-r16-studio-stable-poll.ts: retire observer ImageData backing after counting ink, store one previous-read text scalar and numeric readback counters", "Compare changing row text with that scalar through a constant executeJavaScript expression rather than embedding a new prior text literal each frame", "Use the measured Electron-before-CDP order for the three settled static pixel pairs; retain both files, before/after geometry and exact bitmap assertion"],
+  "preserved": "Original30cycle case identities and every assertion:120distinct captures and120+committedTicks eachcycle;UI200/audio32;DPR1/1.5/2/live transitions;13-to61 fixed OS observation boundaries;first warm closed baseline;everypostclose32MiB and2000msclose limits;all native/font/audio/input ownership assertions;three repetitions for qualification. No forcedGC,cacheclear,baseline inflation,helper exclusion,favorable sample selection or changing tested content.",
+  "provenance": "Six-cycle source receipt run-VOxC8q and audit run-b4mi3wj5:2/2,7/7 at their recorded source revision. Preserve old long-runner bytes referenced by those hashes and all earlier results before editing. This addendum does not relabel sixcycles as acceptance or infer compiled-code memory retention from source construction.",
+  "limits": "Long-run results are still unknown. Observational housekeeping is a test revision; all new runs bind its current source and this addendum. Do not reuse older long-run passes as current qualification."
+}

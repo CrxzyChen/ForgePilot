@@ -1,0 +1,231 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { buildSync } from 'esbuild';
+import { createSelectedRenderAnimationFixture } from './selected-render-animation-fixture.ts';
+import { captureMaterialViewport } from '../fixtures/material-viewport-capture.ts';
+import { readRgbaCapture } from '../fixtures/read-rgba-capture.ts';
+import { NativeProjectSession } from '../../studio/workspace/project-session-service.ts';
+import { nativeRuntimeEvidenceSources } from '../r10/native-runtime-sources.ts';
+import { verifiedRustRegression } from '../r10/architecture-rust-regression.ts';
+import { runEngineGate } from './evidence.ts';
+import type { RuntimeRenderSnapshot } from '../../studio/contracts/runtime-session-protocol.ts';
+
+mkdirSync('artifacts/engine-functional/r15-full-studio-animation', {
+  recursive: true,
+});
+const output = mkdtempSync(
+    resolve('artifacts/engine-functional/r15-full-studio-animation/run-'),
+  ),
+  files: string[] = [];
+const raw = (name: string, value: unknown) => {
+  const path = join(output, name + '.json');
+  writeFileSync(path, JSON.stringify(value, null, 2) + '\n');
+  files.push(path);
+  return path;
+};
+const deps = buildSync({
+  entryPoints: [
+    'scripts/engine/selected-render-animation-fixture.ts',
+    'scripts/fixtures/material-viewport-capture.ts',
+    'studio/electron/renderer/EngineViewport.tsx',
+    'studio/model/model-import-preview-worker.ts',
+    'studio/workspace/studio-command-registry.ts',
+  ],
+  bundle: true,
+  platform: 'node',
+  packages: 'external',
+  write: false,
+  outdir: 'unused-full-studio-animation',
+  metafile: true,
+  logLevel: 'silent',
+});
+await runEngineGate(
+  'R15',
+  'r15-render-animation/1',
+  'full-studio-animation',
+  'SELECTED_ACTUAL_TWO_HOST_PARTIAL_NOT_ACCEPTED',
+  [
+    {
+      id: 'fresh512static32actors-four-parts-real-animation-worker-OBJ-text-ports-two-host-images-and-release',
+      async run() {
+        const regression = verifiedRustRegression();
+        files.push(
+          regression.report,
+          ...regression.runs.map((r: { log: string }) => r.log),
+        );
+        const fixture = createSelectedRenderAnimationFixture(output);
+        files.push(...fixture.files);
+        const session = await NativeProjectSession.open(
+          fixture.root,
+          resolve('target/debug/game-runtime.exe'),
+          { render: true },
+        );
+        const snapshots: RuntimeRenderSnapshot[] = [];
+        try {
+          for (let tick = 1; tick <= 150; tick++) {
+            assert.equal((await session.advance([[]])).failure, null);
+            if (tick === 4 || tick === 150) {
+              const snapshot = session.renderSnapshot(1, tick)!;
+              assert.equal(snapshot.payload.drawables.length, 640);
+              if (tick === 150)
+                assert(
+                  snapshot.payload.drawables
+                    .filter((d) => d.animation)
+                    .every(
+                      (d) =>
+                        d.animation?.schemaVersion === '1.8.0' &&
+                        d.animation.state.clipId === 'clip:walk',
+                    ),
+                );
+              snapshots.push(snapshot);
+              raw('sdk-' + tick, snapshot);
+            }
+          }
+        } finally {
+          await session.close();
+        }
+        const studio = await captureMaterialViewport(
+          output,
+          fixture,
+          snapshots,
+          files,
+          raw,
+          'game',
+          false,
+          true,
+        );
+        assert.equal(studio.samples.length, 2);
+        assert.equal(studio.assetReads, 1);
+        assert.equal(studio.animationReads, 4);
+        assert.equal(studio.textReads, 4);
+        // Ordinary viewport prepares four shared GLB material resources as well
+        // as four animation resources; it does not duplicate them per actor.
+        assert.equal(studio.modelReads, 4);
+        assert.equal(studio.animationMaximum, 1);
+        assert.equal(studio.animationActive, 0);
+        assert.equal(studio.activeTasks, 0);
+        assert.deepEqual(studio.stable.before, studio.stable.after);
+        assert.equal(studio.release.owned, 0);
+        const parity = [];
+        for (const snapshot of snapshots) {
+          const tick = snapshot.tick,
+            capture = join(output, 'player-' + tick + '.png');
+          const run = spawnSync(
+            resolve('target/debug/ai-game-player.exe'),
+            [
+              '--package',
+              fixture.packagePath,
+              '--smoke',
+              '4',
+              '--smoke-tick',
+              String(tick),
+              '--smoke-capture',
+              capture,
+            ],
+            {
+              windowsHide: true,
+              encoding: 'utf8',
+              timeout: 60000,
+              maxBuffer: 24 * 1024 * 1024,
+            },
+          );
+          raw('player-process-' + tick, {
+            exit: run.status,
+            error: run.error?.message,
+            stdout: run.stdout,
+            stderr: run.stderr,
+          });
+          assert(!run.error);
+          assert.equal(run.status, 0, run.stderr);
+          const report = JSON.parse(run.stdout);
+          assert.equal(report.framesPresented, 4);
+          assert.equal(report.drawableCount, 640);
+          assert.equal(report.capturedGpuFrame, true);
+          files.push(capture, join(output, 'studio-' + tick + '.png'));
+          const a = readRgbaCapture(capture),
+            b = readRgbaCapture(join(output, 'studio-' + tick + '.png'));
+          assert.equal(a.width, 1280);
+          assert.equal(a.height, 720);
+          assert.equal(b.width, a.width);
+          assert.equal(b.height, a.height);
+          let square = 0,
+            foreground = 0,
+            union = 0,
+            intersection = 0,
+            large = 0;
+          for (let p = 0; p < a.width * a.height; p++) {
+            const fa = [0, 1, 2].some(
+                (c) => Math.abs(a.pixels[p * 4 + c]! - a.pixels[c]!) > 8,
+              ),
+              fb = [0, 1, 2].some(
+                (c) => Math.abs(b.pixels[p * 4 + c]! - b.pixels[c]!) > 8,
+              );
+            if (fa || fb) union++;
+            if (fa && fb) intersection++;
+            let max = 0;
+            for (let c = 0; c < 3; c++) {
+              const d = a.pixels[p * 4 + c]! - b.pixels[p * 4 + c]!;
+              square += d * d;
+              if (fa || fb) foreground += d * d;
+              max = Math.max(max, Math.abs(d));
+            }
+            if (max > 32) large++;
+          }
+          assert(union > 0);
+          const row = {
+            tick,
+            rmse: Math.sqrt(square / (a.width * a.height * 3)),
+            foregroundRmse: Math.sqrt(foreground / (union * 3)),
+            largeFraction: large / (a.width * a.height),
+            silhouetteIou: intersection / union,
+          };
+          parity.push(row);
+          assert(
+            row.rmse <= 8 &&
+              row.foregroundRmse <= 8 &&
+              row.largeFraction <= 0.02 &&
+              row.silhouetteIou >= 0.98,
+            JSON.stringify(row),
+          );
+        }
+        raw('parity', parity);
+        assert.notDeepEqual(
+          readRgbaCapture(join(output, 'studio-4.png')).pixels,
+          readRgbaCapture(join(output, 'studio-150.png')).pixels,
+          'Actual clock change did not change animated pixels',
+        );
+        return {
+          staticMeshes: 512,
+          actors: 32,
+          partsPerActor: 4,
+          actualSdkTicks: 150,
+          studioWindowCaptures: 2,
+          playerSurfaceFrames: 8,
+          animationWorkerLoads: 4,
+          actualSourceTextReads: 4,
+          actualObjReads: 1,
+          animationWorkerMaximum: 1,
+          stableTrackedGpuWork: 0,
+          finalOwnedGpuObjectsIncludingShaders: 0,
+          parity,
+          externalWatcher: 'READ_ONLY_SUBSCRIPTION_NOT_P83_HOST_INTEGRATION',
+          basicAnimation: '2',
+          controller3: 'NOT_IMPLEMENTED_UNAVAILABLE',
+          defaultLod: 'NOT_IMPLEMENTED',
+          full600FrameQualification: 'NOT_RUN',
+        };
+      },
+    },
+  ],
+  [
+    ...nativeRuntimeEvidenceSources(),
+    ...Object.keys(deps.metafile!.inputs),
+    'scripts/engine/check-r15-full-studio-animation.ts',
+    'docs/design/R15-RENDER-ANIMATION-CONTRACT.json',
+    'target/debug/game-runtime.exe',
+    'target/debug/ai-game-player.exe',
+  ],
+  () => files,
+);

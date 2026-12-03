@@ -10,9 +10,9 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-import { ProjectError } from '../studio/project/project-types.ts';
-import { StudioAssetJobBroker } from '../studio/workspace/studio-asset-job-broker.ts';
-import { StudioChangeSetService } from '../studio/workspace/studio-change-set-service.ts';
+import { ProjectError } from '../studio/contracts/project.ts';
+import { StudioAssetJobBroker } from '../studio/workspace/asset-jobs/index.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
 
 const repository = resolve(process.cwd());
@@ -21,7 +21,7 @@ const projectRoot = join(temporary, 'project');
 const kernelCliPath = join(repository, 'target', 'debug', 'kernelctl.exe');
 
 try {
-  cpSync(join(repository, 'examples', 'tank-arena'), projectRoot, {
+  cpSync(join(repository, 'fixtures', 'authoring', 'tank-arena'), projectRoot, {
     recursive: true,
     filter: (source) =>
       !['.git', '.aigame', 'out', 'dist'].includes(
@@ -89,25 +89,30 @@ try {
   );
   assert.equal(broker.run(regeneration.id).status, 'awaitingReview');
 
-  const proposed = broker.select(review.id, review.candidates[0]!.id, 'human', {
-    reason: 'accepted after side-by-side Studio review',
-    artDirectionSkillId: 'skill:tank-art-direction-v1',
-    artDirectionSkillHash: 'a'.repeat(64),
-    assetBriefId: 'asset-brief:p29-player-tank',
-    assetBriefHash: 'b'.repeat(64),
-    sourceHashes: ['c'.repeat(64)],
-    license: 'provider-output-terms-reviewed',
-    restrictions: ['no trademarked insignia'],
-    importSettings: { filter: 'nearest', alpha: true },
-    references: [
-      {
-        scene: 'scenes/main.game.json',
-        objectId: 'tank:player',
-        componentId: 'tank:player/sprite',
-        property: 'texture',
-      },
-    ],
-  });
+  const proposed = await broker.select(
+    review.id,
+    review.candidates[0]!.id,
+    'human',
+    {
+      reason: 'accepted after side-by-side Studio review',
+      artDirectionSkillId: 'skill:tank-art-direction-v1',
+      artDirectionSkillHash: 'a'.repeat(64),
+      assetBriefId: 'asset-brief:p29-player-tank',
+      assetBriefHash: 'b'.repeat(64),
+      sourceHashes: ['c'.repeat(64)],
+      license: 'provider-output-terms-reviewed',
+      restrictions: ['no trademarked insignia'],
+      importSettings: { filter: 'nearest', alpha: true },
+      references: [
+        {
+          scene: 'scenes/main.game.json',
+          objectId: 'tank:player',
+          componentId: 'tank:player/sprite',
+          property: 'texture',
+        },
+      ],
+    },
+  );
   assert.equal(proposed.status, 'awaitingImportApproval');
   assert.equal(readFileSync(scenePath, 'utf8'), sceneBefore);
   assert.equal(registry.snapshot().assets.length, assetsBefore);
@@ -195,13 +200,13 @@ try {
   // An agent may re-propose an already selected candidate on a new project
   // baseline, through the same reviewed ChangeSet service (without selecting
   // or paying again). The broker must follow that exact replacement record.
-  const staleImport = resumedBroker.select(
+  const staleImport = await resumedBroker.select(
     review.id,
     imported.selectedCandidateId!,
   );
   const staleChange = resumedChanges.read(staleImport.importChangeSetId!);
   resumedChanges.reject(staleChange.id);
-  const replacement = resumedChanges.propose({
+  const replacement = await resumedChanges.propose({
     summary: 'Rebase reviewed import without regenerating',
     operations: staleChange.operations,
   });
@@ -244,8 +249,8 @@ try {
   const tamperReview = broker.run(tamper.id);
   const tamperCandidate = tamperReview.candidates[0]!;
   appendFileSync(join(projectRoot, tamperCandidate.path), '<!-- tampered -->');
-  assert.throws(
-    () => broker.select(tamper.id, tamperCandidate.id),
+  await assert.rejects(
+    async () => await broker.select(tamper.id, tamperCandidate.id),
     (error: unknown) =>
       error instanceof ProjectError &&
       error.code === 'ASSET_CANDIDATE_HASH_MISMATCH',

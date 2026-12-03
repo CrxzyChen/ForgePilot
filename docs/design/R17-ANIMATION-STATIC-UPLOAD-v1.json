@@ -1,0 +1,19 @@
+{
+  "identity": "r17-animation-static-upload/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "protocol": "Route animation immutable prototype creation through existing native-player-static-upload-events/1. No protocol/version/category changes; control9 and later retain read-static-uploads. Frame events1/2 still exclude these calls because they belong to the separately requested static channel.",
+  "capture": "Record actual static-mesh-vertices, static-mesh-material-settings and embedded static-mesh-texture CPU calls. Supply the already verified published mesh path and hash at all three animation preparation sites, including selected held draws and node draws. A model recipe path is not the uploaded GLB path. Cache hits generate no upload records. No new resource reads, hashing, polling or cache invalidation for observation.",
+  "resourceMeaning": "Verified mesh file identity, not uploaded buffer byte hash, unique actor/part/referrer or import-time tick. Direct synthetic model tests without a published path must explicitly report RESOURCE_PATH_UNAVAILABLE and no content hash.",
+  "bounds": {"events":256,"dataBytes":524288,"nativeReplyBytes":540672,"pendingRequests":1,"deadlineMs":2000},
+  "acceptance": [
+    "Before product changes, actual GPU selected-animation cold render must demonstrate missing static prototype calls, with original source snapshots and exact failed test identity preserved.",
+    "Actual GPU: exact cold bytes and admitted mesh identities, observed/unobserved pixel parity, same tick/held/warm refresh/source-only revision without duplicate static calls, mesh revision/rejection, release/recreation, texture mip and color-space sharing, budget rejection and partial upload failure. Retain existing cap/cancellation unit assertions and explicit device ignores.",
+    "Preserve original Player test identities/assertions; run relevant original selected-animation, derived-upload and static-upload GPU cases, full Player nonignored cases, current binary build and actual dependency guard. Report ignored cases separately.",
+    "Ordinary compiler-admitted SDK10 512-static/32-actor/128-skin window on current binary: bounded manual static reads, actual verified mesh identities for any captured prototype calls, normal teardown. Sampling may miss cold calls; never force churn or fabricate records. Controlled GPU proof is separate from ordinary SDK admission.",
+    "Existing host/MCP/Workbench static channel delivery requires refreshed current-binary evidence before claiming that delivery. Native-only evidence does not establish host/GUI, exhaustive call coverage, observer overhead or full performance qualification."
+  ],
+  "excludes": ["renderer-construction-before-request","animation-derived-skin-buffers-in-frame-channel","nonselected-dynamic-animation-upload-sites","gpu-generated-data-allocation-copy-readback","other-uninstrumented-upload-sites"],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

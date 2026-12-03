@@ -1,0 +1,70 @@
+{
+  "identity": "gltf-standard-pbr-import/1",
+  "date": "2026-10-26",
+  "scope": "Standard glTF metallic-roughness admission through the existing static model importer",
+  "baseline": {
+    "tripoCandidateSha256": "58568349faaa528afc4dcd2f1b9c907c89ac3846bae57ac7cee7878178f25e34",
+    "failure": "METALLIC_ROUGHNESS without private forgepilotPbr marker",
+    "legacyMaterialCheck": "check-p37-gltf-material.ts passed before changes",
+    "existingFailure": "check-p37-material-conversion.ts already fails its final BLEND-rejection assertion; alpha blending is supported by the current importer. Preserve this failure, outside this repair."
+  },
+  "contract": {
+    "newImportDescriptor": "forgepilot-gltf/2",
+    "standardMaterial": "Map glTF factors including defaults and zero values to internal PBR, preserving base color, normal, metallic-roughness, occlusion and emissive channels and sampling metadata",
+    "legacyDescriptors": "forgepilot-gltf/1 reconstructs using its original marker-gated semantics; explicit reimport uses /2 and the existing identity/conflict/rollback checks",
+    "legacyExports": "forgepilot-glb/3 materials with stable materialId and without a PBR marker retain their authored legacy or Toon mode",
+    "obj": "Keep OBJ conversion semantics unchanged",
+    "animation": "Keep the separate animation importer on its existing marker-gated contract; this revision changes static model imports",
+    "validation": "Retain finite/range/reference/image/hash/UV/extension/budget checks, private marker validation and mode conflicts",
+    "sourceOwnership": "Never modify external source bytes or inject a private marker into the source",
+    "lossyConversion": "base-color-only remains an explicit, reported operation, never an automatic fallback",
+    "execution": "Import preparation only; no changes to rendering threads, GPU algorithms or ordinary Tick work"
+  },
+  "validation": {
+    "result": "PASSED_WITH_RECORDED_BASELINE_FAILURE",
+    "evidence": "artifacts/gltf-standard-pbr-import-dF8Zok/result.json",
+    "candidate": "Strict admission and all three 2048x2048 source images preserved; source SHA-256 unchanged; 19759 triangles",
+    "paths": [
+      "Source MCP inspect",
+      "Built Studio selected-file inspection and imported preview worker",
+      "Real Electron model preview renderer",
+      "Native Player two-view observation"
+    ],
+    "lifecycle": [
+      "Import through approved ChangeSet",
+      "Reopen",
+      "Stale descriptor rejection",
+      "Material edit",
+      "Reimport retains edits and maps",
+      "Rollback",
+      "Export/reimport retains maps",
+      "Persisted /1 reopen",
+      "Explicit /1 to /2 migration and rollback"
+    ],
+    "checks": [
+      "check-gltf-standard-pbr.ts",
+      "check-p37-gltf-material.ts",
+      "check-p37-gltf-document.ts",
+      "check-gltf-standard-pbr-import.ts with recorded candidate",
+      "check-tripo-assets.ts with isolated compute-service directory",
+      "check-p48-animation-glb.ts",
+      "Scoped TypeScript diagnostics: 0",
+      "Targeted oxlint",
+      "Isolated Electron build"
+    ],
+    "build": "artifacts/gltf-standard-pbr-build/electron",
+    "finalBuildPreview": "artifacts/gltf-standard-pbr-final-worker.json (passed; three images and 19759 triangles)",
+    "initialHarnessFailures": [
+      "MCP test capture exceeded its 16 MiB stdout buffer; bounded 64 MiB capture passed",
+      "Independent selected paths have different semantic IDs; texture hashes, factors and samplers compared instead",
+      "First Tripo regression run timed out in shared proposal computation; fresh isolated compute-service run passed"
+    ],
+    "baselineFailureUnchanged": "check-p37-material-conversion.ts final BLEND-rejection assertion is already invalid for current alpha support; no claim that this historical suite passes",
+    "limits": [
+      "No new Tripo request",
+      "Original game project and candidate unchanged",
+      "No gameplay-scene replacement or art-quality acceptance",
+      "Running Studio not restarted or replaced; final build verified in isolation"
+    ]
+  }
+}

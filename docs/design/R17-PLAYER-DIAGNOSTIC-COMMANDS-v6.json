@@ -1,0 +1,13 @@
+{
+  "identity": "r17-player-diagnostic-commands/6",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "selection": "Explicit session/6 selects native-player-control/5. Resources return native-player-renderer-resources/2; GPU retains main/shadow observation/2. All prior explicit versions retain their previous schemas and exclusions.",
+  "data": "Resources/2 adds dynamicPayloadBytes.spriteInstances and spriteWork {bufferAllocations,bufferReleases,outputUploads,outputBytes}. These are actual current renderer-owned buffer payload and existing cumulative per-device-generation counters. Owned total includes the sprite payload; remove only sprite-instance-buffers from explicit unaccounted categories. Buffer allocation/release counts are even, retired <= allocated, resident bytes equal (allocated-retired)*40 for the current 64+16-byte pair. Do not present cumulative upload bytes as resident bytes, observation Tick as upload Tick, or payload as physical VRAM.",
+  "delivery": "Manual ordinary human command, source and isolated bundled MCP, and Studio diagnostic panel; no automatic polling or retained history. Display sprite payload and explicit cumulative allocation/release/upload counts. Preserve owner, request, source and session checks, cancellation, witnessed close, stale-reply discard and old sessions.",
+  "bounds": "Keep one request, two-second native resource deadline, 256 records/32 aliases/8192 draws/524288-byte resource data, 540672-byte native frame and 1MiB command data. Validation is exact and rejects unknown fields, unsafe integers and inconsistent totals/counters. No public pointer or private slot.",
+  "acceptance": ["Freeze native control/5 and ordinary session/6 rejection baselines before edits.", "Actual ordinary native windows read both resource categories, positive sprite work where sprites exist and zero when absent, preserve main/shadow GPU and complete close.", "Strict host negative cases cover wire version, arithmetic, parity, monotonic counters and malformed data; old protocols regress unchanged.", "Source/bundled ordinary entry journeys, controlled latest-only UI and complete Workbench with narrow/150% review verify delivery and cleanup."],
+  "limits": "No per-sprite file/field/upload-Tick attribution, GPU upload/compute time, complete resource categories, physical VRAM, memory trend or performance qualification. Second physical audio endpoint stays DEFERRED_NOT_RUN; formal progress and dependencies unchanged.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

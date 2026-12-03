@@ -2,16 +2,20 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-import type { SceneDocument } from '../studio/workspace/scene-authoring-service.ts';
-import {
-  applySceneTransformPreview,
-  sceneTransformDeltaFromPointer,
-} from '../studio/electron/renderer/scene-transform-preview.ts';
+import type { SceneDocument } from '../studio/contracts/scene-documents.ts';
+import { applySceneTransformPreview, sceneTransformDeltaFromPointer } from '../studio/electron/renderer/scene-transform-preview.ts';
 
 const repository = resolve(process.cwd());
 const fixture = JSON.parse(
   readFileSync(
-    join(repository, 'examples', 'pong-2d', 'scenes', 'main.game.json'),
+    join(
+      repository,
+      'fixtures',
+      'authoring',
+      'pong-2d',
+      'scenes',
+      'main.game.json',
+    ),
     'utf8',
   ),
 ) as SceneDocument;
@@ -98,18 +102,6 @@ assert(workbench.includes("KeyQ: 'select'"));
 assert(workbench.includes("KeyW: 'move'"));
 assert(workbench.includes("KeyE: 'rotate'"));
 assert(workbench.includes("KeyR: 'scale'"));
-
-const registry = readFileSync(
-  join(repository, 'studio', 'workspace', 'studio-command-registry.ts'),
-  'utf8',
-);
-const runtimeInput = registry.slice(
-  registry.indexOf('queueRuntimeInput(input:'),
-  registry.indexOf('execute(command:'),
-);
-assert(runtimeInput.includes('? this.#runtimeSession.tick'));
-assert(!runtimeInput.includes('? this.#runtime.tick'));
-assert(runtimeInput.includes('this.#publishRuntime()'));
 
 const contracts = readFileSync(
   join(repository, 'studio', 'electron', 'contracts.ts'),

@@ -1,0 +1,9 @@
+{
+  "identity": "n08-viewport-continuation-owner/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "before": "D:\\game-creator\\artifacts\\engine-product\\N08\\viewport-continuation-owner-before-xlbrvce_\\result.json",
+  "finding": "Mounted scheduler trace has0creations/0cancellations during141content installs, but30of36preparation tasks return idle. Preparation is still gated by changing React content/epoch even though the existing GPU candidate owns its entire original detached input. Ordinary run still overloads at266.",
+  "change": "Give each mounted scheduler an opaque empty private owner token. A pending presentation retains the token of the ordinary RAF that created it. Preparation may resume only that existing candidate with the same mounted-owner token; it does not read current content or new resource closures. Current content freshness, scope/resource comparison, cancellation and actual publication remain in ordinary RAF. No candidate can be started or drawn by preparation; hide/unmount and resource/context disposal still cancel through the existing owners.",
+  "bounds": "Token contains no callback/DTO/resource references. At most one candidate/canvas and one mount token remain; disposal cancels both scheduled handles. First validated picture is still required before tasks; max2tasks perRAF, full output validation and5000ms watchdog unchanged.",
+  "checks": "Original complete-frame overlapping121/135, two-context pending-image/input, device/owner teardown, scheduling and frame-source assertions. New owner tokens must differ across mounts and stale callbacks cannot address replacement owners. Run current ordinary diagnostic and window; retain initial failures and no timing claim without measurement."
+}

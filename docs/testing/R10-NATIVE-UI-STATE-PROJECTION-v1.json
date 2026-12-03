@@ -1,0 +1,14 @@
+{
+  "version": "r10-native-ui-state-projection/1",
+  "scope": "NativeProjectSession committed UI projection and bounded change journal",
+  "assertions": [
+    "Convert only dirty bound component keys or bound members of changed objects",
+    "One state shared by nodes is read once per invalidation and fans out to its bindings",
+    "Missing, disabled or effectively hidden members produce inactive presentation",
+    "Coalesce unconsumed changes per document/node; return immutable fields",
+    "128 idle ticks perform zero additional UI conversions or node changes",
+    "Restore replaces the projection from authoritative components; failed tick adds no changes"
+  ],
+  "qualification": "NOT_RUN",
+  "notCovered": ["Worker transport", "Studio window publication", "Player rendering", "performance qualification"]
+}

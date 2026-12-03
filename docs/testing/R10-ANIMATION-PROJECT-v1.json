@@ -1,0 +1,9 @@
+{
+  "version": "r10-animation-project/1",
+  "selection": "native-scene-animation/1 on native-project/5 through /8",
+  "source": "Project-relative JSON native-animation-clocks/1; bound scene animation:clock components; fixed engine schema injected by compiler",
+  "limits": {"sourceBytes": 1048576, "instances": 4096, "animations": 256, "clipsPerAnimation": 256},
+  "assertions": ["ordinary loader and TypeScript module path", "explicit selection and strict source schema", "reject missing/duplicate bindings and custom engine schema", "source modification changes revision and invalidates cached definition", "direct and Worker save continuation"],
+  "exclusions": ["renderer projection", "animation events", "dynamic instance lifecycle", "full P61-03 qualification"],
+  "qualification": "NOT_RUN"
+}

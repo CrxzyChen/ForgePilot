@@ -1,0 +1,54 @@
+{
+  "identity": "r16-pcm-warm-cache-proposal/1",
+  "task": "P85-01-C4",
+  "product": "studio/electron/renderer/native-audio-web-device-v2.ts",
+  "productSha256": "98612c591f8581418ceeb8a41dbf0742cd135eb7b0c1a86e71edc7254b837d12",
+  "arms": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate"
+  ],
+  "cycles": 30,
+  "clipsPerCycle": 4,
+  "nativeRate": 48000,
+  "hypothesis": "Keep a bounded renderer-owned cache of content-hash/sample-rate-identified PCM across scene/output retirement; still consume and hash encoded bytes on every request. Test whether removing repeated native decode materially lowers residency.",
+  "requirements": [
+    "720 decoded-result requests across six fresh sequential parents; baseline native decode120 per arm versus candidate4, explicitly not equal decoder work.",
+    "Every decoded channel exact SHA256 equality across all arms and cycles",
+    "Proposal retains privately owned verified PCM; this conflicts with current scene-close all-owner retirement and needs an explicit owner decision before product integration.",
+    "Sample-rate replacement, concurrent decodes and invalid-byte recovery preserve results",
+    "No forcedGC, memory caps, trims, changed warm point, or baseline subtraction from formal qualification"
+  ],
+  "signal": {
+    "allThreePairsLower": true,
+    "minimumMedianPeakRendererReductionMiB": 8,
+    "maximumCandidateToBaselinePeakRatio": 0.8
+  },
+  "decision": "If predeclared signal passes, present concrete cache/validation/lifecycle proposal for owner decision; do not silently alter frozen assertions or claim original workload passes.",
+  "scope": "Private proposal only; no product or frozen acceptance change. Native decode count intentionally differs and is reported. Cached buffer sharing/playback not yet qualified.",
+  "status": "PROPOSAL_NOT_AUTHORIZED_FOR_FROZEN_CONTRACT_CHANGE",
+  "proposal": {
+    "owner": "renderer document; separate from scene/device owners",
+    "capacityBytes": 8388608,
+    "capacityEntries": 32,
+    "key": "SHA256 of admitted encoded bytes + decoded sample rate + engine decoder revision",
+    "validation": "Every project/resource request must still validate token, path/content identity, clip metadata and current bytes. Cached PCM must be privately owned and immutable to consumers.",
+    "retirement": "Stop all voices and close device contexts on scene/output close; release scene leases. Cache retains only verified PCM within its published budget until eviction or renderer close.",
+    "requiredFurtherWork": [
+      "Production ownership/lifetime design",
+      "Actual playback and retired cursor validation",
+      "Pending-load cancellation and error handling",
+      "Mutation/hash/version/metadata invalidation and bounded eviction",
+      "Original full30cycle workload and32MiB budget; no claimed qualification from isolated probe"
+    ]
+  },
+  "frozenConflict": {
+    "source": "docs/design/R16-DELIVERY-CONTRACT.json",
+    "existing": "scene exit/host close clears all owners and cancels pending work",
+    "assertion": "Original lifecycle checks currently require four native decodes per session; warm reuse would change this operation count.",
+    "needsOwnerDecision": "Allow explicit renderer-cache ownership across sessions and revise only the decode-count assertion to distinguish requests/hash verification from native decodes. Preserve every30cycle workload, every frame/audio pair, source validation, retirement checks and32MiB threshold."
+  }
+}

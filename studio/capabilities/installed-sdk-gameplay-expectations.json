@@ -1,0 +1,31 @@
+{
+  "version": "n17-gameplay-sdk-expectations/1",
+  "contract": "N14-08/N14-10/N15-02/N15-03/N15-04",
+  "operations": [
+    {
+      "name": "ctx.getGamePause",
+      "minManifest": 2,
+      "requiredCapability": "native-game-pause/1"
+    },
+    {
+      "name": "ctx.setGamePaused",
+      "minManifest": 2,
+      "requiredCapability": "native-game-pause/1"
+    },
+    {
+      "name": "ctx.getGameState",
+      "minManifest": 2,
+      "requiredCapability": "native-game-flow/1"
+    },
+    {
+      "name": "ctx.setGameState",
+      "minManifest": 2,
+      "requiredCapability": "native-game-flow/1"
+    },
+    {
+      "name": "ctx.requestGameFlow",
+      "minManifest": 2,
+      "requiredCapability": "native-game-flow/1"
+    }
+  ]
+}

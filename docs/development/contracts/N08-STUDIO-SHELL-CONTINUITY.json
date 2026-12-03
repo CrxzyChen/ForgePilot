@@ -1,0 +1,14 @@
+{
+  "version": "studio-shell-continuity/1",
+  "status": "BASELINE_NOT_RUN",
+  "scope": "Ordinary Studio shell continuity during idle, continuous simulation, pause and stop; investigate owner-reported whole-window flicker before further input latency optimization.",
+  "invariants": [
+    "No main-frame navigation, renderer replacement or shell/titlebar/activity-bar DOM replacement while staying in the same project.",
+    "No window hide/show cycle during continuous simulation.",
+    "Static titlebar and activity-bar pixels remain identical across sampled composed frames within each settled lifecycle phase.",
+    "Keep actual failure and pixel-difference evidence; sampled captures do not prove every OS-presented frame is flicker-free.",
+    "No foreground activation, active-client restart, global GPU disabling or timing-budget relaxation."
+  ],
+  "acceptance": "NOT_RUN",
+  "latencyQualification": "NOT_RUN"
+}

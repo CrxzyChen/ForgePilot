@@ -1,0 +1,59 @@
+{
+  "identity": "r17-gui-cold-build-observer/2",
+  "status": "FROZEN_BEFORE_POST_FIX_GUI_BUILD_PILOT",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "originalCases": [
+    "P88-02-C4",
+    "P89-01-C4",
+    "P89-02-C2"
+  ],
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "prepared": "artifacts/engine-functional/r17-workbench-authoring-cost/prepared-BZSSDJ/prepared.json",
+  "presets": [
+    "2d",
+    "3d",
+    "mixed"
+  ],
+  "profiles": [
+    "development",
+    "release"
+  ],
+  "pilot": {
+    "sessions": 6,
+    "buildsPerSession": 1,
+    "schedule": "preset then profile, one fresh private application and source-only project clone for each build"
+  },
+  "coldDefinition": "Fresh ordinary private Electron application, fresh source-only clone without prior build output/report, first GUI build in that session. OS filesystem cache and already prepared native tools are not cold. App launch-to-result includes startup/readiness/navigation; renderer activation-to-result is a separate endpoint. Do not subtract caller and renderer clocks.",
+  "entry": "Activate the ordinary Development or Release button in the visible Workbench build panel. Production bridge, arguments, promise and result remain unchanged. Do not call a build API directly as a substitute for GUI activation.",
+  "observation": "A private additional sandboxed session preload records only actual studio:game-build:run invocation and complete reply. Main receives the journal but does not wrap the production build handler. Observer serialization and delivery remain in measured behavior. No unobserved-equivalence or internal-stage attribution claim.",
+  "endpoints": [
+    "actual renderer reply",
+    "matching complete report in DOM with visible heading",
+    "first animation callback",
+    "second animation callback",
+    "caller launch-to-complete sampled result"
+  ],
+  "visibleResult": "Reject a preexisting build report. Require the next unique actual reply for the chosen profile and renderer time origin, complete report object equality, visible enabled button before activation, visible report heading after settlement, and ordinary build success. Full report bytes need not fit on screen; a heading rectangle is not proof every report line was displayed. Scripted DOM activation is not physical input; animation callbacks are not compositor presentation.",
+  "validation": "Check ordinary persisted report and every packaged file/ZIP byte hash, unchanged complete source inventory, normal project/application close and exact source/binary/tool bindings. Preserve all errors and artifacts. Do not launch while the existing authoring matrix, its verifier or capture-cost pair actors are active.",
+  "limits": {
+    "contentSize": [
+      1440,
+      920
+    ],
+    "buildDeadlineMs": 60000,
+    "observerTimeoutMs": 90000,
+    "startupTimeoutMs": 120000,
+    "replyBytes": 134217728,
+    "deliveryJournalBytes": 268435456
+  },
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "remaining": "This profile prepares six functional observer sessions only. It does not replace formal latency sampling: each applicable preset/profile/entry still requires three independent repetitions with8fixed warm and100measured observations, original60000ms cold-build deadline and all failures retained. A future full-collection profile must freeze its exact schedule and retention before running. Observer perturbation, complete internal phases, memory and formal dependencies remain separate.",
+  "supersedes": "docs/testing/R17-GUI-COLD-BUILD-OBSERVER-v1.json",
+  "productRevision": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-workbench-authoring-cost\\current-authoring-revision-njp6019e\\revision.json",
+    "sha256": "2497f96fccc1bc74eb6ff7e1fe066b169948a25f3055eaee70f21864d9a23c99"
+  },
+  "prerequisitePair": "docs/testing/R17-WORKBENCH-CAPTURE-COST-PAIR-v2.json",
+  "revisionScope": "Same six fresh GUI build sessions, ordinary Development/Release buttons, limits, timing, full report/ZIP checks and no performance qualification. Select the rebuilt list-work-repair application only after its independently verified18-session capture pair; require matching prepared app and product revision. Old unexecuted v1tools remain preserved."
+}

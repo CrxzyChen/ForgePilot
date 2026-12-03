@@ -1,0 +1,21 @@
+{
+  "identity": "n08-input-stage-cpu/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-6xKEjn/capture-LbAACc/result.json",
+  "method": "Same120input diagnostic with original opt-in CPU observer. Preserve original bounded last128completed transactions (not full input coverage), no added scheduling/polling, no timer queries. Snapshot at trace end; native device retirement disposes context owner. CPU phase durations exclude generator suspension but include synchronous driver waits. Trace bound32768already frozen for queue events; adapt only original latency analyser optional trace bound16384 to32768, keeping all input/PNG/audit/retirement assertions and five corruption controls.",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\input-stage-refresh.mjs",
+      "sha256": "adcda1d1a4194b85d9621b0b5ec70fb7693fe60fa6e8ae816d7339a69b504595"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\input-stage-cpu.mjs",
+      "sha256": "d270f3dab07804b8e82df57ce4febc119d0f84e821103c9c4c8b647d367ff255"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-cpu-phase-observer.ts",
+      "sha256": "039251181dbb059b6e91ec4bb1de420a36be082558a427df06e8274ba2c0dded"
+    }
+  ],
+  "qualification": "DIAGNOSTIC_NOT_QUALIFICATION"
+}

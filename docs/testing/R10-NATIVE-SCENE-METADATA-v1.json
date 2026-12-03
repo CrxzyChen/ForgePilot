@@ -1,0 +1,21 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "fixtureRevision": "native-scene-metadata/1",
+  "scope": "Scene source metadata, hidden objects and already-expanded prefab instances",
+  "expectations": [
+    "Scene names, order, IDs, flags and unique object/component identities obey the source Scene schema before native process startup",
+    "visible=false preserves native components and script execution but produces a drawable with visible=false",
+    "locked is an editor constraint and does not stop script writes",
+    "prefab is authoring provenance on an already-expanded Scene object, not a request to instantiate or read another file during playback",
+    "Changing source metadata changes the project revision; checkpoint restore preserves the session's source metadata",
+    "Empty Tick and gameplay-only writes do not reconvert hidden static objects",
+    "Electron draws zero magenta pixels for a hidden shape at (4,2), before and after native input",
+    "Malformed flags/identity/order and duplicate IDs reject; parent hierarchy and disabled state remain explicitly unsupported until native adapters are implemented"
+  ],
+  "operations": "Copy native-render-2d; hide and lock actor, add prefab provenance, advance with input:move=1, checkpoint/advance/restore, validate hidden drawable and authoritative x=1; reject malformed metadata variations",
+  "assertions": "Exact error codes, values and immutable payload reuse; no performance qualification claim",
+  "command": "node scripts/check-r10-native-scene-metadata.ts; node scripts/check-r10-native-render-electron.ts",
+  "result": "artifacts/r10-native-scene-metadata-v1/result.json",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,22 @@
+{
+  "identity": "native-critical-path-observation/1",
+  "task": "N08-06",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "baseline": "artifacts/engine-product/N08/same-load-comparison-ch_d2u9w/result.json",
+  "method": "Derived observer binary from current ordinary Player body; only bounded passive CPU stage clocks and post-loop reporting. Reverse byte equality and source bindings required; no cadence, content, validation, queue, shader or present-mode change. Does not qualify ordinary performance.",
+  "phases": [
+    "items_decode",
+    "ui_append",
+    "camera_and_diagnostics",
+    "controller_prepare",
+    "controller_prepare_deferred",
+    "render_setup",
+    "residency_animation_materials_instances",
+    "surface_acquire",
+    "record_shadow_main_and_capture",
+    "submit_and_present",
+    "host_tail"
+  ],
+  "coverage": "Record all render callbacks including deferred/discarded attempts, independently of completed presentations. Maximum 20000 callbacks; truncation invalidates sample. Keep original 4200 presentation and 600 warmup / 3600 measured windows, retained original complete-frame CPU and GPU assertions.",
+  "decision": "Measure before changing critical paths. Select optimization from actual stage cost and deferred work; preserve full draw, input, frame-age and reliable-output semantics."
+}

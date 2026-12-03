@@ -1,0 +1,38 @@
+{
+  "identity": "r16-gpu-history-profile/1",
+  "status": "FROZEN_BEFORE_PROFILE_CONSTRUCTION",
+  "baseline": {
+    "profile": "artifacts/engine-functional/r16-gpu-timestamp-provider/inventory-ydm80prh/installed-gpu.wprp",
+    "profileSha256": "f3a6e682a2eaa051a136e475b6788761966310b3bf1c44fb8d9439b219f17895",
+    "manifest": "artifacts/engine-functional/r16-gpu-timestamp-provider/inventory-ydm80prh/manifest.stdout",
+    "manifestSha256": "d3d867992adda1f0b016f1b122d601e6105961593ee1e489ebd7006e698dde2b",
+    "fullReplay": "artifacts/engine-functional/r16-fresh-etl/run-y0cyg1uh/result.json",
+    "summary": "artifacts/engine-functional/r16-fresh-etl/run-y0cyg1uh/summary.txt",
+    "summarySha256": "b593c982634fadfe835909a085f1d139678bf86714ec670c407fab3a38979935"
+  },
+  "provider": "802ec45a-1e99-4b83-9920-87c98277ba9d",
+  "sourceKeywords": "0x277",
+  "addedKeywords": "0x4800",
+  "targetKeywords": "0x4a77",
+  "references": [
+    "https://raw.githubusercontent.com/microsoft/DxTimingCaptureLibrary/main/README.md",
+    "https://raw.githubusercontent.com/microsoft/DxTimingCaptureLibrary/main/samples/basic/EtwConfig.h",
+    "https://raw.githubusercontent.com/microsoft/DxTimingCaptureLibrary/main/third_party/dxgk/lddmcoreeventdefs.h"
+  ],
+  "procedure": "Verify frozen local profile/manifest/full-file summary hashes and primary source configuration. Preserve every original provider, collector, stack, buffer and merge setting; add only DXGK LongHaul0x800 and HistoryBuffer0x4000 to Keywords and CaptureStateOnStart, and give the derived profile a distinct identity. Validate using installed WPR -profiles and -profiledetails only. Preserve a failed candidate and every validation command. Reconstruct the original XML semantically to prove no other change. The original recorder and one-shot request remain unchanged.",
+  "cases": [
+    "historical-full-summary-and-current-manifest",
+    "exact-derived-profile-preserves-original-settings",
+    "installed-wpr-profile-parser",
+    "missing-keyword-and-unrelated-change-rejection"
+  ],
+  "scope": "A corrected capture configuration candidate only. The historical full summary lacks tasks108/147/148/259; the older selected native reader did not request147/148/259. Event keyword overlap does not prove driver emission. Microsoft sample targets D3D12; success on the ordinary Chromium D3D11 backend is unproven. No hardware-unsupported conclusion, no decoder can manufacture absent raw events, no main-pass/frame qualification from this preparation.",
+  "nextCaptureRequirements": [
+    "A fresh current-source workload request and authorization for any required privileged recording; never reuse the historical one-shot request.",
+    "Keep the ordinary backend, workload, original assertions and unobserved control; changing backend is not admission.",
+    "Read all emitted clock/history events, including task147/148/259, and preserve unknown schemas and data loss.",
+    "Prove target-device/context ownership, clock calibration and exact presented-frame association before timing admission. Missing events or unsupported emission remain NOT_AVAILABLE, not zero GPU work."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

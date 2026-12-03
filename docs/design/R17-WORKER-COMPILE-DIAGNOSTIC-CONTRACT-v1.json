@@ -1,0 +1,11 @@
+{
+  "identity": "r17-worker-compile-diagnostics/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": ["P88-02-C1", "P88-02-C2"],
+  "scope": "Carry the already frozen native-compile-diagnostics/1 through the existing native-session Worker error boundary on ordinary runtime startup, without changing compiler semantics or lifecycle handling.",
+  "detailsContract": "docs/design/R17-COMPILE-DIAGNOSTIC-CONTRACT-v1.json",
+  "preserve": ["Existing non-compiler worker error code/message/details and NATIVE_HOST_FAILED fallback", "NativeSessionHost rejected-open cleanup, failed session state, restart semantics and worker retirement", "No automatic success, fallback compiler, partially opened runtime or silent recovery"],
+  "verification": "Three original presets through human command registry, source MCP and ordinary private Rust/Electron MCP. Start malformed TypeScript with recordInputs false to reach Worker compilation. Record exact two TS codes/messages/UTF-16 spans; failed state has no active session. Restore exact sources, start one actual Tick, advance another Tick, stop and prove subsequent state is stopped. Preserve wire replies, historical baseline and exact actor assertions.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

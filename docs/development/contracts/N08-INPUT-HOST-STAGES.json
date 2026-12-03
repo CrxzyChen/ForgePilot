@@ -1,0 +1,143 @@
+{
+  "identity": "n08-input-host-stages/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "scope": "Current ordinary full120input/600warmup renderer queue plus bounded host input-specific six-stage timestamps, no scheduler/GPU/input semantics change. Host and renderer clocks are separate; only same-clock durations and explicit auditId/inputSequence/tick correspondence allowed.",
+  "baseline": "artifacts/engine-product/N08/control-reuse-queue-progress-b2awau0n/result.json",
+  "rejectedAlternative": "artifacts/engine-product/N08/instanced-overlap-progress-",
+  "events": {
+    "1": "existing fence submission;value1 main draw pending-timeout policy,0 controller output",
+    "2": "existing fence poll result",
+    "3": "validateAndPublish start",
+    "4": "validateAndPublish end",
+    "5": "RAF draw start",
+    "6": "RAF draw end with actual renderTick and pending flag",
+    "7": "preparation task start",
+    "8": "preparation task end status",
+    "9": "existing input-committed runtime store event, tick+applied inputSequence",
+    "10": "viewport frame source tick delivered",
+    "11": "warm candidate start tick",
+    "12": "prepare attempt latest tick",
+    "13": "candidate draw-ready barrier tick",
+    "14": "whole frame publication original candidate tick",
+    "15": "main draw fence still pending;previous/latest ticks",
+    "16": "RAF queued, schedule ID",
+    "17": "same RAF callback entered",
+    "18": "preparation task queued, schedule ID and requested delay0or4ms",
+    "19": "same task callback entered",
+    "20": "RAF canceled",
+    "21": "preparation task canceled"
+  },
+  "bounds": "32768 five-number rows; no overflow. Scheduler IDs separate from fence IDs; queued-before-trace events with ID0 are unobserved. Pending at end explicitly censored. Original load,120pixel/order/ledger/audio/retirement unchanged.",
+  "sources": [
+    {
+      "path": "studio/electron/renderer/webgl3d-renderer.ts",
+      "sha256": "d0c2e60d9dc2ed89e405ae5359bf8ea2632d369ff6b4a18b295b006c93b714c1"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    },
+    {
+      "path": "studio/electron/renderer/selected-skin-output-pool.ts",
+      "sha256": "3bbf7f7463dc63164d9f987b3ad207b8d79594d1692f815e962bd7f19f904fc6"
+    },
+    {
+      "path": "studio/electron/renderer/EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "studio/electron/renderer/workbench-runtime-store.ts",
+      "sha256": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6"
+    },
+    {
+      "path": "studio/electron/renderer/controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "studio/electron/renderer/skin-output-certificate.ts",
+      "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+    },
+    {
+      "path": "studio/electron/renderer/webgl-animation-skinner.ts",
+      "sha256": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593"
+    },
+    {
+      "path": "studio/electron/renderer/webgl-animated-model-resource.ts",
+      "sha256": "e40e16339de78bd4edd59020ecd1e037010a3541a4b299033ef0010f08dcc485"
+    },
+    {
+      "path": "scripts/engine-product/prepare-early-candidate-timeline.mjs",
+      "sha256": "9304cb175b9ce9397cff779fa9c4e8fde2c80d5ec24f623880c1b6e928bb329b"
+    },
+    {
+      "path": "scripts/engine-product/capture-input-causal-timeline.mjs",
+      "sha256": "00969f68413a1e6736c200c582a6ff8c10cb191f0a1447479503d2fb8f41e285"
+    },
+    {
+      "path": "scripts/engine-product/analyze-input-causal-timeline.py",
+      "sha256": "75ce4cad9ed892fd0fc40923691891c59080ad616af4ffc4af0f0d71ca9e28a7"
+    },
+    {
+      "path": "studio/electron/renderer/studio-animation-control-cache.ts",
+      "sha256": "5c3e0714bad2092b747b7288149e642880e483c056d1d54d7a47862f4a353d43"
+    },
+    {
+      "path": "studio/electron/renderer/studio-primitive-instance-pool.ts",
+      "sha256": "df55341c22a5af8c63627f9b90ffa5503fa594ee4069cf8831c9bd196f3c5a20"
+    },
+    {
+      "path": "studio/workspace/native-runtime-publication.ts",
+      "sha256": "24f880a2d07e8e8ef3dcf9d0d1ed19af92a3d21c62f5d5d14d651c40a5fbe333"
+    },
+    {
+      "path": "studio/presentation/selected-animation-actors.ts",
+      "sha256": "c68bb10d9c19eb4ae1d9b79e6d680cce23ea8ae25ad5aa4aff7e27063a1a1cae"
+    },
+    {
+      "path": "scripts/engine-product/current-control-queue.mjs",
+      "sha256": "a006285488126a81e648919501f9a3bb11721a7f8f1aea6270a27ba81c21e13e"
+    },
+    {
+      "path": "scripts/engine-product/prepare-current-presentation-queue.mjs",
+      "sha256": "e462f71e72daed8d9720418721a8467d8f780216422cf1ae89bc0d77a45c5f64"
+    },
+    {
+      "path": "scripts/engine-product/capture-current-presentation-queue.mjs",
+      "sha256": "8e828c8e8cf095d7e4083a6c45d6008d1f0e0a16125b486811ac4b39816c2c57"
+    },
+    {
+      "path": "scripts/engine-product/analyze-current-presentation-queue.py",
+      "sha256": "bc733fc4efb16a50343643882bb15325b00c6f81fb833b559238ea31509b9a9f"
+    },
+    {
+      "path": "studio/workspace/runtime-control-service.ts",
+      "sha256": "cfc12c8f1b9d6d612b07f8d6fe6f24ba4acaf30ca925b9436c8afff41c6550e0"
+    },
+    {
+      "path": "scripts/engine-product/input-host-stages.mjs",
+      "sha256": "a05fafaa96f204de9a60766bcd93e9415f3e054009454407827aecee7b4b7db8"
+    }
+  ],
+  "required": [
+    "All120 causal associations and original negative controls",
+    "Schedule ID uniqueness, FIFO time, one terminal perqueued callback, explicit trailing pending",
+    "Current observation alone does not establish causal GPU duration or physical display",
+    "Do not repeat earlier rejected preparation overlap without distinct evidence"
+  ],
+  "qualification": "NOT_RUN",
+  "parent": "docs/development/contracts/N08-CONTROL-REUSE-PRESENTATION-QUEUE.json",
+  "hostStages": [
+    "queued",
+    "request",
+    "reply",
+    "committed",
+    "publishing",
+    "published"
+  ],
+  "hostBounds": "2048 rows of stage,performance.now,auditId,inputSequence,targetTick, no history per empty Tick and no I/O while recording an input. Emit snapshot on existing timer-stop lifecycle after input loop; normal capture requires720rows,zerooverflow,oneactualmainPID/thread0,all120originalinput/ledger/pixel/retirementchecks. Preserve incomplete/failure outcomes.",
+  "interpretation": "request is immediately before invoking existing NativeSessionHost advance, reply after await resolves including IPC/decode/projection; not pure native execution. Publishing precedes existing immediate #emit and published follows it. Do not subtract independent clock timestamps or claim exact cross-process transport timing; renderer command-to-commit spans include other work."
+}

@@ -1,0 +1,19 @@
+{
+  "identity": "r15-studio-palette-byte-key/2",
+  "parent": "r15-studio-palette-byte-key/1",
+  "task": "P82-01",
+  "frozen": true,
+  "remainingDecisions": [],
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "before": "artifacts/engine-functional/R15/studio-frame-after/run-5SUoxx/result.json",
+  "diagnostic": "artifacts/engine-functional/R15/studio-phase-diagnostic/run-KH2Ck5/result.json",
+  "scope": "Replace manual typed-array byte spread with native single-byte TextDecoder encoding only. Both original acquire and batch acquireAll keep original validation and exact private byte identity. Original v1 performance regression remains evidence.",
+  "key": "Module-private latin1 decoder uses nonstreaming decode with explicit BOM preservation. Cold initialization decodes all256 byte values and requires exactly256 distinct single UTF16 code units; fail unavailable if the actual host cannot provide this injective mapping. Actual mapping may differ between JS hosts and is never serialized/shared across hosts. Same local bytes yield same key, every changed byte yields a distinct key, including signedzero, current byteOffset and length. No hash, lossy replacement, approximation or skipped validation.",
+  "ownership": "One bounded decoder and256-character cold definition per module; no palette cache/history. Keys belong to current output rows. Original256 row,64MiB immutable input,256MiB GPU and16MiB staging limits unchanged. Maximum validated palette1MiB. No public SDK/protocol changes.",
+  "cases": [
+    "Original key and pool/batch/model tests retained; actual Node and browser all256 mapping injectivity, no BOM stripping, offsets, signedzero, altered bytes and maximum1MiB",
+    "Actual acquire/batch sharing and unchanged finite/affine errors before hits, actual GPU validation and teardown",
+    "Ordinary two-host/cadence and original120warm600x3 retain16.7ms with all previous regressions explicit"
+  ],
+  "acceptance": "Partial construction only, no P82 qualification from key correctness or shorter encoding"
+}

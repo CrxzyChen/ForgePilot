@@ -1,3 +1,7 @@
+import type { WorkspaceHistorySummary } from '../contracts/commands/history.ts';
+import type { ProjectAsset } from '../contracts/commands/asset-jobs.ts';
+import type { NativeStudioInputSummary } from '../runtime-host/native-studio-input-audit.ts';
+import type { NativeStudioInputPolicy } from '../runtime-host/native-studio-input-policy.ts';
 export type WorkspaceFileKind =
   | 'scene'
   | 'prefab'
@@ -43,15 +47,29 @@ export type SceneWorldSummary = {
   entities: SceneEntitySummary[];
 };
 
-export type WorkspaceHistorySummary = {
-  canUndo: boolean;
-  canRedo: boolean;
-  undoLabel: string | null;
-  redoLabel: string | null;
-  transactionCount: number;
-};
-
 export type RuntimeSessionSummary = {
+  uiStateDelivery?: {
+    version: 'studio-committed-ui-delivery/1';
+    status: 'IDLE' | 'PENDING' | 'FAILED';
+    error?: { token: string; code: string; message: string };
+  };
+  hostScheduleOverload?: {
+    version: 'engine-host-schedule/1';
+    initialDebtNs: number;
+    tick: number;
+  };
+  nativeInput?: NativeStudioInputSummary;
+  nativeInputPolicy?: NativeStudioInputPolicy;
+  nativeReleaseControl?: {
+    version: 'native-release-control/1';
+    capacity: 256;
+    pending: number;
+    deferred: number;
+    queued: number;
+    cancelled: number;
+  };
+  backend?: 'game-runtime';
+  executionRevision?: string;
   status: 'stopped' | 'running' | 'paused' | 'completed' | 'failed';
   sessionId?: RuntimeSessionId;
   generation?: number;
@@ -76,6 +94,11 @@ export type RuntimeSessionSummary = {
     file: string;
     line: number;
     column: number;
+    endLine?: number;
+    endColumn?: number;
+    locationStatus?: 'AVAILABLE' | 'UNAVAILABLE';
+    diagnosticsStatus?: 'COMPLETE' | 'OMITTED_OVER_BUDGET' | 'OMITTED_INVALID';
+    pathStatus?: 'OMITTED_OVER_BUDGET';
   }>;
   timeline?: Array<Record<string, unknown>>;
   systemTrace?: Array<Record<string, unknown>>;
@@ -84,6 +107,7 @@ export type RuntimeSessionSummary = {
   renderSnapshot?: RuntimeRenderSnapshot;
   debugSnapshot?: RuntimeDebugSnapshot;
   audioEvents?: RuntimeAudioEvent[];
+  nativeAudioSnapshot?: import('../contracts/native-audio-delivery.ts').NativeAudioDeliverySnapshot;
   latestObservation?: RuntimeObservation;
 };
 
@@ -100,25 +124,40 @@ export type WorkspaceSnapshot = {
   }>;
   activeScene?: string;
   capabilities?: Array<Record<string, unknown>>;
-  assets: Array<Record<string, unknown>>;
+  assets: ProjectAsset[];
   inputActions?: Array<{ id: string; bindings: string[] }>;
   audioBuses?: Array<{ id: string; volume: number; muted: boolean }>;
   runtime: RuntimeSessionSummary;
   testRuns?: Record<
     string,
-    import('../runtime/runtime-test-reports.ts').RuntimeTestSummary
+    import('./runtime-test-reports.ts').RuntimeTestSummary
   >;
   history: WorkspaceHistorySummary;
   commands: string[];
 };
 
-export type WorkspaceCommandResult = {
+/** Authoring refresh projection; runtime arrives through its ordered publication. */
+export type WorkspaceMetadataSnapshot = Omit<WorkspaceSnapshot, 'runtime'>;
+
+/** The command owns its domain result; projections are selected by its effects. */
+export type WorkspaceCommandReceipt = {
   command: string;
   changed: boolean;
   message: string;
   data?: unknown;
-  snapshot: WorkspaceSnapshot;
-};
+} & (
+  | { refresh: 'none' }
+  | { refresh: 'runtime' }
+  | { refresh: 'authoring' }
+  | { refresh: 'files'; files: WorkspaceFile[] }
+);
+
+export type WorkspaceCommandResult = Omit<WorkspaceCommandReceipt, 'refresh'> & (
+  | { refresh: 'none'; snapshot?: never; runtime?: never; files?: never }
+  | { refresh: 'runtime'; runtime: RuntimeSessionSummary; snapshot?: never; files?: never }
+  | { refresh: 'authoring'; snapshot: WorkspaceSnapshot; runtime?: never; files?: never }
+  | { refresh: 'files'; files: WorkspaceFile[]; snapshot?: never; runtime?: never }
+);
 
 export type StudioDocumentKind =
   | 'overview'
@@ -126,6 +165,7 @@ export type StudioDocumentKind =
   | 'scene-3d'
   | 'game'
   | 'code'
+  | 'model'
   | 'prefab'
   | 'ui'
   | 'material'
@@ -180,10 +220,5 @@ export type StudioWorkspaceState = {
     filesCollapsed: boolean;
   };
 };
-import type {
-  RuntimeAudioEvent,
-  RuntimeDebugSnapshot,
-  RuntimeRenderSnapshot,
-  RuntimeSessionId,
-} from '../runtime/runtime-session-protocol.ts';
-import type { RuntimeObservation } from '../runtime/runtime-observation-service.ts';
+import type { RuntimeAudioEvent, RuntimeDebugSnapshot, RuntimeRenderSnapshot, RuntimeSessionId } from '../contracts/runtime-session-protocol.ts';
+import type { RuntimeObservation } from './runtime-observation-service.ts';

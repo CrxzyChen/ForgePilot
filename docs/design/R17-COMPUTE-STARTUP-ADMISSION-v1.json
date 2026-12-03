@@ -1,0 +1,21 @@
+{
+  "identity": "r17-compute-startup-admission/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_FIX",
+  "authority": [
+    "docs/architecture/0027-framework-owned-runtime-performance.md",
+    "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+    "studio/tasks/admission.ts"
+  ],
+  "scope": "Per-control-process outstanding shared-computation ownership, including discovery/handshake/submission and actual remote release. Central authoritative service retains2running+16waiting across all hosts. This client bound is18total, not18waiting and not a new executor.",
+  "limitFormula": "TASK_BUDGET.concurrency + TASK_BUDGET.waiting =18. Reject19th with structured TASK_BUSY before discovery/transport/payload queue. Cancellation/result alone does not release the local slot; confirmed closed or failure known before remote admission does. Unconfirmed remote release retains its slot; no fabricated closed or automatic replay.",
+  "baseline": "Real shared task client + discovery + authenticated local task transport + production coordinator. Hold serveTasks initialization before ready (fixed100ms), submit19, observe18pending+1immediateTASK_BUSY required, cancel then submit20th while startup still held (mustremainBUSY). Release initialization, require all accepted closed; submit18freshactualWorker computations and verify exact outputs/termination with no leaked slots. This is controlled startup fault evidence, not ordinary model performance.",
+  "verticalSlice": "After fix, rebuild isolated ordinary compute/MCP bundles and run existing actual write transport scenarios including source proposal/review/apply/inverse, preserving original assertions.",
+  "limits": [
+    "Does not bound raw stdin line, initial caller parsing/cloning, individual payload bytes, progress/media or RSS",
+    "Does not replace global service scheduling or add per-project parallel writes",
+    "A lost remote release is not a successful cleanup",
+    "No performance or full phase qualification"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,12 @@
+{
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "fixture": "512 native objects, 256 active counters, camera and gold rectangle; ArrowRight pressed events move actor +2 world units",
+  "inputSource": "Windows SendInput through computer-use sky.press_key, selected isolated Player window",
+  "sequence": ["Launch development Player with native-debug-controls", "F6 pauses; an already in-flight tick may finish", "ArrowRight sends press and release while paused", "F7 advances one tick and applies both inputs", "A second F7 receipt proves first step advanced exactly one tick", "F8 cancels and preserves the window", "Inspect actual displayed actor", "Alt+F4 closes the test window"],
+  "assertions": ["Real keyboard events produce exactly two accepted and applied action records, ordered press then release", "No rejected or silently dropped action", "Step receipts remain paused and successive settled step ticks differ by exactly one", "Actor x moves from 0 to 2, using inputEvents rather than polling a held value after release", "Cancellation completes, committed tick stops, window remains inspectable", "Debug observations are emitted only with explicit native-debug-controls and never enter game state"],
+  "scope": "OS keyboard and pause/step/cancel correctness. Not 500ms-overload input latency, GPU timestamps, release qualification, focus-loss while held, or full P59-03 acceptance.",
+  "debugObservation": "native-debug-observation/1 JSON on stderr at explicit controls and cancellation completion, with bounded input audit and current presentation snapshot",
+  "evidence": "artifacts/r10-native-os-input-v1/run-*/"
+}

@@ -1,0 +1,26 @@
+{
+  "identity": "native-host-input-observation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "task": "N08-09",
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\pose-input-admission-baseline-ly96ukly\\baseline.json",
+  "failure": "artifacts/engine-product/N08/studio-pose-input-Gyq4IV/capture-TYLMIN/input/result.json",
+  "diagnosis": "One initial plus six bounded instrumented windows were healthy; original failure remains unattributed. Additional state polling does not establish input reception/admission, so no diagnostic pass is performance qualification.",
+  "change": [
+    "Extend existing opt-in native-host-observation report, with no new configuration/SDK/host command. Ordinary observation-off behavior remains unchanged.",
+    "Record at most1024 window input/focus/decision rows with monotonic observation time, exact Tick and existing semantic action/receipt. Record overflow count explicitly; never silently truncate qualification. No per-Tick window event capture.",
+    "Enable existing bounded4096 NativeInputAudit only when existing host observation is selected; append final audit after worker retirement, retaining rejected/applied/cancelled identities.",
+    "Input observations at close are diagnostics, not added stdout protocol or synchronous IO per input. Existing32MiB exclusive report cap remains.",
+    "Keep all original frame/pose/ownership/hold assertions. Use fresh binary and isolated Studio for causal diagnosis, including controlled focus release; do not relabel old failure."
+  ],
+  "validation": [
+    "Original native host observation and input audit cases plus bounded event/overflow regression",
+    "Existing16 actual host selection/default/observed cases",
+    "Current isolated ordinary toolbar with explicit diagnostic observation; inspect key reception, focus, acceptance and application identity"
+  ],
+  "sourceHashes": {
+    "crates/player/src/main.rs": "7eb8f7ceeeb2ca8f1000a769431fa12cbea7be58c49e7ebc8a41411d789b244b",
+    "crates/player/src/native_host_observation.rs": "2212dd1b83592fa0037a2ff776ab3fd80e93c680126866d5f41ab7dbf0643c01",
+    "crates/player/src/native_input_audit.rs": "2386b6efd6de9e8c084408aad1271b32f67178c666f23f5c3a1c826f71501fbd",
+    "studio/workspace/native-preview-observation.ts": "4e3ce41bdd006930a4075190d4b74683baffc3f8a6a84bec6e04b1ce5d7d05a9"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "identity": "r17-async-authoring-phases/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases": [
+    "P87-02-C3",
+    "P89-02-C2"
+  ],
+  "selection": "Internal WorkspaceCommandCostObserver explicitly selects workspace-command-cost/3. Add change.propose and change.review.file to the existing ordinary command labels. No public GUI/MCP/SDK command or automatic observer activation.",
+  "asyncPhases": {
+    "authoring-preview-request": "Real registry preparation request through its result and domain cleanup.",
+    "authoring-source-validation": "Actual async source fingerprint validation after proposal preparation.",
+    "review-input-module-load": "Actual awaited import of the selected file-review input parser.",
+    "review-worker-module-load": "Actual awaited import of the file-review worker executor.",
+    "review-worker-request": "Actual selected text review worker result including executor cleanup.",
+    "compute-service-discovery": "Actual shared computation service acquire/discovery promise.",
+    "compute-submit": "Actual service submission/admission acknowledgment promise; not isolated server queue time.",
+    "compute-result": "Actual remote result promise; includes queue/startup/worker/transport waits.",
+    "compute-close": "Actual remote confirmed close promise.",
+    "compute-service-release": "Actual caller lease release promise."
+  },
+  "syncPhases": {
+    "authoring-persist": "Existing durable proposal save, audit append and detached public return."
+  },
+  "lifetime": "Default and legacy v1/v2 async phase paths return the original promise without clock reads, collector creation or extra promise wrappers. Observed settlement preserves original value/error identity, including synchronous callback throw. Concurrent ancestry stays isolated. Root retirement removes observer references from inherited contexts and settlement callbacks; unfinished child records remain explicitly incomplete and cannot mutate the completed snapshot later.",
+  "compatibility": "Existing v1/v2 labels, synchronous records and dropped-record behavior remain. New authoring phases are inactive for v1/v2. No timeout, budget, lock, source admission, approval, cancellation, recovery or return behavior changes.",
+  "bounds": {
+    "records": 128,
+    "returnedBytes": 65536
+  },
+  "validation": [
+    "Freeze missing-v3/missing-async-export baseline first.",
+    "Check deferred settlement/nesting, original values/errors, default promise identity/no clocks, old-version inactivity, concurrency, late retirement, synchronous callback throws, bounded overflow and unknown phase handling.",
+    "Exercise real proposal preparation and selected text file review for three neutral presets, preserve complete source and approval behavior; retain original async lifetime, synchronous phase and relevant persistence guards.",
+    "Use targeted repository lint/type and actual dependency checks proportional to shared computation changes."
+  ],
+  "limits": [
+    "Caller-process inclusive wall intervals only; do not add overlapping intervals or infer CPU/disk cost.",
+    "Remote scheduler queue, worker module loading/internal computation and physical input/compositor remain separate until directly observed.",
+    "This does not explain or repair the preserved mixed lock failure or old long-tail samples.",
+    "Observer overhead, memory retention and whole-round performance qualification remain NOT_RUN."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

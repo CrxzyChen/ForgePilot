@@ -1,0 +1,64 @@
+{
+  "identity": "n08-candidate-latency-attribution/2",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "basis": "artifacts/engine-product/N08/selected-validation-worker-progress-4xqtslij/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "4213fb4a2c07c9dd6000e2439404905f3eabed99fbd0368a154456fc430e65b7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "sha256": "6069c0786511489788cc120326c539669b0ae3288ea53ae4b6a2320bd99c0bc7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "sha256": "1ffe07dfb8b4f48637e580a91a38fe3669085beb053a1eb6c37f69ce11c813f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    }
+  ],
+  "existingCoverage": {
+    "raw": "artifacts/engine-product/N08/input-capture-page-prepared-qgHSiK/capture-ROi6cC/result.json",
+    "warmCandidates": 388,
+    "inputsMatched": 71,
+    "totalInputs": 120,
+    "unobservedCandidateStarts": 49
+  },
+  "events": {
+    "16": "generator start for every asynchronous candidate: tick, sequence, 0; includes RAF and timer entry",
+    "17": "full validation and resources ready before draw-ready yield: tick, sequence, 0",
+    "18": "candidate published after complete main/overlay/composite submission: candidate tick, latest requested tick, candidate sequence",
+    "19": "existing pending transaction cancellation: tick, sequence, draw-ready flag"
+  },
+  "invariants": [
+    "Instrumentation only, no scheduling or production code changes",
+    "Keep original queries andinput/pixel/failure/retirement checks; explicitlyversioned32768rowdiagnosticcapacity, overflowstillfatal.",
+    "Same renderer monotonic clock only; explicit starts/ready/publish, no inferred missing boundary",
+    "Report non-animation versus animation GPU candidates by matched query/fence membership, not wall-clock guess",
+    "Separate frame-to-start, start-to-ready, ready-to-publication; wall intervals are not pure CPU/GPU execution",
+    "Record old candidates between input and target draw and observed main backpressure; pending polls do not prove whole gaps idle",
+    "Negative controls for missing/wrong starts, wrong-ready order, wrong publication identity, overflow, timestamps, input binding"
+  ],
+  "previousContract": {
+    "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\N08-CANDIDATE-LATENCY-before-capacity-revision.json",
+    "sha256": "26cbe9d9e786d076eefc62bcac365685ba2e620cb32dd98d92e2c1e905d785fc"
+  },
+  "traceCapacityRevision": {
+    "previous": 16384,
+    "current": 32768,
+    "version": "n08-presentation-fence-timeline/3",
+    "reason": "First capture rejected at16384 with2141 overflow rows; expanded diagnostic metadata must fit all120input cases. No production resource/budget change.",
+    "failedRaw": "artifacts/engine-product/N08/input-capture-page-prepared-hZs9dO/capture-MrtlPY/result.json"
+  }
+}

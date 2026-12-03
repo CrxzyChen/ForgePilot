@@ -1,0 +1,92 @@
+{
+  "identity": "n08-current-presentation-queue/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "scope": "Current bounded certificate/COPY implementation. Diagnostic only, full120 original inputs after600warmup; existing callbacks and polls, unchanged2prechecks0/4ms. Separate scheduler handles identify RAF request-to-entry and task delay; no additional callback/fence/poll. No production mutation.",
+  "baseline": "artifacts/engine-product/N08/certificate-copy-progress-ky8cntbo/result.json",
+  "rejectedAlternative": "artifacts/engine-product/N08/instanced-overlap-progress-",
+  "events": {
+    "1": "existing fence submission;value1 main draw pending-timeout policy,0 controller output",
+    "2": "existing fence poll result",
+    "3": "validateAndPublish start",
+    "4": "validateAndPublish end",
+    "5": "RAF draw start",
+    "6": "RAF draw end with actual renderTick and pending flag",
+    "7": "preparation task start",
+    "8": "preparation task end status",
+    "9": "existing input-committed runtime store event, tick+applied inputSequence",
+    "10": "viewport frame source tick delivered",
+    "11": "warm candidate start tick",
+    "12": "prepare attempt latest tick",
+    "13": "candidate draw-ready barrier tick",
+    "14": "whole frame publication original candidate tick",
+    "15": "main draw fence still pending;previous/latest ticks",
+    "16": "RAF queued, schedule ID",
+    "17": "same RAF callback entered",
+    "18": "preparation task queued, schedule ID and requested delay0or4ms",
+    "19": "same task callback entered",
+    "20": "RAF canceled",
+    "21": "preparation task canceled"
+  },
+  "bounds": "32768 five-number rows; no overflow. Scheduler IDs separate from fence IDs; queued-before-trace events with ID0 are unobserved. Pending at end explicitly censored. Original load,120pixel/order/ledger/audio/retirement unchanged.",
+  "sources": [
+    {
+      "path": "studio/electron/renderer/webgl3d-renderer.ts",
+      "sha256": "3503fbb638b449b694c9c97a60ae1a4b484fbaa168bf4973bad4abc977e9da4c"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    },
+    {
+      "path": "studio/electron/renderer/selected-skin-output-pool.ts",
+      "sha256": "3bbf7f7463dc63164d9f987b3ad207b8d79594d1692f815e962bd7f19f904fc6"
+    },
+    {
+      "path": "studio/electron/renderer/EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "studio/electron/renderer/workbench-runtime-store.ts",
+      "sha256": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6"
+    },
+    {
+      "path": "studio/electron/renderer/controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "studio/electron/renderer/skin-output-certificate.ts",
+      "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+    },
+    {
+      "path": "studio/electron/renderer/webgl-animation-skinner.ts",
+      "sha256": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593"
+    },
+    {
+      "path": "studio/electron/renderer/webgl-animated-model-resource.ts",
+      "sha256": "e40e16339de78bd4edd59020ecd1e037010a3541a4b299033ef0010f08dcc485"
+    },
+    {
+      "path": "scripts/engine-product/prepare-early-candidate-timeline.mjs",
+      "sha256": "9304cb175b9ce9397cff779fa9c4e8fde2c80d5ec24f623880c1b6e928bb329b"
+    },
+    {
+      "path": "scripts/engine-product/capture-input-causal-timeline.mjs",
+      "sha256": "00969f68413a1e6736c200c582a6ff8c10cb191f0a1447479503d2fb8f41e285"
+    },
+    {
+      "path": "scripts/engine-product/analyze-input-causal-timeline.py",
+      "sha256": "75ce4cad9ed892fd0fc40923691891c59080ad616af4ffc4af0f0d71ca9e28a7"
+    }
+  ],
+  "required": [
+    "All120 causal associations and original negative controls",
+    "Schedule ID uniqueness, FIFO time, one terminal perqueued callback, explicit trailing pending",
+    "Current observation alone does not establish causal GPU duration or physical display",
+    "Do not repeat earlier rejected preparation overlap without distinct evidence"
+  ],
+  "qualification": "NOT_RUN"
+}

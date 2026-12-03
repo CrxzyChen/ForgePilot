@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {composeProject} from '../studio/project/template-composer.ts';
+import {StudioCommandRegistry} from '../studio/workspace/studio-command-registry.ts';
+import {previewDebugManifest} from './n14-preview-debug-source.ts';
+const out=resolve(process.argv[2]);mkdirSync(out,{recursive:true});const root=join(out,'project');mkdirSync(root);
+composeProject({destination:root,templateRoot:resolve('templates'),name:'N15 Source Debug',namespace:'n15-source-debug',engineVersion:'0.4.0-preview.1',preset:'empty-2d'});
+const manifest=previewDebugManifest(JSON.parse(readFileSync(join(root,'scripts/runtime.json'))));writeFileSync(join(root,'scripts/runtime.json'),JSON.stringify(manifest,null,2)+'\n');
+export const source=`import {defineSystem} from '@aigame/sdk';
+export const debugSystem=defineSystem({onFixedUpdate(ctx){
+ let n=1;
+ const opaque=new Proxy({}, {get(){throw Error('OBSERVER_SIDE_EFFECT');}});
+ const text='hello';
+ n++;
+ ctx.setState({n,ticks:((ctx.getState()??{}) as {ticks?:number}).ticks??0});
+}});
+`;
+const path=join(root,'scripts/debug.ts');writeFileSync(path,source);
+const exe=n=>resolve('target/debug',n+(process.platform==='win32'?'.exe':''));
+const registry=new StudioCommandRegistry({projectRoot:root,kernelCliPath:exe('kernelctl'),worldRuntimePath:exe('game-runtime'),playerExecutablePath:exe('ai-game-player'),uiFontPath:resolve('third-party/ai-game-sans-sc/AIGameSansSC.ttf'),runtimeOwner:'studio-runtime-owner/1',runtimeExecution:'native-run-loop/1'});
+const call=async(c,a={})=>(await registry.executeAsync(c,a)).data;
+const read=()=>call('runtime.script_debug.read');const checks=[],records={};
+const wait=async(predicate)=>{const until=Date.now()+20000;while(Date.now()<until){const v=await read();if(predicate(v))return v;await new Promise(r=>setTimeout(r,30));}throw Error('debug state timeout');};
+const id=v=>({session:v.snapshot.session,revision:v.snapshot.revision,stop:v.snapshot.stop});
+try{
+ await call('runtime.script_debug.start');let first=await wait(v=>v.snapshot.state==='paused');records.first=first;
+ assert.equal(first.snapshot.tick,0);assert.equal(first.snapshot.site.line,3);assert.equal(first.snapshot.module,'game:debug');assert.equal(registry.runtimeSnapshot().tick,0);
+ const map=first.modules.find(m=>m.source==='scripts/debug.ts');const at=line=>map.sites.find(s=>s.line===line).id;
+ await call('runtime.script_debug.configure',{...id(first),configuration:{breakpoints:[{source:map.source,sourceHash:map.sourceHash,site:at(6)}],watches:[]}});
+ await assert.rejects(call('runtime.script_debug.step',{...id(first),stop:first.snapshot.stop+1}),e=>e.code==='SCRIPT_DEBUG_STALE_STOP');
+ await call('runtime.script_debug.continue',id(first));let second=await wait(v=>v.snapshot.state==='paused'&&v.snapshot.stop>first.snapshot.stop);records.second=second;
+ assert.equal(second.snapshot.site.line,6);assert.equal(second.snapshot.variables.find(v=>v.name==='n').value,1);assert.equal(second.snapshot.variables.find(v=>v.name==='opaque').kind,'object');assert.equal(second.snapshot.variables.find(v=>v.name==='text').value,'hello');
+ assert.equal(registry.runtimeSnapshot().tick,0);
+ await new Promise(r=>setTimeout(r,350));await call('runtime.script_debug.step',id(second));let third=await wait(v=>v.snapshot.state==='paused'&&v.snapshot.stop>second.snapshot.stop);records.third=third;
+ assert.equal(third.snapshot.site.line,7);assert.equal(third.snapshot.variables.find(v=>v.name==='n').value,2);
+ checks.push('actual-Studio-owner-compiler-VM-stack-step-primitive-snapshot-no-getter-and-uncommitted-Tick');
+ writeFileSync(path,source+'// changed\n');await assert.rejects(call('runtime.script_debug.continue',id(third)),e=>e.code==='SCRIPT_DEBUG_SOURCE_CHANGED');writeFileSync(path,source);
+ await assert.rejects(call('runtime.script_debug.configure',{...id(third),configuration:{breakpoints:[],watches:['opaque.value']}}),e=>e.code==='SCRIPT_DEBUG_CONFIG');
+ await call('runtime.script_debug.continue',id(third));let next=await wait(v=>v.snapshot.state==='paused'&&v.snapshot.tick===1);records.next=next;assert.equal(registry.runtimeSnapshot().tick,1);
+ await call('runtime.stop');checks.push('source-identity-negative-expression-rejection-pause-excluded-from-deadline-and-retirement');
+ await call('runtime.script_debug.start');let restart=await wait(v=>v.snapshot.state==='paused');assert.notEqual(restart.snapshot.session,first.snapshot.session);await assert.rejects(call('runtime.script_debug.step',id(first)),e=>e.code==='SCRIPT_DEBUG_STALE_STOP');
+ const concurrent=await Promise.allSettled([call('runtime.script_debug.configure',{...id(restart),configuration:{breakpoints:[],watches:[]}}),call('runtime.script_debug.step',id(restart))]);assert.equal(concurrent[0].status,'fulfilled');assert.equal(concurrent[1].status,'rejected');assert.equal(concurrent[1].reason.code,'SCRIPT_DEBUG_BUSY');await call('runtime.stop');
+ checks.push('concurrent-stop-controls-have-one-admission-owner');
+ writeFileSync(path,source.replace("'hello'","'x'.repeat(2048)").replace(' n++;',' if(ctx.tick<0){n=99;}\n n++;'));
+ await call('runtime.script_debug.start');const largeStart=await wait(v=>v.snapshot.state==='paused');const largeMap=largeStart.modules.find(m=>m.source==='scripts/debug.ts');const unreachable=largeMap.sites.filter(s=>s.line===6).at(-1),reached=largeMap.sites.find(s=>s.line===7);assert(unreachable.column>2);
+ const bp=site=>({source:largeMap.source,sourceHash:largeMap.sourceHash,site:site.id});
+ await call('runtime.script_debug.configure',{...id(largeStart),configuration:{breakpoints:[bp(unreachable),bp(reached)],watches:['text']}});
+ await call('runtime.script_debug.continue',id(largeStart));const large=await wait(v=>v.snapshot.state==='paused'&&v.snapshot.stop>largeStart.snapshot.stop);assert.equal(large.snapshot.site.line,7);assert.equal(large.snapshot.variables.length,1);assert.equal(large.snapshot.variables[0].kind,'OMITTED');records.large=large;
+ await call('runtime.script_debug.configure',{...id(large),configuration:{breakpoints:[bp(unreachable)],watches:[]}});await call('runtime.script_debug.continue',id(large));await wait(v=>v.snapshot.tick>=2&&v.snapshot.state!=='paused');await call('runtime.stop');checks.push('actual-authored-unreached-branch-and-over-budget-text-without-game-data-truncation');
+ writeFileSync(path,source.replace(' ctx.setState({n,ticks:((ctx.getState()??{}) as {ticks?:number}).ticks??0});'," ctx.setState({n}); throw Error('N15_DEBUG_FAILURE');"));
+ await call('runtime.script_debug.start');const badStart=await wait(v=>v.snapshot.state==='paused');await call('runtime.script_debug.continue',id(badStart));const failed=await wait(v=>v.snapshot.state==='failed');assert.equal(failed.snapshot.tick,0);assert.equal(registry.runtimeSnapshot().tick,0);records.failed=failed;await call('runtime.stop');writeFileSync(path,source);checks.push('real-authored-exception-keeps-commit-frontier-and-restart-source');
+ const ordinary=await call('runtime.start',{ticks:2,continuous:false});assert.equal(ordinary.tick,2);await call('runtime.stop');checks.push('recompile-reset-stale-session-and-original-streaming-ordinary-runtime');
+ await call('runtime.script_debug.start');await wait(v=>v.snapshot.state==='paused');await registry.retireRuntimeSessions();checks.push('workspace-exit-retires-real-paused-stack');
+ writeFileSync(join(out,'result.json'),JSON.stringify({status:'PASS',checks,records},null,2));console.log(JSON.stringify({out,status:'PASS',checks}));
+}catch(error){writeFileSync(join(out,'failure.json'),JSON.stringify({status:'FAIL',checks,records,error:String(error),stack:error.stack},null,2));throw error;}
+finally{await registry.retireRuntimeSessions();registry.dispose();}

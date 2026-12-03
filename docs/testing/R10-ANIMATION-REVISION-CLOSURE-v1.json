@@ -1,0 +1,27 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "animation-revision-closure/1",
+  "fixture": "frozen two-actor four-material imported animation at tick 30, 1280x720",
+  "scope": "Published GLB version replacement in resident binding 1.0 path, including exact-fit static GPU budget; not all animation dependency types",
+  "trace": [
+    "Cold render four resources and capture exact reference",
+    "Change one GLB generator metadata byte and update its published hash on both actor draw references",
+    "Render revised snapshot; repeat unchanged and reverse draw order",
+    "Restore original bytes and published snapshot",
+    "Repeat once with the static GPU budget set to the exact sum of the four resident prototype payloads"
+  ],
+  "assertions": {
+    "eachReplacementAdditionalSourceParses": 0,
+    "eachReplacementAdditionalModelDecodes": 1,
+    "eachReplacementAdditionalStaticGpuUploads": 1,
+    "unaffectedAllocationIdentitiesRetained": 3,
+    "oldReplacedAllocationReleased": true,
+    "warmAndReorderedAdditionalWork": 0,
+    "pixelDifference": 0,
+    "residentPrototypes": 4,
+    "budgetExceeded": false
+  },
+  "failurePolicy": "Keep pre-fix failure and fix eviction rather than increasing the exact-fit budget or accepting unrelated rebuilds",
+  "command": "python -X utf8 scripts/check-r10-animation-revision-closure.py",
+  "performanceQualification": "NOT_RUN"
+}

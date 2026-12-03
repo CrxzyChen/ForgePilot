@@ -1,0 +1,10 @@
+{
+  "identity": "r17-mcp-installed-font/1",
+  "status": "FROZEN_BEFORE_FIX",
+  "failureBaseline": "artifacts/engine-functional/R17/P88-02-mcp-active-retirement/run-kWepf4/result.json",
+  "actualFailure": "All three real Rust/Electron active-test cases rejected before world startup with NATIVE_UI_BACKEND_UNAVAILABLE. Source TS fallback masked the missing installed backend font.",
+  "behavior": "Production engineMcpLaunch explicitly provides absolute AIGAME_STUDIO_UI_FONT under applicationRoot/third-party/ai-game-sans-sc/AIGameSansSC.ttf, alongside existing Player decoder/world/kernel paths. Resolve neither project-controlled font nor source checkout fallback. Preserve existing native layout selection and broker/binding behavior.",
+  "acceptance": "Same actual active-test actors must reach real native advances, then satisfy original cancellation/close/output-failure assertions. Test configured packaged and development layouts and prove missing actual font still rejects. No installation/publication or broader backend capability claim.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

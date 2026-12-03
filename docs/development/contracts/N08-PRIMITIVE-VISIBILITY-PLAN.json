@@ -1,0 +1,26 @@
+{
+  "identity": "n08-primitive-visibility-plan/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-presentation-numeric-cache.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\primitive-plan-before-f2_3gd6z\\studio-presentation-numeric-cache.ts",
+      "sha256": "205b0c9c3fe5b5f9433847516583e9e8038db1325a975aa3e10fc2fb29f0c4a0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\primitive-plan-before-f2_3gd6z\\webgl3d-renderer.ts",
+      "sha256": "3503fbb638b449b694c9c97a60ae1a4b484fbaa168bf4973bad4abc977e9da4c"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/primitive-private-progress-q_orir4d/result.json",
+  "behavior": "Reuse builtin mesh primitive model matrix and main/shadow conservative visibility only for receiver-private immutable drawable identity and identical private main/shadow projection version tokens. Store plan on existing numeric matrix row; do not change sorting/group formation/draw submissions or previous instancepool. Skip per-frame matrix-row allocation and repeated frustum lookup/key construction on validhits. OBJ/GLB,generic/mutable values retain originalpaths. Camera/resize/shadow/identity/generation/matrixrowreplacement invalidate.",
+  "ownership": "Existing matrix4096rows/4MiB cap includes extra384bytes perplan for weakdrawable reference,2 projection tokens and potentiallyretired64byte matrices plusmetadata. Matrixcopy is existingrow-owned; no new DTO orGPUhandle retention. Oncapacity miss compute originalresults without caching. Missingrow/pruning/clear/dropgeneration removesplan. Frozen/private input andprojectionversion proofs mandatory. No budgetincrease,newSDK/protocol or game-specific branch.",
+  "validation": [
+    "Originalnumericcache/privateborrow/frustum tests retained plusexact frozenreference pixels andoriginal lifecycle.",
+    "Actualprivate fullGame/Scene ordinaryfixture mustexerciseplans,reduce frame matrix preparation, preserve sameTick movement/tint, camera/resize/light/device/idle andpicking.",
+    "Finite/signedzero/transform/mutable/forgedtoken/generation/capacity controls;original failure paths andtimeouts.",
+    "Ordinary120input candidate/control;retainonlyif actualordinarybenefit supportsit. Normalcomposition/READ/2prechecks/fullvalidation/quality unchanged."
+  ],
+  "qualification": "NOT_RUN"
+}

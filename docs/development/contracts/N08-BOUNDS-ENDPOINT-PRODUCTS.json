@@ -1,0 +1,11 @@
+{
+  "identity": "n08-bounds-endpoint-products/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "source": "D:\\game-creator\\studio\\animation\\native-controller-bounds.ts",
+  "sourceSha256": "2366d25c2163470b65102b9e03c43623c12345aeac2831b6252ef981d8c45760",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\bounds-endpoint-before-y16nkl7c\\native-controller-bounds.ts",
+  "basis": "artifacts/engine-product/N08/input-capture-page-prepared-oMqgZo/capture-bf509M/controller-demand-phases-analysis.json",
+  "behavior": "Hoist only repeated matrix times box endpoint products within each joint/axis. Preserve all16matrix decoding/validation, per-axis lexicographic corner order, 0+t0+t1+t2+t3 and magnitude arithmetic, exact min/max expansion and overflow rejection. Same corner count, no center-extents approximation, cache, mutable storage exposure or changed culling policy.",
+  "retention": "Require exact numeric/error comparison including signedzero/extreme/unused-joint cases and actual32actor4skin10frame palette-plus-bounds output. Complete palette+128bounds median>=10percent improvement over21alternating realElectron rounds,96warm20frames. Then unchanged bounds/cache original assertions, GameScene checks, ordinary control and2candidate120input P95<=100ms and<=control+5ms. Reject before installation if local fails; restore exact source on ordinary failure."
+}

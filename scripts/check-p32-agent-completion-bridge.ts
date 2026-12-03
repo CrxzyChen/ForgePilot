@@ -9,19 +9,21 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 
 import { CompletionRunService } from '../studio/workspace/completion-run-service.ts';
-import { StudioChangeSetService } from '../studio/workspace/studio-change-set-service.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
 
 const repository = resolve(process.cwd());
+const installedNative =
+  process.env.AIGAME_P32_NATIVE_DIRECTORY ?? join(repository, 'target/debug');
 const temporary = mkdtempSync(join(tmpdir(), 'aigame-p32-agent-run-'));
 const projectRoot = join(temporary, 'project');
 let child: ReturnType<typeof spawn> | null = null;
 
 try {
-  cpSync(join(repository, 'examples', 'tank-arena'), projectRoot, {
+  cpSync(join(repository, 'fixtures', 'authoring', 'tank-arena'), projectRoot, {
     recursive: true,
     filter: (source) =>
       !['.git', '.aigame', 'out', 'dist'].includes(
@@ -51,7 +53,8 @@ try {
   const runningChild = spawn(
     process.execPath,
     [
-      join(repository, 'dist', 'electron', 'engine-mcp', 'server.js'),
+      process.env.AIGAME_P32_MCP_ENTRY ??
+        join(repository, 'dist', 'electron', 'engine-mcp', 'server.js'),
       '--project',
       projectRoot,
     ],
@@ -59,24 +62,10 @@ try {
       cwd: projectRoot,
       env: {
         ...process.env,
-        AIGAME_STUDIO_KERNEL_CLI: join(
-          repository,
-          'target',
-          'debug',
-          'kernelctl.exe',
-        ),
-        AIGAME_STUDIO_SCRIPT_HOST: join(
-          repository,
-          'target',
-          'debug',
-          'project-script-host.exe',
-        ),
-        AIGAME_STUDIO_GAME_RUNTIME: join(
-          repository,
-          'target',
-          'debug',
-          'ai-game-player.exe',
-        ),
+        AIGAME_COMPUTE_SERVICE_DIRECTORY: join(temporary, 'bundled-service'),
+        AIGAME_STUDIO_KERNEL_CLI: join(installedNative, 'kernelctl.exe'),
+        AIGAME_STUDIO_WORLD_RUNTIME: join(installedNative, 'game-runtime.exe'),
+        AIGAME_STUDIO_GAME_RUNTIME: join(installedNative, 'ai-game-player.exe'),
       },
       stdio: ['pipe', 'pipe', 'pipe'],
       windowsHide: true,
@@ -195,7 +184,11 @@ try {
   assert.match(media.toolCallId, /^tool-call:/u);
   assert.equal(media.status, 'awaitingReview');
 
-  const change = structured<{ id: string; status: string }>(
+  const change = structured<{
+    id: string;
+    status: string;
+    proposalHash: string;
+  }>(
     await rpc(4, 'tools/call', {
       name: 'project.create_file',
       arguments: {
@@ -204,7 +197,7 @@ try {
       },
     }),
   );
-  assert.match(change.id, /^changeset:/u);
+  assert.match(change.id ?? '', /^changeset:/u, JSON.stringify(change));
   assert.equal(change.status, 'awaitingApproval');
   const changeList = structured<{
     changes: Array<{ id: string; files: unknown[] }>;
@@ -224,7 +217,16 @@ try {
     name: 'change.apply',
     arguments: { id: change.id },
   });
-  assert.match(JSON.stringify(deniedApply), /CHANGESET_APPROVAL_REQUIRED/u);
+  assert.equal(
+    structured<{ code: string }>(deniedApply).code,
+    'CHANGESET_ARGUMENT_INVALID',
+  );
+  assert.match(change.proposalHash, /^[a-f0-9]{64}$/u);
+  const staleApply = await rpc(411, 'tools/call', {
+    name: 'change.apply',
+    arguments: { id: change.id, proposalHash: '0'.repeat(64) },
+  });
+  assert.match(JSON.stringify(staleApply), /CHANGESET_PROPOSAL_CHANGED/u);
   assert.equal(existsSync(proposalPath), false);
   assert.equal(names?.includes('change.approve'), false);
   const applyTool = (
@@ -242,21 +244,29 @@ try {
     kernelCliPath: join(repository, 'target/debug/kernelctl.exe'),
     registry: reviewerRegistry,
   });
+  assert.throws(() => reviewer.apply(change.id), {
+    code: 'CHANGESET_APPROVAL_REQUIRED',
+  });
   reviewer.approve(change.id);
   const applied = structured<{ status: string }>(
     await rpc(42, 'tools/call', {
       name: 'change.apply',
-      arguments: { id: change.id },
+      arguments: { id: change.id, proposalHash: change.proposalHash },
     }),
   );
   assert.equal(applied.status, 'applied');
   assert.match(readFileSync(proposalPath, 'utf8'), /ChangeSet preview/u);
+  const transactionCount = reviewerRegistry.snapshot().history.transactionCount;
   const duplicate = await rpc(43, 'tools/call', {
     name: 'change.apply',
-    arguments: { id: change.id },
+    arguments: { id: change.id, proposalHash: change.proposalHash },
   });
   assert.match(JSON.stringify(duplicate), /CHANGESET_APPROVAL_REQUIRED/u);
-  const rejected = reviewer.propose({
+  assert.equal(
+    reviewerRegistry.snapshot().history.transactionCount,
+    transactionCount,
+  );
+  const rejected = await reviewer.propose({
     summary: 'Review feedback remains visible to an already-running MCP reader',
     operations: [
       {
@@ -289,7 +299,7 @@ try {
   assert.equal(names?.includes('change.reject'), false);
   const rejectedApply = await rpc(45, 'tools/call', {
     name: 'change.apply',
-    arguments: { id: rejected.id },
+    arguments: { id: rejected.id, proposalHash: rejected.proposalHash },
   });
   assert.match(JSON.stringify(rejectedApply), /CHANGESET_APPROVAL_REQUIRED/u);
   assert.equal(
@@ -482,6 +492,9 @@ try {
         testBuildAndPackageAutoLinked: true,
         humanStopAndRemoveNotAgentCallable: true,
         compactChangesWithExplicitDiffRead: true,
+        missingAndMismatchedProposalHashRejected: true,
+        nativeUnapprovedAndRejectedApplyDenied: true,
+        duplicateApplyDoesNotAddTransaction: true,
         failedTestsAreVisibleToolErrors: true,
         durableTestEvidenceSurvivesLaterRuns: true,
         result: 'passed',
@@ -498,6 +511,8 @@ try {
       new Promise<void>((resolveTimeout) => setTimeout(resolveTimeout, 2_000)),
     ]);
   }
+  assert.equal(dirname(resolve(temporary)), resolve(tmpdir()));
+  assert(basename(temporary).startsWith('aigame-p32-agent-run-'));
   rmSync(temporary, {
     recursive: true,
     force: true,

@@ -1,0 +1,27 @@
+{
+  "identity": "r17-mcp-wire/1",
+  "round": "r17-studio-ai-delivery/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "scope": "Complete response admission for previously bounded descriptor, diagnostic, trace/replay, test and build data families, plus every tool exception. Request ID/progress-token admission applies before dispatch to all requests. Existing complete-review 256 KiB rules remain authoritative.",
+  "maxRequestMetadataBytes": 4096,
+  "requestMeasurement": "Compact UTF-8 JSON of {id,progressToken}, omitting absent fields. Valid id is a string, finite number, null or absent; a supplied progressToken is a string or safe integer. Invalid/oversized metadata receives fixed JSON-RPC -32600 with id:null before dispatch. Notifications without response IDs otherwise retain their existing semantics.",
+  "dataBytes": {
+    "component.types": 1048576,
+    "runtime.sdk.describe": 1048576,
+    "diagnostics.list": 1048576,
+    "runtime.read_trace": 1048576,
+    "replay.run": 1048576,
+    "test.run": 2097152,
+    "test.result": 2097152,
+    "build.windows": 262144,
+    "build.read_report": 262144
+  },
+  "exceptionDataBytes": 1048576,
+  "envelopeFormula": "3 * dataBytes + 8192, including JSON-RPC id, content text, structuredContent, escaped JSON string content, isError and final LF. The text copy can require up to twice the data JSON bytes; structuredContent adds one copy. Fixed framing plus admitted metadata fits the 8192-byte reserve. This does not increase any inner data limit.",
+  "behavior": "Incrementally admit the actual complete envelope before its final serialization/write. Preserve complete admitted replies. Oversize or invalid response data returns a structured tool error, without partial success or implicit retry: the operation may already have completed, so inspect state before retrying. Error fallback is also envelope-admitted. Existing review paging and commitDelivery semantics remain unchanged.",
+  "baselineCases": ["oversized-request-id", "oversized-progress-token", "invalid-request-id"],
+  "fixture": "Actual source MCP server on independent neutral source/5 2d projects. Invoke test.run with invalid metadata; verify rejection before any durable test report appears, then run a passing native test with ordinary metadata in the same server. Freeze actor and sources before product changes. Existing data guards may already make valid-ID payloads fit derived envelopes; do not invent a missing inner-data guard.",
+  "limits": ["Media response families and other successful result families have distinct capacities and are not newly constrained or qualified here. Model capture currently allows up to five images, each 20 MiB; it cannot inherit text-only limits.", "Does not bound stdin line buffering, prior DTO/text construction, progress-message bodies, stdout backpressure, RSS or installed-host performance.", "A JSON-RPC id:null metadata rejection intentionally does not echo an inadmissible identity. Rejected requests must not execute."],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

@@ -3,9 +3,9 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-import { RuntimeObservationService } from '../studio/runtime/runtime-observation-service.ts';
-import { projectSceneToRenderSnapshot } from '../studio/runtime/runtime-projection.ts';
-import type { SceneDocument } from '../studio/workspace/scene-authoring-service.ts';
+import { RuntimeObservationService } from '../studio/workspace/runtime-observation-service.ts';
+import { projectSceneToRenderSnapshot } from '../studio/presentation/runtime-projection.ts';
+import type { SceneDocument } from '../studio/contracts/scene-documents.ts';
 
 const repository = resolve(import.meta.dirname, '..');
 const temporary = mkdtempSync(join(tmpdir(), 'aigame-ui-text-bounds-'));

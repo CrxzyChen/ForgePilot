@@ -1,0 +1,20 @@
+{
+  "identity": "n08-private-numeric-snapshot/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/palette-inverse-scratch-progress-2xng0t09/result.json",
+  "sources": [
+    {
+      "path": "studio/electron/renderer/studio-presentation-numeric-cache.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\numeric-snapshot-before-_7bc2rp9\\studio-presentation-numeric-cache.ts",
+      "sha256": "205b0c9c3fe5b5f9433847516583e9e8038db1325a975aa3e10fc2fb29f0c4a0"
+    }
+  ],
+  "change": "For matrix cache rows, exact private frozen arrays containing only primitive numbers may replace the existing numeric copy and WeakRef with the same directly retained numeric array. All other inputs retain original copy/WeakRef paths. Matching remains exact identity or Object.is; no prepare, input validation, numeric conversion, generation/visit/clear behavior or external borrowing rule changes.",
+  "ownership": "Existing bounded4096rows/4MiB cache. Numeric source array replaces the already charged copied numeric array; row.values and privateValues point to the same numeric-only array, never two retained arrays. Retain original conservative352byte overhead and all report values. No strong DTO/resource/device retention; nonnumeric private arrays remain weak identities and copied values. Newly equal numeric private array replaces old reference atomically after original equality; failures do not seed rows.",
+  "evidence": "Existing renderer CPU profile identifies matrix-cache resolve among sampled work. Exact dereference/copy work counts establish removal only; actual latency improvement remains unproven until ordinary capture.",
+  "checks": [
+    "Frozen original/current actual1152static matrices repeated60frames, exact output/counters and dereference counts",
+    "Changed private identity, equal replacement, generic mutable/frozen/accessor and private nonnumeric inputs, signedzero, invalid preparation, pruning, bounded overflow, separate cache generations",
+    "Original numeric identity/visit/borrow assertions; type/lint, actual Game/Scene and ordinary120input/4200callback runs; keep all failures and100msbudget"
+  ]
+}

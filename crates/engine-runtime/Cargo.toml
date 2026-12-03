@@ -1,0 +1,24 @@
+[package]
+name = "ai-game-runtime"
+description = "Sandboxed deterministic project-script host for AI Game Studio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ai-game-core = { path = "../engine-core" }
+ai-game-world = { path = "../engine-world" }
+ai-game-animation = { path = "../servers/animation" }
+base64 = "0.22.1"
+flate2 = { version = "=1.1.10", default-features = false, features = ["zlib-rs"] }
+ai-game-navigation = { path = "../servers/navigation" }
+ai-game-physics = { path = "../servers/physics" }
+ai-game-script-quickjs = { path = "../engine-script-quickjs" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+sha2 = "0.10"
+getrandom = "0.3"
+
+[lints]
+workspace = true

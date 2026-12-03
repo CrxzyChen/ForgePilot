@@ -1,0 +1,133 @@
+{
+  "version": "r15-render-animation-contract/1",
+  "identity": "r15-render-animation/1",
+  "task": "P81-01",
+  "date": "2026-10-01",
+  "frozen": true,
+  "qualification": "NOT_RUN",
+  "remainingDecisions": [],
+  "authority": "Game IR owns authored render and animation resources. Runtime owns committed clocks/controllers and root motion; presentation owns disposable poses, visibility, GPU generations and resources. Editor registration and older standalone render tests do not establish selected SDK delivery.",
+  "sdk": {
+    "name": "Game SDK",
+    "version": "game-sdk/2",
+    "backend": "game-runtime",
+    "library": "ai-game-runtime",
+    "declaration": "sdk/game-sdk/game-sdk.d.ts",
+    "declarationSha256": "17d907c7d7949722f50347d632addec722b5878f88f8c4d8cc2933e427a0dfe1",
+    "operations": ["ctx.readAnimation", "ctx.controlAnimation", "ctx.writeField", "ctx.writeBatch"],
+    "newPublicOperations": [],
+    "eventCallback": "onEvent belongs to defineSystem; engine events arrive at the next committed Tick. No ctx.onEvent callable is declared or exposed.",
+    "currentSelection": {"manifest": "game-project/7", "mixedManifest": "game-project/8", "animation": "native-scene-animation/2", "skins": "native-animation-skins/1"},
+    "targetSelection": {"manifest": "game-project/9", "render": "native-scene-render/1", "animation": "native-scene-animation/3", "controller": "native-animation-controller/1"},
+    "targetSelectionStatus": "NOT_IMPLEMENTED_UNAVAILABLE",
+    "access": "Only semantic instance, clip, event, bone, target and resource IDs. No GPU buffers, bone/part indices, VM references or live ECS storage. Current SDK reads scalar committed clocks; numeric pose work belongs to the engine. New content versions are admitted explicitly after baseline, with no historical SDK fallback."
+  },
+  "matrix": [
+    {
+      "id": "sprites-atlas-cameras-static-and-skinned-resources",
+      "sources": ["studio/contracts/runtime-session-protocol.ts", "studio/compiler/native-project-loader.ts", "studio/compiler/native-animation-skins.ts", "studio/resource-validation/native-render3d.ts", "studio/presentation/native-render3d.ts", "crates/player/src/native_render3d.rs"],
+      "current": {"engine": "COMMITTED_TRANSFORMS_CLOCKS_AND_SKIN_CATALOG_EXIST", "compiler": "STATIC_OPAQUE_MESH_TEXTURE_AND_SELECTED_SKINS_ADMITTED", "guest": "GENERIC_WRITES_AND_SCALAR_CLOCK_CONTROL", "studio": "SELECTED_WEBGL_NATIVE_PROJECTION_EXISTS_UNQUALIFIED_AT_32", "player": "SELECTED_WGPU_STATIC_AND_SKIN_PROJECTION_EXISTS_UNQUALIFIED_AT_32"},
+      "target": {"engine": "BOUNDED_DETACHED_COMMITTED_RENDER_STATE", "compiler": "EXPLICIT_RENDER1_2D_ATLAS_AND_3D_ORTHOGRAPHIC_PERSPECTIVE_ADMISSION", "guest": "EXISTING_PERMISSION_CHECKED_COMPONENT_AND_CLOCK_CONTROLS", "studio": "512_STATIC_32_ACTORS_WITH_SHARED_RESOURCES", "player": "MATCHED_EXPORTED_PACKAGE_AND_720P_FRAMES"},
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "materials-local-light-directional-shadow-depth",
+      "sources": ["studio/contracts/runtime-session-protocol.ts", "studio/resource-validation/native-render3d.ts", "crates/player/src/native_render3d.rs", "crates/player/src/player.wgsl", "crates/player/src/shadow_depth.rs"],
+      "current": {"engine": "COMPONENT_STORAGE_ONLY", "compiler": "SELECTED_NATIVE_LIGHT_AND_MATERIAL_RESOURCE_ADAPTERS_MISSING", "guest": "GENERIC_COMPONENT_WRITES_ONLY", "studio": "OLDER_PROJECTION_DIRECTIONAL_SHADOW_AND_MATERIAL_CORES_NOT_SELECTED_SUPPORT", "player": "OLDER_PBR_TOON_SHADOW_CORES_NOT_SELECTED_SUPPORT"},
+      "target": {"engine": "VERSIONED_MATERIAL_LIGHT_STATE_NO_GPU_IN_WORLD", "compiler": "DIELECTRIC_METALLIC_ROUGHNESS_TOON_FOUR_POINT_ONE_DIRECTIONAL_AND_SHADOW_LIMITS", "guest": "BOUNDED_LOCAL_MATERIAL_LIGHT_WRITES", "studio": "REFERENCE_DEPTH_SORT_LIGHT_SHADOW_IMAGES_AND_LOCAL_INVALIDATION", "player": "SAME_MATERIAL_LIGHT_POLICY_PIXEL_THRESHOLD_AND_UPLOAD_COUNTS"},
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "visibility-lod-device-generation-and-residency",
+      "sources": ["crates/player/src/main.rs", "crates/player/src/native_window_recovery.rs", "crates/player/src/animation_lod.rs", "crates/player/src/animation_gpu_cache.rs"],
+      "current": {"engine": "NO_WINDOW_OR_DEVICE_COUPLING", "compiler": "RESOURCE_HASH_CLOSURES_EXIST", "guest": "NO_RENDERER_HANDLES", "studio": "EXISTING_RENDER_CACHE_SCOPE_NOT_QUALIFIED", "player": "R12_STATIC_RESIDENCY_QUALIFIED_ANIMATION_FRAME_COST_PENDING"},
+      "target": {"engine": "AUTHORITATIVE_TICKS_UNCHANGED_BY_CULL_OR_LOD", "compiler": "EXPLICIT_RENDER_CULL_LOD_BOUNDS_AND_RESOURCE_PINS", "guest": "NO_MANUAL_ENGINE_CACHE_MAINTENANCE", "studio": "ONE_CHANGED_MATERIAL_INVALIDATES_ONLY_ITS_CONSUMERS", "player": "FRUSTUM_CULL_AND_DECLARED_LOD_DEVICE_REBUILD_COUNTS"},
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "independent-actor-controller-shared-pose-events-sockets-root-motion",
+      "sources": ["studio/compiler/native-animation.ts", "studio/compiler/native-animation-skins.ts", "crates/animation/src/animation_instance.rs", "crates/animation/src/animation_blend_tree.rs", "crates/animation/src/animation_pose_layers.rs", "crates/player/src/animation_root_motion.rs", "crates/player/src/animation_sockets.rs"],
+      "current": {"engine": "INDEPENDENT_CLOCKS_NUMERIC_SAMPLING_AND_BLEND_CORES_EXIST", "compiler": "CLOCKS_AND_SHARED_SKIN_BINDINGS_ONLY_NATIVE_CONTROLLER_EVENT_SOCKET_ROOT_ADMISSION_MISSING", "guest": "CHECKED_READ_CONTROL_CLOCKS_NO_POSE_COPIES", "studio": "BASIC_SELECTED_CLOCK_SKIN_PROJECTION_EXISTS", "player": "BASIC_SELECTED_CLOCK_SKIN_PROJECTION_EXISTS"},
+      "target": {"engine": "32_ORDERED_CONTROLLERS_AND_ROOT_INTENTS_DEFERRED_UNTIL_GUEST_SUCCESS", "compiler": "THREE_CLIPS_TWO_STATE_CROSSFADE_ONE_MASK_ONE_SOCKET_AND_ROOT_BINDING", "guest": "EXISTING_CLOCK_CONTROLS_PARAMETER_COMPONENT_WRITES_AND_NEXT_TICK_EVENTS", "studio": "FOUR_PARTS_SHARE_ONE_DECISION_AND_COMPATIBLE_POSE_PER_ACTOR", "player": "SAME_CONTROLLER_EVENT_POSE_AND_PHYSICS_ROOT_RESULT"},
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "declared-ik-retarget-morph-subset",
+      "sources": ["crates/player/src/animation_ik.rs", "crates/player/src/animation_retarget.rs", "crates/player/src/animation_morph.rs", "studio/resource-validation/animation-constraint-binding.ts", "studio/resource-validation/animation-morph-binding.ts"],
+      "current": {"engine": "OLDER_NUMERIC_CORES_EXIST", "compiler": "SELECTED_NATIVE_ADMISSION_MISSING", "guest": "GENERIC_PARAMETER_WRITES_ONLY", "studio": "OLDER_RESOURCE_ENVELOPES_NOT_SELECTED_SDK_PROOF", "player": "OLDER_RESOURCE_ENVELOPES_NOT_SELECTED_SDK_PROOF"},
+      "target": {"engine": "BOUNDED_ANALYTIC_TWO_BONE_EXPLICIT_MAP_AND_TWO_MORPH_TARGETS", "compiler": "HASH_PINNED_EXPLICIT_SEMANTIC_PROFILE_AND_TARGETS", "guest": "NO_DIRECT_BONE_PALETTE_ACCESS", "studio": "DECLARED_SUBSET_POSE_AND_PIXEL_PARITY", "player": "MATCHED_DECLARED_SUBSET_DEFORMATION"},
+      "qualification": "NOT_RUN"
+    }
+  ],
+  "render": {
+    "subset": "2D rectangle/sprite RGBA image with nearest/linear and finite pixel atlas rectangle; deterministic (layer,semanticID) order. 3D opaque and alpha-mask meshes, depth-tested; primitive cube or hashed OBJ/GLB. Perspective or finite orthographic camera with exactly one selected primary per space. PBR metallic-roughness or three-band Toon, base color/normal/metallic-roughness textures. Four finite-radius point lights, one directional light and constant ambient fill. One directional1024x1024 shadow map; no point-light shadow.",
+    "alpha": "Opaque and cutoff alpha-mask are targets. General translucent meshes, refraction and order-independent transparency are rejected at admission, not rendered as opaque success. Existing older transparent renderer code does not grant selected support.",
+    "lights": {"directional": 1, "point": 4, "pointRadiusMax": 100, "intensityRange": [0, 16], "shadowMaps": 1, "shadowResolution": 1024, "shadowNear": 0.1, "shadowFar": 100, "shadowBias": 0.001, "shadowPcfKernel": 3},
+    "camera": {"perspectiveFovDegrees": 60, "near": 0.1, "far": 100, "orthographicHeight": 30, "primaryCountPerSpace": 1},
+    "visibility": "Per-camera conservative frustum sphere/AABB; offscreen objects are not drawn. Authored visible=false excludes rendering only. Three-distance LOD0/1/2 at15/30m; pose cadence1/2/4 presentation frames. Clock, controller, events and root motion retain every authoritative60Hz Tick. LOD never skips gameplay or invents contact results.",
+    "resourceOwnership": "R12 bounded resource workers/catalog remain authoritative for admission and residency. Cache keys include content hash, dependent texture/material versions and device generation. Unchanged hot static geometry/image uploads are0. Local material change only updates uniforms/affected pipeline bindings; full world or mesh rebuild is prohibited. Device recovery explicitly recreates current-generation GPU resources once; source re-decode only when a required CPU representation was evicted, with measured reason and count."
+  },
+  "animation": {
+    "instances": 32,
+    "materialsPerActor": 4,
+    "clips": ["clip:idle", "clip:walk", "clip:attack"],
+    "bones": 16,
+    "cornersPerActor": 1536,
+    "controller": "One semantic actor instance owns its clock/controller. Two states idle/walk use a15Tick crossfade; one override upper-body layer has a16-bone explicit semantic mask and weight0.5. Numeric parameter set<=8 per instance; mutation uses declared write permissions on engine parameter components. Four compatible material partitions share one controller and pose at the same source/profile/state/frame/LOD identity. Different IK/morph/retarget inputs get distinct measured deformation keys, never false sharing.",
+    "events": "Attack markers at sourceTicks15 and45; stable event IDs and loop identity. Events crossing seek use explicit no-replay policy; ordinary elapsed ticks emit each crossed marker exactly once in source order including loops, bounded256events/Tick. Committed event delivery reaches onEvent at the next authoritative Tick. Pause/speed/seek/save restore do not duplicate delivered markers.",
+    "sockets": "One socket bound to bone:joint15 with local translation[0,0.25,0], identity rotation/scale. Derived transform is disposable; attached semantic object cannot have a conflicting world writer. Preserve full affine transforms, not forced TRS/shear decomposition.",
+    "rootMotion": "Explicit root bone:joint0 contributes horizontal translation only. Runtime extracts committed delta and submits one kinematic3D character motion to the existing solver; no guest pose-array loop or direct transform bypass. Collision result is authoritative; root state/marker cursor must be in complete save. Concurrent ordinary moveCharacter writer for the same body rejects before motion, never double applies.",
+    "ik": "One analytic two-bone chain and finite3D target per actor, no iteration or arbitrary constraints. Weight0..1, max1chain/actor. Unknown bone/target and singular/invalid chain reject.",
+    "retarget": "One explicit16-bone source/receiver map with bind-space orientation and finite scale; no inferred humanoid mapping, source and profile hashes pinned.",
+    "morph": "Two named scalar targets, weights[-1,1], deterministic additive position/normal deformation before skinning. Full expression inference and arbitrary topology conversion excluded.",
+    "lifecycle": "Versioned source/controller/profile changes invalidate only dependent instance poses; no unchanged source reread. Resource revision rejects stale saved closure unless explicitly recreated. Complete native execution checkpoints own clocks/controller/event cursors/root state; GPU buffers and presentation caches are derived and recreated. Old clock/skin-only content remains explicit limited selection and cannot request new targets."
+  },
+  "cost": {
+    "clockRead": "O(log I+log C), detached bounded scalar result, callback-scoped at last committed Tick. No palette sampling, JSON text round trip or renderer handles.",
+    "controls": "O(log I+log C) checked scalar intent; shared256commands/Tick and<=8params/instance. Requires actual bound clock/parameter component write permission. Same-callback reads see previous committed clock. Guest failure discards intents; already failed authoritative session is quarantined.",
+    "poses": "O(A*B*activeTracks) for actual unique actor deformation keys, A<=32,B=16 in fixture. Four material parts add corner processing/draw work, not four controller decisions or identical poses. Source/profile parsing is cold or explicit revision work, zero hot rereads/redecodes.",
+    "render": "O(N) conservative cull reference plus O(V) submissions, N=6403Dmesh parts in target; bounded4 point lights per shaded fragment and one shadow map. Dynamic pose palettes/output uploads are separate from prohibited recurring static uploads.",
+    "failure": "Validation and permissions reject before authoritative mutation; render/device failure affects derived presentation and returns structured terminal/unavailable result. Component rollback does not establish solver, VM heap, GPU or external-I/O rollback. Native session failure remains terminal where continuation is not guaranteed."
+  },
+  "fixture": {
+    "id": "neutral-render-animation-v1",
+    "staticMeshes": 512,
+    "animatedActors": 32,
+    "materialsPerActor": 4,
+    "clipsPerActor": 3,
+    "localLights": 4,
+    "ticks": 600,
+    "resolution": [1280, 720],
+    "seed": 1501,
+    "warmupTicks": 120,
+    "repetitions": 3,
+    "batches": [1, 4, 8],
+    "actorTopology": "Analytic16x16grid, six nonindexed corners/cell=1536corners,16 semantic joints; partitions1/4retain identical total topology. Three60Tickclips, explicit idle/walk/attack identities. All32 actors remain independently controlled.",
+    "staticTopology": "512cubes at32x16lattice with2mspacing, each36corners. Camera[0,25,40], X rotation-30degrees. Actors8x4lattice at x=-10.5+3*column,z=-4.5+3*row. Four point lights at[-12,8,-8],[12,8,-8],[-12,8,8],[12,8,8], radius20/intensity4. Directional normalized[1,-2,1], intensity1, ambient0.22.",
+    "journey": "SourceTick0idle; Tick120walk15Tickcrossfade; Tick240attack; Tick300pause; Tick330resume; Tick360speed1/2; Tick420seek0 no historical event replay; Tick480restore full checkpoint. Material0 changes only atTick90. Device-generation and two window sizes tested outside hot region.2D companion64sprites and atlas boundary/depth reference panels do not replace the full3Dfixture.",
+    "measurement": "Actual current Release runtime/ordinary Player and actual Studio EngineViewport.120warm+600committedTicks or presented frames,3repetitions1280x720. Preserve original scale, controller schedule and seeds. Native timing/counters-off complete state equality; raw CPU handler, main GPU timestamp, presentation gaps and input-to-composed-pixel samples separate. Headless is not a window/GPU/device qualification."
+  },
+  "budgets": {
+    "status": "FROZEN_TARGET_NOT_RUN",
+    "referenceMachineId": "bfe49c926b66fc9441406ab53832193d6d964d4a12040cf79b18c4ccbf579508",
+    "simulationP95Ms": 8,
+    "simulationP99Ms": 16.7,
+    "meanProcessCpuMsPerTick": 8,
+    "frameProcessingP95Ms": 16.7,
+    "gpuMainPassP95Ms": 8,
+    "inputToComposedPixelP95Ms": 100,
+    "coldReadyMaxMs": 5000,
+    "closeMaxMs": 2000,
+    "runtimePeakRssMiB": 512,
+    "playerPeakRssMiB": 1024,
+    "studioViewportPeakRssMiB": 1536,
+    "warmRssGrowthMiB": 16,
+    "postCycleRssGrowthMiB": 32,
+    "gpuPayloadMiB": 256,
+    "pixelComparison": {"channelRmseMax": 8, "largeErrorThreshold": 32, "largeErrorFractionMax": 0.02, "silhouetteIouMin": 0.98, "shadowIouMin": 0.95, "backgroundExcluded": true},
+    "work": {"controllersPerTick": 32, "compatibleActorPosesPerFrame": 32, "staticMeshes": 512, "animatedCorners": 49152, "hotStaticMeshUploads": 0, "hotStaticTextureUploads": 0, "hotSourceReads": 0, "hotModuleRecompilations": 0, "ordinaryFullWorldSnapshots": 0, "localMaterialChanges": 1, "affectedMaterialUniformUpdates": 1, "pointLights": 4, "directionalShadowMaps": 1, "shadowResolution": 1024, "hostQueuedOperations": 16, "resourceWorkers": 2, "resourceQueuedTasks": 8, "worldsAfterClose": 0},
+    "qualificationLimits": "Per-case selected functionality and processing only. GPUmainpass is not totalframe, stable60FPS, physical keyboard/photon or R18 long-run qualification. Failed attempts are retained; diagnostics are not a new authoritative input. No lowering targets after observing failures."
+  },
+  "gapsBeforeBaseline": ["SELECTED_LOCAL_LIGHT_AND_SHADOW_ADMISSION", "SELECTED_ORTHOGRAPHIC3D_AND_MATERIAL_RESOURCE_POLICY", "SELECTED_CONTROLLER_BLEND_LAYER_EVENT_SOCKET_ROOT_IK_RETARGET_MORPH_ADMISSION", "CURRENT_32_ACTOR_FOUR_PART_COST_AND_ALL_WINDOW_GATES_NOT_RUN"],
+  "excludes": ["general translucency/refraction/OIT", "point-light shadows", "arbitrary humanoid inference", "iterative full-body IK", "cloth/hair/ragdoll simulation", "unbounded deformation or light counts", "GPU or bone array handles in SDK", "cross-host native save interchange", "VM heap/GPU/external-I/O rollback", "historical ignored tests as PASS", "R18 stable FPS/physical device/long-run qualification"]
+}

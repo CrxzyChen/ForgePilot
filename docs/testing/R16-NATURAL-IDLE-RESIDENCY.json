@@ -1,0 +1,10 @@
+{
+  "identity": "r16-natural-idle-residency/1",
+  "task": "P85-01-C4",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-goD5MI/result.json",
+  "hypothesis": "Current Windows heap stacks place 5407047 bytes of net tracked growth inside NVIDIA-only stacks, while main V8 capacity approaches a plateau. Distinguish delayed natural release after stopping from continued retention; immediate post-stop samples do not decide this.",
+  "method": "Run exact current full30cycles/3600different composed frames/960audio pairs and all original assertions/boundaries. After final stopped scene, leave the same ordinary Workbench process untouched and observe at30s and120s. Four nondeterministic memory-infra dumps: aftercycles3and30, thenidle30and120. Compare samePID+birth andDPR1; preserve stoppedUI/audio/resource and no-native-child invariants. No HeapProfiler, explicitGC, trimming, heap flags, driver/backend change or administrator recorder.",
+  "interpretation": "Falling active/committed counters during idle support delayed natural retirement; stable values only establish retention over this interval, not an unbounded leak. WPR stack evidence identifies a prior same-build driver allocation path, not exclusive attribution of every counter in this different run.",
+  "qualification": "NOT_RUN",
+  "limits": "Idle observations and profiling never replace original first-warm boundaries,32MiB budget or original107.95703125MiB RSSFAIL. This is a distinct diagnostic, not another unchanged qualification attempt."
+}

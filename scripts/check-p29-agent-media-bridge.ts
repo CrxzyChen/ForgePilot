@@ -17,7 +17,7 @@ const received: Array<{
 }> = [];
 
 try {
-  cpSync(join(repository, 'examples', 'tank-arena'), projectRoot, {
+  cpSync(join(repository, 'fixtures', 'authoring', 'tank-arena'), projectRoot, {
     recursive: true,
   });
   const server = createServer(async (request, response) => {

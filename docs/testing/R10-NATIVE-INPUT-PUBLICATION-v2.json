@@ -1,0 +1,12 @@
+{
+  "version": "r10-native-input-publication/2",
+  "fixture": { "drawables": 512, "inputsWithoutTick": 128, "repetitions": 3 },
+  "assertions": [
+    "Versioned publication subscription starts with an independently owned full base",
+    "Real queueRuntimeInput returns a small receipt and publishes metadata-only reuse messages for unchanged payloads",
+    "128 inputs cause zero runtime-summary full-payload copies and 128 reuse messages",
+    "Decoded state equals explicit full snapshot, including input audit and render identity"
+  ],
+  "scope": "Registry transport foundation; Electron main/preload/renderer consumers are not yet migrated and remain a required follow-up",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,13 @@
+{
+  "identity": "r15-clipped-bounds-allocation/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "statusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "scope": "The ordinary projected picking rectangle currently materializes12 clipped edge arrays and endpoint arrays, then flattens/maps them even when the caller does not consume edges. Accumulate the same rectangle from the same clipped endpoints without allocating edge/point collections. Keep projectClippedBoxEdges unchanged for actual editor bounds-edge consumers.",
+  "numeric": "Preserve the original eight-corner/four-lane finite admission, width/height guards, bit1/2/4 edge order, two depth-plane clipping, interpolation arithmetic order, both-endpoints positive-w requirement, pixel projection, signed zero, clamping, empty/null and overflow behavior. No corner-only shortcut, altered near-plane or reduced picking coverage.",
+  "acceptance": "Original check-p48-clipped-bounds assertions unchanged. Independent original projectClippedBoxEdges plus original flat/map/min/max oracle compares deterministic random affine/perspective/near-plane/behind-camera, invalid lanes/dimensions, signed zero and extreme finite overflow cases. Actual normal main/shadow reference,1/2/4/device/resize and input/picking behavior remain required. No parent timing acceptance from a pure kernel test.",
+  "ownership": "No retained arrays or cache, no caller mutation, extra retained memory zero. Existing exact projection cache keeps ownership/invalidation and current-world validation. No SDK/content or game-specific branch.",
+  "performance": "Current source-specific short completeCPU24.2ms remains over16.7ms; current isolated parent120warm600frame x3 and all original workloads/budgets required after implementation. Unmeasured improvement remains NOT_RUN."
+}

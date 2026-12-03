@@ -1,0 +1,8 @@
+import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{runEngineGate,hashFile}from'./evidence.ts';
+const measured='artifacts/engine-functional/R15/controller-runtime-process/run-vC7faO/result.json';
+await runEngineGate('R15','r15-render-animation/1','admitted-pose-hierarchy-before','BASELINE',[{id:'actual-default-single-tick-cpu-borderline-failure-and-repeated-immutable-hierarchy-builds',run(){
+ const r=JSON.parse(readFileSync(measured,'utf8'));assert.equal(r.status,'FAIL');assert.equal(r.failures.length,1);assert.deepEqual(r.changedInputs,[]);assert.deepEqual(r.skips,[]);
+ for(const p of ['crates/animation/src/animation_hierarchy.rs','crates/animation/src/animation_ik.rs','crates/animation/src/controller_pose.rs','crates/animation/src/controller_constraints.rs','crates/animation/src/animation_retarget/admitted.rs','target/release/game-runtime.exe'])assert.equal(hashFile(p),r.hashes[p],p);
+ const s=readFileSync('crates/animation/src/animation_hierarchy.rs','utf8');assert(s.includes('let mut visited = BTreeSet::new()'));assert(!s.includes('AdmittedHierarchy'));
+ return {measured,ordinaryBatch1:[8.255208333333334,7.942708333333333,8.229166666666666],budget:8,scope:'Immutable actual full-run failures. No workload/budget reduction or rerun-only qualification.'};
+}}],['scripts/engine/check-r15-admitted-pose-hierarchy-baseline.ts','docs/design/R15-ADMITTED-POSE-HIERARCHY-CONTRACT.json','crates/animation/src/animation_hierarchy.rs','crates/animation/src/animation_ik.rs','crates/animation/src/controller_pose.rs','crates/animation/src/controller_constraints.rs','crates/animation/src/animation_retarget/admitted.rs',measured,'target/release/game-runtime.exe']);

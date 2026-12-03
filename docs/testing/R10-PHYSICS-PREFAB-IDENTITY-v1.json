@@ -1,0 +1,12 @@
+{
+  "version": "r10-physics-prefab-identity/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "expectations": [
+    "A born body must match the source prefab component and physical definition, and its semantic ID must be obtainable by the ordinary prefab mapping",
+    "Root bodies accept a valid source-authorized instance ID; non-root bodies require instance/SHA256(template-object-ID), with a valid instance prefix",
+    "Both dimensions reject arbitrary non-root IDs, incorrect hashes and empty instance names; accept valid nested instance names",
+    "Do not require the original root to remain alive after legal independent removal",
+    "Existing ordinary prefab lifecycle and full host regressions remain passing"
+  ],
+  "boundary": "Cold source-admission constraint, not historical execution proof; no host external envelope or disk persistence qualification."
+}

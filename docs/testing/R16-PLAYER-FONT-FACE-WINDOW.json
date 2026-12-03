@@ -1,0 +1,14 @@
+{
+  "identity": "r16-player-font-face-window/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "requirement": "P85-01-C2 missing-font policy through the ordinary Release Player window",
+  "fixture": "Reuse the fully bound current mixed UI200/audio32 input journey project. Two independent actual192DPI windows differ only in authored font.face and missingFace policy: unknown face with bundled-default versus the explicit bundled face.",
+  "assertions": [
+    "Unknown face with missingFace=reject throws NATIVE_UI_FONT_UNAVAILABLE before window launch.",
+    "Unknown face with bundled-default produces exactly one UI_FONT_FALLBACK diagnostic; explicit bundled face produces none. Authoritative Chinese title remains unchanged.",
+    "Both windows execute the unchanged original wheel0 input/retirement checks,32 actual audio cursor pairs and zero closed glyph residency.",
+    "All three complete composed panel PNGs match exactly between arms and contain nonzero text ink. Actual192DPI, original panel visibility and owned focus setup are recorded."
+  ],
+  "limits": "This covers declared missing-face fallback at actual200% with posted functional input. No new font installation, hardware-input or performance qualification; no actual144DPI or full P85-01 acceptance.",
+  "qualification": "NOT_RUN"
+}

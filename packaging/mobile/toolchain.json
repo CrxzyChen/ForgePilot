@@ -1,0 +1,24 @@
+{
+  "version": "mobile-toolchain/1",
+  "contract": "mobile-host/1",
+  "android": {
+    "target": "aarch64-linux-android",
+    "abi": "arm64-v8a",
+    "minimumApi": 26,
+    "compileApi": 36,
+    "buildTools": "36.1.0",
+    "ndk": "30.0.16248370",
+    "activity": "com.aigame.player.GameActivity",
+    "library": "aigame_mobile",
+    "permissions": []
+  },
+  "ios": {
+    "target": "aarch64-apple-ios",
+    "simulatorTarget": "aarch64-apple-ios-sim",
+    "minimumOs": "15.0",
+    "frameworks": ["UIKit", "Foundation", "AVFAudio", "Metal", "QuartzCore"],
+    "permissions": []
+  },
+  "qualification": "NOT_EVALUATED",
+  "distribution": "NOT_AUTHORIZED_BY_DEVELOPMENT_BUILD"
+}

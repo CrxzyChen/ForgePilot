@@ -1,0 +1,12 @@
+{
+  "identity": "r17-diagnostic-mapped-work/1",
+  "status": "FROZEN_BEFORE_MAPPED_WORK_BASELINE_AND_GENERATOR_PRODUCT_EDITS",
+  "authority": "docs/testing/R17-CONSTRUCTION-WORK-ORDER-PROPOSAL.json",
+  "parentContract": "docs/design/R17-DIAGNOSTIC-RETURN-CONTRACT-v1.json",
+  "problem": "The source result is bounded, but a selected file still eagerly maps all raw compiler diagnostics before the aggregate admission sees the first row. This constructs unused result rows and their source positions after an oversized result is already inevitable.",
+  "behavior": "Produce mapped diagnostics incrementally through the original parser and formatter. Admit each yielded row; on budget failure close the iterator and stop mapping subsequent rows. Keep admitted parser rows, order, codes, messages and UTF-16 locations exactly equal to the frozen implementation. Whole compiler parsing/emission and complete RSS qualification remain unmeasured.",
+  "measurement": "Use one actual 8000-declaration source file with a unique comment prefix. Observe String.prototype.split only when called with newline on an exact prefix of that actual source containing the marker, which identifies the original position() work. The real installed TypeScript emits 16000 raw diagnostic rows. Original eager mapping performs 32000 source-position splits. The unchanged row budget must reject and fewer than 32000 mapped-position splits must occur. Preserve the native split function and parser; no fabricated outputs.",
+  "verification": "Retain the actual pre-generator FAIL and source/compiler snapshots. Repeat the original budget cases, before-parser equality and MCP error recovery. This work count is a mapping observation only, not an allocation/RSS or whole compiler complexity claim.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

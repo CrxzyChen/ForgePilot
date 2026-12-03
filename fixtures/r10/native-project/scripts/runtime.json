@@ -1,0 +1,19 @@
+{
+  "version": "game-project/2",
+  "input_actions": { "input:move": "number" },
+  "scene": "scenes/main.game.json",
+  "registry": "capabilities/components.json",
+  "seed": 7,
+  "modules": [{ "id": "fixture:movement", "source": "scripts/movement.ts" }],
+  "systems": [
+    {
+      "id": "fixture:movement",
+      "module": "fixture:movement",
+      "export": "movement",
+      "writable": [
+        { "object": "fixture:actor", "component": "instance:position" }
+      ],
+      "object_namespace": null
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-02",
+  "revision": "native-batch-charge/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Resident SDK multi-entry write batches; reuse final root replacement admission charge",
+  "expectations": [
+    "256 root replacements perform 256 value_charge calls, not 512; retain schema and authority validation",
+    "Only the last operation on each key determines reusable charge; a later subfield write requires final full candidate charging",
+    "Root/field/root and root/field ordering preserve final value, byte charge, one version increment and rollback",
+    "Oversized intermediate input still rejects even when a later root replacement would be small",
+    "Invalid final schema rejects the whole batch with the last operation index and no live mutation",
+    "Existing component, execution and session regression tests pass"
+  ],
+  "command": "cargo test --locked --offline -p ai-game-script-host --lib native_",
+  "qualification": "NOT_RUN: work reduction is not CPU or complete performance qualification"
+}

@@ -1,0 +1,12 @@
+{
+  "version": "r10-physics-restore-authority/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "expectations": [
+    "Runtime-born bindings must use body ID == object ID and a namespace selected by a current source system",
+    "The current source must select a physical prefab with the bound component name and motion kind",
+    "A source-initial body ID may be marked born only if some current source system has explicit authority to remove its original binding; namespace alone does not grant initial-body control",
+    "Legitimate delete/recreate of an explicitly controllable initial body remains restorable",
+    "Existing ordinary prefab continuation and engine-owned transform protections remain intact"
+  ],
+  "boundary": "Source-authority prerequisites, not proof of prefab geometry/provenance or historical execution. This does not open host external-byte restoration."
+}

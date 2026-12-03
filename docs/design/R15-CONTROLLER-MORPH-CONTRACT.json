@@ -1,0 +1,11 @@
+{
+  "version": "r15-controller-morph/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Device-independent corner deformation shared with the existing Player algorithm; renderer packing and skin influences stay in the host adapter. Preserve original Player morph test identities/assertions and explicit ignores. New internal source-bound two-target path does not grant full selected compiler/guest/host capability.",
+  "source": "Strict native-controller-morph/1 cold resource <=256KiB, caller-verified64hex profile and base source hashes, exactly1536 semantic corner vertex IDs (seam references may repeat), exactly2 uniquely named semantic morph targets, finite default weights[-1,1] and <=3072total sparse deltas. Delta vertex references must exist, be unique within each target and contain finite additive position/optional normal/tangent vectors. Explicit optional affine part transform follows the existing nonsingular transform policy.",
+  "hot": "Resolve sparse deltas into cold corner plans once. Accept only the two named scalar weights[-1,1], reject unknown targets/nonfinite/out-of-range weights before work. Deterministic sorted target order; add position/normal deltas before skinning, normalize normals/outline normals and orthogonalize tangents using the existing numerical algorithm. Do not change semantic corner order, fourth components or host-owned skin influences. O(corners*2), no resource parse, map rebuild, source reread or per-corner heap allocation.",
+  "failure": "Detached output only; malformed base directions, f32 overflow or a late corner error reject the entire output and preserve all inputs. Profile/base hashes are pinned; hash verification belongs to cold caller admission, never falsely claimed by the numeric library.",
+  "qualification": "Unignored neutral1536corner tests compare cold-path output with the unchanged legacy shared algorithm, two additive targets with seam repetitions and negative weights, transformed directions, exact identity fields and input preservation. Unknown targets, weights/hash/schema/delta/part-transform and late-corner negatives reject. GPU skinning, selected profile installation, actual two-host pixels/material sharing and performance remain NOT_RUN."
+}

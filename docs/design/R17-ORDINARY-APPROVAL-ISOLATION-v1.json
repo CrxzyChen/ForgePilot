@@ -1,0 +1,29 @@
+{
+  "identity": "r17-ordinary-approval-isolation/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "round": "r17-studio-ai-delivery/1",
+  "scope": "Move ordinary non-animation recomputation reached by the existing approveAsync host port into an owned workspace preview Worker. Preserve existing synchronous reference/policy methods and the animation path; this scope does not claim all authoring or policy paths are nonblocking.",
+  "authority": ["docs/architecture/0027-framework-owned-runtime-performance.md", "docs/design/R17-AUTHORING-CONTRACT-v1.json", "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json"],
+  "baselineSource": "artifacts/engine-functional/r17-review-tail-phases/registration-biygs0v2/record.json",
+  "baseline": "Independently verified real GUI approvals on current ordinary source call createPreviewRegistry in the main process. Reuse these source-bound dynamic method records as the failure baseline for main-process preview recomputation; do not rerun an unchanged long workload or describe this mechanism count as a new formal latency result. Historical full-capture latency violations remain separate and unresolved.",
+  "targetWorkload": {"ordinaryAsyncApprovalMainProcessPreviewRegistryCreations": 0, "preparationWorkersPerOrdinaryApproval": 1},
+  "ownership": "Use workspace/changesets preview protocol/worker and the existing runtime-host preview-process adapter. Parent owns worker cancellation, confirmed close and scratch retirement. No Studio runtime forwarding sources, new SDK, native-handle exposure or public tool capability.",
+  "semantics": [
+    "Worker preparation is read-only with respect to authoritative project source and durable proposal/approval state; it grants no authority.",
+    "Use the original admitted operation selection and materialization. Return a structured preparation bound to changeId, proposalHash, baseFingerprint and selectedOperationIds; preserve original content-diff comparison and approved-byte/application validation.",
+    "After asynchronous preparation, the host rechecks cancellation, exact review revision when supplied, current awaitingApproval state, current source fingerprint, preparation identity and original materialized diff equivalence before granting approval. Do not cache a prior revision check or skip the final source check.",
+    "A changed source, changed proposal/review revision, invalid selection, canceled request or retired owner cannot acquire an approval. Failed preparation does not consume source mutations or fabricate success. Existing failed-review restart behavior remains in force.",
+    "Source application, audit identities, semantic transactions and undo still use the ordinary existing implementation. Source restoration is not solver or external-I/O rollback."
+  ],
+  "verification": [
+    "Freeze and preserve the source-bound main-process workload failure before implementation.",
+    "Use all eight original neutral operations, all three original cycles and all three presets:72 asynchronous approvals, applications and verified reverse-order undos; compare source hashes and stored approval/transaction receipts with the unchanged reference path.",
+    "Prove zero parent preview registry creations during those ordinary approvals and actual asynchronous Worker preparation. Timer/event-loop yielding is a supporting isolation observation, not a latency qualification.",
+    "Exercise real Worker cancellation and owned scratch close; source change after real preparation; proposal/review-revision change; owner retirement; mismatched preparation identity/selection; reject without durable approval/source mutation and permit the appropriate fresh-owner/fresh-review recovery.",
+    "Run relevant original revision, complete-review, source-recovery and authority checks according to changed scope. Preserve original assertions and case identities. Check actual TypeScript dependencies and compile the changed host/worker path.",
+    "Verify a private current GUI delivery after integration before any performance claim. Do not repeat the full18-cell qualification solely because this scoped mechanism check passes."
+  ],
+  "limitations": ["Offloading work may improve input scheduling without lowering end-to-end approval latency. Report these separately.", "No budget increase, skipped operations, shortened qualification, installation, publication, activity-client restart or subagent.", "GPU capture and second physical audio remain owner-deferred. Formal dependencies,48 tasks/192 cases and33/48 progress remain unchanged until their original evidence passes."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

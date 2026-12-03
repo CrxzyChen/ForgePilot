@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-presentation-state/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "Native open and restore publish authoritative object metadata with rebuilt affine transforms",
+    "The readonly projection applies component, membership, object metadata and matrix changes atomically across each response batch",
+    "Invalid matrices, missing parents, cycles, inconsistent effective flags or incomplete membership state reject without changing the previous projection",
+    "Ordinary updates copy only changed records; static matrices and metadata are not rebuilt in TypeScript",
+    "Observers receive independent copies; source mutation cannot alter cached presentation state",
+    "Restored sessions use matrices from the native restore receipt, never recompute hierarchy in Node",
+    "Legacy object models retain their current projection contract"
+  ],
+  "rendering": "NOT_IMPLEMENTED",
+  "qualification": "NOT_RUN"
+}

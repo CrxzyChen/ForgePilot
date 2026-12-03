@@ -1,0 +1,83 @@
+{
+  "identity": "n08-clock-candidate-runtime/1",
+  "status": "FROZEN_BEFORE_RUNTIME_CANDIDATE",
+  "createdAt": "2026-10-20T08:45:01.267660+00:00",
+  "productionChanged": false,
+  "qualification": "NOT_RUN",
+  "method": "Isolated otherwise ordinary runtime, restore every old diagnostic Rust edit before applying exactly animation_instance.rs and animation_clock.rs. Original40animation,4compound,23session tests in workspace development profile; ordinary Release binary for complete state/performance comparisons. No trace flags or benchmark-only runtime branch.",
+  "expectedTestCounts": [
+    40,
+    4,
+    23
+  ],
+  "expectedTestNames": [
+    [
+      "animation_actions_base_graph_changes_keep_attack_epoch_and_independent_root_fades",
+      "animation_actions_callback_order_paused_play_seek_and_no_replay_preserve_global_time",
+      "animation_actions_full_six_hundred_tick_schedule_independent_roots_events_and_complete_restore",
+      "animation_actions_late_actor_phase_overflow_rolls_back_all_prepared_intents_before_solver",
+      "animation_actions_pending_markers_and_forged_state_restore_fail_closed_without_root_replay",
+      "animation_actions_source_definition_keys_hashes_state_and_missing_actor_negatives_reject",
+      "animation_actions_unsupported_controls_ownership_command_budget_and_guest_failure_reject",
+      "animation_clock_controls_checkpoint_continuation_and_source_identity",
+      "animation_clock_failed_tick_discards_commands_and_state",
+      "animation_clock_permissions_scope_budget_and_invalid_commands",
+      "animation_clock_source_requires_exact_binding_and_valid_project_revision",
+      "animation_clock_static_skins_are_source_owned_and_restore_is_fail_closed",
+      "animation_controller_admitted_field_schema_rejects_every_missing_or_replaced_field_and_rebinds_aliases",
+      "animation_controller_fractional_speed_clip_changes_and_controls_restore_without_time_drift",
+      "animation_controller_late_parameter_and_mailbox_failure_roll_back_all_actor_state",
+      "animation_controller_restore_rejects_foreign_hash_time_parameters_fades_and_clock",
+      "animation_controller_source_admission_budgets_alias_catalog_and_state_sets_fail_closed",
+      "animation_controller_state_ownership_parameters_permissions_and_unsupported_controls",
+      "animation_controller_thirty_two_guest_parameters_pause_half_speed_and_complete_checkpoint",
+      "animation_deformation_cold_profiles_input_sets_versions_keys_and_foreign_bones_reject",
+      "animation_deformation_complete_memory_wire_future_outputs_and_profile_revision_match",
+      "animation_deformation_guest_scalar_writes_are_committed_not_engine_owned_and_late_bounds_rollback",
+      "animation_deformation_structural_extra_missing_and_disabled_inputs_reject_before_solver",
+      "animation_deformation_thirty_two_independent_profiles_targets_masks_sockets_and_root_consumption",
+      "animation_events_complete_two_and_three_dimensional_solver_save_restores_pending_mailbox",
+      "animation_events_guest_failure_and_shared_mailbox_overflow_roll_back_cursor_components_and_state",
+      "animation_events_restore_rejects_forged_missing_duplicate_or_reordered_engine_markers",
+      "animation_events_scalar_controls_pause_speed_seek_and_play_preserve_committed_visibility",
+      "animation_events_source_admission_and_cursor_write_permissions_fail_closed",
+      "animation_events_thirty_two_clocks_commit_next_callback_and_checkpoint_without_duplication",
+      "animation_pose_observation_identity_tick_retry_detached_output_and_close_are_exact",
+      "animation_pose_port_active_fade_layer_and_pending_event_memory_wire_restore_match_detached_outputs",
+      "animation_pose_port_cancelled_nonfailed_execution_is_cancelled_and_failed_session_stays_failed",
+      "animation_pose_port_duplicate_unknown_stale_late_affine_overbudget_and_failed_session_reject_without_mutation",
+      "animation_pose_port_limited_sources_unavailable_and_nonloop_attack_clamps_with_root_independence",
+      "animation_pose_port_thirty_two_committed_actors_six_hundred_ticks_match_scalar_affine_oracle",
+      "animation_roots_complete_restore_rejects_forged_consumption_receipts_without_replay",
+      "animation_roots_guest_parameter_mailbox_and_ordinary_writer_fail_before_solver",
+      "animation_roots_source_sets_hashes_body_kind_catalog_and_root_write_ownership_reject",
+      "animation_roots_thirty_two_controllers_pause_speed_obstruction_orientation_and_complete_save"
+    ],
+    [
+      "advance_controller_matches_separate_commit_world_and_all_pose_lanes_with_retry",
+      "advance_controller_postcommit_cancelled_presentation_preserves_original_commit_receipt",
+      "advance_controller_rejects_precommit_selection_and_retry_conflicts_without_mutation",
+      "advance_controller_retains_partial_gameplay_failure_and_exact_retry"
+    ]
+  ],
+  "pairedNativeGate": "1200 ordered ticks per baseline/candidate; first600 warmup, next600 measured; alternate which independent session advances first on every tick. Exact original state/render/pose/physics/audio/UI/save assertions retained, no diagnosticstderr. Native same-tick timing and requestwall recorded separately. Require>=1% overall native tick reduction and positive reduction in each even/odd execution-order subset before ordinary window trials. No retries for favorable values.",
+  "ordinaryGate": "If the complete-call gate passes: four original120-input windows in baseline,candidate,candidate,baseline order; all5pixel/8publication controls and normal process retirement required. Candidate meanP95 must not exceed baseline meanP95; neither candidate may exceed baseline meanP95+5ms. The unchanged100ms budget is reported independently for every run: any exceedance remains performance qualification failure. Incremental production adoption is not completion of N08-02; fullframe,60Hz and device criteria remain required.",
+  "invariants": [
+    "No production change during candidate evaluation",
+    "Same strict Clock decoding and exact instance_position checks",
+    "Fixed ticks and rollback/failure handling unchanged",
+    "Renderer flags and RAF main barrier unchanged",
+    "No installs/publication"
+  ],
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\build-clock-candidate-runtime.py": "5d87c919ff7adcd2254464f89aeb91b2fb7e93398d3371cce0dc88565ef929a9",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\world-commit-final-verification.json": "0c6c5d47159a58d43ef12cd43409ed086a2a1c0c6b0e58314b07470aefb20e78",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\world-commit-phases-build-10dllfjg\\result.json": "81ae21a3ce9022011b25609cf0fd4ca07f414f17735e7e45e7421eb604b24fd2",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\animation-clock-conversion-7esypp_s\\result.json": "ebddc40293a7929a7186139e98abf661735d8bdc980b0dce1e7898cebc01ea93",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\animation-clock-conversion-7esypp_s\\animation_clock.rs": "922a067ed9e15a9b6a2e6c315481dbbc7d1c5cfab1d62657d0bca0331ac4db9f",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\animation-clock-conversion-7esypp_s\\workspace\\animation\\src\\animation_instance.rs": "c111a763954e278015699eb1695f5c6e8627561bc43945b22fb54c90e904ff90",
+    "D:\\game-creator\\scripts\\engine-product\\check-native-compound-cost.mjs": "3eaef541fe9a3cbc46af91c02ed474a7efcd81ee98792a19a3f15ec3b208fc76",
+    "D:\\game-creator\\crates\\engine-runtime\\src\\native_execution\\animation_clock.rs": "ca039f3ce0ed0c3e8a398ae2fe165d2bea78d38b38f5eda1e3a7387bf91a61af",
+    "D:\\game-creator\\crates\\animation\\src\\animation_instance.rs": "6dad9c2fd881ae88f77650e6a04cc09fb9898bd783dc690645bf6945ef0d61af"
+  }
+}

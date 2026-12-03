@@ -2,6 +2,7 @@ import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { EventEmitter } from 'node:events';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
+import { readCompleteCodexModels } from './codex-model-catalog.ts';
 
 import type { InitializeResponse } from '../../generated/codex-app-server/InitializeResponse.ts';
 import type { ServerNotification } from '../../generated/codex-app-server/ServerNotification.ts';
@@ -147,8 +148,6 @@ export class CodexAppServerClient {
       model: null,
       modelProvider: null,
       cwd: this.#options.cwd,
-      approvalPolicy: 'on-request',
-      sandbox: 'workspace-write',
       config: null,
       baseInstructions: null,
       developerInstructions: null,
@@ -167,7 +166,6 @@ export class CodexAppServerClient {
       threadId,
       input: [{ type: 'text', text: prompt, text_elements: [] }],
       cwd: this.#options.cwd,
-      approvalPolicy: 'on-request',
       sandboxPolicy: null,
       model: null,
       effort: null,
@@ -180,6 +178,10 @@ export class CodexAppServerClient {
   /** Lists models currently available to the authenticated account. */
   listModels(params: ModelListParams = {}): Promise<ModelListResponse> {
     return this.request('model/list', params);
+  }
+
+  listAllModels(): Promise<ModelListResponse> {
+    return readCompleteCodexModels((params) => this.listModels(params));
   }
 
   /** Interrupts an in-progress turn while preserving the containing thread. */

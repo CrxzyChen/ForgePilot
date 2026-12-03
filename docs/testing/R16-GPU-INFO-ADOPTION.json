@@ -1,0 +1,18 @@
+{
+  "identity": "r16-gpu-info-adoption/1",
+  "status": "FROZEN_BEFORE_PRODUCT_EDIT",
+  "baselineMain": "D:\\game-creator\\artifacts\\engine-functional\\r16-gpu-info-policy\\baseline-auoeiqqp\\main.ts",
+  "baselineMainSha256": "646bc32e2a7dfe0cce8931cd8bb22bf58c63037c29e6aae2587d6c17bb3e79fb",
+  "anchor": "if (smokeMode && !p36GateProject && !ui2GateProject)\n",
+  "addition": "// Chromium's optional Windows DirectX/DirectML information probe launches a\n// separate GPU process after startup. Studio does not consume that metadata;\n// keep ordinary GPU rendering and adapter discovery enabled.\nif (process.platform === 'win32')\n  app.commandLine.appendSwitch('disable-gpu-process-for-dx12-info-collection');\n",
+  "candidate": "artifacts/engine-functional/R16/gpu-info-retry/run-Og612a/result.json",
+  "audit": "artifacts/engine-functional/r16-gpu-info-retry/evidence-g74saeaz/result.json",
+  "originalLongBaseline": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-MQFY4w/result.json",
+  "validation": "Exact single pre-ready Windows-only switch addition; preserve GPU feature/API work evidence,original full 30 cycles120frames32voices and all original firstwarmRSS/close assertions in fresh ordinary Studio build. No eager capability query,GC,caps,trimming,budget adjustments or observer/workload changes.",
+  "limitations": [
+    "Optional Chromium complete DirectX/DirectML/device performance metadata no longer collected; project has no consumers, ordinary adapter/GPU work tested on current device.",
+    "Version-sensitive Chromium switch requires revalidation on Electron upgrade.",
+    "All prior failures and unknown intervals retained; no continuous process absence or full memory qualification implied."
+  ],
+  "qualification": "NOT_RUN"
+}

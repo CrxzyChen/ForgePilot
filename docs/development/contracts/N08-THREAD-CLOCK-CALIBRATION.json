@@ -1,0 +1,13 @@
+{
+  "identity": "n08-thread-clock-calibration/1",
+  "status": "FROZEN_BEFORE_RUN",
+  "createdAt": "2026-10-20T00:19:29.632254+00:00",
+  "qualification": "NOT_RUN",
+  "basis": "1103nativecallpairs contain29negative signed wall-thread differences, min-1.179ms; do not assume exact per-call CPU precision.",
+  "method": "Independent hidden trusted local Electron renderer with samebinary;2000empty pairs,20busyspin10ms pairs,10blockingchildprocess20mswait pairs. No Studio modifications. Original trace ts/tts, immediate clearMarks,32MiB seal; retain all signed anomalies. Nodeintegration only in isolated local calibration fixture.",
+  "interpretation": "Busyaggregate thread/wall0.7..1.3 andblocked<0.3 supports coarse CPU-vs-blocked interpretation only. No subtraction of calibration overhead from product samples or inference ofdriver/GPU rootcause. Three malformed trace controls.",
+  "sources": {
+    "D:\\game-creator\\scripts\\engine-product\\check-thread-clock-calibration.mjs": "0eae4be75e9d4bfbd3b15358ec6fe24ad58f554a2a9615efb0ce38c379ef823b",
+    "D:\\game-creator\\node_modules\\electron\\dist\\electron.exe": "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f"
+  }
+}

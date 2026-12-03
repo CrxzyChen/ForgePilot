@@ -1,0 +1,67 @@
+{
+  "version": "r15-animation-acceptance-map/1",
+  "identity": "r15-render-animation/1",
+  "task": "P82-02",
+  "status": "CASE_MAPPING_NOT_RESULT",
+  "authority": "Unchanged ROUND-15-CRITERIA P82-02-C1..C4. Current component execution and actual case coverage are verified before formal acceptance. Whole parent CPU/GPU/RSS/input/reference qualification remains P83-02; no baseline, original ignore or previous revision supplies an implementation PASS.",
+  "proofs": {
+    "controller-project-admission": 6,
+    "controller-studio-host": 6,
+    "controller-studio-resources": 4,
+    "controller-model-gpu": 1,
+    "controller-attachment-admission": 3,
+    "controller-attachment-journey": 1,
+    "controller-attachment-lifecycle": 3,
+    "controller-partition": 3,
+    "controller-studio-cadence": 1,
+    "controller-player-lifecycle": 1,
+    "controller-player-paused": 1
+  },
+  "rust": "artifacts/r10-architecture/rust-regression/run-2kM3Uz/result.json",
+  "rustCases": {
+    "P82-02-C1": [
+      "controller_pose::tests::sixteen_bone_crossfade_upper_mask_and_affine_socket_preserve_actor_transform",
+      "native_program::animation_root_tests::animation_roots_thirty_two_controllers_pause_speed_obstruction_orientation_and_complete_save",
+      "native_program::animation_deformation_tests::animation_deformation_thirty_two_independent_profiles_targets_masks_sockets_and_root_consumption",
+      "native_program::animation_action_tests::animation_actions_full_six_hundred_tick_schedule_independent_roots_events_and_complete_restore"
+    ],
+    "P82-02-C2": [
+      "controller_pose::tests::cold_source_hash_schema_hierarchy_mask_channel_and_socket_negatives_reject",
+      "controller_constraints::tests::cold_profile_versions_hashes_mapping_chain_scale_and_runtime_targets_reject",
+      "native_program::animation_clock_tests::animation_clock_permissions_scope_budget_and_invalid_commands",
+      "native_program::animation_action_tests::animation_actions_unsupported_controls_ownership_command_budget_and_guest_failure_reject",
+      "native_program::animation_root_tests::animation_roots_guest_parameter_mailbox_and_ordinary_writer_fail_before_solver",
+      "native_program::animation_pose_port_tests::animation_pose_port_duplicate_unknown_stale_late_affine_overbudget_and_failed_session_reject_without_mutation",
+      "native_controller_attachments::tests::exact_binding_schema_and_last_affine_identity_errors_reject"
+    ],
+    "P82-02-C3": [
+      "controller_time::tests::pause_resume_half_speed_and_save_hold_fade_until_fifteen_animation_ticks",
+      "native_program::animation_event_tests::animation_events_scalar_controls_pause_speed_seek_and_play_preserve_committed_visibility",
+      "native_program::animation_event_tests::animation_events_restore_rejects_forged_missing_duplicate_or_reordered_engine_markers",
+      "native_program::animation_deformation_tests::animation_deformation_complete_memory_wire_future_outputs_and_profile_revision_match",
+      "native_program::animation_pose_port_tests::animation_pose_port_active_fade_layer_and_pending_event_memory_wire_restore_match_detached_outputs",
+      "native_controller_attachments::tests::sheared_nonuniform_affine_follower_and_late_candidate_failure_preserve_previous_matrix"
+    ],
+    "P82-02-C4": [
+      "controller_time::tests::thirty_two_independent_controller_times_pause_and_speed_without_material_decisions",
+      "controller_pose::tests::thirty_two_independent_actor_streams_prepare_one_detached_pose_each"
+    ]
+  },
+  "cases": {
+    "P82-02-C1": "Fresh512-static/32-actor/4-material actual SDK2/source7 journey600, 15Tick locomotion fade/attack masked layer and root-capsule solver; parent joint15 plus32 actual plain-mesh followers. Exact224 next-Tick markers and full480 save/advance2/discard/restore. Normal EngineViewport/default workers and independent Player final512 follower affine fields match; current GPU model numeric deformation and unignored solver obstruction/orientation assertions supplement the fixture.",
+    "P82-02-C2": "Exact normal resource/state admission, foreign/missing controller selection, cold hash/version/bone/mask/profile/clip failures, permission and256-command budgets, semantic IDs and actual engine-owned follower write rejection. Independent loaded package policy/pins/links reject. Terminal session commits0 after failed Tick; no solver/VM/GPU/external-I/O rollback inference.",
+    "P82-02-C3": "Actual event schedule across pause/resume/half speed/seek-no-replay and full480 restore; normal host reopen and changed local-matrix source scope rejects stale complete save without replacement. Studio distance1/2/4 and actual resize/context loss, Player full restore/scene scopes and paused cadence4/idle, attachment Player device.destroy with exact restored PNG. Numeric late-candidate failure retains prior whole detached publication.",
+    "P82-02-C4": "Actual one1536 versus four384 oriented topology/influence/UV bijection and matched sparse morph deformation;32 actors/49152 corners per variant. Normal source600/full480 restore/two-host short raw frame rows plus actual same resident GPU owner37 publications/10 holds/27cadence frames. Decision/palette work equal838, actual part deformation838 versus3352; full56377344 field comparisons and conservative whole bounds. Raw samples remain attached; short frames do not establish parent performance."
+  },
+  "laterGates": [
+    "P83-01 template/manual/AI semantics, permission/approval/audit and normal developer workflow",
+    "P83-02 whole parent controller CPU/GPU/RSS/input/reference hardware qualification; Studio CPU previous measurements FAIL",
+    "R18 physical input/stable-FPS/driver-memory/long-run qualification and owner acceptance"
+  ],
+  "limits": [
+    "Only frozen16-bone/three-clip/two-state/one-mask/one-joint15-socket/one-root/analyticIK/explicitRetarget/twoMorph target subset",
+    "Attachment document2 supports enabled root3D ordinary mesh followers without children/physics/camera/animation; other forms reject",
+    "No new public SDK calls or exposed GPU/bone-array handles",
+    "112 historical explicit Rust ignores remain unaccepted; only named unignored assertions supply these four cases"
+  ]
+}

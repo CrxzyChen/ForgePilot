@@ -1,0 +1,2847 @@
+{
+  "version": "engine-functional-plan/1",
+  "identity": "engine-functional-r11-r18/1",
+  "date": "2026-09-30",
+  "title": "引擎功能建设 R11–R18",
+  "status": "ACTIVE",
+  "policy": {
+    "mode": "FUNCTIONAL_CONSTRUCTION",
+    "constructionAuthorization": "OWNER_GOAL_AUTHORIZED",
+    "implementationStatus": "IN_PROGRESS",
+    "qualification": "NOT_RUN",
+    "progressAuthority": "lib/roadmap.ts",
+    "forbidden": [
+      "resume superseded R10",
+      "inherit historical PASS",
+      "claim planned capabilities available",
+      "package/install/publish without request",
+      "game-specific engine fast paths"
+    ],
+    "evidenceRequired": [
+      "sourceHash",
+      "binaryHash",
+      "sdkContractHash",
+      "projectHash",
+      "fixtureHash",
+      "runtimeVersion",
+      "backendVersion",
+      "buildProfile",
+      "caseResults",
+      "failures",
+      "skips",
+      "operationCounters",
+      "timingSamples",
+      "memoryObservations",
+      "limitations"
+    ],
+    "performanceRules": [
+      "FP-01",
+      "FP-02",
+      "FP-03",
+      "FP-04",
+      "FP-05",
+      "FP-06",
+      "FP-07",
+      "FP-08"
+    ],
+    "authorizationDate": "2026-09-30",
+    "acceptancePolicy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+    "memoryAcceptancePolicy": "docs/design/ENGINE-MEMORY-ACCEPTANCE-v3.json"
+  },
+  "fixedRoundCount": 8,
+  "fixedTaskCount": 48,
+  "fixedCaseCount": 192,
+  "accepted": 33,
+  "architectureBaseline": "docs/design/R10-ARCHITECTURE-PLAN.json",
+  "scopeAuthority": "docs/design/ENGINE-CAPABILITY-SCOPE.md",
+  "performanceAuthority": "docs/architecture/0027-framework-owned-runtime-performance.md",
+  "firstTask": "P69-01",
+  "rounds": [
+    {
+      "code": "R11",
+      "identity": "r11-runtime-foundation/1",
+      "title": "运行基础、脚本 SDK 与调度",
+      "status": "PASSED",
+      "planningStatus": "READY",
+      "implementationStatus": "COMPLETED",
+      "ownerAccepted": false,
+      "accepted": 6,
+      "fixedTaskCount": 6,
+      "fixedCaseCount": 24,
+      "dependsOn": [
+        "R10"
+      ],
+      "capabilities": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "domains": [
+        "engine-world",
+        "engine-script-quickjs",
+        "engine-runtime",
+        "compiler",
+        "runtime-host",
+        "player"
+      ],
+      "features": [
+        "类型化组件、索引、批量与字段访问、Prefab 和安全结构提交",
+        "常驻脚本、确定顺序系统、事件、随机数、预算与异常定位",
+        "固定 Tick、键鼠动作、焦点释放、暂停单步、有界输入和失败会话"
+      ],
+      "fixture": {
+        "id": "neutral-runtime-v1",
+        "objects": 512,
+        "componentsPerObject": 4,
+        "systems": 16,
+        "ticks": 600,
+        "seed": 1101,
+        "inputEvents": 120
+      },
+      "phaseRange": "P69–P71",
+      "phases": [
+        {
+          "code": "P69",
+          "title": "合同、基线与预算",
+          "status": "completed"
+        },
+        {
+          "code": "P70",
+          "title": "原生功能建设",
+          "status": "completed"
+        },
+        {
+          "code": "P71",
+          "title": "纵向接线与验收",
+          "status": "completed"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "P69-01",
+          "phase": "P69",
+          "title": "能力合同与交付边界",
+          "dependsOn": [],
+          "entryRoundDependencies": [
+            "R10"
+          ],
+          "kind": "contract",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "npm run check:engine:p69-contract"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R11/P69-01/run-1vIRAG/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P69-01-C1",
+              "scenario": "能力合同、交付矩阵及字段可见性/生命周期定义",
+              "expected": "每项feature映射到引擎内部、编译准入、guest、Studio和Player；支持/不支持明确，未实现不可注册",
+              "status": "PASS"
+            },
+            {
+              "id": "P69-01-C2",
+              "scenario": "SDK成本、预算、权限及失败范围合同",
+              "expected": "每个高频操作写明复杂度、返回值大小/有效期、失效/回收、超预算错误及恢复边界",
+              "status": "PASS"
+            },
+            {
+              "id": "P69-01-C3",
+              "scenario": "Schema/模板/描述与无效选择反例",
+              "expected": "合法样例准入；未知版本/后端/权限配置拒绝；模板资源引用完整",
+              "status": "PASS"
+            },
+            {
+              "id": "P69-01-C4",
+              "scenario": "精确子集与剩余决策冻结",
+              "expected": "形成可执行case参数；未确定值阻止相关实现项启动，不把规划文档当能力验收",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P69-02",
+          "phase": "P69",
+          "title": "中立夹具、失败基线与测量预算",
+          "dependsOn": [
+            "P69-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "baseline",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "npm run check:engine:p69-baseline"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R11/P69-02/run-bUgLKF/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P69-02-C1",
+              "scenario": "固定中立夹具、输入和随机种子",
+              "expected": "生成版本化fixture/hash，规模保持本轮fixture参数；不使用特定游戏名字或数据分支",
+              "status": "PASS"
+            },
+            {
+              "id": "P69-02-C2",
+              "scenario": "现有实现和缺口失败基线",
+              "expected": "逐case记录PASS/FAIL/NOT_IMPLEMENTED/NOT_RUN及失败位置；基线记录验收不要求待实现功能或性能先通过",
+              "status": "PASS"
+            },
+            {
+              "id": "P69-02-C3",
+              "scenario": "工作量计数、原始采样与等价参照",
+              "expected": "计数器启停不改状态；原始结果绑定修订；单步/批次或全量参照明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P69-02-C4",
+              "scenario": "预算与采样方法冻结",
+              "expected": "实现前固定CPU/内存/队列/工作量阈值和适用参考硬件；后续变更另版本，失败后不得静默改小规模",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P70-01",
+          "phase": "P70",
+          "title": "运行世界与原生 SDK 数据访问",
+          "dependsOn": [
+            "P69-02"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "implementation",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "npm run check:engine:p70-world"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R11/P70-01/run-0MIZQL/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P70-01-C1",
+              "scenario": "512对象按类型分页覆盖无重复遗漏；256请求批量读写与逐项结果一致",
+              "expected": "精确比对成员顺序、字段值和批量原子性",
+              "status": "PASS"
+            },
+            {
+              "id": "P70-01-C2",
+              "scenario": "无权限、过期视图、超请求/结果预算分别拒绝",
+              "expected": "错误码匹配，世界与事件不发生部分提交",
+              "status": "PASS"
+            },
+            {
+              "id": "P70-01-C3",
+              "scenario": "写后读、结构提交、失败 Tick 和组件恢复",
+              "expected": "按合同边界可见；失败会话不得冒充可继续",
+              "status": "PASS"
+            },
+            {
+              "id": "P70-01-C4",
+              "scenario": "稳定修订600Tick；读取小字段与大组件分开计数",
+              "expected": "模块重编译0；无逐读取JSON文本往返；复制与校验量有明确预算",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P70-02",
+          "phase": "P70",
+          "title": "脚本系统、输入与顺序调度",
+          "dependsOn": [
+            "P69-02",
+            "P70-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "implementation",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "npm run check:engine:p70-scheduling"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R11/P70-02/run-th30BM/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P70-02-C1",
+              "scenario": "16系统、120输入事件、600Tick以单步和不同批次执行",
+              "expected": "状态、事件、随机序列及输入消费完全一致",
+              "status": "PASS"
+            },
+            {
+              "id": "P70-02-C2",
+              "scenario": "异常、执行预算超限、异步系统和队列溢出",
+              "expected": "定位文件/系统/Tick；结构化拒绝，无静默丢输入或跳Tick",
+              "status": "PASS"
+            },
+            {
+              "id": "P70-02-C3",
+              "scenario": "暂停/单步/失焦/重启及慢系统期间关闭",
+              "expected": "按声明输入释放；关闭与停止终结，权威Tick有序",
+              "status": "PASS"
+            },
+            {
+              "id": "P70-02-C4",
+              "scenario": "正常轨迹与人为慢Tick分别测模拟和窗口响应",
+              "expected": "正常轨迹满足冻结档案；慢Tick测试输入/关闭服务不被整批模拟垄断",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P71-01",
+          "phase": "P71",
+          "title": "SDK、两端宿主与人工/AI接线",
+          "dependsOn": [
+            "P70-01",
+            "P70-02"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "integration",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "npm run check:engine:p71-integration"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R11/P71-01/run-1rOziA/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P71-01-C1",
+              "scenario": "SDK、编译准入与两端宿主纵向接线",
+              "expected": "同一fixture经普通SDK、Studio预览和独立Player获得匹配结果；可选能力选择与不支持后端明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P71-01-C2",
+              "scenario": "人工与AI命令、审批、非法写入和过期结果",
+              "expected": "同语义产物一致；未授权/冲突/过期请求拒绝并审计，不绕过校验事务",
+              "status": "PASS"
+            },
+            {
+              "id": "P71-01-C3",
+              "scenario": "模板初始化、资源引用、重开与失效",
+              "expected": "新项目安装当前合同与知识资源；既有本地规则保持；该域资源/任务恢复边界明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P71-01-C4",
+              "scenario": "默认入口与测量入口同路径",
+              "expected": "普通模板/人工/MCP/Player共享已验证策略；提供窗口/设备证据时不以headless代替",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P71-02",
+          "phase": "P71",
+          "title": "整轮功能与性能验收",
+          "dependsOn": [
+            "P71-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "acceptance",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "npm run check:engine:p71-acceptance"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R11/P71-02/run-3hMxZl/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P71-02-C1",
+              "scenario": "逐项功能、负例和生命周期整轮验收",
+              "expected": "本轮前5项全部适用case已通过；0失败、0必测忽略；仅声明范围可完成",
+              "status": "PASS"
+            },
+            {
+              "id": "P71-02-C2",
+              "scenario": "工作量和冻结性能预算验收",
+              "expected": "按本轮夹具冷热/变更测量；相关FP规则有计数和预算；未测/超预算不得资格PASS",
+              "status": "PASS"
+            },
+            {
+              "id": "P71-02-C3",
+              "scenario": "原始证据、测试身份、失败与忽略核对",
+              "expected": "保留断言/case身份；明确适用性与排除理由；报告绑定当前源/二进制/工具/项目修订",
+              "status": "PASS"
+            },
+            {
+              "id": "P71-02-C4",
+              "scenario": "两端交付矩阵、文档与看板结项",
+              "expected": "能力按内部/准入/guest/Studio/Player分别计；证据先通过再更新lib/roadmap.ts；负责人确认单列",
+              "status": "PASS"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "title": "R11 开发文档",
+          "path": "docs/rounds/ROUND-11-RUNTIME-FOUNDATION.md"
+        },
+        {
+          "title": "R11 Checklist",
+          "path": "docs/rounds/ROUND-11-CHECKLIST.md"
+        },
+        {
+          "title": "R11 逐项验收标准",
+          "path": "docs/testing/ROUND-11-CRITERIA.md"
+        }
+      ],
+      "limits": [
+        "只实现本轮冻结子集；旧实现逐项复用，当前partial/NOT_BOUND不继承为PASS",
+        "背包/战斗/剧情/胜负等游戏业务规则不进入引擎",
+        "功能、工作量、参考硬件和真实交互证据分别验收；不把headless当GPU/设备资格"
+      ],
+      "referenceQualification": {
+        "identity": "r11-reference-cpu-posted-window/1",
+        "status": "PASSED",
+        "scope": "冻结参考机CPU/内存/工作量及posted窗口合成像素；物理输入、光子延迟和整套资格NOT_RUN",
+        "evidence": "artifacts/engine-functional/R11/P71-02/run-0mDeyE/result.json"
+      }
+    },
+    {
+      "code": "R12",
+      "identity": "r12-space-resources/1",
+      "title": "空间、变换与资源生命周期",
+      "status": "PASSED",
+      "planningStatus": "READY",
+      "implementationStatus": "COMPLETED",
+      "ownerAccepted": false,
+      "accepted": 6,
+      "fixedTaskCount": 6,
+      "fixedCaseCount": 24,
+      "dependsOn": [
+        "R11"
+      ],
+      "capabilities": [
+        "B04",
+        "B09"
+      ],
+      "domains": [
+        "engine-world",
+        "engine-runtime",
+        "compiler",
+        "presentation",
+        "player"
+      ],
+      "features": [
+        "局部/世界变换、父子传播、空间索引、射线/区域/最近候选过滤",
+        "稳定资源ID、内容版本、依赖闭包、异步请求、取消、驻留与回收",
+        "资源修订、项目切换和设备代际的缓存失效与预算"
+      ],
+      "fixture": {
+        "id": "neutral-space-resources-v1",
+        "objects": 1024,
+        "staticObjects": 960,
+        "movingObjects": 64,
+        "sharedMeshes": 4,
+        "sharedTextures": 8,
+        "ticks": 600,
+        "seed": 1201
+      },
+      "phaseRange": "P72–P74",
+      "phases": [
+        {
+          "code": "P72",
+          "title": "合同、基线与预算",
+          "status": "completed"
+        },
+        {
+          "code": "P73",
+          "title": "原生功能建设",
+          "status": "completed"
+        },
+        {
+          "code": "P74",
+          "title": "纵向接线与验收",
+          "status": "completed"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "P72-01",
+          "phase": "P72",
+          "title": "能力合同与交付边界",
+          "dependsOn": [],
+          "entryRoundDependencies": [
+            "R11"
+          ],
+          "kind": "contract",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p72-contract.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R12/P72-01/run-NYdmB8/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P72-01-C1",
+              "scenario": "能力合同、交付矩阵及字段可见性/生命周期定义",
+              "expected": "每项feature映射到引擎内部、编译准入、guest、Studio和Player；支持/不支持明确，未实现不可注册",
+              "status": "PASS"
+            },
+            {
+              "id": "P72-01-C2",
+              "scenario": "SDK成本、预算、权限及失败范围合同",
+              "expected": "每个高频操作写明复杂度、返回值大小/有效期、失效/回收、超预算错误及恢复边界",
+              "status": "PASS"
+            },
+            {
+              "id": "P72-01-C3",
+              "scenario": "Schema/模板/描述与无效选择反例",
+              "expected": "合法样例准入；未知版本/后端/权限配置拒绝；模板资源引用完整",
+              "status": "PASS"
+            },
+            {
+              "id": "P72-01-C4",
+              "scenario": "精确子集与剩余决策冻结",
+              "expected": "形成可执行case参数；未确定值阻止相关实现项启动，不把规划文档当能力验收",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P72-02",
+          "phase": "P72",
+          "title": "中立夹具、失败基线与测量预算",
+          "dependsOn": [
+            "P72-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "baseline",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p72-baseline.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R12/P72-02/run-5KgTsD/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P72-02-C1",
+              "scenario": "固定中立夹具、输入和随机种子",
+              "expected": "生成版本化fixture/hash，规模保持本轮fixture参数；不使用特定游戏名字或数据分支",
+              "status": "PASS"
+            },
+            {
+              "id": "P72-02-C2",
+              "scenario": "现有实现和缺口失败基线",
+              "expected": "逐case记录PASS/FAIL/NOT_IMPLEMENTED/NOT_RUN及失败位置；基线记录验收不要求待实现功能或性能先通过",
+              "status": "PASS"
+            },
+            {
+              "id": "P72-02-C3",
+              "scenario": "工作量计数、原始采样与等价参照",
+              "expected": "计数器启停不改状态；原始结果绑定修订；单步/批次或全量参照明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P72-02-C4",
+              "scenario": "预算与采样方法冻结",
+              "expected": "实现前固定CPU/内存/队列/工作量阈值和适用参考硬件；后续变更另版本，失败后不得静默改小规模",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P73-01",
+          "phase": "P73",
+          "title": "增量变换和空间查询",
+          "dependsOn": [
+            "P72-02"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "implementation",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p73-spatial.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R12/P73-01/run-9NczzW/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P73-01-C1",
+              "scenario": "修改64活动对象及父对象，比较索引查询与全量重建参照",
+              "expected": "矩阵、候选过滤、排序与语义ID一致",
+              "status": "PASS"
+            },
+            {
+              "id": "P73-01-C2",
+              "scenario": "父子循环、非法变换、错误维度与超命中预算",
+              "expected": "拒绝不污染已提交索引；不把候选当精确物理命中",
+              "status": "PASS"
+            },
+            {
+              "id": "P73-01-C3",
+              "scenario": "生成/销毁、禁用/隐藏、场景重建与父关系变更",
+              "expected": "索引和层级正确失效，旧查询结果不充当活句柄",
+              "status": "PASS"
+            },
+            {
+              "id": "P73-01-C4",
+              "scenario": "960静态对象不变与单父对象变化两组计数",
+              "expected": "无无条件全静态重算；更新量按受影响依赖归因",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P73-02",
+          "phase": "P73",
+          "title": "资源导入、驻留和失效",
+          "dependsOn": [
+            "P72-02",
+            "P73-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "implementation",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p73-resources.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R12/P73-02/run-q0udLi/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P73-02-C1",
+              "scenario": "4网格8纹理共享于1024实例，冷加载与预热运行",
+              "expected": "内容哈希/依赖闭包正确；兼容版本共享合法驻留资源",
+              "status": "PASS"
+            },
+            {
+              "id": "P73-02-C2",
+              "scenario": "缺失/损坏资源、超容量、请求取消和版本过期",
+              "expected": "结构化失败；不发布旧版本或不完整资源",
+              "status": "PASS"
+            },
+            {
+              "id": "P73-02-C3",
+              "scenario": "内容修改、引用释放、项目切换、设备重建",
+              "expected": "只失效相关资源；CPU/GPU对象回收及设备代际正确",
+              "status": "PASS"
+            },
+            {
+              "id": "P73-02-C4",
+              "scenario": "600热Tick及30次加载释放循环",
+              "expected": "未变化资源重复解码/静态上传0；动态输出单列；无无界驻留",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P74-01",
+          "phase": "P74",
+          "title": "SDK、两端宿主与人工/AI接线",
+          "dependsOn": [
+            "P73-01",
+            "P73-02"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "integration",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p74-integration.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R12/P74-01/run-RNtHYB/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P74-01-C1",
+              "scenario": "SDK、编译准入与两端宿主纵向接线",
+              "expected": "同一fixture经普通SDK、Studio预览和独立Player获得匹配结果；可选能力选择与不支持后端明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P74-01-C2",
+              "scenario": "人工与AI命令、审批、非法写入和过期结果",
+              "expected": "同语义产物一致；未授权/冲突/过期请求拒绝并审计，不绕过校验事务",
+              "status": "PASS"
+            },
+            {
+              "id": "P74-01-C3",
+              "scenario": "模板初始化、资源引用、重开与失效",
+              "expected": "新项目安装当前合同与知识资源；既有本地规则保持；该域资源/任务恢复边界明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P74-01-C4",
+              "scenario": "默认入口与测量入口同路径",
+              "expected": "普通模板/人工/MCP/Player共享已验证策略；提供窗口/设备证据时不以headless代替",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P74-02",
+          "phase": "P74",
+          "title": "整轮功能与性能验收",
+          "dependsOn": [
+            "P74-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "acceptance",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p74-acceptance.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R12/P74-02/run-Kc2AEF/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P74-02-C1",
+              "scenario": "逐项功能、负例和生命周期整轮验收",
+              "expected": "本轮前5项全部适用case已通过；0失败、0必测忽略；仅声明范围可完成",
+              "status": "PASS"
+            },
+            {
+              "id": "P74-02-C2",
+              "scenario": "工作量和冻结性能预算验收",
+              "expected": "按本轮夹具冷热/变更测量；相关FP规则有计数和预算；未测/超预算不得资格PASS",
+              "status": "PASS"
+            },
+            {
+              "id": "P74-02-C3",
+              "scenario": "原始证据、测试身份、失败与忽略核对",
+              "expected": "保留断言/case身份；明确适用性与排除理由；报告绑定当前源/二进制/工具/项目修订",
+              "status": "PASS"
+            },
+            {
+              "id": "P74-02-C4",
+              "scenario": "两端交付矩阵、文档与看板结项",
+              "expected": "能力按内部/准入/guest/Studio/Player分别计；证据先通过再更新lib/roadmap.ts；负责人确认单列",
+              "status": "PASS"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "title": "R12 开发文档",
+          "path": "docs/rounds/ROUND-12-SPACE-RESOURCES.md"
+        },
+        {
+          "title": "R12 Checklist",
+          "path": "docs/rounds/ROUND-12-CHECKLIST.md"
+        },
+        {
+          "title": "R12 逐项验收标准",
+          "path": "docs/testing/ROUND-12-CRITERIA.md"
+        }
+      ],
+      "limits": [
+        "只实现本轮冻结子集；旧实现逐项复用，当前partial/NOT_BOUND不继承为PASS",
+        "背包/战斗/剧情/胜负等游戏业务规则不进入引擎",
+        "功能、工作量、参考硬件和真实交互证据分别验收；不把headless当GPU/设备资格"
+      ],
+      "referenceQualification": {
+        "identity": "r12-reference-space-resource-processing/1",
+        "status": "PASSED",
+        "scope": "Spatial CPU/work, resource lifecycle and redraw processing plus posted-input pixels only; presentation cadence NOT_QUALIFIED, physical input/photon and complete engine NOT_RUN",
+        "evidence": "artifacts/engine-functional/R12/P74-02/run-O4VPMj/result.json"
+      }
+    },
+    {
+      "code": "R13",
+      "identity": "r13-scene-persistence/1",
+      "title": "场景、存档与运行生命周期",
+      "status": "PASSED",
+      "planningStatus": "READY",
+      "implementationStatus": "COMPLETED",
+      "ownerAccepted": false,
+      "accepted": 6,
+      "fixedTaskCount": 6,
+      "fixedCaseCount": 24,
+      "dependsOn": [
+        "R12"
+      ],
+      "capabilities": [
+        "B12"
+      ],
+      "domains": [
+        "engine-runtime",
+        "runtime-host",
+        "compiler",
+        "player"
+      ],
+      "features": [
+        "版本化状态、存档槽、原子写入、损坏/不兼容拒绝和回执",
+        "场景进入退出、重启、新进程恢复和任务/资源取消",
+        "明确组件、求解器、随机/事件、导航和外部I/O各自恢复范围"
+      ],
+      "fixture": {
+        "id": "neutral-scene-save-v1",
+        "scenes": 3,
+        "objectsPerScene": 256,
+        "saveSlots": 4,
+        "switches": 30,
+        "restores": 30,
+        "seed": 1301
+      },
+      "phaseRange": "P75–P77",
+      "phases": [
+        {
+          "code": "P75",
+          "title": "合同、基线与预算",
+          "status": "completed"
+        },
+        {
+          "code": "P76",
+          "title": "原生功能建设",
+          "status": "completed"
+        },
+        {
+          "code": "P77",
+          "title": "纵向接线与验收",
+          "status": "completed"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "P75-01",
+          "phase": "P75",
+          "title": "能力合同与交付边界",
+          "dependsOn": [],
+          "entryRoundDependencies": [
+            "R12"
+          ],
+          "kind": "contract",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p75-contract.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R13/P75-01/run-TTr1WT/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P75-01-C1",
+              "scenario": "能力合同、交付矩阵及字段可见性/生命周期定义",
+              "expected": "每项feature映射到引擎内部、编译准入、guest、Studio和Player；支持/不支持明确，未实现不可注册",
+              "status": "PASS"
+            },
+            {
+              "id": "P75-01-C2",
+              "scenario": "SDK成本、预算、权限及失败范围合同",
+              "expected": "每个高频操作写明复杂度、返回值大小/有效期、失效/回收、超预算错误及恢复边界",
+              "status": "PASS"
+            },
+            {
+              "id": "P75-01-C3",
+              "scenario": "Schema/模板/描述与无效选择反例",
+              "expected": "合法样例准入；未知版本/后端/权限配置拒绝；模板资源引用完整",
+              "status": "PASS"
+            },
+            {
+              "id": "P75-01-C4",
+              "scenario": "精确子集与剩余决策冻结",
+              "expected": "形成可执行case参数；未确定值阻止相关实现项启动，不把规划文档当能力验收",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P75-02",
+          "phase": "P75",
+          "title": "中立夹具、失败基线与测量预算",
+          "dependsOn": [
+            "P75-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "baseline",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p75-baseline.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R13/P75-02/run-Q1COdb/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P75-02-C1",
+              "scenario": "固定中立夹具、输入和随机种子",
+              "expected": "生成版本化fixture/hash，规模保持本轮fixture参数；不使用特定游戏名字或数据分支",
+              "status": "PASS"
+            },
+            {
+              "id": "P75-02-C2",
+              "scenario": "现有实现和缺口失败基线",
+              "expected": "逐case记录PASS/FAIL/NOT_IMPLEMENTED/NOT_RUN及失败位置；基线记录验收不要求待实现功能或性能先通过",
+              "status": "PASS"
+            },
+            {
+              "id": "P75-02-C3",
+              "scenario": "工作量计数、原始采样与等价参照",
+              "expected": "计数器启停不改状态；原始结果绑定修订；单步/批次或全量参照明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P75-02-C4",
+              "scenario": "预算与采样方法冻结",
+              "expected": "实现前固定CPU/内存/队列/工作量阈值和适用参考硬件；后续变更另版本，失败后不得静默改小规模",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P76-01",
+          "phase": "P76",
+          "title": "完整状态存档与恢复",
+          "dependsOn": [
+            "P75-02"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "implementation",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p76-save.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R13/P76-01/run-0crSu4/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P76-01-C1",
+              "scenario": "修改组件、输入、随机、事件及选定后端状态后新进程恢复",
+              "expected": "冻结兼容元组内状态/后续轨迹一致；逐子系统说明恢复范围",
+              "status": "PASS"
+            },
+            {
+              "id": "P76-01-C2",
+              "scenario": "截断、校验失败、未知版本、写入中断与槽位错误",
+              "expected": "旧有效存档保留；无部分世界覆盖；每请求终结回执",
+              "status": "PASS"
+            },
+            {
+              "id": "P76-01-C3",
+              "scenario": "30次存读重开与失败恢复，复核原F03断言差异",
+              "expected": "状态正确；F03原因和修订有证据，不能直接删断言转绿",
+              "status": "PASS"
+            },
+            {
+              "id": "P76-01-C4",
+              "scenario": "保存与正常Tick分开计数，切换/恢复内存采样",
+              "expected": "磁盘写入不进入guest回调；全量处理仅显式保存/恢复，预算有界",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P76-02",
+          "phase": "P76",
+          "title": "场景切换与任务生命周期",
+          "dependsOn": [
+            "P75-02",
+            "P76-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "implementation",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p76-scene.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R13/P76-02/run-HbtS7i/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P76-02-C1",
+              "scenario": "3场景30次切换，使用版本化目录与请求回执",
+              "expected": "进入退出顺序、世界替换、结果投递满足合同",
+              "status": "PASS"
+            },
+            {
+              "id": "P76-02-C2",
+              "scenario": "缺失场景、取消、过期导航/加载结果与场景构建失败",
+              "expected": "旧结果被拒绝；失败是否保留原场景按合同执行",
+              "status": "PASS"
+            },
+            {
+              "id": "P76-02-C3",
+              "scenario": "切换期间有保存、导航、音频及资源请求",
+              "expected": "资源和任务按域取消/移交；不宣称撤销已发生外部I/O",
+              "status": "PASS"
+            },
+            {
+              "id": "P76-02-C4",
+              "scenario": "30次往返，记录队列、驻留和工作量",
+              "expected": "无旧任务积压与资源增长；静态场景不反复编译",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P77-01",
+          "phase": "P77",
+          "title": "SDK、两端宿主与人工/AI接线",
+          "dependsOn": [
+            "P76-01",
+            "P76-02"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "integration",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p77-integration.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R13/P77-01/run-nmNAxo/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P77-01-C1",
+              "scenario": "SDK、编译准入与两端宿主纵向接线",
+              "expected": "同一fixture经普通SDK、Studio预览和独立Player获得匹配结果；可选能力选择与不支持后端明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P77-01-C2",
+              "scenario": "人工与AI命令、审批、非法写入和过期结果",
+              "expected": "同语义产物一致；未授权/冲突/过期请求拒绝并审计，不绕过校验事务",
+              "status": "PASS"
+            },
+            {
+              "id": "P77-01-C3",
+              "scenario": "模板初始化、资源引用、重开与失效",
+              "expected": "新项目安装当前合同与知识资源；既有本地规则保持；该域资源/任务恢复边界明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P77-01-C4",
+              "scenario": "默认入口与测量入口同路径",
+              "expected": "普通模板/人工/MCP/Player共享已验证策略；提供窗口/设备证据时不以headless代替",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P77-02",
+          "phase": "P77",
+          "title": "整轮功能与性能验收",
+          "dependsOn": [
+            "P77-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "acceptance",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p77-acceptance.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R13/P77-02/run-s5xBbD/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P77-02-C1",
+              "scenario": "逐项功能、负例和生命周期整轮验收",
+              "expected": "本轮前5项全部适用case已通过；0失败、0必测忽略；仅声明范围可完成",
+              "status": "PASS"
+            },
+            {
+              "id": "P77-02-C2",
+              "scenario": "工作量和冻结性能预算验收",
+              "expected": "按本轮夹具冷热/变更测量；相关FP规则有计数和预算；未测/超预算不得资格PASS",
+              "status": "PASS"
+            },
+            {
+              "id": "P77-02-C3",
+              "scenario": "原始证据、测试身份、失败与忽略核对",
+              "expected": "保留断言/case身份；明确适用性与排除理由；报告绑定当前源/二进制/工具/项目修订",
+              "status": "PASS"
+            },
+            {
+              "id": "P77-02-C4",
+              "scenario": "两端交付矩阵、文档与看板结项",
+              "expected": "能力按内部/准入/guest/Studio/Player分别计；证据先通过再更新lib/roadmap.ts；负责人确认单列",
+              "status": "PASS"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "title": "R13 开发文档",
+          "path": "docs/rounds/ROUND-13-SCENE-PERSISTENCE.md"
+        },
+        {
+          "title": "R13 Checklist",
+          "path": "docs/rounds/ROUND-13-CHECKLIST.md"
+        },
+        {
+          "title": "R13 逐项验收标准",
+          "path": "docs/testing/ROUND-13-CRITERIA.md"
+        }
+      ],
+      "limits": [
+        "只实现本轮冻结子集；旧实现逐项复用，当前partial/NOT_BOUND不继承为PASS",
+        "背包/战斗/剧情/胜负等游戏业务规则不进入引擎",
+        "功能、工作量、参考硬件和真实交互证据分别验收；不把headless当GPU/设备资格"
+      ],
+      "referenceQualification": {
+        "identity": "r13-reference-cpu-persistence-lifecycle/1",
+        "status": "PASSED",
+        "scope": "冻结三后端CPU、完整状态存读、场景循环、工作量、宿主慢I/O调度及进程驻留；窗口/音频设备、跨宿主格式互通与整套性能资格未通过",
+        "evidence": "artifacts/engine-functional/R13/P77-02/run-tpaa3C/result.json"
+      }
+    },
+    {
+      "code": "R14",
+      "identity": "r14-physics-navigation/1",
+      "title": "物理、角色运动与导航",
+      "status": "PASSED",
+      "planningStatus": "READY",
+      "implementationStatus": "COMPLETED",
+      "ownerAccepted": false,
+      "accepted": 6,
+      "fixedTaskCount": 6,
+      "fixedCaseCount": 24,
+      "dependsOn": [
+        "R13"
+      ],
+      "capabilities": [
+        "B05",
+        "B06"
+      ],
+      "domains": [
+        "physics",
+        "navigation",
+        "engine-runtime",
+        "compiler",
+        "player"
+      ],
+      "features": [
+        "2D/3D刚体、碰撞体、传感器、层过滤、查询与稳定碰撞事件",
+        "角色胶囊移动、滑移、斜面和地面状态",
+        "有限场景导航生成/加载、路径与跟随、动态障碍、取消与失败"
+      ],
+      "fixture": {
+        "id": "neutral-motion-v1",
+        "bodies2d": 256,
+        "bodies3d": 256,
+        "characters": 32,
+        "navigationAgents": 64,
+        "obstacleChanges": 16,
+        "ticks": 600,
+        "seed": 1401
+      },
+      "phaseRange": "P78–P80",
+      "phases": [
+        {
+          "code": "P78",
+          "title": "合同、基线与预算",
+          "status": "completed"
+        },
+        {
+          "code": "P79",
+          "title": "原生功能建设",
+          "status": "completed"
+        },
+        {
+          "code": "P80",
+          "title": "纵向接线与验收",
+          "status": "completed"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "P78-01",
+          "phase": "P78",
+          "title": "能力合同与交付边界",
+          "dependsOn": [],
+          "entryRoundDependencies": [
+            "R13"
+          ],
+          "kind": "contract",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p78-contract.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R14/P78-01/run-P7t2vf/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P78-01-C1",
+              "scenario": "能力合同、交付矩阵及字段可见性/生命周期定义",
+              "expected": "每项feature映射到引擎内部、编译准入、guest、Studio和Player；支持/不支持明确，未实现不可注册",
+              "status": "PASS"
+            },
+            {
+              "id": "P78-01-C2",
+              "scenario": "SDK成本、预算、权限及失败范围合同",
+              "expected": "每个高频操作写明复杂度、返回值大小/有效期、失效/回收、超预算错误及恢复边界",
+              "status": "PASS"
+            },
+            {
+              "id": "P78-01-C3",
+              "scenario": "Schema/模板/描述与无效选择反例",
+              "expected": "合法样例准入；未知版本/后端/权限配置拒绝；模板资源引用完整",
+              "status": "PASS"
+            },
+            {
+              "id": "P78-01-C4",
+              "scenario": "精确子集与剩余决策冻结",
+              "expected": "形成可执行case参数；未确定值阻止相关实现项启动，不把规划文档当能力验收",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P78-02",
+          "phase": "P78",
+          "title": "中立夹具、失败基线与测量预算",
+          "dependsOn": [
+            "P78-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "baseline",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p78-baseline.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R14/P78-02/run-65mU0k/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P78-02-C1",
+              "scenario": "固定中立夹具、输入和随机种子",
+              "expected": "生成版本化fixture/hash，规模保持本轮fixture参数；不使用特定游戏名字或数据分支",
+              "status": "PASS"
+            },
+            {
+              "id": "P78-02-C2",
+              "scenario": "现有实现和缺口失败基线",
+              "expected": "逐case记录PASS/FAIL/NOT_IMPLEMENTED/NOT_RUN及失败位置；基线记录验收不要求待实现功能或性能先通过",
+              "status": "PASS"
+            },
+            {
+              "id": "P78-02-C3",
+              "scenario": "工作量计数、原始采样与等价参照",
+              "expected": "计数器启停不改状态；原始结果绑定修订；单步/批次或全量参照明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P78-02-C4",
+              "scenario": "预算与采样方法冻结",
+              "expected": "实现前固定CPU/内存/队列/工作量阈值和适用参考硬件；后续变更另版本，失败后不得静默改小规模",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P79-01",
+          "phase": "P79",
+          "title": "基础物理与角色移动",
+          "dependsOn": [
+            "P78-02"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "implementation",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p79-physics.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R14/P79-01/run-C4KUxR/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P79-01-C1",
+              "scenario": "2D弹跳触发、3D角色绕障和斜面，消费enter/stay/exit",
+              "expected": "声明后端的查询、事件、地面与滑移结果正确",
+              "status": "PASS"
+            },
+            {
+              "id": "P79-01-C2",
+              "scenario": "非法碰撞体/运动模式、权限拒绝和共享命令预算超限",
+              "expected": "原子拒绝；guest失败不应用意图；求解器失败隔离会话",
+              "status": "PASS"
+            },
+            {
+              "id": "P79-01-C3",
+              "scenario": "暂停/恢复、生成销毁、失焦与选定求解器存档",
+              "expected": "无重复事件或幽灵碰撞体；恢复保证与不支持项明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P79-01-C4",
+              "scenario": "冷热600Tick，256刚体与32角色工作量/耗时",
+              "expected": "复用常驻求解器；无普通查询全求解器拷贝；符合冻结规模预算",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P79-02",
+          "phase": "P79",
+          "title": "导航数据、路径与跟随",
+          "dependsOn": [
+            "P78-02",
+            "P79-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "implementation",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p79-navigation.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R14/P79-02/run-POmV3O/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P79-02-C1",
+              "scenario": "64代理到达目的地，16障碍改变后重规划或明确失败",
+              "expected": "可达/不可达/区域外状态正确，跟随不穿透选定障碍",
+              "status": "PASS"
+            },
+            {
+              "id": "P79-02-C2",
+              "scenario": "取消、目的地更新、过期网格结果及无效导航资源",
+              "expected": "旧结果不得覆写新目的地；错误和终结回执可归因",
+              "status": "PASS"
+            },
+            {
+              "id": "P79-02-C3",
+              "scenario": "场景退出、动态障碍撤销和选定保存恢复",
+              "expected": "版本失效正确；静态源不重新栅格化；恢复支持单列",
+              "status": "PASS"
+            },
+            {
+              "id": "P79-02-C4",
+              "scenario": "固定网格与64代理600Tick，记录搜索/重建/队列",
+              "expected": "搜索与更新有每Tick预算；相同障碍内容重建0，无无界积压",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P80-01",
+          "phase": "P80",
+          "title": "SDK、两端宿主与人工/AI接线",
+          "dependsOn": [
+            "P79-01",
+            "P79-02"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "integration",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p80-integration.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R14/P80-01/run-PTBzGF/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P80-01-C1",
+              "scenario": "SDK、编译准入与两端宿主纵向接线",
+              "expected": "同一fixture经普通SDK、Studio预览和独立Player获得匹配结果；可选能力选择与不支持后端明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P80-01-C2",
+              "scenario": "人工与AI命令、审批、非法写入和过期结果",
+              "expected": "同语义产物一致；未授权/冲突/过期请求拒绝并审计，不绕过校验事务",
+              "status": "PASS"
+            },
+            {
+              "id": "P80-01-C3",
+              "scenario": "模板初始化、资源引用、重开与失效",
+              "expected": "新项目安装当前合同与知识资源；既有本地规则保持；该域资源/任务恢复边界明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P80-01-C4",
+              "scenario": "默认入口与测量入口同路径",
+              "expected": "普通模板/人工/MCP/Player共享已验证策略；提供窗口/设备证据时不以headless代替",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P80-02",
+          "phase": "P80",
+          "title": "整轮功能与性能验收",
+          "dependsOn": [
+            "P80-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "acceptance",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p80-acceptance.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R14/P80-02/run-av3r0F/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P80-02-C1",
+              "scenario": "逐项功能、负例和生命周期整轮验收",
+              "expected": "本轮前5项全部适用case已通过；0失败、0必测忽略；仅声明范围可完成",
+              "status": "PASS"
+            },
+            {
+              "id": "P80-02-C2",
+              "scenario": "工作量和冻结性能预算验收",
+              "expected": "按本轮夹具冷热/变更测量；相关FP规则有计数和预算；未测/超预算不得资格PASS",
+              "status": "PASS"
+            },
+            {
+              "id": "P80-02-C3",
+              "scenario": "原始证据、测试身份、失败与忽略核对",
+              "expected": "保留断言/case身份；明确适用性与排除理由；报告绑定当前源/二进制/工具/项目修订",
+              "status": "PASS"
+            },
+            {
+              "id": "P80-02-C4",
+              "scenario": "两端交付矩阵、文档与看板结项",
+              "expected": "能力按内部/准入/guest/Studio/Player分别计；证据先通过再更新lib/roadmap.ts；负责人确认单列",
+              "status": "PASS"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "title": "R14 开发文档",
+          "path": "docs/rounds/ROUND-14-PHYSICS-NAVIGATION.md"
+        },
+        {
+          "title": "R14 Checklist",
+          "path": "docs/rounds/ROUND-14-CHECKLIST.md"
+        },
+        {
+          "title": "R14 逐项验收标准",
+          "path": "docs/testing/ROUND-14-CRITERIA.md"
+        }
+      ],
+      "limits": [
+        "只实现本轮冻结子集；旧实现逐项复用，当前partial/NOT_BOUND不继承为PASS",
+        "背包/战斗/剧情/胜负等游戏业务规则不进入引擎",
+        "功能、工作量、参考硬件和真实交互证据分别验收；不把headless当GPU/设备资格"
+      ],
+      "referenceQualification": {
+        "identity": "r14-reference-cpu-motion-lifecycle/1",
+        "status": "PASSED",
+        "scope": "Selected physics/navigation CPU/work/residency and two native host cold/save/restore/input/close budgets. Original all64 cross arrival FAILED_NOT_ACCEPTED; crowd, automatic collision catalog, stable FPS, physical keyboard and photon qualification excluded.",
+        "evidence": "artifacts/engine-functional/R14/P80-02/run-Joqszx/result.json"
+      }
+    },
+    {
+      "code": "R15",
+      "identity": "r15-render-animation/1",
+      "title": "渲染、镜头与角色动画",
+      "status": "PASSED",
+      "planningStatus": "READY",
+      "implementationStatus": "COMPLETED",
+      "ownerAccepted": false,
+      "accepted": 6,
+      "fixedTaskCount": 6,
+      "fixedCaseCount": 24,
+      "dependsOn": [
+        "R14"
+      ],
+      "capabilities": [
+        "B07",
+        "B08"
+      ],
+      "domains": [
+        "animation",
+        "engine-runtime",
+        "compiler",
+        "presentation",
+        "player"
+      ],
+      "features": [
+        "精灵/图集、静态/蒙皮网格、多材质、透明与深度的声明范围",
+        "相机、基础PBR/Toon、方向/局部光、有界阴影、裁剪与LOD",
+        "实例时钟、混合/状态机、分层遮罩、事件、挂点和根运动；IK/重定向/变形声明子集"
+      ],
+      "fixture": {
+        "id": "neutral-render-animation-v1",
+        "staticMeshes": 512,
+        "animatedActors": 32,
+        "materialsPerActor": 4,
+        "clipsPerActor": 3,
+        "localLights": 4,
+        "ticks": 600,
+        "resolution": [
+          1280,
+          720
+        ],
+        "seed": 1501
+      },
+      "phaseRange": "P81–P83",
+      "phases": [
+        {
+          "code": "P81",
+          "title": "合同、基线与预算",
+          "status": "completed"
+        },
+        {
+          "code": "P82",
+          "title": "原生功能建设",
+          "status": "completed"
+        },
+        {
+          "code": "P83",
+          "title": "纵向接线与验收",
+          "status": "completed"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "P81-01",
+          "phase": "P81",
+          "title": "能力合同与交付边界",
+          "dependsOn": [],
+          "entryRoundDependencies": [
+            "R14"
+          ],
+          "kind": "contract",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p81-contract.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R15/P81-01/run-VaSM66/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P81-01-C1",
+              "scenario": "能力合同、交付矩阵及字段可见性/生命周期定义",
+              "expected": "每项feature映射到引擎内部、编译准入、guest、Studio和Player；支持/不支持明确，未实现不可注册",
+              "status": "PASS"
+            },
+            {
+              "id": "P81-01-C2",
+              "scenario": "SDK成本、预算、权限及失败范围合同",
+              "expected": "每个高频操作写明复杂度、返回值大小/有效期、失效/回收、超预算错误及恢复边界",
+              "status": "PASS"
+            },
+            {
+              "id": "P81-01-C3",
+              "scenario": "Schema/模板/描述与无效选择反例",
+              "expected": "合法样例准入；未知版本/后端/权限配置拒绝；模板资源引用完整",
+              "status": "PASS"
+            },
+            {
+              "id": "P81-01-C4",
+              "scenario": "精确子集与剩余决策冻结",
+              "expected": "形成可执行case参数；未确定值阻止相关实现项启动，不把规划文档当能力验收",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P81-02",
+          "phase": "P81",
+          "title": "中立夹具、失败基线与测量预算",
+          "dependsOn": [
+            "P81-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "baseline",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p81-baseline.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R15/P81-02/run-TTk4me/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P81-02-C1",
+              "scenario": "固定中立夹具、输入和随机种子",
+              "expected": "生成版本化fixture/hash，规模保持本轮fixture参数；不使用特定游戏名字或数据分支",
+              "status": "PASS"
+            },
+            {
+              "id": "P81-02-C2",
+              "scenario": "现有实现和缺口失败基线",
+              "expected": "逐case记录PASS/FAIL/NOT_IMPLEMENTED/NOT_RUN及失败位置；基线记录验收不要求待实现功能或性能先通过",
+              "status": "PASS"
+            },
+            {
+              "id": "P81-02-C3",
+              "scenario": "工作量计数、原始采样与等价参照",
+              "expected": "计数器启停不改状态；原始结果绑定修订；单步/批次或全量参照明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P81-02-C4",
+              "scenario": "预算与采样方法冻结",
+              "expected": "实现前固定CPU/内存/队列/工作量阈值和适用参考硬件；后续变更另版本，失败后不得静默改小规模",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P82-01",
+          "phase": "P82",
+          "title": "2D/3D渲染、光照与可见性",
+          "dependsOn": [
+            "P81-02"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "implementation",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p82-render.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R15/P82-01/run-0GnSGz/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P82-01-C1",
+              "scenario": "精灵与512网格场景，正交/透视、4局部光和声明材质",
+              "expected": "参考画面/深度/排序/阴影符合合同，Studio与Player差异有阈值",
+              "status": "PASS"
+            },
+            {
+              "id": "P82-01-C2",
+              "scenario": "非法材质、预算超灯光/阴影、损坏资源与不支持透明场景",
+              "expected": "明确拒绝或声明限制；不伪造渲染支持",
+              "status": "PASS"
+            },
+            {
+              "id": "P82-01-C3",
+              "scenario": "镜头切换、局部材质修改、窗口缩放与设备重建",
+              "expected": "视口/资源更新正确；修改一材质不重建全场景",
+              "status": "PASS"
+            },
+            {
+              "id": "P82-01-C4",
+              "scenario": "固定分辨率和场景600帧，统计裁剪/上传/CPU/GPU",
+              "expected": "未变化静态上传0；可见性与LOD按合同；满足冻结画面预算",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P82-02",
+          "phase": "P82",
+          "title": "角色级动画与表现控制",
+          "dependsOn": [
+            "P81-02",
+            "P82-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "implementation",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p82-animation.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R15/P82-02/run-qBtx76/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P82-02-C1",
+              "scenario": "32实例各4材质，行走/攻击/混合、挂物与根运动",
+              "expected": "实例状态独立，事件不漏不重，根运动与物理接线正确",
+              "status": "PASS"
+            },
+            {
+              "id": "P82-02-C2",
+              "scenario": "未知片段/骨骼、无效遮罩、权限/预算及不支持适配",
+              "expected": "定位资源/实例/系统；不暴露GPU/骨骼数组索引句柄",
+              "status": "PASS"
+            },
+            {
+              "id": "P82-02-C3",
+              "scenario": "暂停、速度变更、跳转、重开、资源修订与LOD切换",
+              "expected": "时钟/事件/姿态缓存失效正确，保存范围明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P82-02-C4",
+              "scenario": "同角色1与4材质对照，统计决策、采样、蒙皮",
+              "expected": "兼容部件共享决策/姿态；按实际差异计变形；原始帧样本保留",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P83-01",
+          "phase": "P83",
+          "title": "SDK、两端宿主与人工/AI接线",
+          "dependsOn": [
+            "P82-01",
+            "P82-02"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "integration",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p83-integration.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R15/P83-01/run-c92ENs/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P83-01-C1",
+              "scenario": "SDK、编译准入与两端宿主纵向接线",
+              "expected": "同一fixture经普通SDK、Studio预览和独立Player获得匹配结果；可选能力选择与不支持后端明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P83-01-C2",
+              "scenario": "人工与AI命令、审批、非法写入和过期结果",
+              "expected": "同语义产物一致；未授权/冲突/过期请求拒绝并审计，不绕过校验事务",
+              "status": "PASS"
+            },
+            {
+              "id": "P83-01-C3",
+              "scenario": "模板初始化、资源引用、重开与失效",
+              "expected": "新项目安装当前合同与知识资源；既有本地规则保持；该域资源/任务恢复边界明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P83-01-C4",
+              "scenario": "默认入口与测量入口同路径",
+              "expected": "普通模板/人工/MCP/Player共享已验证策略；提供窗口/设备证据时不以headless代替",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P83-02",
+          "phase": "P83",
+          "title": "整轮功能与性能验收",
+          "dependsOn": [
+            "P83-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "acceptance",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p83-acceptance.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R15/P83-02/run-Uy6MJI/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P83-02-C1",
+              "scenario": "逐项功能、负例和生命周期整轮验收",
+              "expected": "本轮前5项全部适用case已通过；0失败、0必测忽略；仅声明范围可完成",
+              "status": "PASS"
+            },
+            {
+              "id": "P83-02-C2",
+              "scenario": "工作量和冻结性能预算验收",
+              "expected": "按本轮夹具冷热/变更测量；相关FP规则有计数和预算；未测/超预算不得资格PASS",
+              "status": "PASS"
+            },
+            {
+              "id": "P83-02-C3",
+              "scenario": "原始证据、测试身份、失败与忽略核对",
+              "expected": "保留断言/case身份；明确适用性与排除理由；报告绑定当前源/二进制/工具/项目修订",
+              "status": "PASS"
+            },
+            {
+              "id": "P83-02-C4",
+              "scenario": "两端交付矩阵、文档与看板结项",
+              "expected": "能力按内部/准入/guest/Studio/Player分别计；证据先通过再更新lib/roadmap.ts；负责人确认单列",
+              "status": "PASS"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "title": "R15 开发文档",
+          "path": "docs/rounds/ROUND-15-RENDER-ANIMATION.md"
+        },
+        {
+          "title": "R15 Checklist",
+          "path": "docs/rounds/ROUND-15-CHECKLIST.md"
+        },
+        {
+          "title": "R15 逐项验收标准",
+          "path": "docs/testing/ROUND-15-CRITERIA.md"
+        }
+      ],
+      "limits": [
+        "只实现本轮冻结子集；旧实现逐项复用，当前partial/NOT_BOUND不继承为PASS",
+        "背包/战斗/剧情/胜负等游戏业务规则不进入引擎",
+        "功能、工作量、参考硬件和真实交互证据分别验收；不把headless当GPU/设备资格"
+      ],
+      "referenceQualification": {
+        "identity": "r15-frozen-render-animation-reference-budget/1",
+        "status": "PASSED",
+        "scope": "Current exact R15 declared Runtime CPU, frame processing/GPU, RSS/residency, semantic automation input-to-captured composed pixel, cold/close and independent color/shadow budgets. Whole-process CPU/driver diagnostics and all112 original ignored Rust cases remain unaccepted; physical keyboard/photon/stable FPS/long duration remain R18.",
+        "evidence": "artifacts/engine-functional/R15/P83-02/run-Uy6MJI/result.json"
+      }
+    },
+    {
+      "code": "R16",
+      "identity": "r16-game-ui-audio/1",
+      "title": "游戏 UI、文本与音频",
+      "status": "ACTIVE",
+      "planningStatus": "READY",
+      "implementationStatus": "IN_PROGRESS",
+      "ownerAccepted": false,
+      "accepted": 3,
+      "fixedTaskCount": 6,
+      "fixedCaseCount": 24,
+      "dependsOn": [
+        "R15"
+      ],
+      "capabilities": [
+        "B10",
+        "B11"
+      ],
+      "domains": [
+        "ui",
+        "engine-runtime",
+        "compiler",
+        "presentation",
+        "player"
+      ],
+      "features": [
+        "锚点/缩放、中文字体回退、图片、按钮、列表/滚动、焦点和数据更新",
+        "UI与游戏语义输入路由、开合与焦点恢复",
+        "资源/声音实例、总线、音量、循环、并发、基础空间衰减与真实设备输出"
+      ],
+      "fixture": {
+        "id": "neutral-ui-audio-v1",
+        "listItems": 200,
+        "visibleRows": 20,
+        "audioVoices": 32,
+        "cycles": 30,
+        "dpiScales": [
+          1,
+          1.5,
+          2
+        ],
+        "seed": 1601
+      },
+      "phaseRange": "P84–P86",
+      "phases": [
+        {
+          "code": "P84",
+          "title": "合同、基线与预算",
+          "status": "completed"
+        },
+        {
+          "code": "P85",
+          "title": "原生功能建设",
+          "status": "active"
+        },
+        {
+          "code": "P86",
+          "title": "纵向接线与验收",
+          "status": "planned"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "P84-01",
+          "phase": "P84",
+          "title": "能力合同与交付边界",
+          "dependsOn": [],
+          "entryRoundDependencies": [
+            "R15"
+          ],
+          "kind": "contract",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p84-contract.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R16/P84-01/run-6CquLm/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P84-01-C1",
+              "scenario": "能力合同、交付矩阵及字段可见性/生命周期定义",
+              "expected": "每项feature映射到引擎内部、编译准入、guest、Studio和Player；支持/不支持明确，未实现不可注册",
+              "status": "PASS"
+            },
+            {
+              "id": "P84-01-C2",
+              "scenario": "SDK成本、预算、权限及失败范围合同",
+              "expected": "每个高频操作写明复杂度、返回值大小/有效期、失效/回收、超预算错误及恢复边界",
+              "status": "PASS"
+            },
+            {
+              "id": "P84-01-C3",
+              "scenario": "Schema/模板/描述与无效选择反例",
+              "expected": "合法样例准入；未知版本/后端/权限配置拒绝；模板资源引用完整",
+              "status": "PASS"
+            },
+            {
+              "id": "P84-01-C4",
+              "scenario": "精确子集与剩余决策冻结",
+              "expected": "形成可执行case参数；未确定值阻止相关实现项启动，不把规划文档当能力验收",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P84-02",
+          "phase": "P84",
+          "title": "中立夹具、失败基线与测量预算",
+          "dependsOn": [
+            "P84-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "baseline",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "node scripts/engine/check-p84-baseline.ts"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R16/P84-02/run-AMj5fv/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P84-02-C1",
+              "scenario": "固定中立夹具、输入和随机种子",
+              "expected": "生成版本化fixture/hash，规模保持本轮fixture参数；不使用特定游戏名字或数据分支",
+              "status": "PASS"
+            },
+            {
+              "id": "P84-02-C2",
+              "scenario": "现有实现和缺口失败基线",
+              "expected": "逐case记录PASS/FAIL/NOT_IMPLEMENTED/NOT_RUN及失败位置；基线记录验收不要求待实现功能或性能先通过",
+              "status": "PASS"
+            },
+            {
+              "id": "P84-02-C3",
+              "scenario": "工作量计数、原始采样与等价参照",
+              "expected": "计数器启停不改状态；原始结果绑定修订；单步/批次或全量参照明确",
+              "status": "PASS"
+            },
+            {
+              "id": "P84-02-C4",
+              "scenario": "预算与采样方法冻结",
+              "expected": "实现前固定CPU/内存/队列/工作量阈值和适用参考硬件；后续变更另版本，失败后不得静默改小规模",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P85-01",
+          "phase": "P85",
+          "title": "游戏UI布局、文本与输入",
+          "dependsOn": [
+            "P84-02"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "implementation",
+          "status": "PASSED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "python -X utf8 scripts/engine/check-p85-ui-approved.py"
+          },
+          "evidence": [
+            "artifacts/engine-functional/R16/P85-01/run-gm2ra3_j/result.json"
+          ],
+          "cases": [
+            {
+              "id": "P85-01-C1",
+              "scenario": "中文菜单、200项滚动列表、键鼠焦点与20可见行",
+              "expected": "100/150/200% DPI可读可操作；命中和滚动位置正确",
+              "status": "PASS"
+            },
+            {
+              "id": "P85-01-C2",
+              "scenario": "缺字/缺字体、无效布局、UI开合和输入焦点冲突",
+              "expected": "声明回退或错误；无重复/意外吞游戏输入",
+              "status": "PASS"
+            },
+            {
+              "id": "P85-01-C3",
+              "scenario": "数据单字段修改、窗口缩放、场景退出与重开",
+              "expected": "焦点释放/恢复正确；布局/字形缓存按版本失效",
+              "status": "PASS"
+            },
+            {
+              "id": "P85-01-C4",
+              "scenario": "单字段更新与30次开合，计量布局/字形/驻留",
+              "expected": "不重建整套界面；回收有界；长列表工作量按声明可见性策略",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "P85-02",
+          "phase": "P85",
+          "title": "音频播放与设备生命周期",
+          "dependsOn": [
+            "P84-02",
+            "P85-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "implementation",
+          "status": "ACTIVE",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "python -X utf8 scripts/engine/check-p85-audio.py"
+          },
+          "evidence": [],
+          "cases": [
+            {
+              "id": "P85-02-C1",
+              "scenario": "32声音实例，循环/总线/静音/空间衰减真实听音",
+              "expected": "实际设备输出与提交意图一致；提供回录或真人结果身份",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P85-02-C2",
+              "scenario": "缺失/损坏声音、并发上限、取消和设备不可用",
+              "expected": "有失败回执与声明降级；控制状态不冒充已播放",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P85-02-C3",
+              "scenario": "暂停恢复、场景退出、30次启停与设备切换",
+              "expected": "不重复播放、无旧声音残留，资源和设备失效正确",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P85-02-C4",
+              "scenario": "32声音运行，记录解码、混音/队列与内存",
+              "expected": "共享音频驻留，热运行重复解码0；音频I/O不阻塞玩法输入",
+              "status": "NOT_RUN"
+            }
+          ]
+        },
+        {
+          "id": "P86-01",
+          "phase": "P86",
+          "title": "SDK、两端宿主与人工/AI接线",
+          "dependsOn": [
+            "P85-01",
+            "P85-02"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "integration",
+          "status": "PLANNED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "python -X utf8 scripts/engine/check-p86-integration-current-v4.py"
+          },
+          "evidence": [],
+          "cases": [
+            {
+              "id": "P86-01-C1",
+              "scenario": "SDK、编译准入与两端宿主纵向接线",
+              "expected": "同一fixture经普通SDK、Studio预览和独立Player获得匹配结果；可选能力选择与不支持后端明确",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P86-01-C2",
+              "scenario": "人工与AI命令、审批、非法写入和过期结果",
+              "expected": "同语义产物一致；未授权/冲突/过期请求拒绝并审计，不绕过校验事务",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P86-01-C3",
+              "scenario": "模板初始化、资源引用、重开与失效",
+              "expected": "新项目安装当前合同与知识资源；既有本地规则保持；该域资源/任务恢复边界明确",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P86-01-C4",
+              "scenario": "默认入口与测量入口同路径",
+              "expected": "普通模板/人工/MCP/Player共享已验证策略；提供窗口/设备证据时不以headless代替",
+              "status": "NOT_RUN"
+            }
+          ]
+        },
+        {
+          "id": "P86-02",
+          "phase": "P86",
+          "title": "整轮功能与性能验收",
+          "dependsOn": [
+            "P86-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "acceptance",
+          "status": "PLANNED",
+          "runner": {
+            "status": "AVAILABLE",
+            "command": "python -X utf8 scripts/engine/check-p86-acceptance.py"
+          },
+          "evidence": [],
+          "cases": [
+            {
+              "id": "P86-02-C1",
+              "scenario": "逐项功能、负例和生命周期整轮验收",
+              "expected": "本轮前5项全部适用case已通过；0失败、0必测忽略；仅声明范围可完成",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P86-02-C2",
+              "scenario": "工作量和冻结性能预算验收",
+              "expected": "按本轮夹具冷热/变更测量；相关FP规则有计数和预算；未测/超预算不得资格PASS",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P86-02-C3",
+              "scenario": "原始证据、测试身份、失败与忽略核对",
+              "expected": "保留断言/case身份；明确适用性与排除理由；报告绑定当前源/二进制/工具/项目修订",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P86-02-C4",
+              "scenario": "两端交付矩阵、文档与看板结项",
+              "expected": "能力按内部/准入/guest/Studio/Player分别计；证据先通过再更新lib/roadmap.ts；负责人确认单列",
+              "status": "NOT_RUN"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "title": "R16 开发文档",
+          "path": "docs/rounds/ROUND-16-GAME-UI-AUDIO.md"
+        },
+        {
+          "title": "R16 Checklist",
+          "path": "docs/rounds/ROUND-16-CHECKLIST.md"
+        },
+        {
+          "title": "R16 逐项验收标准",
+          "path": "docs/testing/ROUND-16-CRITERIA.md"
+        }
+      ],
+      "limits": [
+        "只实现本轮冻结子集；旧实现逐项复用，当前partial/NOT_BOUND不继承为PASS",
+        "背包/战斗/剧情/胜负等游戏业务规则不进入引擎",
+        "功能、工作量、参考硬件和真实交互证据分别验收；不把headless当GPU/设备资格"
+      ]
+    },
+    {
+      "code": "R17",
+      "identity": "r17-studio-ai-delivery/1",
+      "title": "Studio 创作、AI 工具与开发交付",
+      "status": "PLANNED",
+      "planningStatus": "READY",
+      "implementationStatus": "NOT_STARTED",
+      "ownerAccepted": false,
+      "accepted": 0,
+      "fixedTaskCount": 6,
+      "fixedCaseCount": 24,
+      "dependsOn": [
+        "R16"
+      ],
+      "capabilities": [
+        "B13"
+      ],
+      "domains": [
+        "contracts",
+        "compiler",
+        "control",
+        "runtime-host",
+        "presentation",
+        "studio-electron",
+        "player"
+      ],
+      "features": [
+        "统一场景/Prefab/组件、物理/导航、材质/动画、UI/音频创作入口",
+        "人工与AI共享查询、提案、校验、授权事务、审计和源文件恢复",
+        "按需诊断/轨迹、性能归因、回放、模板知识、构建与能力报告"
+      ],
+      "fixture": {
+        "id": "neutral-authoring-journey-v1",
+        "presets": [
+          "2d",
+          "3d",
+          "mixed"
+        ],
+        "changesPerPreset": 8,
+        "journeyCycles": 3,
+        "seed": 1701
+      },
+      "phaseRange": "P87–P89",
+      "phases": [
+        {
+          "code": "P87",
+          "title": "合同、基线与预算",
+          "status": "planned"
+        },
+        {
+          "code": "P88",
+          "title": "原生功能建设",
+          "status": "planned"
+        },
+        {
+          "code": "P89",
+          "title": "纵向接线与验收",
+          "status": "planned"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "P87-01",
+          "phase": "P87",
+          "title": "能力合同与交付边界",
+          "dependsOn": [],
+          "entryRoundDependencies": [
+            "R16"
+          ],
+          "kind": "contract",
+          "status": "PLANNED",
+          "runner": {
+            "status": "NOT_IMPLEMENTED",
+            "command": null
+          },
+          "evidence": [],
+          "cases": [
+            {
+              "id": "P87-01-C1",
+              "scenario": "能力合同、交付矩阵及字段可见性/生命周期定义",
+              "expected": "每项feature映射到引擎内部、编译准入、guest、Studio和Player；支持/不支持明确，未实现不可注册",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P87-01-C2",
+              "scenario": "SDK成本、预算、权限及失败范围合同",
+              "expected": "每个高频操作写明复杂度、返回值大小/有效期、失效/回收、超预算错误及恢复边界",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P87-01-C3",
+              "scenario": "Schema/模板/描述与无效选择反例",
+              "expected": "合法样例准入；未知版本/后端/权限配置拒绝；模板资源引用完整",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P87-01-C4",
+              "scenario": "精确子集与剩余决策冻结",
+              "expected": "形成可执行case参数；未确定值阻止相关实现项启动，不把规划文档当能力验收",
+              "status": "NOT_RUN"
+            }
+          ]
+        },
+        {
+          "id": "P87-02",
+          "phase": "P87",
+          "title": "中立夹具、失败基线与测量预算",
+          "dependsOn": [
+            "P87-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "baseline",
+          "status": "PLANNED",
+          "runner": {
+            "status": "NOT_IMPLEMENTED",
+            "command": null
+          },
+          "evidence": [],
+          "cases": [
+            {
+              "id": "P87-02-C1",
+              "scenario": "固定中立夹具、输入和随机种子",
+              "expected": "生成版本化fixture/hash，规模保持本轮fixture参数；不使用特定游戏名字或数据分支",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P87-02-C2",
+              "scenario": "现有实现和缺口失败基线",
+              "expected": "逐case记录PASS/FAIL/NOT_IMPLEMENTED/NOT_RUN及失败位置；基线记录验收不要求待实现功能或性能先通过",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P87-02-C3",
+              "scenario": "工作量计数、原始采样与等价参照",
+              "expected": "计数器启停不改状态；原始结果绑定修订；单步/批次或全量参照明确",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P87-02-C4",
+              "scenario": "预算与采样方法冻结",
+              "expected": "实现前固定CPU/内存/队列/工作量阈值和适用参考硬件；后续变更另版本，失败后不得静默改小规模",
+              "status": "NOT_RUN"
+            }
+          ]
+        },
+        {
+          "id": "P88-01",
+          "phase": "P88",
+          "title": "人工与AI共享能力创作",
+          "dependsOn": [
+            "P87-02"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "implementation",
+          "status": "PLANNED",
+          "runner": {
+            "status": "NOT_IMPLEMENTED",
+            "command": null
+          },
+          "evidence": [],
+          "cases": [
+            {
+              "id": "P88-01-C1",
+              "scenario": "三个预设分别执行8项跨域创作命令，人工/AI同语义输入",
+              "expected": "规范化产物与权限结果一致；各域已验能力可发现",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P88-01-C2",
+              "scenario": "未授权写、过期修订、非法引用、不支持后端和取消",
+              "expected": "拒绝不落盘；审批/审计完整；无GUI专属隐含通道",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P88-01-C3",
+              "scenario": "失败事务恢复、外部文件冲突、项目切换与重新初始化",
+              "expected": "恢复源文件真实范围；本地规则保留；模板引用资源全部安装",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P88-01-C4",
+              "scenario": "编辑期间预览与工具执行分离，记录控制面/运行成本",
+              "expected": "文件扫描/AI调用不进入每Tick关键路径；当前能力报告绑定修订",
+              "status": "NOT_RUN"
+            }
+          ]
+        },
+        {
+          "id": "P88-02",
+          "phase": "P88",
+          "title": "诊断、回放与独立构建",
+          "dependsOn": [
+            "P87-02",
+            "P88-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "implementation",
+          "status": "PLANNED",
+          "runner": {
+            "status": "NOT_IMPLEMENTED",
+            "command": null
+          },
+          "evidence": [],
+          "cases": [
+            {
+              "id": "P88-02-C1",
+              "scenario": "按系统/资源归因，定位文件/字段/Tick；三个预设完整旅程",
+              "expected": "诊断有地址；无头重放一致；独立产物无需Studio/Node/AI服务",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P88-02-C2",
+              "scenario": "脚本异常、资源失败、预算超限、构建失败及缺必测证据",
+              "expected": "真实原因可定位；缺证据不显示通过或可用",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P88-02-C3",
+              "scenario": "观察启停、日志上限、重放、保存重开与离线产物验证",
+              "expected": "观察不改权威状态；原始样本可读；产物无源目录依赖",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P88-02-C4",
+              "scenario": "关闭观察与开启有界观察对照；冷构建和热预览分开",
+              "expected": "无消费者时完整历史生成0；默认路径与测试路径一致",
+              "status": "NOT_RUN"
+            }
+          ]
+        },
+        {
+          "id": "P89-01",
+          "phase": "P89",
+          "title": "SDK、两端宿主与人工/AI接线",
+          "dependsOn": [
+            "P88-01",
+            "P88-02"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "integration",
+          "status": "PLANNED",
+          "runner": {
+            "status": "NOT_IMPLEMENTED",
+            "command": null
+          },
+          "evidence": [],
+          "cases": [
+            {
+              "id": "P89-01-C1",
+              "scenario": "SDK、编译准入与两端宿主纵向接线",
+              "expected": "同一fixture经普通SDK、Studio预览和独立Player获得匹配结果；可选能力选择与不支持后端明确",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P89-01-C2",
+              "scenario": "人工与AI命令、审批、非法写入和过期结果",
+              "expected": "同语义产物一致；未授权/冲突/过期请求拒绝并审计，不绕过校验事务",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P89-01-C3",
+              "scenario": "模板初始化、资源引用、重开与失效",
+              "expected": "新项目安装当前合同与知识资源；既有本地规则保持；该域资源/任务恢复边界明确",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P89-01-C4",
+              "scenario": "默认入口与测量入口同路径",
+              "expected": "普通模板/人工/MCP/Player共享已验证策略；提供窗口/设备证据时不以headless代替",
+              "status": "NOT_RUN"
+            }
+          ]
+        },
+        {
+          "id": "P89-02",
+          "phase": "P89",
+          "title": "整轮功能与性能验收",
+          "dependsOn": [
+            "P89-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "acceptance",
+          "status": "PLANNED",
+          "runner": {
+            "status": "NOT_IMPLEMENTED",
+            "command": null
+          },
+          "evidence": [],
+          "cases": [
+            {
+              "id": "P89-02-C1",
+              "scenario": "逐项功能、负例和生命周期整轮验收",
+              "expected": "本轮前5项全部适用case已通过；0失败、0必测忽略；仅声明范围可完成",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P89-02-C2",
+              "scenario": "工作量和冻结性能预算验收",
+              "expected": "按本轮夹具冷热/变更测量；相关FP规则有计数和预算；未测/超预算不得资格PASS",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P89-02-C3",
+              "scenario": "原始证据、测试身份、失败与忽略核对",
+              "expected": "保留断言/case身份；明确适用性与排除理由；报告绑定当前源/二进制/工具/项目修订",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P89-02-C4",
+              "scenario": "两端交付矩阵、文档与看板结项",
+              "expected": "能力按内部/准入/guest/Studio/Player分别计；证据先通过再更新lib/roadmap.ts；负责人确认单列",
+              "status": "NOT_RUN"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "title": "R17 开发文档",
+          "path": "docs/rounds/ROUND-17-STUDIO-AI-DELIVERY.md"
+        },
+        {
+          "title": "R17 Checklist",
+          "path": "docs/rounds/ROUND-17-CHECKLIST.md"
+        },
+        {
+          "title": "R17 逐项验收标准",
+          "path": "docs/testing/ROUND-17-CRITERIA.md"
+        }
+      ],
+      "limits": [
+        "只实现本轮冻结子集；旧实现逐项复用，当前partial/NOT_BOUND不继承为PASS",
+        "背包/战斗/剧情/胜负等游戏业务规则不进入引擎",
+        "功能、工作量、参考硬件和真实交互证据分别验收；不把headless当GPU/设备资格"
+      ]
+    },
+    {
+      "code": "R18",
+      "identity": "r18-engine-qualification/1",
+      "title": "整体验收、性能资格与开发规范",
+      "status": "PLANNED",
+      "planningStatus": "READY",
+      "implementationStatus": "NOT_STARTED",
+      "ownerAccepted": false,
+      "accepted": 0,
+      "fixedTaskCount": 6,
+      "fixedCaseCount": 24,
+      "dependsOn": [
+        "R17"
+      ],
+      "capabilities": [
+        "B13"
+      ],
+      "domains": [
+        "engine-runtime",
+        "compiler",
+        "runtime-host",
+        "presentation",
+        "player",
+        "control"
+      ],
+      "features": [
+        "普通SDK中立2D/3D/mixed纵向样例与跨模块回归",
+        "ADR0027工作量门禁、冷热/失效/长时测量、固定参考机性能档案",
+        "能力/后端/guest/两端宿主交付矩阵，AI开发全流程与开发指南"
+      ],
+      "fixture": {
+        "id": "neutral-engine-profile-v1",
+        "presets": [
+          "2d",
+          "3d",
+          "mixed"
+        ],
+        "gameplayObjects": 1024,
+        "animatedActors": 32,
+        "materialsPerActor": 4,
+        "warmupFrames": 600,
+        "sampleFrames": 3600,
+        "repetitions": 3,
+        "longRunMinutes": 60,
+        "resolution": [
+          1280,
+          720
+        ],
+        "simulationHz": 60,
+        "seed": 1801
+      },
+      "phaseRange": "P90–P92",
+      "phases": [
+        {
+          "code": "P90",
+          "title": "合同、基线与预算",
+          "status": "planned"
+        },
+        {
+          "code": "P91",
+          "title": "原生功能建设",
+          "status": "planned"
+        },
+        {
+          "code": "P92",
+          "title": "纵向接线与验收",
+          "status": "planned"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "P90-01",
+          "phase": "P90",
+          "title": "能力合同与交付边界",
+          "dependsOn": [],
+          "entryRoundDependencies": [
+            "R17"
+          ],
+          "kind": "contract",
+          "status": "PLANNED",
+          "runner": {
+            "status": "NOT_IMPLEMENTED",
+            "command": null
+          },
+          "evidence": [],
+          "cases": [
+            {
+              "id": "P90-01-C1",
+              "scenario": "能力合同、交付矩阵及字段可见性/生命周期定义",
+              "expected": "每项feature映射到引擎内部、编译准入、guest、Studio和Player；支持/不支持明确，未实现不可注册",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P90-01-C2",
+              "scenario": "SDK成本、预算、权限及失败范围合同",
+              "expected": "每个高频操作写明复杂度、返回值大小/有效期、失效/回收、超预算错误及恢复边界",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P90-01-C3",
+              "scenario": "Schema/模板/描述与无效选择反例",
+              "expected": "合法样例准入；未知版本/后端/权限配置拒绝；模板资源引用完整",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P90-01-C4",
+              "scenario": "精确子集与剩余决策冻结",
+              "expected": "形成可执行case参数；未确定值阻止相关实现项启动，不把规划文档当能力验收",
+              "status": "NOT_RUN"
+            }
+          ]
+        },
+        {
+          "id": "P90-02",
+          "phase": "P90",
+          "title": "中立夹具、失败基线与测量预算",
+          "dependsOn": [
+            "P90-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "baseline",
+          "status": "PLANNED",
+          "runner": {
+            "status": "NOT_IMPLEMENTED",
+            "command": null
+          },
+          "evidence": [],
+          "cases": [
+            {
+              "id": "P90-02-C1",
+              "scenario": "固定中立夹具、输入和随机种子",
+              "expected": "生成版本化fixture/hash，规模保持本轮fixture参数；不使用特定游戏名字或数据分支",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P90-02-C2",
+              "scenario": "现有实现和缺口失败基线",
+              "expected": "逐case记录PASS/FAIL/NOT_IMPLEMENTED/NOT_RUN及失败位置；基线记录验收不要求待实现功能或性能先通过",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P90-02-C3",
+              "scenario": "工作量计数、原始采样与等价参照",
+              "expected": "计数器启停不改状态；原始结果绑定修订；单步/批次或全量参照明确",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P90-02-C4",
+              "scenario": "预算与采样方法冻结",
+              "expected": "实现前固定CPU/内存/队列/工作量阈值和适用参考硬件；后续变更另版本，失败后不得静默改小规模",
+              "status": "NOT_RUN"
+            }
+          ]
+        },
+        {
+          "id": "P91-01",
+          "phase": "P91",
+          "title": "跨模块普通SDK与产品旅程验收",
+          "dependsOn": [
+            "P90-02"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "implementation",
+          "status": "PLANNED",
+          "runner": {
+            "status": "NOT_IMPLEMENTED",
+            "command": null
+          },
+          "evidence": [],
+          "cases": [
+            {
+              "id": "P91-01-C1",
+              "scenario": "2D/3D/mixed从模板创作到预览、保存重开及独立运行",
+              "expected": "世界、空间、运动、动画、UI、音频与生命周期组合一致",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P91-01-C2",
+              "scenario": "中断/取消/超载、损坏内容、不支持选择和缺交付证据",
+              "expected": "明确失败不伪报；各域恢复保证和会话隔离可复核",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P91-01-C3",
+              "scenario": "至少3次完整旅程与60分钟运行，触发项目/资源/设备失效",
+              "expected": "无旧结果/泄漏/队列积压；随机/回放及失效结果保持",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P91-01-C4",
+              "scenario": "人工与AI均使用公开语义入口和普通SDK样例",
+              "expected": "无私有缓存补丁、特定游戏快路径或基准专用启动",
+              "status": "NOT_RUN"
+            }
+          ]
+        },
+        {
+          "id": "P91-02",
+          "phase": "P91",
+          "title": "参考硬件性能资格和能力档案",
+          "dependsOn": [
+            "P90-02",
+            "P91-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "implementation",
+          "status": "PLANNED",
+          "runner": {
+            "status": "NOT_IMPLEMENTED",
+            "command": null
+          },
+          "evidence": [],
+          "cases": [
+            {
+              "id": "P91-02-C1",
+              "scenario": "锁定硬件驱动/构建/修订，600热身+3600帧采样，3次重复",
+              "expected": "720p/60Hz候选目标：整帧P95<=16.7ms，输入到可见P95<=100ms；最终档案须满足冻结目标",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P91-02-C2",
+              "scenario": "缺GPU/输入样本、失败/忽略必测、超预算或修改规模",
+              "expected": "资格拒绝/NOT_RUN；不得降目标、删内容、跳Tick或用平均FPS转绿",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P91-02-C3",
+              "scenario": "冷启动、资源变化、设备重建与60分钟长时运行分别测量",
+              "expected": "原始样本、最大值、分位数、驻留与队列峰值有身份和预算",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P91-02-C4",
+              "scenario": "发布能力矩阵、限制、开发规范及AI完整旅程结果",
+              "expected": "运行内部/编译准入/guest/Studio/Player分别绑定证据；仅经验证档案可宣称性能",
+              "status": "NOT_RUN"
+            }
+          ]
+        },
+        {
+          "id": "P92-01",
+          "phase": "P92",
+          "title": "SDK、两端宿主与人工/AI接线",
+          "dependsOn": [
+            "P91-01",
+            "P91-02"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "integration",
+          "status": "PLANNED",
+          "runner": {
+            "status": "NOT_IMPLEMENTED",
+            "command": null
+          },
+          "evidence": [],
+          "cases": [
+            {
+              "id": "P92-01-C1",
+              "scenario": "SDK、编译准入与两端宿主纵向接线",
+              "expected": "同一fixture经普通SDK、Studio预览和独立Player获得匹配结果；可选能力选择与不支持后端明确",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P92-01-C2",
+              "scenario": "人工与AI命令、审批、非法写入和过期结果",
+              "expected": "同语义产物一致；未授权/冲突/过期请求拒绝并审计，不绕过校验事务",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P92-01-C3",
+              "scenario": "模板初始化、资源引用、重开与失效",
+              "expected": "新项目安装当前合同与知识资源；既有本地规则保持；该域资源/任务恢复边界明确",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P92-01-C4",
+              "scenario": "默认入口与测量入口同路径",
+              "expected": "普通模板/人工/MCP/Player共享已验证策略；提供窗口/设备证据时不以headless代替",
+              "status": "NOT_RUN"
+            }
+          ]
+        },
+        {
+          "id": "P92-02",
+          "phase": "P92",
+          "title": "整轮功能与性能验收",
+          "dependsOn": [
+            "P92-01"
+          ],
+          "entryRoundDependencies": [],
+          "kind": "acceptance",
+          "status": "PLANNED",
+          "runner": {
+            "status": "NOT_IMPLEMENTED",
+            "command": null
+          },
+          "evidence": [],
+          "cases": [
+            {
+              "id": "P92-02-C1",
+              "scenario": "逐项功能、负例和生命周期整轮验收",
+              "expected": "本轮前5项全部适用case已通过；0失败、0必测忽略；仅声明范围可完成",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P92-02-C2",
+              "scenario": "工作量和冻结性能预算验收",
+              "expected": "按本轮夹具冷热/变更测量；相关FP规则有计数和预算；未测/超预算不得资格PASS",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P92-02-C3",
+              "scenario": "原始证据、测试身份、失败与忽略核对",
+              "expected": "保留断言/case身份；明确适用性与排除理由；报告绑定当前源/二进制/工具/项目修订",
+              "status": "NOT_RUN"
+            },
+            {
+              "id": "P92-02-C4",
+              "scenario": "两端交付矩阵、文档与看板结项",
+              "expected": "能力按内部/准入/guest/Studio/Player分别计；证据先通过再更新lib/roadmap.ts；负责人确认单列",
+              "status": "NOT_RUN"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "title": "R18 开发文档",
+          "path": "docs/rounds/ROUND-18-ENGINE-QUALIFICATION.md"
+        },
+        {
+          "title": "R18 Checklist",
+          "path": "docs/rounds/ROUND-18-CHECKLIST.md"
+        },
+        {
+          "title": "R18 逐项验收标准",
+          "path": "docs/testing/ROUND-18-CRITERIA.md"
+        }
+      ],
+      "limits": [
+        "只实现本轮冻结子集；旧实现逐项复用，当前partial/NOT_BOUND不继承为PASS",
+        "背包/战斗/剧情/胜负等游戏业务规则不进入引擎",
+        "功能、工作量、参考硬件和真实交互证据分别验收；不把headless当GPU/设备资格"
+      ]
+    }
+  ]
+}

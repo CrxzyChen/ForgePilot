@@ -1,0 +1,76 @@
+{
+  "identity": "n08-palette-owned-admission/1",
+  "createdAt": "2026-10-20T06:13:12.269902+00:00",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "sources": {
+    "studio/resource-validation/native-controller-number-admission.ts": {
+      "source": "D:\\game-creator\\studio\\resource-validation\\native-controller-number-admission.ts",
+      "sourceSha256": "a1eb2e248ee9b81eda2631da7409c19f5bd162f9c23f7276c5136cf2dfa9fd5a",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-owned-admission-candidate-4t9zks1f\\before-native-controller-number-admission.ts",
+      "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-owned-admission-candidate-4t9zks1f\\native-controller-number-admission.ts",
+      "candidateSha256": "d6d818fed3648ecd4d473edfef8100e3f6199133e93e5123d334005c7b9a920a",
+      "edits": [
+        [
+          "export function materializePresentationControllerNumbers(wire:NativeControllerWire):NativeAnimationPoseObservation {",
+          "export function materializePresentationControllerNumbers(wire:NativeControllerWire,onMatrix?:(matrix:readonly number[])=>void):NativeAnimationPoseObservation {"
+        ],
+        [
+          "  return Object.freeze(result);",
+          "  const frozen=Object.freeze(result);if(count===16)onMatrix?.(frozen);return frozen;"
+        ]
+      ]
+    },
+    "studio/resource-validation/native-controller-render.ts": {
+      "source": "D:\\game-creator\\studio\\resource-validation\\native-controller-render.ts",
+      "sourceSha256": "8659a0eec6b1ebb7c4cb4685542f3bbf3474c916e0e7c8a70e7dc2c16828e601",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-owned-admission-candidate-4t9zks1f\\before-native-controller-render.ts",
+      "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-owned-admission-candidate-4t9zks1f\\native-controller-render.ts",
+      "candidateSha256": "07ea86433e518f325911ed25551c49a9f5ffb4b15cf6199d1ef8639319ba69d0",
+      "edits": [
+        [
+          "const encodedPackets = new WeakMap<ControllerPacket,NativeControllerWire>();",
+          "const encodedPackets = new WeakMap<ControllerPacket,NativeControllerWire>();\n// Only the private admitted wire materializer receives this registration callback.\n// The exported predicate cannot mint proof; caller arrays and copies never qualify.\nconst presentationMatrices=new WeakSet<readonly number[]>();\nconst rememberPresentationMatrix=(matrix:readonly number[]):void=>{presentationMatrices.add(matrix);};\nexport function isOwnedPresentationControllerMatrix(value:unknown):value is readonly number[]{\n  return !!value&&typeof value==='object'&&presentationMatrices.has(value as readonly number[]);\n}"
+        ],
+        [
+          "actors??=materializePresentationControllerNumbers(wire).actors",
+          "actors??=materializePresentationControllerNumbers(wire,rememberPresentationMatrix).actors"
+        ]
+      ]
+    },
+    "studio/animation/native-controller-palette.ts": {
+      "source": "D:\\game-creator\\studio\\animation\\native-controller-palette.ts",
+      "sourceSha256": "935941eaebc80a7d4abe027b0865597030adaab058cef66878b61c688771f51f",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-owned-admission-candidate-4t9zks1f\\before-native-controller-palette.ts",
+      "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-owned-admission-candidate-4t9zks1f\\native-controller-palette.ts",
+      "candidateSha256": "f4c4529bb8c49fbb7e62c7613e99600539ec618d83174dd738f62cba684667d4",
+      "edits": [
+        [
+          "import type {AnimationSkin} from '../contracts/animation-source.ts';",
+          "import type {AnimationSkin} from '../contracts/animation-source.ts';\nimport {isOwnedPresentationControllerMatrix} from '../resource-validation/native-controller-render.ts';"
+        ],
+        [
+          "function matrix(value:unknown,validateInverseOnly=false):AnimationMatrix{",
+          "function matrix(value:unknown,validateInverseOnly=false):AnimationMatrix{\n  if(validateInverseOnly&&isOwnedPresentationControllerMatrix(value)){\n    // Finite/affine lanes belong to the detached, fully admitted private wire.\n    // Keep the mutable copy and full inverse/conditioning/overflow validation.\n    const copy=[...value] as AnimationMatrix;assertAnimationMatrixInverse(copy,'/matrix');return copy;\n  }"
+        ]
+      ]
+    }
+  },
+  "basis": "D:\\game-creator\\artifacts\\engine-functional\\N08\\palette-owned-stages\\run-A3x6A0\\result.json",
+  "method": "Private packet owner registers only frozen16lane arrays made from its detached fully admitted wire. WeakSet predicate is read-only; pure materializer and raw/frozen caller arrays cannot grant proof. Skip repeated finite scan only. Keep spreadcopy and complete original inverse assertion. Raw/canonical-owned paths retain original validation/readorder.",
+  "localGate": "Exact palette bytes and errors for recorded/allchanging/generic/custom/invalid/inverseoverflow inputs; ownership forgery/mutablewire/transfer/detachment and oldframe isolation. At least10percent median full first-read palette preparation improvement in both1and4part cases over21alternating rounds; report admitted-fullpipeline and generic overhead separately. No retries of failed timing.",
+  "ordinaryGate": "Only locally eligible candidate may enter isolated ordinary Studio trial with source-bound types/architecture/lifecycle/visual checks, unchangedRAF/barrier/noflicker, adjacentcontrol andtwo120inputcandidates, then current-source120input and4200callback production evidence before qualification.",
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\resource-validation\\native-controller-number-admission.ts": "a1eb2e248ee9b81eda2631da7409c19f5bd162f9c23f7276c5136cf2dfa9fd5a",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-owned-admission-candidate-4t9zks1f\\before-native-controller-number-admission.ts": "a1eb2e248ee9b81eda2631da7409c19f5bd162f9c23f7276c5136cf2dfa9fd5a",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-owned-admission-candidate-4t9zks1f\\native-controller-number-admission.ts": "d6d818fed3648ecd4d473edfef8100e3f6199133e93e5123d334005c7b9a920a",
+    "D:\\game-creator\\studio\\resource-validation\\native-controller-render.ts": "8659a0eec6b1ebb7c4cb4685542f3bbf3474c916e0e7c8a70e7dc2c16828e601",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-owned-admission-candidate-4t9zks1f\\before-native-controller-render.ts": "8659a0eec6b1ebb7c4cb4685542f3bbf3474c916e0e7c8a70e7dc2c16828e601",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-owned-admission-candidate-4t9zks1f\\native-controller-render.ts": "07ea86433e518f325911ed25551c49a9f5ffb4b15cf6199d1ef8639319ba69d0",
+    "D:\\game-creator\\studio\\animation\\native-controller-palette.ts": "935941eaebc80a7d4abe027b0865597030adaab058cef66878b61c688771f51f",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-owned-admission-candidate-4t9zks1f\\before-native-controller-palette.ts": "935941eaebc80a7d4abe027b0865597030adaab058cef66878b61c688771f51f",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-owned-admission-candidate-4t9zks1f\\native-controller-palette.ts": "f4c4529bb8c49fbb7e62c7613e99600539ec618d83174dd738f62cba684667d4",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-palette-owned-admission.py": "6b58a4ce1d02e371b4d6c239573aa4cfae28440b0104511b93e6ecae87fd3667",
+    "D:\\game-creator\\artifacts\\engine-functional\\N08\\palette-owned-stages\\run-A3x6A0\\result.json": "df6ca44f5dffa6db2a78a832b72547aede491a04eeaf9b72a0169d70a3cb9822"
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "1.0.0",
+  "acceptanceId": "P53-02",
+  "status": "frozen-baseline-not-migrated",
+  "sourceEvidence": "artifacts/r9-start-baseline/modules.json",
+  "commands": {
+    "history": ["history.undo", "history.redo"],
+    "changesets": [
+      "change.apply",
+      "change.list",
+      "change.propose",
+      "change.propose_rollback",
+      "change.read"
+    ],
+    "modelJobs": [
+      "model.build.cancel",
+      "model.build.result",
+      "model.build.resume",
+      "model.build.start",
+      "model.build.status"
+    ],
+    "animationQueries": [
+      "animation.blend_tree.sample",
+      "animation.bone_lod.inspect",
+      "animation.bone_lod.preview",
+      "animation.bone_lod.read",
+      "animation.clip.trim_preview",
+      "animation.compress.preview",
+      "animation.constraints.preview",
+      "animation.constraints.sample",
+      "animation.dependencies",
+      "animation.describe",
+      "animation.events.preview",
+      "animation.events.query",
+      "animation.keys.preview",
+      "animation.layer_stack.edit_preview",
+      "animation.layer_stack.preview",
+      "animation.layer_stack.sample",
+      "animation.lod.preview",
+      "animation.lod.read",
+      "animation.lod.sample",
+      "animation.machine.edit_preview",
+      "animation.machine.preview",
+      "animation.machine.sample",
+      "animation.morph.migrate_preview",
+      "animation.morph.preview",
+      "animation.morph.retarget.preview",
+      "animation.morph.retarget.sample",
+      "animation.morph.sample",
+      "animation.preview",
+      "animation.query",
+      "animation.retarget.preview",
+      "animation.retarget.sample",
+      "animation.root_motion.query",
+      "animation.sample",
+      "animation.sample_batch",
+      "animation.skeleton.edit_preview",
+      "animation.skeleton.references",
+      "animation.sockets.preview",
+      "animation.sockets.sample",
+      "animation.validate",
+      "animation.weights.auto_preview",
+      "animation.weights.brush_preview",
+      "animation.weights.edit_preview",
+      "animation.weights.mirror_pairs",
+      "animation.import.inspect",
+      "animation.import.query",
+      "animation.import.preview_reimport"
+    ],
+    "assetJobs": [
+      "asset.cancel",
+      "asset.estimate",
+      "asset.generate",
+      "asset.inspect",
+      "asset.inspect_candidate",
+      "asset.job_list",
+      "asset.list",
+      "asset.master_audio",
+      "asset.provider_health",
+      "asset.recommend",
+      "asset.regenerate",
+      "asset.register_tool_output",
+      "asset.resume",
+      "asset.retry"
+    ]
+  },
+  "cycleGroups": [
+    {
+      "members": [
+        "studio/model/control-mesh-build.ts",
+        "studio/model/model-geometry.ts"
+      ],
+      "edges": [
+        {
+          "from": "studio/model/control-mesh-build.ts",
+          "to": "studio/model/model-geometry.ts",
+          "line": 2
+        },
+        {
+          "from": "studio/model/model-geometry.ts",
+          "to": "studio/model/control-mesh-build.ts",
+          "line": 663
+        }
+      ]
+    },
+    {
+      "members": [
+        "studio/model/model-authoring-service.ts",
+        "studio/model/model-build-jobs.ts",
+        "studio/model/model-job-commands.ts"
+      ],
+      "edges": [
+        {
+          "from": "studio/model/model-build-jobs.ts",
+          "to": "studio/model/model-authoring-service.ts",
+          "line": 15
+        },
+        {
+          "from": "studio/model/model-authoring-service.ts",
+          "to": "studio/model/model-job-commands.ts",
+          "line": 18
+        },
+        {
+          "from": "studio/model/model-job-commands.ts",
+          "to": "studio/model/model-build-jobs.ts",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        "studio/animation/animation-morph-resource.ts",
+        "studio/animation/animation-morph-retarget-resource.ts"
+      ],
+      "edges": [
+        {
+          "from": "studio/animation/animation-morph-retarget-resource.ts",
+          "to": "studio/animation/animation-morph-resource.ts",
+          "line": 8
+        },
+        {
+          "from": "studio/animation/animation-morph-resource.ts",
+          "to": "studio/animation/animation-morph-retarget-resource.ts",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "members": [
+        "studio/animation/animation-node-layer-project-runtime.ts",
+        "studio/animation/animation-node-machine-project-runtime.ts",
+        "studio/animation/animation-project-runtime.ts",
+        "studio/model/model-resource-service.ts",
+        "studio/workspace/scene-authoring-service.ts"
+      ],
+      "edges": [
+        {
+          "from": "studio/workspace/scene-authoring-service.ts",
+          "to": "studio/animation/animation-node-layer-project-runtime.ts",
+          "line": 35
+        },
+        {
+          "from": "studio/workspace/scene-authoring-service.ts",
+          "to": "studio/animation/animation-node-machine-project-runtime.ts",
+          "line": 37
+        },
+        {
+          "from": "studio/animation/animation-node-layer-project-runtime.ts",
+          "to": "studio/animation/animation-project-runtime.ts",
+          "line": 7
+        },
+        {
+          "from": "studio/animation/animation-node-machine-project-runtime.ts",
+          "to": "studio/animation/animation-project-runtime.ts",
+          "line": 7
+        },
+        {
+          "from": "studio/animation/animation-project-runtime.ts",
+          "to": "studio/model/model-resource-service.ts",
+          "line": 12
+        },
+        {
+          "from": "studio/model/model-resource-service.ts",
+          "to": "studio/workspace/scene-authoring-service.ts",
+          "line": 11
+        }
+      ]
+    }
+  ],
+  "deferredCycles": [
+    {
+      "members": [
+        "studio/animation/animation-layer-root-motion.ts",
+        "studio/animation/animation-retarget-root-motion.ts",
+        "studio/animation/animation-root-motion.ts"
+      ],
+      "edges": [
+        {
+          "from": "studio/animation/animation-layer-root-motion.ts",
+          "to": "studio/animation/animation-root-motion.ts",
+          "line": 6
+        },
+        {
+          "from": "studio/animation/animation-retarget-root-motion.ts",
+          "to": "studio/animation/animation-root-motion.ts",
+          "line": 4
+        },
+        {
+          "from": "studio/animation/animation-root-motion.ts",
+          "to": "studio/animation/animation-retarget-root-motion.ts",
+          "line": 2
+        },
+        {
+          "from": "studio/animation/animation-root-motion.ts",
+          "to": "studio/animation/animation-layer-root-motion.ts",
+          "line": 3
+        }
+      ]
+    }
+  ],
+  "hostOnly": {
+    "changesets": [
+      "approve",
+      "approveAsync",
+      "approveByGoalPolicy",
+      "approveByProjectPolicy",
+      "approveByDelegatedReview",
+      "reject",
+      "rollback"
+    ],
+    "assetJobs": [
+      "approveAndRun",
+      "approveAndRetry",
+      "select",
+      "rejectCandidate"
+    ]
+  }
+}

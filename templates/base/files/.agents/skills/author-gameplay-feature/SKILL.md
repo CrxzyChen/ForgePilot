@@ -1,28 +1,49 @@
 ---
 name: author-gameplay-feature
-description: Add or change runtime gameplay using project scripts, semantic engine tools, ChangeSets, and deterministic tests.
+description: Add or change runtime gameplay through the installed Game SDK, semantic engine tools, ChangeSets, and deterministic tests.
 ---
 
-# Author a gameplay feature
+# Author gameplay with the installed Game SDK
 
-Keep mutable gameplay/session values in Component data, not module/global
-variables: script modules can be recreated between runtime requests. For Scene
-transitions, the installed SDK supports `loadScene(scene, { componentOverrides:
-[{ objectId, componentId, data }] })`. Address destination IDs and pass only the
-data fields that must carry over (for example volume/mute). Patches shallow-merge
-before destination `onStart`/`onEnable`; invalid or duplicate targets fail without
-switching Scene. Nested values replace a field rather than deep-merge. This is
-session transfer, not a disk save or automatic persistent-object system. Check
-`script.api` before using it in an older project. Test transitions and compare a
-continuous replay with paused/single-step or resumed execution.
+Inspect `scripts/runtime.json`, the installed `scripts/game-sdk.d.ts`, relevant
+Scenes, Component schemas and input actions. Game SDK is the sole SDK; import
+`@aigame/sdk` and check `runtime.sdk.describe` when available. A registered
+Component or listed optional method does not prove that the selected backend
+admits it. Do not reuse historical SDK APIs or silently upgrade a project.
 
-1. Inspect the active Scene, relevant objects/Components, `scripts/runtime.json`, TypeScript modules, message payload Schemas, input actions, and existing tests.
-2. State the intended player-visible behavior and deterministic acceptance scenario.
-3. Discover registered Component schemas. Declare every behavior/System module, System phase/order/query, Command, and Event in `scripts/runtime.json`; never target renderer or ECS handles.
-4. Put authoritative mutation only in `onStart`, `onEnable`, `onFixedUpdate`, input, Command/Event, collision, disable, destroy, or declared System callbacks. Keep `onFrame` presentation-only.
-5. Use typed payload Schemas, stable IDs, fixed Tick, `context.randomU32()`, and queued Events. Runtime objects must use explicit stable IDs; create or remove them with `context.spawn` / `context.destroy`, toggle them with `context.setEnabled` / `context.setVisible`, and switch only to packaged Scene paths or IDs with `context.loadScene`. Lifecycle changes apply deterministically in `engine:post-update`.
-6. Emit versioned audio through `context.playAudio`, `stopAudio`, `pauseAudio`, `resumeAudio`, and `setAudioBus`; use only ready asset IDs and declared buses. Route keyboard, pointer, and UI through semantic actions from `input/actions.json`.
-7. Never use wall clock, ambient random, filesystem, network, process, dynamic native modules, synthetic collisions, or reentrant Event delivery.
-8. Present the complete ChangeSet and expected effects before approval.
-9. After approval, apply atomically and add or update a deterministic replay with per-Tick state hashes where relevant.
-10. Run `runtime.run`, `runtime.read_trace`, `replay.run`, and the affected tests. Inspect Event Timeline, System trace, lifecycle operations, physics contacts, audio events, active Scene, watches, budgets, and structured source diagnostics; roll back if invalid.
+For SDK 2, `defineSystem`/`defineBehavior` declare synchronous `onFixedUpdate(ctx)`
+and `onEvent(event, ctx)` callbacks returning `undefined`. Do not invent startup,
+frame, collision or destroy hooks. Keep authoritative gameplay data in Components
+or `ctx.getState`/`ctx.setState`; module variables are not persistent gameplay
+storage. Use `ctx.tick`, `ctx.randomU32`, declared semantic input actions and
+queued typed Events. Callback contexts/views expire; detached copies are values,
+not live world ownership. Never add guest wall clock, ambient randomness,
+filesystem, network, process or reentrant Event delivery.
+
+Declare modules, systems, query filters, object namespace, writable Component
+keys and optional backend resources in the selected manifest. Use stable IDs and
+typed operations such as `spawnTyped`, `instantiatePrefab` and `destroy` only
+within their installed authority. Physical bodies require selected physical
+birth/death operations. Generic transform writes do not move a solver body.
+Let the engine own simulation, path following, spatial indices and resource
+residency; avoid repeated full-world scans and copying internal state into scripts.
+
+When a selected persistence mailbox admits them, use `requestSave`, `requestLoad`
+or `requestScene` and consume the matching `takePersistenceResult` terminal
+receipt. A request ID is not completed I/O or a scene switch. Physical/navigation
+continuation requires the host's selected complete solver save; a Component
+checkpoint cannot promise it. Audio and animation controls are also selected
+capabilities; intent/clock state is separate from audible or rendered output.
+
+For native physics, characters or navigation, read the installed
+[motion contract notes](../author-scene/references/native-motion-contracts.md).
+This companion resource is installed by the base template; verify its presence
+and backend applicability before using it in an existing project.
+
+Use semantic authoring commands for the change. Preview and validate the complete
+ChangeSet, then apply within existing task authorization and the effective
+approval policy. Preserve local rules, transaction audit and exact authoring
+rollback. Guest intent failure, failed solver sessions and external I/O have
+different recovery guarantees. Add or reuse a deterministic observable scenario,
+run the affected checks and continue through relevant fixes. Compare Studio and
+Player when shared behavior or the requested acceptance requires both hosts.

@@ -45,6 +45,7 @@ export default defineConfig(async () => {
   const { cloudflare } = await import('@cloudflare/vite-plugin');
 
   return {
+    cacheDir: '.local/disposable/vite',
     css: { postcss: { plugins: [tailwindcss()] } },
     server: {
       watch: {
@@ -60,6 +61,7 @@ export default defineConfig(async () => {
           '**/templates/**',
           '**/.wrangler/**',
           '**/.tmp*/**',
+          '**/.local/**',
         ],
       },
     },

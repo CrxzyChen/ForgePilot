@@ -1,0 +1,15 @@
+{
+  "acceptanceId": "P59-04",
+  "revision": "compute-starter-lifetime/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Shared production computation remains available to an already connected peer after the originating client exits",
+  "expectations": [
+    "A child uses the production startSharedComputation path to launch the registered service and finish a real model task",
+    "A separate peer discovers that service and confirms readiness before the starter exits",
+    "Starter exits normally; peer ping and a subsequent real model task succeed without reconnection or replay",
+    "Peer model output exactly matches direct model construction",
+    "Input hashes are captured before execution and checked before PASS"
+  ],
+  "command": "node scripts/check-r10-compute-starter-lifetime.mjs",
+  "limitations": "Current host process lifetime correctness only; not performance qualification, packaged-host verification or full P59-04 acceptance"
+}
