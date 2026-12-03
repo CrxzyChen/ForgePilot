@@ -10784,14 +10784,14 @@
   },
   "gameplaySlices": {
     "currentTask": "G07",
-    "specification": "docs/development/LANDING-COMBAT.md",
+    "specification": "docs/history/ENGINE-WORKLOAD-EVIDENCE.md",
     "status": "IMPLEMENTING",
     "tasks": [
       {
         "id": "G01",
         "title": "登陆艇靠岸、开舱、小队导航攻击与受击回收",
         "status": "PASS",
-        "specification": "docs/development/LANDING-COMBAT.md",
+        "specification": "docs/history/ENGINE-WORKLOAD-EVIDENCE.md",
         "evidence": [
           "artifacts/landing-combat-20261028/acceptance.json"
         ]
@@ -10800,7 +10800,7 @@
         "id": "G02",
         "title": "首个蒙皮角色显示与呈现长尾优化",
         "status": "PASS",
-        "specification": "docs/development/LANDING-COMBAT.md",
+        "specification": "docs/history/ENGINE-WORKLOAD-EVIDENCE.md",
         "evidence": [
           "artifacts/landing-stall-20261028/acceptance.json"
         ]
@@ -10809,7 +10809,7 @@
         "id": "G03",
         "title": "不可变蒙皮绑定与动态姿态分离、冷准备优化",
         "status": "PASS",
-        "specification": "docs/development/LANDING-COMBAT.md",
+        "specification": "docs/history/ENGINE-WORKLOAD-EVIDENCE.md",
         "evidence": [
           "artifacts/landing-binding-20261028/acceptance.json"
         ]
@@ -10818,7 +10818,7 @@
         "id": "G04",
         "title": "孤立呈现间隔的资源就绪与显示重试收敛",
         "status": "PASS",
-        "specification": "docs/development/LANDING-COMBAT.md",
+        "specification": "docs/history/ENGINE-WORKLOAD-EVIDENCE.md",
         "evidence": [
           "artifacts/landing-present-20261028/acceptance.json"
         ]
@@ -10827,7 +10827,7 @@
         "id": "G05",
         "title": "炮台分件驱动、共享材质与基础运动衔接（首轮）",
         "status": "PASS",
-        "specification": "docs/development/LANDING-COMBAT.md",
+        "specification": "docs/history/ENGINE-WORKLOAD-EVIDENCE.md",
         "evidence": [
           "artifacts/gun-handling-20261028/acceptance.json"
         ]
@@ -10836,7 +10836,7 @@
         "id": "G06",
         "title": "连续供弹、世界空间抛壳与有界回收",
         "status": "PASS",
-        "specification": "docs/development/LANDING-COMBAT.md",
+        "specification": "docs/history/ENGINE-WORKLOAD-EVIDENCE.md",
         "evidence": [
           "artifacts/gun-feed-ejection-20261028/acceptance.json",
           "artifacts/belt-continuity-20261029/acceptance.json"
@@ -10887,7 +10887,7 @@
         "id": "G08",
         "title": "炮击形成滩头阵地、机枪协同与守方隐蔽",
         "status": "PASS",
-        "specification": "docs/development/CRATER-BEACHHEAD.md",
+        "specification": "docs/history/ENGINE-WORKLOAD-EVIDENCE.md",
         "evidence": [
           "artifacts/crater-beachhead-20261030/acceptance.json",
           "artifacts/deep-beach-20261030/acceptance.json",
@@ -10900,7 +10900,7 @@
         "id": "G09",
         "title": "废弃研究站：Studio创作、第三人称交互与持久状态",
         "status": "IMPLEMENTING",
-        "specification": "docs/development/RESEARCH-STATION-DEMO.md",
+        "specification": "docs/history/ENGINE-WORKLOAD-EVIDENCE.md",
         "evidence": [
           "artifacts/research-station-20261031/initialization.json",
           "artifacts/research-station-20261031/validation.json",
@@ -10929,7 +10929,7 @@
         "visualSlice": {
           "id": "V01",
           "status": "IMPLEMENTING",
-          "specification": "docs/development/RESEARCH-STATION-DEMO.md",
+          "specification": "docs/history/ENGINE-WORKLOAD-EVIDENCE.md",
           "authorization": "artifacts/research-station-visual-20261031/user-authorization.json",
           "evidence": [
             "artifacts/research-station-visual-20261031/selected-authorization.json",
@@ -10953,7 +10953,7 @@
         "id": "G10",
         "title": "荒野商路：开放世界探索、生产与贸易经营",
         "status": "IMPLEMENTING",
-        "specification": "docs/development/FRONTIER-TRADE-GAME.md",
+        "specification": "docs/history/ENGINE-WORKLOAD-EVIDENCE.md",
         "evidence": [
           "artifacts/frontier-trade-20261101/initialization.json",
           "artifacts/frontier-trade-20261101/starter-persistence-verified.json",
@@ -11744,7 +11744,7 @@
             "id": "C03-R01",
             "title": "可操作角色、物理交互与持久状态",
             "status": "IMPLEMENTING",
-            "specification": "docs/development/RESEARCH-STATION-DEMO.md",
+            "specification": "docs/history/ENGINE-WORKLOAD-EVIDENCE.md",
             "evidence": [
               "artifacts/research-station-20261031/validation.json",
               "artifacts/research-station-20261031/REPORT.md"
@@ -12151,7 +12151,7 @@
             "id": "C05-R01",
             "title": "新建项目、Copilot语义创作与可复用对象",
             "status": "IMPLEMENTING",
-            "specification": "docs/development/RESEARCH-STATION-DEMO.md",
+            "specification": "docs/history/ENGINE-WORKLOAD-EVIDENCE.md",
             "evidence": [
               "artifacts/research-station-20261031/validation.json",
               "artifacts/research-station-20261031/REPORT.md"

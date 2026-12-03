@@ -99,6 +99,11 @@ try {
     );
     modules++;
     function visit(node: ts.Node) {
+      if (ts.isStringLiteralLike(node))
+        assert(
+          !/(?:^|\/)work\/projects\/[^/]+/u.test(node.text.replaceAll("\\", "/")),
+          `Source depends on a local game project: ${file} -> ${node.text}`,
+        );
       if (ts.isIdentifier(node))
         assert(
           !forbidden.has(node.text),

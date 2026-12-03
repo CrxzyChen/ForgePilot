@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { modelPng } from "./fixtures/model-png.ts";
+import { writeFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import recipeSchema from "../schemas/model-recipe.schema.json" with { type: "json" };
@@ -177,10 +178,7 @@ for (const mutation of [
 check("missing-sky-never-falls-back", () =>
   assert.throws(() => exportModelGlb(JSON.stringify(recipe))),
 );
-const project = resolve("work/projects/beach-head-2002");
-const image = readFileSync(
-  resolve(project, "assets/imported/coastal-sky-v1.png"),
-);
+const image = modelPng(4, 255, 2, [96, 144, 208]);
 const glb = exportModelGlb(JSON.stringify(recipe), {
   images: new Map([["fixture:sky", { bytes: image, mimeType: "image/png" }]]),
   inspectorExecutable: resolve(

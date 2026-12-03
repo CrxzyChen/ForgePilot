@@ -22,9 +22,10 @@ import { readGlbContainer } from '../studio/model/model-glb-container.ts';
 const sourceDirectory = resolve(process.argv[2] ?? '');
 const outputDirectory = resolve(process.argv[3] ?? '');
 assert(
-  process.argv[2] && process.argv[3],
-  'Usage: node scripts/check-external-art-roundtrip.ts <task-source-directory> <fresh-artifact-directory>',
+  process.argv[2] && process.argv[3] && process.argv[4],
+  'Usage: node scripts/check-external-art-roundtrip.ts <task-source-directory> <fresh-artifact-directory> <source-project>',
 );
+const sourceProject = resolve(process.argv[4]);
 const scope = relative(resolve('artifacts'), outputDirectory);
 assert(
   scope && !scope.startsWith('..') && !isAbsolute(scope),
@@ -102,7 +103,7 @@ try {
     '.ai',
     '.agents',
   ]) {
-    const from = resolve('work/projects/starfield-farm', entry);
+    const from = join(sourceProject, entry);
     if (existsSync(from))
       cpSync(from, join(projectRoot, entry), { recursive: true });
   }

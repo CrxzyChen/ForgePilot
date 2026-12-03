@@ -11,7 +11,7 @@ function fixture(indent?: string, eol = '\n', suffix = '\n') {
   const root = mkdtempSync(join(tmpdir(), 'scene-format-'));
   for (const p of ['scenes', 'scripts', 'prefabs']) mkdirSync(join(root, p));
   for (const p of ['project.aigame.json', 'scripts/runtime.json'])
-    copyFileSync(resolve('work/projects/frontier-trade', p), join(root, p));
+    copyFileSync(resolve('fixtures/authoring/collect-room-3d', p), join(root, p));
   const scene = {
     schemaVersion: '2.0.0-alpha.1', id: 'test:scene/main', name: 'Source', space: '3d',
     objects: [{ id: 'test:object/root', name: 'Root', parentId: null, order: 0, enabled: true,

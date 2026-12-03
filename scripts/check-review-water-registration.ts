@@ -80,7 +80,7 @@ for(const reviewed of waterRegistration.schemas){
 for(const row of register.schemas.filter(r=>!waterRegistration.schemas.some(w=>w.path===r.path))){
   const original=preceding.schemas.find((r:{path:string})=>r.path===row.path);
   if(row.path==='schemas/rendering-features.schema.json'){
-    const priorPath='artifacts/dewbrook-spring-3d/contract-before/rendering-features.schema.json';
+    const priorPath='fixtures/engine/contracts/rendering-features-before-water.schema.json';
     const priorBytes=readFileSync(priorPath);
     assert.equal(sha(priorBytes),original.afterSha256);
     validateSchemaAgainstRegistration(row.path,priorBytes,original);
