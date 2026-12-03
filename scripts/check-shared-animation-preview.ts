@@ -19,16 +19,18 @@ import type {
 import { PreviewRequestOwner } from '../studio/electron/renderer/features/shared-assets/preview-request-owner.ts';
 import { matchesSharedAnimationPreview } from '../studio/electron/renderer/features/shared-assets/shared-animation-preview.ts';
 
-const out = resolve(
-  process.argv[2] ?? 'artifacts/shared-animation-preview-' + Date.now(),
+const [outputDirectory, projectDirectory, sourcePath] = process.argv.slice(2);
+assert(
+  outputDirectory && projectDirectory && sourcePath,
+  'Usage: <fresh-output-directory> <project-directory> <animation-source-path>',
 );
+const out = resolve(outputDirectory);
 assert(!existsSync(out), 'Use a new evidence directory.');
 mkdirSync(out, { recursive: true });
-const root = resolve('work/projects/research-station');
+const root = resolve(projectDirectory);
 const read = (path: string) => readFileSync(join(root, path));
-const sourcePath = 'animations/explorer.animation.json',
-  sourceBytes = read(sourcePath),
-  source = JSON.parse(sourceBytes.toString('utf8'));
+const sourceBytes = read(sourcePath);
+const source = JSON.parse(sourceBytes.toString('utf8'));
 const manifest = JSON.parse(
   read('assets/asset-manifest.json').toString('utf8'),
 ) as { assets: SharedAssetRecord[] };
@@ -63,9 +65,9 @@ for (const a of assets) {
 const release: SharedAssetRelease = {
   version: 'shared-asset-release/5',
   libraryId: 'library:preview-check',
-  assetId: 'asset:explorer',
+  assetId: 'asset:preview-fixture',
   revision: 1,
-  name: 'Explorer',
+  name: 'Animation fixture',
   tags: [],
   note: 'Test fixture; no publication',
   createdAt: '2026-11-06T00:00:00Z',
@@ -79,7 +81,7 @@ const release: SharedAssetRelease = {
       bytes: bytes.length,
       sha256: hash(bytes),
     })),
-    sourceProject: { id: 'project:research-station', name: 'Research station' },
+    sourceProject: { id: 'project:preview-fixture', name: 'Preview fixture' },
     provenance: [],
     sourceGuards: [],
     payloadBytes: [...files.values()].reduce((n, b) => n + b.length, 0),

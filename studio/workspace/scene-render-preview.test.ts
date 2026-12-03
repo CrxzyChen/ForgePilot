@@ -507,7 +507,7 @@ void test('native session waits for retiring resources before spawning its bound
 
 void test('transient native move rotate scale bind current state and reset exactly without authoring writes', async()=>{
   const f=fixture(),before=scratch();
-  copyFileSync(resolve('work/projects/frontier-trade/project.aigame.json'),join(f.root,'project.aigame.json'));
+  copyFileSync(resolve('fixtures/authoring/collect-room-3d/project.aigame.json'),join(f.root,'project.aigame.json'));
   const task=startSceneRenderSession(f.input,new AbortController().signal);
   try {
     const initial=(await task.ready).image;let sequence=0;
@@ -530,7 +530,7 @@ void test('transient native move rotate scale bind current state and reset exact
 });
 void test('transform source revision and cancellation retire without publishing late candidates',async()=>{
   for(const mode of ['stale','cancel'] as const){
-    const f=fixture(),before=scratch();copyFileSync(resolve('work/projects/frontier-trade/project.aigame.json'),join(f.root,'project.aigame.json'));
+    const f=fixture(),before=scratch();copyFileSync(resolve('fixtures/authoring/collect-room-3d/project.aigame.json'),join(f.root,'project.aigame.json'));
     const task=startSceneRenderSession(f.input,new AbortController().signal);
     await task.ready;
     if(mode==='stale')writeFileSync(join(f.root,f.path),f.source+'\n');
@@ -543,7 +543,7 @@ void test('transform source revision and cancellation retire without publishing 
 });
 
 void test('source handoff updates the ordinary owner source identity and retires stale callers',async()=>{
-  const f=fixture(),before=scratch();copyFileSync(resolve('work/projects/frontier-trade/project.aigame.json'),join(f.root,'project.aigame.json'));
+  const f=fixture(),before=scratch();copyFileSync(resolve('fixtures/authoring/collect-room-3d/project.aigame.json'),join(f.root,'project.aigame.json'));
   const leases=new ModelImportPreviewRequests(),retired:import('../contracts/scene-render-preview.ts').SceneRenderRetired[]=[],owner={},sessions=new SceneRenderSessions(leases,event=>retired.push(event));
   let changedHash='';
   try {

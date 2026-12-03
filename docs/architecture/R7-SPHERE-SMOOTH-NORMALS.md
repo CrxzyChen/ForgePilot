@@ -1,6 +1,6 @@
 # R7 explicit sphere shading
 
-Real white-dress character eye observations exposed flat triangle normals in
+Authoring observations exposed flat triangle normals in
 the sphere generator. Recipe 1.1 sphere geometry now accepts optional
 `shading: "flat" | "smooth"`; omission keeps legacy flat shading unchanged.
 Recipe 1.0 rejects the new property until explicit migration. Existing
@@ -31,11 +31,7 @@ not a real Copilot turn. Focused non-GPU sphere checks also pass in
 `artifacts/p42-sphere-shading-trgPmC`; existing GPU evidence above is reused.
 Existing project-customized Skills were not overwritten.
 
-The actual white-dress Studio Copilot revision 3 independently selected smooth
-shading for both existing eye globes. Its reviewed ChangeSet was applied and
-front/profile/oblique observations confirm the former flat eye patches are gone;
-see `docs/testing/R7-WHITE-DRESS-AUTHORING.md`. Eye/socket and ear geometry still
-fail visual review. The outer developer did not author the character geometry.
+An external authoring study exercised the shared ChangeSet path. Its character-specific visual review is maintained with that project.
 
 Not yet claimed: dedicated native Inspector toggle, all-consumer screenshot
 parity, broad parent-shear regression, or completed character eye geometry.

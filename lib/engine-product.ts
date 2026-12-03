@@ -157,7 +157,6 @@ export const engineDocuments = [
   { title: '当前代码基线', path: plan.baseline },
   { title: '基线源码绑定', path: 'docs/development/ENGINE-BASELINE.json' },
   { title: '机器计划', path: 'docs/development/ENGINE-PLAN.json' },
-  { title: '废弃研究站创作与交互纵切', path: 'docs/development/RESEARCH-STATION-DEMO.md' },
   { title: '重置与历史隔离', path: plan.resetRecord },
   { title: 'V01 HDR 成像合同', path: 'docs/development/HDR-IMAGING.md' },
   { title: 'V14 可复用视觉天气', path: 'docs/development/contracts/WEATHER.md' },
@@ -175,7 +174,7 @@ export const engineDocuments = [
   { title: 'V12-C1 扬尘冲击与连续消散', path: 'docs/development/DUST-IMPULSE-CONTINUITY.md' },
   { title: 'V10 空间遮蔽与单次漫反射补光', path: 'docs/development/SPATIAL-LIGHTING.md' },
   { title: 'V13 可复用昼夜、天空与夜间照明', path: 'docs/development/contracts/DAY-NIGHT.md' },
-  { title: 'G01–G07 登陆战斗、运行优化与炮台机械反馈', path: plan.gameplaySlices.specification },
+  { title: '外部工作负载与引擎验证记录', path: plan.gameplaySlices.specification },
   { title: 'G07 资源生命周期、动画冷准备与供弹重复工作', path: 'docs/development/contracts/G07-RESOURCE-AND-FEED.md' },
   { title: 'Demo 驱动的通用能力沉淀', path: 'docs/development/ENGINE-CAPABILITY-CONSOLIDATION.md' },
   { title: 'C06 共享静态素材库与跨项目交付', path: 'docs/development/contracts/C06-SHARED-ASSET-LIBRARY.md' },
@@ -190,7 +189,6 @@ export const engineDocuments = [
   { title: 'C01-A9 整帧提交等待与模拟积欠', path: 'docs/development/contracts/C01-SUBMISSION-WAIT.md' },
   { title: 'C01-A10 导航派生与连发渲染成本', path: 'docs/development/contracts/C01-NAVIGATION-RENDER-WORK.md' },
   { title: 'C01-A11 动画输出增量计账', path: 'docs/development/contracts/C01-ANIMATION-OUTPUT-ACCOUNTING.md' },
-  { title: 'G08 炮击阵地、机枪协同与守方隐蔽', path: 'docs/development/CRATER-BEACHHEAD.md' },
 ];
 
 export function engineStatusText() {

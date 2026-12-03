@@ -46,7 +46,7 @@ function fixture() {
   const root = mkdtempSync(join(tmpdir(), 'c05-subtree-'));
   for (const p of ['scenes', 'scripts', 'prefabs', 'capabilities']) mkdirSync(join(root, p));
   for (const p of ['project.aigame.json', 'scripts/runtime.json'])
-    copyFileSync(resolve('work/projects/frontier-trade', p), join(root, p));
+    copyFileSync(resolve('fixtures/authoring/collect-room-3d', p), join(root, p));
   writeFileSync(join(root, 'capabilities/components.json'), JSON.stringify({
     schemaVersion: '2.0.0-alpha.1',
     components: [{type: 'test:data', label: 'Data', fields: [
