@@ -27,10 +27,11 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Check source, plan, types, lint and licenses
         run: npm run check:collaboration
-      - name: Run model and build preparation tests
+      - name: Run report comparison, model and build preparation tests
         shell: pwsh
         run: >
           node --test
+          scripts/r10/architecture-rust-comparison.test.ts
           studio/model/model-surface-inspection.test.ts
           studio/workspace/build-camera-surface.test.ts
           studio/workspace/build-scene-entry.test.ts
