@@ -21,6 +21,14 @@ npm run studio:desktop
 
 公开检出可运行 `npm run check:engine:planning:source` 核对计划、断言和[历史证据索引](docs/history/plan-evidence-index.json)。索引登记原件的相对路径、大小和 SHA-256。持有匹配修订的完整归档时，可在其原相对位置恢复文件，再运行 `npm run check:engine:planning`。源码检查和原始验收各有独立报告。
 
+使用以下命令比较两次完整 Rust 回归留下的 `r10-architecture/1` 报告。
+
+```sh
+npm run --silent check:r10:architecture:rust-regression -- --compare before.json after.json
+```
+
+比较只读取两份报告，按完整 Cargo 命令参数、用例名称和原始状态核对出现次数。JSON 输出包含输入摘要、两边的通过／失败／忽略数量，以及缺失和新增的条目。运行或用例顺序可以改变。状态变化会同时列出旧状态的减少和新状态的增加，包括修复失败以及忽略原因的改变。原有条目全部保留且后份报告标记为 PASS 时返回 0；原有条目减少或后份报告标记为 FAIL 时返回 1；参数或输入无效时返回 2。源码和二进制身份仍由原 Rust 验收流程核验。
+
 部分历史说明的公开副本省略了个人账号和主机路径。复核历史文件摘要时使用对应修订的原件。修改既有夹具时请保留断言及原始字节要求。
 
 ## 提交范围
