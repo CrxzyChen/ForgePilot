@@ -1,0 +1,391 @@
+{
+  "identity": "r18-developer-delivery-guide/2",
+  "selectedSdk": {
+    "name": "Game SDK",
+    "version": "game-sdk/2",
+    "backend": "game-runtime",
+    "import": "@aigame/sdk",
+    "manifest": "scripts/runtime.json",
+    "template": "core:game-sdk"
+  },
+  "installedSdk": {
+    "path": "sdk/game-sdk/game-sdk.d.ts",
+    "sha256": "d63bfd63dab62207d9c39ceedcc98c047ba3b24d23dfe11a462876e9de3d3c9a"
+  },
+  "authorities": [
+    {
+      "path": "docs/design/ENGINE-FUNCTIONAL-PLAN.json",
+      "sha256": "e0c5b07fae2c5dbe08a896b5996303077847919bf235e5fc299e107152cac8bd"
+    },
+    {
+      "path": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+      "sha256": "17235509eff96614c912684c8725bfc89ac75b45ba06132bd52a8b8ae0fe4669"
+    },
+    {
+      "path": "docs/architecture/0027-framework-owned-runtime-performance.md",
+      "sha256": "7c219652a37d75b44b37d9923beb77a457c3c3196e29d9a6984faf3f8a9dbb60"
+    },
+    {
+      "path": "docs/architecture/0028-single-game-sdk-and-engine-ownership.md",
+      "sha256": "ade418b99e2d47fe2184b5e1254ca4a4cf72370816f9a619c949e1e60726c61f"
+    }
+  ],
+  "operationContracts": {
+    "document": {
+      "path": "D:\\game-creator\\docs\\design\\R18-COMBINED-CONTRACT-v1.json",
+      "sha256": "5cf2f0169c7d638567a7271fca6cd7370e6aaf5e31e4720a9b5516354b79238e"
+    },
+    "jsonPointer": "/sdkOperations",
+    "operations": 46
+  },
+  "runtimeLimits": {
+    "document": {
+      "path": "D:\\game-creator\\docs\\design\\R18-COMBINED-CONTRACT-v1.json",
+      "sha256": "5cf2f0169c7d638567a7271fca6cd7370e6aaf5e31e4720a9b5516354b79238e"
+    },
+    "jsonPointer": "/sdkLimits"
+  },
+  "lifetimeAndFailureRules": {
+    "owner": "crates/engine-runtime/src/native_execution.rs",
+    "return": "Detached values or documented callback-scoped semantic snapshots; operation.visibility is authoritative. No public ECS/renderer/solver handles.",
+    "invalidation": "Execution/source/resource/session/device revision as applicable; stale results cannot publish after retirement.",
+    "budget": "Per-operation bounds in cost plus sdkLimits; batch request/read, value depth/nodes/bytes, event/input and animation counts remain distinct.",
+    "overBudget": "Reject using the selected operation structured SDK error; never silently truncate successful authority or skip committed ticks.",
+    "recovery": "Guest intents commit only after successful callbacks. Failure isolation remains; component/owned-source restoration does not establish full solver or external-I/O rollback."
+  },
+  "recoveryContracts": {
+    "document": {
+      "path": "D:\\game-creator\\docs\\design\\R18-COMBINED-CONTRACT-v1.json",
+      "sha256": "5cf2f0169c7d638567a7271fca6cd7370e6aaf5e31e4720a9b5516354b79238e"
+    },
+    "jsonPointer": "/failuresAndRecovery"
+  },
+  "authoringRules": [
+    "Game IR source is authoritative; runtime, renderer, physics and editor state are derived.",
+    "Use the selected Game SDK and installed manifest contract; historical SDKs/backends require migration.",
+    "Use stable semantic IDs; public protocols must not expose renderer, ECS, solver or array-index handles.",
+    "Source writes follow preview, validation, approval, audit and owned-source rollback. Preserve local project rules.",
+    "Respect each operation cost, visibility, permission and return-value lifetime; unsupported capabilities remain unavailable.",
+    "Keep 2D sprite-clock and 3D controller/skin subsets explicit. Component rollback does not establish solver or external-I/O rollback.",
+    "Treat budgets as targets or limits according to their frozen category. Only verified profiles may support performance claims."
+  ],
+  "templateInstallation": {
+    "evidence": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-template-lifecycle-case\\run-hgzdep7w\\result.json",
+      "sha256": "c6e4cf5a56e41fe773e22cb70e39d49dd7a97c8c13c2c86427f5e2b9d68a800f"
+    },
+    "presets": [
+      {
+        "preset": "3d",
+        "manifest": "game-project/7",
+        "knowledgeFiles": 36,
+        "checkedLinks": 35
+      },
+      {
+        "preset": "mixed",
+        "manifest": "game-project/8",
+        "knowledgeFiles": 36,
+        "checkedLinks": 35
+      },
+      {
+        "preset": "2d",
+        "manifest": "game-project/6",
+        "knowledgeFiles": 25,
+        "checkedLinks": 23
+      }
+    ],
+    "preservedLocalRules": [
+      "2d",
+      "3d",
+      "mixed"
+    ]
+  },
+  "authoringJourneys": {
+    "evidence": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\three-journeys-bm6i2xtx\\record.json",
+      "sha256": "094e1e7c9b5aa6b7f60dd3d53400b02bdef12f58cbeb86ef945d233164b2d342"
+    },
+    "coverage": {
+      "journeysPerPreset": 3,
+      "presets": 3,
+      "approvedChanges": 72,
+      "nativeTicks": 1296,
+      "portableTicks": 1296,
+      "normalJourneyWorkbenchExits": 9,
+      "normalPortableExits": 9,
+      "sourceUnavailablePortableRuns": 9,
+      "currentInJourneyVisibleFrames": 6
+    },
+    "cells": [
+      {
+        "preset": "3d",
+        "repetition": 1,
+        "approvedChanges": 8,
+        "nativeAndPortableTicks": 144,
+        "sourceReopened": true,
+        "sourceUnavailablePortable": true,
+        "normalWorkbenchAndPlayerExit": true
+      },
+      {
+        "preset": "mixed",
+        "repetition": 1,
+        "approvedChanges": 8,
+        "nativeAndPortableTicks": 144,
+        "sourceReopened": true,
+        "sourceUnavailablePortable": true,
+        "normalWorkbenchAndPlayerExit": true
+      },
+      {
+        "preset": "2d",
+        "repetition": 1,
+        "approvedChanges": 8,
+        "nativeAndPortableTicks": 144,
+        "sourceReopened": true,
+        "sourceUnavailablePortable": true,
+        "normalWorkbenchAndPlayerExit": true
+      },
+      {
+        "preset": "3d",
+        "repetition": 2,
+        "approvedChanges": 8,
+        "nativeAndPortableTicks": 144,
+        "sourceReopened": true,
+        "sourceUnavailablePortable": true,
+        "normalWorkbenchAndPlayerExit": true
+      },
+      {
+        "preset": "mixed",
+        "repetition": 2,
+        "approvedChanges": 8,
+        "nativeAndPortableTicks": 144,
+        "sourceReopened": true,
+        "sourceUnavailablePortable": true,
+        "normalWorkbenchAndPlayerExit": true
+      },
+      {
+        "preset": "2d",
+        "repetition": 2,
+        "approvedChanges": 8,
+        "nativeAndPortableTicks": 144,
+        "sourceReopened": true,
+        "sourceUnavailablePortable": true,
+        "normalWorkbenchAndPlayerExit": true
+      },
+      {
+        "preset": "3d",
+        "repetition": 3,
+        "approvedChanges": 8,
+        "nativeAndPortableTicks": 144,
+        "sourceReopened": true,
+        "sourceUnavailablePortable": true,
+        "normalWorkbenchAndPlayerExit": true
+      },
+      {
+        "preset": "mixed",
+        "repetition": 3,
+        "approvedChanges": 8,
+        "nativeAndPortableTicks": 144,
+        "sourceReopened": true,
+        "sourceUnavailablePortable": true,
+        "normalWorkbenchAndPlayerExit": true
+      },
+      {
+        "preset": "2d",
+        "repetition": 3,
+        "approvedChanges": 8,
+        "nativeAndPortableTicks": 144,
+        "sourceReopened": true,
+        "sourceUnavailablePortable": true,
+        "normalWorkbenchAndPlayerExit": true
+      }
+    ]
+  },
+  "capabilityMatrix": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-final-delivery\\prepared-peif9ir7\\matrix.json",
+    "sha256": "aa3424044606d46a81e55799b76c2b5f7332e4eb18ce67ce81851234691b598d"
+  },
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "limits": [
+    "Journey timings and functional duration evidence are not numeric qualification.",
+    "The layer matrix describes executed fixture scope and explicit limitations, not universal feature acceptance.",
+    "Physical-device deferrals and R16/R17 formal dependencies remain. No installation or publication is authorized."
+  ],
+  "deliveryCloseout": {
+    "case": "P92-02-C4",
+    "ownerConfirmation": {
+      "status": "NOT_CONFIRMED",
+      "releaseAuthorized": false,
+      "scope": "This case verifies delivery reporting only. Full product acceptance and owner confirmation are separate."
+    },
+    "formalBoard": {
+      "plan": {
+        "path": "D:\\game-creator\\docs\\design\\ENGINE-FUNCTIONAL-PLAN.json",
+        "sha256": "e0c5b07fae2c5dbe08a896b5996303077847919bf235e5fc299e107152cac8bd"
+      },
+      "roadmap": {
+        "path": "D:\\game-creator\\lib\\roadmap.ts",
+        "sha256": "328db984ecd387281d00a7bc67c1ac61ab249c22df2dbbc2f111f1be552aad9e"
+      },
+      "rounds": {
+        "R11": {
+          "accepted": 6,
+          "total": 6,
+          "dependsOn": [
+            "R10"
+          ]
+        },
+        "R12": {
+          "accepted": 6,
+          "total": 6,
+          "dependsOn": [
+            "R11"
+          ]
+        },
+        "R13": {
+          "accepted": 6,
+          "total": 6,
+          "dependsOn": [
+            "R12"
+          ]
+        },
+        "R14": {
+          "accepted": 6,
+          "total": 6,
+          "dependsOn": [
+            "R13"
+          ]
+        },
+        "R15": {
+          "accepted": 6,
+          "total": 6,
+          "dependsOn": [
+            "R14"
+          ]
+        },
+        "R16": {
+          "accepted": 3,
+          "total": 6,
+          "dependsOn": [
+            "R15"
+          ]
+        },
+        "R17": {
+          "accepted": 0,
+          "total": 6,
+          "dependsOn": [
+            "R16"
+          ]
+        },
+        "R18": {
+          "accepted": 0,
+          "total": 6,
+          "dependsOn": [
+            "R17"
+          ]
+        }
+      },
+      "accepted": 33,
+      "total": 48
+    },
+    "externalConditions": [
+      {
+        "id": "second-physical-audio-output",
+        "status": "OWNER_DEFERRED_NOT_RUN",
+        "cases": [
+          "P85-02-C3"
+        ]
+      },
+      {
+        "id": "administrator-gpu-history-capture",
+        "status": "OWNER_DEFERRED_NOT_RUN",
+        "cases": [
+          "P86-02-C2"
+        ]
+      },
+      {
+        "id": "native-192-dpi-current-coverage",
+        "status": "CURRENT_ENVIRONMENT_UNAVAILABLE",
+        "cases": [
+          "P86-01-C1",
+          "P86-01-C3"
+        ]
+      }
+    ],
+    "sourceApplicability": "All matrix execution statements retain their recorded source/build scope. Current source differences are explicit; no full source readmission or performance qualification follows."
+  },
+  "currentMaterialAdmissionReuse": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-material-admission-reuse\\review-5j8ky0oa\\record.json",
+    "sha256": "38d111b605a65f5efbbdcf8967e45ab99eea2ccd03342d1a5bfe03d78f3689ac",
+    "status": "PASS_PRIVATE_IMMUTABLE_MATERIAL_WORK_AND_RENDERER_PARITY",
+    "summary": {
+      "newCasesPassed": 4,
+      "unchangedTransportRegressionCasesPassed": 6,
+      "dependencyGuardCasesPassed": 4,
+      "fullSnapshots": 6,
+      "newInvalidMaterialFamilies": 11,
+      "unitRepeatValidationBefore": 672,
+      "unitRepeatValidationAfter": 0,
+      "actualResizeValidationBefore": 1344,
+      "actualResizeValidationAfter": 0,
+      "crossBuildPixelPairs": 4,
+      "deviceRecoveryPixelPairs": 2,
+      "retiredGlObjects": 0,
+      "formalProgress": "33/48",
+      "r18ScopedCriteria": 17
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentPrimitiveGroupReuse": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-primitive-group-reuse\\review-wy2vlgk3\\record.json",
+    "sha256": "c04abfae53efa538f6c5c5055b366d029d2fc712585cc5b820603fa125438f05",
+    "status": "PASS_PRIVATE_GROUP_WORK_BYTES_CAPACITY_AND_VIEWPORT_PARITY",
+    "summary": {
+      "newCasesPassed": 5,
+      "originalOracleCasesPassed": 1,
+      "dependencyGuardCasesPassed": 4,
+      "fullSnapshots": 6,
+      "unitRepeatSerializationsBefore": 672,
+      "unitRepeatSerializationsAfter": 0,
+      "actualResizeSerializationsBefore": 1090,
+      "actualResizeSerializationsAfter": 0,
+      "crossBuildPixelPairs": 4,
+      "deviceRecoveryPixelPairs": 2,
+      "retiredGlObjects": 0,
+      "maximumGenerationAdmissions": 4096,
+      "maximumLogicalChargeBytes": 4194304,
+      "formalProgress": "33/48",
+      "r18ScopedCriteria": 17
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentControllerPortLayout": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-controller-port-layout\\review-884flczf\\record.json",
+    "sha256": "2a6a0329c947ee0e0d15deca0aeab071786a4fe498380041a13b6fef32ed834f",
+    "status": "PASS_PRIVATE_PORT_LAYOUT_WORK_VALUES_AND_LIFECYCLE",
+    "summary": {
+      "newUnitCases": 5,
+      "newElectronGateCases": 2,
+      "preservedRealElectronAssertions": 15,
+      "additionalMalformedFullElectronAssertions": 1,
+      "originalRegressionCases": 11,
+      "dependencyGuardCases": 4,
+      "snapshots": 6,
+      "actorsPerSnapshot": 32,
+      "repeatedActorLabelFieldsBefore": 32,
+      "repeatedActorLabelFieldsAfter": 0,
+      "originalActorMetadataCodeUnits": 110270,
+      "numericBytesPerFullPacketUnchanged": 224256,
+      "maximumLayoutsPerEndpoint": 1,
+      "maximumLogicalBytesPerEndpoint": 262144,
+      "malformedReuseControls": 12,
+      "formalProgress": "33/48",
+      "r17ScopedCriteria": 21,
+      "r18ScopedCriteria": 17
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  }
+}

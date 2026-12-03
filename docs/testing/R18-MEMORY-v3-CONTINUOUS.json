@@ -1,0 +1,101 @@
+{
+  "identity": "r18-memory-v3-continuous/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "frozenAtUnixNs": 1792202438213975200,
+  "policy": "docs/design/ENGINE-MEMORY-ACCEPTANCE-v3.json",
+  "originalCases": [
+    "P91-01-C3",
+    "P91-02-C3"
+  ],
+  "methodCase": "P90-02-C4",
+  "durationMs": 3600000,
+  "intervalMs": 100,
+  "warmupFrames": 600,
+  "warmup": "Fixed600 successful observed frame publications before measured window, no memory-dependent stopping. Not OS presentation qualification. Startup and warmup native peaks retained.",
+  "hosts": {
+    "Studio": {
+      "events": [
+        {
+          "atSeconds": 600,
+          "kind": "project-reopen"
+        },
+        {
+          "atSeconds": 1200,
+          "kind": "resource-revision"
+        },
+        {
+          "atSeconds": 1800,
+          "kind": "source-revision"
+        },
+        {
+          "atSeconds": 2400,
+          "kind": "webgl-context-rebuild"
+        },
+        {
+          "atSeconds": 3000,
+          "kind": "seed-and-replay"
+        }
+      ],
+      "transitionMinutes": [
+        10,
+        11,
+        20,
+        21,
+        30,
+        31,
+        40,
+        41,
+        50,
+        51
+      ]
+    },
+    "Player": {
+      "events": [
+        {
+          "atSeconds": 1200,
+          "kind": "default-audio-recover"
+        },
+        {
+          "atSeconds": 2400,
+          "kind": "surface-target-rebuild"
+        }
+      ],
+      "transitionMinutes": [
+        20,
+        21,
+        40,
+        41
+      ]
+    }
+  },
+  "stratum": "restored-baseline-1280x720-96dpi",
+  "scheduleRule": "Preserve all original events; fixed transition minutes contribute peaks, never drift. Each event must start within its first fixed minute and finish before the two-minute block ends. All other minutes compare unchanged restored fixture/workload at96DPI; no adaptive exclusions.",
+  "persistentOwners": "Freeze initial measured native cohort except explicitly named game-runtime.exe and ui-runtime-v2.exe finite session helpers. New undeclared persistent owners fail; helpers remain in every tree peak and require independent retirement evidence.",
+  "observer": "Reuse exact R16v4 native reader/cadence/bounded writer with only version,contract,hash inputs and7200second upper limit changed. Independent R18 equivalence remains required.",
+  "preflight": "Short preflight executes original assertions and full600observed warmup; never passes60minute numeric admission.",
+  "baseline": {
+    "scripts/engine/check-r18-workbench-long-run.mjs": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\prepared-29mrmj23\\check-r18-workbench-long-run.mjs",
+      "sha256": "9728318f3990617bb125d123df6a19df25d994c607a3d8c42286d500731a54c4"
+    },
+    "scripts/engine/check-r18-player-long-run.mjs": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\prepared-29mrmj23\\check-r18-player-long-run.mjs",
+      "sha256": "561cdbfa77bfda9c260d3f25d533d9eee56ffad6fd948b401fa217d3e9eac62c"
+    },
+    "docs/testing/R18-INDEPENDENT-CONSTRUCTION-STATUS.json": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\prepared-29mrmj23\\R18-INDEPENDENT-CONSTRUCTION-STATUS.json",
+      "sha256": "16c20f03a36aa0eb1bfae0e12349d7e2a8235ac2ed8ad5229a100fa6a0f1939b"
+    },
+    "docs/testing/MEMORY-v3-ACTIVE-INTEGRATION.json": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\prepared-29mrmj23\\MEMORY-v3-ACTIVE-INTEGRATION.json",
+      "sha256": "fed29796e9bb4c536c4e54a46cad15a65ffa5e6f2c19743a7386727f351905d4"
+    }
+  },
+  "baselineFailures": [
+    "R18 native sampler supports at most1200seconds",
+    "R18 actors do not bind600frame warmup or100ms native capture",
+    "Long evaluator resolves inactive proposal only"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

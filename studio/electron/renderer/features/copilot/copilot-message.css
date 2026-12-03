@@ -1,0 +1,140 @@
+.copilot-message {
+  min-width: 0;
+}
+.copilot-message-prompt {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+.copilot-message-prompt > summary {
+  display: list-item;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  font-weight: normal;
+}
+.copilot-message-prompt > summary span {
+  color: var(--text);
+}
+.copilot-message-prompt > summary:focus-visible {
+  outline: 1px solid var(--accent);
+}
+.copilot-message-image {
+  margin: 8px 0;
+  min-width: 0;
+}
+.copilot-message-image button,
+.copilot-image-dialog button {
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.copilot-message-image button:hover,
+.copilot-image-dialog button:hover {
+  background: var(--surface-3);
+  border-color: var(--accent);
+}
+.copilot-message-image button:focus-visible,
+.copilot-image-dialog button:focus-visible,
+.copilot-message-image summary:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+.copilot-message-image button:active,
+.copilot-image-dialog button:active {
+  background: var(--accent-soft);
+}
+.copilot-image-open {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+}
+.copilot-image-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+}
+.copilot-image-open span,
+.copilot-message-image figcaption,
+.copilot-message-image summary {
+  color: var(--muted);
+  font-size: 10px;
+}
+.copilot-message-image figcaption {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.copilot-message-image code {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 10px;
+}
+.copilot-image-status {
+  padding: 8px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 11px;
+}
+.copilot-image-status[role='alert'] {
+  color: var(--danger);
+}
+.copilot-image-dialog {
+  width: min(1000px, 90vw);
+  height: 85vh;
+  max-width: 90vw;
+  max-height: 90vh;
+  padding: 12px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+}
+.copilot-image-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+.copilot-image-dialog header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 32px;
+  font-size: 12px;
+}
+.copilot-image-dialog header strong {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.copilot-image-canvas {
+  height: calc(100% - 40px);
+  margin-top: 8px;
+  overflow: auto;
+  display: grid;
+  background: var(--bg);
+}
+.copilot-image-canvas img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  margin: auto;
+  min-height: 0;
+}
+.copilot-image-canvas[data-actual-size='true'] {
+  display: block;
+}
+.copilot-image-canvas[data-actual-size='true'] img {
+  max-width: none;
+  max-height: none;
+}

@@ -1,0 +1,20 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Single-entry component write staging, used by ordinary writeField and one-entry writeBatch",
+  "rules": [
+    "Exactly one write stages one cloned Record without candidate or operation BTreeMaps; writeField calls that path without allocating a one-element Vec; multiple writes retain original atomic grouping and duplicate-key order",
+    "All lifecycle, scope, input value, pointer, field, schema, record version and world byte limits preserve original order and structured error",
+    "Record replacement and rollback journal happen only after all checks; same component can be written repeatedly and rolled back to first original record",
+    "Retained views expire on successful version changes, remain valid on rejected writes; default bindings keep getter conversion and scope revalidation unchanged",
+    "Compare optimized and original staged route for successful root/subfield/nested writes, repeated writes, rollback, permission rejection, missing record, pointer/field/value/schema/world limits, generation exhaustion and invalid lifecycle",
+    "Test-only map staging counters show zero staged map paths for 2048 singleton writes and nonzero reference route; no counters in production builds",
+    "Run existing QuickJS component and execution/session tests to cover getter reentrancy, isolated values and transaction failures"
+  ],
+  "commands": [
+    "cargo test -p ai-game-script-host --lib native_components --offline",
+    "cargo test -p ai-game-script-host --lib native_execution --offline",
+    "cargo test -p ai-game-script-host --lib native_session --offline"
+  ],
+  "qualification": "NOT_RUN: fewer temporary maps alone does not prove CPU or full performance qualification"
+}

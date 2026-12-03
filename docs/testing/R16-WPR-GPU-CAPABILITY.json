@@ -1,0 +1,9 @@
+{
+  "identity": "r16-wpr-gpu-capability/1",
+  "status": "FROZEN_BEFORE_ATTEMPT",
+  "question": "Can the installed WPR GPU profile record under the current unelevated token, before designing a frame-correlated GPU measurement?",
+  "procedure": "Record installed WPR help/version/profile details and global idle status. Export the installed GPU profile. Attempt exactly one memory-mode start with a fresh unique instance name. If successful, collect five seconds and stop/save only this named instance; query its final status. On a failed start, query only that named instance and retire it if any partial session exists. Never stop an unrelated recording.",
+  "constraints": "No elevation,OS policy/registry change,installation,cache clear,user-client restart or qualification workload. Memory-mode bounded buffers; no unbounded file recording. Commands and raw stdout/stderr/exit codes preserved. Capability failure is NOT_RUN for GPU timing,not a performance failure or fabricated PASS.",
+  "limits": "A successful empty capability trace alone would not establish device-execution timestamps,process/context attribution,frame association or main-pass GPU budget. Freeze and verify those separately before performance measurement.",
+  "references": ["https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options"]
+}

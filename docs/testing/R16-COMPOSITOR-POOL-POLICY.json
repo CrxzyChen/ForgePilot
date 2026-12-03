@@ -1,0 +1,16 @@
+{
+  "identity": "r16-compositor-pool-policy/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "qualification": "NOT_RUN",
+  "evidence": "Current ordinary30cycle run-afcnMS fails RSS; nursery4 candidate run-o9aPYo still fails atcycles2/14/29 endingDPR2. Current same-build diagnostic run-VFkmYx atclosed-19/DPR2 records cc/tile_memory209.945MiB:156.539MiBfree,0busy,53.406MiBin-use. The full-window RenderPassBacking is4000x3200 BGRA8888. These allocator views overlap GPU aliases and cannot be summed into RSS.",
+  "hypothesis": "A128MiB compositor resource budget will reduce the observed reusable tile pool atDPR2 while preserving the53.406MiB current visible working set and exact composed content. It is not a whole-GPU cap and cannot prove RSS compliance or suitability for larger projects.",
+  "protocol": "One isolated current hash-verified run-afcnMS build/fixture. Set js-flags --max-semi-space-size=4 as in the existing candidate and force-gpu-mem-available-mb=128 before app.ready. Run the first three complete original UI200/audio32 cycles,120distinct captures and120+ticks each, originalDPR transitions and all three static pixel pairs. Add precise heap/DOM and nondeterministic detailed native dumps after each original closed observation. Preserve all failures and original sample boundaries. Trace is diagnostic only.",
+  "verification": "Require all360distinct composed frames,96paired audio sources,retirement assertions and all six static PNGs equal to the default control. Record both requested switches and actual cc/tile_memory total/free/busy/in-use, mapping each available renderer tile to its GPU shared-image alias through ownership GUIDs. Explicitly retain unmapped resources; never claim all mappings when absent. A requested switch or lowerRSS alone is not evidence of pool enforcement. Compare measuredDPR2 pool total to128MiB and record failure if exceeded; observe exact in-use/unused counts without treating source policy as installed-runtime proof.",
+  "decision": "If the short mechanism test fails or pixels differ, do not launch unchanged long acceptance. If mechanism/content checks pass, one original untraced30cycle candidate may test budget sufficiency; successful memory results still need steady/input/larger-workload qualification before product adoption. Product startup configuration, user client andOS settings stay unchanged.",
+  "constraints": "No forcedGC,cacheclear,renderer restart inside a parent,baseline inflation,favorable sampling,helper exclusion,smaller viewport,lowerDPI or changed content.128MiB is more than twice the observed current visible tile working set; it is an experiment, not a universal engine budget.",
+  "references": [
+    "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.65/third_party/blink/renderer/platform/widget/compositing/layer_tree_settings.cc",
+    "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.65/cc/resources/resource_pool.cc"
+  ],
+  "sourceLimit": "Official version-tagged Chromium sources describe visible compositor budget selection and free/busy/in-use dump fields. Electron can patch upstream; actual installed Electron44.1.1/Chromium152.0.7977.65 observations remain required. Resource eviction does not guarantee pages returned to the OS."
+}

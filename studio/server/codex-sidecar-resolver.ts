@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { delimiter, join, resolve } from 'node:path';
 
-export const PINNED_CODEX_VERSION = '0.152.1';
+export const PINNED_CODEX_VERSION = '0.170.0';
 
 export type CodexSidecarLaunch = {
   command: string;

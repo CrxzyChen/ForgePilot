@@ -1,0 +1,29 @@
+{
+  "identity": "r18-frame-tick-admission/2",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": [
+    "P90-02-C4",
+    "P91-02-C2",
+    "P92-01-C4"
+  ],
+  "inputVersion": "r18-qualification-preflight-input/2",
+  "preserves": [
+    "All original v1 cases and behavior",
+    "600warmupFrames/3600measuredFrames/3repetitions and original budgets",
+    "No authoritative ticks dropped, no average FPS substitution, no qualification from controls"
+  ],
+  "scope": "Separate display sample identity from ordered authoritative simulation. A display can repeat a committed tick or coalesce multiple completely recorded ticks. Neither is evidence of missing commits.",
+  "cellFields": {
+    "warmupFrames": "Exactly600 ordered rows {ordinal,tick,committedThrough,presentId}; ordinal1..600, displayed tick and committed frontier nondecreasing, displayed tick<=frontier; unique nonempty presentId across warm and measured.",
+    "frames": "Exactly3600 measured rows; ordinal601..4200 and the same tick/frontier rules, within the covered commit range; original frameMs/GPU association retained.",
+    "simulation": "{beforeTick,measurementStartTick,afterTick,commits:[{tick,simulationMs}]}; nonnegative safe integer boundaries, commits exactly beforeTick+1..afterTick; measurementStartTick equals last warm frame committedThrough, afterTick equals last measured frame committedThrough. Measured simulation percentiles use commits after measurementStartTick exactly once, never frame-weighted duplicates. Displayed state may lag its committed frontier."
+  },
+  "boundarySemantics": "Frame tick identifies the displayed committed state. Ledger completeness is a necessary structural check; source/clock/device/observer provenance still requires independent review. No invented one-frame-per-tick rule. Empty measured simulation interval rejects; malformed/boolean/unsafe integers reject.",
+  "verification": [
+    "Original v1 50controls retain identities and expected issue codes",
+    "Complete v2 repeated-tick and coalesced-tick control matrices remain unqualified",
+    "Missing/duplicate/reordered commit or presentation, foreign/retrograde frame tick, wrong boundary, invalid raw simulation and slow simulation tails reject"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

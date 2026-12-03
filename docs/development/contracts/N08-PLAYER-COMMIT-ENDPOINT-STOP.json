@@ -1,0 +1,30 @@
+{
+  "identity": "n08-player-commit-endpoint-stop/1",
+  "status": "FROZEN_BEFORE_REPAIR",
+  "failure": "artifacts/engine-product/N08/player-commit-endpoint-NmkQsR/commit-window/result.json",
+  "observed": "3d reached admitted Tick4200; normal close cancelled already running extra work. Worker ledger afterTick4202 status INVALID failure STEP_FAILED; exit1. Keep this actual failure.",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\crates\\player\\src\\main.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\player-commit-endpoint-build-Ztaury\\main.before-target-stop.rs",
+      "sha256": "c57b8480442fe37c78993e599ae26cbb6b22316c3af0c014964912bb082e5f8d"
+    },
+    {
+      "path": "D:\\game-creator\\crates\\player\\src\\commit_profile.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\player-commit-endpoint-build-Ztaury\\commit_profile.before-target-stop.rs",
+      "sha256": "60bc08670bbe9ea1a658d6718e2d819642387752d4ed3d6e7fcc8b36693f033d"
+    },
+    {
+      "path": "D:\\game-creator\\target\\release\\ai-game-player.exe",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\player-commit-endpoint-build-Ztaury\\ai-game-player.before-target-stop.exe",
+      "sha256": "7a63a1800e1f7ac98140b1844ae90ca0e6ad25cd53d51e2e4fb4a38f43d375e7"
+    }
+  ],
+  "repair": "Use existing host Control.stop_at target before resume for this opt-in collection, so scheduler pauses at committed target before admitting another Tick. Window still exits only after ordinary target delivery; same worker/audio/UI close, ledger failure checks, watchdog and old profile-frames semantics. No weaker failure gate and no suppressing failed steps.",
+  "required": [
+    "real scheduled worker: target pauses admission even with delayed delivery; close preserves MEASURED ledger",
+    "current real mixed/3d/2d4200 windows and14clocknegativecontrols",
+    "unchanged old4200presentation collector"
+  ],
+  "qualification": "NOT_RUN"
+}

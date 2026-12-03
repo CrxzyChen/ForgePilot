@@ -1,0 +1,11 @@
+{
+  "identity": "r17-inspector-focus-recovery/1",
+  "status": "FROZEN_BEFORE_TARGETED_FAILURE_BASELINE",
+  "parent": "docs/design/R17-COMPONENT-EXPECTED-DATA-v1.json",
+  "observedFailure": "artifacts/engine-functional/R17/component-conflict-workbench/run-VshZqi/result.json",
+  "scope": "A keyboard submit disables the active field while IPC is pending. When the input loses focus, a failed write can leave Escape unable to cancel the retained draft.",
+  "behavior": "After completion, restore focus only to the same still-connected input that owned focus when this editor submitted, only if it is enabled and focus remains on the document body. Never activate a window, scroll, refocus an unmounted owner, or replace focus that the user moved to another control. Blur-triggered commits must not pull focus back.",
+  "validation": "Add delayed rejection/focus recovery and explicit other-control focus tests to the original 13 controlled cases; retain the original failures and current full-Workbench conflict scenario. No modified acceptance thresholds or automatic write retries.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,52 @@
+{
+  "identity": "r16-native-ordinary-audio-work-observation/1",
+  "status": "FROZEN_BEFORE_OBSERVER_IMPLEMENTATION",
+  "implementation": "NOT_IMPLEMENTED",
+  "qualification": "NOT_RUN",
+  "failureBaseline": "artifacts/engine-functional/R16/P85-02/run-_ex190a_/result.json",
+  "sourceInspection": "artifacts/engine-functional/r16-scheduled-audio-cohort/candidate-qkczvdli/native-work-source-inspection.json",
+  "scope": "Ordinary independent Player Audio2 work and actual mixer-source contributions. Isolated observer executable only; root source and installed/active binaries unchanged.",
+  "sources": {
+    "originalPlayerBuild": "artifacts/engine-functional/R16/release-player-build/run-tLtCKl/result.json",
+    "originalPackage": "artifacts/engine-functional/R16/public-audio-journey-source/run-Jb50Gr/result.json",
+    "originalPacketObserver": "artifacts/engine-functional/R16/wasapi-packet-observer/run-eWdzQ0/result.json",
+    "originalCaptureHelper": "scripts/engine/capture-r16-player-audio-journey.py",
+    "originalSignalChecker": "scripts/engine/analyze-r16-player-audio-journey.py",
+    "originalClockChecker": "scripts/engine/check-r16-player-audio-control-clocks.py"
+  },
+  "method": {
+    "pair": "One off/on pair of independent ordinary windows, same isolated Release executable. Original700Tick/fourclip/32voice SDK journey and actual WASAPI endpoint. No repeats for green and no interactive/debug/synthetic scheduling flag.",
+    "commonObservation": "Original ordinary input trace, cursor trace, packet/QPC bridge and original15signal/9native-clock checks in each group. These common observers remain enabled in both groups.",
+    "independentVariable": "Isolated private --r16-audio-work-trace enables new counters and work records. Off reads no work snapshot and records no rich events. Root CLI/public protocols gain no capability.",
+    "workRecord": "At existing commit_native_frame after original sync_native_audio, read current AudioHost observation: operation queue, active operation, pending presentation,owner completion,actual voices/decodes/sharedPCM. Records are derived state only; no setter, pause, retry or Tick rewrite.",
+    "mixerRecord": "Count actual nonempty Voices::take batch insertions and members. Each observed Voice counts only successful next() sample contributions immediately before the existing gain multiplication. Private per-Voice local samples flush to aggregate AtomicU64 at1024samples and Drop. No PCM, iterator order,gain,source permit or timeline change.",
+    "counterConsistency": "Live aggregate is a lower bound with at most1023unflushed successful samples per living measured Voice. After actual source/context retirement, local Drop flushes make the terminal count exact for observed successful iterator contributions. This is source contribution work, not device callback count, callback CPU, final output frames or wall-clock qualification.",
+    "termination": "After existing acknowledged AudioHost join, record finished owner/work. Emit one terminal bounded summary only after original teardown has been attempted; retain its original outcome. All owned windows/observers close through their original paths.",
+    "bounds": {
+      "records": 8192,
+      "serializedBytes": 2097152,
+      "sampleFlushQuantum": 1024
+    },
+    "overflow": "Explicit failure and terminal overflow flag; never truncate and label PASS.",
+    "cost": "Record new main-thread observation and serialization/stdio duration separately. Enabled mixer counting adds bounded local per-sample work and one aggregate atomic flush per1024samples; zero measured-source counters or snapshot reads when disabled. Pair tests semantic/signal results, not full CPU/RSS neutrality.",
+    "isolation": "Copy current workspace sources to artifacts, keep package identities and actual resolved dependencies/features/lock. Change only the three declared observer modules plus necessary manifest target/name and vendor path relocation. Preserve original source snapshots/reverse transformations,dependency metadata and original Player executable hashes. No transient root edits."
+  },
+  "checks": [
+    "Exact source patch reversibility and complete source/binary/tool binding; actual Cargo metadata resolves original packages/features with identical lock.",
+    "Original native batch and trace assertions remain and run on isolated observer sources. Added meter controls count actual successful samples,Drop flush,disabled state and bounded-record failure without claiming physical output.",
+    "Both original700Tick journeys/96starts/96stops/full32voice semantic control/retirement, original15signal and native-clock cases. Never reduce workload or change windows/tolerance.",
+    "Enabled ordinary work shows actual four decodes/sharedPCM peak1536000bytes,hot repeated decode0,declared port queue bound4,one active device operation and one pending presentation; terminal observed owners and retained PCM0.",
+    "Nonempty mixer insertions and positive successful sample contributions observed from the actual selected WASAPI path; terminal measured Voice creation/drop totals match and pending sample carry0.",
+    "Offline corrupted evidence controls reject missing work,overflow,unbounded queue,extra hot decode,incomplete owners and inconsistent meter counts. No formal case promotion from source inspection or capture alone."
+  ],
+  "unmeasured": [
+    "Actual input acknowledgement wholly enclosed by a pending native audio I/O operation; requires independent actual interaction evidence after this method is validated.",
+    "Exact device callback count/CPU and final acoustic phase or every audible dropout.",
+    "Actual distinct A-to-B-to-A devices; currently one physical endpoint.",
+    "P86 Release CPU/GPU/RSS performance qualification."
+  ],
+  "criteriaBudgetsWorkloadsOrSdkChanged": false,
+  "studioScheduledCandidateApproval": "Independent; do not adopt the pending Studio candidate through this contract.",
+  "installationPublicationOrR17Admission": false,
+  "formalProgress": "33/48;R16accepted3/6;P85-02ACTIVE;fourAudioPlanCasesNOT_RUN"
+}

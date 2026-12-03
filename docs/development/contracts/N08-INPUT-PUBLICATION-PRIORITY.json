@@ -1,0 +1,25 @@
+{
+  "identity": "n08-input-publication-priority/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "studio/workspace/runtime-control-service.ts",
+      "snapshot": "D:/game-creator/artifacts/engine-product/N08/input-publication-before-ajc32l3x/studio/workspace/runtime-control-service.ts",
+      "sha256": "7e5edb37242762bd45e24e99a02d2da4579047dc253d8e923b20387f43c8cb9d"
+    },
+    {
+      "path": "scripts/engine-product/check-production-publication-lifecycle.mjs",
+      "snapshot": "D:/game-creator/artifacts/engine-product/N08/input-publication-before-ajc32l3x/scripts/engine-product/check-production-publication-lifecycle.mjs",
+      "sha256": "997e97a86001502570ea6496cf948211eeccf0e1cdd2bf16ee8e6d1ace2b3041"
+    }
+  ],
+  "baseline": "artifacts/engine-functional/N08/input-capture-page/run-N7E2PX/result.json",
+  "change": "Publish a committed scheduled Tick immediately when its accepted input sequences are nonempty. Background scheduled Ticks continue the same bounded one-slot overlap. This avoids waiting for the following Tick admission before making input effects available. It is input-generic, not tied to fixture action, material, game, or object.",
+  "invariants": "No new parallel world work, changedTickcount, discarded event, alteredbudget or weakenedGPUadmission. Manual/control publications remain immediate. Every accepted input still follows audit submit/apply/uncertain and generation rules.",
+  "validation": [
+    "Real scheduled input result publication completes before any subsequent request dispatch, plus all previous lifecycle/audio tests",
+    "Ordinary120input composited pixel budget with unchanged600warmup100ms and all capturesretained"
+  ],
+  "qualification": "NOT_RUN; inferred one-slot input delay is at most a normal scheduler interval in a responsive loop, not a wall-time guarantee."
+}

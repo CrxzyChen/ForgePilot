@@ -1,0 +1,10 @@
+{
+  "identity": "r16-audio-validation-allocation/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_PRODUCT_EDIT",
+  "problem": "Existing renderer allocation sample attributes cumulative allocations to native-audio-delivery-v2; its exact-record and dense-array validators construct bulk property-descriptor maps. This is allocation attribution, not retained-memory causation.",
+  "target": "Check exact own key count and each expected data descriptor directly. Preserve prototypes, symbols, hidden properties, accessor rejection without invoking getters, dense arrays, capacities, all payload/sequence/membership checks and immutable detached delivery. No validation bypass or input-value cache.",
+  "fixture": "Neutral32 active looping voices/four clip metadata records, master bus, one listener and one shared emitter. Actual NativeAudioEncoderV2 and NativeAudioDecoderV2: one initial reset,600 unchanged identity-only Ticks,60 single-voice volume deltas and six new-session resets. Separate full payload copy/negative tests. Work counters instrument bulk descriptor maps and descriptor record count, with inputs prepared before measurement.",
+  "evidence": "Preserve immutable baseline sources before editing. Same test and fixture after change must remove measured bulk maps. Run original audio delivery/output/device/Studio host checks and current public admission. Fresh actual Workbench lifecycle measurement retains all frames, source pair accounting, first-warm32MiB and close2000ms budgets.",
+  "limits": "Individual expected-property descriptor objects still allocate. No zero-total-allocation, CPU/GPU/RSS improvement, acoustic output or full R16 qualification inferred from the targeted test.",
+  "qualification": "NOT_RUN"
+}

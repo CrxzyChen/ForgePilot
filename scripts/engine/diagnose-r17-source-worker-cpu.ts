@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { spawn } from 'node:child_process';
+import { performance } from 'node:perf_hooks';
+import { build } from 'esbuild';
+import { r17Operations } from './r17-authoring-fixture-v5.ts';
+import { hashFile, readJson, runEngineGate } from './evidence.ts';
+import { workspaceFingerprint } from '../../studio/workspace/workspace-fingerprint.ts';
+import type { R17Fixture } from './r17-evidence-inputs.ts';
+const fixturePath = 'artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json';
+const contract = 'docs/design/R17-SOURCE-WORKER-CPU-DIAGNOSTIC-v1.json';
+const fixture = readJson<R17Fixture>(fixturePath);
+assert.equal(fixture.version, 'r17-neutral-authoring-source/5');
+for (const s of fixture.presets) for (const [p, h] of Object.entries(s.sourceHashes)) assert.equal(hashFile(join(s.root, p)), h);
+const worker = resolve('studio/workspace/changesets/preview-worker.ts');
+const base = resolve('artifacts/engine-functional/r17-source-worker-cpu'); mkdirSync(base, { recursive: true }); const out = mkdtempSync(join(base, 'run-'));
+const deps = await build({ entryPoints: [process.argv[1]!, worker, 'studio/workspace/compute-service-host.ts'], bundle: true, platform: 'node', format: 'esm', packages: 'external', write: false, outdir: join(out, 'unused'), metafile: true, logLevel: 'silent' });
+const projects = fixture.presets.map(seed => {
+  const root = join(out, seed.preset, 'project'), scratch = join(out, seed.preset, 'scratch'), profileDirectory = join(out, seed.preset, 'profile');
+  cpSync(seed.root, root, { recursive: true }); mkdirSync(scratch, { recursive: true }); mkdirSync(profileDirectory);
+  return { preset: seed.preset, root, scratch, profileDirectory, fingerprint: workspaceFingerprint(root), operation: r17Operations(root, seed.preset, 0)[0]!, sourceFiles: Object.keys(seed.sourceHashes).map(p => join(root, p)) };
+});
+const preactor = join(out, 'preactor.json'); writeFileSync(preactor, JSON.stringify({ actorsStarted: 0, worker, sourceMode: true, fixture: fixturePath, currentFailure: 'artifacts/engine-functional/r17-current-control-record/record-hbncwz5u/budget-report.json', projects: projects.map(({ preset, fingerprint, operation }) => ({ preset, fingerprint, operation })), flags: ['--max-old-space-size=512', '--cpu-prof'], qualification: 'NOT_RUN', formalAdmission: false }, null, 2));
+const outputs: string[] = [];
+type Reply = { type: string; phase?: string; result?: { kind: string; requestId: string; proposal: { status: string; operations: unknown[] } }; projectError?: unknown };
+type ProfileNode = { id: number; callFrame: { functionName: string; scriptId: string; url: string; lineNumber: number; columnNumber: number } };
+await runEngineGate('R17', 'r17-studio-ai-delivery/1', 'P88-01-source-worker-cpu', 'ACTUAL_CURRENT_ONE_SHOT_SOURCE_WORKER_CPU_DIAGNOSTIC_NOT_QUALIFICATION', projects.map(p => ({ id: `${p.preset}/actual-source-worker-and-raw-CPU-profile`, async run() {
+  const start = performance.now(), timeline: Array<{ phase: string; ms: number }> = [], messages: Reply[] = [];
+  const child = spawn(process.execPath, ['--max-old-space-size=512', '--cpu-prof', `--cpu-prof-dir=${p.profileDirectory}`, worker], { windowsHide: true, serialization: 'advanced', stdio: ['ignore', 'ignore', 'pipe', 'ipc'], env: { SystemRoot: process.env.SystemRoot, WINDIR: process.env.WINDIR, NODE_ENV: 'production', ELECTRON_RUN_AS_NODE: '1' } });
+  let stderr = ''; child.stderr!.on('data', bytes => { stderr += bytes; if (stderr.length > 16384) child.kill(); });
+  child.on('message', message => { if (!message || typeof message !== 'object' || !('type' in message) || typeof message.type !== 'string') { child.kill(); return; } const reply = message as Reply; messages.push(reply); timeline.push({ phase: reply.type === 'progress' ? reply.phase! : reply.type, ms: performance.now() - start }); });
+  const done = new Promise<void>((resolveDone, reject) => { child.once('error', reject); child.once('close', code => { timeline.push({ phase: 'closed', ms: performance.now() - start }); if (code === 0) resolveDone(); else reject(Error(`${code}: ${stderr}`)); }); });
+  const requestId = `r17-source-cpu-${p.preset}`;
+  child.send({ kind: 'changeset-preview', projectRoot: p.root, kernelCliPath: resolve('target/debug/kernelctl.exe'), inspectorExecutable: resolve('target/debug/ai-game-player.exe'), requestId, previewDirectory: p.scratch, proposal: { summary: 'R17 current source worker CPU diagnostic', operations: [p.operation] } });
+  const timer = setTimeout(() => child.kill(), 30000); try { await done; } finally { clearTimeout(timer); }
+  const result = messages.find(m => m.type === 'result')?.result; assert(result, JSON.stringify(messages));
+  assert.equal(result.kind, 'changeset-preview'); assert.equal(result.requestId, requestId); assert.equal(result.proposal.status, 'awaitingApproval'); assert.equal(result.proposal.operations.length, 1);
+  assert.equal(workspaceFingerprint(p.root), p.fingerprint); assert.deepEqual(readdirSync(p.scratch), []);
+  const profiles = readdirSync(p.profileDirectory).filter(f => f.endsWith('.cpuprofile')); assert.equal(profiles.length, 1);
+  const profilePath = join(p.profileDirectory, profiles[0]!); outputs.push(profilePath);
+  const profile = readJson<{ nodes: ProfileNode[]; samples: number[]; timeDeltas: number[] }>(profilePath);
+  assert(profile.samples.length > 0); assert.equal(profile.samples.length, profile.timeDeltas.length);
+  const nodes = new Map(profile.nodes.map(n => [n.id, n])), self = new Map<number, number>();
+  for (let i = 0; i < profile.samples.length; i++) { const id = profile.samples[i]!; self.set(id, (self.get(id) ?? 0) + profile.timeDeltas[i]!); }
+  const topSelf = [...self].sort((a, b) => b[1] - a[1]).slice(0, 25).map(([id, us]) => ({ ...nodes.get(id)!.callFrame, selfMs: us / 1000 }));
+  const reportPath = join(out, p.preset, 'report.json');
+  writeFileSync(reportPath, JSON.stringify({ identity: 'r17-source-worker-cpu-observation/1', preset: p.preset, worker, workerSha256: hashFile(worker), profile: profilePath, profileSha256: hashFile(profilePath), timeline, topSelf, sourceWrites: 0, actualAwaitingApproval: true, naturalExitZero: true, scratchCleaned: true, observer: 'Owned current source worker with V8 CPU sampling. No end-to-end/P95/memory qualification.', qualification: 'NOT_RUN', formalAdmission: false }, null, 2)); outputs.push(reportPath);
+  return { report: reportPath, timeline, topSelf: topSelf.slice(0, 8), sourceWrites: 0, naturalExitZero: true, scratchCleaned: true };
+} })), [process.argv[1]!, worker, fixturePath, contract, preactor, 'docs/design/R17-CURRENT-CONTROL-MEASUREMENT-v1.json', 'artifacts/engine-functional/r17-current-control-record/record-hbncwz5u/budget-report.json', 'package-lock.json', 'node_modules/typescript/package.json', 'node_modules/typescript/lib/typescript.js', process.execPath, ...Object.keys(deps.metafile!.inputs), ...projects.flatMap(p => p.sourceFiles), ...['kernelctl.exe', 'game-runtime.exe', 'ai-game-player.exe'].map(n => resolve('target/debug', n))], () => outputs);

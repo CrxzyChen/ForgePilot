@@ -1,0 +1,15 @@
+{
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Ownership of native Studio controller and input audit after workspace disposal",
+  "expectations": [
+    "Stopping an open preview preserves its bounded audit for explicit trace inspection",
+    "Disposing the workspace releases its native controller reference while allowing the existing stop operation to finish",
+    "Retaining disposed workspace wrappers must not retain the native controller or its full audit ring after shutdown settles",
+    "Runtime commands after workspace disposal still reject WORKSPACE_CLOSED and cannot recreate the controller",
+    "Verify three independently constructed real native previews with a full 4096-event audit ring; include direct disposal without an explicit preceding runtime.stop",
+    "WeakRef and forced GC are diagnostic ownership checks only, not RSS, timing or formal 100-cycle memory qualification"
+  ],
+  "command": "node --expose-gc scripts/check-r10-native-studio-disposal.ts",
+  "qualification": "NOT_RUN"
+}

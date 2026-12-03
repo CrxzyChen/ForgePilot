@@ -1,0 +1,12 @@
+{
+  "revision": "r10-ui-view/1",
+  "scope": "Renderer session composition; not Workbench/Player acceptance",
+  "cases": [
+    "Start installs native snapshot and routes focus and activation through production input binding",
+    "Patch preserves unrelated DOM identity",
+    "Dispose clears DOM/input synchronously and closes its bound port exactly once",
+    "Late startup snapshot after dispose cannot recreate DOM or input listeners",
+    "Failed startup closes its bound port and clears partial presentation",
+    "Reentrant or throwing game-input cleanup cannot prevent or duplicate port closure"
+  ]
+}

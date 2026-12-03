@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "controlVersion": "native-release-control/1",
+  "fixture": "257 declared actions alternating number/boolean; ordinary native script sums held actions into fixture:position.x",
+  "repetitions": 3,
+  "expectations": [
+    "256 physical held actions are admitted and applied; a 257th concurrent held action is rejected before acceptance even when the input queue is empty",
+    "Fill the next frame with 256 accepted automation inputs; automation zero and explicitly timed physical zero reject without creating a release barrier",
+    "Release all 256 held actions in reverse ID order, twice each, using keyboard/pointer/gamepad sources; pending/deferred remain exactly 256 and no ordinary input is added",
+    "New input cannot pass the release barrier; rejected attempts preserve accepted input sequence and state",
+    "Drain the old full frame with all 256 actions still held, then advance exactly eight Ticks; first next frame releases every action in stable ID order and sum becomes zero",
+    "Accepted/submitted/applied totals are each 768, no input cancelled/unconfirmed/pending, queue peak 256; release controls pending=0/deferred=queued=256",
+    "A fresh press of the formerly rejected 257th action succeeds after releases, and its release returns sum to zero"
+  ],
+  "command": "node scripts/check-r10-native-studio-release-multi.ts",
+  "scope": "Native Studio multi-action, type, source, capacity and ordering correctness; no world-replacement, Electron/OS or performance qualification",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,11 @@
+{
+  "identity": "r16-live-text-style/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "source": "artifacts/engine-functional/r16-live-text-style/original-surface.ts",
+  "sha256": "4d03c003d0e423948b9e48d8e9e47ec4d9949deaa174db96f86f4453ccb94634",
+  "hypothesis": "NativeUiSurfaceV2 currently calls getComputedStyle for every repainted text leaf. Determine actual native call/object work before considering retention of one live CSSStyleDeclaration per surface. This is an isolated component experiment, not presumed cause of116.921875MiB RSS failure.",
+  "candidate": "Per-surface live computed style, owned by same root; do not cache color values. Drop declaration on disposal. Preserve per-paint current CSS variable lookup, glyph pixels, atomic paint staging, all theme changes and existing surface/glyph ownership. No global object pool.",
+  "checks": "Same actual pinned font and original class. Count forwarded native getComputedStyle calls and distinct returned declarations with WeakSet;600 changing renders atDPR1/1.5/2. Exact canvas bytes at every render; inline color changes, inherited variables, class changes, stylesheet rule replacement, reparenting and detached/reinserted root must match. Baseline should fail max1 native style declaration per owner; no changed assertions after result.",
+  "adoption": "Only consider product change if work reduction and all pixel/invalidation checks pass. No automatic long-RSS run for this isolated work result; require evidence tying remaining material allocation to the path first.",
+  "qualification": "NOT_RUN"
+}

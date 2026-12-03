@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/check-host-schedule.ts'),buildPath=resolve(process.argv[2]),build=JSON.parse(readFileSync(buildPath,'utf8'));
+assert.equal(build.status,'PASS');assert.equal(hashFile(build.binary),build.binarySha256);
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/host-permit-lifecycle-'));let code=readFileSync(source,'utf8');
+assert.equal(code.split("resolve('target/debug/game-runtime.exe')").length,2);code=code.replace("resolve('target/debug/game-runtime.exe')",JSON.stringify(build.binary));
+code=code.replace("'artifacts/engine-product/N01/native-host-port.json'",JSON.stringify(join(out,'result.json'))).replace("mkdirSync('artifacts/engine-product/N01', { recursive: true });",'');
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const generated=join(out,'check.ts');writeFileSync(generated,code);writeFileSync(join(out,'method.json'),JSON.stringify({source,sha256:hashFile(source),buildPath,buildSha256:hashFile(buildPath),generated,generatedSha256:hashFile(generated),scope:'Original adapter and all lifecycle assertions, isolated native schedule binary; timestamp switch disabled'},null,2));await import(pathToFileURL(generated).href);console.log(JSON.stringify({result:join(out,'result.json')}));

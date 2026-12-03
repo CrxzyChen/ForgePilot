@@ -1,0 +1,33 @@
+{
+  "identity": "n08-numeric-wasm-csp/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\index.html",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\numeric-wasm-integration-before-zpbimmhq\\csp-index.html",
+      "sha256": "17c919231ff1379a02f009154daa82c59982c81f6b9b9abcc94f8f3ff30f0985"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\check-studio-ui-contract.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\numeric-wasm-integration-before-zpbimmhq\\csp-check-studio-ui-contract.ts",
+      "sha256": "43a8fe271dfcb52020e65304a6c029885ad10d1c8c6cb4d35d959b2a4e8436b7"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\check-p16-editor.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\numeric-wasm-integration-before-zpbimmhq\\csp-check-p16-editor.ts",
+      "sha256": "e4b8d3761aa035b82168247013fe4761063aeddc89448d1070a60a15fb0885bf"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine\\r17-workbench-resource-probe.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\numeric-wasm-integration-before-zpbimmhq\\csp-r17-workbench-resource-probe.mjs",
+      "sha256": "b8a369fb0919560f11ad09ff68cc1482d2b6e935d0bf9574c514f93112c3d6c5"
+    }
+  ],
+  "failure": "artifacts/engine-product/N08/input-capture-page-prepared-JgiCqd/capture-OAgt94/result.json",
+  "behavior": "Version Studio policy to /3: add only 'wasm-unsafe-eval' to script-src for the bundled import-free numeric module. Preserve all other directives, JS eval/Function/inline and network restrictions. No guest WASM admission or guest SDK capability implied.",
+  "validation": [
+    "Real Electron with exact renderer CSP must compile bundled numeric module and reject JS eval, Function, inline script and external script/image/audio/fetch.",
+    "Original v2 policy retained; version-aware exact assertions for v3, ordinary entry must render then complete original120 input checks."
+  ],
+  "qualification": "NOT_RUN"
+}

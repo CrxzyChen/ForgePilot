@@ -1,0 +1,40 @@
+{
+  "identity": "n08-main-fence-age-preparation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\main-fence-age-before-vdl9qr6h\\viewport-presentation-scheduler.ts",
+      "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\main-fence-age-before-vdl9qr6h\\webgl3d-renderer.ts",
+      "sha256": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\main-fence-age-before-vdl9qr6h\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    }
+  ],
+  "basis": "Current retained-imageordinarytrace first8inputs:79cache-to-poll segments mapto nativecallback IDs.19main second-timer segments total98.317ms,74.109ms intersectremaining4ms requested delay,20.991ms afterestimateddue. Generic second4to1candidate was previouslyrejected;thisproposal changesonlyalready-submittedmain-frame fence basedonitsownage,notanimationfences orfreshsubmission.",
+  "change": "Track timestamp alongside existing main-frame completion record. Read-only private helper returns remainingtime until4ms afterthatmainfence submission forsameviewportowner andnoanimationcandidate,else4ms. Scheduler optional callback suppliesbounded0..4ms second-preparation delay; firsttask0,max2attempts,oneRAF/onetask retained. EngineViewport installshelper; generic callers retainoriginal4ms. Pendinganimation andnewdeformation keepfull4ms; noextraGLquery/poll/callback orvisiblepublication.",
+  "invariants": [
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "RAF-only visiblepublication",
+    "original GPU andnumeric checks,timeout andfullinputload",
+    "schedulerowner/contentreplacement lifecycle",
+    "earlierfixed1msandthirdtaskfailuresretained"
+  ],
+  "checks": [
+    "Original7scheduler/owner/early assertions unchanged",
+    "Newage4msdeadline,boundedoptionalcallback,wrongowner/no-main/animationpending fallback,contentreplacement,cancel/error cases",
+    "ActualGameScene pixels/pointer/idle/devicerecovery andallGPUresourcesretired",
+    "Targetedlint andTypeScript",
+    "Sequentialoriginalcontrol then two candidateordinary120input captures,original5negativecontrols and13retired each;bothP95<=100ms and>=5msbetter thancontrol,otherwiseexact3file restore"
+  ],
+  "retention": "No performanceacceptance fromtimer attribution orunit tests. Changedmethodsource andcandidate snapshots preserved. If retained, runoriginal4200callbackwindow andcurrentcausalpreparation trace beforebroaderqualification. No installation/publication."
+}

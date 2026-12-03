@@ -1,0 +1,11 @@
+{
+  "identity": "r16-native-heap-long/1",
+  "status": "FROZEN_BEFORE_LONG_MEASUREMENT",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-HZoH36/result.json",
+  "shortEvidence": "artifacts/engine-functional/r16-native-heap-sampling/evidence-9juqk46t/result.json",
+  "reason": "Six-cycle native sampling is functional and independently audited, with42 native heap events and1677 of1727 Electron instruction addresses resolved against matching public symbols. GPU growth samples include SkStrike glyph data and atlas backing; short same-DPR totals vary and do not explain the formal failure beginning atcycle8. Extend sampling to the complete30cycle lifetime to distinguish sustained live native growth from transient samples and allocator capacity.",
+  "sampling": { "mode": "all", "samplingRate": 65536, "stackMode": "native-with-thread-names" },
+  "method": "Same exact current failed build and original30cycle complete workload;30 post-close deterministic:false detailed dumps with raw native sampled stacks and module identities. Keep every original capture/audio/DPI/retirement assertion, original full runtime observer and process samples. Exact probe transformations recorded. No product changes or other runtime/build/check workload in parallel.",
+  "analysis": "Bind public Electron44.1.1 breakpad zip release digest and module debug ID. Resolve only FUNC ranges; preserve all other module-relative or unmapped PCs. Validate all native allocation rows and compare first/last equal-DPR cycles1to28,2to29,3to30 plus explicit per-cycle totals. Native sampled sizes are estimates; diagnostic tracing includes its own allocations and does not measure original RSS qualification.",
+  "limits": "No forcedGC, purge, cache caps, trimming, changed workload or acceptance budget. Original134.859375MiB peak/59.54296875MiB finalFAIL remains authoritative; formal32/48,R16 2/6 unchanged. Diagnostic execution ceiling900seconds does not change product close/time gates."
+}

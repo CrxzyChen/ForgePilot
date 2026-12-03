@@ -1,0 +1,46 @@
+{
+  "identity": "r12-borrowed-snapshot-repair-status/1",
+  "contract": "docs/design/R12-BORROWED-SNAPSHOT-FIELDS-CONTRACT.json",
+  "failure": "artifacts/engine-functional/R12/P74-02/run-TGJtro/result.json",
+  "diagnostic": "artifacts/engine-functional/r12-current-cpu-diagnostic/run-AKgbvK/result.json",
+  "implementation": "32 fixed nonnumeric unescaped JSON paths changed to borrowed get chains; all remaining product bytes unchanged",
+  "sourceSha256": "a362623ec5879b0ba237bdb87c84f6d7eb979aac6ca6c707f48e204c382cb54c",
+  "releaseSha256": "7a52b03a2e2984d3f29f6119c5411ce737426dd7fc69ecf2ea55da9e9dc32647",
+  "rust": "artifacts/r10-architecture/rust-regression/run-2kM3Uz/result.json",
+  "dependencyGuard": "artifacts/r10-architecture/P68-01/run-LXMiqr/result.json",
+  "firstProbeFailure": {
+    "receipt": "artifacts/engine-functional/R12/borrowed-snapshot-fields/run-xzsdSZ/result.json",
+    "reason": "Isolated test-copy include_str path and diagnostic-only allocation counter forbid lint; fixed only test-copy routing, ordinary product forbid remains"
+  },
+  "behavior": {
+    "status": "PASS",
+    "receipt": "artifacts/engine-functional/R12/borrowed-snapshot-fields/run-ee5tHe/result.json",
+    "cases": 2,
+    "inputVariants": 121,
+    "originalOutputsAndErrors": "EXACT",
+    "allocations": {
+      "before": 50198,
+      "after": 15370,
+      "saved": 34828,
+      "drawables": 1024
+    }
+  },
+  "numeric": {
+    "status": "PASS_ORIGINAL_WINDOW_BUDGET",
+    "receipt": "artifacts/engine-functional/R12/borrowed-snapshot-window/run-YjN5aR/result.json",
+    "processingP95Ms": 11.117328,
+    "inputP95Ms": 36.62670007906854,
+    "frames": 600,
+    "warmup": 120,
+    "inputEvents": 120,
+    "budgetMs": 16.7,
+    "summary": "D:\\game-creator\\artifacts\\engine-functional\\r12-borrowed-snapshot-window\\run-lfJ2Y2\\processing.json"
+  },
+  "priorClosingCurrentStatus": "REVALIDATION_REQUIRED",
+  "historicalAccepted": 30,
+  "total": 48,
+  "originalRustIgnoredUnaccepted": 112,
+  "formal": "AFFECTED_R11_R15_CURRENT_AND_STRICT_PLANNING_PASS",
+  "closing": "artifacts\\engine-functional\\R15\\P83-02\\run-Uy6MJI\\result.json",
+  "strictPlanning": "D:\\game-creator\\artifacts\\engine-functional\\r12-borrowed-snapshot-strict-planning\\run-TeamqN\\result.json"
+}

@@ -1,0 +1,24 @@
+{
+  "identity": "r14-player-process-work/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION_NOT_ACCEPTED",
+  "round": "r14-physics-navigation/1",
+  "selection": "observeProcessWork: native-player-process-work/1 in trusted --observe-runtime request",
+  "delivery": "Optional process_work on independent Player observation. Windows reference host only; other hosts reject the selection before simulation. No guest API, authoring flag, renderer window change or public OS handle/PID.",
+  "fields": {
+    "version": "native-player-process-work/1",
+    "warm": "Null for requests shorter than120 completed steps; otherwise one real OS snapshot immediately after120 completed steps.",
+    "final": "One real OS snapshot after all requested steps and before explicit cold observation output.",
+    "snapshot": "Exact {completed_steps,cpu_ms,rss_bytes,peak_rss_bytes}; accumulated kernel+user process CPU milliseconds, current working set and actual OS lifetime peak working set. Snapshot counters are finite nonnegative values; byte and step fields are safe integers. Peak is not the maximum of only two sampled RSS values."
+  },
+  "implementationBoundary": "A bounded trusted Windows PowerShell read of the current Player process is permitted only for these at most two explicit diagnostic samples. Use an absolute system executable, hidden child, fixed no-profile/non-interactive script, own process ID only, bounded output and five-second timeout with kill/wait and reader cleanup. Keep workspace unsafe_code=forbid. No package installation, arbitrary command/path selection, global process enumeration or environment/secrets reporting.",
+  "defaultCost": "Default and motion-work-only paths spawn no diagnostic child and take no process snapshots. Selected process snapshots happen outside per-step elapsed sampling; their pause/cold cost is explicit and is not input responsiveness or ordinary-path latency. Diagnostics must preserve actual Tick ordering and full authoritative saves.",
+  "measurement": "Original R14 reference machine and256/256-body,32-character,64-agent,16-obstacle workload.120 warm plus600 measured steps, three actual Release repetitions. Mean measured process CPU=(final.cpu_ms-warm.cpu_ms)/600; warm RSS growth=final.rss_bytes-warm.rss_bytes; peak RSS uses real OS peak. Per-step Player elapsed remains native-player-motion-work/1. No changed gameplay, fixture, frozen CPU/RSS/elapsed limits or new qualification claim.",
+  "acceptance": [
+    "Actual current Player baseline shows default process_work absent and exact requested selection unsupported before implementation.",
+    "Real process samples have exact scalar shape, own completed-step boundaries, monotonic CPU and correct lifetime peak; short runs do not fabricate a warm sample. Disabled selection invokes no sampler; malformed/unsupported selection fails before simulation.",
+    "Sampled observer retains exactly the same complete solver/script/world save as default execution; timeout/failure is explicit, no fabricated metrics and no diagnostic child left alive.",
+    "Run original three-repeat Release Player workload with raw elapsed/process samples and original budgets; real window/focus/device qualification remains separate."
+  ],
+  "remainingDecisions": [],
+  "qualification": "NOT_RUN"
+}

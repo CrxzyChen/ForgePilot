@@ -1,0 +1,50 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-camera-affine/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "Camera inverse basis is cached when its native matrix changes, separate from unchanged drawable matrices",
+    "Full inverse includes parent nonuniform scale, child rotation, reflection, translation and existing zoom",
+    "Studio Canvas and Player GPU match independently projected world rectangle corners",
+    "Pointer inside projected polygon hits; a bounding-box corner outside does not hit",
+    "Camera-only changes preserve immutable drawable parts; singular/overflowing inverse fails explicitly and never publishes NaN",
+    "Legacy flat drawing and UI camera identity remain unchanged",
+    "Snapshot schema accepts affine matrices and camera bases; AI observation bounds match independently projected rectangle corners within 0.001 pixels"
+  ],
+  "numericOracle": {
+    "matrixTolerance": 1e-10,
+    "inputAndInverseMaximumAbsolute": 3.4028234663852886e+38,
+    "singularDeterminant": 0
+  },
+  "pixelOracle": {
+    "viewport": [
+      960,
+      640
+    ],
+    "cameraParentScale": [
+      2,
+      1
+    ],
+    "cameraChildRotationDegrees": 45,
+    "cameraPosition": [
+      2,
+      1
+    ],
+    "shapeCenter": [
+      5,
+      3
+    ],
+    "shapeSize": [
+      4,
+      2
+    ],
+    "edgeExclusionPixels": 1.5,
+    "allowedInteriorExteriorMismatches": 0,
+    "minimumRedPixels": 500,
+    "deviceScaleFactors": [
+      1,
+      1.5
+    ]
+  },
+  "qualification": "NOT_RUN"
+}

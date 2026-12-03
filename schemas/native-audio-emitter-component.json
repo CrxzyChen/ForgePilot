@@ -1,0 +1,30 @@
+{
+  "type": "audio:emitter",
+  "label": "Native audio emitter",
+  "fields": [
+    {
+      "name": "schemaVersion",
+      "type": "string",
+      "default": "native-audio-emitter/1"
+    },
+    {
+      "name": "position",
+      "type": "vec3",
+      "default": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "name": "referenceDistance",
+      "type": "number",
+      "default": 1
+    },
+    {
+      "name": "maximumDistance",
+      "type": "number",
+      "default": 10
+    }
+  ]
+}

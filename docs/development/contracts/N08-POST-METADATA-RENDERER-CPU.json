@@ -1,0 +1,9 @@
+{
+  "identity": "n08-post-metadata-renderer-cpu/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "baseline": "artifacts/engine-product/N08/workspace-metadata-progress-1dxkanlx/result.json",
+  "prepared": "artifacts/engine-product/N08/studio-engine-profile-prepared-e1L459/prepared.json",
+  "finding": "The first complete current mixed window has4200draw callbacks and6032native commits, about60Hz authoritative throughput over fixedTick600to4200. Callback CPU P95=12.9ms while draw-start interval P95=50ms. The latter is not GPU completion or OS presentation and needs attribution rather than a completion claim.",
+  "method": "Reuse scripts/engine-product/profile-studio-engine-renderer.mjs unchanged on the current source-bound ordinary prepared build. Its existing frozen method samples renderer V8 stacks every1000microseconds for15seconds from resume, bounded40000samples/32MiB, retaining actual overload state, complete partial ledgers, source preservation and normal owned retirement. No new runtime-state subscription, force-GC, workload reduction, driver setting, installation or elevation. It is a separate diagnostic, not a repeat of the4200qualification window.",
+  "analysis": "Resolve samples using exact prepared bundle source maps. Bind sampler, analyzer, current binary/fixture/source hashes and this contract to analysis. Attribute exclusive sample weights and distinguish idle/program/GC/Studio frames; inclusive weights must not be added. V8 samples alone do not establish GPU cost, event-loop wait, presentation latency or the unique cause of50ms cadence. Preserve failures."
+}

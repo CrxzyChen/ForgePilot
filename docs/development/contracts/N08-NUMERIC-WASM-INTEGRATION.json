@@ -1,0 +1,32 @@
+{
+  "identity": "n08-numeric-wasm-integration/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\numeric-wasm-integration-before-zpbimmhq\\selected-skin-output-pool.ts",
+      "sha256": "1ffe07dfb8b4f48637e580a91a38fe3669085beb053a1eb6c37f69ce11c813f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-numeric-kernel.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\numeric-wasm-integration-before-zpbimmhq\\skin-output-numeric-kernel.ts",
+      "sha256": "76c55e2d9c190e029e80213279a1835ab06191da511e5e3eee667c2658943ff7"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\build-electron.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\numeric-wasm-integration-before-zpbimmhq\\build-electron.mjs",
+      "sha256": "880bc646497edbfea822cc59569a1ca4a6bb2f4d117c6495123ec011cecc7205"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/numeric-wasm-progress-zlfy5via/result.json",
+  "behavior": "Ordinary deferred selected output pool may own a synchronous SIMD WASM scratch arena. GPU reads target its private memory directly, same complete numeric checks and first-error partialbounds before publishing. Existing synchronous/generic/unsupported and near16MiB chunk cases retain JS. No Worker,extraGPUwork,polling change or public protocol.",
+  "budget": "Keep original16MiB scratch-plus-pending-palette allowance. Charge full WASMmemory including reserved metadata/stack and page rounding,not only visibleFloat32Array. Existing chunk partition unchanged; fallback whole transaction if any chunk plus overhead cannot fit. Drop owned views/instance onfailure/dispose/lastrelease and backend switch; no physicalGC claim.",
+  "build": "Rust source and reproducible generation script authoritative;embedded generated module carries source hash,compiler args,binary hash. Ordinary build checks source/binary consistency without compiling/installing targets. Compile only explicit generation using installedwasm32-wasip1. No runtimeimports;unsupportedSIMD uses originalJS,actual runtime/numeric errors propagate.",
+  "validation": [
+    "Original numeric/GPU/batch/scratch/allocation/failure assertions unchanged;addrange/bounds/ownership/grow/fallback/retirement andfullbudget controls.",
+    "Actual private ordinaryGPU must exerciseWASM, preservezero/silent-read/latechunk failure/oldliveoutput anddevicecleanup.",
+    "Actual admittedGame/ScenePNG including sameTick/idle/resize/device/picking;ordinary120inputcandidate/control plusCPUevidence.",
+    "Freeze candidate and restore exactoldproduction ifnoordinarybenefit. Types/lint/dependencycheck proportional toaddedmodule."
+  ],
+  "qualification": "NOT_RUN"
+}

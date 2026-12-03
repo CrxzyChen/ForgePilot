@@ -12,9 +12,9 @@ import {
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import electronPath from 'electron';
-import { StudioAssetJobBroker } from '../studio/workspace/studio-asset-job-broker.ts';
+import { StudioAssetJobBroker } from '../studio/workspace/asset-jobs/index.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
-import { StudioChangeSetService } from '../studio/workspace/studio-change-set-service.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
 import { inspectAudioCandidate } from '../studio/workspace/audio-candidate-inspection.ts';
 
 const root = resolve(import.meta.dirname, '..');
@@ -41,7 +41,7 @@ function authorityDigest(directory: string): string {
   return digest.digest('hex');
 }
 
-cpSync(join(root, 'examples/tank-arena'), projectRoot, {
+cpSync(join(root, 'fixtures/authoring/tank-arena'), projectRoot, {
   recursive: true,
   filter: (source) =>
     !['.git', '.aigame', 'out', 'dist'].includes(

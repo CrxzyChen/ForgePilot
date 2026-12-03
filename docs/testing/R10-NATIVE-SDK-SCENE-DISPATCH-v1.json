@@ -1,0 +1,18 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Studio/Worker automatic scene dispatch from committed mailbox v2; standalone Player scene dispatch remains unsupported",
+  "expectations": [
+    "Only explicitly selected mailbox v2 exposes requestScene, using stable IDs from the project scene catalog",
+    "A valid committed scene request atomically replaces native world and observation at Tick zero under a new session identity",
+    "Unknown or invalid target preserves the source world and returns failure to its requesting system on a later Tick",
+    "Remaining source Tick frames, queued old-world advances and later mailbox requests are cancelled with terminal receipts",
+    "Failed Tick produces no scene switch or save side effect",
+    "Save/load and scene requests respect common mailbox order; restoring v2 cancels pending side effects instead of replaying them",
+    "Worker updates scene, input declarations, seed, persistence selection and rendering metadata after replacement",
+    "Studio updates generation, preserves pause, rejects old identities and restarts the selected scene",
+    "Legacy mailbox v1 and manual scene transitions remain compatible"
+  ],
+  "command": "node scripts/check-r10-native-sdk-scene-dispatch.ts",
+  "qualification": "NOT_RUN"
+}

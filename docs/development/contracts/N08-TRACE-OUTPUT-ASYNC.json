@@ -1,0 +1,454 @@
+{
+  "identity": "n08-trace-output-async/1",
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\trace-output-async-baseline-ibnfy9lt",
+  "sourceSha256": "7ed48b985646774d8445d48121b7999e1642421d14934751ad40cc1d75d5da8f",
+  "diagnostics": [
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\trace-output-diagnostic-lds452bl\\result.json",
+      "sha256": "c27b39e6d4ca717b415282c15ea4cdbeda47f1507f19db286d762125fd2d63a9",
+      "status": "CONTROLLED_SINK_STALL_REPRODUCED_NOT_HISTORICAL_ATTRIBUTION",
+      "outputCosts": {
+        "kind": "native-window-trace-output/1",
+        "scope": "Explicit development trace synchronous formatting/write wall time only; excludes event construction and reports after trace owner retirement. Not authority, CPU time or performance qualification.",
+        "stages": [
+          {
+            "count": 1,
+            "maxMs": 0.1184,
+            "maxTick": 247,
+            "stage": "cancel-completed",
+            "totalMs": 0.1184
+          },
+          {
+            "count": 1,
+            "maxMs": 0.0418,
+            "maxTick": 247,
+            "stage": "close-received",
+            "totalMs": 0.0418
+          },
+          {
+            "count": 1,
+            "maxMs": 0.0625,
+            "maxTick": 0,
+            "stage": "configured",
+            "totalMs": 0.0625
+          },
+          {
+            "count": 247,
+            "maxMs": 0.1584,
+            "maxTick": 55,
+            "stage": "inputs-committed",
+            "totalMs": 15.3378
+          },
+          {
+            "count": 1,
+            "maxMs": 0.3742,
+            "maxTick": 247,
+            "stage": "owned-close-completed",
+            "totalMs": 0.3742
+          },
+          {
+            "count": 243,
+            "maxMs": 201.0978,
+            "maxTick": 243,
+            "stage": "present-submitted",
+            "totalMs": 272.5029
+          },
+          {
+            "count": 1,
+            "maxMs": 0.1416,
+            "maxTick": 247,
+            "stage": "window-closed",
+            "totalMs": 0.1416
+          },
+          {
+            "count": 1,
+            "maxMs": 55.9769,
+            "maxTick": 247,
+            "stage": "window-loop-ended",
+            "totalMs": 55.9769
+          }
+        ]
+      },
+      "window": {
+        "tick": 247,
+        "failure": null,
+        "completedFrames": 243,
+        "largestCpuRows": [
+          {
+            "capture": false,
+            "deviceGeneration": 1,
+            "firstObservedTick": 243,
+            "hostCallbacks": 1,
+            "hostCompletePresentationMs": 207.5565,
+            "hostDeferredCallbacks": 0,
+            "lastObservedTick": 243,
+            "observation": {
+              "committedThrough": 243,
+              "deviceGeneration": 1,
+              "id": "player-pass:244",
+              "projectId": "fixture:n08-engine-mixed",
+              "scopeEpoch": 1,
+              "source": {
+                "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+                "scene": "scene:r15-neutral",
+                "session": "session:678bb56ed5e9b2ca363780bae2ab7d78"
+              },
+              "tick": 243
+            },
+            "presentation": 242,
+            "sampled": true,
+            "scopeEpoch": 1,
+            "source": {
+              "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+              "scene": "scene:r15-neutral",
+              "session": "session:678bb56ed5e9b2ca363780bae2ab7d78"
+            },
+            "tick": 243
+          },
+          {
+            "capture": false,
+            "deviceGeneration": 1,
+            "firstObservedTick": 0,
+            "hostCallbacks": 3,
+            "hostCompletePresentationMs": 29.2667,
+            "hostDeferredCallbacks": 2,
+            "lastObservedTick": 2,
+            "observation": {
+              "committedThrough": 2,
+              "deviceGeneration": 1,
+              "id": "player-pass:3",
+              "projectId": "fixture:n08-engine-mixed",
+              "scopeEpoch": 1,
+              "source": {
+                "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+                "scene": "scene:r15-neutral",
+                "session": "session:678bb56ed5e9b2ca363780bae2ab7d78"
+              },
+              "tick": 2
+            },
+            "presentation": 1,
+            "sampled": true,
+            "scopeEpoch": 1,
+            "source": {
+              "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+              "scene": "scene:r15-neutral",
+              "session": "session:678bb56ed5e9b2ca363780bae2ab7d78"
+            },
+            "tick": 2
+          },
+          {
+            "capture": false,
+            "deviceGeneration": 1,
+            "firstObservedTick": 6,
+            "hostCallbacks": 1,
+            "hostCompletePresentationMs": 9.8084,
+            "hostDeferredCallbacks": 0,
+            "lastObservedTick": 6,
+            "observation": {
+              "committedThrough": 6,
+              "deviceGeneration": 1,
+              "id": "player-pass:7",
+              "projectId": "fixture:n08-engine-mixed",
+              "scopeEpoch": 1,
+              "source": {
+                "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+                "scene": "scene:r15-neutral",
+                "session": "session:678bb56ed5e9b2ca363780bae2ab7d78"
+              },
+              "tick": 6
+            },
+            "presentation": 5,
+            "sampled": true,
+            "scopeEpoch": 1,
+            "source": {
+              "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+              "scene": "scene:r15-neutral",
+              "session": "session:678bb56ed5e9b2ca363780bae2ab7d78"
+            },
+            "tick": 6
+          },
+          {
+            "capture": false,
+            "deviceGeneration": 1,
+            "firstObservedTick": 114,
+            "hostCallbacks": 1,
+            "hostCompletePresentationMs": 9.1785,
+            "hostDeferredCallbacks": 0,
+            "lastObservedTick": 114,
+            "observation": {
+              "committedThrough": 114,
+              "deviceGeneration": 1,
+              "id": "player-pass:115",
+              "projectId": "fixture:n08-engine-mixed",
+              "scopeEpoch": 1,
+              "source": {
+                "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+                "scene": "scene:r15-neutral",
+                "session": "session:678bb56ed5e9b2ca363780bae2ab7d78"
+              },
+              "tick": 114
+            },
+            "presentation": 113,
+            "sampled": true,
+            "scopeEpoch": 1,
+            "source": {
+              "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+              "scene": "scene:r15-neutral",
+              "session": "session:678bb56ed5e9b2ca363780bae2ab7d78"
+            },
+            "tick": 114
+          },
+          {
+            "capture": false,
+            "deviceGeneration": 1,
+            "firstObservedTick": 3,
+            "hostCallbacks": 1,
+            "hostCompletePresentationMs": 9.1443,
+            "hostDeferredCallbacks": 0,
+            "lastObservedTick": 3,
+            "observation": {
+              "committedThrough": 3,
+              "deviceGeneration": 1,
+              "id": "player-pass:4",
+              "projectId": "fixture:n08-engine-mixed",
+              "scopeEpoch": 1,
+              "source": {
+                "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+                "scene": "scene:r15-neutral",
+                "session": "session:678bb56ed5e9b2ca363780bae2ab7d78"
+              },
+              "tick": 3
+            },
+            "presentation": 2,
+            "sampled": true,
+            "scopeEpoch": 1,
+            "source": {
+              "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+              "scene": "scene:r15-neutral",
+              "session": "session:678bb56ed5e9b2ca363780bae2ab7d78"
+            },
+            "tick": 3
+          }
+        ]
+      }
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\trace-output-diagnostic-a96ssi3k\\result.json",
+      "sha256": "f8e682ed7338709d15a589b03946d8bb7038907d767bda7a9a6ac8089f03318b",
+      "status": "DIAGNOSTIC_CAPTURED",
+      "outputCosts": {
+        "kind": "native-window-trace-output/1",
+        "scope": "Explicit development trace synchronous formatting/write wall time only; excludes event construction and reports after trace owner retirement. Not authority, CPU time or performance qualification.",
+        "stages": [
+          {
+            "count": 1,
+            "maxMs": 0.5307000000000001,
+            "maxTick": 0,
+            "stage": "configured",
+            "totalMs": 0.5307000000000001
+          },
+          {
+            "count": 4212,
+            "maxMs": 13.245899999999999,
+            "maxTick": 1861,
+            "stage": "inputs-committed",
+            "totalMs": 748.7992999999999
+          },
+          {
+            "count": 4200,
+            "maxMs": 14.076500000000001,
+            "maxTick": 1615,
+            "stage": "present-submitted",
+            "totalMs": 2448.3156
+          },
+          {
+            "count": 1,
+            "maxMs": 0.1563,
+            "maxTick": 4212,
+            "stage": "window-closed",
+            "totalMs": 0.1563
+          },
+          {
+            "count": 1,
+            "maxMs": 1725.0136,
+            "maxTick": 4212,
+            "stage": "window-loop-ended",
+            "totalMs": 1725.0136
+          }
+        ]
+      },
+      "window": {
+        "tick": 4212,
+        "failure": null,
+        "completedFrames": 4200,
+        "largestCpuRows": [
+          {
+            "capture": false,
+            "deviceGeneration": 1,
+            "firstObservedTick": 0,
+            "hostCallbacks": 3,
+            "hostCompletePresentationMs": 26.3458,
+            "hostDeferredCallbacks": 2,
+            "lastObservedTick": 3,
+            "observation": {
+              "committedThrough": 3,
+              "deviceGeneration": 1,
+              "id": "player-pass:3",
+              "projectId": "fixture:n08-engine-mixed",
+              "scopeEpoch": 1,
+              "source": {
+                "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+                "scene": "scene:r15-neutral",
+                "session": "session:cf358be20b9fe2057bbb8e641fbc0fd5"
+              },
+              "tick": 3
+            },
+            "presentation": 1,
+            "sampled": true,
+            "scopeEpoch": 1,
+            "source": {
+              "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+              "scene": "scene:r15-neutral",
+              "session": "session:cf358be20b9fe2057bbb8e641fbc0fd5"
+            },
+            "tick": 3
+          },
+          {
+            "capture": false,
+            "deviceGeneration": 1,
+            "firstObservedTick": 1615,
+            "hostCallbacks": 1,
+            "hostCompletePresentationMs": 21.6654,
+            "hostDeferredCallbacks": 0,
+            "lastObservedTick": 1615,
+            "observation": {
+              "committedThrough": 1615,
+              "deviceGeneration": 1,
+              "id": "player-pass:1611",
+              "projectId": "fixture:n08-engine-mixed",
+              "scopeEpoch": 1,
+              "source": {
+                "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+                "scene": "scene:r15-neutral",
+                "session": "session:cf358be20b9fe2057bbb8e641fbc0fd5"
+              },
+              "tick": 1615
+            },
+            "presentation": 1609,
+            "sampled": true,
+            "scopeEpoch": 1,
+            "source": {
+              "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+              "scene": "scene:r15-neutral",
+              "session": "session:cf358be20b9fe2057bbb8e641fbc0fd5"
+            },
+            "tick": 1615
+          },
+          {
+            "capture": false,
+            "deviceGeneration": 1,
+            "firstObservedTick": 3905,
+            "hostCallbacks": 1,
+            "hostCompletePresentationMs": 20.6127,
+            "hostDeferredCallbacks": 0,
+            "lastObservedTick": 3905,
+            "observation": {
+              "committedThrough": 3905,
+              "deviceGeneration": 1,
+              "id": "player-pass:3896",
+              "projectId": "fixture:n08-engine-mixed",
+              "scopeEpoch": 1,
+              "source": {
+                "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+                "scene": "scene:r15-neutral",
+                "session": "session:cf358be20b9fe2057bbb8e641fbc0fd5"
+              },
+              "tick": 3905
+            },
+            "presentation": 3894,
+            "sampled": true,
+            "scopeEpoch": 1,
+            "source": {
+              "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+              "scene": "scene:r15-neutral",
+              "session": "session:cf358be20b9fe2057bbb8e641fbc0fd5"
+            },
+            "tick": 3905
+          },
+          {
+            "capture": false,
+            "deviceGeneration": 1,
+            "firstObservedTick": 715,
+            "hostCallbacks": 1,
+            "hostCompletePresentationMs": 19.9603,
+            "hostDeferredCallbacks": 0,
+            "lastObservedTick": 715,
+            "observation": {
+              "committedThrough": 715,
+              "deviceGeneration": 1,
+              "id": "player-pass:711",
+              "projectId": "fixture:n08-engine-mixed",
+              "scopeEpoch": 1,
+              "source": {
+                "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+                "scene": "scene:r15-neutral",
+                "session": "session:cf358be20b9fe2057bbb8e641fbc0fd5"
+              },
+              "tick": 715
+            },
+            "presentation": 709,
+            "sampled": true,
+            "scopeEpoch": 1,
+            "source": {
+              "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+              "scene": "scene:r15-neutral",
+              "session": "session:cf358be20b9fe2057bbb8e641fbc0fd5"
+            },
+            "tick": 715
+          },
+          {
+            "capture": false,
+            "deviceGeneration": 1,
+            "firstObservedTick": 3987,
+            "hostCallbacks": 1,
+            "hostCompletePresentationMs": 19.8948,
+            "hostDeferredCallbacks": 0,
+            "lastObservedTick": 3987,
+            "observation": {
+              "committedThrough": 3987,
+              "deviceGeneration": 1,
+              "id": "player-pass:3978",
+              "projectId": "fixture:n08-engine-mixed",
+              "scopeEpoch": 1,
+              "source": {
+                "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+                "scene": "scene:r15-neutral",
+                "session": "session:cf358be20b9fe2057bbb8e641fbc0fd5"
+              },
+              "tick": 3987
+            },
+            "presentation": 3976,
+            "sampled": true,
+            "scopeEpoch": 1,
+            "source": {
+              "revision": "0a2bedf4216e0b6d807a7c61fca1b88166dd1a7b1f8c7a5411429c2fd2895e90",
+              "scene": "scene:r15-neutral",
+              "session": "session:cf358be20b9fe2057bbb8e641fbc0fd5"
+            },
+            "tick": 3987
+          }
+        ]
+      }
+    }
+  ],
+  "status": "IMPLEMENTING",
+  "contract": [
+    "Explicit diagnostics only; no changes to authoritative scheduling or presentation policy",
+    "Bound queued records to 1024 plus one in-flight; bound serialized retained bytes to 64 MiB including in-flight",
+    "No I/O under the producer or queue lock; nonblocking enqueue; ordered delivery",
+    "Overflow or write error invalidates capture explicitly; never silently claim complete evidence",
+    "Join the owned writer after producers retire; do not detach a live writer; a permanently blocked external sink can still block diagnostic shutdown",
+    "Retain all original trace fields and existing maximum-record truncation",
+    "Controlled slow-reader comparison and ordinary input/frame/lifecycle checks remain separate"
+  ]
+}

@@ -24,6 +24,10 @@ function requireSuccess(command, args) {
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 
+requireSuccess(process.execPath, [
+  'scripts/build-animation-root-host.mjs',
+  '--check',
+]);
 requireSuccess('cargo', ['build', '--workspace']);
 
 process.stdout.write('\n[kernel-build] build passed\n');

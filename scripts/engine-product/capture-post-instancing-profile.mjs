@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/capture-input-cpu-phases.mjs');let code=readFileSync(source,'utf8');const edits=[];
+const replace=(before,after)=>{assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});};
+replace('N08-INPUT-CPU-PHASES.json','N08-POST-INSTANCING-MAIN-HOST-PROFILE.json');
+replace("'input-cpu-phases','ORDINARY_INPUT_WITH_BOUNDED_CPU_HOTSPOTS_NOT_QUALIFICATION'","'post-instancing-profile','ORDINARY_MAIN_GPU_AND_HOST_PHASES_NOT_QUALIFICATION'");
+replace("replace('    state.inputRendererTimes=[];'", "replace('if(index===19){state.presentationInputTrace=', 'if(index===119){state.presentationInputTrace=');\nreplace('    state.inputRendererTimes=[];'");
+replace("resolve('scripts/engine-product/prepare-input-cpu-phases.mjs')", JSON.stringify(import.meta.filename)+",resolve('scripts/engine-product/prepare-post-instancing-profile.mjs')");
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,prefix,_q,p)=>prefix+JSON.stringify(pathToFileURL(resolve(dirname(source),p)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/post-instancing-profile-capture-adapter-')),generated=join(out,'capture.mjs');writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),edits,generated,generatedSha256:hashFile(generated)},null,2));await import(pathToFileURL(generated).href);

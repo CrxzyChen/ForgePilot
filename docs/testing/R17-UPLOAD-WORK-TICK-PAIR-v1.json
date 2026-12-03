@@ -1,0 +1,22 @@
+{
+  "identity":"r17-upload-work-tick-pair/1",
+  "status":"FROZEN_BEFORE_ACTORS",
+  "policy":"docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "originalCase":"P88-02-C4",
+  "parent":"artifacts/engine-functional/r17-upload-controller-mixed-pair/audit-fmnezk6w/audit.json",
+  "profiles":[
+    "artifacts/engine-functional/r17-upload-controller-mixed-pair/fixtures-KAdULC/controller.profile.json",
+    "artifacts/engine-functional/r17-upload-controller-mixed-pair/fixtures-KAdULC/mixed-controller-sprites.profile.json"
+  ],
+  "ticks":{"warmStart":80,"measureStart":128,"measureEnd":728,"intervalTicks":6,"warmIntervals":8,"measuredIntervals":100},
+  "method":[
+    "Reuse the unchanged current SDK10 controller and mixed source/package/native binary and all frozen readiness and DPI predicates. After common resource and controller GPU readiness, require current observed committed Tick below80. Missing this fixed entry window fails; never move the starting Tick, wait until timings improve, reset the native schedule or discard time debt.",
+    "Use inputs-committed trace as the fixed work clock. At each predeclared boundary80,86,...,728, the common stderr reader records exact native Tick/trace timestamp and immediately samples GetProcessTimes on the retained owned PID/birth handle, with external before/after monotonic query timestamps. All other commit traces remain captured and must be contiguous. Both modes execute the same boundary observer.",
+    "At80..122 execute8warm intervals; measure128..728, exactly600authoritative Tick intervals in100groups of6. Uploads mode dispatches one of five existing operations at each group start,108total/100measured requests, each category20measured. Off dispatches none. Queue late triggers without dropping or rebasing; record delay from boundary receipt. No artificial simulation stepping or forcing render updates beyond ordinary manual reads. All measured replies must finish before the fixed728boundary CPU sample; a crossing fails collection rather than extending the window.",
+    "CPU and host elapsed differences are computed from the two boundary observations for each6Tick group and from128to728. Also retain native trace elapsed, presented frame count, repeated presented Ticks, observed controller work and all raw replies/dropped counts. Pacing is now by committed work, so wall frequency and actual elapsed may differ. Report every repetition independently with no invented numerical overhead budget.",
+    "External process CPU samples bracket receipt/reading of native commit messages, not an atomic snapshot at commit. Native worker/render/driver activity may overlap both boundaries; query width and receipt delay are explicit and cannot bound all in-flight work. Same source, seed, Tick range and no input establish aligned authored work range, not full component/physics/solver state equivalence, pure causal overhead or scheduling steady state. Startup debt remains observable and is not discarded.",
+    "Retain six separate processes per preset in existing off/uploads orders, common decode/window observers,90second cell bound,96DPI1280x720, fixed debug build, bounded wire/events and normal close. No profile-frames, installation, source mutation, favorable repeat, all-frame GPU timing or physical memory qualification. Earlier wall-clock epochs remain immutable."
+  ],
+  "qualification":"NOT_RUN",
+  "formalAdmission":false
+}

@@ -1,0 +1,17 @@
+{
+  "identity": "r17-async-authoring-lifetime/1",
+  "originalCases": ["P89-01-C2", "P89-01-C3"],
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "presets": ["2d", "3d", "mixed"],
+  "proposal": "Original first-cycle audio-bus operation from each frozen preset; original 72-change parity remains separate, unchanged evidence.",
+  "cases": [
+    "Run the real shared computation/preview worker. At its actual building progress event, abort; require CHANGESET_PREVIEW_CANCELLED, confirmed closed and no remaining owned preview scratch, no source writes or durable proposal.",
+    "Forward the actual ordinary registry preparation and retain its real result. Immediately after real worker completion, execute an ordinary human edit before returning the candidate to the service. Final asynchronous source validation must reject CHANGESET_BASE_CHANGED, preserve the human edit, persist no proposal, and permit a subsequent fresh proposal.",
+    "Forward the actual ordinary registry preparation and retain its real result. Dispose that old project registry before returning the candidate; require AbortError, zero persisted proposal/approval, unchanged old/new project source and a fresh proposal on a new project owner. A handle prepared by the new owner must reject after its owner closes and remain single-use."
+  ],
+  "observation": "Only a forwarding method wrapper at a named completed-worker return boundary; never fabricate a candidate, worker result, source fingerprint or success. Wrappers restored after each injection. This is host/service owner behavior, not GUI IPC project-switch acceptance. No elapsed-time performance assertion or shortened workload replacement.",
+  "recoveryRegression": {"actor": "scripts/engine/check-r17-source-recovery.ts", "fixture": "artifacts/engine-functional/r17-authoring-fixture-v4/prepared-A3ze5i/fixture.json", "scope": "Unmodified original identities/assertions: six real Windows owned-file-lock partial failures, three exact source restorations, three external-conflict refusals, original reopen/fresh-init checks. The v4 fixture remains named v4; no claim that these older fixture bytes equal v5."},
+  "dimensions": {"functional": "SCOPED_ASYNC_OWNER_AND_SOURCE_RECOVERY", "workloadCapacity": "NOT_RUN", "performance": "NOT_RUN", "diagnostic": "RECORDED"},
+  "limitations": ["No GUI, latency, memory, runtime resource invalidation or solver/external-I/O rollback qualification.", "Pre-proposal errors have no persisted ChangeSet identity; raw structured errors are evidence, not a claim of universal durable transaction rejection auditing.", "A held completed preparation handle's source-freshness contract is not extended; approval/application still revalidate base source.", "No installation, publication or user-client restart; formal progress and dependencies unchanged."],
+  "formalAdmission": false
+}

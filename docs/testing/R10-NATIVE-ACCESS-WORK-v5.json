@@ -1,0 +1,18 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-access-work/5",
+  "status": "FROZEN_EXPECTATIONS",
+  "previousRevision": "R10-NATIVE-ACCESS-WORK-v4.json",
+  "preserve": "All v4 object/activity/read/write/Tick scale, delta, transport, observer and checkpoint assertions remain required",
+  "fixture": { "objects": 512, "active": 256, "readsPerActivePerTick": 8, "writesPerActivePerTick": 1, "ticks": 32, "restoreContinuationTicks": 8, "repetitions": 3, "batchSizes": [1,8], "consumers": ["none","complete","presentation"], "observeSdkAccess": [false,true] },
+  "expectations": [
+    "All 36 fresh-process runs reach identical complete Tick 32 checkpoints and identical Tick 40 checkpoints after restoring Tick 32",
+    "Observed receipts count exactly 2048 readField and 256 writeField entries per executed Tick, with zero batch/view entries and no overflow",
+    "Observation-disabled replies omit sdk_access_work; enabling diagnostics changes neither authoritative checkpoints nor selected deltas",
+    "Restoring a checkpoint creates a new semantic session, retains diagnostic selection and starts binding counts at zero; resumed counts depend only on the eight new ticks",
+    "One- and eight-Tick batches have identical cumulative counts; ordinary advance requests remain exact identity/input envelopes",
+    "All 36 native processes close; source, binary, method and generated fixture hashes remain stable"
+  ],
+  "commands": ["node scripts/check-r10-native-access-consumers.ts", "node scripts/check-r10-native-access-consumers.ts --release"],
+  "qualification": "NOT_RUN: work and correctness only, not elapsed/CPU/memory or Player performance qualification"
+}

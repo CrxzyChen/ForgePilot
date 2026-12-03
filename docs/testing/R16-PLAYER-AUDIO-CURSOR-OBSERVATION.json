@@ -1,0 +1,25 @@
+{
+  "identity": "r16-player-audio-cursor-observation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "parent": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+  "failureBaseline": "artifacts/engine-functional/R16/player-audio-journey-capture/run-13GGDI/result.json",
+  "missing": "Ordinary Player capture has700committed ticks and valid endpoint signal, but no public trace of semantic voice control clocks or actual owner start/stop frame offsets. Existing AudioPort output work exposes voices/decodes/residentBytes only. Acoustic tones cannot distinguish seek12000 because it is an integer period for all four frequencies.",
+  "entry": "Add an explicit ordinary-play-only --native-audio-cursor-trace opt-in. Require native audio2 and ordinary native-window-input-trace; reject synthetic/interactive probes. Existing ordinary delivery must remain identical when absent. No new project version or alternate runtime implementation.",
+  "ownership": "Optional shared diagnostic recorder belongs to the Player lifetime. Owner and admitted-presentation boundaries append typed semantic records; no OS pointer, array index, live ECS or native backend handle crosses the observation format. Use stable voice/clip IDs and authoritative session/execution/revision/tick. Native output intent/commit is distinguished from physical callback consumption.",
+  "capacity": "At most2048 records per Player lifetime. Overflow has an explicit terminal failure/truncated observation and cannot be accepted as a complete trace. Do not retain or serialize full worlds or unchanged audio catalogs. No observer means no trace allocation, clock sampling, row copying or serialization.",
+  "emission": "No per-event pipe I/O, device call, join or filesystem access on window dispatch or output owner. Store bounded typed records and serialize an independent final native-audio-cursor-trace/1 report after ordinary window and owned audio retirement. Failed or unfinished device retirement must remain explicit. Observation does not change authoritative ticks, scheduling, retries, device selection or source counts.",
+  "records": [
+    "Successful admission of changed semantic voice control rows with anchorTick, positionUnits, playSequence, playing, clip and loop; distinguish host admission from output owner delivery",
+    "Successful output start with semantic voice/clip ID, admitted revision, actual owner startTick and integer source frame passed to the real device",
+    "Output stop of a live cursor and its reason, plus successful device batch commit; do not label a queued start as callback-consumed",
+    "Explicit recorder overflow/failure and terminal retirement state"
+  ],
+  "checks": [
+    "Original output/device/owner tests and assertions preserved; explicit off/on semantic equivalence and bounded overflow rejection",
+    "Ordinary frozen32voice SDK journey: each voice initial start once, pause retires once, resume starts once, seek replaces once at frame derived from committed clock, stop retires once; one device generation and no extra restarts from gains/publication copies",
+    "Per-voice ordered trace agrees with admitted controls, actual source frame and final retirement; endpoint stable gain/stereo remains independent",
+    "Failed device start/commit cannot be reported successful; disabled observer does no diagnostic work",
+    "Actual current Rust regression and dependency guard after production changes, followed by current ordinary window trace and endpoint capture"
+  ],
+  "limits": "This is an observation implementation within P85-01. It does not qualify acoustic phase,200ms transition, callback delivery latency, CPU/GPU/RSS performance or distinct endpoint switching. Previous captures remain historical after binary changes; do not relabel them current."
+}

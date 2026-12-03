@@ -1,0 +1,18 @@
+{
+  "identity": "n08-adjacent-static-resource/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "source": "D:\\game-creator\\studio\\electron\\renderer\\viewport-resource-targets.ts",
+  "sourceSha256": "7111e0b1b455cd5355a293fafe50ea832a5a7785e90f0fbaeab7d93dd61eadac",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\resource-target-overwrite-before-661o26s3\\viewport-resource-targets.ts",
+  "basis": "Map-based static visit local14.286percent gain is INVALIDATED by actual collision-return differential failure. Preserve failedcase. Newcandidate retains onlylast processedeligible staticresource, resets onany other processeditem; noMap orcrossframecache.",
+  "behavior": "Receiver-private drawable arrays only: if current visible asset hasnoLOD/noanimation andstringid/path/effectivehash, skip originalprocessing onlywhen immediatelyprevious processedeligible reference hasexactthreefields. Every different/LOD/animated/nonstring processeditem replacesorclears local scalarrecord. Invisible/noasset items performnoexistingMapmutation andmayleaveit. Generic/accessor original unchanged; allcollision-return/lastvalue/error assertions retained.",
+  "retention": "All68differential including previously failing collision-return plusoriginal44differential and3genericaccess cases,newcollision/lastvalue cases,24changingcompletecontentframes;21alternatingrealElectronrounds/96warm require>=10percent lowercompleteselectormedian. Onlythen original21contentinvalidations,GameScene2lifecycle,types/lint,ordinarycontrol andtwo120inputcandidates both<=100ms and<=control+5ms. Failure preserves candidate andrestoresproductionbytes;no retryforgreen.",
+  "invariants": [
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "RAF-only publication",
+    "0/4ms,max2preparationtasks",
+    "originalnumeric/resource/LODvalidation"
+  ]
+}

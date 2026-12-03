@@ -1,0 +1,10 @@
+{
+  "identity": "r16-idle-listener-ownership/1",
+  "task": "P85-01-C4",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-goD5MI/result.json",
+  "hypothesis": "Natural idle after the full workload increased listener counters764->1303->4951 with stable1239DOM nodes. Determine recurring add/remove callsites and background IPC, and whether those listener counts survive a terminal heap snapshot collection.",
+  "method": "Use exact current build in a separate process. Execute one original120distinct-frame/32voice lifecycle with every original per-cycle assertion. Then observe stopped scene at0/30/120seconds with bounded scalar/string-only EventTarget add/remove callsite counters and main IPC invocation counts. Do not wrap callbacks or keep event targets/handlers. Restore original methods before a single terminal renderer heap snapshot; no further workload follows it.",
+  "interpretation": "Add/remove counts count API calls, not live listeners: duplicate registrations, once handlers, AbortSignal cleanup, IDL event-handler setters and native listeners have different accounting. Increasing DOM counters alone is not a leak. Terminal snapshot may forceGC and is used only to distinguish strongly retained owners from temporary garbage. IPC counts locate background activity, not byte allocation attribution.",
+  "limits": "One lifecycle is not the30cycle qualification. Instrumentation and terminal snapshot perturb timing/memory. No RSS acceptance, driver/backend/OS changes, install or publication. Original107.95703125MiB failure and32MiB budget remain.",
+  "qualification": "NOT_RUN"
+}

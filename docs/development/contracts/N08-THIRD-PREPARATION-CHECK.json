@@ -1,0 +1,36 @@
+{
+  "identity": "n08-third-preparation-check/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "baseline": "artifacts/engine-product/N08/certified-fallback-progress-ntx674_2/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\third-precheck-before-kjjopu3v\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\third-precheck-before-kjjopu3v\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    }
+  ],
+  "hypothesis": "Two preparation callbacks may exhaust before main or animation fence becomes ready, postponing preparation until the next RAF. Historical timing does not prove readiness in the intervening interval; this is a controlled ordinary-path experiment, not an inferred root cause.",
+  "change": "Experimentally raise per-RAF preparation attempt ceiling from2 to3. First task delay0ms, subsequent two task delays4ms relative to prior callback completion. Thus not an exact absolute0/4/8ms schedule. One live task andone liveRAF maximum. No task draw or publication; pending only reschedules. New publications/content replacements share existing allowance; only RAF resets it. Keep cancellation/error/hidden/mount lifetime.",
+  "contractTransition": "Earlier experiment invariants preserving two prechecks describe their unchanged baseline. This explicit experiment changes only this bound. Preserve frozen original2-attempt assertions and pair with explicit3-attempt tests; do not silently reinterpret old results.",
+  "invariants": [
+    "desynchronized:false",
+    "preserveDrawingBuffer:true",
+    "RAF-only visible publication",
+    "all original GL/numeric/certificate validation andtimeouts",
+    "unchanged1198objects32actors128parts720p600warmup120inputs100msbudget",
+    "no input-priority candidate replacement, extraRAF, recursive synchronous poll or timer loop beyond3attempts"
+  ],
+  "checks": [
+    "Frozen2 andcandidate3 deterministic scheduler ownership/error/cancel/ready/idle/bounded task tests",
+    "Whole actualGameScene frozen/current PNG,pointer,pendingwholeframe,5200msidle,resize/device,zeroGPUowners",
+    "Types/lint/architecture guard",
+    "Sequentialcandidate-control-candidate120ordinaryinputs; retain only ifbothcandidate P95 at least5ms below exact-beforecontrol; otherwise exactrestore",
+    "If retained, sustained4200callback window and actual scheduler attempt/RAF-only causal diagnostic before accepting broader scheduler claims"
+  ],
+  "qualification": "NOT_RUN"
+}

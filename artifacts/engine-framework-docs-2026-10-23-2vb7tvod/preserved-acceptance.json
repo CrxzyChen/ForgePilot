@@ -1,0 +1,1753 @@
+{
+  "identity": "engine-framework-docs-preserved-acceptance/1",
+  "tasks": [
+    {
+      "id": "N01-01",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N01-01-A1",
+          "criterion": "相同时间、输入和完成轨迹在两端产生相同准入决定",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N01/acceptance-ZSpyIz/result.json"
+          ]
+        },
+        {
+          "id": "N01-01-A2",
+          "criterion": "单个世界最多一个 Tick 在途；固定步长与顺序提交不变",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N01/acceptance-ZSpyIz/result.json"
+          ]
+        },
+        {
+          "id": "N01-01-A3",
+          "criterion": "追赶限额、欠账阈值、恢复基准有失败数据支持并事前冻结",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N01/acceptance-ZSpyIz/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "artifacts/engine-product/N01/acceptance-ZSpyIz/result.json"
+      ]
+    },
+    {
+      "id": "N01-02",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N01-02-A1",
+          "criterion": "真实两端运行、暂停、单步、恢复使用同一套规则",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N01/integration-acceptance-VxvLSL/result.json"
+          ]
+        },
+        {
+          "id": "N01-02-A2",
+          "criterion": "迟到唤醒和慢渲染不改变权威 Tick 顺序",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N01/integration-acceptance-VxvLSL/result.json"
+          ]
+        },
+        {
+          "id": "N01-02-A3",
+          "criterion": "无头执行不依赖窗口、GPU 或 OS 时钟",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N01/integration-acceptance-VxvLSL/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "artifacts/engine-product/N01/integration-acceptance-VxvLSL/result.json"
+      ]
+    },
+    {
+      "id": "N01-03",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N01-03-A1",
+          "criterion": "短停顿与持续超预算分别进入规定路径，不静默跳 Tick",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N01/safety-acceptance-QWEXxf/result.json"
+          ]
+        },
+        {
+          "id": "N01-03-A2",
+          "criterion": "慢模拟期间输入、关闭和取消可处理，已接受输入有终结结果",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N01/safety-acceptance-QWEXxf/result.json"
+          ]
+        },
+        {
+          "id": "N01-03-A3",
+          "criterion": "不能安全继续的会话拒绝推进，旧回调不能复活会话",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N01/safety-acceptance-QWEXxf/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "artifacts/engine-product/N01/safety-acceptance-QWEXxf/result.json"
+      ]
+    },
+    {
+      "id": "N02-01",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N02-01-A1",
+          "criterion": "渲染和音频不访问 live world/VM 句柄",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N02/acceptance-WYkVg4/result.json"
+          ]
+        },
+        {
+          "id": "N02-01-A2",
+          "criterion": "重复、乱序和旧代际结果被正确去重或拒绝",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N02/acceptance-WYkVg4/result.json"
+          ]
+        },
+        {
+          "id": "N02-01-A3",
+          "criterion": "增量丢基线触发显式刷新，不展示半个状态",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N02/acceptance-WYkVg4/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "docs/development/contracts/N02-COMMIT-IDENTITY.md",
+        "docs/development/contracts/N02-PLAYER-PROJECTION-REFRESH.md",
+        "artifacts/engine-product/N02/acceptance-WYkVg4/result.json"
+      ]
+    },
+    {
+      "id": "N02-02",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N02-02-A1",
+          "criterion": "阻塞消费者后队列与占用不越过冻结限额",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N02/delivery-bounds-acceptance-ir5cvq/result.json"
+          ]
+        },
+        {
+          "id": "N02-02-A2",
+          "criterion": "可以省略旧画面，不丢权威提交或无限等待展示 ACK",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N02/latest-delivery-acceptance-97GoFa/result.json"
+          ]
+        },
+        {
+          "id": "N02-02-A3",
+          "criterion": "GPU 候选、resize、device lost、退出的旧结果不能覆盖新代际",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N02/candidate-isolation-acceptance-yPRLbH/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "docs/development/contracts/N02-PRESENTATION-BOUNDS.json",
+        "artifacts/engine-product/N02/bounds-progress-3055f1a0/result.json",
+        "docs/development/contracts/N02-PLAYER-DELIVERY-BOUNDS.md",
+        "artifacts/engine-product/N02/player-bounds-progress-5bvtfP/result.json",
+        "artifacts/r10-architecture/P68-01/run-DgTVn7/result.json",
+        "artifacts/r10-architecture/P67-03/run-D8eHys/result.json",
+        "docs/development/contracts/N02-PLAYER-RECOVERY-BOUNDS.md",
+        "artifacts/engine-product/N02/recovery-bounds-progress-UU7AeH/result.json",
+        "artifacts/r10-architecture/P68-01/run-hsWDT7/result.json",
+        "artifacts/r10-architecture/P67-03/run-PCN7Nd/result.json",
+        "docs/development/contracts/N02-LATEST-PRESENTATION.md",
+        "docs/development/contracts/N02-UI-ADMISSION-SCHEDULING.md",
+        "artifacts/engine-product/N02/latest-presentation-progress-jwe397oh/result.json",
+        "docs/development/contracts/N02-ASYNC-UI-IMAGE-ADMISSION.md",
+        "artifacts/engine-product/N02/async-ui-progress-5ysbm1o8/result.json",
+        "docs/development/contracts/N02-PLAYER-GPU-CANDIDATE.md",
+        "artifacts/engine-product/N02/player-gpu-progress-u9dr5sem/result.json",
+        "docs/development/contracts/N02-PLAYER-CONSUMER-WAKE.md",
+        "artifacts/engine-product/N02/latest-delivery-acceptance-ctl0V9/result.json",
+        "artifacts/engine-functional/R15/controller-player-delivery/run-Hhvf2t/result.json",
+        "docs/development/contracts/N02-DIAGNOSTIC-BRIDGE-BOUNDS.md",
+        "artifacts/engine-product/N02/delivery-bounds-acceptance-uuTlYS/result.json",
+        "docs/development/contracts/N02-PLAYER-CANDIDATE-RETIREMENT.md",
+        "docs/development/contracts/N02-PLAYER-OWNED-DELIVERY-CHARGE.md",
+        "artifacts/engine-product/N02/candidate-retirement-RS5H4c/result.json",
+        "artifacts/r10-architecture/rust-regression/run-Ckmg3h/result.json",
+        "artifacts/engine-product/N02/owned-charge-window-observation.json",
+        "docs/development/contracts/N02-PLAYER-SHARED-PRESENTATION.md",
+        "artifacts/engine-product/N02/delivery-bounds-acceptance-ir5cvq/result.json",
+        "artifacts/engine-product/N02/latest-delivery-acceptance-97GoFa/result.json",
+        "artifacts/engine-product/N02/candidate-isolation-acceptance-yPRLbH/result.json",
+        "artifacts/r10-architecture/rust-regression/run-FWNlvM/result.json",
+        "artifacts/r10-architecture/P68-01/run-ClfmUF/result.json",
+        "artifacts/r10-architecture/P67-03/run-ZWFTqi/result.json"
+      ]
+    },
+    {
+      "id": "N02-03",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N02-03-A1",
+          "criterion": "消费暂停期间开始又结束的短声音有播放或明确拒绝结果",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N02/reliable-outputs-acceptance-IxkpJm/result.json"
+          ]
+        },
+        {
+          "id": "N02-03-A2",
+          "criterion": "可靠事件无重复、静默丢失，容量满有受控结果",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N02/reliable-outputs-acceptance-IxkpJm/result.json"
+          ]
+        },
+        {
+          "id": "N02-03-A3",
+          "criterion": "ACK、应用、设备完成和真实呈现的含义分别明确",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N02/reliable-outputs-acceptance-IxkpJm/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "docs/development/contracts/N02-RELIABLE-OUTPUTS.md",
+        "artifacts/engine-product/N02/audio-commits-before-BwlYzN/result.json",
+        "artifacts/engine-product/N02/audio-commits-4m5cbA/result.json",
+        "artifacts/engine-functional/R16/studio-audio-ui-dpi-1/run-PavwbB/result.json",
+        "artifacts/engine-functional/R16/runtime-resource-paths/run-JkjYiz/result.json",
+        "artifacts/r10-architecture/rust-regression/run-gJR34w/result.json",
+        "artifacts/engine-product/N02/audio-delivery-before-NYPV41/result.json",
+        "artifacts/engine-product/N02/audio-content-before/result.json",
+        "artifacts/engine-product/N02/player-audio-delivery-ytELu5/result.json",
+        "artifacts/engine-product/N02/studio-audio-delivery-BZJLv2/result.json",
+        "artifacts/engine-functional/R16/public-audio2-delivery/run-nBjb71/result.json",
+        "artifacts/engine-functional/R16/ordinary-audio2-process/run-572oe4/result.json",
+        "artifacts/r10-architecture/P68-01/run-Y6aH1n/result.json",
+        "schemas/native-audio-delivery-receipt.json",
+        "artifacts/engine-product/N02/reliable-outputs-acceptance-IxkpJm/result.json",
+        "artifacts/engine-product/N02/studio-audio-delivery-8xuCw7/result.json",
+        "artifacts/engine-product/N02/studio-audio-delivery-ctOOaP/result.json",
+        "artifacts/engine-product/N02/audio-automatic-before/result.json",
+        "artifacts/engine-product/N02/player-audio-delivery-9vZW7y/result.json",
+        "artifacts/engine-product/N02/ordinary-reliable-CePVwC/result.json",
+        "artifacts/r10-architecture/rust-regression/run-HOs1mB/result.json"
+      ]
+    },
+    {
+      "id": "N03-01",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N03-01-A1",
+          "criterion": "普通 SDK 创建、查询、批量修改和销毁中立对象",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N03/world-sdk-acceptance-9bSzLx/result.json"
+          ]
+        },
+        {
+          "id": "N03-01-A2",
+          "criterion": "写后读、系统顺序、事件递送和随机种子结果可重复",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N03/world-sdk-acceptance-9bSzLx/result.json"
+          ]
+        },
+        {
+          "id": "N03-01-A3",
+          "criterion": "脚本异常、超时和异步遗留不产生虚假成功或部分提交",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N03/world-sdk-acceptance-9bSzLx/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "docs/development/contracts/N03-WORLD-SDK.md",
+        "artifacts/engine-product/N03/world-sdk-ASgCxe/result.json",
+        "artifacts/engine-product/N03/world-sdk-opYvcW/result.json",
+        "artifacts/engine-product/N03/world-sdk-acceptance-9bSzLx/result.json"
+      ]
+    },
+    {
+      "id": "N03-02",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N03-02-A1",
+          "criterion": "父对象变化同步影响子对象及查询结果",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N03/spatial-acceptance-mcsgA3/result.json"
+          ]
+        },
+        {
+          "id": "N03-02-A2",
+          "criterion": "增量索引与完整重建参照一致",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N03/spatial-acceptance-mcsgA3/result.json"
+          ]
+        },
+        {
+          "id": "N03-02-A3",
+          "criterion": "静态无变化场景不重复整世界计算",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N03/spatial-acceptance-mcsgA3/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "docs/development/contracts/N03-SPATIAL-PROPAGATION.md",
+        "artifacts/engine-product/N03/spatial-propagation-11ojrL/result.json",
+        "artifacts/engine-product/N03/spatial-propagation-Xuq4fJ/result.json",
+        "artifacts/engine-product/N03/spatial-acceptance-mcsgA3/result.json"
+      ]
+    },
+    {
+      "id": "N03-03",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N03-03-A1",
+          "criterion": "新进程恢复多个系统状态并按兼容元组重放",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N03/persistence-acceptance-v0xZqK/result.json"
+          ]
+        },
+        {
+          "id": "N03-03-A2",
+          "criterion": "坏档不部分覆盖，写入失败有回执",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N03/persistence-acceptance-v0xZqK/result.json"
+          ]
+        },
+        {
+          "id": "N03-03-A3",
+          "criterion": "场景退出使旧任务失效；无法恢复的求解器或外部副作用进入失败状态",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N03/persistence-acceptance-v0xZqK/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "docs/development/contracts/N03-PERSISTENCE-RECOVERY.md",
+        "artifacts/engine-product/N03/persistence-recovery-2N7FIH/result.json",
+        "artifacts/engine-product/N03/persistence-recovery-hwlYxW/result.json",
+        "artifacts/engine-product/N03/persistence-acceptance-v0xZqK/result.json"
+      ]
+    },
+    {
+      "id": "N04-01",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N04-01-A1",
+          "criterion": "弹跳、触发、碰撞层、绕障和斜面中立案例可运行",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N04/physics-acceptance-4PLkq0/result.json"
+          ]
+        },
+        {
+          "id": "N04-01-A2",
+          "criterion": "步长、变换刷新、根运动和接触事件可见阶段明确",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N04/physics-acceptance-4PLkq0/result.json"
+          ]
+        },
+        {
+          "id": "N04-01-A3",
+          "criterion": "错误配置、暂停和恢复按声明子集处理",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N04/physics-acceptance-4PLkq0/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "docs/development/contracts/N04-PHYSICS-MOVEMENT.md",
+        "artifacts/engine-product/N04/physics-movement-48JkVD/result.json",
+        "artifacts/engine-product/N04/physics-movement-zMET8t/result.json",
+        "artifacts/engine-product/N04/physics-acceptance-4PLkq0/result.json"
+      ]
+    },
+    {
+      "id": "N04-02",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N04-02-A1",
+          "criterion": "普通 SDK A 到 B 路径和跟随在两端运行",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N04/navigation-acceptance-gIEd8R/result.json"
+          ]
+        },
+        {
+          "id": "N04-02-A2",
+          "criterion": "更新目的地或取消后旧结果不能覆盖新请求",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N04/navigation-acceptance-gIEd8R/result.json"
+          ]
+        },
+        {
+          "id": "N04-02-A3",
+          "criterion": "不可达及超出动态更新范围有可处理失败",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N04/navigation-acceptance-gIEd8R/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "docs/development/contracts/N04-NAVIGATION-LIFECYCLE.md",
+        "artifacts/engine-product/N04/navigation-lifecycle-U3qhv7/result.json",
+        "artifacts/engine-product/N04/navigation-acceptance-gIEd8R/result.json"
+      ]
+    },
+    {
+      "id": "N04-03",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N04-03-A1",
+          "criterion": "多材质角色只推进一份实例状态，两个角色可处于不同状态",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N04/animation-acceptance-apwIAC/result.json"
+          ]
+        },
+        {
+          "id": "N04-03-A2",
+          "criterion": "动画事件不漏不重，玩法动作不随展示帧率变化",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N04/animation-acceptance-apwIAC/result.json"
+          ]
+        },
+        {
+          "id": "N04-03-A3",
+          "criterion": "挂点、根运动、暂停、切换和已声明 IK/变形子集有纵向验证",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N04/animation-acceptance-apwIAC/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "docs/development/contracts/N04-ANIMATION-SYNCHRONIZATION.md",
+        "artifacts/engine-product/N04/animation-synchronization-OEjU2J/result.json",
+        "artifacts/engine-product/N04/animation-synchronization-ASvHCR/result.json",
+        "artifacts/engine-product/N04/player-release-build-VvhiG2/result.json",
+        "artifacts/engine-product/N04/animation-synchronization-dM9Qvn/result.json",
+        "artifacts/engine-product/N04/animation-acceptance-apwIAC/result.json"
+      ]
+    },
+    {
+      "id": "N05-01",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N05-01-A1",
+          "criterion": "同一运行包在两端呈现声明一致的效果，差异显式记录",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N05/rendering-acceptance-wjyqhR/result.json"
+          ]
+        },
+        {
+          "id": "N05-01-A2",
+          "criterion": "透明深度、裁剪、资源 LOD 和相机行为符合限定子集",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N05/rendering-acceptance-wjyqhR/result.json"
+          ]
+        },
+        {
+          "id": "N05-01-A3",
+          "criterion": "一个材质变化不会重建全场景资源",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N05/rendering-acceptance-wjyqhR/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "artifacts/engine-product/N05/rendering-acceptance-wjyqhR/result.json",
+        "docs/development/contracts/N05-RENDERING-CAMERA-MATERIAL.md",
+        "docs/development/contracts/N05-STATIC-RESOURCE-LOD.md",
+        "docs/development/contracts/N05-STATIC-LOD-RESIDENCY.md"
+      ]
+    },
+    {
+      "id": "N05-02",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N05-02-A1",
+          "criterion": "窗口缩放、切场景和设备重建不显示旧代际结果",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N05/lifecycle-acceptance-UEuYRP/result.json"
+          ]
+        },
+        {
+          "id": "N05-02-A2",
+          "criterion": "失败候选保留上一完整画面或明确失败",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N05/lifecycle-acceptance-UEuYRP/result.json"
+          ]
+        },
+        {
+          "id": "N05-02-A3",
+          "criterion": "退出时 CPU/GPU 资源有明确所有者和终结证据",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N05/lifecycle-acceptance-UEuYRP/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "artifacts/engine-product/N05/lifecycle-acceptance-UEuYRP/result.json",
+        "docs/development/contracts/N05-GPU-WINDOW-LIFECYCLE.md"
+      ]
+    },
+    {
+      "id": "N05-03",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N05-03-A1",
+          "criterion": "中立菜单和动态列表在声明分辨率/DPI 下可读可操作",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N05/game-ui-acceptance-AmP7Kn/result.json"
+          ]
+        },
+        {
+          "id": "N05-03-A2",
+          "criterion": "中文显示、单字段增量更新与字体资源生命周期正确",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N05/game-ui-acceptance-AmP7Kn/result.json"
+          ]
+        },
+        {
+          "id": "N05-03-A3",
+          "criterion": "UI 开关、失焦和游戏输入不会双发或卡键",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N05/game-ui-acceptance-AmP7Kn/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "artifacts/engine-product/N05/game-ui-acceptance-AmP7Kn/result.json",
+        "docs/development/contracts/N05-GAME-UI-TEXT-FOCUS.md"
+      ]
+    },
+    {
+      "id": "N06-01",
+      "status": "IMPLEMENTING",
+      "acceptance": [
+        {
+          "id": "N06-01-A1",
+          "criterion": "声音按设备时钟连续播放，逻辑或画面迟缓不重复触发",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N06\\audio-progress-rWf4cT\\result.json"
+          ]
+        },
+        {
+          "id": "N06-01-A2",
+          "criterion": "并发限额、暂停和场景退出有实际听音及状态验证",
+          "status": "NOT_RUN",
+          "evidence": [
+            "artifacts\\engine-product\\N06\\audio-progress-rWf4cT\\result.json",
+            "artifacts/engine-product/N06/listening-xrqs_7i0/result.json",
+            "artifacts/engine-product/N06/listening-xrqs_7i0/user-response.json"
+          ]
+        },
+        {
+          "id": "N06-01-A3",
+          "criterion": "设备失效与恢复有终结结果；不可用设备项明确待测",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N06\\audio-progress-rWf4cT\\result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "artifacts\\engine-product\\N06\\audio-progress-rWf4cT\\result.json",
+        "docs/development/contracts/N06-VOICES-BUSES-DEVICES.md",
+        "docs/development/contracts/N06-UI-PROCESS-ADMISSION.md",
+        "docs/development/contracts/N06-AUDIO-CONCURRENCY.md",
+        "docs/development/contracts/N06-AUDIO-RENDER-STALL.md"
+      ]
+    },
+    {
+      "id": "N06-02",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N06-02-A1",
+          "criterion": "共享资源只做必要加载，损坏和缺失明确拒绝",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N06\\resource-acceptance-SanJjq\\result.json"
+          ]
+        },
+        {
+          "id": "N06-02-A2",
+          "criterion": "取消、修订和切场景后的旧结果不能重新入场",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N06\\resource-acceptance-SanJjq\\result.json"
+          ]
+        },
+        {
+          "id": "N06-02-A3",
+          "criterion": "CPU/GPU/音频占用分别计量，不混用文件大小代替实际资源",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N06\\resource-acceptance-SanJjq\\result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "artifacts\\engine-product\\N06\\resource-acceptance-SanJjq\\result.json",
+        "docs/development/contracts/N06-VERSIONED-RESOURCES.md"
+      ]
+    },
+    {
+      "id": "N06-03",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N06-03-A1",
+          "criterion": "普通关闭、失败关闭、重开均无旧会话消息串入",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N06\\retirement-acceptance-5tdOU1\\result.json"
+          ]
+        },
+        {
+          "id": "N06-03-A2",
+          "criterion": "保存/切场景/资源加载交错时可靠回执有终结结果",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N06\\retirement-acceptance-5tdOU1\\result.json"
+          ]
+        },
+        {
+          "id": "N06-03-A3",
+          "criterion": "资源自然回收在预算窗口内可测，不依赖强制 GC",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N06\\retirement-acceptance-5tdOU1\\result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "artifacts\\engine-product\\N06\\retirement-acceptance-5tdOU1\\result.json",
+        "docs/development/contracts/N06-CROSS-DOMAIN-RETIREMENT.md",
+        "docs/development/contracts/N06-PHYSICAL-INPUT-RELEASE.md"
+      ]
+    },
+    {
+      "id": "N07-01",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N07-01-A1",
+          "criterion": "引擎内部、编译器、guest、Studio、Player 五层支持一致",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N07\\sdk-content-acceptance-B8F72J\\result.json"
+          ]
+        },
+        {
+          "id": "N07-01-A2",
+          "criterion": "旧 SDK、未知能力和缺失依赖在准入时明确拒绝",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N07\\sdk-content-acceptance-B8F72J\\result.json"
+          ]
+        },
+        {
+          "id": "N07-01-A3",
+          "criterion": "构建包不依赖项目源目录且资源闭包完整",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N07\\sdk-content-acceptance-B8F72J\\result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "artifacts\\engine-product\\N07\\sdk-content-acceptance-B8F72J\\result.json",
+        "docs/development/contracts/N07-SDK-CONTENT-ADMISSION.md",
+        "docs/development/contracts/N07-STATIC-IMPORT-ADMISSION.md",
+        "docs/development/contracts/N07-SDK-LAYER-EVIDENCE.md"
+      ]
+    },
+    {
+      "id": "N07-02",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N07-02-A1",
+          "criterion": "人工和 AI 使用相同语义命令、权限和事务",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N07\\editor-preview-acceptance-nZdCaH\\result.json"
+          ]
+        },
+        {
+          "id": "N07-02-A2",
+          "criterion": "编辑后运行结果对应正确内容修订，旧会话输出失效",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N07\\editor-preview-acceptance-nZdCaH\\result.json"
+          ]
+        },
+        {
+          "id": "N07-02-A3",
+          "criterion": "构建、审查、文件扫描和 AI 调用不进入 Tick 热路径",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N07\\editor-preview-acceptance-nZdCaH\\result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "artifacts\\engine-product\\N07\\editor-preview-acceptance-nZdCaH\\result.json",
+        "docs/development/contracts/N07-EDITOR-PREVIEW-INTEGRATION.md"
+      ]
+    },
+    {
+      "id": "N07-03",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N07-03-A1",
+          "criterion": "无需 Node、Studio、AI 服务或网络即可运行",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N07\\standalone-acceptance-2jC8TZ\\result.json"
+          ]
+        },
+        {
+          "id": "N07-03-A2",
+          "criterion": "输入、声音、UI、场景和存档在独立进程内正确",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N07\\standalone-acceptance-2jC8TZ\\result.json"
+          ]
+        },
+        {
+          "id": "N07-03-A3",
+          "criterion": "普通入口与测量入口行为等价且版本绑定清楚",
+          "status": "PASS",
+          "evidence": [
+            "artifacts\\engine-product\\N07\\standalone-acceptance-2jC8TZ\\result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "artifacts\\engine-product\\N07\\standalone-acceptance-2jC8TZ\\result.json",
+        "docs/development/contracts/N07-STANDALONE-PLAYER.md"
+      ]
+    },
+    {
+      "id": "N08-01",
+      "status": "IMPLEMENTING",
+      "acceptance": [
+        {
+          "id": "N08-01-A1",
+          "criterion": "保留 20% 峰值余量及规定窗口 2% 私有提交增长额度",
+          "status": "NOT_RUN",
+          "evidence": []
+        },
+        {
+          "id": "N08-01-A2",
+          "criterion": "失败定位到所有者和分配路径，修复不减少原负载或隐藏峰值",
+          "status": "NOT_RUN",
+          "evidence": []
+        },
+        {
+          "id": "N08-01-A3",
+          "criterion": "无强制 GC 或有利重采样；退出与原功能语义仍正确",
+          "status": "NOT_RUN",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "docs/development/contracts/N08-MEMORY-ATTRIBUTION.md",
+        "artifacts/engine-product/N08/boundary-drift-qqaqdl1z/result.json",
+        "artifacts/engine-product/N08/boundary-drift-__3ovmos/result.json",
+        "docs/development/contracts/N08-MCP-ISOLATE-CAPACITY.md",
+        "artifacts/engine-product/N08/control-isolate-progress-lsKkKN/result.json",
+        "docs/development/contracts/N08-STUDIO-RENDERER-CAPACITY.md",
+        "docs/development/contracts/N08-STUDIO-BOUNDED-OBSERVER.md",
+        "docs/development/contracts/N08-STUDIO-EDITOR-CAPACITY.md",
+        "artifacts/engine-product/N08/studio-capacity-progress-Kcjzb4/result.json",
+        "docs/development/contracts/N08-STUDIO-OBSERVER-ISOLATE.md",
+        "docs/development/contracts/N08-STUDIO-OBSERVER-FAULT-CARDINALITY.md",
+        "docs/development/contracts/N08-STUDIO-MAIN-ALLOCATION-RATE.md",
+        "docs/development/contracts/N08-PUBLICATION-CHARGE-ALLOCATION.md",
+        "docs/development/contracts/N08-UI-BACKEND-READ-ALLOCATION.md",
+        "docs/development/contracts/N08-NATIVE-CONTROL-MEMORY.md",
+        "artifacts/engine-product/N08/studio-allocation-progress-4biM1P/result.json",
+        "docs/development/contracts/N08-JSON-SYNTAX-ALLOCATION.md",
+        "artifacts/engine-product/N08/studio-complete-group-failures-y9ru60ri/result.json",
+        "artifacts/engine-product/N08/studio-complete-group-failures-y0m3w39q/result.json",
+        "artifacts/engine-product/N08/studio-boundary-helper-gap-77b_knz7/result.json",
+        "artifacts/engine-product/N08/json-syntax-progress-M3NRdH/result.json",
+        "docs/development/contracts/N08-STUDIO-STARTUP-CAPACITY.md",
+        "docs/development/contracts/N08-STUDIO-STARTUP-SPACE-OBSERVATION.md",
+        "artifacts/engine-product/N08/studio-startup-progress-otJ5Eq/result.json",
+        "docs/development/contracts/N08-STUDIO-DESKTOP-STARTUP-JOURNEY.md",
+        "artifacts/engine-product/N08/studio-desktop-progress-Ht7uJB/result.json",
+        "docs/development/contracts/N08-STUDIO-STARTUP-MEMORY.md",
+        "artifacts/engine-product/N08/studio-startup-memory-progress-c_z5svhk/result.json",
+        "artifacts/engine-product/N08/studio-startup-memory-progress-3y49h9lk/result.json",
+        "artifacts/engine-product/N08/native-control-progress-qrlghnv8/result.json",
+        "artifacts/engine-product/N08/studio-startup-memory-progress-fu03qjhw/result.json",
+        "artifacts/engine-product/N08/studio-startup-memory-progress-a9mnsffh/result.json",
+        "artifacts/engine-product/N08/native-control-attribution-progress-vlt3sp2u/result.json",
+        "docs/development/contracts/N08-NATIVE-CONTROL-ATTRIBUTION.json",
+        "docs/development/contracts/N08-STUDIO-OVERLOAD-ATTRIBUTION.md",
+        "artifacts/engine-product/N08/studio-host-attribution-progress-7g8ne7j9/result.json",
+        "artifacts/engine-product/N08/native-control-child-progress-kukik3l_/result.json",
+        "docs/development/contracts/N08-NATIVE-CONTROL-CHILD-WORKERS.json",
+        "artifacts/engine-product/N08/history-stream-progress-_jswtmsx/result.json",
+        "docs/development/contracts/N08-HISTORY-STREAMED-PERSISTENCE.md",
+        "artifacts/engine-product/N08/studio-transport-progress-2kj5kicg/result.json",
+        "docs/development/contracts/N08-STUDIO-TRANSPORT-ATTRIBUTION.md",
+        "docs/development/contracts/N08-HISTORY-STREAM-STUDIO-QUALIFICATION.json",
+        "artifacts/engine-product/N08/studio-startup-memory-progress-7vixzneg/result.json",
+        "artifacts/engine-product/N08/studio-gpu-failure-xhqb113m/result.json",
+        "docs/development/contracts/N08-STUDIO-GPU-ALLOCATION-ATTRIBUTION.json",
+        "artifacts/engine-product/N08/studio-gpu-attribution-progress-9xhtffa7/result.json",
+        "docs/development/contracts/N08-STUDIO-COMPOSITOR-CAPACITY.json",
+        "artifacts/engine-product/N08/studio-startup-memory-progress-h4xyw3o3/result.json",
+        "artifacts/engine-product/N08/compositor-progress-ipjboz42/result.json",
+        "artifacts/engine-product/N08/compositor-integration-jqao7ni5/result.json",
+        "docs/development/contracts/N08-COMPOSITOR-RESIDUAL-ATTRIBUTION.json",
+        "artifacts/engine-product/N08/gpu-native-heap-progress-3j_mto4r/result.json",
+        "docs/development/contracts/N08-GPU-NATIVE-HEAP-ATTRIBUTION.json",
+        "artifacts/engine-product/N08/gpu-sparse-heap-progress-exso_woq/result.json",
+        "docs/development/contracts/N08-GPU-NATIVE-HEAP-SPARSE.json",
+        "artifacts/engine-product/N08/studio-startup-memory-progress-ttfbfw8y/result.json",
+        "artifacts/engine-product/N08/ui-stable-shell-progress-o5jyn0sc/result.json",
+        "artifacts/engine-product/N08/ui-stable-shell-integration-8ugnq0iu/result.json",
+        "docs/development/contracts/N08-UI-STABLE-SHELL.json",
+        "docs/development/contracts/N08-UI-STABLE-SHELL-QUALIFICATION.json",
+        "artifacts/engine-product/N08/stable-shell-gpu-failure-pijdvs_4/result.json",
+        "artifacts/engine-product/N08/stable-shell-acceptance-negative-3lo888ad/result.json",
+        "artifacts/engine-product/N08/stable-shell-gpu-pairs-progress-ex7vbheh/result.json",
+        "docs/development/contracts/N08-STABLE-SHELL-GPU-PAIRS.json",
+        "artifacts/engine-product/N08/studio-css-experiment-review-6xs2h133/result.json",
+        "docs/development/contracts/N08-STUDIO-STATIC-DECORATION.json",
+        "artifacts/engine-product/N08/studio-card-clip-progress-xlyksvp2/result.json",
+        "artifacts/engine-product/N08/studio-card-clip-integration-88jm0f4x/result.json",
+        "docs/development/contracts/N08-STUDIO-CARD-CLIP-INTEGRATION.json",
+        "artifacts/engine-product/N08/studio-owner-failure-0an1vw9q/result.json",
+        "artifacts/engine-product/N08/card-clip-acceptance-negative-lmnf247l/result.json",
+        "artifacts/engine-product/N08/ui-glyph-raster-progress-vzan8oum/result.json",
+        "artifacts/engine-product/N08/ui-glyph-raster-integration-2_wyq860/result.json",
+        "docs/development/contracts/N08-UI-GLYPH-RASTER.json",
+        "docs/development/contracts/N08-UI-GLYPH-RASTER-QUALIFICATION.json",
+        "artifacts/engine-product/N08/glyph-raster-acceptance-negative-8zbtys2q/result.json",
+        "artifacts/engine-product/N08/glyph-raster-owner-progress-165d5fq4/result.json",
+        "artifacts/engine-product/N08/studio-owner-failure-tbadmu0o/result.json",
+        "docs/development/contracts/N08-GLYPH-RASTER-OWNER-PAIRS.json",
+        "artifacts/engine-product/N08/studio-metric-flow-progress-p2r53unk/result.json",
+        "artifacts/engine-product/N08/studio-metric-flow-integration-_ljhtr8y/result.json",
+        "docs/development/contracts/N08-STUDIO-METRIC-FLOW.json",
+        "docs/development/contracts/N08-STUDIO-METRIC-FLOW-QUALIFICATION.json",
+        "artifacts/engine-product/N08/metric-flow-acceptance-negative-7503854i/result.json",
+        "artifacts/engine-product/N08/metric-flow-owner-progress-9px54e6j/result.json",
+        "artifacts/engine-product/N08/studio-owner-failure-_haoyh3o/result.json",
+        "artifacts/engine-product/N08/metric-flow-heap-progress-but4cfot/result.json",
+        "docs/development/contracts/N08-METRIC-FLOW-GPU-HEAP.json",
+        "docs/development/contracts/N08-STUDIO-PAINT-PATH-INVENTORY.json",
+        "artifacts/engine-product/N08/paint-experiment-progress-i2c9h0hd/result.json",
+        "artifacts/engine-product/N08/current-paint-trace-progress-0uyhpvif/result.json",
+        "docs/development/contracts/N08-STUDIO-CURRENT-PAINT-TRACE.json",
+        "artifacts/engine-product/N08/ui-canvas-pool-progress-v70buad6/result.json",
+        "artifacts/engine-product/N08/ui-canvas-pool-integration-on0mmv7e/result.json",
+        "docs/development/contracts/N08-UI-CANVAS-POOL.json",
+        "docs/development/contracts/N08-UI-CANVAS-POOL-QUALIFICATION.json",
+        "artifacts/engine-product/N08/canvas-pool-acceptance-negative-9afnj0xj/result.json",
+        "artifacts/engine-product/N08/ui-canvas-pool-owner-progress-oeapztu_/result.json",
+        "artifacts/engine-product/N08/studio-panel-layer-progress-xrfpo02d/result.json",
+        "artifacts/engine-product/N08/canvas-pool-heap-progress-nfbrr0le/result.json",
+        "artifacts/engine-product/N08/heap-admin-response-20261018.json"
+      ]
+    },
+    {
+      "id": "N08-04",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N08-04-A1",
+          "criterion": "同一中立 mixed 源、种子、SDK、角色/部件/资源、1280×720 DPI1，逐项核验两端实际功能交付；缺失项不伪报同负载",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N08/same-load-comparison-ch_d2u9w/result.json"
+          ]
+        },
+        {
+          "id": "N08-04-A2",
+          "criterion": "顺序采集 Player 与 Studio 普通入口，分别报告 Tick、展示间隔、CPU/GPU/呈现边界、积压及正常退出；保留失败与原始记录",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N08/same-load-comparison-ch_d2u9w/result.json"
+          ]
+        },
+        {
+          "id": "N08-04-A3",
+          "criterion": "对照结论绑定当前源与产物并确定 N08-05/06 改造边界；基线不要求先通过最终性能资格",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N08/same-load-comparison-ch_d2u9w/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "artifacts/engine-product/N08/same-load-comparison-ch_d2u9w/result.json"
+      ]
+    },
+    {
+      "id": "N08-05",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N08-05-A1",
+          "criterion": "普通 Studio 启动与独立 Player 执行同一运行内容和已验证呈现能力；无每 Tick 编辑器往返依赖",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N08/native-preview-integration-uHNSkC/result.json",
+            "artifacts/engine-product/N08/native-preview-final-unit.log",
+            "artifacts/engine-product/N08/native-preview-final-types.log"
+          ]
+        },
+        {
+          "id": "N08-05-A2",
+          "criterion": "输入焦点、暂停/单步/恢复、停止/重启/换场景、失败会话和旧结果失效通过实际入口验证",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N08/native-preview-integration-uHNSkC/result.json",
+            "artifacts/engine-product/N08/native-preview-final-unit.log",
+            "artifacts/engine-product/N08/native-preview-final-types.log"
+          ]
+        },
+        {
+          "id": "N08-05-A3",
+          "criterion": "可靠音频/存档回执完整，资源及子进程正常回收；Player 不访问活 world，不引入第二运行库或 SDK",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N08/native-preview-integration-uHNSkC/result.json",
+            "artifacts/engine-product/N08/native-preview-final-unit.log",
+            "artifacts/engine-product/N08/native-preview-final-types.log"
+          ]
+        }
+      ],
+      "evidence": [
+        "docs/architecture/0030-shared-native-game-host.md",
+        "docs/development/contracts/N08-NATIVE-GAME-HOST.json",
+        "artifacts/engine-product/N08/native-game-host-lifecycle-9Ctbgc/result.json",
+        "artifacts/engine-product/N08/native-preview-service-lpmwyC/result.json",
+        "artifacts/engine-product/N08/native-preview-studio-e9F3Ij/capture-QGFc4z/result.json",
+        "artifacts/engine-product/N08/native-preview-integration-uHNSkC/result.json",
+        "docs/development/contracts/N08-NATIVE-SCENE-RESUME.json",
+        "docs/development/contracts/N08-NATIVE-PREVIEW-SCENE.json"
+      ]
+    },
+    {
+      "id": "N08-06",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N08-06-A1",
+          "criterion": "冻结阶段依赖后验证权威顺序、根运动/事件/命中语义及视觉姿态等价性；移交不改变玩法",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N08/immutable-mesh-source-baseline/parser-preservation.json",
+            "artifacts/engine-product/N08/immutable-mesh-targeted-summary.json",
+            "artifacts/engine-product/N08/native-path-image-lifecycle-ouoofson/result.json",
+            "artifacts/engine-product/N08/native-preview-integration-OUTjXn/result.json"
+          ]
+        },
+        {
+          "id": "N08-06-A2",
+          "criterion": "实际输入因果、帧龄、队列容量、取消/换场景/设备失效和失败处理通过；可靠事件不被展示合并丢失",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N08/immutable-mesh-checks-geqd7pma/result.json",
+            "artifacts/engine-product/N08/native-presentation-coalescing-9fz99pk2/pose-publication-age.json",
+            "artifacts/engine-product/N08/native-mixed-input-ZgtGMq/capture-9o0jaewb/result.json",
+            "artifacts/engine-product/N08/native-path-image-lifecycle-ouoofson/result.json",
+            "artifacts/engine-product/N08/native-preview-integration-OUTjXn/result.json"
+          ]
+        },
+        {
+          "id": "N08-06-A3",
+          "criterion": "普通路径实测证明关键等待或重复工作减少且无行为退化；不以纯函数测试或候选诊断代替集成",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N08/native-presentation-coalescing-9fz99pk2/verified-path.json",
+            "artifacts/engine-product/N08/native-presentation-coalescing-9fz99pk2/after/window/result.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "docs/development/contracts/N08-NATIVE-CRITICAL-PATH.json",
+        "artifacts/engine-product/N08/native-preview-input-persistence-M39kID/result.json",
+        "artifacts/engine-product/N08/native-critical-path-observer-a20a8b8f/analysis.json",
+        "artifacts/engine-product/N08/drawable-admission-observer-903dabf0/analysis.json",
+        "artifacts/engine-product/N08/native-mesh-cache-comparison-8r29a5_i/rejection.json",
+        "artifacts/engine-product/N08/native-mixed-input-eTpFmH/capture-hp9l2_o1/result.json",
+        "docs/development/contracts/N08-IMMUTABLE-MESH-REUSE.json",
+        "artifacts/engine-product/N08/immutable-mesh-targeted-summary.json",
+        "artifacts/engine-product/N08/native-mesh-cache-comparison-hkn6nkus/comparison.json",
+        "artifacts/engine-product/N08/native-mesh-cache-comparison-hkn6nkus/duplicate-presentation-analysis.json",
+        "docs/development/contracts/N08-NATIVE-PRESENTATION-COALESCING.json",
+        "artifacts/engine-product/N08/immutable-mesh-checks-geqd7pma/result.json",
+        "artifacts/engine-product/N08/native-presentation-coalescing-9fz99pk2/verified-path.json",
+        "artifacts/engine-product/N08/native-path-image-lifecycle-ouoofson/result.json",
+        "artifacts/engine-product/N08/native-preview-integration-OUTjXn/result.json",
+        "artifacts/engine-product/N08/native-mixed-input-ZgtGMq/capture-9o0jaewb/result.json",
+        "artifacts/engine-product/N08/native-presentation-coalescing-9fz99pk2/pose-publication-age.json",
+        "artifacts/engine-product/N08/native-presentation-coalescing-9fz99pk2/after/commit-window/result.json",
+        "artifacts/engine-product/N08/native-presentation-coalescing-9fz99pk2/before/commit-window/result.json",
+        "artifacts/engine-product/N08/native-presentation-coalescing-9fz99pk2/frame-count-comparison-failure.json"
+      ]
+    },
+    {
+      "id": "N08-07",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N08-07-A1",
+          "criterion": "普通Studio/Player实际使用提取边界，权威顺序、可靠事件、必要校验和失败处理等价；实际依赖门禁通过",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N08/host-services-verification-2k39l4lc/progress.json",
+            "artifacts/engine-product/N08/immutable-mesh-checks-9p0jrwsd/result.json",
+            "artifacts/engine-product/N08/native-preview-integration-sQomju/result.json",
+            "artifacts/r10-architecture/P68-01/run-RQ5wPe/result.json",
+            "artifacts/engine-product/N08/host-services-verification-x7_flstk/acceptance.json"
+          ]
+        },
+        {
+          "id": "N08-07-A2",
+          "criterion": "输入因果、暂停单步恢复、取消关闭、场景替换及受影响设备/资源生命周期通过",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N08/host-services-verification-2k39l4lc/progress.json",
+            "artifacts/engine-product/N08/immutable-mesh-checks-9p0jrwsd/result.json",
+            "artifacts/engine-product/N08/native-preview-integration-sQomju/result.json",
+            "artifacts/engine-product/N08/async-save-close-LzseoT/result.json",
+            "artifacts/engine-product/N08/native-path-image-lifecycle-oaqxsqpu/result.json",
+            "artifacts/engine-product/N08/native-save-input-67qEpK/capture-livwjv0t/result.json",
+            "artifacts/engine-product/N08/studio-ordinary-input-cfPib7/summary.json",
+            "artifacts/engine-product/N08/native-pose-input-qoIk8l/pose-input-progress.json",
+            "artifacts/engine-product/N08/host-services-verification-x7_flstk/acceptance.json"
+          ]
+        },
+        {
+          "id": "N08-07-A3",
+          "criterion": "当前版本同负载输入P95≤100ms、完整帧CPU P95≤16.7ms并验证既定60Hz档案；提交/呈现/GPU分别报告，失败与未测保留",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N08/host-services-verification-5wgj6r0x/progress.json",
+            "artifacts/engine-product/N08/frame-retirement-baseline-hjp4q0el/baseline.json",
+            "artifacts/engine-product/N08/host-services-verification-x7_flstk/acceptance.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "docs/architecture/0031-host-services-platform-boundaries.md",
+        "artifacts/engine-product/N08/host-services-baseline-b8ddlmyd/baseline.json",
+        "docs/development/contracts/N08-HOST-SERVICE-BOUNDARY.json",
+        "artifacts/engine-product/N08/host-services-verification-3z4dpc4q/progress.json",
+        "artifacts/engine-product/N08/host-services-verification-3z4dpc4q/targeted.json",
+        "artifacts/engine-product/N08/native-preview-integration-91gTjV/result.json",
+        "artifacts/engine-product/N08/native-path-image-lifecycle-06vb1kow/result.json",
+        "artifacts/engine-product/N08/host-control-wait-BCsUMu/result.json",
+        "artifacts/engine-product/N08/host-services-verification-3z4dpc4q/after/commit-window/result.json",
+        "artifacts/engine-product/N08/host-services-verification-3z4dpc4q/after/window/result.json",
+        "artifacts/engine-product/N08/native-mixed-input-EjXAQq/capture-d4q_t2n8/result.json",
+        "artifacts/r10-architecture/P68-01/run-mdUE35/result.json",
+        "docs/development/contracts/N08-SAVE-PHASE-OBSERVATION.json",
+        "docs/development/contracts/N08-SAVE-BORROWED-ENCODING.json",
+        "artifacts/engine-product/N08/host-services-verification-axlmtnjx/save-phases.json",
+        "artifacts/engine-product/N08/host-services-verification-97j9d5ny/progress.json",
+        "artifacts/engine-product/N08/host-services-verification-97j9d5ny/save-encoding-comparison.json",
+        "artifacts/engine-product/N08/host-services-verification-2k39l4lc/progress.json",
+        "docs/development/contracts/N08-HOST-ASYNC-SAVE.json",
+        "docs/development/contracts/N08-HOST-ASYNC-SAVE-WAIT.json",
+        "docs/development/contracts/N08-ASYNC-SAVE-INPUT-OVERLAP.json",
+        "artifacts/engine-product/N08/native-preview-integration-sQomju/result.json",
+        "artifacts/r10-architecture/P68-01/run-RQ5wPe/result.json",
+        "docs/development/contracts/N08-STUDIO-ORDINARY-INPUT.json",
+        "artifacts/engine-product/N08/studio-ordinary-input-cfPib7/summary.json",
+        "artifacts/engine-product/N08/native-pose-input-qoIk8l/pose-input-progress.json",
+        "artifacts/engine-product/N08/host-services-verification-5wgj6r0x/progress.json",
+        "docs/development/contracts/N08-NATIVE-HOST-OBSERVATION.json",
+        "docs/development/contracts/N08-FRAME-PROFILE-RETIREMENT.json",
+        "artifacts/engine-product/N08/host-services-verification-x7_flstk/acceptance.json"
+      ]
+    },
+    {
+      "id": "N08-08",
+      "status": "DONE",
+      "acceptance": [
+        {
+          "id": "N08-08-A1",
+          "criterion": "普通Studio/Player实际使用提取边界，权威顺序、可靠事件、必要校验和失败处理等价；实际依赖门禁通过",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N08/host-services-verification-jd82j7tf/acceptance.json"
+          ]
+        },
+        {
+          "id": "N08-08-A2",
+          "criterion": "输入因果、暂停单步恢复、取消关闭、场景替换及受影响设备/资源生命周期通过",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N08/host-services-verification-jd82j7tf/acceptance.json"
+          ]
+        },
+        {
+          "id": "N08-08-A3",
+          "criterion": "当前版本同负载输入P95≤100ms、完整帧CPU P95≤16.7ms并验证既定60Hz档案；提交/呈现/GPU分别报告，失败与未测保留",
+          "status": "PASS",
+          "evidence": [
+            "artifacts/engine-product/N08/host-services-verification-jd82j7tf/acceptance.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "docs/architecture/0031-host-services-platform-boundaries.md",
+        "artifacts/engine-product/N08/host-services-baseline-b8ddlmyd/baseline.json",
+        "docs/development/contracts/N08-RENDER-RESOURCE-SERVICES.json",
+        "artifacts/engine-product/N08/immutable-mesh-checks-5f7inni0/result.json",
+        "artifacts/engine-product/N08/immutable-mesh-checks-v9qvnakz/result.json",
+        "artifacts/engine-product/N08/render-resource-device-ix5ls775/result.json",
+        "artifacts/r10-architecture/P68-01/run-EVBkMc/result.json",
+        "artifacts/engine-product/N08/render-resource-services-baseline-esb6avg8/original-assertion-preservation.json",
+        "artifacts/engine-product/N08/host-services-verification-jd82j7tf/acceptance.json"
+      ]
+    },
+    {
+      "id": "N08-09",
+      "status": "IMPLEMENTING",
+      "acceptance": [
+        {
+          "id": "N08-09-A1",
+          "criterion": "普通Studio/Player实际使用提取边界，权威顺序、可靠事件、必要校验和失败处理等价；实际依赖门禁通过",
+          "status": "NOT_RUN",
+          "evidence": []
+        },
+        {
+          "id": "N08-09-A2",
+          "criterion": "输入因果、暂停单步恢复、取消关闭、场景替换及受影响设备/资源生命周期通过",
+          "status": "NOT_RUN",
+          "evidence": []
+        },
+        {
+          "id": "N08-09-A3",
+          "criterion": "当前版本同负载输入P95≤100ms、完整帧CPU P95≤16.7ms并验证既定60Hz档案；提交/呈现/GPU分别报告，失败与未测保留",
+          "status": "NOT_RUN",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "docs/architecture/0031-host-services-platform-boundaries.md",
+        "artifacts/engine-product/N08/host-services-baseline-b8ddlmyd/baseline.json",
+        "docs/development/contracts/N08-PLATFORM-BACKENDS.json",
+        "artifacts/engine-product/N08/platform-backend-baseline-3n3wr6wy/baseline.json",
+        "artifacts/engine-product/N08/immutable-mesh-checks-mitwqlic/result.json",
+        "artifacts/engine-product/N08/platform-backend-check-fw914_96/result.json",
+        "artifacts/engine-product/N08/platform-backend-baseline-3n3wr6wy/original-assertion-preservation.json",
+        "artifacts/engine-product/N08/host-services-verification-4didkcti/service-ordinary-results.json",
+        "artifacts/engine-product/N08/preview-terminal-race-L9ZBmc/result.json",
+        "docs/development/contracts/N08-PREVIEW-TERMINAL-ORDER.json",
+        "artifacts/engine-product/N08/preview-terminal-race-XwIgQL/result.json",
+        "artifacts/engine-product/N08/immutable-mesh-checks-7hqrdx1m/result.json",
+        "artifacts/engine-product/N08/host-services-verification-hngmc6t_/service-ordinary-results.json",
+        "artifacts/engine-product/N08/studio-pose-input-Gyq4IV/capture-TYLMIN/result.json",
+        "artifacts/engine-product/N08/pose-hold-failure-baseline-7lyttg4q/baseline.json",
+        "artifacts/engine-product/N08/pose-admission-diagnostic-c49jjwl3/causal-review.json",
+        "docs/development/contracts/N08-POSE-INPUT-ADMISSION-TRACE.json",
+        "artifacts/engine-product/N08/host-services-verification-9ee5u1mm/detached-pose-acceptance.json",
+        "artifacts/engine-product/N08/host-services-verification-9ee5u1mm/tick-preparation-review.json"
+      ]
+    },
+    {
+      "id": "N08-02",
+      "status": "IMPLEMENTING",
+      "acceptance": [
+        {
+          "id": "N08-02-A1",
+          "criterion": "事前绑定硬件、负载和方法，60 Hz 档案持续提交达标",
+          "status": "NOT_RUN",
+          "evidence": []
+        },
+        {
+          "id": "N08-02-A2",
+          "criterion": "完整帧 P95≤16.7ms、输入到可见 P95≤100ms，度量边界明确",
+          "status": "NOT_RUN",
+          "evidence": []
+        },
+        {
+          "id": "N08-02-A3",
+          "criterion": "CPU 回调、GPU 完成、真实呈现分别判定；不可执行设备项不伪报通过",
+          "status": "NOT_RUN",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "artifacts/engine-product/N08/host-performance-baseline-progress-bsl5gkoe/result.json",
+        "artifacts/engine-product/N08/player-commit-clock-progress-0xr3ik6u/result.json",
+        "artifacts/engine-product/N08/studio-commit-clock-progress-97nq00cv/result.json",
+        "artifacts/engine-product/N08/studio-window-clock-progress-lnn3ldya/result.json",
+        "artifacts/engine-product/N08/host-deadline-progress-or39v29p/result.json",
+        "artifacts/engine-product/N08/engine-profile-progress-jak8gdbh/result.json",
+        "artifacts/engine-product/N08/owned-hotpath-progress-xqktnf02/result.json",
+        "artifacts/engine-product/N08/query-copy-progress-m7cpdqxq/result.json",
+        "artifacts/engine-product/N08/pose-source-progress-3y3ogkvo/result.json",
+        "artifacts/engine-product/N08/workspace-metadata-progress-1dxkanlx/result.json",
+        "artifacts/engine-product/N08/renderer-cadence-progress-_qq9ugim/result.json",
+        "artifacts/engine-product/N08/numeric-borrow-progress-uzlns7zb/result.json",
+        "artifacts/engine-product/N08/worker-layout-progress-0lzn04qu/result.json",
+        "artifacts/engine-product/N08/schedule-gc-progress-k3ueudvc/result.json",
+        "artifacts/engine-product/N08/schedule-gc-progress-k3ueudvc/interval-attribution.json",
+        "artifacts/engine-product/N08/owned-label-progress-uue0lpb_/result.json",
+        "artifacts/engine-product/N08/stable-animation-progress-iyyy536m/result.json",
+        "artifacts/engine-product/N08/stable-animation-delivery-progress-ql94vlpd/result.json",
+        "artifacts/engine-product/N08/publication-membership-progress-dfetq4vy/result.json",
+        "artifacts/engine-product/N08/main-pulse-cpu-progress-7ng6rls2/result.json",
+        "artifacts/engine-product/N08/advance-controller-progress-eime5wdf/result.json",
+        "artifacts/engine-product/N08/compound-timeline-progress-f4ocyal3/result.json",
+        "artifacts/engine-product/N08/native-compound-cost-progress-p7wuxwfr/result.json",
+        "artifacts/engine-product/N08/committed-presentation-borrow-progress-_6jv5nx2/result.json",
+        "artifacts/engine-product/N08/native-pose-layout-progress-asauu7bk/result.json",
+        "artifacts/engine-product/N08/native-pose-layout-cost-progress-iqx9rmtk/result.json",
+        "artifacts/engine-product/N08/layout-main-profile-progress-qo0o9ghf/result.json",
+        "artifacts/engine-product/N08/transferred-scalar-charge-progress-kt9aeeev/result.json",
+        "artifacts/engine-product/N08/renderer-retention-progress-jcbtv_4o/result.json",
+        "artifacts/engine-product/N08/presentation-continuation-progress-oe0s1a7l/result.json",
+        "artifacts/engine-product/N08/viewport-owner-progress-mexup4nr/result.json",
+        "artifacts/engine-product/N08/early-candidate-progress-x6fck1uv/result.json",
+        "artifacts/engine-product/N08/worker-stdio-progress-pugshkqg/result.json",
+        "artifacts/engine-product/N08/worker-render-fields-progress-pxwgx38i/result.json",
+        "artifacts/engine-product/N08/worker-render-field-index-progress-hd4idxk5/result.json",
+        "artifacts/engine-product/N08/native-animation-binding-progress-l7mqd4s0/result.json",
+        "artifacts/engine-product/N08/animation-clock-sharing-progress-5c9qu5fi/result.json",
+        "artifacts/engine-product/N08/clock-sharing-presets-5h5pmacc/result.json",
+        "artifacts/engine-product/N08/numeric-lane-identity-progress-8m306cmu/result.json",
+        "artifacts/engine-product/N08/current-presentation-timeline-progress-ja7f4dbg/result.json",
+        "artifacts/engine-product/N08/controller-gpu-timeline-progress-wenwhfel/result.json",
+        "artifacts/engine-product/N08/runtime-control-ack-progress-20_j8i7_/result.json",
+        "artifacts/engine-product/N08/frustum-version-hit-progress-i4gl6yq7/result.json",
+        "artifacts/engine-product/N08/palette-storage-progress-rpgox8nz/result.json",
+        "artifacts/engine-product/N08/shadow-matrix-borrow-progress-4d2ih8tp/result.json",
+        "artifacts/engine-product/N08/bounds-version-progress-y4w1wyia/result.json",
+        "artifacts/engine-product/N08/owned-constraint-progress-mh_9ie_d/result.json",
+        "artifacts/engine-product/N08/owned-constraint-paired-progress-hxev4lox/result.json",
+        "artifacts/engine-product/N08/presentation-load-progress-6l4w8240/result.json",
+        "artifacts/engine-product/N08/presentation-load-progress-corrected-_j4d1sl1/result.json",
+        "artifacts/engine-product/N08/input-composed-progress-5sr1mwq5/result.json",
+        "artifacts/engine-product/N08/binding-admission-progress-ebmutx53/result.json",
+        "artifacts/engine-product/N08/render-port-fields-progress-xszl5jb4/result.json",
+        "artifacts/engine-product/N08/render-projection-progress-o7xj8vcm/result.json",
+        "artifacts/engine-product/N08/dynamic-native-trace-progress-ybe_pkpv/result.json",
+        "artifacts/engine-product/N08/projection-source-reads-progress-bctj2ta4/result.json",
+        "artifacts/engine-product/N08/publication-overlap-progress-zd2y0ylg/result.json",
+        "artifacts/engine-product/N08/production-publication-progress-6j_7k__2/result.json",
+        "artifacts/engine-product/N08/input-presentation-progress-ubxk3zqu/result.json",
+        "artifacts/engine-product/N08/shell-synchronized-progress-x9zf1haz/result.json",
+        "artifacts/engine-product/N08/synchronized-input-followup-0q8eayes/result.json",
+        "artifacts/engine-product/N08/synchronized-cost-experiments-iqwruv2r/result.json",
+        "artifacts/engine-product/N08/draw-backpressure-progress-sv6sro33/result.json",
+        "artifacts/engine-product/N08/draw-cutover-experiments-s1pjruxq/result.json",
+        "artifacts/engine-product/N08/input-cpu-phases-progress-0nn12_7f/result.json",
+        "artifacts/engine-product/N08/output-cost-finite-sum-progress-g8utcp9q/result.json",
+        "artifacts/engine-product/N08/palette-admission-progress-wgab5vhw/result.json",
+        "artifacts/engine-product/N08/gpu-preparation-overlap-progress-zecgqc24/result.json",
+        "artifacts/engine-product/N08/current-renderer-cpu-progress-26pgwifp/result.json",
+        "artifacts/engine-product/N08/private-ownership-proof-progress-gqa7evhk/result.json",
+        "artifacts/engine-product/N08/numeric-visit-epoch-progress-2p8jzr23/result.json",
+        "artifacts/engine-product/N08/preparation-poll-cadence-progress-e50emu99/result.json",
+        "artifacts/engine-product/N08/input-gpu-timing-progress-kz49ab25/result.json",
+        "artifacts/engine-product/N08/joint-matrix-reuse-progress-jykt839q/result.json",
+        "artifacts/engine-product/N08/skinning-static-lanes-progress-s7xz6ecg/result.json",
+        "artifacts/engine-product/N08/controller-gpu-stages-progress-yczdn095/result.json",
+        "artifacts/engine-product/N08/contiguous-output-progress-pxw7dae9/result.json",
+        "artifacts/engine-product/N08/instanced-output-progress-2eorn8lg/result.json",
+        "artifacts/engine-product/N08/main-scalar-profile-progress-p64iu03o/result.json",
+        "artifacts/engine-product/N08/frame-validation-progress-o1mrcecx/result.json",
+        "artifacts/engine-product/N08/frame-matrix-row-progress-r_4jyd4l/result.json",
+        "artifacts/engine-product/N08/direct-matrix-receive-progress-bym1wsrn/result.json",
+        "artifacts/engine-product/N08/validation-phases-worker-progress-q3mkwd5m/result.json",
+        "artifacts/engine-product/N08/selected-validation-worker-progress-4xqtslij/result.json",
+        "artifacts/engine-product/N08/candidate-latency-cutover-progress-6qztfr4z/result.json",
+        "artifacts/engine-product/N08/input-queue-progress-ezjnubzl/result.json",
+        "artifacts/engine-product/N08/input-draw-aware-progress-11put3v_/result.json",
+        "artifacts/engine-product/N08/instanced-overlap-progress-q11wr9a9/result.json",
+        "artifacts/engine-product/N08/gpu-service-progress-wahpi9bb/result.json",
+        "artifacts/engine-product/N08/instanced-output-usage-progress-hwv198vf/result.json",
+        "artifacts/engine-product/N08/primitive-stable-progress-yzzphy_f/result.json",
+        "artifacts/engine-product/N08/private-own-traversal-progress-tz_97ybt/result.json",
+        "artifacts/engine-product/N08/private-child-progress-q6runtm8/result.json",
+        "artifacts/engine-product/N08/raf-shadow-progress-e9winl2o/result.json",
+        "artifacts/engine-product/N08/raf-visibility-progress-q9ter9yz/result.json",
+        "artifacts/engine-product/N08/whole-frame-gpu-progress-ktb5kiws/result.json",
+        "artifacts/engine-product/N08/callback-queue-progress-6rg3f4lq/result.json",
+        "artifacts/engine-product/N08/browser-task-receiver-progress-h30a3gzq/result.json",
+        "artifacts/engine-product/N08/private-patch-progress-kynd12_s/result.json",
+        "artifacts/engine-product/N08/pose-content-progress-o4fahcrv/result.json",
+        "artifacts/engine-product/N08/viewport-content-progress-vtwlb1h1/result.json",
+        "artifacts/engine-product/N08/numeric-wasm-progress-zlfy5via/result.json",
+        "artifacts/engine-product/N08/numeric-wasm-integration-progress-pko64vgx/result.json",
+        "artifacts/engine-product/N08/content-stable-cpu-progress-hap6i2j0/result.json",
+        "artifacts/engine-product/N08/primitive-private-progress-q_orir4d/result.json",
+        "artifacts/engine-product/N08/primitive-plan-progress-4qijy6uf/result.json",
+        "artifacts/engine-product/N08/input-diagnostics-off-progress-m0yjnizh/result.json",
+        "artifacts/engine-product/N08/resource-dependency-progress-ck2p6_go/result.json",
+        "artifacts/engine-product/N08/gpu-summary-progress-c9upiczn/result.json",
+        "artifacts/engine-product/N08/gpu-feedback-progress-p6qfmhmz/result.json",
+        "artifacts/engine-product/N08/gpu-morph-progress-1y40nzb0/result.json",
+        "artifacts/engine-product/N08/skin-lifecycle-progress-3330h613/result.json",
+        "artifacts/engine-product/N08/certificate-copy-progress-ky8cntbo/result.json",
+        "artifacts/engine-product/N08/current-presentation-queue-progress-stkqek0_/result.json",
+        "artifacts/engine-product/N08/certificate-direct-unpack-progress-2b_mcj45/result.json",
+        "artifacts/engine-product/N08/current-studio-presets-progress-e9vihexa/result.json",
+        "artifacts/engine-product/N08/player-engine-partial-progress-tfwo6xze/result.json",
+        "artifacts/engine-product/N08/player-commit-endpoint-progress-4tn3bsrj/result.json",
+        "artifacts/engine-product/N08/certificate-layout-progress-2j4aehoi/result.json",
+        "artifacts/engine-product/N08/current-input-three-runs-progress-nchl6j6a/result.json",
+        "artifacts/engine-product/N08/private-patch-owner-progress-jgmswkh8/result.json",
+        "artifacts/engine-product/N08/ready-task-presentation-progress-jakjl63e/result.json",
+        "artifacts/engine-product/N08/instance-row-reuse-progress-_b8eqkbv/result.json",
+        "artifacts/engine-product/N08/actor-control-reuse-progress-ujq9gopp/result.json",
+        "artifacts/engine-product/N08/control-reuse-queue-progress-b2awau0n/result.json",
+        "artifacts/engine-product/N08/input-worker-stages-progress-ry_tsvf_/result.json",
+        "artifacts/engine-product/N08/input-native-stages-progress-kvol0ciq/result.json",
+        "artifacts/engine-product/N08/palette-inverse-scratch-progress-2xng0t09/result.json",
+        "artifacts/engine-product/N08/private-numeric-snapshot-progress-1wjrsg_6/result.json",
+        "artifacts/engine-product/N08/private-collection-owner-progress-6cymgydy/result.json",
+        "artifacts/engine-product/N08/input-renderer-blocks-progress-fa16dcfa/result.json",
+        "artifacts/engine-product/N08/alpha-location-progress-3_l25b1r/result.json",
+        "artifacts/engine-product/N08/final-sample-progress-73zkfnqg/result.json",
+        "artifacts/engine-product/N08/certified-fallback-progress-ntx674_2/result.json",
+        "artifacts/engine-product/N08/third-precheck-progress-nt2ais_z/result.json",
+        "artifacts/engine-product/N08/owned-palette-upload-progress-emj43c4j/result.json",
+        "artifacts/engine-product/N08/input-candidate-boundaries-progress-4q_macff/result.json",
+        "artifacts/engine-product/N08/shadow-depth-reuse-census-progress-yj99droz/result.json",
+        "artifacts/engine-product/N08/private-patch-index-progress-guq9x7et/result.json",
+        "artifacts/engine-product/N08/render-worker-feasibility-progress-g97o0lvh/result.json",
+        "artifacts/engine-product/N08/render-worker-resident-progress-zfafuohx/result.json",
+        "artifacts/engine-product/N08/render-worker-picture-progress-01zg5cts/result.json",
+        "artifacts/engine-product/N08/render-worker-channel-progress-x7nxmxsg/result.json",
+        "artifacts/engine-product/N08/input-stage-progress-ng5l92c5/result.json",
+        "artifacts/engine-product/N08/publication-waits-progress-u58i4z0e/result.json",
+        "artifacts/engine-product/N08/publication-waits-progress-dz7oxdzs/result.json",
+        "artifacts/engine-product/N08/fence-callback-progress-jkmj5hsa/result.json",
+        "artifacts/engine-product/N08/cache-task-cpu-progress-k_3zeizd/result.json",
+        "artifacts/engine-product/N08/native-message-tasks-progress-sv7nrda5/result.json",
+        "artifacts/engine-product/N08/ui-stable-presenter-progress-9a9yzdqg/result.json",
+        "artifacts/engine-product/N08/stable-cadence-progress-wpvv66k5/result.json",
+        "artifacts/engine-product/N08/native-steady-progress-issuaxcr/result.json",
+        "artifacts/engine-product/N08/actor-revision-progress-ia87gu8t/result.json",
+        "artifacts/engine-product/N08/native-partition-progress-mktjnouh/result.json",
+        "artifacts/engine-product/N08/effects-selection-progress-ib1v384_/result.json",
+        "artifacts/engine-product/N08/effects-current-queue-progress-lqp78dl_/result.json",
+        "artifacts/engine-product/N08/effects-current-cpu-progress-m7msyqtq/result.json",
+        "artifacts/engine-product/N08/current-main-gpu-phase-progress-6kp5s36x/result.json",
+        "artifacts/engine-product/N08/native-execution-progress-ie8gyz6b/result.json",
+        "artifacts/engine-product/N08/diagnostic-callback-progress-_9fvron7/result.json",
+        "artifacts/engine-product/N08/receiver-operation-progress-8wdg03g2/result.json",
+        "artifacts/engine-product/N08/native-allocation-progress-hj9oahq3/result.json",
+        "artifacts/engine-product/N08/resource-native-attribution-progress-9gsxbkm_/result.json",
+        "artifacts/engine-product/N08/palette-visibility-progress-saeg9qya/result.json",
+        "artifacts/engine-product/N08/inverse-assert-progress-s4ntu8fr/result.json",
+        "artifacts/engine-product/N08/retained-native-progress-i1wgahxx/result.json",
+        "artifacts/engine-product/N08/react-component-progress-olhsq307/result.json",
+        "artifacts/engine-product/N08/react-update-progress-ax3cl4r6/result.json",
+        "artifacts/engine-product/N08/resource-selection-progress-q9p9h34v/result.json",
+        "artifacts/engine-product/N08/retained-image-queue-progress-tdm_bnvl/result.json",
+        "artifacts/engine-product/N08/controller-presubmit-progress-1_zj68cr/result.json",
+        "artifacts/engine-product/N08/gl-query-progress-w2cghbza/result.json",
+        "artifacts/engine-product/N08/feedback-flush-progress-jx4rmb_a/result.json",
+        "artifacts/engine-product/N08/flush-guard-scopes-progress-i7rx5nn3/result.json",
+        "artifacts/engine-product/N08/activity-wait-progress-xm697jg0/result.json",
+        "artifacts/engine-product/N08/early-fence-progress-3rd0jmzx/result.json",
+        "artifacts/engine-product/N08/main-fence-age-progress-iq8uhv4v/result.json",
+        "artifacts/engine-product/N08/react-getter-progress-1a6jmkma/result.json",
+        "artifacts/engine-product/N08/adjacent-static-progress-w7hpa_yc/result.json",
+        "artifacts/engine-product/N08/frustum-product-progress-f5_b3f1o/result.json",
+        "artifacts/engine-product/N08/certificate-block64-progress-02rzbah0/result.json",
+        "artifacts/engine-product/N08/input-milestones-progress-qlmrvxso/result.json",
+        "artifacts/engine-product/N08/input-worker-milestones-progress-v__dffix/result.json",
+        "artifacts/engine-product/N08/input-candidate-gap-progress-3ptzg637/result.json",
+        "artifacts/engine-product/N08/adjacent-transform-progress-6aig7o3_/result.json",
+        "artifacts/engine-product/N08/retained-transform-presets-progress-9srblyxm/result.json",
+        "artifacts/engine-product/N08/current-fence-stages-progress-pxny8ewf/result.json",
+        "artifacts/engine-product/N08/receiver-native-scopes-progress-pppswhrw/result.json",
+        "artifacts/engine-product/N08/status-size-work-progress-gxicpgqk/result.json",
+        "artifacts/engine-product/N08/react-key-trial-progress-r9l3ofcu/result.json",
+        "artifacts/engine-product/N08/resource-native-scopes-progress-9ueyn9_4/result.json",
+        "artifacts/engine-product/N08/patch-inner-scopes-progress-zohhk96t/result.json",
+        "artifacts/engine-product/N08/static-leaf-pool-progress-z36px6zd/result.json",
+        "artifacts/engine-product/N08/static-leaf-sustained-progress-rdbnisdb/result.json",
+        "artifacts/engine-product/N08/retained-browser-preparation-progress-lycgnjov/result.json",
+        "artifacts/engine-product/N08/animation-state-sharing-progress-zg3q83nj/result.json",
+        "artifacts/engine-product/N08/animation-state-preset-windows-progress-kqd_kmiu/result.json",
+        "artifacts/engine-product/N08/presentation-instances-progress-iwc9iv2b/result.json",
+        "artifacts/engine-product/N08/instance-resource-demand-progress-rl81ljwi/result.json",
+        "artifacts/engine-product/N08/browser-message-deserialization-progress-zsy0wuv5/result.json",
+        "artifacts/engine-product/N08/actor-scalar-revision-progress-wyqiaif9/result.json",
+        "artifacts/engine-product/N08/gl-native-thread-clock-progress-569o56g1/result.json",
+        "artifacts/engine-product/N08/gl-state-queries-progress-7vvi4km9/result.json",
+        "artifacts/engine-product/N08/screenshot-observer-control-progress-wzajk_b8/result.json",
+        "artifacts/engine-product/N08/input-publication-gate-progress-b8a47yu4/result.json",
+        "artifacts/engine-product/N08/publication-native-progress-8ej441w7/result.json",
+        "artifacts/engine-product/N08/pending-input-production-progress-qqsmlowi/result.json",
+        "artifacts/engine-product/N08/post-cutover-native-progress-ueoia796/result.json",
+        "artifacts/engine-product/N08/host-worker-input-progress-ow05b59q/result.json",
+        "artifacts/engine-product/N08/native-roundtrip-progress-fijes74q/result.json",
+        "artifacts/engine-product/N08/native-tick-phases-progress-ve_6aqmn/result.json",
+        "artifacts/engine-product/N08/native-retarget-rejection-4dbmjc36/result.json",
+        "artifacts/engine-product/N08/host-permit-progress-nqm3e3ly/result.json",
+        "artifacts/engine-product/N08/target-preparation-progress-abx2s50j/result.json",
+        "artifacts/engine-product/N08/cancel-numeric-production-progress-kv3vbrx6/result.json",
+        "artifacts/engine-product/N08/controller-demand-progress-x_m_xgot/result.json",
+        "artifacts/engine-product/N08/block128-progress-rsrfgxic/result.json",
+        "artifacts/engine-product/N08/cadence-progress-idnu7zs_/result.json",
+        "artifacts/engine-product/N08/main-frame-gpu-progress-y4oh9jd0/result.json",
+        "artifacts/engine-product/N08/animation-submit-stages-progress-g46hvwdm/result.json",
+        "artifacts/engine-product/N08/palette-joint-reuse-progress-1hkx7p2k/result.json",
+        "artifacts/engine-product/N08/studio-repetitions-progress-tr7q5s84/result.json",
+        "artifacts/engine-product/N08/bounds-joint-reuse-progress-kjsmxuuv/result.json",
+        "artifacts/engine-product/N08/certificate-submit-stages-progress-cdsn_jp1/result.json",
+        "artifacts/engine-product/N08/demand-matrix-reuse-progress-dbkr9iyn/result.json",
+        "artifacts/engine-product/N08/palette-inverse-probes-progress-opr6otbi/result.json",
+        "artifacts/engine-product/N08/palette-owned-admission-progress-pjryp5z5/result.json",
+        "artifacts/engine-product/N08/native-call-decoder-progress-899os4bn/result.json",
+        "artifacts/engine-product/N08/native-ui-call-progress-q_j1gpow/result.json",
+        "artifacts/engine-product/N08/selection-key-progress-osle3ntp/result.json",
+        "artifacts/engine-product/N08/layout-invalidation-progress-hvhaflbb/result.json",
+        "artifacts/engine-product/N08/input-critical-progress-ssgi_sts/result.json",
+        "artifacts/engine-product/N08/world-commit-progress-61dd90y6/result.json",
+        "artifacts/engine-product/N08/clock-runtime-progress-b4_0ggvd/result.json",
+        "artifacts/engine-product/N08/clock-promoted-window-progress-pzir8q86/result.json",
+        "artifacts/engine-product/N08/preparation-work-progress-93bu3w7v/result.json",
+        "artifacts/engine-product/N08/preparation-details-progress-q1t7710j/result.json",
+        "artifacts/engine-product/N08/deformation-details-progress-jjg86bpn/result.json",
+        "artifacts/engine-product/N08/poll-flush-progress-lkl2bxsv/result.json",
+        "artifacts/engine-product/N08/complete-frame-progress-q6va49gk/result.json",
+        "artifacts/engine-product/N08/viz-frame-progress-syrlw5th/result.json",
+        "artifacts/engine-product/N08/scheduler-state-progress-_lqt2661/result.json",
+        "artifacts/engine-product/N08/frame-drain-progress-mcv2ipie/result.json",
+        "artifacts/engine-product/N08/lifecycle-transition-progress-nqp4kb2d/result.json",
+        "artifacts/engine-product/N08/main-reentry-progress-jaui2weh/result.json",
+        "artifacts/engine-product/N08/main-allocation-progress-mv3b6xn4/result.json",
+        "artifacts/engine-product/N08/binding-content-progress-bxwtw6jg/result.json",
+        "artifacts/engine-product/N08/host-wait-progress-j9uturm0/result.json",
+        "artifacts/engine-product/N08/worker-native-progress-88znrj4a/result.json",
+        "artifacts/engine-product/N08/pose-work-progress-16whltew/result.json",
+        "artifacts/engine-product/N08/tick-wait-progress-bdgl_9nc/result.json",
+        "artifacts/engine-product/N08/deferred-render-progress-rmahpwn7/result.json",
+        "artifacts/engine-product/N08/native-thread-cost-progress-zumc05xz/result.json",
+        "artifacts/engine-product/N08/live-controller-progress-tstdsv3u/result.json",
+        "artifacts/engine-product/N08/binary-pose-progress-kx1z7ikr/result.json",
+        "artifacts/engine-product/N08/commit-gap-tail-progress-jhzzxu_y/result.json",
+        "artifacts/engine-product/N08/session-schedule-progress-gbpbms3n/result.json",
+        "artifacts/engine-product/N08/session-main-wait-progress-4ypgiu1r/result.json",
+        "artifacts/engine-product/N08/runtime-owner-progress-ug7zypua/result.json",
+        "artifacts/engine-product/N08/runtime-owner-timeline-progress-n34bqho2/result.json",
+        "artifacts/engine-product/N08/late-input-rejection-progress-6c582wjy/result.json",
+        "artifacts/engine-product/N08/native-run-loop-progress-izkuhht8/result.json",
+        "artifacts/engine-product/N08/run-loop-session-progress-28d9vke4/result.json",
+        "artifacts/engine-product/N08/run-loop-worker-progress-5_g0n6ws/result.json",
+        "artifacts/engine-product/N08/run-loop-input-persistence-progress-4kf2jzuf/result.json",
+        "artifacts/engine-product/N08/run-loop-ordinary-progress-ow2cd3hr/result.json",
+        "artifacts/engine-product/N08/run-loop-cadence-progress-scldkzyl/result.json",
+        "artifacts/engine-product/N08/cpu-preparation-progress-fp4zaner/result.json",
+        "artifacts/engine-product/N08/certificate-parallel-progress-2tk9fdna/result.json",
+        "artifacts/engine-product/N08/worker-ack-progress-ss719e0t/result.json",
+        "artifacts/engine-product/N08/worker-ordinary-progress-jq99hl7o/result.json",
+        "artifacts/engine-product/N08/worker-handoff-progress-r5_95rwj/result.json",
+        "artifacts/engine-product/N08/worker-held-progress-pj5kfc9o/result.json",
+        "artifacts/engine-product/N08/certificate-transfer-progress-v352wh0g/result.json",
+        "artifacts/engine-product/N08/ordinary-frame-chain-progress-4iw0ej9b/result.json",
+        "artifacts/engine-product/N08/cadence-phases-progress-uy3r5u_6/result.json",
+        "artifacts/engine-product/N08/shadow-overlap-progress-nvuc4q61/result.json",
+        "artifacts/engine-product/N08/pose-lead-progress-m40sbg1k/result.json",
+        "artifacts/engine-product/N08/pose-dependency-progress-8xbw5v0s/result.json",
+        "artifacts/engine-product/N08/native-stage-progress-iqs146sh/result.json",
+        "artifacts/engine-product/N08/native-presentation-coalescing-9fz99pk2/verified-path.json",
+        "docs/development/contracts/N08-TICK-PREPARATION-BOUNDARIES.json",
+        "artifacts/engine-product/N08/tick-preparation-baseline-g8mse7px/baseline.json",
+        "docs/development/contracts/N08-CONSUMER-PRESENTATION-ORDER.json",
+        "artifacts/engine-product/N08/presentation-order-baseline-81_tjf4w/comparison.json",
+        "artifacts/engine-product/N08/presentation-order-baseline-81_tjf4w/targeted-validation.json",
+        "artifacts/engine-product/N08/host-services-verification-mhas2fei/service-ordinary-results.json",
+        "artifacts/engine-product/N08/post-present-stall-baseline-h02w6heu/baseline.json",
+        "docs/development/contracts/N08-TRACE-OUTPUT-BOUNDARY.json",
+        "artifacts/engine-product/N08/trace-output-diagnostic-lds452bl/result.json",
+        "artifacts/engine-product/N08/trace-output-diagnostic-a96ssi3k/result.json",
+        "artifacts/engine-product/N08/trace-output-async-baseline-ibnfy9lt/baseline.json",
+        "docs/development/contracts/N08-TRACE-OUTPUT-ASYNC.json",
+        "artifacts/engine-product/N08/presentation-order-baseline-81_tjf4w/dependency-review.json",
+        "artifacts/engine-product/N08/trace-output-async-baseline-ibnfy9lt/comparison.json",
+        "artifacts/engine-product/N08/immutable-mesh-checks-l1k81n4z/result.json",
+        "artifacts/engine-product/N08/host-services-verification-sphkex4x/tick-preparation-review.json",
+        "artifacts/engine-product/N08/host-services-verification-9ee5u1mm/detached-pose-acceptance.json",
+        "docs/development/contracts/N08-DETACHED-POSE-PREPARATION.json",
+        "artifacts/engine-product/N08/detached-pose-comparison-oiubvups/result.json",
+        "artifacts/engine-product/N08/host-services-verification-9ee5u1mm/tick-preparation-review.json",
+        "docs/development/contracts/N08-SIMULATION-OWNER-SCHEDULE.json",
+        "artifacts/engine-product/N08/host-services-verification-bzrgyrhs/simulation-owner-acceptance.json",
+        "docs/development/contracts/N08-POSE-INPUT-FOCUS-STABILITY.json",
+        "docs/development/contracts/N08-BACKGROUND-PRESENTATION-PREPARATION.json",
+        "docs/development/contracts/N08-DISPLAY-READY-BOUNDARY.json",
+        "artifacts/engine-product/N08/host-services-verification-_cj1nptk/service-ordinary-results.json",
+        "artifacts/engine-product/N08/host-services-verification-_cj1nptk/display-boundary-analysis.json",
+        "docs/development/contracts/N08-INTERACTIVE-POSE-INVALIDATION.json",
+        "artifacts/engine-product/N08/host-services-verification-bsg1c82n/service-ordinary-results.json",
+        "artifacts/engine-product/N08/immutable-mesh-checks-jrwe_pxo/result.json",
+        "artifacts/engine-product/N08/host-services-verification-p_mbimx2/architecture-stage-acceptance.json",
+        "artifacts/engine-product/N08/immutable-mesh-checks-d22njiby/result.json",
+        "artifacts/r10-architecture/P68-01/run-kwHIYo/result.json",
+        "docs/development/contracts/N08-RENDER-OWNER.json",
+        "artifacts/engine-product/N08/host-services-verification-f7nxmdsi/render-owner-acceptance.json",
+        "artifacts/engine-product/N08/host-services-verification-f7nxmdsi/after/build-binding.json",
+        "artifacts/engine-product/N08/host-services-verification-f7nxmdsi/tick-preparation-review.json",
+        "artifacts/engine-product/N08/host-services-verification-f7nxmdsi/service-ordinary-results-render-owner.json",
+        "artifacts/engine-product/N08/host-services-verification-f7nxmdsi/service-ordinary-results.json",
+        "artifacts/engine-product/N08/host-services-verification-f7nxmdsi/independent-audio/result.json",
+        "artifacts/engine-product/N08/immutable-mesh-checks-em_37mza/result.json",
+        "artifacts/engine-product/N08/immutable-mesh-checks-1qrtyv2z/result.json",
+        "artifacts/engine-product/N08/studio-pose-input-8hUGMH/capture-FNU5Ah/input/result.json",
+        "artifacts/r10-architecture/P68-01/run-NfJZZp/result.json",
+        "artifacts/engine-product/N08/host-services-verification-mjbofrjt/game-host-event-loop-acceptance.json",
+        "artifacts/engine-product/N08/host-services-verification-mjbofrjt/render-owner-acceptance.json",
+        "artifacts/engine-product/N08/host-loop-mixed-cb2_d2po/result.json",
+        "artifacts/engine-product/N08/host-loop-ui-ljhtuxjp/result.json",
+        "artifacts/engine-product/N08/host-loop-mixed-g79xdidw/result.json",
+        "artifacts/engine-product/N08/host-loop-ui-7hbhmqwx/result.json",
+        "artifacts/engine-product/N08/host-startup-lifecycle-auf9_j6r/result.json",
+        "artifacts/engine-product/N08/immutable-mesh-checks-z0mfd3va/result.json",
+        "artifacts/engine-product/N08/immutable-mesh-checks-4rlmg939/result.json",
+        "artifacts/engine-product/N08/game-host-event-loop-oyvp0mnx/measured/method-recovery.json",
+        "artifacts/r10-architecture/P68-01/run-8Ur5Jd/result.json",
+        "artifacts/engine-product/N08/host-services-verification-3mv7x9g4/render-publication-acceptance.json",
+        "artifacts/engine-product/N08/host-services-verification-3mv7x9g4/rust-complete-coverage/result.json",
+        "artifacts/engine-product/N08/render-tail-1797iqr2/experiment-history.json",
+        "artifacts/engine-product/N08/render-tail-1797iqr2/pack-isolation-proof.json",
+        "artifacts/r10-architecture/P68-01/run-35vZRa/result.json",
+        "artifacts/engine-product/N08/host-services-verification-ih1tuq8b/gpu-submit-acceptance.json",
+        "artifacts/engine-product/N08/gpu-submit-diagnosis-6kd451so/experiment-history.json",
+        "artifacts/engine-product/N08/gpu-submit-diagnosis-6kd451so/gpu-tests-kdyqigmw/result.json",
+        "artifacts/engine-product/N08/immutable-mesh-checks-l94scx8d/result.json",
+        "artifacts/r10-architecture/P68-01/run-DrOaTI/result.json",
+        "artifacts/engine-product/N08/host-services-verification-k0wo1j0v/display-busy-retry-acceptance.json",
+        "artifacts/engine-product/N08/host-services-verification-k0wo1j0v/display-busy-retry-complete-acceptance.json",
+        "artifacts/engine-product/N08/host-services-verification-be1yu7zp/direct-visual-complete-acceptance.json",
+        "artifacts/engine-product/N08/host-services-verification-be1yu7zp/measurement-boundaries.json",
+        "artifacts/engine-product/N08/host-services-verification-au51y6dh/direct-audio-owner-acceptance.json",
+        "artifacts/engine-product/N08/host-services-verification-pb1znn0f/display-projection-owner-acceptance.json",
+        "artifacts/engine-product/N08/host-services-verification-7zivz9gs/background-replacement-preparation-acceptance.json",
+        "artifacts/r10-architecture/P68-01/run-vyDSXC/result.json"
+      ]
+    },
+    {
+      "id": "N08-03",
+      "status": "NOT_STARTED",
+      "acceptance": [
+        {
+          "id": "N08-03-A1",
+          "criterion": "固定窗口、进程身份和生命周期完整，漏样/未知身份拒绝",
+          "status": "NOT_RUN",
+          "evidence": []
+        },
+        {
+          "id": "N08-03-A2",
+          "criterion": "两宿主三预设按适用冻结方案运行，覆盖 60 分钟交错事件",
+          "status": "NOT_RUN",
+          "evidence": []
+        },
+        {
+          "id": "N08-03-A3",
+          "criterion": "队列、资源、内存、可靠事件与退出同时通过；失败完整保留",
+          "status": "NOT_RUN",
+          "evidence": []
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "N09-01",
+      "status": "NOT_STARTED",
+      "acceptance": [
+        {
+          "id": "N09-01-A1",
+          "criterion": "B01–B13 每个声明子集有普通入口纵向场景",
+          "status": "NOT_RUN",
+          "evidence": []
+        },
+        {
+          "id": "N09-01-A2",
+          "criterion": "每个支持声明关联当前代码和实际结果，失败/忽略不计通过",
+          "status": "NOT_RUN",
+          "evidence": []
+        },
+        {
+          "id": "N09-01-A3",
+          "criterion": "游戏规则不硬编码进引擎；样板可从源重建",
+          "status": "NOT_RUN",
+          "evidence": []
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "N09-02",
+      "status": "NOT_STARTED",
+      "acceptance": [
+        {
+          "id": "N09-02-A1",
+          "criterion": "从记录的来源重建后可执行核心场景和定向检查",
+          "status": "NOT_RUN",
+          "evidence": []
+        },
+        {
+          "id": "N09-02-A2",
+          "criterion": "缺失依赖、错误版本与损坏内容均有明确拒绝",
+          "status": "NOT_RUN",
+          "evidence": []
+        },
+        {
+          "id": "N09-02-A3",
+          "criterion": "候选产物、资源、许可证和能力档案可追踪",
+          "status": "NOT_RUN",
+          "evidence": []
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "N09-03",
+      "status": "NOT_STARTED",
+      "acceptance": [
+        {
+          "id": "N09-03-A1",
+          "criterion": "所有必需项完成且失败和必测忽略已解决才认定完整交付",
+          "status": "NOT_RUN",
+          "evidence": []
+        },
+        {
+          "id": "N09-03-A2",
+          "criterion": "外部暂缓项未解决时仅声明受限候选，完整交付仍未完成",
+          "status": "NOT_RUN",
+          "evidence": []
+        },
+        {
+          "id": "N09-03-A3",
+          "criterion": "清单、文档、面板一致；产品资格与发布授权分开",
+          "status": "NOT_RUN",
+          "evidence": []
+        }
+      ],
+      "evidence": []
+    }
+  ],
+  "externalConstraints": [
+    {
+      "id": "audio-device",
+      "label": "第二真实音频设备",
+      "status": "OWNER_DEFERRED",
+      "tasks": [
+        "N06-01"
+      ]
+    },
+    {
+      "id": "gpu-capture",
+      "label": "管理员 GPU 采集",
+      "status": "OWNER_DEFERRED",
+      "tasks": [
+        "N08-02"
+      ]
+    },
+    {
+      "id": "dpi",
+      "label": "原生 192 DPI 环境",
+      "status": "UNAVAILABLE",
+      "tasks": [
+        "N05-03"
+      ]
+    }
+  ],
+  "goalService": {
+    "previousStatus": "paused",
+    "previousAuthorization": "REVOKED_BY_OWNER",
+    "automaticResumeAllowed": false,
+    "cancelOperationAvailable": false,
+    "newGoalCreated": true,
+    "currentStatus": "complete",
+    "authorizedAt": "2026-10-21",
+    "threadId": "01a14943-080a-7760-ba3c-89baea6456c5",
+    "currentTask": "N08-02",
+    "activeScope": [
+      "N08-07",
+      "N08-08",
+      "N08-09",
+      "N08-02",
+      "N08-03"
+    ],
+    "currentAutomaticContinuationAuthorized": false,
+    "immediateDeliverable": "N08-02 remaining performance qualification: presentation materialization/accounting and tail attribution; three service-autonomy stages verified in ordinary paths",
+    "resumedByOwnerAt": "2026-10-21",
+    "observedServiceStatus": "complete",
+    "resumeInterfaceAvailable": false,
+    "ownerResumeInstructionHonoredByCurrentWork": true,
+    "observedAt": "2026-10-23",
+    "observationSource": "update_goal: completed owner-approved three-stage service autonomy; N08-02 performance qualification remains open",
+    "completedScope": "Audio direct delivery, display projection owner and background replacement preparation verified in ordinary Studio/Player paths; full engine plan and stable60Hz not complete"
+  }
+}

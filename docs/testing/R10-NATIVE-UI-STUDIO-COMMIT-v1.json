@@ -1,0 +1,14 @@
+{
+  "version":"r10-native-ui-studio-commit/1",
+  "scope":"Ordinary native project, Worker, Studio owner, real UI process and publication callback",
+  "assertions":[
+    "Internal patch_document atomically handles up to 4096 nodes; patch_batch retains its 256-node limit",
+    "Over-capacity and invalid document patches leave all nodes unchanged; unchanged patches do zero layout work",
+    "Opening a bound document applies the latest committed game state before returning",
+    "Committed script changes reach the UI process and publication callback; idle ticks publish no UI changes",
+    "Transient UI patch cannot override a state-bound node",
+    "Stale initial opens reject; superseded presentation updates do not target a replacement owner"
+  ],
+  "qualification":"NOT_RUN",
+  "notCovered":["real Electron DOM rendering","Player state rendering","physical input latency","performance qualification"]
+}

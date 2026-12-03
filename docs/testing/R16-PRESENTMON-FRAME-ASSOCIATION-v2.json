@@ -1,0 +1,88 @@
+{
+  "identity": "r16-presentmon-frame-association/2",
+  "status": "FROZEN_BEFORE_HISTORICAL_CURRENCY_REPAIR",
+  "decoder": {
+    "path": "artifacts/engine-functional/r16-presentmon-v260-offline/run-d225unol/result.json",
+    "sha256": "4c5e44a1a36122e5fc677b3e379b1c3ee666e28437e1f1a76166d8799b74dac1"
+  },
+  "bridge": {
+    "path": "artifacts/engine-functional/r16-display-present-bridge/run-c10s5jm4/result.json",
+    "sha256": "e63fcf4d03bf9ccf24015b2d59fcf0d29b29c172bd5bc4fc5a6616c040132f9d"
+  },
+  "clock": {
+    "path": "artifacts/engine-functional/r16-native-gpu-clock/run-jm6snxwi/result.json",
+    "sha256": "6307d68e09c65af9633060354459513e57312636defc172bb568a376de527e49"
+  },
+  "temporalOwnership": {
+    "path": "artifacts/engine-functional/r16-gpu-temporal-ownership/evidence-jxrtqphz/result.json",
+    "sha256": "7b4b6e8e8668778557ba5d3d05581673cce00978448bf0b13a24590f8fb5d16e"
+  },
+  "upstream": [
+    {
+      "path": "artifacts/engine-functional/r16-presentmon-v260-offline/prepared-tqvnu78z/attribution-source-downloads.json",
+      "sha256": "ccaa54290ae2d5c4e8784a4b36188f8010c7f3c5152d564b48f5f601aee1aadc"
+    },
+    {
+      "path": "artifacts/engine-functional/r16-presentmon-v260-offline/prepared-tqvnu78z/PresentData-GpuTrace.cpp",
+      "sha256": "6226b0cc6b4d9c80f9e55f5159af83e7309a41585de01a59ae18bbbbb17bbed3"
+    },
+    {
+      "path": "artifacts/engine-functional/r16-presentmon-v260-offline/prepared-tqvnu78z/PresentData-PresentMonTraceConsumer.cpp",
+      "sha256": "992382692a7a83f824235ad9395c4b6305c8bd6e0af87e72c58a42d473f011ed"
+    },
+    {
+      "path": "artifacts/engine-functional/r16-presentmon-v260-offline/prepared-tqvnu78z/PresentMon-OutputThread.cpp",
+      "sha256": "dba1aa4f2a78eaab996749b3c798bb9036dd3a9b73e12c77027975ae74fa15ab"
+    },
+    {
+      "path": "artifacts/engine-functional/r16-presentmon-v260-offline/prepared-tqvnu78z/README-ConsoleApplication.md",
+      "sha256": "070f94cdcbbb096677cbd6d2e72eed1a4016d1bbbb86091c278bc4b37226ba81"
+    }
+  ],
+  "joinKey": [
+    "ProcessID",
+    "decoded pIDXGISwapChain",
+    "exact raw Present_Start QPC"
+  ],
+  "expected": {
+    "csvRows": 627,
+    "ownedPresentPairs": 642,
+    "completePresentedFrames": 597,
+    "requiredCompleteFrames": 600
+  },
+  "checks": [
+    "Every CSV row joins exactly one retained rawDXGI pair with exactPID/swapchain/QPC and agrees with originalflags/sync/APIelapsed.",
+    "Every original597 complete frame joins exactly one CSV row through its already audited display-ID/present bridge; no nearest/ordinal/PresentId matching.",
+    "Retain15 unexported owned pairs and30 CSV rows outside selected complete frames, all originalboundary/no-update records and prior597/600failure.",
+    "Native clock10MHz and raw integer timestamps remain exact. Metrics are reported without mainpass budget qualification."
+  ],
+  "scope": "HISTORICAL_EXACT_PRESENT_TO_SCHEDULER_METRIC_ASSOCIATION_ONLY",
+  "limitations": [
+    "PresentId is0 for all627rows and is never used as identity.",
+    "PresentMon2.6.0 GpuTrace.cpp uses queue-duration proxies for hardware queues, accounts process-level packets and can split running work at frame completion. No isolated mainpass/device timestamp proof.",
+    "No new capture/currentsource/profile qualification; old597/600minimum failure persists."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "inherits": {
+    "path": "D:\\game-creator\\docs\\testing\\R16-PRESENTMON-FRAME-ASSOCIATION-v1.json",
+    "sha256": "a396e578f91c3a1df18f5b175d3a8ac7480f3ff8286170f0150ab44508e1e786"
+  },
+  "preservedFailure": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-presentmon-v260-offline\\association-failure-r5n7im4c\\failure.json",
+    "sha256": "f9e49dc255034adb1aa6d6a6671789e80b2db22fc982bc15b2f6d1e428c557b0"
+  },
+  "historicalPlatformDrift": [
+    {
+      "path": "C:/Windows/System32/tdh.dll",
+      "expected": "2f47d123f73296377f6beab77d00cbe46a1193f5a8c38ece3cf436fdfd0ae027",
+      "actual": "a5a9cc98f3334c44827843ab621e49a87cb52e6d3845f3cf56b5703fd7f61e77"
+    },
+    {
+      "path": "C:/Windows/System32/sechost.dll",
+      "expected": "c760d6c0dfa2705446aa7a2260206c9076182d92231854c04aa526403217eb9a",
+      "actual": "b4a345ad9af0635f50e27eea8ae0ff37255dca90e6d5991bdbc4806fb02aaa72"
+    }
+  ],
+  "currencyScope": "Only historical clock receipt hashes for the two exact OS modules are recorded as drift; retained raw events/header/artifacts and all other input digests must match. This does not readmit the old environment or prove the new decoder pre-execution OS identity. No performance qualification."
+}

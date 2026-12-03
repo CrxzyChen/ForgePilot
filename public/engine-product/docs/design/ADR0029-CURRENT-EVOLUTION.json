@@ -1,0 +1,3626 @@
+{
+  "identity": "adr0029-current-evolution/1",
+  "frozen": true,
+  "scope": "Retrospective exact registration of already implemented contracts; no production schema or SDK change. Every predecessor and original structural assertion remains checked. N12-07 additive SDK/schema deltas are frozen against physics-before-01; prior assertions remain. N12-08 additive navigation deltas frozen against navigation-before-01. N12-09 additive audio DTOs/schema frozen against audio-graph-before-01. N13-01 registers optional network SDK namespace and discovery enums; all preceding schema/SDK assertions remain. N13-05 freezes only additive assembly SDK declarations and physics/4 discovery enum; previous assertions remain. N13-06 registers only additive region topology SDK declarations and navigation/3 selection; prior assertions preserved.",
+  "contract": "docs/development/contracts/N11-13-ADR0029-REPAIR.md",
+  "schemas": [
+    {
+      "path": "schemas/capability-descriptor.schema.json",
+      "beforeSnapshot": "artifacts/engine-product/ADR0029/evolution-01/capability-descriptor.schema.json",
+      "beforeSha256": "8217ae469a50997a7bc84698fa14586be234f14a915c95d99f41e46a9f1c6d53",
+      "afterSha256": "93b900133ba3048e6e473ce775e336f6cd15e4b7ca3605015bba89175497506e",
+      "reason": "Existing explicit field constraints used by capability discovery.",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/$defs/field/properties/constraints",
+          "value": {
+            "$ref": "#/$defs/fieldConstraints"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/$defs/fieldConstraints",
+          "value": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "minimum": {
+                "type": "number"
+              },
+              "maximum": {
+                "type": "number"
+              },
+              "gpuFinite": {
+                "type": "boolean"
+              },
+              "positiveNormal": {
+                "type": "boolean"
+              },
+              "nonzeroVector": {
+                "type": "boolean"
+              },
+              "opaqueColor": {
+                "type": "boolean"
+              },
+              "rgbaColor": {
+                "type": "boolean"
+              },
+              "enum": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 64,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "resourceCatalog": {
+                "type": "array",
+                "maxItems": 64,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "maxLength": 256,
+                  "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "schemas/material-source.schema.json",
+      "beforeSnapshot": "artifacts/engine-product/ADR0029/evolution-01/material-source.schema.json",
+      "beforeSha256": "ce76e52adb5ece6eca50a2d7b8315f6da4f58b49e04316b6d8fe63b86729231c",
+      "afterSha256": "34fae7f3cd597a8d3afde3f08f349b1ca9c5119eece10f4c6a6d19c6fdd05354",
+      "reason": "Existing bounded material graph and water branches; original material rules retained.",
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/allOf",
+          "before": [
+            {
+              "if": {
+                "required": [
+                  "alphaMode"
+                ],
+                "properties": {
+                  "alphaMode": {
+                    "const": "BLEND"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outline": {
+                    "properties": {
+                      "width": {
+                        "const": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "value": [
+            {
+              "if": {
+                "required": [
+                  "alphaMode"
+                ],
+                "properties": {
+                  "alphaMode": {
+                    "const": "BLEND"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outline": {
+                    "properties": {
+                      "width": {
+                        "const": 0
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "graph"
+                ]
+              },
+              "then": {
+                "required": [
+                  "pbr"
+                ],
+                "properties": {
+                  "alphaMode": {
+                    "const": "OPAQUE"
+                  },
+                  "baseColor": {
+                    "prefixItems": [
+                      {},
+                      {},
+                      {},
+                      {
+                        "const": 1
+                      }
+                    ]
+                  }
+                },
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "water"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "toon"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "outline"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "add",
+          "path": "/dependentSchemas/water",
+          "value": {
+            "required": [
+              "pbr"
+            ],
+            "properties": {
+              "pbr": {
+                "properties": {
+                  "metallic": {
+                    "const": 0
+                  }
+                }
+              },
+              "alphaMode": {
+                "const": "OPAQUE"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "toon"
+                  ]
+                },
+                {
+                  "required": [
+                    "outline"
+                  ]
+                },
+                {
+                  "required": [
+                    "normalTexture"
+                  ]
+                },
+                {
+                  "required": [
+                    "metallicRoughnessTexture"
+                  ]
+                },
+                {
+                  "required": [
+                    "emissiveTexture"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/properties/graph",
+          "value": {
+            "oneOf": [
+              {
+                "title": "Material graph /1",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version",
+                  "nodes",
+                  "outputs"
+                ],
+                "properties": {
+                  "version": {
+                    "const": 1
+                  },
+                  "nodes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 64,
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "constant"
+                            },
+                            "value": {
+                              "oneOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": -10000,
+                                  "maximum": 10000
+                                },
+                                {
+                                  "type": "array",
+                                  "minItems": 2,
+                                  "maxItems": 3,
+                                  "items": {
+                                    "type": "number",
+                                    "minimum": -10000,
+                                    "maximum": 10000
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "name"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "input"
+                            },
+                            "name": {
+                              "enum": [
+                                "time",
+                                "uv",
+                                "worldPosition",
+                                "baseColor",
+                                "emissive",
+                                "roughness"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "add"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "multiply"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "sin"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "saturate"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value",
+                            "channel"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "component"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "channel": {
+                              "enum": [
+                                "x",
+                                "y",
+                                "z"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b",
+                            "factor"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "mix"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "factor": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "outputs": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "minProperties": 1,
+                    "properties": {
+                      "baseColor": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "emissive": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "roughness": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "title": "Material graph /2",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version",
+                  "nodes",
+                  "outputs",
+                  "layerTexture"
+                ],
+                "properties": {
+                  "version": {
+                    "const": 2
+                  },
+                  "nodes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 64,
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "constant"
+                            },
+                            "value": {
+                              "oneOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": -10000,
+                                  "maximum": 10000
+                                },
+                                {
+                                  "type": "array",
+                                  "minItems": 2,
+                                  "maxItems": 3,
+                                  "items": {
+                                    "type": "number",
+                                    "minimum": -10000,
+                                    "maximum": 10000
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "name"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "input"
+                            },
+                            "name": {
+                              "enum": [
+                                "time",
+                                "uv",
+                                "worldPosition",
+                                "baseColor",
+                                "emissive",
+                                "roughness",
+                                "worldXZ",
+                                "localXZ",
+                                "worldNormal"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "add"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "multiply"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "sin"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "saturate"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value",
+                            "channel"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "component"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "channel": {
+                              "enum": [
+                                "x",
+                                "y",
+                                "z"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b",
+                            "factor"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "mix"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "factor": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "abs"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "noise"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "channel",
+                            "uv"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "sample"
+                            },
+                            "channel": {
+                              "enum": [
+                                "baseColor",
+                                "layer"
+                              ]
+                            },
+                            "uv": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "outputs": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "minProperties": 1,
+                    "properties": {
+                      "baseColor": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "emissive": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "roughness": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  },
+                  "layerTexture": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "resourceId"
+                    ],
+                    "properties": {
+                      "resourceId": {
+                        "type": "string",
+                        "maxLength": 160,
+                        "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "path": "/properties/water",
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "skyTexture",
+              "waveScale",
+              "waveSpeed",
+              "waveStrength",
+              "shoreNormal",
+              "shoreOffset",
+              "foamWidth",
+              "foamStrength",
+              "deepColor",
+              "shallowColor",
+              "reflectionStrength"
+            ],
+            "properties": {
+              "version": {
+                "enum": [
+                  1,
+                  2
+                ]
+              },
+              "skyTexture": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "resourceId"
+                ],
+                "properties": {
+                  "resourceId": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+                  }
+                }
+              },
+              "waveScale": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 100
+              },
+              "waveSpeed": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "waveStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "shoreNormal": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                }
+              },
+              "shoreOffset": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "foamWidth": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 100
+              },
+              "foamStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "deepColor": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "shallowColor": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "reflectionStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "surfaceY": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "refractionStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "absorptionDistance": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 100
+              },
+              "sceneReflectionStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "version": {
+                      "const": 2
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "surfaceY",
+                    "refractionStrength",
+                    "absorptionDistance",
+                    "sceneReflectionStrength"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "surfaceY"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "refractionStrength"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "absorptionDistance"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "sceneReflectionStrength"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "path": "schemas/model-recipe.schema.json",
+      "beforeSnapshot": "artifacts/engine-product/ADR0029/evolution-01/model-recipe.schema.json",
+      "beforeSha256": "ef9982b66253084e6b1b05e3c33123c0003309556785af009d5c985abd6ed6e0",
+      "afterSha256": "d66daad82314023a0445b4631c882f9dd4fdf0d4b7a1cf4e97b17d8f858a21ca",
+      "reason": "Existing 1.2 sampler-preserving model recipe and material branches; old version restrictions retained.",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/$defs/textureSampler",
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "wrapS",
+              "wrapT",
+              "minFilter",
+              "magFilter"
+            ],
+            "properties": {
+              "wrapS": {
+                "enum": [
+                  33071,
+                  33648,
+                  10497
+                ]
+              },
+              "wrapT": {
+                "enum": [
+                  33071,
+                  33648,
+                  10497
+                ]
+              },
+              "minFilter": {
+                "enum": [
+                  null,
+                  9728,
+                  9729,
+                  9984,
+                  9985,
+                  9986,
+                  9987
+                ]
+              },
+              "magFilter": {
+                "enum": [
+                  null,
+                  9728,
+                  9729
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/allOf",
+          "before": [
+            {
+              "if": {
+                "properties": {
+                  "schemaVersion": {
+                    "const": "1.0.0"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "materials": {
+                    "items": {
+                      "not": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "sourceMaterialId"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "doubleSided"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "alphaMode"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "alphaCutoff"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "toon"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "pbr"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "outline"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "emissiveFactor"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "emissiveTexture"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "normalTexture"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "occlusionTexture"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "generatorVersion": {
+                    "const": "forgepilot-static-1"
+                  },
+                  "parts": {
+                    "items": {
+                      "properties": {
+                        "geometry": {
+                          "allOf": [
+                            {
+                              "not": {
+                                "required": [
+                                  "shading"
+                                ]
+                              }
+                            }
+                          ],
+                          "not": {
+                            "properties": {
+                              "kind": {
+                                "enum": [
+                                  "controlMesh",
+                                  "loft",
+                                  "sweep"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "generatorVersion": {
+                    "const": "forgepilot-static-2"
+                  }
+                }
+              }
+            }
+          ],
+          "value": [
+            {
+              "if": {
+                "properties": {
+                  "schemaVersion": {
+                    "const": "1.0.0"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "materials": {
+                    "items": {
+                      "not": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "sourceMaterialId"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "doubleSided"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "alphaMode"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "alphaCutoff"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "toon"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "pbr"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "outline"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "emissiveFactor"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "emissiveTexture"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "normalTexture"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "occlusionTexture"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "water"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "generatorVersion": {
+                    "const": "forgepilot-static-1"
+                  },
+                  "parts": {
+                    "items": {
+                      "properties": {
+                        "geometry": {
+                          "allOf": [
+                            {
+                              "not": {
+                                "required": [
+                                  "shading"
+                                ]
+                              }
+                            }
+                          ],
+                          "not": {
+                            "properties": {
+                              "kind": {
+                                "enum": [
+                                  "controlMesh",
+                                  "loft",
+                                  "sweep"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "else": {
+                "if": {
+                  "properties": {
+                    "schemaVersion": {
+                      "const": "1.1.0"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "generatorVersion": {
+                      "const": "forgepilot-static-2"
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "generatorVersion": {
+                      "const": "forgepilot-static-3"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "schemaVersion": {
+                    "enum": [
+                      "1.0.0",
+                      "1.1.0"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "materials": {
+                    "items": {
+                      "properties": {
+                        "baseColorTexture": {
+                          "not": {
+                            "required": [
+                              "sampler"
+                            ]
+                          }
+                        },
+                        "normalTexture": {
+                          "not": {
+                            "required": [
+                              "sampler"
+                            ]
+                          }
+                        },
+                        "emissiveTexture": {
+                          "not": {
+                            "required": [
+                              "sampler"
+                            ]
+                          }
+                        },
+                        "metallicRoughnessTexture": {
+                          "not": {
+                            "required": [
+                              "sampler"
+                            ]
+                          }
+                        },
+                        "occlusionTexture": {
+                          "not": {
+                            "required": [
+                              "sampler"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/properties/generatorVersion/enum",
+          "before": [
+            "forgepilot-static-1",
+            "forgepilot-static-2"
+          ],
+          "value": [
+            "forgepilot-static-1",
+            "forgepilot-static-2",
+            "forgepilot-static-3"
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/properties/materials/items/allOf",
+          "before": [
+            {
+              "if": {
+                "required": [
+                  "alphaMode"
+                ],
+                "properties": {
+                  "alphaMode": {
+                    "const": "BLEND"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outline": {
+                    "properties": {
+                      "width": {
+                        "const": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "value": [
+            {
+              "if": {
+                "required": [
+                  "alphaMode"
+                ],
+                "properties": {
+                  "alphaMode": {
+                    "const": "BLEND"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outline": {
+                    "properties": {
+                      "width": {
+                        "const": 0
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "graph"
+                ]
+              },
+              "then": {
+                "required": [
+                  "pbr"
+                ],
+                "properties": {
+                  "alphaMode": {
+                    "const": "OPAQUE"
+                  },
+                  "baseColor": {
+                    "prefixItems": [
+                      {},
+                      {},
+                      {},
+                      {
+                        "const": 1
+                      }
+                    ]
+                  }
+                },
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "water"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "toon"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "outline"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "add",
+          "path": "/properties/materials/items/dependentSchemas/water",
+          "value": {
+            "required": [
+              "pbr"
+            ],
+            "properties": {
+              "pbr": {
+                "properties": {
+                  "metallic": {
+                    "const": 0
+                  }
+                }
+              },
+              "alphaMode": {
+                "const": "OPAQUE"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "toon"
+                  ]
+                },
+                {
+                  "required": [
+                    "outline"
+                  ]
+                },
+                {
+                  "required": [
+                    "normalTexture"
+                  ]
+                },
+                {
+                  "required": [
+                    "metallicRoughnessTexture"
+                  ]
+                },
+                {
+                  "required": [
+                    "emissiveTexture"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/properties/materials/items/properties/baseColorTexture/properties/sampler",
+          "value": {
+            "$ref": "#/$defs/textureSampler"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/properties/materials/items/properties/emissiveTexture/properties/sampler",
+          "value": {
+            "$ref": "#/$defs/textureSampler"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/properties/materials/items/properties/graph",
+          "value": {
+            "oneOf": [
+              {
+                "title": "Material graph /1",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version",
+                  "nodes",
+                  "outputs"
+                ],
+                "properties": {
+                  "version": {
+                    "const": 1
+                  },
+                  "nodes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 64,
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "constant"
+                            },
+                            "value": {
+                              "oneOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": -10000,
+                                  "maximum": 10000
+                                },
+                                {
+                                  "type": "array",
+                                  "minItems": 2,
+                                  "maxItems": 3,
+                                  "items": {
+                                    "type": "number",
+                                    "minimum": -10000,
+                                    "maximum": 10000
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "name"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "input"
+                            },
+                            "name": {
+                              "enum": [
+                                "time",
+                                "uv",
+                                "worldPosition",
+                                "baseColor",
+                                "emissive",
+                                "roughness"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "add"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "multiply"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "sin"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "saturate"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value",
+                            "channel"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "component"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "channel": {
+                              "enum": [
+                                "x",
+                                "y",
+                                "z"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b",
+                            "factor"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "mix"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "factor": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "outputs": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "minProperties": 1,
+                    "properties": {
+                      "baseColor": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "emissive": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "roughness": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "title": "Material graph /2",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version",
+                  "nodes",
+                  "outputs",
+                  "layerTexture"
+                ],
+                "properties": {
+                  "version": {
+                    "const": 2
+                  },
+                  "nodes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 64,
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "constant"
+                            },
+                            "value": {
+                              "oneOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": -10000,
+                                  "maximum": 10000
+                                },
+                                {
+                                  "type": "array",
+                                  "minItems": 2,
+                                  "maxItems": 3,
+                                  "items": {
+                                    "type": "number",
+                                    "minimum": -10000,
+                                    "maximum": 10000
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "name"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "input"
+                            },
+                            "name": {
+                              "enum": [
+                                "time",
+                                "uv",
+                                "worldPosition",
+                                "baseColor",
+                                "emissive",
+                                "roughness",
+                                "worldXZ",
+                                "localXZ",
+                                "worldNormal"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "add"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "multiply"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "sin"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "saturate"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value",
+                            "channel"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "component"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "channel": {
+                              "enum": [
+                                "x",
+                                "y",
+                                "z"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b",
+                            "factor"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "mix"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "factor": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "abs"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "noise"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "channel",
+                            "uv"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "sample"
+                            },
+                            "channel": {
+                              "enum": [
+                                "baseColor",
+                                "layer"
+                              ]
+                            },
+                            "uv": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "outputs": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "minProperties": 1,
+                    "properties": {
+                      "baseColor": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "emissive": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "roughness": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  },
+                  "layerTexture": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "resourceId"
+                    ],
+                    "properties": {
+                      "resourceId": {
+                        "type": "string",
+                        "maxLength": 160,
+                        "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "path": "/properties/materials/items/properties/metallicRoughnessTexture/properties/sampler",
+          "value": {
+            "$ref": "#/$defs/textureSampler"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/properties/materials/items/properties/normalTexture/properties/sampler",
+          "value": {
+            "$ref": "#/$defs/textureSampler"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/properties/materials/items/properties/occlusionTexture/properties/sampler",
+          "value": {
+            "$ref": "#/$defs/textureSampler"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/properties/materials/items/properties/water",
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "skyTexture",
+              "waveScale",
+              "waveSpeed",
+              "waveStrength",
+              "shoreNormal",
+              "shoreOffset",
+              "foamWidth",
+              "foamStrength",
+              "deepColor",
+              "shallowColor",
+              "reflectionStrength"
+            ],
+            "properties": {
+              "version": {
+                "enum": [
+                  1,
+                  2
+                ]
+              },
+              "skyTexture": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "resourceId"
+                ],
+                "properties": {
+                  "resourceId": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+                  }
+                }
+              },
+              "waveScale": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 100
+              },
+              "waveSpeed": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "waveStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "shoreNormal": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                }
+              },
+              "shoreOffset": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "foamWidth": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 100
+              },
+              "foamStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "deepColor": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "shallowColor": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "reflectionStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "surfaceY": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "refractionStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "absorptionDistance": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 100
+              },
+              "sceneReflectionStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "version": {
+                      "const": 2
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "surfaceY",
+                    "refractionStrength",
+                    "absorptionDistance",
+                    "sceneReflectionStrength"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "surfaceY"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "refractionStrength"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "absorptionDistance"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "sceneReflectionStrength"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/properties/schemaVersion/enum",
+          "before": [
+            "1.0.0",
+            "1.1.0"
+          ],
+          "value": [
+            "1.0.0",
+            "1.1.0",
+            "1.2.0"
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/title",
+          "before": "ForgePilot Model Recipe 1.0.0 / 1.1.0",
+          "value": "ForgePilot Model Recipe 1.0.0 / 1.1.0 / 1.2.0"
+        }
+      ]
+    },
+    {
+      "path": "schemas/native-navigation-source.schema.json",
+      "beforeSnapshot": "artifacts/engine-product/ADR0029/evolution-01/native-navigation-source.schema.json",
+      "beforeSha256": "60115aecc3e5d3d0ed8bec5c15444805839f8c7c61cfec237582cb038e42ecbb",
+      "afterSha256": "5629b840299adaeb64e84eac77952d89606bd8429aae457e624a626476e3d91e",
+      "reason": "Existing source2 region navigation; original source1 geometry retained and selected explicitly.",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/$defs",
+          "value": {
+            "geometry": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "vertices",
+                "triangles"
+              ],
+              "properties": {
+                "vertices": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 4096,
+                  "items": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number",
+                      "minimum": -100000,
+                      "maximum": 100000
+                    }
+                  }
+                },
+                "triangles": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 8192,
+                  "items": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 4095
+                    }
+                  }
+                },
+                "areas": {
+                  "type": "array",
+                  "maxItems": 8192,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 15
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/allOf",
+          "value": [
+            {
+              "if": {
+                "properties": {
+                  "version": {
+                    "const": "native-navigation/1"
+                  }
+                },
+                "required": [
+                  "version"
+                ]
+              },
+              "then": {
+                "required": [
+                  "geometry"
+                ],
+                "properties": {
+                  "regions": false,
+                  "geometry": {}
+                }
+              },
+              "else": {
+                "required": [
+                  "regions"
+                ],
+                "properties": {
+                  "geometry": false,
+                  "obstacle_writers": {
+                    "maxItems": 0,
+                    "type": "array"
+                  },
+                  "regions": {}
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "add",
+          "path": "/properties/geometry/$ref",
+          "value": "#/$defs/geometry"
+        },
+        {
+          "op": "remove",
+          "path": "/properties/geometry/additionalProperties",
+          "before": false
+        },
+        {
+          "op": "remove",
+          "path": "/properties/geometry/properties",
+          "before": {
+            "vertices": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 4096,
+              "items": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": -100000,
+                  "maximum": 100000
+                }
+              }
+            },
+            "triangles": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8192,
+              "items": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4095
+                }
+              }
+            },
+            "areas": {
+              "type": "array",
+              "maxItems": 8192,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 15
+              }
+            }
+          }
+        },
+        {
+          "op": "remove",
+          "path": "/properties/geometry/required",
+          "before": [
+            "vertices",
+            "triangles"
+          ]
+        },
+        {
+          "op": "remove",
+          "path": "/properties/geometry/type",
+          "before": "object"
+        },
+        {
+          "op": "add",
+          "path": "/properties/regions",
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "max_resident",
+              "regions",
+              "portals"
+            ],
+            "properties": {
+              "version": {
+                "const": "native-navigation-regions/1"
+              },
+              "max_resident": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "regions": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 64,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "geometry"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 256,
+                      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+                    },
+                    "geometry": {
+                      "$ref": "#/$defs/geometry"
+                    }
+                  }
+                }
+              },
+              "portals": {
+                "type": "array",
+                "maxItems": 256,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "regions",
+                    "position"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 256,
+                      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+                    },
+                    "regions": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "maxLength": 256,
+                        "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+                      }
+                    },
+                    "position": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "number",
+                        "minimum": -100000,
+                        "maximum": 100000
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "remove",
+          "path": "/properties/version/const",
+          "before": "native-navigation/1"
+        },
+        {
+          "op": "add",
+          "path": "/properties/version/enum",
+          "value": [
+            "native-navigation/1",
+            "native-navigation/2"
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/required",
+          "before": [
+            "version",
+            "id",
+            "geometry",
+            "config",
+            "agents"
+          ],
+          "value": [
+            "version",
+            "id",
+            "config",
+            "agents"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "schemas/runtime-projection.schema.json",
+      "beforeSnapshot": "artifacts/engine-product/ADR0029/evolution-01/runtime-projection.schema.json",
+      "beforeSha256": "34431bc9364bdb0931184ca23c410ef221cd93f5e956e19ab88e13478942891a",
+      "afterSha256": "f98123abe75ff43c3006925c9536829db0fd57f446ac478341a992a54409748c",
+      "reason": "Existing camera/lighting/scene-interaction/streaming payload additions after the registered controller partition.",
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/$defs/AssetReference/properties/kind/enum",
+          "before": [
+            "image",
+            "audio",
+            "font",
+            "mesh",
+            "material",
+            "shader"
+          ],
+          "value": [
+            "image",
+            "audio",
+            "font",
+            "mesh",
+            "material",
+            "shader",
+            "light-probes",
+            "reflection-probes"
+          ]
+        },
+        {
+          "op": "add",
+          "path": "/$defs/Camera/properties/environmentVisibility",
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "centerX",
+              "centerY",
+              "centerZ",
+              "radius",
+              "resolution",
+              "strength"
+            ],
+            "properties": {
+              "version": {
+                "const": "native-environment-visibility/1"
+              },
+              "centerX": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "centerY": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "centerZ": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 4,
+                "maximum": 128
+              },
+              "resolution": {
+                "type": "number",
+                "enum": [
+                  256,
+                  512,
+                  1024
+                ]
+              },
+              "strength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/$defs/Camera/properties/imaging",
+          "value": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version",
+                  "exposureEV",
+                  "toneMapping"
+                ],
+                "properties": {
+                  "version": {
+                    "const": "native-camera-imaging/1"
+                  },
+                  "exposureEV": {
+                    "type": "number",
+                    "minimum": -8,
+                    "maximum": 8
+                  },
+                  "toneMapping": {
+                    "enum": [
+                      "linear",
+                      "reinhard"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version",
+                  "toneMapping",
+                  "autoExposure",
+                  "zones"
+                ],
+                "properties": {
+                  "version": {
+                    "const": "native-camera-imaging/2"
+                  },
+                  "toneMapping": {
+                    "enum": [
+                      "linear",
+                      "reinhard"
+                    ]
+                  },
+                  "autoExposure": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "version",
+                      "minEV",
+                      "maxEV",
+                      "compensationEV",
+                      "keyValue",
+                      "brightenHalfLifeSeconds",
+                      "darkenHalfLifeSeconds",
+                      "lowPercentile",
+                      "highPercentile"
+                    ],
+                    "properties": {
+                      "version": {
+                        "const": "native-camera-exposure/1"
+                      },
+                      "minEV": {
+                        "type": "number",
+                        "minimum": -8,
+                        "maximum": 8
+                      },
+                      "maxEV": {
+                        "type": "number",
+                        "minimum": -8,
+                        "maximum": 8
+                      },
+                      "compensationEV": {
+                        "type": "number",
+                        "minimum": -8,
+                        "maximum": 8
+                      },
+                      "keyValue": {
+                        "type": "number",
+                        "minimum": 0.001,
+                        "maximum": 1
+                      },
+                      "brightenHalfLifeSeconds": {
+                        "type": "number",
+                        "minimum": 0.01,
+                        "maximum": 10
+                      },
+                      "darkenHalfLifeSeconds": {
+                        "type": "number",
+                        "minimum": 0.01,
+                        "maximum": 10
+                      },
+                      "lowPercentile": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "highPercentile": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  },
+                  "zones": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "worldToLocal",
+                        "halfExtents",
+                        "blendDistance",
+                        "priority",
+                        "minEV",
+                        "maxEV",
+                        "compensationEV"
+                      ],
+                      "properties": {
+                        "id": {
+                          "$ref": "#/$defs/SemanticId"
+                        },
+                        "worldToLocal": {
+                          "type": "array",
+                          "minItems": 16,
+                          "maxItems": 16,
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "halfExtents": {
+                          "type": "array",
+                          "minItems": 3,
+                          "maxItems": 3,
+                          "items": {
+                            "type": "number",
+                            "maximum": 100000,
+                            "minimum": 1.1754943508222875e-38
+                          }
+                        },
+                        "blendDistance": {
+                          "type": "number",
+                          "maximum": 100000,
+                          "minimum": 1.1754943508222875e-38
+                        },
+                        "priority": {
+                          "type": "integer",
+                          "minimum": -128,
+                          "maximum": 127
+                        },
+                        "minEV": {
+                          "type": "number",
+                          "minimum": -8,
+                          "maximum": 8
+                        },
+                        "maxEV": {
+                          "type": "number",
+                          "minimum": -8,
+                          "maximum": 8
+                        },
+                        "compensationEV": {
+                          "type": "number",
+                          "minimum": -8,
+                          "maximum": 8
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "path": "/$defs/Camera/properties/spatialLighting",
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "radius",
+              "occlusionStrength",
+              "indirectStrength"
+            ],
+            "properties": {
+              "version": {
+                "const": "native-spatial-lighting/1"
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 8
+              },
+              "occlusionStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "indirectStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/$defs/DirectionalLight/properties/environment",
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "image",
+              "intensity",
+              "rotationDegrees",
+              "tint"
+            ],
+            "properties": {
+              "version": {
+                "const": "native-environment/1"
+              },
+              "image": {
+                "$ref": "#/$defs/AssetReference"
+              },
+              "intensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 8
+              },
+              "rotationDegrees": {
+                "type": "number",
+                "minimum": -360,
+                "maximum": 360
+              },
+              "tint": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/$defs/DirectionalLight/properties/lightProbes",
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "resource",
+              "intensity"
+            ],
+            "properties": {
+              "version": {
+                "const": "native-light-probes/1"
+              },
+              "resource": {
+                "$ref": "#/$defs/AssetReference"
+              },
+              "intensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4
+              }
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/$defs/DirectionalLight/properties/reflectionProbes",
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "resource",
+              "intensity"
+            ],
+            "properties": {
+              "version": {
+                "const": "native-reflection-probes/1"
+              },
+              "resource": {
+                "$ref": "#/$defs/AssetReference"
+              },
+              "intensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4
+              }
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/$defs/Drawable/properties/meshVariants",
+          "value": {
+            "$ref": "#/$defs/MeshVariants"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/$defs/Drawable/properties/particleMedium",
+          "value": {
+            "$ref": "#/$defs/ParticleMedium"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/$defs/Drawable/properties/waterImpulses",
+          "value": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "$ref": "#/$defs/WaterImpulse"
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/$defs/Drawable/properties/waterInteraction",
+          "value": {
+            "$ref": "#/$defs/WaterInteraction"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/$defs/MeshVariants",
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "resources"
+            ],
+            "properties": {
+              "version": {
+                "const": "native-mesh-variants/1"
+              },
+              "resources": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "$ref": "#/$defs/AssetReference"
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/$defs/ParticleMedium",
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "softDistance",
+              "density",
+              "lighting",
+              "scattering"
+            ],
+            "properties": {
+              "version": {
+                "type": "string",
+                "enum": [
+                  "native-particle-medium/1"
+                ]
+              },
+              "softDistance": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "density": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 4
+              },
+              "lighting": {
+                "type": "string",
+                "enum": [
+                  "unlit",
+                  "smoke"
+                ]
+              },
+              "scattering": {
+                "type": "number",
+                "minimum": -0.5,
+                "maximum": 0.6
+              }
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/$defs/WaterImpulse",
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "settings",
+              "origin"
+            ],
+            "properties": {
+              "settings": {
+                "$ref": "#/$defs/WaterInteraction"
+              },
+              "origin": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -10000000,
+                  "maximum": 10000000
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/$defs/WaterInteraction",
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "startTick",
+              "durationTicks",
+              "radius",
+              "speed",
+              "strength",
+              "foam",
+              "surfaceY",
+              "maxImpulses"
+            ],
+            "properties": {
+              "version": {
+                "const": "native-water-interaction/1"
+              },
+              "startTick": {
+                "type": "integer",
+                "minimum": -1,
+                "maximum": 9007199254740991
+              },
+              "durationTicks": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 600
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 30
+              },
+              "speed": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 20
+              },
+              "strength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "foam": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "surfaceY": {
+                "type": "number",
+                "minimum": -10000,
+                "maximum": 10000
+              },
+              "maxImpulses": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "schemas/game-sdk-description.schema.json",
+      "beforeSnapshot": "artifacts/engine-product/N12/physics-before-01/game-sdk-description.schema.json",
+      "beforeSha256": "ee44f85383eb018dc0b865e6b5858dad322bc7c6929c870459c075d0443b3f7b",
+      "afterSha256": "dae0680b7d2805396422ad0c21c872945bdf620e69ede4aec8702bedbd170149",
+      "reason": "N12-07 explicitly adds physics /3 discovery; all previous enumerators and structural checks remain. N12-08 adds navigation /2 and explicit 2D operation dimension; original enum values remain. N12-09 adds explicit audio /3; prior values remain. N13-01 adds only manifest10 and network-session/1 discovery enumerators; every preceding operation/limit/assertion remains. N13-06 explicit regional graph discovery. N13-07 adds only native-scene-audio/4 for the explicit compact-room-binaural/1 selection; all prior enumerators and schema structure remain exact; microphone is not guest SDK.",
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/properties/operations/items/properties/requiredCapability/enum",
+          "before": [
+            "native-scene-audio/1",
+            "native-scene-audio/2",
+            "native-scene-animation/1",
+            "native-scene-navigation/1",
+            "native-scene-physics/1",
+            "native-scene-physics/2",
+            "native-physics-prefabs/1",
+            "native-persistence-mailbox/1",
+            "native-persistence-mailbox/2",
+            "native-scene-composition/1",
+            "native-object-behavior/1"
+          ],
+          "value": [
+            "native-scene-audio/1",
+            "native-scene-audio/2",
+            "native-scene-animation/1",
+            "native-scene-navigation/1",
+            "native-scene-physics/1",
+            "native-scene-physics/2",
+            "native-scene-physics/3",
+            "native-physics-prefabs/1",
+            "native-persistence-mailbox/1",
+            "native-persistence-mailbox/2",
+            "native-scene-composition/1",
+            "native-object-behavior/1",
+            "native-scene-navigation/2",
+            "native-scene-audio/3",
+            "native-scene-audio/4",
+            "network-session/1",
+            "native-scene-physics/4",
+            "native-scene-navigation/3"
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/properties/operations/items/properties/requiredPhysicsDimension",
+          "before": {
+            "const": "3d"
+          },
+          "value": {
+            "enum": [
+              "3d",
+              "2d"
+            ]
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/properties/operations/items/properties/minManifest/enum",
+          "before": [
+            2,
+            4,
+            5,
+            6,
+            7
+          ],
+          "value": [
+            2,
+            4,
+            5,
+            6,
+            7,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "path": "schemas/rendering-features.schema.json",
+      "beforeSnapshot": "artifacts/engine-product/N13/advanced-before-01/rendering-features.schema.json",
+      "beforeSha256": "e41a54f23d0927bbf6d877387f64f4cbc10f6b904e39204e38070f64324d376f",
+      "afterSha256": "063fb164e13c0a4ce61f0f0393a3af8121ad7dcb975d189e81d24451e08c0ac7",
+      "reason": "N13-04 explicitly adds rendering-features/2 with mandatory bounded postProcessing; both original oneOf alternatives remain byte-equivalent as JSON values. No implicit version migration.",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/oneOf/2",
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "tier",
+              "fallback",
+              "effects",
+              "postProcessing"
+            ],
+            "properties": {
+              "version": {
+                "const": "rendering-features/2"
+              },
+              "tier": {
+                "enum": [
+                  "base",
+                  "enhanced"
+                ]
+              },
+              "fallback": {
+                "enum": [
+                  "reject",
+                  "base"
+                ]
+              },
+              "effects": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "automaticExposure",
+                  "spatialLighting"
+                ],
+                "properties": {
+                  "automaticExposure": {
+                    "enum": [
+                      "off",
+                      "optional",
+                      "required"
+                    ]
+                  },
+                  "spatialLighting": {
+                    "enum": [
+                      "off",
+                      "optional",
+                      "required"
+                    ]
+                  }
+                }
+              },
+              "postProcessing": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "reflections",
+                  "bloom"
+                ],
+                "properties": {
+                  "reflections": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "mode",
+                      "steps",
+                      "distanceMilli",
+                      "thicknessMilli",
+                      "strengthPermille"
+                    ],
+                    "properties": {
+                      "mode": {
+                        "enum": [
+                          "off",
+                          "optional",
+                          "required"
+                        ]
+                      },
+                      "steps": {
+                        "type": "integer",
+                        "minimum": 8,
+                        "maximum": 64
+                      },
+                      "distanceMilli": {
+                        "type": "integer",
+                        "minimum": 100,
+                        "maximum": 100000
+                      },
+                      "thicknessMilli": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1000
+                      },
+                      "strengthPermille": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000
+                      }
+                    }
+                  },
+                  "bloom": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "mode",
+                      "radius",
+                      "thresholdMilli",
+                      "strengthPermille"
+                    ],
+                    "properties": {
+                      "mode": {
+                        "enum": [
+                          "off",
+                          "optional",
+                          "required"
+                        ]
+                      },
+                      "radius": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 8
+                      },
+                      "thresholdMilli": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 16000
+                      },
+                      "strengthPermille": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2000
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "typed": {
+    "path": "studio/contracts/runtime-session-protocol.ts",
+    "beforeSnapshot": "artifacts/engine-product/ADR0029/evolution-01/runtime-session-protocol.predecessor.ts",
+    "beforeSha256": "38add46ecac4e53ca6289640dae8da1bb5c52dddcbcfadaec524e9dc3529a7ee",
+    "afterSha256": "869ebfc65cf496f90c8219f2a834f9c93216949b23ac727cc42351ec8d7ee1d4",
+    "optionalFields": [
+      "imaging",
+      "environmentVisibility",
+      "spatialLighting",
+      "meshVariants",
+      "waterInteraction",
+      "waterImpulses",
+      "particleMedium",
+      "burst",
+      "burstEmissions",
+      "resourceLod",
+      "lightProbes",
+      "reflectionProbes",
+      "environment"
+    ],
+    "assetKinds": [
+      "light-probes",
+      "reflection-probes"
+    ]
+  },
+  "sdk": {
+    "path": "sdk/game-sdk/game-sdk.d.ts",
+    "beforeSnapshot": "artifacts/engine-product/ADR0029/evolution-01/game-sdk.predecessor.d.ts",
+    "beforeSha256": "17d907c7d7949722f50347d632addec722b5878f88f8c4d8cc2933e427a0dfe1",
+    "afterSha256": "6d7fb24ae9f4cc9c78861f4ee69e116e087ef6d34c611a5bfc13fcbfc5d489f4",
+    "addedDeclarations": [
+      "GameAudioRoutingBus",
+      "GameAudioStereoListener",
+      "GameNavigationRegionChanges",
+      "GameNavigationRegions",
+      "GamePhysicsAssemblyMode",
+      "GamePhysicsAssemblyPose",
+      "GamePhysicsAssemblyCommands",
+      "GamePhysicsJointCommands",
+      "SceneReference",
+      "SceneInstance",
+      "SceneContext",
+      "GameNavigationAvoidanceWork"
+    ],
+    "addedContextMembers": [
+      "network",
+      "scene",
+      "behavior",
+      "updateNavigationRegions",
+      "readNavigationRegions",
+      "commandPhysicsAssemblies",
+      "getPhysicsAssemblyMode",
+      "destroyPhysicsAssembly",
+      "commandPhysicsJoints",
+      "isPhysicsJointConnected",
+      "navigate2d",
+      "cancelNavigation2d",
+      "readNavigation2d",
+      "updateNavigationObstacles2d",
+      "readNavigationMap2d",
+      "readNavigationAvoidance"
+    ],
+    "contract": "docs/development/contracts/N12-09-AUDIO-ROUTING.md",
+    "networkExtension": {
+      "task": "N13-01",
+      "contract": "docs/development/contracts/N13-01-NETWORKING.md",
+      "change": "Only readonly optional GameContext.network namespace; original declarations remain AST-identical after removing reviewed additive members."
+    },
+    "assemblyExtension": {
+      "task": "N13-05",
+      "contract": "docs/development/contracts/N13-05-ADVANCED-PHYSICS.md",
+      "change": "Only readonly optional whole-assembly APIs and semantic DTOs; all previous syntax preserved."
+    },
+    "regionalExtension": {
+      "task": "N13-06",
+      "contract": "docs/development/contracts/N13-06-NAVIGATION-WORLD.md",
+      "change": "Only readonly optional versioned topology update/summary and semantic DTOs; previous declarations/assertions remain."
+    }
+  }
+}

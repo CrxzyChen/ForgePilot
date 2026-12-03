@@ -1,0 +1,46 @@
+{
+  "identity": "r17-long-session-refresh-replay/1",
+  "status": "FROZEN_BEFORE_PILOT_AND_LONG_REPLAY",
+  "repairs": [
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-incremental-changeset-refresh\\audit-MICir4\\audit.json",
+      "sha256": "80e006882278347cb25555ba1c69ac978fde59c8cfe2f83c7314115a28f8eea9"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-history-snapshot-work\\audit-hodwOT\\audit.json",
+      "sha256": "837e72bd14fcefef8939ced8e6ace92bf7f521b1b3d4c53d5db761b0d42006dc"
+    }
+  ],
+  "baseline": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-workbench-long-session-repaired\\diagnostic-erBZ0g\\result.json",
+    "sha256": "5709396b55ee783b3339c148b409d5a9555e1b41ba9f10563f3d8ab3673ffb63"
+  },
+  "originalActor": {
+    "path": "D:\\game-creator\\scripts\\engine\\measure-r17-workbench-long-session-repaired.mjs",
+    "sha256": "26fa7c61dedea435ee45f723369e67d9a230c35d5745bf251234ad576af157a6"
+  },
+  "originalVerifier": {
+    "path": "D:\\game-creator\\scripts\\engine\\verify-r17-workbench-long-session-phases.mjs",
+    "sha256": "413c9c96b31e5e3baca6bbed7abfad5a2808252ce7c38642e41ced30bcc13758"
+  },
+  "profile": {
+    "path": "D:\\game-creator\\docs\\testing\\R17-WORKBENCH-LONG-SESSION-PHASES-v1.json",
+    "sha256": "9180b88c2f326a40f6d34b2c1b40971f93d26edcc24f9e20335e2ba0267f27d7"
+  },
+  "prepared": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-history-snapshot-work\\prepared-TVkfba\\prepared.json",
+    "sha256": "331944d58830332c097d82399858e353a4a1c86297064f7713dca200e8cb10e5"
+  },
+  "scope": "Current-build24operation pilot followed by the original864operation mixed common-capture long journey. Preserve original8warm+100measuredcycles,8slots,7actions,3cyclebatch/undoorder,source/receipt/approval/UIgeometry/normalclose assertions. No reduction in original workload or timing reference.",
+  "newWorkChecks": "After initial source-control complete list settles, all ordinary addressed proposal/apply events use bounded selected reads and cause zero full-list IPC. Each undo has one query and one actual full workspace projection after lock release; permit correctly evidenced sharing with an overlapping explicit query, as frozen in the shared-observation contract. Preserve all original phase assertions; replace only incidental lists>=n with initialization lists>=1 plus explicit zero-unnecessary-full-list and actual-projection checks.",
+  "observer": "Use the private same-module registry prototype observer with bounded metadata journals and same-clock IPC/query/snapshot/lock-release correlation. No full IPC bodies, CPU profiler, heap profiler, forcedGC, history trim, runtime state mutation or application callback substitution. Observer overhead is not qualified; timing is diagnostic only.",
+  "limits": [
+    "Pilot must independently verify against exact current bindings before long run.",
+    "Retain first8warm/100measured per originalgroup and1000msreference; report all failures/skips/outliers.",
+    "One mixed diagnostic is not the full three-preset/three-repetition performance or memory qualification.",
+    "Historical5.9second approval and775transaction lock failure remain open unless directly resolved.",
+    "R16deferreddevice and formal33/48 remain unchanged."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

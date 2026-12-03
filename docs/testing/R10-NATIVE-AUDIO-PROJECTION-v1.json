@@ -1,0 +1,14 @@
+{
+  "fixtureRevision": "native-audio-presentation/1",
+  "acceptanceId": "P62-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "Player worker delivers initial reset with source and committed voices under session/execution identity",
+    "Controlled voices publish ordered audio-only deltas with base revision; source/resources and render snapshots are absent from control-only receipts",
+    "128 idle Ticks generate no audio rows or render snapshots; consumer uses committed Tick rather than per-Tick clock mutations",
+    "Save/load restoration publishes full audio reset with new session and zero projection revision; save-only emits no reset",
+    "A world without audio publishes an explicit empty reset so a replaced scene cannot retain old voices"
+  ],
+  "qualification": "NOT_RUN",
+  "scope": "Native Player projection/worker transport; device consumer and Studio publication remain pending"
+}

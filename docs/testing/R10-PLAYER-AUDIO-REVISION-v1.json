@@ -1,0 +1,12 @@
+{
+  "revision": "r10-player-audio-revision/1",
+  "acceptanceId": "P62-01",
+  "repetitions": 3,
+  "cases": [
+    "A reset with unchanged content restarts the cursor but reuses the decoded PCM",
+    "A reset with changed WAV hash stops old playback and decodes the new content exactly once",
+    "A reset with wrong frame count stops old playback and never starts the mismatched voice; corrected reset reuses valid PCM"
+  ],
+  "command": "python -X utf8 scripts/check-r10-player-audio-revision.py",
+  "scope": "Real Player state admission, async file/hash/decode/residency and output consumer with injected device; no hardware or window qualification"
+}

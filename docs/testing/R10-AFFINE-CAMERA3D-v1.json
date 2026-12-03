@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P61-04",
+  "fixtureRevision": "affine-camera3d/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Full affine camera projection in Studio WebGL and Player; foundation for native 3D presentation, not final rendered-scene qualification",
+  "expectations": [
+    "Optional camera.worldMatrix is a column-major affine 4x4 overriding camera TRS; camera position is its translation and view is its inverse",
+    "Shear, nonuniform scale, rotation and reflection preserve camera-local coordinates; CPU inverse tolerance 1e-12, GPU point tolerance 1e-5",
+    "Reject malformed, nonfinite, projective, singular, relatively degenerate (abs determinant <= column-length product * 1e-12), and GPU-overflowing matrices without silently falling back to TRS",
+    "Editor navigation retains affine basis and applies local rotation plus its existing position controls",
+    "Snapshots without worldMatrix retain existing camera behavior; schema accepts only 16 numeric entries"
+  ],
+  "commands": ["node scripts/check-r10-affine-camera3d.ts", "cargo test -p ai-game-player --bin ai-game-player affine_camera --offline"],
+  "qualification": "NOT_RUN",
+  "report": "artifacts/r10-affine-camera3d-v1/run-*/result.json"
+}

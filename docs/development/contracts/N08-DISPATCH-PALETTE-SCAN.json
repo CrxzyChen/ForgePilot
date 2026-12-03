@@ -1,0 +1,30 @@
+{
+  "identity": "n08-dispatch-palette-scan/1",
+  "status": "FROZEN_BEFORE_TRIAL",
+  "createdAt": "2026-10-20T09:45:54.666942+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\dispatch-palette-scan-before-tc_bphyh\\webgl-animation-skinner.ts",
+      "sha256": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\dispatch-palette-scan-before-tc_bphyh\\controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-dispatch-palette-scan.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\dispatch-palette-scan-export-failure-8wgbglsg\\corrected-check.mjs",
+      "sha256": "4bdaa8e229e0af80a60d754b3d31bb3397dc53e0946bf4a094d1bd5019eefd93"
+    }
+  ],
+  "basis": "Current51fresh submissions:palette admission mean0.500ms of0.8843ms deformation. Prior private-upload removed copies but failed ordinary input; this distinct candidate retains copies and every finite/affine check, replacing per-lane callback with finite-binary64 sum only on plain privateFloat32 storage.",
+  "proof": "<=16384bones*16lanes; finiteFloat32 magnitude<=3.402824e38, finite sum bounded8.93e43 well below binary64 overflow. NaN/infinity produces nonfinite sum including opposite infinities. Affine validation order/error unchanged; custom some/subclass dispatch stays original.",
+  "method": "RealElectron two isolated current-source arms on onecontext,4kernels*32actors*384vertices,8warm+31alternating pairs. Compare every outputbit outside timing. Complete128output submission and completion timed,not just loop.12301finiteclass checks,5latebatcherror cases,exactresource retirement. No GPUqueries or productionedits.",
+  "decision": "Eligible for ordinary trial only if complete submission median improves>=10percent and full deformation/fence completion median regresses<=5percent. Ordinary input/lifecycle validation required before any promotion; localpass is not qualification. No favorable reruns.",
+  "invariants": "Keep copies,allchecks,allGLstate restoration,foreignactivityguard,existingfence,fullworkload,RAF-only andnoflickercontext. Historicalforeignindexedflushfailure remains and this default-context arithmetic trial does not fix/waive it.",
+  "qualification": "NOT_RUN",
+  "failure": "artifacts/engine-product/N08/dispatch-palette-scan-export-failure-8wgbglsg/failure.json",
+  "correction": "Re-export diagnostic helper from both isolated bundles. Runtime candidate and decision thresholds unchanged; no timing collected before failure."
+}

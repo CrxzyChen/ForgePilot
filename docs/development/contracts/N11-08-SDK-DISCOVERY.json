@@ -1,0 +1,12 @@
+{
+  "identity": "n11-scene-behavior-discovery/1",
+  "frozen": true,
+  "remainingDecisions": [],
+  "capabilities": [
+    "native-scene-composition/1",
+    "native-object-behavior/1"
+  ],
+  "authorization": "N11-08-A2, frozen N11-08-WORLD-RUNTIME-SCENE-BEHAVIOR.md before implementation; precise SDK discovery delta registration.",
+  "behaviorContract": "docs/development/contracts/N11-08-WORLD-RUNTIME-SCENE-BEHAVIOR.md",
+  "scope": "Only requiredCapability enum additions; unchanged SDK description shape and all earlier contract checks retained."
+}

@@ -1,0 +1,11 @@
+{
+  "identity": "r17-worker-cache-exit-phases/1",
+  "status": "FROZEN_BEFORE_ACTOR",
+  "trigger": "artifacts/engine-functional/r17-compile-cache-release/run-2gsOAU/result.json",
+  "scope": "Four fixed direct preview diagnostics under actual Electron Node: first/reused managed code cache, then two workers without the optional code cache port. Same 2d input, source, adapter, worker budget and explicit worker phase selection. This is a controlled diagnostic, not a product default change or performance qualification.",
+  "measurements": "Observe only the real owned child process's spawn call, spawn event, result/error IPC message, exit and close events using one parent-local monotonic origin. Keep the existing direct lease.release observations. Do not infer OS startup or cache write causes from cross-process timestamp subtraction.",
+  "checks": ["Bind actors/source/runtime/fixtures before and after; require four normal worker results and closes with identical complete proposal files and unchanged source.", "Cached cases have exactly one successful real lease release; uncached cases have none. Keep child exit code/signal and all event timestamps.", "No-cache cases exercise the existing optional port, without changing cache budgets or skipping cleanup on cached cases. Retain final owned cache bytes and receipt.", "Compare actual result-message-to-close intervals in the same parent clock; worker-local module/handler intervals remain separately labelled."],
+  "limits": ["Fixed cache-first then cache-off order is not randomized overhead qualification.", "Attribution to code-cache finalization is an inference from this controlled cache-port comparison; this does not isolate individual V8 or filesystem internals.", "Fresh processes do not reproduce the historical long-session mutex or timeout failure. No old failure is erased and no full matrix is retried."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": 1,
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Independent OS processes restore native state and preserve deterministic receipts",
+  "command": "cargo test --offline -p ai-game-script-host --test native_replay -- --nocapture",
+  "expectations": [
+    "24 Tick execution in independent processes agrees for one-Tick and eight-Tick caller batches",
+    "A third process saves after 8 Ticks and exits; a fresh fourth process restores and continues to 24",
+    "Final checkpoints and all 24 receipts equal the uninterrupted reference, including second-system write-after-read, events, RNG and empty-object membership",
+    "Each fresh process compiles its two modules once; no repeated compilation during steps",
+    "Bounded checkpoint reader rejects oversized, truncated, unknown-field and trailing-data input"
+  ],
+  "limits": { "checkpointJsonBytes": 268435456, "ticks": 24, "seed": 7 },
+  "report": "artifacts/r10-native-replay-v1/result.json",
+  "qualification": "NOT_RUN"
+}

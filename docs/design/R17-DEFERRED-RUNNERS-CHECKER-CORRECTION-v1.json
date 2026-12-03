@@ -1,0 +1,19 @@
+{
+  "identity": "r17-deferred-runners-checker-correction/1",
+  "status": "FROZEN_BEFORE_VERSIONED_CHECKER_CORRECTIONS",
+  "failedTypeLint": {
+    "receipt": "artifacts/engine-functional/r17-deferred-runners-verification/run-zSS0vG/result.json",
+    "receiptSha256": "6c604013affeb795a471344a6f1fd95645a7510930550230edb5581a8e6264d0"
+  },
+  "failedLifecycle": {
+    "receipt": "artifacts/engine-functional/R17/P88-02-deferred-runners-lifecycle/run-W9MKE0/result.json",
+    "receiptSha256": "78a77b1deb5abd6e5061cbd4618948f992f3e0cadb4bd8c44e137f4f535e45c3",
+    "failedCases": 1,
+    "changedInputs": []
+  },
+  "coldV2": "Split the exact same two zero-load assertions into a braced loop to satisfy no-unused-expressions; original checker and case ID/assertions remain preserved.",
+  "lifecycleV2": "Provide existing required trusted Player/font paths to the private bundle actor; add a component-field equality assertion to the existing test definition. All ten existing case identities and assertions remain; no product bypass or changed budget. Original source drift and missing bundled UI backend actor error remain unaccepted.",
+  "productTypeRepair": "Retain the original record type guard used by native test component-field traversal after extracting the parser.",
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

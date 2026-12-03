@@ -1,0 +1,148 @@
+{
+  "identity": "r16-p86-integration-current-assembly/2",
+  "date": "2026-10-10",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "task": "P86-01",
+  "ownerDeferral": "docs/testing/R16-SECOND-OUTPUT-DEFERRAL.json",
+  "criteria": {
+    "path": "docs/testing/ROUND-16-CRITERIA.md",
+    "sha256": "23fd1f2f6ef4b567baa4f2e8eecddc1f48116c442f87ed91a505c90eca4f0cf2"
+  },
+  "caseIds": [
+    "P86-01-C1",
+    "P86-01-C2",
+    "P86-01-C3",
+    "P86-01-C4"
+  ],
+  "receipts": {
+    "publicDelivery": "artifacts/engine-functional/R16/public-audio2-delivery/run-rZC45v/result.json",
+    "authoring": "artifacts/engine-functional/R16/authoring-apply-audit/run-eiferK/result.json",
+    "template": "artifacts/engine-functional/R16/template-ui2-knowledge/run-34udb9/result.json",
+    "audioParity": "artifacts/engine-functional/r16-p86-cross-host-audio-states/run-_cyl5eo8/result.json",
+    "sourceReadmission": "artifacts/engine-functional/r16-scheduled-audio-cohort/product-adopted-1shhxl5r/source-readmission-hix3ac2p/result.json",
+    "approvedUi": "artifacts/engine-functional/R16/P85-01/run-gm2ra3_j/result.json",
+    "pauseParity": "artifacts/engine-functional/R16/pause-entry-parity/run-Eb1its/result.json",
+    "actualHook": "artifacts/engine-functional/R16/studio-audio-ui-dpi-1.5/run-qVfB9K/result.json",
+    "actualDefaultAudio": "artifacts/engine-functional/R16/audio2-scheduled-web-device/run-RkC4G8/result.json",
+    "uiCounterFailure": "artifacts/engine-functional/r16-player-ui-observation150-window/run-3f29w2o4/result.json",
+    "uiCounterFailureAudit": "artifacts/engine-functional/r16-player-ui-observation150-window/evidence-p8yb7ly5/result.json",
+    "uiFailureAnalysis": "artifacts/engine-functional/r16-player150-observation-completion/run-4_945zun/failure-analysis.json"
+  },
+  "expectedIds": {
+    "publicDelivery": [
+      "ordinary-project10-audio-sdk-player15",
+      "ordinary-project10-ui-sdk-player15",
+      "ordinary-project10-mixed-sdk-player15",
+      "ordinary-source-negative-selection-and-binding-matrix",
+      "independent-player-negative-source-resource-component-matrix",
+      "ordinary-mixed-family-player16-catalog-inactive-audio-admission"
+    ],
+    "authoring": [
+      "human-mcp-identical-ir-preview-no-write-success-audit-and-exact-inverse",
+      "unapproved-service-apply-rejects-preserves-proposal-and-audits-once",
+      "mcp-wrong-proposal-hash-rejects-no-approval-and-audits-once",
+      "mcp-stale-source-rejects-preserves-human-edit-and-audits-once",
+      "expired-project-policy-rejects-no-ir-write-and-audits-once"
+    ],
+    "template": [
+      "source-three-presets-install-sdk-and-ui2-reference-closure",
+      "relocated-three-presets-install-identical-reference-closure",
+      "selected-project10-reopen-preserves-local-rules-and-contract",
+      "guide-json-example-ordinary-compiler-and-independent-player-admission"
+    ],
+    "audioParity": [
+      "current-sdk-reference-at-five-original-action-ticks",
+      "actual-studio-states-match-current-sdk-reference",
+      "actual-player-states-match-current-sdk-reference",
+      "actual-studio-observation-keeps-all700-audio-publications"
+    ],
+    "sourceReadmission": [
+      "off-current-scheduled-clocks-and-actual-pending-input-ack",
+      "on-current-scheduled-direct-clocks-and-source-work",
+      "unaffected-original-ui-and-current-audio-hook-applicability",
+      "current-default-output-and-real-dependency-guard",
+      "original-six-and-five-scheduled-corruption-controls"
+    ],
+    "approvedUi": [
+      "P85-01-C1",
+      "P85-01-C2",
+      "P85-01-C3",
+      "P85-01-C4"
+    ],
+    "pauseParity": [
+      "standalone-mcp-pause-awaits-real-native-advance",
+      "standalone-mcp-pause-propagates-native-failure",
+      "workbench-command-pause-awaits-real-native-advance",
+      "studio-live-pause-awaits-real-native-advance"
+    ],
+    "actualHook": [
+      "hook-toolbar-keyboard-pause-loss-recovery-project-retirement"
+    ],
+    "actualDefaultAudio": [
+      "32-voices-concrete-default-pause-recover-phase-retirement"
+    ],
+    "uiCounterFailure": [
+      "dpi-1.5-rep-0-observed-False",
+      "dpi-1.5-rep-0-observed-True",
+      "dpi-1.5-rep-1-observed-False",
+      "dpi-1.5-rep-1-observed-True",
+      "dpi-1.5-rep-2-observed-False",
+      "dpi-1.5-rep-2-observed-True"
+    ],
+    "uiCounterFailureAudit": []
+  },
+  "administrativeBefore": {
+    "docs/design/ENGINE-FUNCTIONAL-PLAN.json": {
+      "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\r16-p86-cross-host-audio-states\\registration-dugcktzt\\ENGINE-FUNCTIONAL-PLAN.json",
+      "sha256": "9bf8e595358810ce99df07b1e96167249c701327e788c48f0d3786ddf568f6a2"
+    },
+    "lib/roadmap.ts": {
+      "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\r16-p86-cross-host-audio-states\\registration-dugcktzt\\roadmap.ts",
+      "sha256": "d8c098005eca63e61ab81e71e7b8ce1b420e87f51c3b1b424765bb1a90ba73ae"
+    }
+  },
+  "runner": {
+    "status": "AVAILABLE",
+    "command": "python -X utf8 scripts/engine/check-p86-integration-current-v2.py"
+  },
+  "uiDocumentSha256": "5884d2d9e74cce71d4b78cea1c285bd90bfe0530eb82424b662869c9814c54cc",
+  "fixture": {
+    "listItems": 200,
+    "visibleRows": 20,
+    "voices": 32,
+    "clips": 4,
+    "seed": 1601,
+    "dpiScales": [
+      1,
+      1.5,
+      2
+    ]
+  },
+  "knownIncomplete": {
+    "P86-01-C4": "Actual144DPI UI observation option retains two failed parents: lost UI focus then game:space, and unexpected client-size change. No event-level timeline was collected for those original failures; two later read-only diagnostic parents did not reproduce or explain them. Current audio/publication, frame and named UI scopes cannot manufacture a full default/measured PASS."
+  },
+  "domainRestorationScope": "Source inverse restores IR bytes only. Reopening retains the installed contract and local rules; UI/audio/session/resource restoration uses the executed ordinary two-host source-reopen and actual Hook handoff/pause/failure/retirement cases. These do not establish solver or external-I/O rollback, actual physical two-device restoration or current longrun performance qualification.",
+  "sameFixtureScope": "Original UI200/list/input journeys share exactly the same authored document and public Game SDK contract; addressed UI scenarios are compared across both recorded hosts at all three scales. Host driver programs intentionally differ for input tracing/commands; exact single SDK audio journey equivalence is separately proven at five original action ticks. Do not assert all host driver script bytes equal or rendered pixels globally equal.",
+  "coverageLimits": [
+    "P85-02-C3 physical distinct output switch remains DEFERRED_NOT_RUN, not PASS or SKIP.",
+    "P86 work is authorized while formal prerequisite P85-02 remains ACTIVE. Original dependency edges and task completion stay intact; PLANNED formal task registration is not accepted integration.",
+    "C4 current observation-window failures remain unresolved; no unchanged retry replacement.",
+    "Actual window/device recordings remain the authority; new headless audio references supplement semantic comparison only.",
+    "No R16 numerical/RSS/GPU qualification, installation, publication or active-client replacement."
+  ],
+  "formalProgress": "33/48;R16accepted3/6;P85-02ACTIVE;P86-01owner-authorized-work-not-accepted",
+  "qualification": "NOT_RUN",
+  "inherits": "docs/testing/R16-P86-INTEGRATION-CURRENT-ASSEMBLY.json",
+  "firstExecution": "artifacts/engine-functional/R16/P86-01/run-rxb0gg9b/result.json",
+  "adapterCorrection": "V1 directly required full current compiler/host source equality for the already scoped 100% native window receipt. V2 reuses its original exact native binary/font/project/package readmission, excludes only the three declared external TS sources from this native observation, and retains all native input assertions and actual raw artifacts. Original V1 source/result stay unchanged. No product, driver, window, criterion or workload changes.",
+  "originalSource": {
+    "path": "D:\\game-creator\\scripts\\engine\\check-p86-integration.py",
+    "sha256": "8a9804ccfb9453da5bb69b08fb76a99e843ebcc7a012889bcf867b5e20a2122d"
+  },
+  "native100Admission": "artifacts/engine-functional/R16/input-package-readmission/run-KVMlvj/result.json",
+  "native100ExternalSourceExclusions": [
+    "studio/compiler/native-ui-font-v2.ts",
+    "studio/runtime-host/adapters/native-runtime-client.ts",
+    "studio/runtime-host/native-session-host.ts"
+  ]
+}

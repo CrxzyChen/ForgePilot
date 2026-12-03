@@ -1,0 +1,20 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-work-counters/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Execution compilation counters in real session receipts and actual client dispatch/receive byte accounting; no JSON-read counter claim",
+  "expectations": [
+    "Advance receipts expose cumulative actual module compilation, module instantiation and callback counters",
+    "Retry returns the retained receipt without additional execution; failures report performed work",
+    "Transport counts actual dispatched frames and their UTF-8 bytes; rejected queue requests are not counted as dispatch",
+    "Transport observations are independent copies and do not change simulation state",
+    "Ordinary NativeProjectSession exposes client counts for its current process; open is counted once, each single-Tick advance once, close adds no synthetic frame"
+  ],
+  "commands": [
+    "cargo test --offline -p ai-game-script-host --lib native_session",
+    "node scripts/check-r10-native-client.ts",
+    "node scripts/check-r10-native-work-counters.ts"
+  ],
+  "report": "artifacts/r10-native-work-counters-v1/result.json",
+  "qualification": "NOT_RUN"
+}

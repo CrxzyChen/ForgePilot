@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {ReceiverPhaseObserver} from './receiver-phase-observer.ts';
+let at=0;const o=new ReceiverPhaseObserver(()=>at);const checks=[];
+assert.equal(o.begin(1,0),false);assert.equal(o.measure('disabled',()=>3),3);checks.push('disabled-transparent');
+o.start();assert.throws(()=>o.start());checks.push('single-start');
+const token=o.begin(1,0);at=1;o.measure('outer',()=>{at=2;o.measure('inner',()=>{at=5;});at=7;});at=10;o.end(token);
+const token2=o.begin(2,1);at=11;assert.throws(()=>o.measure('throws',()=>{at=13;throw Error('expected');}),/expected/);at=15;o.end(token2);
+const r=o.stop();assert.deepEqual(r.rows[0].exclusive,{inner:3,outer:3,receive_remainder:4});assert.equal(r.rows[0].elapsedMs,10);assert.equal(r.rows[0].inclusive.outer,6);checks.push('nested-disjoint-conservation');
+assert(r.rows[1].failed);assert.equal(r.rows[1].elapsedMs,5);checks.push('exception-preserved-and-scope-retired');
+assert.equal(o.begin(3,2),false);assert.throws(()=>o.stop());checks.push('stop-disables-and-no-double-stop');
+const live=new ReceiverPhaseObserver(()=>0);live.start();assert.throws(()=>live.begin(-1,0));const t=live.begin(1,0);assert.throws(()=>live.begin(2,1));assert.throws(()=>live.stop());live.end(t);assert.throws(()=>live.end(t));checks.push('identity-reentrancy-and-open-stop-guards');
+const bounded=new ReceiverPhaseObserver(()=>0);bounded.start();for(let i=0;i<8192;i++)bounded.end(bounded.begin(i+1,i));assert.throws(()=>bounded.begin(8193,8192));assert.equal(bounded.stop().rows.length,8192);checks.push('bounded-no-silent-eviction');
+let time=2;const backwards=new ReceiverPhaseObserver(()=>time);backwards.start();backwards.begin(1,0);time=1;assert.throws(()=>backwards.end(true),/CLOCK/);checks.push('backwards-clock-rejected');
+console.log(JSON.stringify({status:'PASS',checks}));

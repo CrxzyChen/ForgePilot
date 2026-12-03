@@ -1,0 +1,15 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "version": "native-sdk-spatial-counters/1",
+  "scope": "Native host-only spatial SDK entry counter foundation; no wire, Studio/MCP or performance qualification yet",
+  "expectations": [
+    "Count actual querySpatialSnapshot binding entries after typed ABI conversion, including invalid request/value/scope rejection and getter reentrancy",
+    "Increment is constant work with no per-object allocation or scan; do not expose diagnostics to guest scripts",
+    "Rollback preserves already incurred diagnostic work; a new world starts at zero",
+    "Saturate at 2^53-1 and set a spatial-only overflow flag; preserve native-sdk-access-counters/1 shape and values",
+    "Run existing spatial and access-counter regressions; public capability counterStatus remains NOT_IMPLEMENTED until transport and owner diagnostics are delivered"
+  ],
+  "command": "cargo test --locked -p ai-game-script-host --lib",
+  "qualification": "NOT_RUN"
+}

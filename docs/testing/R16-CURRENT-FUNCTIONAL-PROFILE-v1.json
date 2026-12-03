@@ -1,0 +1,249 @@
+{
+  "identity": "r16-current-functional-profile-admission/1",
+  "status": "FROZEN_BEFORE_ADAPTER_IMPLEMENTATION",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "sources": {
+    "audio": {
+      "path": "artifacts/engine-functional/r16-current-original-audio-assembly/run-g0zfb7v3/result.json",
+      "sha256": "28bf194d62d903735a8b5115b562a232a21619e80252cbddcb2fabb33e73059e",
+      "identity": "r16-current-original-audio-case-assembly/1",
+      "status": "INCOMPLETE",
+      "caseVector": [
+        {
+          "id": "P85-02-C1",
+          "status": "PASS"
+        },
+        {
+          "id": "P85-02-C2",
+          "status": "PASS"
+        },
+        {
+          "id": "P85-02-C3",
+          "status": "INCOMPLETE"
+        },
+        {
+          "id": "P85-02-C4",
+          "status": "PASS"
+        }
+      ],
+      "observations": {
+        "/secondPhysicalEndpoint": "DEFERRED_NOT_RUN",
+        "/cases/2/details/studioCycles": 39,
+        "/cases/2/details/playerCycles": 30,
+        "/cases/2/details/studioFrames": 4680,
+        "/cases/2/details/playerFrames": 3600,
+        "/cases/2/details/distinctPhysicalSwitch": "DEFERRED_NOT_RUN",
+        "/cases/3/details/native/hotRepeatedDecode": 0,
+        "/cases/3/details/native/activeVoicesPeak": 32
+      }
+    },
+    "authoring": {
+      "path": "artifacts/engine-functional/r16-current-authoring-review/prepared-wdftbgmf/integration-record.json",
+      "sha256": "72f50723806f40d9152f68fa01aed835ed4d519658b9c3a35ac2f94164d5d09f",
+      "identity": "r16-current-authoring-template-integration/1",
+      "status": "CURRENT_AUTHORING_AND_TEMPLATE_SCOPES_VERIFIED",
+      "caseVector": [
+        {
+          "id": "P86-01-C2",
+          "status": "PASS"
+        },
+        {
+          "id": "P86-01-C3",
+          "status": "INCOMPLETE"
+        }
+      ],
+      "observations": {
+        "/originalAuthoringCases": 5,
+        "/originalTemplateCases": 4
+      }
+    },
+    "crossAudio": {
+      "path": "artifacts/engine-functional/r16-current-cross-host-audio/run-ogdpx2z7/result.json",
+      "sha256": "cfd583eb619c99687f8fbbe213932564a71d2b121de090800c0898d2dcdeb6cf",
+      "identity": "r16-current-cross-host-audio/1",
+      "status": "PASS",
+      "caseVector": [
+        {
+          "id": "current-sdk-reference-at-five-original-action-ticks",
+          "status": "PASS"
+        },
+        {
+          "id": "actual-studio-states-match-current-sdk-reference",
+          "status": "PASS"
+        },
+        {
+          "id": "actual-player-states-match-current-sdk-reference",
+          "status": "PASS"
+        },
+        {
+          "id": "actual-studio-observation-keeps-all700-audio-publications",
+          "status": "PASS"
+        }
+      ]
+    },
+    "input": {
+      "path": "artifacts/engine-functional/r16-current-input-integration/prepared-_29klv86/current-record.json",
+      "sha256": "e12ec1f08de12b294a710eb0222ca76f3d0cc680de9f5714aa4bf72545bcd66e",
+      "identity": "r16-current-cross-host-input-record/1",
+      "status": "INCOMPLETE",
+      "caseVector": [],
+      "observations": {
+        "/studioOriginalCases": 27,
+        "/playerOriginalAssertions": 130,
+        "/audio/actualHostStates": 640,
+        "/audio/studioPublications": 700,
+        "/pause/cases": 4,
+        "/profiles/0/dpi": 1,
+        "/profiles/0/status": "PASS",
+        "/profiles/1/dpi": 1.5,
+        "/profiles/1/status": "PASS",
+        "/profiles/2/dpi": 2,
+        "/profiles/2/status": "NOT_RUN"
+      }
+    },
+    "restoration": {
+      "path": "artifacts/engine-functional/r16-current-restoration/prepared-tqilh32w/repair-record.json",
+      "sha256": "1803a8deee6e9a39f251aba629b32e0d2d8c410a4b9c8784af8de9f72da8e1ec",
+      "identity": "r16-retired-input-feedback-repair/1",
+      "status": "PASS",
+      "caseVector": [],
+      "observations": {
+        "/callbackCases": 8,
+        "/baselineCallbackPassed": 3,
+        "/originalWindowCases": 60
+      }
+    },
+    "entry": {
+      "path": "artifacts/engine-functional/r16-current-studio-entry/prepared-os_tn00l/integration-record.json",
+      "sha256": "94bcf2f161d047003442da593cdc043870c5ba8888b778367a3a9d5919bcc32f",
+      "identity": "r16-current-restoration-entry-integration/1",
+      "status": "CURRENT_AVAILABLE_RESTORATION_AND_FUNCTIONAL_ENTRY_VERIFIED",
+      "caseVector": [
+        {
+          "id": "P86-01-C3",
+          "status": "INCOMPLETE"
+        },
+        {
+          "id": "P86-01-C4",
+          "status": "PASS"
+        }
+      ],
+      "observations": {
+        "/native/originalAssertions": 48,
+        "/native/actualWindows": 10,
+        "/player/originalAssertions": 180,
+        "/player/parents": 6,
+        "/studio/windows": 6,
+        "/studio/actions": 120,
+        "/studio/pairedRgbImages": 129,
+        "/playerCorruptionControls": 16,
+        "/fullMeasurementNeutrality": "INCOMPLETE"
+      }
+    }
+  },
+  "cases": {
+    "P85-02": [
+      {
+        "id": "P85-02-C1",
+        "functionalStatus": "PASS",
+        "support": [
+          "audio"
+        ],
+        "scope": "Original32-voice device output and PCM signal checks on Studio and private Release Player."
+      },
+      {
+        "id": "P85-02-C2",
+        "functionalStatus": "PASS",
+        "support": [
+          "audio"
+        ],
+        "scope": "Original source/resource/capacity/cancellation/device-failure categories; injected failure and physical output distinguished."
+      },
+      {
+        "id": "P85-02-C3",
+        "functionalStatus": "INCOMPLETE",
+        "support": [
+          "audio"
+        ],
+        "scope": "Default-endpoint pause/resume and complete original lifecycle verified.",
+        "missing": [
+          "SECOND_PHYSICAL_OUTPUT_DEFERRED_NOT_RUN"
+        ]
+      },
+      {
+        "id": "P85-02-C4",
+        "functionalStatus": "PASS",
+        "support": [
+          "audio"
+        ],
+        "scope": "Original32-voice work and input-during-I/O checks; excludes full memory trend, callback CPU and whole performance qualification."
+      }
+    ],
+    "P86-01": [
+      {
+        "id": "P86-01-C1",
+        "functionalStatus": "INCOMPLETE",
+        "support": [
+          "crossAudio",
+          "input",
+          "restoration"
+        ],
+        "scope": "Current public SDK and actual two-host audio/input comparison at available native96/144DPI; Studio DPR1/1.5/2.",
+        "missing": [
+          "NATIVE_192_DPI_NOT_RUN"
+        ]
+      },
+      {
+        "id": "P86-01-C2",
+        "functionalStatus": "PASS",
+        "support": [
+          "authoring"
+        ],
+        "scope": "Original five source human/MCP approval, rejection, audit and inverse cases with full review delivery; no packaged permission-UI extension."
+      },
+      {
+        "id": "P86-01-C3",
+        "functionalStatus": "INCOMPLETE",
+        "support": [
+          "authoring",
+          "restoration",
+          "entry"
+        ],
+        "scope": "Original template, local-rule, resource, scene/source restoration at available host profiles.",
+        "missing": [
+          "NATIVE_192_DPI_NOT_RUN"
+        ]
+      },
+      {
+        "id": "P86-01-C4",
+        "functionalStatus": "PASS",
+        "support": [
+          "input",
+          "entry"
+        ],
+        "scope": "Original current default/counter-on functional entry equivalence in actual Player and Studio windows; full measurement neutrality INCOMPLETE."
+      }
+    ]
+  },
+  "projection": {
+    "record": "restoration",
+    "eligibleRecords": [
+      "audio",
+      "authoring",
+      "crossAudio",
+      "input"
+    ],
+    "scope": "Existing exact retired-input callback repair only; historical binaries stay historical and timing/memory qualification is excluded."
+  },
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "baseline": {
+    "path": "artifacts/engine-functional/r16-acceptance-v2/run-fu72v5bm/result.json",
+    "sha256": "5588f8cb889644f921c2ee5e55661bd679f4ce55c3ee7c6334b7d6961075bde4"
+  },
+  "originalAdapter": {
+    "path": "artifacts/engine-functional/r16-acceptance-v2/run-fu72v5bm/check-r16-acceptance-v2-before-functional.py",
+    "sha256": "11f2e7fcbb7abbac5f5fa2e9388e5832425d62f03911d0bb2d025394c0528f2e"
+  },
+  "baselineFinding": "Four original integration cases have no current functional evidence references; historical closure has177 binding changes. This is admission wiring baseline, not a new product failure."
+}

@@ -1,0 +1,22 @@
+/** Typecheck the real project graph with four virtual candidate source replacements. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import ts from 'typescript';
+import {hashFile} from '../engine/evidence.ts';
+const manifest=resolve(process.argv[2]),spec=JSON.parse(readFileSync(manifest,'utf8'));
+const substitutions=new Map(spec.sources.map(r=>{assert.equal(hashFile(r.candidate),r.sha256);return[resolve(r.path).toLowerCase(),r.candidate];}));
+const config=ts.readConfigFile('tsconfig.json',ts.sys.readFile.bind(ts.sys));assert(!config.error);
+const parsed=ts.parseJsonConfigFileContent(config.config,ts.sys,process.cwd());assert.equal(parsed.errors.length,0);
+const options={...parsed.options,noEmit:true,incremental:false};
+const host=ts.createCompilerHost(options),read=host.readFile.bind(host);
+host.readFile=file=>read(substitutions.get(resolve(file).toLowerCase())??file);
+const program=ts.createProgram(parsed.fileNames,options,host);
+const diagnostics=ts.getPreEmitDiagnostics(program);
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/pending-input-types-'));
+const hashes=Object.fromEntries(program.getSourceFiles().filter(f=>ts.sys.fileExists(f.fileName)).map(f=>[resolve(f.fileName),hashFile(resolve(f.fileName))]));
+for(const r of spec.sources)hashes[r.candidate]=r.sha256;
+hashes[manifest]=hashFile(manifest);hashes[import.meta.filename]=hashFile(import.meta.filename);
+const result={status:diagnostics.length?'FAIL':'PASS',scope:'Actual tsconfig project with four virtual source substitutions; production unchanged',diagnostics:diagnostics.map(d=>({file:d.file?.fileName,start:d.start,code:d.code,message:ts.flattenDiagnosticMessageText(d.messageText,'\n')})),hashes};
+const path=join(out,'result.json');writeFileSync(path,JSON.stringify(result,null,2));
+console.log(JSON.stringify({path,status:result.status,diagnostics:result.diagnostics}));assert.equal(diagnostics.length,0);

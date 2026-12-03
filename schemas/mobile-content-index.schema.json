@@ -1,0 +1,14 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://aigame.local/schemas/mobile-content-index.schema.json",
+  "title":"Mobile content index",
+  "type":"object","additionalProperties":false,"required":["version","files"],
+  "properties":{
+    "version":{"enum":["mobile-content-index/1","mobile-content-index/2"]},
+    "files":{"type":"array","minItems":1,"maxItems":4096,"items":{
+      "type":"object","additionalProperties":false,"required":["path","bytes","sha256"],
+      "properties":{"path":{"type":"string","minLength":1,"maxLength":512},"bytes":{"type":"integer","minimum":0,"maximum":67108864},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}}
+    }}
+  },
+  "$comment":"Runtime additionally enforces UTF-8 path/component bytes, canonical containment, no links, case-insensitive duplicate rejection, 512 MiB (/1) or 768 MiB (/2) aggregate and 1 MiB encoded index. This is a byte projection index, not a new game package format."
+}

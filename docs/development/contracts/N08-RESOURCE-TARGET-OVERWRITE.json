@@ -1,0 +1,18 @@
+{
+  "identity": "n08-resource-target-overwrite/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "source": "D:\\game-creator\\studio\\electron\\renderer\\viewport-resource-targets.ts",
+  "sourceSha256": "7111e0b1b455cd5355a293fafe50ea832a5a7785e90f0fbaeab7d93dd61eadac",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\resource-target-overwrite-before-661o26s3\\viewport-resource-targets.ts",
+  "basis": "Current React getter827calls/257.5ms; initial1152visible asset refs=1024sameOBJ+4GLB32each. PriornoLODsingleton andrecursive resource dependencycache remainrejected.",
+  "behavior": "Only receiver-private drawable arrays: within existing traversal/maps skip creating/replacing OBJ ormodel target ifsamekey hasexactly sameemittedpath/hash orresourceId/hash. Preserve last-value replacement onkeycollision. Animationkey/target pathunchanged. Generic/accessor expressions andreadorder unchanged. No crossframecache,newlifetime orvalidationbypass.",
+  "retention": "Original44differential and3genericaccess cases,newcollision/lastvalue cases,24changingcompletecontentframes;21alternatingrealElectronrounds/96warm require>=10percent lowercompleteselectormedian. Onlythen original21contentinvalidations,GameScene2lifecycle,types/lint,ordinarycontrol andtwo120inputcandidates both<=100ms and<=control+5ms. Failure preserves candidate andrestoresproductionbytes;no retryforgreen.",
+  "invariants": [
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "RAF-only publication",
+    "0/4ms,max2preparationtasks",
+    "originalnumeric/resource/LODvalidation"
+  ]
+}

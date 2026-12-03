@@ -1,0 +1,184 @@
+{
+  "op": "open",
+  "input_actions": {},
+  "project_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "animation": {
+    "version": "native-animation-clocks/1",
+    "catalog": [
+      {
+        "id": "animation:test",
+        "ticks_per_second": 60,
+        "clips": [
+          {
+            "id": "clip:move",
+            "duration_ticks": 60
+          },
+          {
+            "id": "clip:other",
+            "duration_ticks": 20
+          }
+        ]
+      }
+    ],
+    "bindings": [
+      {
+        "id": "animation-instance:a",
+        "key": {
+          "object": "actor:a",
+          "component": "instance:clock"
+        },
+        "animation": "animation:test"
+      },
+      {
+        "id": "animation-instance:b",
+        "key": {
+          "object": "actor:b",
+          "component": "instance:clock"
+        },
+        "animation": "animation:test"
+      }
+    ]
+  },
+  "registry": {
+    "schemaVersion": "2.0.0-alpha.1",
+    "components": [
+      {
+        "type": "animation:clock",
+        "label": "Animation clock",
+        "fields": [
+          {
+            "name": "schemaVersion",
+            "type": "string",
+            "default": "1.0.0"
+          },
+          {
+            "name": "instanceId",
+            "type": "string",
+            "default": "animation-instance:a"
+          },
+          {
+            "name": "animationId",
+            "type": "string",
+            "default": "animation:test"
+          },
+          {
+            "name": "clipId",
+            "type": "string",
+            "default": "clip:move"
+          },
+          {
+            "name": "simulationTicksPerSecond",
+            "type": "number",
+            "default": 60
+          },
+          {
+            "name": "anchorTick",
+            "type": "number",
+            "default": 0
+          },
+          {
+            "name": "positionTick",
+            "type": "number",
+            "default": 0
+          },
+          {
+            "name": "speedNumerator",
+            "type": "number",
+            "default": 1
+          },
+          {
+            "name": "speedDenominator",
+            "type": "number",
+            "default": 1
+          },
+          {
+            "name": "playing",
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "name": "loop",
+            "type": "boolean",
+            "default": true
+          }
+        ]
+      }
+    ]
+  },
+  "objects": [
+    "actor:a",
+    "actor:b"
+  ],
+  "components": [
+    [
+      {
+        "object": "actor:a",
+        "component": "instance:clock"
+      },
+      {
+        "component_type": "animation:clock",
+        "value": {
+          "schemaVersion": "1.0.0",
+          "instanceId": "animation-instance:a",
+          "animationId": "animation:test",
+          "clipId": "clip:move",
+          "simulationTicksPerSecond": 60,
+          "anchorTick": 0,
+          "positionTick": 0,
+          "speedNumerator": 1,
+          "speedDenominator": 1,
+          "playing": true,
+          "loop": true
+        }
+      }
+    ],
+    [
+      {
+        "object": "actor:b",
+        "component": "instance:clock"
+      },
+      {
+        "component_type": "animation:clock",
+        "value": {
+          "schemaVersion": "1.0.0",
+          "instanceId": "animation-instance:b",
+          "animationId": "animation:test",
+          "clipId": "clip:move",
+          "simulationTicksPerSecond": 60,
+          "anchorTick": 0,
+          "positionTick": 30,
+          "speedNumerator": 1,
+          "speedDenominator": 1,
+          "playing": true,
+          "loop": true
+        }
+      }
+    ]
+  ],
+  "modules": [
+    {
+      "id": "fixture:module",
+      "source": "scripts/animation.ts",
+      "code": "exports.run={onFixedUpdate(ctx){\n const a=ctx.readAnimation('animation-instance:a'),b=ctx.readAnimation('animation-instance:b');\n const expected=[0,0,1,11,13,2,4,6,8,10,12,14,16,18,20];\n if(ctx.tick<expected.length && Math.abs(a.sourceTick-expected[ctx.tick])>1e-10)throw Error('clock continuity '+ctx.tick+' '+a.sourceTick);\n if(ctx.tick===0){ctx.controlAnimation({instance:a.instance,control:{op:'pause'}});ctx.controlAnimation({instance:b.instance,control:{op:'speed',numerator:2,denominator:1}});if(!ctx.readAnimation(a.instance).playing)throw Error('premature command');}\n if(ctx.tick===1)ctx.controlAnimation({instance:a.instance,control:{op:'resume'}});\n if(ctx.tick===2)ctx.controlAnimation({instance:a.instance,control:{op:'seek',position_tick:10}});\n if(ctx.tick===3)ctx.controlAnimation({instance:a.instance,control:{op:'speed',numerator:2,denominator:1}});\n if(ctx.tick===4)ctx.controlAnimation({instance:a.instance,control:{op:'play',clip:'clip:other',looping:false}});\n if(ctx.tick>0 && b.absoluteTick!==30+ctx.tick*2)throw Error('independent clock');\n let denied=false;try{ctx.writeField('actor:a','instance:clock','/positionTick',100);}catch(e){if(e.code!=='SDK_ENGINE_WRITE_DENIED')throw e;denied=true;}if(!denied)throw Error('ownership bypass');\n ctx.setState({a,b});\n}};"
+    }
+  ],
+  "systems": [
+    {
+      "id": "fixture:run",
+      "module": "fixture:module",
+      "export": "run",
+      "writable": [
+        {
+          "object": "actor:a",
+          "component": "instance:clock"
+        },
+        {
+          "object": "actor:b",
+          "component": "instance:clock"
+        }
+      ],
+      "object_namespace": null
+    }
+  ],
+  "seed": 7
+}

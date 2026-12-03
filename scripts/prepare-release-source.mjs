@@ -9,12 +9,7 @@ import {
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import {
-  assertReleaseSourceUnchanged,
-  captureReleaseSource,
-  releaseGit,
-  releaseSourcePath,
-} from './release-source-provenance.mjs';
+import { assertReleaseSourceUnchanged, captureReleaseSource, releaseGit, releaseSourcePath } from './release-source-provenance.mjs';
 
 // All writes are confined to a newly allocated artifacts child. The user's
 // checkout, index, branch, source files and existing installations are untouched.
@@ -23,7 +18,7 @@ export function prepareReleaseSource(directory) {
   const before = captureReleaseSource(root);
   const artifactRoot = join(root, 'artifacts');
   mkdirSync(artifactRoot, { recursive: true });
-  const destination = mkdtempSync(join(artifactRoot, 'r5-release-source-'));
+  const destination = mkdtempSync(join(artifactRoot, 'release-source-'));
   const staging = join(destination, 'snapshot');
   const checkout = join(destination, 'checkout');
   const hooks = join(destination, 'empty-hooks');
@@ -40,13 +35,13 @@ export function prepareReleaseSource(directory) {
   releaseGit(staging, ['config', 'core.hooksPath', hooks]);
   releaseGit(staging, [
     'branch',
-    'codex/r5-release-snapshot',
+    'codex/release-snapshot',
     before.source.commit,
   ]);
   releaseGit(staging, [
     'symbolic-ref',
     'HEAD',
-    'refs/heads/codex/r5-release-snapshot',
+    'refs/heads/codex/release-snapshot',
   ]);
   for (const file of before.files) {
     const sourcePath = releaseSourcePath(root, file.path);
@@ -78,7 +73,7 @@ export function prepareReleaseSource(directory) {
     'commit',
     '--allow-empty',
     '-qm',
-    `Local R5 release snapshot of ${before.source.commit}\n\nOriginal working-source SHA-256: ${before.source.contentSha256}\nThis isolated snapshot does not modify the owner's branch or index.`,
+    `Local release snapshot of ${before.source.commit}\n\nOriginal working-source SHA-256: ${before.source.contentSha256}\nThis isolated snapshot does not modify the owner's branch or index.`,
   ]);
   releaseGit(staging, ['remote', 'remove', 'origin']);
   const snapshot = captureReleaseSource(staging);

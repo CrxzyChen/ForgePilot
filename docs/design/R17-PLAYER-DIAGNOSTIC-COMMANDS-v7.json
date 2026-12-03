@@ -1,0 +1,18 @@
+{
+  "identity": "r17-player-diagnostic-commands/7",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases": ["P88-02-C1", "P88-02-C3", "P88-02-C4"],
+  "selection": "Explicit native-player-diagnostic-session/7 selects control/6 and adds player.diagnostics.controller-gpu, returning native-player-controller-gpu/1. All prior session versions retain their selected protocol and schemas; old sessions reject the new read without closing or changing the game.",
+  "scope": "On-demand next actual controller computation with separate morph-skin and validate-pack timestamps. Show exact runtime session/execution revision/scene/input Tick, updated semantic instances, part work and resource references/hashes. Control owner, launch project revision and runtime execution revision are distinct. Do not label this observation as displayed/published frame, complete GPU frame, upload cost, or per-actor apportioned cost.",
+  "delivery": "Shared command, ordinary human service, source and isolated built MCP, existing Studio diagnostic panel. One manual request; no polling, automatic retry or history. Preserve project/session ownership, latest-result guards, explicit unavailable/timeout errors, source navigation, cancellation, witnessed shutdown and original resource/main-shadow/audio behavior. New button requires session/7; samples clear on session/project replacement.",
+  "bounds": "Retain 4096-byte native input, 540672-byte native frame, 16384-byte controller data, 1MiB command data and existing bounded MCP wire admission. Exact nested keys, safe integer metadata, <=32 unique instance IDs and 1 or 4 unique parts, valid project-relative paths/hash references, canonical decimal u64 strings, positive finite timestamp period, ordered stage times and exact duration arithmetic with BigInt subtraction before Number conversion. No public pointer or internal slot/index.",
+  "acceptance": [
+    "Freeze ordinary session/7 rejection before product edits, preserving original command assertions and source snapshots.",
+    "Strict schema/transport negatives exercise limits, malformed identities/resources, timestamp precision/order, wrong envelope/status, unavailable response and old-version rejection; original control and renderer/GPU schemas regress unchanged.",
+    "Actual source and built MCP journeys cover both controller and non-controller fixtures, exact resource hashes/runtime identity, repeat observations and graceful close/reopen; no fixture source writes.",
+    "Controlled UI verifies manual-only/busy/late-reply/project/session reset/unavailable behavior and resource navigation. Actual Workbench verifies both fixtures, existing preview isolation, close/project teardown/reopen; inspect minimum width and 150% layout."
+  ],
+  "limits": "Does not qualify full GPU frame, complete residency or observation overhead, memory trends, physical input/scanout or performance. No budget increase or formal promotion. R16 dependency remains; second physical audio output remains deferred.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

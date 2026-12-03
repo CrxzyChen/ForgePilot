@@ -1,0 +1,19 @@
+{
+  "identity": "r16-player-audio-host/1",
+  "parent": "docs/design/R16-DELIVERY-CONTRACT.json",
+  "date": "2026-10-06",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Connect the audio2 device port to the existing PlayerApp audio lifecycle. Public project and NativePlayer envelope admission remain unavailable until both hosts and independent source admission are delivered.",
+  "startup": "Construct on the window thread without native I/O. Inventory then select exactly one available concrete default endpoint through native-audio-device/1. No labels/indices as identity, no automatic fallback or recurring recovery. Startup failure stays observable and permits explicit device commands.",
+  "wake": "Owner completion, deadlines, decode readiness and device loss notify the existing NativeReady event channel. No device wait or thread join on input dispatch; coalesced state and one-owner/four-queue limits remain.",
+  "lifecycle": "Dispatch audio1 to its original host and audio2 explicitly to the new host. Committed frame/reset/restore/scene state owns its clock. Pause stops old cursors, a reset cannot continue the previous clock. Keep failed/pending audio2 retirement owned by PlayerApp; never drop it on an output error or claim closed before retirement succeeds.",
+  "diagnostics": "Expose the exact semantic device snapshot and structured operation errors separately from authoritative simulation failures. Failed select/recover or device loss does not silently switch endpoint. Presentation admission failure closes output and remains failed; externally emitted audio is not rolled back.",
+  "acceptance": [
+    "Capture missing-host baseline and original source/binary snapshots before construction.",
+    "Actual AudioHost adapter resolves default through inventory/select, handles no-default and explicit recovery, forwards wake and exact device requests without blocking.",
+    "Actual PlayerApp committed audio2 frames, pause/resume and replacement use independent validated state; old PCM cursor cannot revive; failed output retirement stays owned and explicit close retry works.",
+    "Original audio1 tests and all prior Rust test identities/assertions remain unchanged. Full Rust and actual TS/Cargo source guard after production changes.",
+    "Injected-device lifecycle evidence is not ordinary-window audible delivery. Public source admission, real window loopback, distinct physical endpoints and frozen combined-load qualification remain separately required."
+  ],
+  "qualification": "NOT_RUN"
+}

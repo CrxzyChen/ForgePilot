@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P60-01",
+  "fixtureRevision": "native-transform3d-projection/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Native process open/restore and incremental Studio observation of world affine 3D matrices; not rendered pixels",
+  "expectations": [
+    "Initial and restored observation include all 12 finite column-major affine coefficients from native execution",
+    "Parent movement updates three hierarchy matrices while static matrix is unchanged; returned arrays cannot mutate cached state",
+    "Unchanged Tick copies zero 3D matrices; invalid length, nonfinite, duplicate, unknown or missing object matrices reject",
+    "An invalid later receipt in a batch publishes neither component state, Tick, object metadata nor 3D matrices",
+    "3D deltas on a 2D-only projection reject; removed objects remove matrices; three-process source/restored observations match exactly"
+  ],
+  "comparison": "Exact integer translation matrices and discrete states; no timing qualification",
+  "commands": ["node scripts/check-r10-native-transform3d-projection.ts", "node scripts/check-r10-native-spatial3d-project.ts", "node scripts/check-r10-native-spatial-project.ts"],
+  "report": "artifacts/r10-native-transform3d-projection-v1/run-*/result.json",
+  "qualification": "NOT_RUN"
+}

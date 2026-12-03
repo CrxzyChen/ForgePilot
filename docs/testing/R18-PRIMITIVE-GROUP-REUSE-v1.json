@@ -1,0 +1,17 @@
+{
+  "identity": "r18-primitive-group-reuse/1",
+  "originalCases": ["P91-01-C3", "P91-02-C1", "P92-01-C4"],
+  "problem": "The measured ordinary Studio renderer repeats primitive grouping serialization for unchanged private immutable drawables during real draws. The prior 30-second CPU diagnostic attributes 583.28ms self time to the original helper; this is attribution, not a current performance qualification.",
+  "baseline": "artifacts/engine-functional/r18-current-studio-phases/prepared-Jgz5gK/renderer-review.json",
+  "selection": "Add a renderer-only wrapper around the unchanged original serializer. Reuse only for the same private MessagePort-owned drawable and the same proven private immutable flat scalar asset/texture/material objects, roughness and mirror. New identities or changed arguments miss. Public mutable/frozen/proxy/accessor and unsupported records always execute the original path.",
+  "ownership": "Renderer-realm WeakMap keyed by immutable drawable; values contain the original inputs and exact original key. No strong drawable/session/resource/device ownership. Keys retire with their existing owners. At most4096 admitted rows per generation and4MiB logical charges (256bytes per row plus2bytes per serialized code unit); reset the generation before exceeding either. Oversize keys bypass admission. This bounds retained logical rows/strings, not measured RSS or GC latency. A reset can cause cold misses for live objects.",
+  "invalidation": "Reference identity and Object.is scalar comparison. Resource/hash changes arrive as new immutable records. Project/source reloads create new drawable identities. Device state is absent from the pure grouping function and never bypassed by it. Check inherited Array/Object toJSON before every hit; records with own/inherited toJSON, nested data, signedzero or non-scalar properties cannot enter the cache. No group ordering, validation, geometry, authoritative Tick or rendering budget changes.",
+  "verification": [
+    "Freeze full source-snapshot repeat serialization as a failing baseline before implementation.",
+    "Actual MessageChannel private ownership and original byte oracle across full snapshots, reference/scalar changes, public callers, signedzero, inherited toJSON, fallback and errors.",
+    "Exercise entry and string-capacity pressure and oversized bypass with original bytes; retain no unbounded history and make no physical-memory qualification claim.",
+    "Run the unchanged R15 serializer oracle. Actual ordinary EngineViewport original/current pixels, resize redraw work, WebGL loss/recovery and zero outstanding GL allocations."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

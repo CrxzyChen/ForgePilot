@@ -1,0 +1,9 @@
+{
+  "type": "render:light-probes",
+  "label": "Baked light probes /1",
+  "fields": [
+    { "name": "version", "type": "string", "default": "native-light-probes/1", "constraints": { "enum": ["native-light-probes/1"] } },
+    { "name": "resource", "type": "string", "default": "" },
+    { "name": "intensity", "type": "number", "default": 1, "constraints": { "minimum": 0, "maximum": 4, "gpuFinite": true } }
+  ]
+}

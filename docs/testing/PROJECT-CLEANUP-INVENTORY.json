@@ -1,0 +1,1836 @@
+{
+  "version": "project-cleanup-inventory/1",
+  "authority": "docs/architecture/0028-single-game-sdk-and-engine-ownership.md",
+  "status": "IMPLEMENTED",
+  "construction": "WAITING_FOR_NEW_PLAN",
+  "snapshot": "artifacts/project-cleanup/2026-09-30/before.zip",
+  "removedScripts": [
+    {
+      "path": "scripts/check-p11-tank-arena.ts",
+      "reason": "Historical game/workflow delivery; not a new SDK capability test"
+    },
+    {
+      "path": "scripts/check-p12-tank-arena.ts",
+      "reason": "Historical game/workflow delivery; not a new SDK capability test"
+    },
+    {
+      "path": "scripts/check-p13-release.ts",
+      "reason": "Historical game/workflow delivery; not a new SDK capability test"
+    },
+    {
+      "path": "scripts/check-p14-script-host.ts",
+      "reason": "Retired SDK runner/API dependency: script-host-probe"
+    },
+    {
+      "path": "scripts/check-p18-compile-cache.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p18-script-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p20-installed-studio.ts",
+      "reason": "Retired historical game execution gate"
+    },
+    {
+      "path": "scripts/check-p20-release.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p21-scene-transfer.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p21-tank-enablers.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p22-placeholders.ts",
+      "reason": "Historical game/workflow delivery; not a new SDK capability test"
+    },
+    {
+      "path": "scripts/check-p23-runtime-session.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p24-audio-control.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p24-audio-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p24-physics-2d.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p24-sprite-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p24-tank-loop.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p24-ui-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p25-3d-loop.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p30-bounded-advance.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p30-lifecycle-continuation.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p31-package-verification.ts",
+      "reason": "Retired historical game execution gate"
+    },
+    {
+      "path": "scripts/check-p31-runtime-assertions.ts",
+      "reason": "Retired historical game execution gate"
+    },
+    {
+      "path": "scripts/check-p31-tank-foundation.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p31-test-report-sync.ts",
+      "reason": "Retired historical game execution gate"
+    },
+    {
+      "path": "scripts/check-p31-tool-output-review.ts",
+      "reason": "Retired historical game execution gate"
+    },
+    {
+      "path": "scripts/check-p31-ui-content-assertions.ts",
+      "reason": "Retired historical game execution gate"
+    },
+    {
+      "path": "scripts/check-p37-model-collision-boundary.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p37-projection-parity.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p39-game-evidence.mjs",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p44-shadow-projection.ts",
+      "reason": "Uses retired full JSON-world subprocess protocol"
+    },
+    {
+      "path": "scripts/check-p48-animation-authoring.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p48-animation-projection.ts",
+      "reason": "Uses retired full JSON-world subprocess protocol"
+    },
+    {
+      "path": "scripts/check-p49-demo-project.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p49-demo-replay.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p49-event-dispatch.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p49-event-scene.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p49-layer-root-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p49-layer-script.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p49-machine-root-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p49-machine-script.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p49-root-motion-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p49-root-socket-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p49-socket-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p51-ik-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p51-morph-retarget-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p51-morph-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p51-node-capture.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p51-node-layer-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p51-node-machine-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p51-node-scene.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p51-retarget-root-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p51-retarget-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p52-bone-lod-scene.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p52-lod-runtime.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-p52-lod-scene.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-player-save-flow.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-player-save-replay.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-preview-save-resume.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-r10-player-baseline.mjs",
+      "reason": "Imports retired helper: scripts/r10/neutral-script-fixtures.mjs"
+    },
+    {
+      "path": "scripts/check-r10-script-baseline.mjs",
+      "reason": "Retired SDK runner/API dependency: runtime-benchmark"
+    },
+    {
+      "path": "scripts/check-r10-script-duration.mjs",
+      "reason": "Retired SDK runner/API dependency: runtime-benchmark"
+    },
+    {
+      "path": "scripts/check-r9-aggregate.mjs",
+      "reason": "Frozen historical round aggregate, not current SDK acceptance"
+    },
+    {
+      "path": "scripts/check-r9-changed-quality.mjs",
+      "reason": "Frozen historical round aggregate, not current SDK acceptance"
+    },
+    {
+      "path": "scripts/check-r9-clean-workspace.mjs",
+      "reason": "Frozen historical round aggregate, not current SDK acceptance"
+    },
+    {
+      "path": "scripts/check-r9-cleanup.mjs",
+      "reason": "Frozen historical round aggregate, not current SDK acceptance"
+    },
+    {
+      "path": "scripts/check-r9-dependency-boundaries.mjs",
+      "reason": "Retired SDK runner/API dependency: session/session-service.ts"
+    },
+    {
+      "path": "scripts/check-r9-model-job-bundle.mjs",
+      "reason": "Retired SDK runner/API dependency: runtime-compute-worker.ts"
+    },
+    {
+      "path": "scripts/check-r9-runtime-async.mjs",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-r9-runtime-compilation.mjs",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-r9-runtime-computation.mjs",
+      "reason": "Retired SDK runner/API dependency: RuntimeComputation"
+    },
+    {
+      "path": "scripts/check-r9-runtime-migration.mjs",
+      "reason": "Retired SDK runner/API dependency: session/project-runtime.ts"
+    },
+    {
+      "path": "scripts/check-r9-runtime-preparation.mjs",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-r9-runtime-workspace-lifetime.mjs",
+      "reason": "Retired SDK runner/API dependency: session/project-runtime.ts"
+    },
+    {
+      "path": "scripts/check-r9-scheduling-performance.mjs",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-r9-script-host.mjs",
+      "reason": "Retired SDK runner/API dependency: adapters/script-host.ts"
+    },
+    {
+      "path": "scripts/check-r9-workspace-switch.mjs",
+      "reason": "Retired SDK runner/API dependency: session/session-service.ts"
+    },
+    {
+      "path": "scripts/check-r9.mjs",
+      "reason": "Frozen historical round aggregate, not current SDK acceptance"
+    },
+    {
+      "path": "scripts/check-runtime-batch-revision.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/check-script-local-modules.ts",
+      "reason": "Retired SDK runner/API dependency: RuntimeComputation"
+    },
+    {
+      "path": "scripts/check-tank-facing.ts",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/complete-p11-tank-arena.ts",
+      "reason": "Historical game/workflow delivery; not a new SDK capability test"
+    },
+    {
+      "path": "scripts/complete-p12-tank-arena.ts",
+      "reason": "Historical game/workflow delivery; not a new SDK capability test"
+    },
+    {
+      "path": "scripts/complete-p13-tank-arena.ts",
+      "reason": "Historical game/workflow delivery; not a new SDK capability test"
+    },
+    {
+      "path": "scripts/package-tank-facing-fix.ts",
+      "reason": "Historical game/workflow delivery; not a new SDK capability test"
+    },
+    {
+      "path": "scripts/r10/neutral-script-fixtures.mjs",
+      "reason": "Legacy callback SDK performance fixture; frozen historical reports retained"
+    },
+    {
+      "path": "scripts/r9/scheduling-baseline.mjs",
+      "reason": "Retired SDK runner/API dependency: ProjectScriptRuntime"
+    },
+    {
+      "path": "scripts/register-p31-visual-candidates.ts",
+      "reason": "Historical game/workflow delivery; not a new SDK capability test"
+    }
+  ],
+  "retiredCommands": [
+    {
+      "name": "check:p39:game-evidence",
+      "command": "node scripts/check-workspace-evidence-chain.mjs && node scripts/check-p39-game-evidence.mjs",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:legacy:ir",
+      "command": "node scripts/generate-game-ir.mjs --check",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p8:foundation",
+      "command": "npm run build:kernel && npm run build:electron && node scripts/check-p8-foundation.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p31:test-feedback",
+      "command": "node scripts/check-p31-test-report-sync.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p31:package-verification",
+      "command": "npm run build:electron && node scripts/check-p31-package-verification.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p31:assertions",
+      "command": "npm run build:electron && node scripts/check-p31-runtime-assertions.ts && node scripts/check-p31-ui-content-assertions.ts && npm run check:p31:test-feedback",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p31:tool-output",
+      "command": "npm run build:electron && node scripts/check-p31-tool-output-review.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p32:agent",
+      "command": "npm run build:electron && node scripts/check-p32-agent-completion-bridge.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p20:release",
+      "command": "cargo test --locked -p ai-game-player && cargo build --release --locked -p ai-game-player -p ai-game-script-host -p ai-game-kernel-cli && node scripts/check-p29-audio-inspection.ts target/release/ai-game-player.exe && npm run build:electron && node scripts/check-p30-native-player-window.ts target/release/ai-game-player.exe && node scripts/check-p20-release.ts && npm run package:studio:windows && node scripts/check-p20-installed-studio.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p20:installed",
+      "command": "node scripts/check-p20-installed-studio.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:legacy:tank",
+      "command": "npm run check:legacy:ir && npm run check:kernel && npm run check:p1 && npm run check:p2 && npm run check:p3 && npm run check:p4 && npm run check:p5 && npm run check:p6 && npm run check:p7 && npm run check:p11:tank-arena && npm run check:p12:tank-arena",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p38:observation",
+      "command": "cargo build --locked -p ai-game-player -p ai-game-script-host --bins && node scripts/check-p38-model-observation-views.ts --gpu && node scripts/check-p38-model-observation-mcp.ts && node scripts/check-p38-import-observation.ts --format=glb && node scripts/check-p38-import-observation.ts --format=gltf && node scripts/check-p38-import-observation.ts --format=obj",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p38:orchestration-bundled",
+      "command": "npm run build:electron && node scripts/check-p38-model-goal-mcp.ts --bundled && node scripts/check-p32-agent-completion-bridge.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:native-glb",
+      "command": "cargo build --locked -p ai-game-player && cargo test --locked -p ai-game-player && node scripts/check-p37-native-glb.ts && node scripts/check-p37-resource-preview.ts && node scripts/check-p37-resource-loader.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:recovery",
+      "command": "cargo build --locked -p ai-game-script-host -p ai-game-player --bins && node scripts/check-p37-model-collision-boundary.ts && node scripts/check-p37-projection-parity.ts && node scripts/check-p37-model-recovery.ts && node scripts/check-p37-resource-preview.ts && node scripts/check-p37-resource-loader.ts && node scripts/check-p37-viewport-resource-budget.ts && node scripts/check-p37-viewport-images.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:external-minimal",
+      "command": "node scripts/check-p37-external-minimal.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:external-complex",
+      "command": "node scripts/check-p37-external-complex.ts --format=obj && node scripts/check-p37-external-complex.ts --format=glb && node scripts/check-p37-external-complex.ts --format=gltf",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:import-texture-packages",
+      "command": "node scripts/check-p37-external-complex.ts --format=obj --texture && node scripts/check-p37-external-complex.ts --format=glb --texture && node scripts/check-p37-external-complex.ts --format=gltf --texture",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:mcp-rollback",
+      "command": "node scripts/check-p37-mcp-rollback.ts && node scripts/check-p37-shared-import-reimport.ts --format=glb --texture-revision --mcp && node scripts/check-p37-shared-import-reimport.ts --format=gltf --texture-revision --mcp && node scripts/check-p37-shared-import-reimport.ts --format=obj --texture-revision --mcp",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:import-structure",
+      "command": "node scripts/check-p37-import-structure.ts && node scripts/check-p37-external-minimal.ts --structure",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:shared-import-reimport",
+      "command": "node scripts/check-p37-shared-import-reimport.ts --format=glb && node scripts/check-p37-shared-import-reimport.ts --format=gltf && node scripts/check-p37-shared-import-reimport.ts --format=obj",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:shared-import-packages",
+      "command": "node scripts/check-p37-shared-import-reimport.ts --format=glb --packages && node scripts/check-p37-shared-import-reimport.ts --format=gltf --packages && node scripts/check-p37-shared-import-reimport.ts --format=obj --packages",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:shared-import-native",
+      "command": "node scripts/check-p37-shared-import-reimport.ts --format=glb --gpu && node scripts/check-p37-shared-import-reimport.ts --format=gltf --gpu && node scripts/check-p37-shared-import-reimport.ts --format=obj --gpu",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:shared-texture-packages",
+      "command": "node scripts/check-p37-shared-import-reimport.ts --format=glb --texture-revision --packages && node scripts/check-p37-shared-import-reimport.ts --format=gltf --texture-revision --packages && node scripts/check-p37-shared-import-reimport.ts --format=obj --texture-revision --packages",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:shared-texture-native",
+      "command": "node scripts/check-p37-shared-import-reimport.ts --format=glb --texture-revision --gpu --mcp && node scripts/check-p37-shared-import-reimport.ts --format=gltf --texture-revision --gpu --mcp && node scripts/check-p37-shared-import-reimport.ts --format=obj --texture-revision --gpu --mcp",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:import-parametric-packages",
+      "command": "node scripts/check-p37-external-complex.ts --format=obj --parametric && node scripts/check-p37-external-complex.ts --format=glb --parametric && node scripts/check-p37-external-complex.ts --format=gltf --parametric",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:shared-resources",
+      "command": "node scripts/check-p37-model-resource-references.ts && node scripts/check-p37-shared-resources.ts --mcp",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:shared-native",
+      "command": "cargo build --locked -p ai-game-player && node scripts/check-p37-shared-resources.ts --gpu --mcp",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:publication",
+      "command": "node scripts/check-p37-model-publication.ts && node scripts/check-p37-model-recovery.ts && node scripts/check-p37-texture-publication.ts && node scripts/check-p37-import-overrides.ts && node scripts/check-p37-import-geometry.ts && node scripts/check-p37-preview-requests.ts && node scripts/check-p37-import-texture-loader.ts && node scripts/check-p37-import-transaction.ts && npm run check:p37:shared-resources",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p37:resource-lifecycle",
+      "command": "npm run check:p36:model-editor && npm run check:p37:glb-export && npm run check:p37:publication && node scripts/check-p37-model-publication.ts --bundled && node scripts/check-p37-texture-publication.ts --bundled && node scripts/check-p37-import-transaction.ts --bundled && node scripts/check-p35-model-authoring.ts --bundled",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:r10:installed-capability-test",
+      "command": "node scripts/check-r10-installed-capability-test.mjs",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:r10:studio-input-audit",
+      "command": "node scripts/check-r10-native-studio-input-audit.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:r10:studio-input-capacity",
+      "command": "node scripts/check-r10-native-studio-input-capacity.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:r10:studio-slow-input",
+      "command": "node scripts/check-r10-native-studio-slow-input.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:r10:studio-scene",
+      "command": "node scripts/check-r10-native-studio-scene.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:r10:sdk-scene-dispatch",
+      "command": "node scripts/check-r10-native-sdk-scene-dispatch.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:r10:sdk-description",
+      "command": "node scripts/check-r10-native-sdk-description.ts",
+      "reason": "Historical SDK execution or example workflow is unsupported by ADR 0028."
+    },
+    {
+      "name": "check:p23",
+      "command": "npm run check:p23:runtime && node scripts/check-p23-studio-viewport.ts && npm run check:p23:interaction",
+      "reason": "Depends on retired SDK gates."
+    },
+    {
+      "name": "check:p24",
+      "command": "npm run check:p24:physics && npm run check:p24:sprite && npm run check:p24:audio && npm run check:p24:ui && npm run check:p24:tank",
+      "reason": "Depends on retired SDK gates."
+    },
+    {
+      "name": "check:round04:machine",
+      "command": "npm run typecheck && npm run check:p23 && npm run check:p24 && npm run check:p25 && npm run check:p26",
+      "reason": "Depends on retired SDK gates."
+    },
+    {
+      "name": "check:p32",
+      "command": "npm run check:p32:authorization && npm run check:p32:progress && npm run check:p32:recovery && npm run check:p32:retry && npm run check:p32:changeset && npm run check:p32:agent && npm run check:studio-ui-contract",
+      "reason": "Depends on retired SDK gates."
+    },
+    {
+      "name": "check:p32:clean-profile",
+      "command": "npm run check:p15:shell && npm run check:p26 && npm run check:p29 && npm run check:p1 && npm run check:p15:quality && npm run check:p20:release",
+      "reason": "Depends on retired SDK gates."
+    },
+    {
+      "name": "check:p31:candidate-readiness",
+      "command": "npm run check:p31:foundation && npm run check:p31:tool-output && npm run check:p31:visual-candidates && npm run check:p31:review-ui",
+      "reason": "Depends on retired SDK gates."
+    },
+    {
+      "name": "check",
+      "command": "npm run check:environment && npm run check:install:lock && npm run check:codex-protocol && npm run check:studio-ui-contract && npm run format:check && npm run lint && npm run typecheck && npm run check:p14:rebaseline && npm run check:p15:shell && npm run check:p15:quality && npm run check:p16:editor && npm run check:p17:authoring && npm run check:p18:runtime && npm run check:p19:capabilities && npm run check:p21:tank-enablers && npm run check:p20:release",
+      "reason": "Depends on retired SDK gates."
+    },
+    {
+      "name": "check:p38:equivalence",
+      "command": "npm run build:electron && npm run check:p38:write-parity && npm run check:p38:discovery && node scripts/check-p38-model-discovery.ts --bundled && npm run check:p37:mcp-rollback && node scripts/check-p36-model-document-ui.ts --authoring-only && node scripts/check-p36-model-document-ui.ts --resource-viewport-only && npm run check:p37:external-ui",
+      "reason": "Depends on retired SDK gates."
+    },
+    {
+      "name": "check:p38:model-copilot",
+      "command": "npm run check:p38:discovery && npm run check:p38:observation && npm run check:p38:knowledge && npm run check:p38:context && npm run check:p38:orchestration-core && npm run check:p38:orchestration-bundled",
+      "reason": "Depends on retired SDK gates."
+    },
+    {
+      "name": "check:p37:model-import",
+      "command": "cargo build --locked -p ai-game-player -p ai-game-script-host --bins && npm run build:electron && npm run check:p37:glb-export && npm run check:p37:obj-import && node scripts/check-p37-material-conversion.ts && npm run check:p37:import-transform && node scripts/check-p37-import-structure.ts && node scripts/check-p37-import-parametric.ts && node scripts/check-p37-import-origin.ts && node scripts/check-p37-import-duplicate-plan.ts && node scripts/check-p37-import-texture-overrides.ts && node scripts/check-p37-import-texture-snapshots.ts && npm run check:p37:reimport-preview && npm run check:p37:reimport-sources && npm run check:p37:external-minimal && npm run check:p37:external-complex && npm run check:p37:import-texture-packages && npm run check:p37:import-parametric-packages && npm run check:p37:shared-import-native && npm run check:p37:shared-texture-native && npm run check:p37:external-ui",
+      "reason": "Depends on retired SDK gates."
+    },
+    {
+      "name": "check:r9",
+      "command": "node scripts/check-r9.mjs",
+      "reason": "Deleted obsolete SDK/game runner",
+      "sources": ["scripts/check-r9.mjs"],
+      "dependencies": []
+    },
+    {
+      "name": "check:r9:baseline",
+      "command": "node scripts/check-r9.mjs --baseline",
+      "reason": "Deleted obsolete SDK/game runner",
+      "sources": ["scripts/check-r9.mjs"],
+      "dependencies": []
+    },
+    {
+      "name": "check:r9:closure",
+      "command": "node scripts/check-r9.mjs --closure",
+      "reason": "Deleted obsolete SDK/game runner",
+      "sources": ["scripts/check-r9.mjs"],
+      "dependencies": []
+    },
+    {
+      "name": "complete:p11:tank-arena",
+      "command": "node scripts/complete-p11-tank-arena.ts",
+      "reason": "Deleted obsolete SDK/game runner",
+      "sources": ["scripts/complete-p11-tank-arena.ts"],
+      "dependencies": []
+    },
+    {
+      "name": "check:p11:tank-arena",
+      "command": "npm run build:kernel && node scripts/check-p11-tank-arena.ts",
+      "reason": "Deleted obsolete SDK/game runner",
+      "sources": ["scripts/check-p11-tank-arena.ts"],
+      "dependencies": ["build:kernel"]
+    },
+    {
+      "name": "complete:p12:tank-arena",
+      "command": "node scripts/complete-p12-tank-arena.ts",
+      "reason": "Deleted obsolete SDK/game runner",
+      "sources": ["scripts/complete-p12-tank-arena.ts"],
+      "dependencies": []
+    },
+    {
+      "name": "check:p12:tank-arena",
+      "command": "npm run build:kernel && npm run build:electron && node scripts/check-p12-tank-arena.ts",
+      "reason": "Deleted obsolete SDK/game runner",
+      "sources": ["scripts/check-p12-tank-arena.ts"],
+      "dependencies": ["build:kernel", "build:electron"]
+    },
+    {
+      "name": "complete:p13:tank-arena",
+      "command": "node scripts/complete-p13-tank-arena.ts",
+      "reason": "Deleted obsolete SDK/game runner",
+      "sources": ["scripts/complete-p13-tank-arena.ts"],
+      "dependencies": []
+    },
+    {
+      "name": "check:p13:release",
+      "command": "cargo build --release --locked -p ai-game-kernel-cli -p ai-game-kernel-runtime -p ai-game-engine-mcp && npm run build:electron && node scripts/check-p13-release.ts",
+      "reason": "Deleted obsolete SDK/game runner",
+      "sources": ["scripts/check-p13-release.ts"],
+      "dependencies": ["build:electron"]
+    },
+    {
+      "name": "audit:p22:placeholders",
+      "command": "node scripts/check-p22-placeholders.ts --baseline",
+      "reason": "Deleted obsolete SDK/game runner",
+      "sources": ["scripts/check-p22-placeholders.ts"],
+      "dependencies": []
+    },
+    {
+      "name": "gate:round04:placeholders",
+      "command": "node scripts/check-p22-placeholders.ts",
+      "reason": "Deleted obsolete SDK/game runner",
+      "sources": ["scripts/check-p22-placeholders.ts"],
+      "dependencies": []
+    },
+    {
+      "name": "check:p22:baseline",
+      "command": "npm run check:p22:contracts && npm run audit:p22:placeholders",
+      "reason": "Depends on retired runner",
+      "sources": [],
+      "dependencies": ["check:p22:contracts", "audit:p22:placeholders"]
+    },
+    {
+      "name": "prepare:p31:visual-review",
+      "command": "node scripts/register-p31-visual-candidates.ts",
+      "reason": "Deleted obsolete SDK/game runner",
+      "sources": ["scripts/register-p31-visual-candidates.ts"],
+      "dependencies": []
+    },
+    {
+      "name": "check:r10:script-baseline",
+      "command": "cargo build --release --offline -p ai-game-script-host --bin runtime-benchmark && node scripts/check-r10-script-baseline.mjs",
+      "reason": "Deleted obsolete SDK/game runner",
+      "sources": ["scripts/check-r10-script-baseline.mjs"],
+      "dependencies": []
+    },
+    {
+      "name": "check:r10:player-baseline",
+      "command": "cargo build --release --offline -p ai-game-player --bin ai-game-player && node scripts/check-r10-player-baseline.mjs",
+      "reason": "Deleted obsolete SDK/game runner",
+      "sources": ["scripts/check-r10-player-baseline.mjs"],
+      "dependencies": []
+    }
+  ],
+  "playerChanges": {
+    "changes": [
+      {
+        "path": "crates/player/src/main.rs",
+        "action": "remove-block",
+        "reason": "Unused legacy event audio runtime",
+        "lines": 195
+      },
+      {
+        "path": "crates/player/src/main.rs",
+        "action": "remove-block",
+        "reason": "Legacy input collector has no production callers",
+        "lines": 32
+      },
+      {
+        "path": "crates/player/src/main.rs",
+        "action": "remove-block",
+        "reason": "Legacy event audio validation belongs to retired event runtime test",
+        "lines": 35
+      },
+      {
+        "path": "crates/player/src/main.rs",
+        "action": "remove-block",
+        "reason": "Two tests of unused legacy input collector; current worker input tests retained",
+        "lines": 34
+      },
+      {
+        "path": "crates/player/src/animation_socket_snapshot.rs",
+        "action": "delete",
+        "reason": "No production callers; entire retired script-world projection adapter"
+      },
+      {
+        "path": "crates/player/src/native_audio_output_tests.rs",
+        "action": "migrate-test-package",
+        "count": 1
+      },
+      {
+        "path": "crates/player/src/native_persistence_window_test.rs",
+        "action": "migrate-test-package",
+        "count": 1
+      },
+      {
+        "path": "crates/player/src/native_player.rs",
+        "action": "migrate-test-package",
+        "count": 3
+      },
+      {
+        "path": "crates/player/src/native_player_scene_save_test.rs",
+        "action": "migrate-test-package",
+        "count": 1
+      },
+      {
+        "path": "crates/player/src/animation_visibility_window_test.rs",
+        "action": "delete",
+        "reason": "Reads retired JSON-world state fields and uses obsolete animation runtime fixture"
+      }
+    ],
+    "retiredTests": [
+      {
+        "path": "crates/player/src/animation_constraint_resource.rs",
+        "test": "player_matches_studio",
+        "reason": "Retired script-world package/observation fixture; not valid current coverage"
+      },
+      {
+        "path": "crates/player/src/animation_event_resource.rs",
+        "test": "normal_player_dispatch_matches_studio",
+        "reason": "Retired script-world package/observation fixture; not valid current coverage"
+      },
+      {
+        "path": "crates/player/src/animation_morph_resource.rs",
+        "test": "player_morph_control_restore",
+        "reason": "Retired script-world package/observation fixture; not valid current coverage"
+      },
+      {
+        "path": "crates/player/src/animation_resource.rs",
+        "test": "scripts_match_studio_in_player_steps_and_observation",
+        "reason": "Retired script-world package/observation fixture; not valid current coverage"
+      },
+      {
+        "path": "crates/player/src/animation_retarget_resource.rs",
+        "test": "player_matches_studio",
+        "reason": "Retired script-world package/observation fixture; not valid current coverage"
+      },
+      {
+        "path": "crates/player/src/animation_root_resource.rs",
+        "test": "normal_player_matches_studio",
+        "reason": "Retired script-world package/observation fixture; not valid current coverage"
+      },
+      {
+        "path": "crates/player/src/animation_visibility_window_test.rs",
+        "test": "native_window_minimize_restore",
+        "reason": "Obsolete full-world animation fixture; current window-worker tests preserved."
+      }
+    ]
+  },
+  "authoringFixtureMigration": {
+    "updatedTests": [
+      "scripts/check-completion-readonly-refresh.ts",
+      "scripts/check-p16-editor.ts",
+      "scripts/check-p23-interaction-regressions.ts",
+      "scripts/check-p23-studio-viewport.ts",
+      "scripts/check-p26-agent-asset-bridge.ts",
+      "scripts/check-p26-daily-workflows.ts",
+      "scripts/check-p29-agent-media-bridge.ts",
+      "scripts/check-p29-media-jobs.ts",
+      "scripts/check-p29-queued-prompt.ts",
+      "scripts/check-p29-reviewed-import.ts",
+      "scripts/check-p30-agent-observation-bridge.ts",
+      "scripts/check-p30-runtime-observation.ts",
+      "scripts/check-p30-studio-observation-ui.ts",
+      "scripts/check-p31-audio-master.ts",
+      "scripts/check-p31-candidate-audio.ts",
+      "scripts/check-p31-studio-candidate-review.ts",
+      "scripts/check-p31-visual-candidates.ts",
+      "scripts/check-p32-agent-completion-bridge.ts",
+      "scripts/check-p32-authoring-publication.ts",
+      "scripts/check-p32-changeset-isolation.ts",
+      "scripts/check-p32-completion-recovery.ts",
+      "scripts/check-p32-retry-bounds.ts",
+      "scripts/check-p32-scoped-authorization.ts",
+      "scripts/check-p37-mcp-rollback.ts",
+      "scripts/check-p37-native-glb.ts",
+      "scripts/check-p38-completion-concurrency.ts",
+      "scripts/check-p38-completion-isolation.ts",
+      "scripts/check-p38-observation-goal.ts",
+      "scripts/check-p38-observation-process.ts",
+      "scripts/check-p38-plan-identity.ts",
+      "scripts/check-r9-asset-selection.mjs",
+      "scripts/check-runtime-observation-contention.ts",
+      "scripts/check-tripo-assets.ts",
+      "scripts/prepare-round04-tank-assets.ts"
+    ],
+    "archivedOldProjectFiles": [
+      "examples/tank-arena/.gitignore",
+      "examples/tank-arena/AGENTS.md",
+      "examples/tank-arena/project.aigame.json",
+      "examples/tank-arena/.ai/budgets.json",
+      "examples/tank-arena/.ai/permissions.json",
+      "examples/tank-arena/.ai/providers.json",
+      "examples/tank-arena/.ai/tool-routing.json",
+      "examples/tank-arena/.codex/config.toml",
+      "examples/tank-arena/assets/asset-manifest.json",
+      "examples/tank-arena/audio/buses.json",
+      "examples/tank-arena/build/windows.development.json",
+      "examples/tank-arena/build/windows.release.json",
+      "examples/tank-arena/capabilities/components.json",
+      "examples/tank-arena/docs/BUILD_FROM_EMPTY.md",
+      "examples/tank-arena/docs/IDE_GAP_LEDGER.md",
+      "examples/tank-arena/input/actions.json",
+      "examples/tank-arena/prefabs/destructible-wall.prefab.json",
+      "examples/tank-arena/prefabs/enemy-tank.prefab.json",
+      "examples/tank-arena/prefabs/explosion.prefab.json",
+      "examples/tank-arena/prefabs/player-shell.prefab.json",
+      "examples/tank-arena/prefabs/player-tank.prefab.json",
+      "examples/tank-arena/prefabs/solid-wall.prefab.json",
+      "examples/tank-arena/replays/smoke.replay.json",
+      "examples/tank-arena/scenes/main.game.json",
+      "examples/tank-arena/scripts/game-sdk.d.ts",
+      "examples/tank-arena/scripts/runtime.json",
+      "examples/tank-arena/settings/project.json",
+      "examples/tank-arena/tests/tank-example.test.json",
+      "examples/tank-arena/.agents/skills/author-2d-scene/SKILL.md",
+      "examples/tank-arena/.agents/skills/author-gameplay-feature/SKILL.md",
+      "examples/tank-arena/.agents/skills/author-prefab-resource/SKILL.md",
+      "examples/tank-arena/.agents/skills/author-scene/SKILL.md",
+      "examples/tank-arena/.agents/skills/build-and-test-game/SKILL.md",
+      "examples/tank-arena/.agents/skills/prepare-standalone-release/SKILL.md",
+      "examples/tank-arena/.agents/skills/repair-game-failure/SKILL.md",
+      "examples/tank-arena/.agents/skills/tank-art-direction/SKILL.md",
+      "examples/tank-arena/.agents/skills/build-and-test-game/references/engine-workflows.md",
+      "examples/tank-arena/.aigame/local/codex-session.json",
+      "examples/tank-arena/.aigame/local/project.lock.stale-1788497960092",
+      "examples/tank-arena/.aigame/local/project.lock.stale-1788498832395",
+      "examples/tank-arena/.aigame/local/workspace-history.json",
+      "examples/tank-arena/.aigame/local/workspace.json",
+      "examples/tank-arena/.aigame/local/asset-jobs/audit.jsonl",
+      "examples/tank-arena/.aigame/local/asset-jobs/jobs.json",
+      "examples/tank-arena/.aigame/local/builds/development.json",
+      "examples/tank-arena/.aigame/local/builds/release.json",
+      "examples/tank-arena/.aigame/local/runtime/latest.json",
+      "examples/tank-arena/.aigame/local/runtime-observations/50aa4e29a13fb1fcae7b71b5.json",
+      "examples/tank-arena/.aigame/local/runtime-observations/50aa4e29a13fb1fcae7b71b5.png",
+      "examples/tank-arena/.aigame/local/runtime-observations/50aa4e29a13fb1fcae7b71b5.snapshot.json",
+      "examples/tank-arena/.aigame/local/runtime-observations/5afca67ba241ad9c4180491d.player-request.json",
+      "examples/tank-arena/.aigame/local/runtime-observations/5afca67ba241ad9c4180491d.player-result.json",
+      "examples/tank-arena/.aigame/local/runtime-observations/987d0a6dca523122d986e9eb.json",
+      "examples/tank-arena/.aigame/local/runtime-observations/987d0a6dca523122d986e9eb.png",
+      "examples/tank-arena/.aigame/local/runtime-observations/987d0a6dca523122d986e9eb.snapshot.json",
+      "examples/tank-arena/.aigame/local/runtime-observations/bc5c38c678604890005939f4.json",
+      "examples/tank-arena/.aigame/local/runtime-observations/bc5c38c678604890005939f4.png",
+      "examples/tank-arena/.aigame/local/runtime-observations/bc5c38c678604890005939f4.snapshot.json",
+      "examples/tank-arena/.aigame/local/runtime-observations/ee89e8b3ff80f1225b4dabc4.json",
+      "examples/tank-arena/.aigame/local/runtime-observations/ee89e8b3ff80f1225b4dabc4.png",
+      "examples/tank-arena/.aigame/local/runtime-observations/ee89e8b3ff80f1225b4dabc4.snapshot.json",
+      "examples/tank-arena/.aigame/local/asset-candidates/p31-neon-bastion/command-base-v1.png",
+      "examples/tank-arena/.aigame/local/asset-candidates/p31-neon-bastion/destructible-wall-v1.png",
+      "examples/tank-arena/.aigame/local/asset-candidates/p31-neon-bastion/enemy-tank-v1.png",
+      "examples/tank-arena/.aigame/local/asset-candidates/p31-neon-bastion/explosion-v1.png",
+      "examples/tank-arena/.aigame/local/asset-candidates/p31-neon-bastion/ground-v1.png",
+      "examples/tank-arena/.aigame/local/asset-candidates/p31-neon-bastion/player-shell-v1.png",
+      "examples/tank-arena/.aigame/local/asset-candidates/p31-neon-bastion/player-tank-v1.png",
+      "examples/tank-arena/.aigame/local/asset-candidates/p31-neon-bastion/solid-wall-v1.png",
+      "examples/tank-arena/.aigame/local/asset-candidates/p31-neon-bastion/ui-panel-v1.png",
+      "examples/tank-arena/assets/briefs/p31-placeholder-inventory.json",
+      "examples/tank-arena/assets/briefs/tank-completion-v1.json",
+      "examples/tank-arena/assets/imported/fire-v1.wav",
+      "examples/tank-arena/assets/imported/hit-v1.wav",
+      "examples/tank-arena/assets/imported/result-v1.wav",
+      "examples/tank-arena/assets/imported/tank-sprite-v1.svg",
+      "examples/tank-arena/assets/drafts/generated/assetjob_2bfceafe-9b47-4d6f-a680-35ebfca987a7/result-v1.wav",
+      "examples/tank-arena/assets/drafts/generated/assetjob_4dc0d91a-2196-40c9-93a1-e7628145c6ae/fire-v1.wav",
+      "examples/tank-arena/assets/drafts/generated/assetjob_98dee71b-53c4-42e9-9616-7c7f71371fd2/hit-v1.wav",
+      "examples/tank-arena/assets/drafts/generated/assetjob_dbadcb6f-6c1e-46b9-a189-2d2a565a37d9/tank-sprite-v1.svg",
+      "examples/tank-arena/out/windows-development/Tank-Arena-Example-0.1.0-development-win-x64.zip",
+      "examples/tank-arena/out/windows-release/Tank-Arena-Example-0.1.0-release-win-x64.zip",
+      "examples/tank-arena/out/windows-development/Tank-Arena-Example-0.1.0-development-win-x64/ASSET-PROVENANCE.json",
+      "examples/tank-arena/out/windows-development/Tank-Arena-Example-0.1.0-development-win-x64/BUILD-MANIFEST.json",
+      "examples/tank-arena/out/windows-development/Tank-Arena-Example-0.1.0-development-win-x64/README.txt",
+      "examples/tank-arena/out/windows-development/Tank-Arena-Example-0.1.0-development-win-x64/SIGNING-LIMITATION.txt",
+      "examples/tank-arena/out/windows-development/Tank-Arena-Example-0.1.0-development-win-x64/Tank Arena Example Development.exe",
+      "examples/tank-arena/out/windows-development/Tank-Arena-Example-0.1.0-development-win-x64/THIRD-PARTY-NOTICES.txt",
+      "examples/tank-arena/out/windows-development/Tank-Arena-Example-0.1.0-development-win-x64/game/player-package.json",
+      "examples/tank-arena/out/windows-development/Tank-Arena-Example-0.1.0-development-win-x64/diagnostics/replays/smoke.replay.json",
+      "examples/tank-arena/out/windows-development/Tank-Arena-Example-0.1.0-development-win-x64/diagnostics/tests/tank-example.test.json",
+      "examples/tank-arena/out/windows-development/Tank-Arena-Example-0.1.0-development-win-x64/game/assets/asset-manifest.json",
+      "examples/tank-arena/out/windows-development/Tank-Arena-Example-0.1.0-development-win-x64/game/assets/imported/fire-v1.wav",
+      "examples/tank-arena/out/windows-development/Tank-Arena-Example-0.1.0-development-win-x64/game/assets/imported/hit-v1.wav",
+      "examples/tank-arena/out/windows-development/Tank-Arena-Example-0.1.0-development-win-x64/game/assets/imported/result-v1.wav",
+      "examples/tank-arena/out/windows-development/Tank-Arena-Example-0.1.0-development-win-x64/game/assets/imported/tank-sprite-v1.svg",
+      "examples/tank-arena/out/windows-release/Tank-Arena-Example-0.1.0-release-win-x64/ASSET-PROVENANCE.json",
+      "examples/tank-arena/out/windows-release/Tank-Arena-Example-0.1.0-release-win-x64/BUILD-MANIFEST.json",
+      "examples/tank-arena/out/windows-release/Tank-Arena-Example-0.1.0-release-win-x64/README.txt",
+      "examples/tank-arena/out/windows-release/Tank-Arena-Example-0.1.0-release-win-x64/SIGNING-LIMITATION.txt",
+      "examples/tank-arena/out/windows-release/Tank-Arena-Example-0.1.0-release-win-x64/Tank Arena Example.exe",
+      "examples/tank-arena/out/windows-release/Tank-Arena-Example-0.1.0-release-win-x64/THIRD-PARTY-NOTICES.txt",
+      "examples/tank-arena/out/windows-release/Tank-Arena-Example-0.1.0-release-win-x64/game/player-package.json",
+      "examples/tank-arena/out/windows-release/Tank-Arena-Example-0.1.0-release-win-x64/game/assets/asset-manifest.json",
+      "examples/tank-arena/out/windows-release/Tank-Arena-Example-0.1.0-release-win-x64/game/assets/imported/fire-v1.wav",
+      "examples/tank-arena/out/windows-release/Tank-Arena-Example-0.1.0-release-win-x64/game/assets/imported/hit-v1.wav",
+      "examples/tank-arena/out/windows-release/Tank-Arena-Example-0.1.0-release-win-x64/game/assets/imported/result-v1.wav",
+      "examples/tank-arena/out/windows-release/Tank-Arena-Example-0.1.0-release-win-x64/game/assets/imported/tank-sprite-v1.svg",
+      "examples/tank-arena/scripts/behaviors/enemy-tank.ts",
+      "examples/tank-arena/scripts/behaviors/explosion.ts",
+      "examples/tank-arena/scripts/behaviors/game-controller.ts",
+      "examples/tank-arena/scripts/behaviors/player-shell.ts",
+      "examples/tank-arena/scripts/behaviors/player-tank.ts",
+      "examples/tank-arena/scripts/events/enemy-destroyed.schema.json",
+      "examples/tank-arena/scripts/events/fired.schema.json",
+      "examples/tank-arena/scripts/events/hit.schema.json",
+      "examples/tank-arena/scripts/events/wall-hit.schema.json",
+      "examples/pong-2d/.gitignore",
+      "examples/pong-2d/AGENTS.md",
+      "examples/pong-2d/project.aigame.json",
+      "examples/pong-2d/.ai/budgets.json",
+      "examples/pong-2d/.ai/permissions.json",
+      "examples/pong-2d/.ai/providers.json",
+      "examples/pong-2d/.ai/tool-routing.json",
+      "examples/pong-2d/.codex/config.toml",
+      "examples/pong-2d/assets/asset-manifest.json",
+      "examples/pong-2d/audio/buses.json",
+      "examples/pong-2d/build/windows.development.json",
+      "examples/pong-2d/build/windows.release.json",
+      "examples/pong-2d/capabilities/components.json",
+      "examples/pong-2d/docs/BUILD_FROM_EMPTY.md",
+      "examples/pong-2d/docs/IDE_GAP_LEDGER.md",
+      "examples/pong-2d/input/actions.json",
+      "examples/pong-2d/replays/smoke.replay.json",
+      "examples/pong-2d/scenes/main.game.json",
+      "examples/pong-2d/scripts/game-sdk.d.ts",
+      "examples/pong-2d/scripts/runtime.json",
+      "examples/pong-2d/settings/project.json",
+      "examples/pong-2d/tests/pong-headless.test.json",
+      "examples/pong-2d/.agents/skills/author-2d-scene/SKILL.md",
+      "examples/pong-2d/.agents/skills/author-gameplay-feature/SKILL.md",
+      "examples/pong-2d/.agents/skills/author-prefab-resource/SKILL.md",
+      "examples/pong-2d/.agents/skills/author-scene/SKILL.md",
+      "examples/pong-2d/.agents/skills/build-and-test-game/SKILL.md",
+      "examples/pong-2d/.agents/skills/prepare-standalone-release/SKILL.md",
+      "examples/pong-2d/.agents/skills/repair-game-failure/SKILL.md",
+      "examples/pong-2d/.agents/skills/build-and-test-game/references/engine-workflows.md",
+      "examples/pong-2d/.aigame/local/codex-session.json",
+      "examples/pong-2d/.aigame/local/workspace.json",
+      "examples/pong-2d/.aigame/local/asset-jobs/jobs.json",
+      "examples/pong-2d/.aigame/local/builds/release.json",
+      "examples/pong-2d/.aigame/local/runtime/latest.json",
+      "examples/pong-2d/out/windows-release/Pong-2D-0.1.0-release-win-x64.zip",
+      "examples/pong-2d/out/windows-release/Pong-2D-0.1.0-release-win-x64/ASSET-PROVENANCE.json",
+      "examples/pong-2d/out/windows-release/Pong-2D-0.1.0-release-win-x64/BUILD-MANIFEST.json",
+      "examples/pong-2d/out/windows-release/Pong-2D-0.1.0-release-win-x64/Pong 2D.exe",
+      "examples/pong-2d/out/windows-release/Pong-2D-0.1.0-release-win-x64/README.txt",
+      "examples/pong-2d/out/windows-release/Pong-2D-0.1.0-release-win-x64/SIGNING-LIMITATION.txt",
+      "examples/pong-2d/out/windows-release/Pong-2D-0.1.0-release-win-x64/THIRD-PARTY-NOTICES.txt",
+      "examples/pong-2d/out/windows-release/Pong-2D-0.1.0-release-win-x64/game/player-package.json",
+      "examples/pong-2d/out/windows-release/Pong-2D-0.1.0-release-win-x64/game/assets/asset-manifest.json",
+      "examples/pong-2d/scripts/behaviors/paddle.ts",
+      "examples/pong-2d/scripts/systems/ball.ts",
+      "examples/collect-room-3d/.gitignore",
+      "examples/collect-room-3d/AGENTS.md",
+      "examples/collect-room-3d/project.aigame.json",
+      "examples/collect-room-3d/.ai/budgets.json",
+      "examples/collect-room-3d/.ai/permissions.json",
+      "examples/collect-room-3d/.ai/providers.json",
+      "examples/collect-room-3d/.ai/tool-routing.json",
+      "examples/collect-room-3d/.codex/config.toml",
+      "examples/collect-room-3d/assets/asset-manifest.json",
+      "examples/collect-room-3d/audio/buses.json",
+      "examples/collect-room-3d/build/windows.development.json",
+      "examples/collect-room-3d/build/windows.release.json",
+      "examples/collect-room-3d/capabilities/components.json",
+      "examples/collect-room-3d/docs/BUILD_FROM_EMPTY.md",
+      "examples/collect-room-3d/docs/IDE_GAP_LEDGER.md",
+      "examples/collect-room-3d/input/actions.json",
+      "examples/collect-room-3d/replays/smoke.replay.json",
+      "examples/collect-room-3d/scenes/main.game.json",
+      "examples/collect-room-3d/scripts/game-sdk.d.ts",
+      "examples/collect-room-3d/scripts/runtime.json",
+      "examples/collect-room-3d/settings/project.json",
+      "examples/collect-room-3d/tests/collect-room-headless.test.json",
+      "examples/collect-room-3d/.agents/skills/author-3d-scene/SKILL.md",
+      "examples/collect-room-3d/.agents/skills/author-gameplay-feature/SKILL.md",
+      "examples/collect-room-3d/.agents/skills/author-prefab-resource/SKILL.md",
+      "examples/collect-room-3d/.agents/skills/author-scene/SKILL.md",
+      "examples/collect-room-3d/.agents/skills/build-and-test-game/SKILL.md",
+      "examples/collect-room-3d/.agents/skills/prepare-standalone-release/SKILL.md",
+      "examples/collect-room-3d/.agents/skills/repair-game-failure/SKILL.md",
+      "examples/collect-room-3d/.agents/skills/build-and-test-game/references/engine-workflows.md",
+      "examples/collect-room-3d/.aigame/local/codex-session.json",
+      "examples/collect-room-3d/.aigame/local/workspace.json",
+      "examples/collect-room-3d/.aigame/local/asset-jobs/jobs.json",
+      "examples/collect-room-3d/.aigame/local/builds/development.json",
+      "examples/collect-room-3d/.aigame/local/builds/release.json",
+      "examples/collect-room-3d/.aigame/local/runtime/latest.json",
+      "examples/collect-room-3d/assets/imported/crystal-v1.obj",
+      "examples/collect-room-3d/assets/imported/floor-grid-v1.svg",
+      "examples/collect-room-3d/out/windows-development/Collect-Room-3D-0.1.0-development-win-x64.zip",
+      "examples/collect-room-3d/out/windows-release/Collect-Room-3D-0.1.0-release-win-x64.zip",
+      "examples/collect-room-3d/out/windows-development/Collect-Room-3D-0.1.0-development-win-x64/ASSET-PROVENANCE.json",
+      "examples/collect-room-3d/out/windows-development/Collect-Room-3D-0.1.0-development-win-x64/BUILD-MANIFEST.json",
+      "examples/collect-room-3d/out/windows-development/Collect-Room-3D-0.1.0-development-win-x64/Collect Room 3D Development.exe",
+      "examples/collect-room-3d/out/windows-development/Collect-Room-3D-0.1.0-development-win-x64/README.txt",
+      "examples/collect-room-3d/out/windows-development/Collect-Room-3D-0.1.0-development-win-x64/SIGNING-LIMITATION.txt",
+      "examples/collect-room-3d/out/windows-development/Collect-Room-3D-0.1.0-development-win-x64/THIRD-PARTY-NOTICES.txt",
+      "examples/collect-room-3d/out/windows-development/Collect-Room-3D-0.1.0-development-win-x64/game/player-package.json",
+      "examples/collect-room-3d/out/windows-development/Collect-Room-3D-0.1.0-development-win-x64/diagnostics/replays/smoke.replay.json",
+      "examples/collect-room-3d/out/windows-development/Collect-Room-3D-0.1.0-development-win-x64/diagnostics/tests/collect-room-headless.test.json",
+      "examples/collect-room-3d/out/windows-development/Collect-Room-3D-0.1.0-development-win-x64/game/assets/asset-manifest.json",
+      "examples/collect-room-3d/out/windows-development/Collect-Room-3D-0.1.0-development-win-x64/game/assets/imported/crystal-v1.obj",
+      "examples/collect-room-3d/out/windows-development/Collect-Room-3D-0.1.0-development-win-x64/game/assets/imported/floor-grid-v1.svg",
+      "examples/collect-room-3d/out/windows-release/Collect-Room-3D-0.1.0-release-win-x64/ASSET-PROVENANCE.json",
+      "examples/collect-room-3d/out/windows-release/Collect-Room-3D-0.1.0-release-win-x64/BUILD-MANIFEST.json",
+      "examples/collect-room-3d/out/windows-release/Collect-Room-3D-0.1.0-release-win-x64/Collect Room 3D.exe",
+      "examples/collect-room-3d/out/windows-release/Collect-Room-3D-0.1.0-release-win-x64/README.txt",
+      "examples/collect-room-3d/out/windows-release/Collect-Room-3D-0.1.0-release-win-x64/SIGNING-LIMITATION.txt",
+      "examples/collect-room-3d/out/windows-release/Collect-Room-3D-0.1.0-release-win-x64/THIRD-PARTY-NOTICES.txt",
+      "examples/collect-room-3d/out/windows-release/Collect-Room-3D-0.1.0-release-win-x64/game/player-package.json",
+      "examples/collect-room-3d/out/windows-release/Collect-Room-3D-0.1.0-release-win-x64/game/assets/asset-manifest.json",
+      "examples/collect-room-3d/out/windows-release/Collect-Room-3D-0.1.0-release-win-x64/game/assets/imported/crystal-v1.obj",
+      "examples/collect-room-3d/out/windows-release/Collect-Room-3D-0.1.0-release-win-x64/game/assets/imported/floor-grid-v1.svg",
+      "examples/collect-room-3d/scripts/behaviors/player.ts",
+      "examples/collect-room-3d/scripts/events/item-picked.schema.json"
+    ],
+    "fixtures": [
+      "fixtures/authoring/tank-arena",
+      "fixtures/authoring/pong-2d",
+      "fixtures/authoring/collect-room-3d"
+    ]
+  },
+  "removedBuildProducts": [
+    {
+      "path": "target/debug/native-runtime.d",
+      "bytes": 46215,
+      "sha256": "9a94e389573d4b1c6bda981ee7b0b57bc129aed6a9db7f2bdd6745cda103c201"
+    },
+    {
+      "path": "target/debug/native-runtime.exe",
+      "bytes": 31185920,
+      "sha256": "303d0e3b0c086053ad908d4a9236329b04f01c9c0e36261e9a1e81b5422f58a7"
+    },
+    {
+      "path": "target/debug/native_runtime.pdb",
+      "bytes": 230060032,
+      "sha256": "f2529795ead6a4e2e290a6b18bce766b5347c70a2251afb6e76960fc96635ad6"
+    },
+    {
+      "path": "target/debug/project-script-host.d",
+      "bytes": 46153,
+      "sha256": "920edf4860f011bb2bb80428096d607ab43c103745c232affe095f7ddf8c0768"
+    },
+    {
+      "path": "target/debug/project-script-host.exe",
+      "bytes": 2733056,
+      "sha256": "d284b1caea6d6b8df8d08151e0fcb8cac208b4a671bf8d1940f62e7e67fd0262"
+    },
+    {
+      "path": "target/debug/project_script_host.pdb",
+      "bytes": 106459136,
+      "sha256": "cccc95dde5124147a211328600b8e3cb8430fa564386517ae9d68009b1269346"
+    },
+    {
+      "path": "target/debug/runtime-benchmark.d",
+      "bytes": 5679,
+      "sha256": "242bb93f1d05bbc8fb031ec98d3c990a2bd8cb164c2fd701438f947a059f907b"
+    },
+    {
+      "path": "target/debug/runtime-benchmark.exe",
+      "bytes": 2777600,
+      "sha256": "d9b9552648581086b3d5d5764a6d84f1c2994429b2f80afbf055d6b50bab271a"
+    },
+    {
+      "path": "target/debug/runtime_benchmark.pdb",
+      "bytes": 104017920,
+      "sha256": "061a0328e7ed720eea772820b51d2f65d7e3c863cbd3bfe4a3cb46358ecdb281"
+    },
+    {
+      "path": "target/debug/script-host-probe.d",
+      "bytes": 5679,
+      "sha256": "a82faea653d5c7054e518e66c5f94b1b44bc12b6c74db3a1011e1c9053daf06b"
+    },
+    {
+      "path": "target/debug/script-host-probe.exe",
+      "bytes": 2320896,
+      "sha256": "83bdff3ebbbdccfa9af96f028cdc1d1f663d70d0d1b0c8fc38c3875ecadfa3dd"
+    },
+    {
+      "path": "target/debug/script_host_probe.pdb",
+      "bytes": 103075840,
+      "sha256": "22a1ba66b688db3a52b12b5bbfa3bf5e759245263408399be09e8428a4c78dd5"
+    },
+    {
+      "path": "target/release/native-runtime.d",
+      "bytes": 46217,
+      "sha256": "c94ffcc060a5d5ed443b47f1332f3e51312330575d3b5211b5dba74a43ab66f1"
+    },
+    {
+      "path": "target/release/native-runtime.exe",
+      "bytes": 16256000,
+      "sha256": "7f9b547727257f5ef618b2d2f5adffe5bf3d89efdb0cfe5cc39875e19caccc8c"
+    },
+    {
+      "path": "target/release/native_runtime.pdb",
+      "bytes": 2789376,
+      "sha256": "12089294eddddf9b2c214e659d67c66759870992733e75ad3f0eeba717004a5a"
+    },
+    {
+      "path": "target/release/project-script-host.d",
+      "bytes": 1616,
+      "sha256": "f9fb577c75b280f38c04a1210e4e2a2ed14ed250345f258bf2fbb81232e61991"
+    },
+    {
+      "path": "target/release/project-script-host.exe",
+      "bytes": 1598464,
+      "sha256": "19f74c4009c8dde6cb14b4d3fb89cd5936d082427e435cee09f3a78b2cc887d9"
+    },
+    {
+      "path": "target/release/project_script_host.pdb",
+      "bytes": 1576960,
+      "sha256": "92499179fa9dc99e14d2210f9c25c5ecc189ca7c7239a1d79a2aac0c999ceb38"
+    },
+    {
+      "path": "target/release/runtime-benchmark.d",
+      "bytes": 1667,
+      "sha256": "c7f9b3f2f514c204f6cb4906cbe87500898c9ab2e123613c89539a8720a27da6"
+    },
+    {
+      "path": "target/release/runtime-benchmark.exe",
+      "bytes": 1687552,
+      "sha256": "49fcecd1d6a81742a9de4d465580323439911ea65daa377ca49a64916b36e1e4"
+    },
+    {
+      "path": "target/release/runtime_benchmark.pdb",
+      "bytes": 1593344,
+      "sha256": "19415dfedad61f567441361eaeddff11b4f6c208c52e9a9d0de2133de8838b97"
+    },
+    {
+      "path": "target/release/script-host-probe.d",
+      "bytes": 164,
+      "sha256": "84d17ee73cb05211cc0635e67eb186f07a791b63c0a259ada4eb4f7b2be1402c"
+    },
+    {
+      "path": "target/release/script-host-probe.exe",
+      "bytes": 1364480,
+      "sha256": "5d46b4ec629823e1b7a2ee0fdf49ddfa909604b485403f7d2c30d7ade23e949f"
+    },
+    {
+      "path": "target/release/script_host_probe.pdb",
+      "bytes": 1552384,
+      "sha256": "bce556adafac6fabaa0579bd568519d2f970e35313f88354eddd2a4c0db6c04d"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-01b8fcb791d2953b.d",
+      "bytes": 283,
+      "sha256": "f7843fa2b4dfb1a78d70de07157239c3deb64012afd7a44cba304f6b6c754ce7"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-1a155ae0c63d1e39.d",
+      "bytes": 283,
+      "sha256": "3be803c594edb4b6cb1e4bd611d425a3327c78f9f26a9602fb1afefa28bb2317"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-2435601206575bab.d",
+      "bytes": 283,
+      "sha256": "becb97162c4258662bce9870466762b23473e0ef7c3a514f6f01e8c35b831a9d"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-504a8805acd2056b.d",
+      "bytes": 283,
+      "sha256": "1ad3fd747349bdb4e8e0607a92ed6cf705b41567e22a9dd6c6b973985dbf5c3a"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-535430bb0099e1e1.d",
+      "bytes": 1209,
+      "sha256": "fff5009819791ecdca7ab33c3dc2628d6de8f2adbd81005f1669f9d3d09ea41d"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-535430bb0099e1e1.exe",
+      "bytes": 31310848,
+      "sha256": "0a2073679fb40ccfbadfdf51ab1e00bf2f07780440b5e342a66edc089062ed70"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-535430bb0099e1e1.pdb",
+      "bytes": 244871168,
+      "sha256": "026f0b212334b9b04f39224008fccfdbaa294ef1345dd234d947d1a20a3dedf8"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-545b31c673f2dd56.d",
+      "bytes": 283,
+      "sha256": "1ee5eac2b752615e90319ca735589d4dd42c03ddd05e0174e70b6766d19d9860"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-6e0ed06a3d541801.d",
+      "bytes": 1209,
+      "sha256": "588577dd7807f81f9b6196c5c7bf99c2a4a82dd8918bd81ea5462be8a5037455"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-6e0ed06a3d541801.exe",
+      "bytes": 20250624,
+      "sha256": "ecaad1393a0bcff03684fe0f9df3ae53ebbe701c68273277752fa62e47a8f5dd"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-6e0ed06a3d541801.pdb",
+      "bytes": 184283136,
+      "sha256": "01fbc3f2a0d3898d341a9a411eb59df981903fccf5817a42b6b542eb0606aad2"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-78619fb24fbed3cb.d",
+      "bytes": 1209,
+      "sha256": "0765138488af67bdcbb3b4f378633053d94d5853fe1abec0a2ae4aeee67490c4"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-78619fb24fbed3cb.exe",
+      "bytes": 21985792,
+      "sha256": "16783ea9a07b40a7e3977776d1a0e9c541fa8ef0aa71090ab3b808e0eb99fa5d"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-78619fb24fbed3cb.pdb",
+      "bytes": 195923968,
+      "sha256": "fb65219183d6409c240556ffaf1a3b579c39347f6732c35edefe9c7eccde16c6"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-838728bc7528cbe1.d",
+      "bytes": 1209,
+      "sha256": "77a9bebe76db9b6287e2e778bdd9fc51a0722e93b07ee5abb8da5a6d5b6ccf1b"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-838728bc7528cbe1.exe",
+      "bytes": 32633344,
+      "sha256": "02b9eb6134fc21fd9007e326c8eff5de67666bff7d880200bb78a9eb67fa632f"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-838728bc7528cbe1.pdb",
+      "bytes": 261877760,
+      "sha256": "d4937f215d9f8344c7ee507e8481302f7d927b3415cf9a31f7b5bfeac2d3efa9"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-ab63cdb584fee688.d",
+      "bytes": 278,
+      "sha256": "cf4a99f1844a90185df33500a5f40608a6c7f560afc6a4ff47763cc4bfa915d6"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-ab63cdb584fee688.exe",
+      "bytes": 5708800,
+      "sha256": "c846b1bd0a571aedb32d0b846ca2229bea1a171a996509e07bf598c010ee73d0"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-ab63cdb584fee688.pdb",
+      "bytes": 47149056,
+      "sha256": "4d1979c17db30aca81ec1749e90229289cca526d03532ba5a0df83f1dc50d9c3"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-bde60fcc20ea3580.d",
+      "bytes": 283,
+      "sha256": "f800ae949665c20dd91776a702bd7fc5c151740317eeac76472277fda512b303"
+    },
+    {
+      "path": "target/debug/deps/native_runtime-d3f958328017b359.d",
+      "bytes": 367,
+      "sha256": "50764c4b4557acc701012fa879f27309a4ec0971512ecf313e5f7b1ce0882294"
+    },
+    {
+      "path": "target/debug/deps/native_runtime.d",
+      "bytes": 244,
+      "sha256": "27460282cad80c753602855aff01076d4954e789877b3c1f7d066fe45cf1b55a"
+    },
+    {
+      "path": "target/debug/deps/native_runtime.exe",
+      "bytes": 31185920,
+      "sha256": "303d0e3b0c086053ad908d4a9236329b04f01c9c0e36261e9a1e81b5422f58a7"
+    },
+    {
+      "path": "target/debug/deps/native_runtime.pdb",
+      "bytes": 230060032,
+      "sha256": "f2529795ead6a4e2e290a6b18bce766b5347c70a2251afb6e76960fc96635ad6"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-0aaacc714e336a63.d",
+      "bytes": 303,
+      "sha256": "aec62485b9a64bec7bfe9ccbc10f048af745d778d43f3f0296e151bb6332c51f"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-0aaacc714e336a63.exe",
+      "bytes": 759808,
+      "sha256": "fb00db8177f4d7f5f814ae6a3a9667aedb0fe25a1d82ec90acd5855858bdfb2a"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-0aaacc714e336a63.pdb",
+      "bytes": 2977792,
+      "sha256": "ff557c09c1b0b872af3c695be85f5b1370f424a31b79b7ad32dee16e445f68f0"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-0ea1f0fddff53b17.d",
+      "bytes": 308,
+      "sha256": "1c7fba3cb24f7bf7d47c363abd45465335b4bce4be738f2e8d0c3be479fb7ba2"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-1aa743929c37ed55.d",
+      "bytes": 392,
+      "sha256": "e667c3e82dd361bf73d13bdf02a4be56a4d970ba44e981e4e1d8047c53b61160"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-1b943ec33e52a973.d",
+      "bytes": 303,
+      "sha256": "56170646d4f91f374785812dcd88bade7c54c591e0d325e96ededd07d6ed6614"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-1b943ec33e52a973.exe",
+      "bytes": 759808,
+      "sha256": "7c42e71deac6a5356a70446a471b4acd2429653fe2c2ff32845a4f695f8bc092"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-1b943ec33e52a973.pdb",
+      "bytes": 3067904,
+      "sha256": "bd76603b3cb4a2162325b6bc8b3efe6a37b72e93522c2b10aee538e71196b9d5"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-213d134cfe1d8cc5.d",
+      "bytes": 303,
+      "sha256": "3e6ef370bd68029ee8fece83397d944badcd493e7c3a1b9afdab7ce30b5ac80c"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-213d134cfe1d8cc5.exe",
+      "bytes": 1334784,
+      "sha256": "00a4d0d4d3e4f6dec4f9336650e5cedf145c43857689a72377ddd468703fe9ac"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-213d134cfe1d8cc5.pdb",
+      "bytes": 7147520,
+      "sha256": "175fababba275327d364a5deab0f19565410ed268977027640610c93b2b585fa"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-28c90abbe83f4045.d",
+      "bytes": 308,
+      "sha256": "0364ae55425f8b829057926c4825fe1cd2cd52ec2f1ff9d58bc4b79c9f86bc02"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-5e11e475990ddc3d.d",
+      "bytes": 308,
+      "sha256": "13674030ef7005bb38f6402d1457932b366e878029fa9be64b8357074a77e5a0"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-8fbcddcb951a7c62.d",
+      "bytes": 303,
+      "sha256": "163fc08449e1311c33a0ca6b9b8753b8ac44a00b09c5f94c27209ccfe01eb8bb"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-8fbcddcb951a7c62.exe",
+      "bytes": 759808,
+      "sha256": "07e020ff1ad18e89a9f22dd34f7079416dcaf5331996b61d71dc8e80c90417f4"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-8fbcddcb951a7c62.pdb",
+      "bytes": 2977792,
+      "sha256": "ebcfe4733e2900d59d40bec7356f32ed8d7ee265dfa7d034f2638d8debd1d69b"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-93c27cf739d9f6c6.d",
+      "bytes": 438,
+      "sha256": "5f8c912483a794dc5e9047f412cea711c3e5e9da78497c6ab2eea0bc29ad5eba"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-adfb8a80b33f9f43.d",
+      "bytes": 303,
+      "sha256": "da6596dadab07d449321bcb5a42e7631446ffdc3c7deded41588d4059924fb91"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-adfb8a80b33f9f43.exe",
+      "bytes": 759808,
+      "sha256": "2abede9ca010967d5fbcc2e482dfb538cf4da0183dab076bb0f7414a864f9b5b"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-adfb8a80b33f9f43.pdb",
+      "bytes": 3067904,
+      "sha256": "73cdebddf1e8a7773723b2fc2da787e0300b5d115c6cc8d0faa7e1b0cde8e408"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-afe78a82d5224813.d",
+      "bytes": 303,
+      "sha256": "8fbe7890919243db28bd47cd358098f90bed6769a60caa97b34b93d0dd80403e"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-afe78a82d5224813.exe",
+      "bytes": 739328,
+      "sha256": "5839d00391b94e4e196d76b36298be461c70f00208a09aed419c65aad851c3d3"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-afe78a82d5224813.pdb",
+      "bytes": 3051520,
+      "sha256": "621f5e125298489f28eb3203f2bf7ade61f022488cfc282a70586e8d4b58e786"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-b86839b98705179d.d",
+      "bytes": 303,
+      "sha256": "2143acef257ea32c646ce80491bf3d4df56f2a0d30e2e0dc82ff0899ff556dcb"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-b86839b98705179d.exe",
+      "bytes": 759808,
+      "sha256": "fa68337fe0171bff258a34972f8e50ba2ab1c7fa0a106bcd886f734da2db0a39"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-b86839b98705179d.pdb",
+      "bytes": 3067904,
+      "sha256": "cc232fe2df8d1f71c4555a7cb60dd8c1fd958f8cbcc9234e880ffeeb48d8199f"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-bceff76dbfc54132.d",
+      "bytes": 438,
+      "sha256": "6f9b2d784eb74481423736ff335701571ed75a45dbdc216b86aaa47754c25765"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-eca986910763181c.d",
+      "bytes": 438,
+      "sha256": "22b600f55484f6211fa174db6bcaffcfa43f04c9b3c142d5db0c1a35ab8a7000"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-f20617f9ecb08bb2.d",
+      "bytes": 303,
+      "sha256": "0963dd2662563f626907b7f5402ff410bd29763434e6b0bce8efa57355801c8b"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-f20617f9ecb08bb2.exe",
+      "bytes": 739328,
+      "sha256": "b86a6ec7963bae2ab26ff2cb3e666c10066f92c1a65e9bff8ac3382eb5e53e5e"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-f20617f9ecb08bb2.pdb",
+      "bytes": 3051520,
+      "sha256": "abb7b59179e1f36e64126a54bac95e8e93490fe9dfd30c026b9a26ef9d8d5f4c"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-f4669e11c153d957.d",
+      "bytes": 438,
+      "sha256": "9f663f77601948c24ec363f292f9d801e447426d60764ff4f72466fb0ddb25b3"
+    },
+    {
+      "path": "target/debug/deps/project_script_host-f55d213a0ba86093.d",
+      "bytes": 308,
+      "sha256": "9a3d53b1ceb14e34e67d92da0d76a53ff4627319b7fb6d808f0fefaaf8dd4b12"
+    },
+    {
+      "path": "target/debug/deps/project_script_host.d",
+      "bytes": 269,
+      "sha256": "d228a82d52847fed2f7b8ba001e0c77b7bbaedc140582df21c346d2fe899a901"
+    },
+    {
+      "path": "target/debug/deps/project_script_host.exe",
+      "bytes": 2733056,
+      "sha256": "d284b1caea6d6b8df8d08151e0fcb8cac208b4a671bf8d1940f62e7e67fd0262"
+    },
+    {
+      "path": "target/debug/deps/project_script_host.pdb",
+      "bytes": 106459136,
+      "sha256": "cccc95dde5124147a211328600b8e3cb8430fa564386517ae9d68009b1269346"
+    },
+    {
+      "path": "target/debug/deps/runtime_benchmark-026b1cf1f0b05ad5.d",
+      "bytes": 298,
+      "sha256": "c8272fd7709b492ace06ab53ecd22c6871a2ae476e20d2fc6cc55fce91ab9276"
+    },
+    {
+      "path": "target/debug/deps/runtime_benchmark-096011b2a5558440.d",
+      "bytes": 298,
+      "sha256": "25535207e3ceddb08c9c3150e07a164fa021b07c992e821a3b42c77b54191fbb"
+    },
+    {
+      "path": "target/debug/deps/runtime_benchmark-3a7f03cc4663eeeb.d",
+      "bytes": 298,
+      "sha256": "2a9180543badad0c4a80fd140b4ae0794d592b4b536a97ad71542ae9d3c1c68d"
+    },
+    {
+      "path": "target/debug/deps/runtime_benchmark-3af4ceb6ab6acb2b.d",
+      "bytes": 293,
+      "sha256": "35426e2ccf99e7fc643aae1cf6bf5df7d3615d1076cdb692a7d39a24832a0cb1"
+    },
+    {
+      "path": "target/debug/deps/runtime_benchmark-3af4ceb6ab6acb2b.exe",
+      "bytes": 739328,
+      "sha256": "a60139bb8c9e6f8b6a0fddb51a0f59faf85b37eb9f3f1f187273aedc1fe1cc60"
+    },
+    {
+      "path": "target/debug/deps/runtime_benchmark-3af4ceb6ab6acb2b.pdb",
+      "bytes": 3051520,
+      "sha256": "112ebc1f3974c66a15325bc86b0bc3601966e4932343a3f34d2933b7e65db273"
+    },
+    {
+      "path": "target/debug/deps/runtime_benchmark-3c632ad1d41997f9.d",
+      "bytes": 382,
+      "sha256": "5632ffca94a5d827fe9643641802994d683e701693aa6915b614e0f85781bf75"
+    },
+    {
+      "path": "target/debug/deps/runtime_benchmark-70485443e4536918.d",
+      "bytes": 293,
+      "sha256": "3f6b422227e7bf783c299036be81b8ab841c17d5cc068b9250fa1ba821d0bbe6"
+    },
+    {
+      "path": "target/debug/deps/runtime_benchmark-70485443e4536918.exe",
+      "bytes": 739328,
+      "sha256": "e0707389a233534f3d60bbfb2970d41535fe7fddaaa7b7d2b915418184bf2676"
+    },
+    {
+      "path": "target/debug/deps/runtime_benchmark-70485443e4536918.pdb",
+      "bytes": 3051520,
+      "sha256": "8549981e8fcf1e103cdf8022f2419e20b648fea8797c7bf491bccf60293cb83a"
+    },
+    {
+      "path": "target/debug/deps/runtime_benchmark-fa0b3b7d08324ad3.d",
+      "bytes": 293,
+      "sha256": "9bdb366b1a25f5584e40f522e2a497eeeaa30a6783c62273408d400ac36bc05c"
+    },
+    {
+      "path": "target/debug/deps/runtime_benchmark-fa0b3b7d08324ad3.exe",
+      "bytes": 1334784,
+      "sha256": "1f9a3a1a611e5a99abf5b2b77bdc9514a5eb4bab01727da36acf68f5f3bbbe05"
+    },
+    {
+      "path": "target/debug/deps/runtime_benchmark-fa0b3b7d08324ad3.pdb",
+      "bytes": 7147520,
+      "sha256": "58191facc9f3dc2dc3f289198647c2fe57f7f2f09951ad3da9374fa097a60b96"
+    },
+    {
+      "path": "target/debug/deps/runtime_benchmark.d",
+      "bytes": 259,
+      "sha256": "4bfd86399ac0b216afefa2c482f0f9b4bd26ae824f572e57d17f691ac0db2fd0"
+    },
+    {
+      "path": "target/debug/deps/runtime_benchmark.exe",
+      "bytes": 2777600,
+      "sha256": "d9b9552648581086b3d5d5764a6d84f1c2994429b2f80afbf055d6b50bab271a"
+    },
+    {
+      "path": "target/debug/deps/runtime_benchmark.pdb",
+      "bytes": 104017920,
+      "sha256": "061a0328e7ed720eea772820b51d2f65d7e3c863cbd3bfe4a3cb46358ecdb281"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-3a673153bc8ead01.d",
+      "bytes": 293,
+      "sha256": "5d514af8592c3f9e2269d7e868e3a67d8b8fba67235f098961b89dde63c62779"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-3a673153bc8ead01.exe",
+      "bytes": 759808,
+      "sha256": "c05636df1bc5373a3b64d81c012cbd559b51a1f266fd68705719b7a556a9b8bb"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-3a673153bc8ead01.pdb",
+      "bytes": 2977792,
+      "sha256": "4f7dc38a9de36a9b5a5676f0924c45eb83eb8749942a6c50be7361febd130145"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-4328d4044581481a.d",
+      "bytes": 298,
+      "sha256": "411c195c814966733913e40733c7427a2fe440712639831d293d294856c51dd8"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-48a89ef3b7fae2f1.d",
+      "bytes": 428,
+      "sha256": "fcf741c46a6b2a08d4139a00853b66aa2f28e013769c97dbbb8e43f379ddf9fa"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-5675c8fec8fa8c11.d",
+      "bytes": 298,
+      "sha256": "74c2a035fe2fa68d1d99f9ec9eb7b90d9b89ae6865a58e56393161da10da9611"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-5fc0f46902a3709e.d",
+      "bytes": 428,
+      "sha256": "25552e39a92cdf5f135f25385ec53d12df2150e249bb548fd1eb8d247ba0d783"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-702f539228482e30.d",
+      "bytes": 293,
+      "sha256": "e8991a955504e9fc71aad85e51f048737bf9073d2fc889f8a49db291ebe0814b"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-702f539228482e30.exe",
+      "bytes": 739328,
+      "sha256": "1fccf7e4810cbfa7ac3d2119a877f762d6da48c4cacb4456e85163a95f4efbd2"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-702f539228482e30.pdb",
+      "bytes": 3051520,
+      "sha256": "7191fc9a7c1c9d2c66d2adc4ed3c76f70765402e8bf4c212f779fec714714e98"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-8804ad6589589e6c.d",
+      "bytes": 293,
+      "sha256": "0dc5d3c5b53b2660e220ef8410c37751ffeba233cc12686f4a9963be86b8a829"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-8804ad6589589e6c.exe",
+      "bytes": 759808,
+      "sha256": "7ad61bb69459b6313d5186ea0e6f4eb6ed7505da3346caaa45d3a9c2e323c1e5"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-8804ad6589589e6c.pdb",
+      "bytes": 2977792,
+      "sha256": "c70fc57662ac8e74cc314ae1da9ca99d6e11e10cbf199ae6d958a0dbb4078e37"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-880bf3e2a54dbe61.d",
+      "bytes": 428,
+      "sha256": "08ec0a53d69dadbe1ab1fd7e4d9657592c797f1058059e0e0ea4b80c4afda3b1"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-8860c8163d0a7c3a.d",
+      "bytes": 428,
+      "sha256": "cbcb0c8db713963f6d8d03ba04c3736dd74de2e7d71fc410bc4e3d8a250e68cf"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-97e4b2a17186cf30.d",
+      "bytes": 293,
+      "sha256": "a6466d589f001d22c0e36694c34c88496c62a14a0da6a035dfd90c6fedbce97c"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-97e4b2a17186cf30.exe",
+      "bytes": 739328,
+      "sha256": "e7dbe5465942b4d580b97589417b045fcbc7000e043189d7b31de2317f5f2101"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-97e4b2a17186cf30.pdb",
+      "bytes": 3051520,
+      "sha256": "21c154bd4ac6d71bde818ca2d750fe15f3d679fcc769ba7f30127a9323d9312d"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-abf86be782c7ba81.d",
+      "bytes": 293,
+      "sha256": "17660e22236e98c3a8803185256259cc6e17959955a84d39f1b65c8e9a09ac96"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-abf86be782c7ba81.exe",
+      "bytes": 759808,
+      "sha256": "8345a338729a09cb0b58e05f8ba72623e0ba9b6447c15f595f89d48840e528aa"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-abf86be782c7ba81.pdb",
+      "bytes": 3067904,
+      "sha256": "1a4374f5e044fbefb6121ca7bcc3f240b46677463fb000b506883d9e736efa78"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-b3219f963a3faadc.d",
+      "bytes": 298,
+      "sha256": "39d56669e559d571e8c644e163822a6cadec38c66a4d6fb4b152d3ecdc4bfda0"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-d2e7c522290dbf5b.d",
+      "bytes": 293,
+      "sha256": "0f3b0142ef66a1c0d2b68a01578b971d6fb0d924a445006a10d6d1a30429d2e4"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-d2e7c522290dbf5b.exe",
+      "bytes": 759808,
+      "sha256": "6ac5966ba4b43184604d3990d9e324ed1479fdfc8a14678c0480e8e2b1be40f1"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-d2e7c522290dbf5b.pdb",
+      "bytes": 3067904,
+      "sha256": "d78ca7474f6cd44a20de0a943ed094c92c2dad9371391898dfdd6537fe30d286"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-d692e6795b69cf9c.d",
+      "bytes": 298,
+      "sha256": "c338ffc8e55b3ba26f03d3f8ce72f9c4cb52556cf983a5c0ebf33bff42768bf6"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-eab6c67a53dbe6de.d",
+      "bytes": 293,
+      "sha256": "f7098d82aeba9aadb21364558fc29faa7764e37ccf306a1b3651db9e037b5ba4"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-eab6c67a53dbe6de.exe",
+      "bytes": 1334784,
+      "sha256": "49ed6f52e2217a442f07481c787e103b530063d8990979a14a60878cb6555d17"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-eab6c67a53dbe6de.pdb",
+      "bytes": 7147520,
+      "sha256": "35bec35d6b0f5bad143df615684921282b0a3a24d952114ffd2ceeb8e6bc9c2d"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-fb7e482584fd70e7.d",
+      "bytes": 293,
+      "sha256": "caa36321fd905441c89ab5097e867620fd4fe2b69af95610428b7f80c055105c"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-fb7e482584fd70e7.exe",
+      "bytes": 759808,
+      "sha256": "a1ca389f6a3b21bf2fc4e2beedb5ab1052063246b7b4c99fa1278a1a3ca24492"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-fb7e482584fd70e7.pdb",
+      "bytes": 3067904,
+      "sha256": "90142d1b785924f8ccdfbc7754ddf8647b993d8d8f43117f2cdd9d9320fe9aa9"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe-fe302f638d411568.d",
+      "bytes": 382,
+      "sha256": "9c6fce9d73b0deacaf5e65a0174d4ab3c4a980f0328b7978ac7bfca557a0dd47"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe.d",
+      "bytes": 259,
+      "sha256": "6ce0ba826b90416abcad6f2982b2d399c19bfb1f174634c925ab3052781a1214"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe.exe",
+      "bytes": 2320896,
+      "sha256": "83bdff3ebbbdccfa9af96f028cdc1d1f663d70d0d1b0c8fc38c3875ecadfa3dd"
+    },
+    {
+      "path": "target/debug/deps/script_host_probe.pdb",
+      "bytes": 103075840,
+      "sha256": "22a1ba66b688db3a52b12b5bbfa3bf5e759245263408399be09e8428a4c78dd5"
+    },
+    {
+      "path": "target/release/deps/native_runtime.d",
+      "bytes": 248,
+      "sha256": "9ec4c84871e694c74083fac58596d565aa27515b3cf8783d0fe939ee946e3b4c"
+    },
+    {
+      "path": "target/release/deps/native_runtime.exe",
+      "bytes": 16256000,
+      "sha256": "7f9b547727257f5ef618b2d2f5adffe5bf3d89efdb0cfe5cc39875e19caccc8c"
+    },
+    {
+      "path": "target/release/deps/native_runtime.pdb",
+      "bytes": 2789376,
+      "sha256": "12089294eddddf9b2c214e659d67c66759870992733e75ad3f0eeba717004a5a"
+    },
+    {
+      "path": "target/release/deps/project_script_host.d",
+      "bytes": 273,
+      "sha256": "371d1b9cf98c07d4059f4ba4ff9375dff608eab5ebad35f42a137780148a354b"
+    },
+    {
+      "path": "target/release/deps/project_script_host.exe",
+      "bytes": 1598464,
+      "sha256": "19f74c4009c8dde6cb14b4d3fb89cd5936d082427e435cee09f3a78b2cc887d9"
+    },
+    {
+      "path": "target/release/deps/project_script_host.pdb",
+      "bytes": 1576960,
+      "sha256": "92499179fa9dc99e14d2210f9c25c5ecc189ca7c7239a1d79a2aac0c999ceb38"
+    },
+    {
+      "path": "target/release/deps/runtime_benchmark.d",
+      "bytes": 263,
+      "sha256": "340d92ae1a3ee9d1e54da50d263a48296d8e5b941eb9ae3144ee194b3d5b1fc8"
+    },
+    {
+      "path": "target/release/deps/runtime_benchmark.exe",
+      "bytes": 1687552,
+      "sha256": "49fcecd1d6a81742a9de4d465580323439911ea65daa377ca49a64916b36e1e4"
+    },
+    {
+      "path": "target/release/deps/runtime_benchmark.pdb",
+      "bytes": 1593344,
+      "sha256": "19415dfedad61f567441361eaeddff11b4f6c208c52e9a9d0de2133de8838b97"
+    },
+    {
+      "path": "target/release/deps/script_host_probe.d",
+      "bytes": 263,
+      "sha256": "15dfa65065c4d4ecd5fc03f1f325f4d448aa1cf593cce25139d991ff42ff1582"
+    },
+    {
+      "path": "target/release/deps/script_host_probe.exe",
+      "bytes": 1364480,
+      "sha256": "5d46b4ec629823e1b7a2ee0fdf49ddfa909604b485403f7d2c30d7ade23e949f"
+    },
+    {
+      "path": "target/release/deps/script_host_probe.pdb",
+      "bytes": 1552384,
+      "sha256": "bce556adafac6fabaa0579bd568519d2f970e35313f88354eddd2a4c0db6c04d"
+    }
+  ],
+  "testCoverageGaps": [
+    "Removed legacy gameplay and release workflows do not establish current SDK coverage.",
+    "Removed legacy script-world animation/event/socket parity fixtures must be replaced under a new plan.",
+    "GPU/window/performance qualification remains explicitly unmeasured."
+  ],
+  "retiredTools": [
+    {
+      "name": "runtime.compare_player",
+      "reason": "Retired full JSON-world batch continuation protocol; new SDK parity requires a new plan."
+    }
+  ],
+  "testInfrastructureChanges": [
+    "One-shot MCP test proxy keeps stdin open until request receipts; server disconnect cancellation remains intact.",
+    "Atomic publication failure injection now persists through all bounded Windows rename retries.",
+    "Task ping/pong wire literals are distinguished from game-specific code.",
+    "Model knowledge transaction uses incomplete instructions under the current SDK, not a legacy SDK project.",
+    "Native transport integration tests use the sole game-runtime Cargo binary.",
+    "Player SDK persistence regression belongs to the Player test crate; shared save storage tests remain available to player-save-probe."
+  ]
+}

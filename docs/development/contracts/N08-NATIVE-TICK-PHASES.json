@@ -1,0 +1,34 @@
+{
+  "identity": "n08-native-tick-phases/1",
+  "createdAt": "2026-10-20T01:58:23.530504+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\build-native-tick-phases.py",
+      "sha256": "89692eee7465923eabc475faabf6eb7722f6b8806c1981455cddfad3656149a6"
+    },
+    {
+      "path": "D:\\game-creator\\crates\\engine-runtime\\src\\native_execution.rs",
+      "sha256": "b1c01ba4051786b291cab50c10a28db31d5e70cb672a25574bd66b4995ed611f"
+    },
+    {
+      "path": "D:\\game-creator\\crates\\engine-runtime\\src\\native_session\\advance_controller.rs",
+      "sha256": "784c2e4409b1ce110050a709cf73bb335a91ea2bfb8fccc03950462900940fc5"
+    },
+    {
+      "path": "D:\\game-creator\\Cargo.toml",
+      "sha256": "445ce7d1fe6aba71ea7470bccd70d208b6d91933505e4cdbbd50a4057c8c6b84"
+    },
+    {
+      "path": "D:\\game-creator\\Cargo.lock",
+      "sha256": "786b6410f3706092f3f9b0911a3eeb3e9b26352513a837f0750564e69ae376e1"
+    }
+  ],
+  "method": "Copy current workspace member sources, preserve lock and registry resolutions, add observer only in isolated runtime copy. Unique diagnostic binary name, preserve ordinary binary hash.",
+  "enabled": "Only existing --trace-compound-cost flag AND startTick600<=tick<632",
+  "bounds": "32Tick phase records plus32controller records; existing64compound/frame pairs; overall stderr<=65536 remains unchanged",
+  "scope": "NativeExecution admission/worldbegin/guest/audio/animation/navigation/physics/audiovalidation/cleanup/worldcommit/statecommit; controller preflight/advance/selection/pose/receipt",
+  "validation": "Actual isolated native_session:: Release tests with zero failures/ignores; ordinary root sources/executable hash unchanged; full120 actualPNG/input identity/lifecycle validation with diagnostic binary.",
+  "clocks": "Native within-process wall durations; preserve signed residuals and separately report matched input subset.",
+  "productionChanged": false,
+  "qualification": "NOT_RUN"
+}

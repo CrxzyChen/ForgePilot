@@ -13,8 +13,8 @@ import { mock } from 'node:test';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
-import { ProjectError } from '../studio/project/project-types.ts';
-import { StudioChangeSetService } from '../studio/workspace/studio-change-set-service.ts';
+import { ProjectError } from '../studio/contracts/project.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
 
 const repository = resolve(process.cwd());
@@ -23,7 +23,7 @@ const projectRoot = join(temporary, 'project');
 const kernelCliPath = join(repository, 'target', 'debug', 'kernelctl.exe');
 
 try {
-  cpSync(join(repository, 'examples', 'tank-arena'), projectRoot, {
+  cpSync(join(repository, 'fixtures', 'authoring', 'tank-arena'), projectRoot, {
     recursive: true,
     filter: (source) =>
       !['.git', '.aigame', 'out', 'dist'].includes(
@@ -37,7 +37,7 @@ try {
     registry,
   });
 
-  const rejected = changes.propose({
+  const rejected = await changes.propose({
     summary: 'P32 rejected fixture with actionable review evidence',
     operations: [
       {
@@ -123,9 +123,9 @@ try {
   // Leave the historical rejected record available; later checks count only their own proposals.
 
   const createdPath = 'notes/p32-owned.txt';
-  assert.throws(
-    () =>
-      changes.propose({
+  await assert.rejects(
+    async () =>
+      await changes.propose({
         summary: 'Invalid write of a missing file',
         operations: [
           {
@@ -147,7 +147,7 @@ try {
   );
   assert.equal(existsSync(join(projectRoot, createdPath)), false);
   assert.equal(changes.list().length, 1);
-  const createChange = changes.propose({
+  const createChange = await changes.propose({
     summary: 'P32 create an owned file',
     operations: [
       {
@@ -223,8 +223,17 @@ try {
       return originalExecute(...args);
     },
   );
+  const originalExecuteAsync = registry.executeAsync.bind(registry);
+  const asyncTestProbe = mock.method(
+    registry,
+    'executeAsync',
+    async (...args: Parameters<typeof registry.executeAsync>) => {
+      if (args[0] === 'test.run') return registry.execute(args[0], args[1]);
+      return originalExecuteAsync(...args);
+    },
+  );
   try {
-    const failed = changes.test(createChange.id);
+    const failed = await changes.test(createChange.id);
     assert.equal(
       failed.status,
       'failed',
@@ -238,14 +247,15 @@ try {
     replayStatus = 'completed';
     validationOk = false;
     assert.equal(
-      changes.test(createChange.id).testResult?.ok,
+      (await changes.test(createChange.id)).testResult?.ok,
       false,
       'Validation failure must remain a failed check',
     );
     validationOk = true;
-    assert.equal(changes.test(createChange.id).status, 'tested');
+    assert.equal((await changes.test(createChange.id)).status, 'tested');
   } finally {
     testProbe.mock.restore();
+    asyncTestProbe.mock.restore();
   }
 
   const unrelatedPath = join(projectRoot, 'notes', 'human-unrelated.txt');
@@ -269,7 +279,7 @@ try {
   const conflictPath = join(projectRoot, 'notes', 'human-conflict.txt');
   writeFileSync(conflictPath, 'original bytes\n', 'utf8');
   const current = registry.readText('notes/human-conflict.txt');
-  const conflictChange = changes.propose({
+  const conflictChange = await changes.propose({
     summary: 'P32 update one owned file',
     operations: [
       {
@@ -335,7 +345,7 @@ try {
   );
   assert.equal(readFileSync(conflictPath, 'utf8'), 'later human bytes\n');
 
-  const reviewable = changes.propose({
+  const reviewable = await changes.propose({
     summary: 'P32 atomic desktop rejection with feedback',
     operations: [
       {

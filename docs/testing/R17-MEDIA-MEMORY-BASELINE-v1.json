@@ -1,0 +1,34 @@
+{
+  "identity": "r17-media-memory-baseline/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "prepared": "artifacts/engine-functional/r17-mcp-output-native/prepared-0JVQ0v/prepared.json",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "archiveFixture": "artifacts/engine-functional/R17/P88-02-mcp-package-media/run-GvAdcR/result.json",
+  "wireOracle": "artifacts/engine-functional/R17/P88-02-mcp-package-media/run-H7Cnbv/result.json",
+  "cases": [
+    "media-control-1",
+    "media-control-2",
+    "media-control-3"
+  ],
+  "warmRequests": 8,
+  "measuredRequests": 24,
+  "betweenReplyIdleMs": 200,
+  "limits": {
+    "retirementMs": 15000,
+    "controlPeakRssBytes": 1073741824,
+    "postWarmGrowthInvestigationBytes": 67108864
+  },
+  "measurement": "Three fresh ordinary Rust/Electron MCP parents, sequential32MiB archived-image requests,8warm+24measured each. Every complete wire reply compared by streaming SHA256 and byte count against existing exact PNG+receipt output with only requestID changed. Observer samples native current RSS/private commit and valid lifetime RSS high-water every100ms. First full sample between each reply end and fixed200ms idle end defines boundary. All samples retained, no forcedGC, delayed selection, extra warmup or favorable retry.",
+  "ownership": "Same birth-bound native ancestry and retirement method as R17-MCP-OUTPUT-NATIVE-OWNERSHIP-v2. Product controls are Electron children of actual owned Rust launcher roots. Harness/client memory is separate; independent lifetime peaks are never summed.",
+  "scope": "BASELINE_COLLECTION_NOT_FULL_MEMORY_QUALIFICATION",
+  "limitations": [
+    "Synthetic stored receipt, not package execution",
+    "32MiB archive boundary is one media workload, not all model observation/media workloads",
+    "100ms sampling misses subinterval peaks; optional lifetime high-water reported separately",
+    "64MiB post-warm growth is investigation trigger, not automatic leak or pass",
+    "NativeOS working set/privatecommit are not JS heap or exclusivephysicalRAM",
+    "Observer overhead/equivalence and full R17 retention qualification remainNOT_RUN"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

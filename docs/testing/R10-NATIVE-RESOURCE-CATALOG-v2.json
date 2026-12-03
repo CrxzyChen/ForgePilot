@@ -1,0 +1,20 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "native-resource-catalog-admission/2",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "Explicit /7 catalog uses unique semantic IDs and OBJ/GLB content hashes; malformed records, paths, hashes and older manifests reject",
+    "Bounded streaming content fingerprints enter project revision and definition cache validation; unchanged sources reuse the immutable definition",
+    "Changed bytes with unchanged length and mtime invalidate the definition and reject a stale claimed hash",
+    "Publishing the changed hash creates a new revision without mutating the previous definition; no asset bytes enter native open messages",
+    "Nonempty resource catalogs are carried in native-player/3 presentation metadata and all declared paths enter package reachability; binary simulation open messages contain no resources"
+  ],
+  "limits": {
+    "entries": 1024,
+    "catalogBytes": 1048576,
+    "fileBytes": 67108864,
+    "totalBytes": 268435456
+  },
+  "command": "node scripts/check-r10-native-resource-catalog.ts",
+  "qualification": "NOT_RUN"
+}

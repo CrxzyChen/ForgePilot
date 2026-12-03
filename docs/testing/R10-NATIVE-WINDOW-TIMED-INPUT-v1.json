@@ -1,0 +1,32 @@
+{
+  "version": "native-window-timed-input/1",
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Development Player Windows SendInput integration with observed timing, not Release input-to-visible performance qualification.",
+  "fixture": "512 objects, 256 active, D maps move.right to input:move, paused initially, worker hold before tick 120",
+  "cases": ["cancel", "close"],
+  "offsetsMs": [10, 20, 30, 40],
+  "operations": [
+    "D press",
+    "D release",
+    "F6 pause",
+    "F8 cancel or Alt+F4 close"
+  ],
+  "measurement": {
+    "injection": "External SendInput call QPC and precise UTC brackets, success count 1, foreground PID verified before every injection",
+    "reception": "Player Instant timestamp bracketed by SystemTime UTC timestamps; UTC is diagnostic only, never authoritative",
+    "clockDiscontinuityPolicy": "Reject backwards brackets, clock correlation residual range over 1ms, UTC/QPC delta discrepancy over 1ms or timestamp bracket widths over 1ms",
+    "schedulePolicy": "Deadlines derive from the hold-start UTC bracket midpoint and an external UTC/QPC anchor. Actual lateness is recorded; maximum absolute deviation from the reference offset is 1ms. Failure is retained, never rescheduled or described as exact timing.",
+    "visibility": "NOT_MEASURED; present-submitted does not establish visible latency"
+  },
+  "assertions": [
+    "Complete monotonic Player sequence, no trace truncation; all source and copied executable hashes unchanged",
+    "One 500ms target hold starts before tick120 and finishes cancelled, authoritative tick remains119",
+    "D press and release are accepted inside hold; audit accepted2 pending2 submitted0 applied0 cancelled0 rejected0",
+    "Pause occurs after D release and before cancellation/close",
+    "Injection-to-key reception and acceptance upper bounds are at most100ms",
+    "Cancel acknowledgement upper bound at most100ms; close completion upper bound at most1000ms",
+    "Own test Player exits code0; no observer error, failed SendInput or watchdog termination"
+  ]
+}

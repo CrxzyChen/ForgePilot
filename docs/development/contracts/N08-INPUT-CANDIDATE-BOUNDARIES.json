@@ -1,0 +1,85 @@
+{
+  "identity": "n08-input-candidate-boundaries/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "baseline": "artifacts/engine-product/N08/owned-palette-upload-progress-emj43c4j/result.json",
+  "sources": [
+    {
+      "path": "studio/electron/renderer/webgl3d-renderer.ts",
+      "sha256": "4fba4f95d8e2b994522efd74e819bf7b764cf678ffc533125a78772be5b9c398"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    },
+    {
+      "path": "studio/electron/renderer/selected-skin-output-pool.ts",
+      "sha256": "fd0abeac94563887cf22716d2b221170638bab039702d32c5d66d14db481e5d3"
+    },
+    {
+      "path": "studio/electron/renderer/EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "studio/electron/renderer/workbench-runtime-store.ts",
+      "sha256": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6"
+    },
+    {
+      "path": "studio/electron/renderer/controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "studio/electron/renderer/skin-output-certificate.ts",
+      "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+    },
+    {
+      "path": "studio/electron/renderer/webgl-animation-skinner.ts",
+      "sha256": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593"
+    },
+    {
+      "path": "studio/electron/renderer/webgl-animated-model-resource.ts",
+      "sha256": "e40e16339de78bd4edd59020ecd1e037010a3541a4b299033ef0010f08dcc485"
+    },
+    {
+      "path": "studio/electron/renderer/runtime-publication-port.ts",
+      "sha256": "11f6f90fb745dbc01206612121cfe0db8a52fc3ce066f625a4e65f1164f83362"
+    },
+    {
+      "path": "studio/electron/renderer/studio-presentation-numeric-cache.ts",
+      "sha256": "0b4d2d510118f7c763518c2f73582aa54eb53d686b6ffde52578e3f9f89e820c"
+    },
+    {
+      "path": "studio/animation/native-controller-palette.ts",
+      "sha256": "57d0ace6a802f73a4a6cba29e344577002ba70327a3e505803002ac54e6dacaa"
+    },
+    {
+      "path": "studio/engine-math/animation-math.ts",
+      "sha256": "e187aceaa97008e65780c570958567e79e3ee1b3d6f0f711fc9acd12a71b878d"
+    },
+    {
+      "path": "scripts/engine-product/prepare-current-presentation-queue.mjs",
+      "sha256": "e462f71e72daed8d9720418721a8467d8f780216422cf1ae89bc0d77a45c5f64"
+    },
+    {
+      "path": "scripts/engine-product/capture-current-presentation-queue.mjs",
+      "sha256": "8e828c8e8cf095d7e4083a6c45d6008d1f0e0a16125b486811ac4b39816c2c57"
+    },
+    {
+      "path": "scripts/engine-product/analyze-current-presentation-queue.py",
+      "sha256": "bc733fc4efb16a50343643882bb15325b00c6f81fb833b559238ea31509b9a9f"
+    }
+  ],
+  "method": "Reuse ordinary full build, original120input capture and existing21queue/fence events. Add24 at cold candidate creation,25 at RAF draw-ready barrier. Existing11 observeswarm start,13 observeswarmready. No polling/task/driver/API changes. Trace bound32768 andoverflowreject remain. Static source substitutions only; production files unmodified.",
+  "analysis": "Validate exact input sequence/cohort andall original21event checks through explicitprojection. Attribute committed input tofirst qualifying whole-frame publication; split commit-to-start,start-to-ready,ready-to-publication. Retain paths with/without animationfences; main readiness polls are samples,notGPUtime. Preserve complete100ms upperbounds andobservation overhead. Diagnosticneverqualifiesordinaryperformance.",
+  "negativeControls": [
+    "missing/duplicate/start-after-ready candidate",
+    "missing barrier orpublicationbeforebarrier",
+    "wrong candidateTick",
+    "nonfinite/nonmonotonic/unknown event/overflow",
+    "original input andqueuecorruptions preserved"
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,12 @@
+{
+  "identity":"r15-shape-rgba-amendment/1",
+  "parent":"r15-shape-source/1",
+  "frozen":true,
+  "baseline":"artifacts/engine-functional/R15/shape-color-before/run-o8KeXU/result.json",
+  "retainedFailures":["artifacts/engine-functional/R15/shape-admission/run-0EUNI8/result.json","artifacts/engine-functional/R15/shape-admission/run-u1pRP9/result.json"],
+  "reason":"The original shape contract requires malformed RGBA rejection, but its color descriptor contained no resident world rule. Actual ordinary SDK accepted white before derived presentation; this explicit amendment corrects that declaration, preserving the frozen original.",
+  "descriptorOverride":{"color":{"type":"color","default":"#49cddd","constraints":{"rgbaColor":true}}},
+  "rule":{"name":"rgbaColor","selection":"native-registry/4","declaration":"Explicit boolean true, only string/color fields; false alone, null, wrong kinds and invalid defaults reject.","value":"Exactly #RRGGBB or #RRGGBBAA using ASCII hex digits, case insensitive; arbitrary alpha accepted.","cost":"Constant bounded 7/9-byte check, compiled once with field rules. Absent rules preserve original validation and canonical revision; rgbaColor with opaqueColor retains the stricter opaque requirement."},
+  "scope":"Selected rectangle color only; no new SDK method or public DTO. Other selected translucent fields require their own source/SDK evidence and descriptor amendment before claiming this protection.",
+  "acceptance":"Pure world declarations/default/value negatives and exact canonical revision; actual SDK caught malformed color, atomic batch rejection, restore continuation and independent Player exact descriptor rejection. Full P82 and600-frame qualification remain pending."
+}

@@ -1,0 +1,16 @@
+{
+  "identity": "r15-studio-frame-matrix/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-01",
+  "frozen": true,
+  "remainingDecisions": [],
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "before": {"stageDiagnostic": "artifacts/engine-functional/R15/studio-phase-diagnostic/run-l5M3Gv/result.json", "actualPreparedMatricesPerFrame": 3968, "observedFrames": 32, "modelMatrixPreparationP95Ms": 3.700000524520874, "scope": "Full512/32x4 short walk diagnostic; CPU validation/conversion, not GPU timestamps or600-frame qualification"},
+  "owner": "A private cache lives for one actual synchronous renderer invocation only. Shadow culling/submission, main culling/draw and picking projection share it. Source DTO and semantic object IDs remain authoritative; no renderer handles are exposed or written back.",
+  "key": "Drawable object identity plus world-vs-TRS representation and an exact snapshot of all16 world-matrix or10 TRS numeric components. Compare with Object.is before every hit. Changed values, representation or drawable object miss, even within the same invocation. World-matrix array shape is checked before reuse; invalid changes invoke the original validator and reject. No actor/Tick ID or approximation substitutes for exact input values.",
+  "value": "Original drawableModelMatrix validates/inverts/converts on successful misses. Cache stores a detached float32 matrix and returns detached copies; consumers cannot mutate another result. No cross-frame history. Mirroring, conservative main/shadow visibility and Scene/Game picking keep original calculations and output semantics.",
+  "budget": {"entries": 4096, "retainedBytesEstimate": 4194304, "pressure": "Use original computation without retaining a row. Count real preparations/reuses; never fabricate hits or skip invalid inputs."},
+  "measurement": "Count original successful preparations, exact reuse, peak retained estimate separately from phase CPU duration, draw calls and GPU work. Opt-in timing remains separate from uninstrumented qualification.",
+  "validation": ["Exact matrices against original computation, isolated returned copies, changed f64 values including signed zero/representation/drawable identity miss", "Malformed/singular/nonfinite and overflow world matrices reject after warm reuse; pressure/disabled/new-frame behavior preserves original computation", "Actual full512/32x4 default viewport and unchanged two-host images/cadence/resource teardown; no change to original picking semantics", "Unchanged120warm600 measured frames x3 with all budget failures kept explicit"],
+  "acceptance": "Partial renderer preparation only; no parent P82/R15/R18 or complete GPU/input/RSS/controller3 qualification."
+}

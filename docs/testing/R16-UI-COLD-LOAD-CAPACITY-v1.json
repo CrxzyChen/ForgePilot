@@ -1,0 +1,24 @@
+{
+  "identity": "r16-ui-cold-load-capacity/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": ["P86-02-C2", "P91-02-C3"],
+  "problem": "Disposing a renderer view cannot cancel an outstanding resource read, hash, font load or image decode. Per-view capacity and host reply ownership do not bound unresolved renderer loads across repeated replacement views.",
+  "capacity": {
+    "scope": "One renderer module/document; whole unresolved load from before first resource IO through terminal success or failure",
+    "maximumLoads": 2,
+    "rationale": "Allow one retiring predecessor and one replacement, matching the existing host read replacement capacity. Ready views release their cold-load slot and may coexist. A third unresolved load rejects before invoking resource IO. This is a concurrency admission limit, not a process-memory tolerance.",
+    "overload": "NATIVE_UI_RESOURCE_BUSY; no queue, retry or fabricated ready state",
+    "release": "Only terminal load settlement releases a slot. Logical disposal alone does not.",
+    "bytesScope": "Existing encoded-image, decoded-image and per-view limits remain unchanged. Slot counts are not physical browser/native bytes or RSS bounds."
+  },
+  "cases": ["read-churn", "hash-churn", "decode-churn", "read-rejection", "hash-rejection", "decode-rejection", "ready-view-coexistence", "view-replacement"],
+  "validation": [
+    "Preserve the pre-change actual Electron failure baseline and source snapshots",
+    "Eight successive starts with held operations admit two; six reject before new resource IO, including when admitted views are disposed",
+    "Retained slots survive disposal, original operation failures remain visible, late transferred buffers and bitmaps retire, and capacity recovers",
+    "Ready owners coexist without consuming cold-load slots; repeated start and closed-owner errors remain unchanged",
+    "Exercise real NativeUiViewV2 replacement/dispose integration and unchanged image capacity, pending-start and cleanup cases"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

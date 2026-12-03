@@ -1,0 +1,22 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": 1,
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Resident CommonJS factories and synchronous native component systems; partial P59-02",
+  "command": "cargo test --offline -p ai-game-script-host native_execution",
+  "expected": [
+    "Compile each supplied module once; 24 Tick executions do not increase compilation count",
+    "Module-local counter resets to zero each Tick while native component counter advances to 24",
+    "Two ordered systems observe earlier writes in the same Tick",
+    "Second system throw or interrupt rolls all component writes back and leaves Tick unchanged",
+    "Global/prototype mutation, ambient clock/random and dynamic code generation cannot persist hidden state",
+    "Promise-returning systems and queued asynchronous work reject rather than commit",
+    "Missing modules, duplicate identities and unavailable imports reject with diagnostics",
+    "Independent hosts with identical inputs produce equal component snapshots"
+  ],
+  "limits": { "modules": 256, "systems": 256, "sourceBytes": 8388608, "defaultTickTimeoutMs": 25000 },
+  "testTimeoutMs": 20,
+  "report": "artifacts/r10-native-execution-v1/result.json",
+  "qualification": "NOT_RUN",
+  "remaining": ["events, random and structural state", "checkpoint and incremental session transport", "default Studio/Player/SDK integration", "representative performance gates"]
+}

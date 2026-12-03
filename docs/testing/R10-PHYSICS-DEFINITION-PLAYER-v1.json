@@ -1,0 +1,13 @@
+{
+  "version": "r10-physics-definition-player/1",
+  "acceptanceId": "P60-03",
+  "fixture": "Current ordinary Studio physical prefab exports, 2D and 3D, saved at Ticks 1/2/3",
+  "expectations": [
+    "Separate Player writer and reader processes restore and continue nine Ticks with complete solver bytes matching both Studio direct and Worker references",
+    "Reader writes a normal Player save, changes collider width 1 to 2 in execution metadata and recomputes both public integrity layers without changing solver bytes",
+    "Player load returns SDK_PHYSICS_CHECKPOINT_INVALID; live identity, complete solver checkpoint and presentation remain unchanged"
+  ],
+  "command": "python -X utf8 scripts/check-r10-physics-prefab-player-save.py <current-studio-evidence> --definition",
+  "report": "artifacts/r10-physics-definition-player-v1/run-*/result.json",
+  "scope": "Embedded Player code in independent test processes; not physical window interaction or installed release qualification"
+}

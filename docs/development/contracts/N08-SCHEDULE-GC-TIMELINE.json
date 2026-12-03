@@ -1,0 +1,8 @@
+{
+  "identity": "n08-schedule-gc-timeline/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "baseline": "artifacts/engine-product/N08/studio-engine-profile-prepared-PmhgLS/capture-54AWUz/schedule-timeline.json",
+  "finding": "Post-layout diagnostic overloaded atTick32. The permit6completion acknowledgment interval lasted30.9603ms and overlapped a35.8233ms main pulse gap. These intervals do not identify GC or native scheduler CPU as the cause.",
+  "method": "Use Node PerformanceObserver gc entries in the isolated main bootstrap and existing Worker diagnostic batch, converting Worker timeOrigin as before. Add kind18main-gc and19worker-gc to fixed4096scalar ring; start/end are entry.startTime and startTime+duration, id is detail.kind, aux defaults0. No heap snapshot, stack sampling, payload cloning, extra runtime observer, new product hook or administrator privilege. Drain main observer records once at retirement. Worker observer callbacks are asynchronous; pending entries not yet delivered before final reply may be absent and are not evidence of zero GC. Existing64row Worker batch overflow remains a hard diagnostic error.",
+  "scope": "V8 GC intervals and overlap with actual main heartbeat/protocol intervals, not CPU attribution or OS scheduling measurement. Preserve original1198objects/32actors/4200target/60Hz/100msdebt and all failures. CapturePASS is not performancePASS. No threshold or product behavior changes."
+}

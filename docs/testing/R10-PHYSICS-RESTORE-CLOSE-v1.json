@@ -1,0 +1,15 @@
+{
+  "acceptanceId": "P60-03",
+  "revision": "physics-restore-close/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "command": "node scripts/check-r10-physics-restore-close.ts artifacts/r10-physics-studio-save-v1/run-KjOzel",
+  "fixture": "Copy ordinary 2d/3d projects from the named physical save fixture, retain their scene/manifest, replace only gameplay with deterministic Tick state recording",
+  "expectations": [
+    "Twelve cases: dimensions 2d/3d, observation false/true, three repetitions.",
+    "Save full physical state at Tick 0 to a real PlayerSaveStore slot, advance to Tick 1, request disk load; hold the successful restore_physics response and initiate close before releasing it.",
+    "Load rejects NATIVE_LIFECYCLE_CLOSED, local Tick remains 1, slot hash remains unchanged, projection clears and native process exits.",
+    "No-close control for both dimensions restores Tick 0 and continues to the identical full physical checkpoint after one Tick.",
+    "Use real solver and disk operations; only reply delivery is delayed. Not Player window, OS latency or complete lifecycle qualification."
+  ],
+  "qualification": "NOT_RUN"
+}

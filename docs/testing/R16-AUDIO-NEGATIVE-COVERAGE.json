@@ -1,0 +1,89 @@
+{
+  "identity": "r16-audio-negative-coverage/1",
+  "formalCase": "P85-02-C2",
+  "qualification": "NOT_RUN",
+  "purpose": "Bind the original audio rejection and cancellation assertions to current sources and raw execution, preserving scope boundaries and historical failure.",
+  "originalReceipts": {
+    "output": "artifacts/engine-functional/R16/audio2-output/run-6FkUoo/result.json",
+    "device": "artifacts/engine-functional/R16/audio2-device/run-uGsr77/result.json",
+    "studioHost": "artifacts/engine-functional/R16/studio-audio-host/run-3VvJ8j/result.json",
+    "compiler": "artifacts/engine-functional/R16/audio2-compiler/run-offmT7/result.json",
+    "publicDelivery": "artifacts/engine-functional/R16/public-audio2-delivery/run-FwoJ2K/result.json"
+  },
+  "originalCaseIds": {
+    "output": [
+      "master-child-linear-spatial-stereo-and-idle-reuse",
+      "inactive-bus-listener-emitter-voice-and-invalid-atomicity",
+      "pause-resume-seek-generation-close-and-live-pcm-ownership",
+      "retirement-failure-never-overlaps-and-queue-is-bounded",
+      "pending-decode-scene-exit-device-generation-and-dispose-no-resurrection",
+      "hash-metadata-nonfinite-and-shared-content-aliases",
+      "pending-work-uses-latest-committed-gain-phase-and-content-revision",
+      "nonloop-completion-mutable-input-admission-and-loss-during-activation",
+      "real-runtime-frozen-720tick-output-batch-1",
+      "real-runtime-frozen-720tick-output-batch-4",
+      "real-runtime-frozen-720tick-output-batch-8"
+    ],
+    "device": [
+      "inventory-private-stable-identities-and-aliases",
+      "exact-request-and-stale-admission-no-output-change",
+      "recovery-retirement-ordered-and-old-loss-ignored",
+      "failed-preparation-keeps-owner-until-retired",
+      "timeout-retains-lane-and-retires-late-activation",
+      "queued-deadline-cancels-without-disturbing-active-owner",
+      "failed-close-not-acknowledged-and-retry-retires-owner",
+      "web-adapter-context-loss-sink-change-and-failed-retirement",
+      "inventory-bounds-and-removed-device-loss"
+    ],
+    "studioHost": [
+      "default-pcm-pause-loss-notification-explicit-recovery",
+      "no-default-no-fallback-explicit-identity",
+      "failed-close-retains-owner-blocks-project-until-explicit-retry",
+      "late-activation-cannot-revive-replaced-project",
+      "legacy-close-acknowledgement-and-retry-before-audio2",
+      "invalid-publication-before-inventory-and-strictmode-lease",
+      "pending-native-retirement-deadline-keeps-ownership",
+      "explicit-command-cancels-startup-continuation",
+      "legacy-web-context-failed-close-retained-for-retry"
+    ],
+    "compiler": [
+      "frozen-schema-and-full-neutral-source-32-voices-4-clips",
+      "actual-full-pcm-decode-integer-float-extensible-and-stereo-order",
+      "bounded-pcm-malformed-container-nonfinite-and-preallocation-budget",
+      "exact-component-bindings-values-and-original-voice-clock-admission",
+      "physical-hash-closure-aliases-and-resource-capacities",
+      "actual-pcm-64MiB-per-clip-256MiB-aggregate-and-content-sharing",
+      "admit-exact-128-voices-32-buses-1024-semantic-clips",
+      "unchanged-original-wave-header-assertions",
+      "original-voice-envelope-preserved-and-public-audio2-stays-unavailable"
+    ],
+    "publicDelivery": [
+      "ordinary-project10-audio-sdk-player15",
+      "ordinary-project10-ui-sdk-player15",
+      "ordinary-project10-mixed-sdk-player15",
+      "ordinary-source-negative-selection-and-binding-matrix",
+      "independent-player-negative-source-resource-component-matrix",
+      "ordinary-mixed-family-player16-catalog-inactive-audio-admission"
+    ]
+  },
+  "currentRust": "artifacts/r10-architecture/rust-regression/run-9IUEbP/result.json",
+  "refreshCommands": [
+    "node scripts/engine/check-r16-audio2-device.ts",
+    "node scripts/engine/check-r16-studio-audio-host.ts",
+    "node scripts/engine/check-r16-audio2-compiler.ts"
+  ],
+  "reason": "Only device/host output-source bindings and compiler bindings are stale. Output/public-delivery complete bindings still match; reuse them. Original compiler unavailable/legacy contract assertion is preserved and may fail on current admitted audio2.",
+  "checks": [
+    "complete-current-scope-bindings-and-original-ids",
+    "actual-rust-logs-and-unaccepted-ignores",
+    "five-rejection-categories-with-layered-scope",
+    "original-compiler-failure-preserved-and-no-formal-promotion"
+  ],
+  "limits": [
+    "Unit device backends are injected; no physical unplug,second endpoint or acoustic recovery claim.",
+    "Compiler and package admission are not output-device results.128 voices is the frozen admitted-source bound;32 voices is the neutral performance workload.",
+    "Counts include positive and negative assertions,not a count of unique negative scenarios.",
+    "Preserve112ignoredRust tests unaccepted and any current compiler-suite failure. Existing ordinary two-host coverage requires separate current-source qualification.",
+    "No product edit,installation,publication,OS change,new full Rust run or unchanged RSS repetition. Formal32/48,R16two ofsix unchanged."
+  ]
+}

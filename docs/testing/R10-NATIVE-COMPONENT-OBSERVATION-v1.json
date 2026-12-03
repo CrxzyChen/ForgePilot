@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "contract": "native-session/6 observe_components, explicit native-component-observation/1 request",
+  "limits": { "keys": 256, "selectedRecordChargeBytes": 1048576 },
+  "expectations": [
+    "Observation addresses semantic object and component instance IDs; request order and duplicates are preserved",
+    "Return object existence separately from missing component, and include component type, enabled flag and owned values",
+    "Read only the last committed state; reject an active storage transaction; failed Tick writes are rolled back before observation",
+    "Reject stale session, revision or expected Tick; unsupported version, malformed IDs, unknown request fields and budgets reject without mutation",
+    "Observation never takes a full checkpoint or enumerates all components; cost O(K log N + selected value size), only requested records cloned after all keys/budgets validate",
+    "Read operations do not advance Tick, consume sequence numbers or invalidate the last advance retry",
+    "Real native process results match selected checkpoint records at Tick 0 and Tick 8 and across restore; stale pre-restore observation rejects"
+  ],
+  "limitations": "Foundational host observation only; existing Studio mirror and validation remain enabled. No memory qualification, render-object observation or default host routing claim."
+}

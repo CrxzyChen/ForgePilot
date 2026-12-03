@@ -1,0 +1,17 @@
+{
+  "acceptanceId":"P59-02",
+  "fixtureRevision":"native-prefab/1",
+  "status":"FROZEN_EXPECTATIONS",
+  "scope":"Resident typed prefab catalog and atomic native instantiation; hierarchy adapters remain separate work",
+  "expectations":[
+    "A versioned compiled registry owns immutable, schema-validated prefab component data loaded once; catalog content participates in execution revision",
+    "instantiatePrefab returns source-to-instance stable ID mapping; root uses requested instance ID and other objects derive deterministic IDs from instance and source IDs",
+    "Instantiation queues a complete object group atomically at callback safe point; two instances have independent values",
+    "Unknown prefab, invalid IDs, unauthorized namespaces, collisions and capacity overflow reject without partial queue mutation",
+    "Failed Tick rolls back instantiated objects; checkpoint restore requires matching prefab catalog revision",
+    "No filesystem or source JSON parsing occurs during instantiation; work is bounded by selected prefab size"
+  ],
+  "limits":{"catalogPrefabs":256,"objectsPerPrefab":256,"componentsPerObject":256,"encodedRegistryBytes":8388608},
+  "command":"cargo test --offline -p ai-game-script-host --lib native_prefab",
+  "qualification":"NOT_RUN"
+}

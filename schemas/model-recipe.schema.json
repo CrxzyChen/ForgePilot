@@ -1,0 +1,2445 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forgepilot.dev/schemas/model-recipe.schema.json",
+  "title": "ForgePilot Model Recipe 1.0.0 / 1.1.0 / 1.2.0",
+  "description": "Structural authoring protocol. model-recipe.ts additionally enforces bounded expressions, reference integrity, normalized rotation and evaluated positive dimensions. No pre-1.0 recipe format exists; unknown versions require an explicit future migrator.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        "1.0.0",
+        "1.1.0",
+        "1.2.0"
+      ]
+    },
+    "generatorVersion": {
+      "enum": [
+        "forgepilot-static-1",
+        "forgepilot-static-2",
+        "forgepilot-static-3"
+      ]
+    },
+    "modelId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "units": {
+      "const": "meters"
+    },
+    "origin": {
+      "type": "object",
+      "description": "Historical independent-copy provenance; never a live file dependency or license attestation. Identity must differ from modelId.",
+      "properties": {
+        "kind": {
+          "const": "independent-copy"
+        },
+        "modelId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 512,
+          "pattern": "^(?!.*[\\\\:\\u0000-\\u001f\\u007f])(?!(?:\\.?\\.?/|/))(?!.*(?:/\\.?\\.?/|//))[^/]+(?:/[^/]+)*\\.model\\.json$"
+        },
+        "sourceHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "kind",
+        "modelId",
+        "path",
+        "sourceHash"
+      ],
+      "additionalProperties": false
+    },
+    "coordinateSystem": {
+      "const": "right-handed-y-up"
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+          },
+          "value": {
+            "$ref": "#/$defs/scalar"
+          }
+        },
+        "required": [
+          "id",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 256
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/part"
+      },
+      "minItems": 0,
+      "maxItems": 250
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "sourceMaterialId": {
+            "$ref": "#/$defs/controlMesh_id"
+          },
+          "metallicRoughnessTexture": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "resourceId"
+            ],
+            "properties": {
+              "resourceId": {
+                "type": "string",
+                "maxLength": 160,
+                "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+              },
+              "sampler": {
+                "$ref": "#/$defs/textureSampler"
+              }
+            }
+          },
+          "occlusionTexture": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "resourceId"
+            ],
+            "properties": {
+              "resourceId": {
+                "type": "string",
+                "maxLength": 160,
+                "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+              },
+              "strength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "sampler": {
+                "$ref": "#/$defs/textureSampler"
+              }
+            }
+          },
+          "pbr": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "metallic",
+              "roughness"
+            ],
+            "properties": {
+              "metallic": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "doubleSided": {
+            "type": "boolean"
+          },
+          "alphaMode": {
+            "enum": [
+              "OPAQUE",
+              "MASK",
+              "BLEND"
+            ]
+          },
+          "alphaCutoff": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "outline": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "width",
+              "color"
+            ],
+            "properties": {
+              "width": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "color": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          },
+          "toon": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "threshold",
+              "softness",
+              "shadowColor"
+            ],
+            "properties": {
+              "bands": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 8
+              },
+              "lightDirection": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "not": {
+                  "const": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "threshold": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "softness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "shadowColor": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          },
+          "emissiveFactor": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "emissiveTexture": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "resourceId"
+            ],
+            "properties": {
+              "resourceId": {
+                "type": "string",
+                "maxLength": 160,
+                "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+              },
+              "sampler": {
+                "$ref": "#/$defs/textureSampler"
+              }
+            }
+          },
+          "normalTexture": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "resourceId"
+            ],
+            "properties": {
+              "scale": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4
+              },
+              "resourceId": {
+                "type": "string",
+                "maxLength": 160,
+                "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+              },
+              "sampler": {
+                "$ref": "#/$defs/textureSampler"
+              }
+            }
+          },
+          "baseColorTexture": {
+            "type": "object",
+            "properties": {
+              "resourceId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+              },
+              "sampler": {
+                "$ref": "#/$defs/textureSampler"
+              }
+            },
+            "required": [
+              "resourceId"
+            ],
+            "additionalProperties": false
+          },
+          "baseColor": {
+            "$comment": "When sourceMaterialId is bound, resolved resource channels replace embedded channel values; missing dependencies fail.",
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "water": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "skyTexture",
+              "waveScale",
+              "waveSpeed",
+              "waveStrength",
+              "shoreNormal",
+              "shoreOffset",
+              "foamWidth",
+              "foamStrength",
+              "deepColor",
+              "shallowColor",
+              "reflectionStrength"
+            ],
+            "properties": {
+              "version": {
+                "enum": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "skyTexture": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "resourceId"
+                ],
+                "properties": {
+                  "resourceId": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+                  }
+                }
+              },
+              "waveScale": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 100
+              },
+              "waveSpeed": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "waveStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "shoreNormal": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                }
+              },
+              "shoreOffset": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "foamWidth": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 100
+              },
+              "foamStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "deepColor": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "shallowColor": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "reflectionStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "surfaceY": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "refractionStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "absorptionDistance": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 100
+              },
+              "sceneReflectionStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "version": {
+                      "enum": [2, 3]
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "surfaceY",
+                    "refractionStrength",
+                    "absorptionDistance",
+                    "sceneReflectionStrength"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "surfaceY"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "refractionStrength"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "absorptionDistance"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "sceneReflectionStrength"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "graph": {
+            "oneOf": [
+              {
+                "title": "Material graph /1",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version",
+                  "nodes",
+                  "outputs"
+                ],
+                "properties": {
+                  "version": {
+                    "const": 1
+                  },
+                  "nodes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 64,
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "constant"
+                            },
+                            "value": {
+                              "oneOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": -10000,
+                                  "maximum": 10000
+                                },
+                                {
+                                  "type": "array",
+                                  "minItems": 2,
+                                  "maxItems": 3,
+                                  "items": {
+                                    "type": "number",
+                                    "minimum": -10000,
+                                    "maximum": 10000
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "name"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "input"
+                            },
+                            "name": {
+                              "enum": [
+                                "time",
+                                "uv",
+                                "worldPosition",
+                                "baseColor",
+                                "emissive",
+                                "roughness"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "add"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "multiply"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "sin"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "saturate"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value",
+                            "channel"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "component"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "channel": {
+                              "enum": [
+                                "x",
+                                "y",
+                                "z"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b",
+                            "factor"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "mix"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "factor": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "outputs": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "minProperties": 1,
+                    "properties": {
+                      "baseColor": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "emissive": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "roughness": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "title": "Material graph /2",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version",
+                  "nodes",
+                  "outputs",
+                  "layerTexture"
+                ],
+                "properties": {
+                  "version": {
+                    "const": 2
+                  },
+                  "nodes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 64,
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "constant"
+                            },
+                            "value": {
+                              "oneOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": -10000,
+                                  "maximum": 10000
+                                },
+                                {
+                                  "type": "array",
+                                  "minItems": 2,
+                                  "maxItems": 3,
+                                  "items": {
+                                    "type": "number",
+                                    "minimum": -10000,
+                                    "maximum": 10000
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "name"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "input"
+                            },
+                            "name": {
+                              "enum": [
+                                "time",
+                                "uv",
+                                "worldPosition",
+                                "baseColor",
+                                "emissive",
+                                "roughness",
+                                "worldXZ",
+                                "localXZ",
+                                "worldNormal"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "add"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "multiply"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "sin"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "saturate"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value",
+                            "channel"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "component"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "channel": {
+                              "enum": [
+                                "x",
+                                "y",
+                                "z"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "a",
+                            "b",
+                            "factor"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "mix"
+                            },
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "factor": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "abs"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "value"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "noise"
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "op",
+                            "channel",
+                            "uv"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            },
+                            "op": {
+                              "const": "sample"
+                            },
+                            "channel": {
+                              "enum": [
+                                "baseColor",
+                                "layer"
+                              ]
+                            },
+                            "uv": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "outputs": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "minProperties": 1,
+                    "properties": {
+                      "baseColor": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "emissive": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "roughness": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      }
+                    }
+                  },
+                  "layerTexture": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "resourceId"
+                    ],
+                    "properties": {
+                      "resourceId": {
+                        "type": "string",
+                        "maxLength": 160,
+                        "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "baseColor"
+        ],
+        "dependentSchemas": {
+          "metallicRoughnessTexture": {
+            "required": [
+              "pbr"
+            ]
+          },
+          "pbr": {
+            "not": {
+              "required": [
+                "toon"
+              ]
+            }
+          },
+          "alphaCutoff": {
+            "required": [
+              "alphaMode"
+            ],
+            "properties": {
+              "alphaMode": {
+                "const": "MASK"
+              }
+            }
+          },
+          "water": {
+            "required": [
+              "pbr"
+            ],
+            "properties": {
+              "pbr": {
+                "properties": {
+                  "metallic": {
+                    "const": 0
+                  }
+                }
+              },
+              "alphaMode": {
+                "const": "OPAQUE"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "toon"
+                  ]
+                },
+                {
+                  "required": [
+                    "outline"
+                  ]
+                },
+                {
+                  "required": [
+                    "normalTexture"
+                  ]
+                },
+                {
+                  "required": [
+                    "metallicRoughnessTexture"
+                  ]
+                },
+                {
+                  "required": [
+                    "emissiveTexture"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "alphaMode"
+              ],
+              "properties": {
+                "alphaMode": {
+                  "const": "BLEND"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "outline": {
+                  "properties": {
+                    "width": {
+                      "const": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "graph"
+              ]
+            },
+            "then": {
+              "required": [
+                "pbr"
+              ],
+              "properties": {
+                "alphaMode": {
+                  "const": "OPAQUE"
+                },
+                "baseColor": {
+                  "prefixItems": [
+                    {},
+                    {},
+                    {},
+                    {
+                      "const": 1
+                    }
+                  ]
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "water"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "toon"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "outline"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 16
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "generatorVersion",
+    "modelId",
+    "name",
+    "units",
+    "coordinateSystem",
+    "parameters",
+    "parts",
+    "materials"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "scalar": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        {
+          "type": "object",
+          "properties": {
+            "parameter": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+            }
+          },
+          "required": [
+            "parameter"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "enum": [
+                "add",
+                "subtract",
+                "multiply",
+                "divide"
+              ]
+            },
+            "left": {
+              "$ref": "#/$defs/scalar"
+            },
+            "right": {
+              "$ref": "#/$defs/scalar"
+            }
+          },
+          "required": [
+            "op",
+            "left",
+            "right"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "geometry": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "box"
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/scalar"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "kind",
+            "size"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "plane"
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/scalar"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "kind",
+            "size"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "sphere"
+            },
+            "shading": {
+              "enum": [
+                "flat",
+                "smooth"
+              ],
+              "description": "Recipe 1.1 only. Omission retains legacy flat normals; smooth uses analytic sphere normals transformed by inverse transpose."
+            },
+            "radius": {
+              "$ref": "#/$defs/scalar"
+            },
+            "segments": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 128
+            },
+            "rings": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 128
+            }
+          },
+          "required": [
+            "kind",
+            "radius",
+            "segments",
+            "rings"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "cylinder"
+            },
+            "radius": {
+              "$ref": "#/$defs/scalar"
+            },
+            "height": {
+              "$ref": "#/$defs/scalar"
+            },
+            "segments": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 128
+            }
+          },
+          "required": [
+            "kind",
+            "radius",
+            "height",
+            "segments"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "extrusion"
+            },
+            "outline": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 3,
+              "maxItems": 256
+            },
+            "depth": {
+              "$ref": "#/$defs/scalar"
+            }
+          },
+          "required": [
+            "kind",
+            "outline",
+            "depth"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "controlMesh"
+            },
+            "mesh": {
+              "$ref": "#/$defs/controlMesh"
+            },
+            "uv": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 50000,
+              "items": {
+                "type": "object",
+                "required": [
+                  "faceId",
+                  "corners"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "faceId": {
+                    "$ref": "#/$defs/controlMesh_id"
+                  },
+                  "corners": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 64,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "vertexId",
+                        "uv"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "vertexId": {
+                          "$ref": "#/$defs/controlMesh_id"
+                        },
+                        "uv": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 2,
+                          "items": {
+                            "type": "number",
+                            "minimum": -1000000,
+                            "maximum": 1000000
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "shading": {
+              "enum": [
+                "flat",
+                "smooth"
+              ],
+              "description": "Defaults to flat. Smooth uses angle-weighted transformed-surface normals across shared control vertices; distinct IDs retain seams."
+            },
+            "subdivision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3,
+              "description": "Uniform Catmull-Clark iterations with cubic boundary interpolation; default zero. Control source remains authoritative. Derived topology budgets apply."
+            },
+            "creaseEdges": {
+              "type": "array",
+              "maxItems": 100000,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/controlMesh_id"
+              },
+              "description": "Existing control edge IDs whose subdivision shape stays infinitely sharp and separates smooth-shading islands."
+            },
+            "frames": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schemaVersion",
+                "meshHash",
+                "faces"
+              ],
+              "properties": {
+                "schemaVersion": {
+                  "const": "1.0.0"
+                },
+                "meshHash": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "faces": {
+                  "type": "array",
+                  "maxItems": 50000,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "faceId",
+                      "corners"
+                    ],
+                    "properties": {
+                      "faceId": {
+                        "$ref": "#/$defs/controlMesh_id"
+                      },
+                      "corners": {
+                        "type": "array",
+                        "minItems": 3,
+                        "maxItems": 64,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "vertexId",
+                            "normal"
+                          ],
+                          "properties": {
+                            "vertexId": {
+                              "$ref": "#/$defs/controlMesh_id"
+                            },
+                            "normal": {
+                              "type": "array",
+                              "minItems": 3,
+                              "maxItems": 3,
+                              "items": {
+                                "type": "number"
+                              }
+                            },
+                            "tangent": {
+                              "type": "array",
+                              "minItems": 4,
+                              "maxItems": 4,
+                              "items": {
+                                "type": "number"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "mesh"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "loft"
+            },
+            "profileSampling": {
+              "type": "object",
+              "required": [
+                "interpolation",
+                "steps"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "interpolation": {
+                  "enum": [
+                    "linear",
+                    "catmull-rom"
+                  ]
+                },
+                "steps": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16
+                }
+              }
+            },
+            "uvMapping": {
+              "type": "object",
+              "required": [
+                "seamPointId",
+                "scale",
+                "offset"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "seamPointId": {
+                  "$ref": "#/$defs/controlMesh_id"
+                },
+                "scale": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000,
+                    "not": {
+                      "const": 0
+                    }
+                  }
+                },
+                "offset": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  }
+                }
+              }
+            },
+            "thickness": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000
+            },
+            "interpolation": {
+              "enum": [
+                "linear",
+                "catmull-rom"
+              ]
+            },
+            "steps": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32
+            },
+            "caps": {
+              "type": "boolean"
+            },
+            "sections": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 128,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/controlMesh_id"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 64,
+                    "items": {
+                      "$ref": "#/$defs/controlMesh_vertex"
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "sections",
+            "interpolation",
+            "steps",
+            "caps"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "thickness"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "caps": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "sweep"
+            },
+            "path": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 128,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/controlMesh_id"
+                  },
+                  "position": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number",
+                      "minimum": -1000000,
+                      "maximum": 1000000
+                    }
+                  },
+                  "scale": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 1000000
+                    }
+                  },
+                  "roll": {
+                    "type": "number",
+                    "minimum": -314.1592653589793,
+                    "maximum": 314.1592653589793
+                  }
+                },
+                "required": [
+                  "id",
+                  "position",
+                  "scale",
+                  "roll"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "profile": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 64,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/controlMesh_id"
+                  },
+                  "position": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number",
+                      "minimum": -1000000,
+                      "maximum": 1000000
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "position"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "up": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              }
+            },
+            "interpolation": {
+              "enum": [
+                "linear",
+                "catmull-rom"
+              ]
+            },
+            "steps": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            },
+            "caps": {
+              "type": "boolean"
+            },
+            "thickness": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000
+            },
+            "uvMapping": {
+              "type": "object",
+              "required": [
+                "seamPointId",
+                "scale",
+                "offset"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "seamPointId": {
+                  "$ref": "#/$defs/controlMesh_id"
+                },
+                "scale": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000,
+                    "not": {
+                      "const": 0
+                    }
+                  }
+                },
+                "offset": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "path",
+            "profile",
+            "up",
+            "interpolation",
+            "steps",
+            "caps"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "thickness"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "caps": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          ],
+          "description": "Editable path/profile sweep. Runtime validates 128 sampled-station budget, profile winding/intersections and path frames; use stable node IDs, not generated stations."
+        }
+      ]
+    },
+    "part": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "materialId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+        },
+        "geometry": {
+          "$ref": "#/$defs/geometry"
+        },
+        "transform": {
+          "type": "object",
+          "properties": {
+            "translation": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/scalar"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "rotation": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "scale": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/scalar"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "translation",
+            "rotation",
+            "scale"
+          ],
+          "additionalProperties": false
+        },
+        "array": {
+          "type": "object",
+          "properties": {
+            "instanceIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+              },
+              "minItems": 1,
+              "maxItems": 250,
+              "uniqueItems": true
+            },
+            "step": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/scalar"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "instanceIds",
+            "step"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "parentId",
+        "materialId",
+        "geometry",
+        "transform"
+      ],
+      "additionalProperties": false
+    },
+    "controlMesh_id": {
+      "type": "string",
+      "maxLength": 160,
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+    },
+    "controlMesh_vertex": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "position"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/controlMesh_id"
+        },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -1000000,
+            "maximum": 1000000
+          }
+        }
+      }
+    },
+    "controlMesh_edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "vertices"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/controlMesh_id"
+        },
+        "vertices": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/controlMesh_id"
+          }
+        }
+      }
+    },
+    "controlMesh_face": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "vertices",
+        "edges"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/controlMesh_id"
+        },
+        "vertices": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/controlMesh_id"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/controlMesh_id"
+          }
+        }
+      }
+    },
+    "controlMesh": {
+      "title": "ForgePilot control mesh 1.0.0",
+      "description": "Stable authoring topology. Runtime validation additionally enforces reference integrity, unique IDs/endpoints, connected vertex fans and consistently oriented manifold edges. Surface intersections require separate geometric checks.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "vertices",
+        "edges",
+        "faces"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "vertices": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 50000,
+          "items": {
+            "$ref": "#/$defs/controlMesh_vertex"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 100000,
+          "items": {
+            "$ref": "#/$defs/controlMesh_edge"
+          }
+        },
+        "faces": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50000,
+          "items": {
+            "$ref": "#/$defs/controlMesh_face"
+          }
+        }
+      }
+    },
+    "textureSampler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wrapS",
+        "wrapT",
+        "minFilter",
+        "magFilter"
+      ],
+      "properties": {
+        "wrapS": {
+          "enum": [
+            33071,
+            33648,
+            10497
+          ]
+        },
+        "wrapT": {
+          "enum": [
+            33071,
+            33648,
+            10497
+          ]
+        },
+        "minFilter": {
+          "enum": [
+            null,
+            9728,
+            9729,
+            9984,
+            9985,
+            9986,
+            9987
+          ]
+        },
+        "magFilter": {
+          "enum": [
+            null,
+            9728,
+            9729
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "materials": {
+            "items": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "sourceMaterialId"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "doubleSided"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "alphaMode"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "alphaCutoff"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "toon"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "pbr"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "outline"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "emissiveFactor"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "emissiveTexture"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "normalTexture"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "occlusionTexture"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "water"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "generatorVersion": {
+            "const": "forgepilot-static-1"
+          },
+          "parts": {
+            "items": {
+              "properties": {
+                "geometry": {
+                  "allOf": [
+                    {
+                      "not": {
+                        "required": [
+                          "shading"
+                        ]
+                      }
+                    }
+                  ],
+                  "not": {
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "controlMesh",
+                          "loft",
+                          "sweep"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "if": {
+          "properties": {
+            "schemaVersion": {
+              "const": "1.1.0"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "generatorVersion": {
+              "const": "forgepilot-static-2"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "generatorVersion": {
+              "const": "forgepilot-static-3"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
+            "enum": [
+              "1.0.0",
+              "1.1.0"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "materials": {
+            "items": {
+              "properties": {
+                "baseColorTexture": {
+                  "not": {
+                    "required": [
+                      "sampler"
+                    ]
+                  }
+                },
+                "normalTexture": {
+                  "not": {
+                    "required": [
+                      "sampler"
+                    ]
+                  }
+                },
+                "emissiveTexture": {
+                  "not": {
+                    "required": [
+                      "sampler"
+                    ]
+                  }
+                },
+                "metallicRoughnessTexture": {
+                  "not": {
+                    "required": [
+                      "sampler"
+                    ]
+                  }
+                },
+                "occlusionTexture": {
+                  "not": {
+                    "required": [
+                      "sampler"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "identity": "r15-detached-webgl-context-retirement/1",
+  "round": "R15",
+  "task": "P83-02",
+  "frozen": true,
+  "basis": "Xxrpnr complete11 parent, UM0Pgc closing3/4: only Studio same-process growth37.02734375MiB>32. Failed rep0 cycle0 growth browser11.796875/GPU12.33203125/tab12.96484375MiB. Objects zero/native absent does not establish context/driver retirement. Current EngineViewport deletes GPU objects but never explicitly retires its detached canvas WebGL context.",
+  "reference": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices#lose_contexts_eagerly",
+  "ownership": "Private presentation context owner remembers only real contexts created by 2D/3D renderers, in a weak canvas-keyed registry. Ordinary resource disposal and active connected-canvas reuse remain unchanged. After EngineViewport final cleanup deletes both renderer resource sets, retire only a truly detached canvas via WEBGL_lose_context. Never create a context during cleanup, lose an attached canvas, end a StrictMode connected rehearsal, or affect the user's separate viewport. Report request/unsupported/already-lost honestly; only observed real lost events establish retirement.",
+  "scope": "Engine lifecycle resource ownership only. Keep all gameplay/shaders/pixel workload/cadence/serialization/SDK/manifest and styles unchanged. No forced JS GC, private cache clears, longer idle or measurement-source change. Context retirement on actual unmount is product behavior, not a fixture teardown shortcut.",
+  "baseline": "Freeze original component/renderers and bind UM0Pgc failure before edit. Construction verifies connected/StrictMode retention, detached known owner retirement, unknown canvas no creation, idempotency and missing extension status; observe actual default full baseline+3 reopen sessions' original cleanup loss events with original fixed idle. Observer path not RSS qualification.",
+  "acceptance": "Targeted types, dependency guard and original GPU/viewport regressions must terminate before isolated original same-host3x3 measurement. Actual current original31/firstfive/full11 parent and finalP83 four cases required. No retry selection or RSS/CPU/inputs budget relaxation.112 original Rust ignores remain unaccepted; R18 physical devices/long-duration separate."
+}

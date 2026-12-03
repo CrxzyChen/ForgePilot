@@ -1,0 +1,32 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-access-512-256-v1",
+  "status": "FROZEN_DIAGNOSTIC",
+  "command": "node scripts/measure-r10-native-presentation-duration.ts",
+  "entry": "NativeSessionHost.open with presentation-components/1, observe and observeTiming enabled; full selected advance receipt, one tick per request",
+  "binary": "target/release/native-runtime.exe",
+  "warmupSeconds": 10,
+  "sampleSeconds": 60,
+  "repetitions": 3,
+  "processIsolation": "Each repetition starts a new Node host, compiler worker and native runtime; sequential, without concurrent builds or benchmarks",
+  "measurements": [
+    "Rust elapsed milliseconds per tick",
+    "Host advance round-trip elapsed milliseconds including projection and receipt transport",
+    "Round-trip minus native elapsed (aggregate overhead, not a stage attribution)"
+  ],
+  "percentile": "Nearest rank ceil(p*N)-1 over individual samples",
+  "assertions": [
+    "No failed ticks",
+    "One timing record per request",
+    "Native elapsed does not exceed enclosing host duration",
+    "Compilation count stays one",
+    "All 256 active counters equal total ticks; other 256 stay zero",
+    "Source and binary hashes remain unchanged",
+    "Every receipt declares presentation-components/1 and custom-only fixture returns zero selected component changes",
+    "Active and static bounded native queries match complete checkpoint at end of each trial"
+  ],
+  "qualification": "NOT_RUN: elapsed measurements are diagnostic, not CPU or complete-frame qualification; no derived qualification threshold",
+  "output": "artifacts/r10-native-duration-v2/run-*/summary.json and raw trial JSON",
+  "previousRevision": "R10-NATIVE-DURATION-v1.json",
+  "change": "Measure current default Studio component-observation policy, preserving fixture, samples and diagnostic-only interpretation; retain v1 results"
+}

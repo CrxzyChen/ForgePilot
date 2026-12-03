@@ -1,0 +1,10 @@
+{
+  "identity": "r15-studio-model-resource-concurrency/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "remainingDecisions": [],
+  "baseline": "S67vah keeps all120 inputs per run and full parent workload; cold pixels5188/5013/5179ms still exceed5000ms, input P95148.6/151.6/151.8ms exceeds100ms. The first run may overlap the end of a typecheck and is not isolated final qualification. Ordinary model loader remains serial while shared actual resource workers remain bounded2. No unmeasured queue-time attribution is claimed.",
+  "construction": "Private model-loader constructor accepts capacity1 or2, default1 unchanged; ordinary EngineViewport selects2. Removed/aborted jobs retain active slots until load and decode settle. Before any async decode, reserve all admitted payload/decoded/GPU estimates and count reservations from both retained entries and still-active removed jobs. A failed/cancelled candidate releases its reservation only after decoded resources close. Keep existing64-resource and256MiB payload/decoded,384MiB estimatedGPU limits; shared worker capacity2/queue8 stays unchanged. No fabricated ready status, no resource validation or bitmap lifetime bypass.",
+  "acceptance": "Original serial loader assertions remain unchanged. New cases verify two-slot bounds, cancellation during load/decode, stale suppression, aggregate-budget reservation across simultaneous replies and removed pending decode, failure/retry/refresh/dispose and64-resource rejection. Real UI/typing/dependency checks. Default full-workload isolated cold/input/frame qualification remains required and thresholds unchanged."
+}

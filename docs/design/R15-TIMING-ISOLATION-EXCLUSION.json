@@ -1,0 +1,13 @@
+{
+  "identity": "r15-timing-isolation-exclusion/1",
+  "parent": "r15-render-animation/1",
+  "report": "artifacts/engine-functional/R15/controller-studio-input-pixel/run-cGKuTy/result.json",
+  "qualification": "NOT_QUALIFIED_CONCURRENT_CHECK",
+  "reason": "The preceding TypeScript check still returned a running PTY session84399 when the default input fixture session7250 was started. Its exit was confirmed only on the next poll. The controlled CPU isolation requirement was therefore not established for cold initialization. Preserve every actual sample and numeric outcome, but exclude the entire run from endpoint qualification regardless of its numeric result.",
+  "correction": "Confirm every check/build process has actually completed before starting a new isolated default three-run measurement. No changes to fixture, scope, workload, thresholds, idle, GC, actors, assertions or delivered code are needed.",
+  "previousFailuresRetained": [
+    "artifacts/engine-functional/R15/controller-studio-input-pixel/run-sz2BDT/result.json",
+    "artifacts/engine-functional/R15/controller-studio-input-pixel/run-LC0elN/result.json",
+    "artifacts/engine-functional/R15/studio-same-host-cycles/run-QyMtRW/result.json"
+  ]
+}

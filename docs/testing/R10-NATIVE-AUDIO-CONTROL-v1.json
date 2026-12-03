@@ -1,0 +1,15 @@
+{
+  "fixtureRevision": "native-audio-control/1",
+  "acceptanceId": "P62-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "An explicit native-audio-controls/1 compiled source binds 1-128 semantic voices, 1-1024 clip metadata records and 1-32 buses; no device, resource bytes or filesystem enter simulation",
+    "controlAudio queues play, pause, resume, stop, seek, volume and bus controls only for a voice component in the calling system's writable set; generic component writes cannot bypass engine ownership",
+    "At most 256 accepted controls per Tick; invalid or denied controls do not consume this count or alter pending state; requests and retained functions preserve callback scope checks",
+    "readAudio observes committed component state; ordered queued controls compose within the Tick, commit through the world transaction and vanish on failure",
+    "Playback position uses integer units of one-sixtieth sample, derives from fixed 60Hz Ticks and source sample rate, retains sub-sample phase across pause/resume, clamps one-shot completion and wraps loops without per-Tick component writes",
+    "Checkpoint restore validates source revision and every bound voice; changed source, forged clip/voice/bus, future anchor, nonfinite gain, out-of-range position and missing/extra voice states reject",
+    "This freezes the internal compiled-program SDK boundary only; ordinary project admission, guest declarations/discovery, resource-metadata provenance, host projection, residency and actual output remain required before public capability qualification"
+  ],
+  "qualification": "NOT_RUN"
+}

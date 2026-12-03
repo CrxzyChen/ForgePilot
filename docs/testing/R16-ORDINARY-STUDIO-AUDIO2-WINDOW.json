@@ -1,0 +1,16 @@
+{
+  "identity": "r16-ordinary-studio-audio2-window/1",
+  "parent": "docs/design/R16-PUBLIC-AUDIO2-DELIVERY-CONTRACT.json",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "scope": "Isolated current development build of actual product main/preload/App/Workbench/EngineViewport; copied public mixed Project10 and actual Worker/SDK/publications. Ordinary toolbar and semantic workspace commands, actual WebAudio output and separate WASAPI loopback observer. No injected publication or replacement renderer/audio backend.",
+  "instrumentation": "Pass-through AudioContext/OfflineAudioContext wrappers count real context/source/decode calls after product load and before user start. Explicit context suspend models device loss; it is not physical unplug evidence. Keep exact original calls/results. No permission override or synthetic endpoint.",
+  "journey": [
+    "Ordinary run button starts actual UI2 and32voices with4shareddecodes; current endpoint shown by actual StudioAudioControl.",
+    "Ordinary pause/resume controls preserve context and decoded buffers while loopback alternates silence/tones.",
+    "Observed AudioContext suspend reports unavailable; ordinary recovery button retires old context before new output and restores expected tones.",
+    "Ordinary semantic scene switch among UI-only/audio-only/mixed manifests retires old source and produces the appropriate silence/tones.",
+    "Stop and reopen establish new context/session; final stop closes all contexts and produces captured silence."
+  ],
+  "signal": "Same independent observer and four-tone amplitude/quiet limits as R16-ORDINARY-AUDIO2-LOOPBACK.json. Record all captured PCM/callbacks, host context sample rates, device DOM state and hashes. No acoustic result or multi-device claim.",
+  "qualification": "Functional ordinary-host journey only. Three DPI matrix,30-cycle retention, steady720Tick/720frame combined qualification and full R16 closing remain separate."
+}

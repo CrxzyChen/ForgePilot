@@ -1,3 +1,5 @@
+import {desktopTarget} from '../contracts/desktop-target.ts';
+import {createHash} from 'node:crypto';
 import {
   copyFileSync,
   existsSync,
@@ -8,13 +10,9 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
+import { readInstalledSdkContract } from '../capabilities/installed-sdk-contract.ts';
 
-import {
-  PROJECT_FORMAT_VERSION,
-  ProjectError,
-  type ProjectManifest,
-  type ProjectPreset,
-} from './project-types.ts';
+import { PROJECT_FORMAT_VERSION, ProjectError, type ProjectManifest, type ProjectPreset } from '../contracts/project.ts';
 
 type TemplateDescriptor = {
   id: string;
@@ -22,6 +20,7 @@ type TemplateDescriptor = {
   capabilities?: string[];
   directories?: string[];
   agentsFragment?: string;
+  replaces?: string[];
   project?: {
     dimension?: string;
     genre?: string;
@@ -35,8 +34,11 @@ export type ComposeProjectOptions = {
   templateRoot: string;
   name: string;
   namespace: string;
+  /** New Studio projects supply a unique scope. Explicit template fixtures use local. */
+  projectScope?: string;
   engineVersion: string;
   preset?: ProjectPreset;
+  runtimeSdk?: 'game-sdk';
 };
 
 const textExtensions = new Set([
@@ -49,9 +51,10 @@ const textExtensions = new Set([
 ]);
 
 function layerNames(preset: ProjectPreset = 'empty'): string[] {
-  if (preset === 'empty') return ['base', 'empty', 'windows'];
-  if (preset === 'empty-2d') return ['base', '2d', 'empty', 'windows'];
-  if (preset === 'empty-3d') return ['base', '3d', 'empty', 'windows'];
+  const platform=process.platform==='win32'?'windows':'native-desktop';
+  if (preset === 'empty') return ['base', 'empty', platform];
+  if (preset === 'empty-2d' || preset === 'android-2d') return ['base', '2d', 'empty', platform];
+  if (preset === 'empty-3d') return ['base', '3d', 'empty', platform];
   throw new ProjectError(
     'PROJECT_PRESET_UNKNOWN',
     `未知项目预设：${preset as string}`,
@@ -107,16 +110,39 @@ function readDescriptor(layerRoot: string): TemplateDescriptor {
 export function composeProject(
   options: ComposeProjectOptions,
 ): ProjectManifest {
-  const layers = layerNames(options.preset).map((name) => {
+  if (options.runtimeSdk !== undefined && options.runtimeSdk !== 'game-sdk')
+    throw new ProjectError(
+      'PROJECT_SDK_UNSUPPORTED',
+      'Only Game SDK is supported. Recreate historical projects.',
+    );
+  const names = layerNames(options.preset);
+  const android = options.preset === 'android-2d';
+  const twoD = android || options.preset === 'empty-2d';
+  if (options.preset === undefined || options.preset === 'empty')
+    names.splice(1, 0, '2d', '3d');
+  names.push(
+    'sdk',
+    options.preset === 'empty-3d'
+      ? 'runtime-3d'
+      : twoD
+        ? 'runtime-2d'
+        : 'runtime-mixed',
+  );
+  if (android) names.push('android-2d');
+  const layers = names.map((name) => {
     const root = resolve(options.templateRoot, name);
     return { root, descriptor: readDescriptor(root) };
   });
+  const projectId = `${options.projectScope ?? 'local'}:${options.namespace}`;
   const values = {
     PROJECT_NAME: options.name,
-    PROJECT_ID: `local:${options.namespace}`,
+    PROJECT_ID: projectId,
+    PROJECT_JSON_NAME: JSON.stringify(options.name),
+    PROJECT_ANDROID_ID: 'com.aigame.game'+createHash('sha256').update(projectId).digest('hex').slice(0,20),
     PROJECT_NAMESPACE: options.namespace,
+    PROJECT_BUILD_TARGET: desktopTarget(process.platform, process.arch),
     PROJECT_SPACE:
-      options.preset === 'empty-2d'
+      twoD
         ? '2d'
         : options.preset === 'empty-3d'
           ? '3d'
@@ -145,6 +171,7 @@ export function composeProject(
       capabilities.add(capability);
     }
     for (const target of descriptor.project?.targets ?? []) targets.add(target);
+    if(descriptor.id==='core:native-desktop') targets.add(desktopTarget(process.platform,process.arch));
     for (const directory of descriptor.directories ?? [])
       directories.add(directory);
     if (descriptor.agentsFragment) {
@@ -156,11 +183,23 @@ export function composeProject(
       );
     }
     const filesRoot = join(root, 'files');
-    for (const relativePath of walkFiles(filesRoot)) {
-      const source = join(filesRoot, relativePath);
+    const sourceFiles = walkFiles(filesRoot).map((relativePath) => ({
+      relativePath,
+      source: join(filesRoot, relativePath),
+    }));
+    if (descriptor.id === 'core:game-sdk')
+      sourceFiles.push({
+        relativePath: 'scripts/game-sdk.d.ts',
+        source: readInstalledSdkContract().path,
+      });
+    for (const { relativePath, source } of sourceFiles) {
+      const portablePath = relativePath.replaceAll('\\', '/');
       const destination = join(options.destination, relativePath);
       mkdirSync(dirname(destination), { recursive: true });
-      if (existsSync(destination)) {
+      if (
+        existsSync(destination) &&
+        !descriptor.replaces?.includes(portablePath)
+      ) {
         throw new ProjectError(
           'PROJECT_TEMPLATE_CONFLICT',
           `模板文件冲突：${relativePath}`,

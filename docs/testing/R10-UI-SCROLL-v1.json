@@ -1,0 +1,7 @@
+{
+  "revision": "r10-ui-scroll/1",
+  "scope": "Native retained vertical scrolling for clipping panels; no wheel/renderer/SDK integration yet",
+  "contentExtent": "Unscrolled direct-child bottom edges; nested panels have independent ranges",
+  "cost": "Two bounded full UI layout passes per changed requested offset; no JSON parse; explicit same-offset request is O(log N)",
+  "cases": ["100 rows reach first and last with correct clipping and hit IDs", "Resize clamps retained offset to new range", "Invalid target/offset rejects atomically", "Held pointer release cannot activate a newly scrolled-under row", "Same effective explicit offset performs no layout"]
+}

@@ -1,0 +1,13 @@
+{
+  "identity": "r16-relay-object-identity/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "hypothesis": "A further contextBridge copy may occur between received main-world MessagePort data.value and the public onRuntimeState callback. Prior historical relay callback-function identity is known true; current message value identity has not been directly measured.",
+  "method": "Compile current production preload unchanged except existing observation hooks. Add a main-world port message observer before production onmessage registration. Track root and selected nested values in WeakSets; callback compares actual references. Preserve all17existing full-relay lifecycle assertions and actual32actor native full/delta fixtures. A deliberately structured-cloned value must be detected as distinct.",
+  "limits": "Identity proves presence/absence of an additional object copy at the observed boundary only; no bytes/timing/RSS claim, no changed product or private readonly callback substitute.",
+  "sources": {
+    "scripts/engine/check-r16-full-state-relay-electron.ts": "f32d94db2e42863a953ef2a81d9517ac4a8aebe2a82850c6e6ad9ece8b6f1e73",
+    "scripts/engine/r16-full-state-relay-probe.mjs": "1aedd57b66fac4dff8484a0bb362b9a2aabcc5fc55f9d400331fba2229b84026",
+    "studio/electron/full-state-relay.ts": "2fac5612e99adfc34247f85e1b598e59c3e0ee11677b5f4acd83094ed803092f",
+    "studio/electron/preload.ts": "9d3cd79b6b1fa22827b160f9b14bd0b1dc762dba5f34b1f4f9085bd0a6a01bce"
+  }
+}

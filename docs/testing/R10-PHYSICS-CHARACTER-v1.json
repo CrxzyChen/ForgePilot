@@ -1,0 +1,20 @@
+{
+  "version": "r10-physics-character/1",
+  "acceptanceId": "P61-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Engine pose commands and 3D upright capsule movement against resident physics; game component integration separate",
+  "expectations": [
+    "Pose command validates the complete batch before changing position/rotation; 2D radians and 3D unit xyzw quaternions are dimension-specific",
+    "Pose changes update only attached collider poses and BVH leaves, are immediately queryable, and survive checkpoint restore",
+    "Character uses fixed 1/60 dt and world Y up; accepts position and desired displacement without mutating the physics world",
+    "Upright capsule wall fixture desired [2,-0.1,1] produces x in [0,0.67], z in [0.8,1.01] and grounded=true",
+    "At max slope 45 degrees the 20 degree slope climbs x>=0.5 and y>=0.15; 60 degree slope has x<=0.05",
+    "Upward movement from the floor becomes ungrounded; repeated calls and checkpoint restore produce identical movement and semantic collision IDs",
+    "Character filters exclude sensors and can exclude its own body; collision IDs are deduplicated and sorted, with explicit hit-budget error",
+    "Reject nonfinite or oversized motion, invalid dimensions, offset, slope or snap; invalid queries and commands preserve the complete world",
+    "Pose angles have absolute bound 2pi; quaternion squared-length tolerance is 0.0001 and admitted quaternions normalize",
+    "Character extent range 0.001..1000, offset 0.001..radius/2, slope [0,pi/2), snap [0,1], desired per-axis abs<=10, position per-axis abs<=10000",
+    "Autostep, dynamic-body pushing, non-Y up and character component/Tick consumption remain unsupported rather than implied by backend features"
+  ],
+  "qualification": "NOT_RUN"
+}

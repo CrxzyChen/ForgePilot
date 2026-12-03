@@ -1,0 +1,21 @@
+{
+  "identity": "r17-mcp-observation-progress/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "priorDelivery": "artifacts/engine-functional/r17-native-launcher-tail/prepared-hl_8n5vl/prepared.json",
+  "cases": [
+    "default-three-views",
+    "one-selected-view",
+    "five-selected-views",
+    "one-settings-view"
+  ],
+  "contract": "For successful model.observe with a progress token, total equals two preparation stages + actual selected views + one final verification stage. Default3 gives6; inline1 gives4; inline5 gives8; versioned preview settings select1 and give4. Sequence1..total with same token, finite fixed messages and no notification after final reply. Each returned image must match source and byte hash. Omitted tokens produce no notifications. Failed or cancelled work must not fabricate completion.",
+  "constraints": [
+    "Keep existing1..5 view selection and failure validation",
+    "Do not cap notifications by dropping actual stages or change rendered views",
+    "No claim of media maximum capacity, GPU image fidelity, RSS or latency qualification",
+    "Actual private ordinary Rust/Electron MCP + import preview worker + native renderer"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

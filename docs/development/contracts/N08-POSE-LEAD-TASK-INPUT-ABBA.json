@@ -1,0 +1,23 @@
+{
+  "identity": "n08-pose-lead-task-input-abba/1",
+  "status": "FROZEN_BEFORE_SAMPLING",
+  "createdAt": "2026-10-21T02:03:04.912029+00:00",
+  "order": [
+    "A1",
+    "B1",
+    "B2",
+    "A2"
+  ],
+  "control": "artifacts/engine-product/N08/input-capture-page-prepared-3KSXiM/prepared.json",
+  "candidate": "artifacts/engine-product/N08/input-capture-page-prepared-GbSoZS/prepared.json",
+  "samplesPerWindow": 120,
+  "gate": "Each B P95<=100ms and<=mean(A1,A2 P95)+5ms. Stop on collection failure or B absolute failure; no favorable resampling. Keep all original input/publication/pixel/ledger/audio/PID assertions. Actual future candidate cancellation must be observed, max1 live and0 afterstop.",
+  "scope": "Same1198objects and32actors; bounded observation enabled equally; Workbench-to-capturePage1pixelPNGdecode upper bound, not physical keyboard/scanout/photons. No heavy work during windows.",
+  "hashes": {
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-3KSXiM\\prepared.json": "c5bdc60f5a86e3df2ba812df9067885fb8d80fbc48eeb3c6da810dd6e033b0c5",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-GbSoZS\\prepared.json": "39e7ea85179e453b94178e38d76e9d86d61f2dbce2dfda83f90accc20c9b4f1f",
+    "D:\\game-creator\\scripts\\engine-product\\capture-pose-lead-task-input.mjs": "bc1554ed08c2dcbf752b51f623421ea0d3d446891b9caf76f4d98f5378435d0b",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\pose-lead-task-analysis.json": "072a12fdfc956aabe20fbcb98a33cf9544bb590d25cebcca294a0e2f0692843d"
+  },
+  "qualification": "NOT_RUN"
+}

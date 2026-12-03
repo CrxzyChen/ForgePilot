@@ -1,0 +1,15 @@
+{
+  "version": "r10-navigation-host-save/1",
+  "fixture": "Existing ordinary 3D/mixed navigation obstacle project, unchanged 501-Tick arrival/cancel/retarget assertions",
+  "hosts": ["direct", "worker"],
+  "saveTicks": [11, 202, 203],
+  "continueTicks": 32,
+  "expectations": [
+    "Explicit physics/navigation/mailbox source loads through the ordinary project compiler.",
+    "Save after obstacle replan, after cancellation with physical wall removal, and after retarget.",
+    "Close the writer; restore a new session and compare complete AIGEXEC2 transfer and component projection with an uninterrupted reference at every continued Tick.",
+    "Record distinct direct-process PIDs; Worker evidence is a fresh session, not a claim of a fresh Worker process.",
+    "Keep the selected source, binary and implementation hashes stable during the run."
+  ],
+  "boundary": "Manual save/load through Studio session and Worker; SDK dispatch, Player, rendered windows and performance are separately verified."
+}

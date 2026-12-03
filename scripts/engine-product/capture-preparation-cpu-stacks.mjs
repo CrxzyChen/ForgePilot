@@ -1,0 +1,21 @@
+/** Derive the original full120 pixel gate, adding bounded first20 CPU samples. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/capture-post-cutover-native-trace.mjs');
+const contract=resolve('docs/development/contracts/N08-PREPARATION-CPU-STACKS.json');
+for(const row of JSON.parse(readFileSync(contract,'utf8')).sources)assert.equal(hashFile(row.path),row.sha256,row.path);
+let code=readFileSync(source,'utf8');const edits=[];
+const replace=(before,after)=>{assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});};
+replace("const contract=resolve('docs/development/contracts/N08-POST-CUTOVER-NATIVE-TRACE.json');",`const contract=${JSON.stringify(contract)};`);
+code=code.replaceAll('N08-POST-CUTOVER-NATIVE-TRACE.json','N08-PREPARATION-CPU-STACKS.json');
+replace("'browser-gl-thread-trace-observer.mjs'","'browser-preparation-cpu-observer.mjs'");
+replace("'post-cutover-native-trace','CURRENT_PRODUCTION_CUTOVER_NATIVE_BROWSER_FIRST20_FULL120'","'preparation-cpu-stacks','FIRST20_SAMPLED_STACKS_BROWSER_FULL120_NOT_QUALIFICATION'");
+replace("const anchor=\"const anchor='const out=mkdtempSync';\";",`code=code.replace("'gl-native-marks.json']","'gl-native-marks.json','preparation-cpu-profile.json','preparation-cpu-result.json']");
+const anchor="const anchor='const out=mkdtempSync';";`);
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/preparation-cpu-capture-adapter-')),generated=join(out,'capture.mjs');
+writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),contract,contractSha256:hashFile(contract),edits,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

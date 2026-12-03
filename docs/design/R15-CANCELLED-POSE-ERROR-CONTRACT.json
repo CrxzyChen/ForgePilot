@@ -1,0 +1,9 @@
+{
+  "identity": "r15-cancelled-pose-error/1",
+  "parent": "P83-02",
+  "frozen": true,
+  "failure": "controller-player-input-pixel/run-h9MRMg: all120 actual composed-pixel transitions completed, then normal close cancelled an in-flight Tick. The animation pose port rejected cancellation as SDK_SESSION_FAILED (Failed execution cannot present new poses), causing the ordinary window to exit with failure instead of its completed close receipt. Original stderr and failed report remain unchanged.",
+  "cause": "prepare_animation_poses currently combines self.failed and cancellation.is_cancelled under SDK_SESSION_FAILED. NativeExecution::step and Player poll_native_cancel already distinguish execution cancellation from an independently failed session.",
+  "fix": "Keep failed-session rejection first and unchanged. On an otherwise nonfailed execution, classify the cancellation token as SDK_EXECUTION_CANCELLED before reading or preparing poses. Do not accept poses or resume cancelled execution, suppress unrelated errors, change Tick authority, retry, or change input/close assertions.",
+  "verification": "First record a deterministic original32-actor pose-port test failure for cancellation classification. Verify all original failed-session assertions plus cancellation without a further Tick, unchanged checkpoint/work and independent failed-session precedence. Then rerun current Rust and normal Player composed input/close tests, preserving all earlier failures. Current-source R15 receipts must be refreshed before acceptance; no budget changes."
+}

@@ -1,0 +1,11 @@
+{
+  "identity": "native-pose-input-batched-observer/1",
+  "status": "FROZEN_NOT_RUN",
+  "reason": "Twenty desktop GetPixel calls per observation serialize desktop reads: first hold produced31correctobservations in4seconds, below the frozen100-observation minimum. No latency measured. Reduce observer overhead without touching engine, geometry thresholds or hold assertions.",
+  "change": "Use one persistent top-down32bit DIB and one desktop BitBlt over the minimal frozen landmark rectangle, then inspect all20pixels from that same copy. Validate retained PID/birth, surface/DPI and all landmark ownership before capture. Include full observer elapsed cost; release DIB/DC on completion. Same20points,17/20threshold,4secondholds,>=100observations,>=90%recognition andzeroopposite unchanged.",
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\collect-native-pose-input.py": "ad7825855079e4bfb98374d200fe8ebebaba89e5d1d30690260222b7163eb0e2",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\native-pose-input-qoIk8l\\pose-input-od39uxkc\\result.json": "8e473c6fe73c3d6a242d8159315ddee46d0157856dd72bd57c82d8754537b822",
+    "D:\\game-creator\\docs\\development\\contracts\\N08-POSE-INPUT-LANDMARKS.json": "e9424d72355934b510c3dcd0140691622dd838fc80fd267feae67a43ceec3cad"
+  }
+}

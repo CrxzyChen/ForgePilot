@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "r10-iris-xe-720p-v1",
+  "status": "FROZEN_TARGET",
+  "qualification": "NOT_RUN",
+  "acceptanceId": "P59-01",
+  "date": "2026-09-24",
+  "budgetBasis": "Engineering allocation for a 60Hz lightweight game; targets are not inferred from current slow results. Changes require a new profile version and retained prior failures.",
+  "hardware": {
+    "os": "Windows 11 10.0.26200",
+    "cpu": "Intel Core i7-12700H",
+    "physicalCores": 14,
+    "logicalProcessors": 20,
+    "visibleMemoryKiB": 33160836,
+    "adapter": "Intel Iris Xe Graphics",
+    "backend": "Vulkan",
+    "driver": "32.0.101.6790",
+    "powerPlan": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "powerSource": "AC",
+    "hardwareEvidence": "artifacts/r10-reference-hardware/environment.json",
+    "actualAdapterEvidence": "artifacts/r10-player-baseline-lbZMs1/static-world-live.stderr.txt"
+  },
+  "execution": {
+    "build": "release",
+    "physicalResolution": [1280, 720],
+    "simulationHz": 60,
+    "seed": 7,
+    "warmupSeconds": 10,
+    "sampleSeconds": 60,
+    "repetitions": 3,
+    "soakMinutes": 30,
+    "coldStart": "New process and empty application-owned derived caches; OS filesystem cache is not forcibly cleared and must be recorded as uncontrolled.",
+    "runIsolation": "Sequential runs, no concurrent build or benchmark; record power, adapter, physical dimensions and background process CPU load for each run.",
+    "revisionIdentity": "Record hashes of executable, source manifest, fixture generator, generated inputs and runner; a mismatch requires an explicit new evidence record.",
+    "percentileMethod": "Nearest rank over individual samples, ceil(p*N)-1; never percentile of per-run averages.",
+    "noise": {
+      "maxRelativeSpreadOfRunMedians": 0.1,
+      "maxUnattributedCpuPercent": 10,
+      "onViolation": "INVALID_ENVIRONMENT: retain all samples and rerun after identifying interference; never remove slow samples or relax budgets."
+    }
+  },
+  "budgets": {
+    "normalLoad": {
+      "simulationTickCpuP95Ms": 4,
+      "renderPreparationCpuP95Ms": 4,
+      "gpuFrameP95Ms": 8,
+      "presentedFrameIntervalP95Ms": 16.7,
+      "presentedFrameIntervalP99Ms": 33.4,
+      "inputToVisibleP95Ms": 100,
+      "coldStartToFirstInteractiveFrameMaxMs": 3000,
+      "singleResourceReloadMaxMs": 1000
+    },
+    "slowSimulation": {
+      "injectedDelayMs": 500,
+      "inputAcceptedMaxMs": 100,
+      "cancelAcknowledgedMaxMs": 100,
+      "closeCompletedMaxMs": 1000,
+      "queueCapacity": 256,
+      "authoritativeInputsSilentlyDropped": 0,
+      "authoritativeTicksSkipped": 0,
+      "overloadNotificationMaxMs": 100
+    },
+    "memory": {
+      "processPrivateBytesPeakMiB": 1024,
+      "processPrivateBytesSteadyMiB": 768,
+      "vmBytesPeakMiB": 256,
+      "trackedGpuAllocationPeakMiB": 512,
+      "soakPrivateBytesGrowthMiB": 32,
+      "lifecyclePrivateBytesGrowthMiB": 16,
+      "lifecycleCycles": 100,
+      "settleSeconds": 5,
+      "releasedResourceCountDelta": 0,
+      "residencyCacheMaxMiB": 256,
+      "growthMeasurement": "Difference between first and last 60-second steady-window medians; report private bytes and tracked GPU allocations separately. Lifecycle counters return to their declared baseline after each settle interval."
+    },
+    "work": {
+      "stableRevisionModuleCompilationsAfterWarmup": 0,
+      "wholeProjectTransfersPerOrdinaryTick": 0,
+      "wholeWorldCopiesPerOrdinaryTick": 0,
+      "jsonRoundTripsPerDefaultComponentRead": 0,
+      "unchangedStaticObjectNormalizationsPerTick": 0,
+      "unchangedResourceDecodesAfterWarmup": 0,
+      "unchangedStaticGpuUploadsAfterWarmup": 0,
+      "poseSamplesPerActorStatePerTickMax": 1,
+      "blockingGpuReadbacksPerNormalFrame": 0
+    }
+  },
+  "fixtures": [
+    {
+      "id": "component-access",
+      "revision": 1,
+      "objects": 512,
+      "activeObjects": 256,
+      "readsPerActiveObjectPerTick": 8,
+      "writesPerActiveObjectPerTick": 1,
+      "generator": "scripts/r10/neutral-script-fixtures.mjs",
+      "expected": "updates equals executed ticks for active objects; inactive data unchanged; state equal for batches 1/8 and three new processes; observer on/off exact output equality",
+      "baseline": "artifacts/r10-script-baseline-6l1diG/result.json",
+      "qualificationRunnerStatus": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "static-world",
+      "revision": 1,
+      "objects": 512,
+      "activeObjects": 0,
+      "visibleQuads": 512,
+      "generator": "scripts/r10/neutral-script-fixtures.mjs",
+      "expected": "No changed state, exact cross-batch state hash; all 512 quad centers visible; unchanged objects require zero recurring normalization",
+      "baseline": "artifacts/r10-player-baseline-lbZMs1/result.json",
+      "qualificationRunnerStatus": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "multi-material-animation",
+      "revision": 1,
+      "actors": 2,
+      "bonesPerActor": 16,
+      "verticesPerActor": 1536,
+      "trianglesPerActor": 512,
+      "materialVariants": [1, 4, 8],
+      "initialPositionTicks": [0, 30],
+      "generator": "scripts/r10/neutral-animation-glb.ts",
+      "expected": "Same-tick blue-channel silhouettes exactly equal across material variants; instances remain independent; actor-level pose samples do not multiply with materials",
+      "baseline": "artifacts/r10-animation-fixture-FGuMvc/result.json",
+      "qualificationRunnerStatus": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "slow-system-input",
+      "revision": 1,
+      "objects": 512,
+      "activeObjects": 256,
+      "baseFixture": "component-access",
+      "injection": "Test-only host hook holds the simulation worker for 500ms after acknowledging tick 120 has started; no clock or delay API is exposed to gameplay scripts.",
+      "trace": [
+        {
+          "afterHoldStartMs": 10,
+          "operation": "press",
+          "action": "move.right",
+          "sequence": 1
+        },
+        {
+          "afterHoldStartMs": 20,
+          "operation": "release",
+          "action": "move.right",
+          "sequence": 2
+        },
+        { "afterHoldStartMs": 30, "operation": "pause", "sequence": 3 },
+        { "afterHoldStartMs": 40, "operation": "cancel", "sequence": 4 }
+      ],
+      "additionalRuns": [
+        "Repeat with close at +40ms",
+        "Queue 257 ordered inputs during hold; capacity 256, reject excess explicitly",
+        "After pause request one step then focus-loss release"
+      ],
+      "expected": "Record monotonic injection/acceptance/application/presentation timestamps independently; accepted sequence is conserved, overload explicit, one step exactly one tick. Cancellation and close use slowSimulation budgets, not normal gameplay-visible latency.",
+      "baselineStatus": "NOT_IMPLEMENTED",
+      "qualificationRunnerStatus": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "resource-invalidation",
+      "revision": 1,
+      "baseFixture": "multi-material-animation",
+      "materials": 4,
+      "actors": 2,
+      "trace": [
+        "render unchanged",
+        "change valid GLB generator metadata under old content hash",
+        "change owned imported GLB metadata",
+        "remove referenced mesh",
+        "restore mesh",
+        "modify unrelated file",
+        "render restored"
+      ],
+      "expected": "Changed protected bytes and missing resources reject without publishing output; restored/unrelated cases reproduce reference pixels. Resident implementation additionally rebuilds only the dependency closure, rejects old generation completions and releases resources over 100 cycles.",
+      "baseline": "artifacts/r10-resource-baseline-M9rxpS/result.json",
+      "qualificationRunnerStatus": "NOT_IMPLEMENTED"
+    }
+  ],
+  "representativeness": "Ordinary component access and 512-object static scenes cover common SDK overhead; constant-size articulated grids isolate material amplification; forced slow simulation exercises bounded scheduling; shared animation resources exercise content identity. This profile is a lightweight engine baseline, not a claim of visual parity with all mainstream engines.",
+  "knownGaps": [
+    "Slow-system host injection and native event receipt instrumentation",
+    "Warm 60-second CPU/GPU/frame/input and process-memory sampling",
+    "Observed noise measurements under the frozen procedure",
+    "Persistent cache/device/cancellation lifecycle measurements"
+  ],
+  "passPolicy": "Every applicable assertion and budget must pass; missing measurements are NOT_RUN, absent implementation is NOT_IMPLEMENTED. This frozen target alone does not complete P59-01 or qualify R10."
+}

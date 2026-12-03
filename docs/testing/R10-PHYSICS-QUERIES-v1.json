@@ -1,0 +1,19 @@
+{
+  "version": "r10-physics-queries/1",
+  "acceptanceId": "P61-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Resident 2D/3D physics adapter ray and overlap queries; not guest SDK qualification",
+  "limits": {"maxHits": 256, "maxDistance": 10000, "coordinateAbs": 10000, "shapeExtentMin": 0.001, "shapeExtentMax": 1000},
+  "expectations": [
+    "Ray direction is normalized; results contain semantic ID, world distance, point and normal; inside-solid ray starts at distance zero",
+    "Ray results sort by distance then semantic ID; equal-distance IDs are stable regardless of insertion order",
+    "Ball and axis-aligned box overlap queries use precise shapes and return IDs in lexical order",
+    "Queries use AND collision groups, explicit sensor inclusion and optional semantic body exclusion; unknown exclusion is rejected",
+    "Successful insertion and removal are immediately visible without advancing a Tick; moving bodies are visible after step; checkpoints restore query results",
+    "Invalid coordinates, direction, range, shape and hit budget reject; exceeding the hit budget is an explicit error, not silent truncation or a failed world",
+    "Insertion updates only its collider BVH leaf; queries reuse the resident BVH without rebuild, serialization or simulation",
+    "Query counters distinguish admitted requests, returned hits and insertion leaf updates; counters are diagnostics, not checkpoint authority",
+    "Quarantined worlds reject queries"
+  ],
+  "qualification": "NOT_RUN"
+}

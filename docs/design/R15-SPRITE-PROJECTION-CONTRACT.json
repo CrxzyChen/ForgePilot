@@ -1,0 +1,34 @@
+{
+  "identity": "r15-sprite-projection/1",
+  "parent": "docs/design/R15-SPRITE-SOURCE-CONTRACT.json",
+  "frozen": true,
+  "remainingDecisions": [],
+  "before": [
+    {
+      "path": "studio/contracts/runtime-session-protocol.ts",
+      "snapshot": "artifacts/engine-functional/r15-sprite-projection-before.ts",
+      "sha256": "d9bc2876dd87a057dfe3e0a38f7d9ced8808f774998b425f4af14e447ac3c306"
+    },
+    {
+      "path": "schemas/runtime-projection.schema.json",
+      "snapshot": "artifacts/engine-functional/r15-sprite-projection-before.json",
+      "sha256": "6aeea0ff9b4a1899a4ee5422ce1d2eca3cb99f851db03b3d17771204943cb8d7"
+    }
+  ],
+  "selection": {
+    "manifest": "game-project/9",
+    "render": "native-scene-render/1",
+    "initialStatus": "UNAVAILABLE_BEFORE_IMPLEMENTATION"
+  },
+  "typeAlias": "RuntimeDrawableProjection",
+  "property": "atlasRegionUnits",
+  "propertyType": "'pixels'",
+  "optional": true,
+  "schemaPointer": "/$defs/Drawable/properties/atlasRegionUnits",
+  "schemaProperty": {
+    "const": "pixels"
+  },
+  "semantics": "Explicit pixel-coordinate atlas rectangles, including0,0,1,1; no normalization inference. Optional absence retains original unselected projection semantics, selected sprite adapter always emits pixels. Units carry no GPU handles or mutable references.",
+  "preservation": "Exact predecessor/current source and schema hashes. Only the optional named pixel-units property may be added to the original drawable type/schema. Every other AST token/declaration/function/variable scope and schema node identical. Reverse this step before the already frozen point-light step; keep every predecessor immutable. No wildcard waiver, no SDK addition, registration is not functionality acceptance.",
+  "qualification": "NOT_RUN"
+}

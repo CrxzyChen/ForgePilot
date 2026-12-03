@@ -1,0 +1,16 @@
+{
+  "identity": "r16-renderer-allocation-diagnostic/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "qualification": "NOT_RUN",
+  "source": "Same verified current product build as run-vM9BYV. Original six-cycle diagnostic fixture, UI200/audio32,120changing captures per cycle,3DPR transitions. Product canvas options unchanged; no geometry normalization.",
+  "sampling": {
+    "samplingInterval": 65536,
+    "stackDepth": 32,
+    "includeObjectsCollectedByMajorGC": true,
+    "includeObjectsCollectedByMinorGC": true
+  },
+  "method": "Start renderer HeapProfiler sampling immediately before first cycle; get cumulative profile after each original closed process-tree sample. Stop after cycle6. Save full call trees and samples plus monotonic intervals and actual protocol replies. Detailed native memory traces remain diagnostic; no collectGarbage,cache clear or heap snapshots.",
+  "interpretation": "Sampling sizes estimate cumulative allocated bytes including collected objects; not retained bytes or physical RSS. Product,framework,preload,observer and anonymous evaluated-code allocations remain separately attributed. Collected-object flags avoid mistaking temporary allocation churn for retained leaks. Source locations refer to exact bound generated renderer/preload bundles.",
+  "protocolReference": "https://raw.githubusercontent.com/ChromeDevTools/devtools-protocol/master/pdl/js_protocol.pdl",
+  "limits": "Profiler/tracing changes allocation and timings. No numerical performance acceptance,first-warm reset,threshold change or source adoption based only on this run. Keep original failed memory qualification."
+}

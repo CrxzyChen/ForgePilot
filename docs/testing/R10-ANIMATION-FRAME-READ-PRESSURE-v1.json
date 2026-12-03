@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "animation-frame-read-pressure/1",
+  "scope": "Production synchronous frame dependency reader, actual files and actual byte/entry limits; no GPU or process-memory qualification",
+  "bounds": {"retainedContentBytes": 67108864, "frameDependencies": 1024},
+  "contractChange": "The existing 1024 reuse-entry ceiling becomes an enforced dependency inventory bound. The 1025th distinct dependency rejects the frame with ANIMATION_FRAME_DEPENDENCY_BUDGET_EXCEEDED instead of returning unverified data. Byte-cache pressure uses length/SHA-256 records, not a new content-size restriction.",
+  "cases": [
+    "Fill the real 64MiB content cache, then read a small additional file; unchanged repeat and final verification succeed with bounded retained bytes",
+    "Change the uncached file to different same-length bytes after reading; pre-submit verification rejects",
+    "Remove the uncached file after reading; pre-submit verification rejects",
+    "Read a changed uncached file again; reject immediately and at final verification",
+    "Fill 1024 distinct existing files; all remain readable, verification succeeds at the boundary",
+    "Request the 1025th file; return the explicit budget error, keep the inventory bounded, and reject final verification even if the read error is caught",
+    "Dropping or verifying the frame releases its inventory; a new frame admits the former overflow file"
+  ],
+  "assertions": {"allCasesPass": true, "byteCacheMaximum": 67108864, "inventoryMaximum": 1024},
+  "command": "python -X utf8 scripts/check-r10-animation-frame-read-pressure.py",
+  "performanceQualification": "NOT_RUN"
+}

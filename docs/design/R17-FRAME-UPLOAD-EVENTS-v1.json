@@ -1,0 +1,18 @@
+{
+  "identity":"r17-frame-upload-events/1",
+  "status":"FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase":"P88-02-C1",
+  "selection":"Explicit native-player-control/13 inherits control12 and adds read-frame-uploads -> FRAME_UPLOADS_OBSERVED/native-player-frame-upload-events/1. Earlier protocols reject the new operation and retain existing response formats. Reuse the one-request renderer port,2s deadline, next attempted presentation only; no automatic polling, history or observer-forced resource loads.",
+  "capture":"Adjacent to real CPU buffer initialization/write or texture write: camera2d, scene3d, point-light uniform, shadow matrix/settings, fallback shadow instances, world/UI rectangle batches, UI2 image and glyph textures. Exact submitted bytes, not GPU completion. UI images name admitted semantic image ID/content hash; glyphs name the fixed verified font ID/hash, never private glyph/cache/pointer indices or source text. Shared engine/batch records carry engine-defined semantic roles, not invented authoring identities. Source context is committed scene/session/tick metadata, not causal or unique draw attribution.",
+  "bounds":{"events":256,"dataBytes":524288,"nativeReplyBytes":540672,"pendingRequests":1,"deadlineMs":2000,"identityUtf8Bytes":4096,"errorScalars":1024},
+  "acceptance":[
+    "Preserve actual preimplementation control13 rejection and successful control12 regression, source/binary/fixture identities and all original test identities/assertions.",
+    "Unit tests for exact version selection, inherited reads, stale owner/version, malformed requests, missing reader, reply bounds, capture cancellation, empty/partial/failed/omitted events and safe metadata; no-success fabrication.",
+    "Real GPU call sites: camera/scene/light/shadow and rectangle batches, UI image/glyph cold uploads, warm cache zero texture uploads, changed sources, failure after actual calls, observed/unobserved pixel parity and device recreation. Reject invalid resources before writes. Preserve old GPU regression evidence separately; ignored tests remain unaccepted unless explicitly run.",
+    "Ordinary compiler-indexed native control13 window yields real frame writes and inherited controller events2, semantic context and normal witnessed close. UI2 controlled GPU admission does not establish ordinary UI2 window or host/Workbench delivery; these remain separate required follow-up work.",
+    "Actual TS/Cargo dependency guard and reconciled Player regressions. No installation or active client replacement. Host/MCP/Workbench require a separately frozen explicit session and validators. Preserve formal33/48,48tasks/192cases and R16 dependency."
+  ],
+  "excludes":["renderer-construction-before-request","sprite-static-mesh-controller-upload-families","selected-animation-derived-uploads","gpu-generated-data-allocation-only-copies-readback","uncovered-other-upload-sites"],
+  "dimensions":{"functionalSafety":"NOT_RUN","workloadCapacity":"BOUNDS_FROZEN_NOT_QUALIFIED","performanceQualification":"NOT_RUN","diagnostics":"BASELINE_PENDING"},
+  "qualification":"NOT_RUN","formalAdmission":false
+}

@@ -11,7 +11,9 @@ const temporary = mkdtempSync(join(tmpdir(), 'ai-game-studio-p23-viewport-'));
 const project = join(temporary, 'pong-2d');
 
 try {
-  cpSync(join(repository, 'examples', 'pong-2d'), project, { recursive: true });
+  cpSync(join(repository, 'fixtures', 'authoring', 'pong-2d'), project, {
+    recursive: true,
+  });
   const result = spawnSync(
     electronPath as unknown as string,
     [join(repository, 'dist', 'electron', 'main', 'main.js')],

@@ -1,0 +1,27 @@
+{
+  "identity": "r17-change-read-once/1",
+  "status": "FROZEN_BEFORE_REPAIR",
+  "preparedAtUnixNs": 1792200932298841700,
+  "sourceBefore": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-change-read-once\\prepared-1miuxcby\\engine-mcp-server-before.ts",
+    "sha256": "f6f217ce4ed4914667c78a4376d6bda3d104fec84cd7277990393b2c3c8f6cc0"
+  },
+  "target": "D:\\game-creator\\studio\\server\\engine-mcp-server.ts",
+  "work": "Ordinary inline change.read retains existing pre-dispatch domain validation,reads one durable ChangeSet once and returns that exact DTO. Paged reads retain fresh review-open validation; no cached DTO crosses requests.",
+  "validation": "Existing callTool pre-dispatch changeCommands.validateInput already rejects unknown fields and invalid text ids for both inline and paged paths. Preserve it; no new validation bypass or validation bug is claimed.",
+  "preserve": [
+    "Complete review requires all pages and valid hash before receipt;receipt does not grant approval",
+    "Stale/external edits,cancellation,failed output and cross-process receipts retain existing rejection",
+    "No captured Goal relinking from read/apply",
+    "No new cache,heap flags,GC or reduced workload"
+  ],
+  "cases": [
+    "real ordinary MCP inline read count and exact DTO",
+    "live durable record update observed by same process",
+    "invalid fields and ids before reads on small and large proposals",
+    "paged manifest and incomplete proof rejection",
+    "original complete review and domain suites"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

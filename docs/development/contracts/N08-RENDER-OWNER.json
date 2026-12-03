@@ -1,0 +1,43 @@
+{
+  "identity": "n08-render-owner/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "date": "2026-10-22",
+  "decision": "docs/architecture/0032-asynchronous-game-host-services.md",
+  "baseline": "artifacts/engine-product/N08/host-services-verification-p_mbimx2/architecture-stage-acceptance.json",
+  "ownership": {
+    "interaction": "Window event loop owns OS events and validated input dispatch; never runs or synchronously waits for normal render preparation/submission",
+    "simulation": "Existing sole VM/world owner and fixed Tick scheduler remain together",
+    "render": "One render owner performs items/culling/preparation/upload/encode/submit/present, resource replacement and device recovery",
+    "audio": "Committed audio admission/device control does not wait for visual frame completion"
+  },
+  "delivery": {
+    "frameConcurrency": 1,
+    "policy": "No unbounded frame backlog; keep newest admitted visual state outside in-flight render; never drop reliable events or controls",
+    "ownership": "Move or share immutable versioned payloads; no recurring full-world copy or encoding",
+    "ordering": "Replacement, resize, visibility, device generation and retirement are explicit ordered boundaries",
+    "failure": "Queue rejection, stale identity, panic, device failure and deadline expiry fail explicitly; never report successful retirement before join. A render retirement failure cannot skip simulation, UI or audio teardown; retain the first failure after attempting every owned cleanup."
+  },
+  "validation": [
+    "Controlled blocked render proves window input and audio admission continue without waiting or sharing a render lock",
+    "FIFO control boundaries, bounded frame admission, panic propagation and real thread retirement",
+    "Ordinary Studio and standalone input material/pose windows at original P95<=100ms",
+    "Complete CPU plus queue time, GPU timing, actual post-present identity and new-state rate separately",
+    "Pause/step/resume, focus release, replacement, cancel, close, actual GPU recreation, fixed Tick image equivalence",
+    "Actual audio recovery/close/EOF and endpoint loopback; listening remains deferred",
+    "Full fixed performance profile matrix and 60-minute qualification remain separate until actually run"
+  ],
+  "qualification": "NOT_RUN",
+  "cancellationRaceBaseline": {
+    "evidence": "artifacts/engine-product/N08/immutable-mesh-checks-1qrtyv2z/result.json",
+    "case": "player_projection_refresh_cancel_terminates_buffer_without_reviving_owner",
+    "failure": "NATIVE_WORKER_CLOSED during already-admitted local projection preparation when cancellation wins between scheduler admission and execution",
+    "requiredBehavior": "Admitted internal work interrupted by cancellation reports SDK_EXECUTION_CANCELLED; public new work after close still rejects NATIVE_WORKER_CLOSED. Preserve committed dispositions and actual retirement; do not weaken the original test."
+  },
+  "uiPaintBoundary": {
+    "frozenBeforeImplementation": "2026-10-22",
+    "interaction": "Retain validated UI state, layout, hit testing and semantic actions on interaction owner",
+    "render": "Move UI primitive generation, glyph rasterization, image/paint caches and their retirement to render owner",
+    "handoff": "Immutable retained-node snapshot reused until layout/state changes; focus and viewport accompany each admitted frame; no paint replay on interaction owner",
+    "retirement": "Return actual painter retirement receipt before UI close/replacement acknowledgement; retain submitted-glyph-lease failures"
+  }
+}

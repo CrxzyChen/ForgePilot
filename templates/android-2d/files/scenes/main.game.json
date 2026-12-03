@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "2.0.0-alpha.1",
+  "id": "{{PROJECT_NAMESPACE}}:scene/main",
+  "name": "Main",
+  "space": "2d",
+  "objects": [{
+    "id": "{{PROJECT_NAMESPACE}}:camera", "name": "Camera", "parentId": null, "enabled": true, "order": 0,
+    "components": [{
+      "id":"{{PROJECT_NAMESPACE}}:camera2d", "type":"render:camera2d", "enabled":true,
+      "data":{"zoom":1,"primary":true,"clearColor":"#263c49"}
+    }]
+  }]
+}

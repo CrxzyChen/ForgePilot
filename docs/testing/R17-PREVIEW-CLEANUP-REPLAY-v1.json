@@ -1,0 +1,62 @@
+{
+  "identity": "r17-preview-cleanup-replay/1",
+  "status": "FROZEN_BEFORE_REPAIR_REPLAY",
+  "scope": "TARGETED_PACKAGED_REPAIR_REGRESSION_NOT_FULL_PAIR_OR_PERFORMANCE_QUALIFICATION",
+  "repair": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-preview-cleanup-repair\\audit-tmrj9bgc\\audit.json",
+    "sha256": "680d2613e7031a6c49011756dd5c8697c60a94d08570acf840ea120225ff9de5"
+  },
+  "prepared": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-workbench-authoring-cost\\prepared-u2GunZ\\prepared.json",
+    "sha256": "1c882eb0d7bddc4cdcc88fcb3e48f7d46d5f292189b1548647b15622dc6406fd"
+  },
+  "originalActor": {
+    "path": "D:\\game-creator\\scripts\\engine\\measure-r17-workbench-capture-cost-pair-v3.mjs",
+    "sha256": "1cb290e8fbfce7e4c084bc803e63b418fb473cc8bcdba9e075d183c479fb4057"
+  },
+  "originalVerifier": {
+    "path": "D:\\game-creator\\scripts\\engine\\verify-r17-workbench-capture-cost-pair-v3.py",
+    "sha256": "00986fccae2b35d9d85c0988d7d358b0531d58aa70fd418b433870b920e9a48d"
+  },
+  "originalProfile": {
+    "path": "D:\\game-creator\\docs\\testing\\R17-WORKBENCH-CAPTURE-COST-PAIR-v3.json",
+    "sha256": "ad47cbee42620d83fc252db2f3ccff02cab9116d52c5bd3e29886d294c7ae278"
+  },
+  "schedule": [
+    {
+      "preset": "3d",
+      "repetition": 3,
+      "captureMode": "full"
+    }
+  ],
+  "pilot": {
+    "forward": 24,
+    "undos": 24,
+    "actions": 168
+  },
+  "full": {
+    "warmCycles": 8,
+    "measuredCycles": 100,
+    "forward": 864,
+    "undos": 864,
+    "actions": 6048
+  },
+  "compiledHelperMaps": [
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-workbench-authoring-cost\\prepared-u2GunZ\\app\\dist\\electron\\main\\changesets-BWtpI38r.js.map",
+      "sha256": "92603656d7567806b89561371152a34f307065adb28abe2fadb7b411254e75aa"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-workbench-authoring-cost\\prepared-u2GunZ\\app\\dist\\electron\\changeset-preview-worker\\worker.js.map",
+      "sha256": "45b6453ea68c8c81bda289db3be96d8103dcdaf7b85ee84e52dc6ddaf7adbe31"
+    }
+  ],
+  "limits": [
+    "Original per-session business loop, source comparisons, review/approval, real undo, normal close and complete IPC capture assertions stay byte-identical.",
+    "Use one short24-transaction pilot, then the entire original864-transaction failed3d/full session. Not an18-session capture pair.",
+    "No workload reduction, latency-based retries, source mutation, forcedGC, active-client restart, installation or publication.",
+    "Preserve natural ENOTEMPTY failure and unexplained external holder; successful replay does not establish its unique root cause."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

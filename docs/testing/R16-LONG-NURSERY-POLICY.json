@@ -1,0 +1,11 @@
+{
+  "identity": "r16-long-nursery-policy/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "qualification": "NOT_RUN",
+  "parent": "docs/testing/R16-UI-AUDIO-CYCLE-MEASUREMENT.json",
+  "evidence": "Current untraced run-afcnMS completes30cycles but exceeds32MiB in22cycles. Same-build traced run-VFkmYx observes V8 new_space13.25->51.25MiB, Blink committed23.32->49.33MiB with lower final allocated bytes, constant1413DOMnodes, and shared transfer capacity20.06->32.06MiB. These are overlapping allocator views, not additive RSS or proof that one flag solves the parent failure.",
+  "hypothesis": "The previously installed-runtime-verified4MiB semi-space policy bounds long-run V8 new-space capacity and may reduce ordinary30-cycle RSS growth. Falsify budget sufficiency if any original closed sample still exceeds32MiB. Do not infer Blink or GPU behavior from the flag.",
+  "protocol": "Use the hash-verified run-afcnMS ordinary Workbench build and fixture. In one isolated parent append js-flags --max-semi-space-size=4 before app.ready. Preserve the exact30-cycle workload, all original assertions and original61OS observations, first-warm baseline,32MiB and2000ms budgets. Add no per-cycle diagnostic commands. After all original observations are complete take one nondeterministic detailed native dump to verify actual V8 allocation and record precise heap/DOM then. No forcedGC or cacheclear.",
+  "control": "Existing completed same-build untraced run-afcnMS is the default-policy control. Preserve its failure and all original sources. Compare all six static PNGs exactly, native allocator sizing, actual workload coverage and budget verdict. Do not rerun unchanged six-cycle experiments.",
+  "limits": "Diagnostic startup configuration only. One candidate parent is neither30cycles x3 qualification nor performance-policy adoption. Product configuration remains unchanged. Even a memory PASS requires steady CPU/GC stalls/input/600frame workloads and larger Studio workload qualification before adoption. Failure remains failure; do not select favorable samples or increase the baseline."
+}

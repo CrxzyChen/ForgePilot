@@ -1,0 +1,15 @@
+{
+  "version": "r10-physics-definition-identity/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "bodyFields": ["body type", "damping", "gravity scale", "primitive shape", "collider material", "collision/sensor flags", "collider mass definition", "contact skin", "local collider pose"],
+  "worldFields": ["dimension", "capacity", "gravity", "integration parameters"],
+  "excluded": ["semantic IDs", "backend handles", "body world pose", "velocity", "islands", "contacts", "solver caches", "diagnostic counters"],
+  "expectations": [
+    "Definition fingerprints remain stable across simulation, motion commands and semantic ID changes",
+    "Changing any supported authored shape/configuration changes the body fingerprint",
+    "Host restore requires matching world definition and unchanged source-initial body definitions",
+    "Runtime-born body definitions must match a current physical prefab's component name and complete definition, not only motion kind",
+    "Source catalogs are indexed once per cold restore; ordinary ticks do not compute these fingerprints"
+  ],
+  "boundary": "Current script SDK exposes velocity/impulse/character movement, not authored physics definition edits. Future SDK configuration edits must version this source contract. This does not yet prove prefab instance mapping or open host file restore."
+}

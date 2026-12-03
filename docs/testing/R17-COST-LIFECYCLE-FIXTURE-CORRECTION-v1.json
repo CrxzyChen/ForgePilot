@@ -1,0 +1,19 @@
+{
+  "identity": "r17-cost-lifecycle-fixture-correction/1",
+  "frozenBeforeRerun": true,
+  "originalGate": "artifacts/engine-functional/R17/cost-lifecycle/run-5jVESb/result.json",
+  "originalActorSha256": "d5a86ffbe71de8fc9a2e04dde86f891dc4da3d89607b8cbe40f1741920630c87",
+  "originalOutcome": "1/5; three incorrect ordinary checkpoint-vs-physics-save assumptions and one facade-prototype interception error; original FAIL retained",
+  "corrections": [
+    "Use the actual runtime-host class prototype for a controlled delayed resourceCost RPC; the workspace export is a composition object.",
+    "Explicit save uses checkpoint_physics; a failing full checkpoint command does not prove this adapter unavailable. Recovery must reach an intentionally rejecting storage callback with the exact sentinel error. No persistence success, full solver rollback or external I/O claim."
+  ],
+  "unchanged": [
+    "Three source presets",
+    "Failed preparation null source revision",
+    "Detachment, restore preparation and close cleanup",
+    "Actual owner retirement stale-read rejection",
+    "Invalid/unimplemented domains and full envelope guard"
+  ],
+  "formalAdmission": false
+}

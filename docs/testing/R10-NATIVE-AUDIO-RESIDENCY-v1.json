@@ -1,0 +1,22 @@
+{
+  "fixtureRevision": "native-audio-residency/1",
+  "acceptanceId": "P62-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "budgets": {
+    "encodedBytes": 26214400,
+    "decodedClipBytes": 67108864,
+    "residentBytes": 268435456,
+    "inFlightPerLane": 1
+  },
+  "expectations": [
+    "Native PCM residency reuses the hash-verified bounded decoder; cold reads and decoding run in shared resource pool, never poll caller",
+    "Same path and content hash aliases share one immutable PCM allocation; 100 stable polls add zero read/decode submissions",
+    "Rodio sources share PCM and independently support frame offsets, looping, end and seek without sample copies",
+    "Eviction releases cache ownership but live voice cursors remain charged until the final Arc drops; reloading cannot bypass the resident budget",
+    "Catalog changes validate atomically, invalidate obsolete content and reject stale asynchronous results; failures are memoized until explicit invalidation",
+    "Changing the polled resource does not deadlock the single loading lane; canceled blocked work does not start a replacement until the old job exits",
+    "Existing native decoder and package-verification tests remain passing"
+  ],
+  "qualification": "NOT_RUN",
+  "scope": "CPU residency and playback source; default native window and Studio device consumers remain separate work"
+}

@@ -1,0 +1,19 @@
+{
+  "identity":"r17-player-diagnostic-commands/11",
+  "status":"FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases":["P88-02-C1","P88-02-C3","P88-02-C4"],
+  "nativeContract":"docs/design/R17-MESH-UPLOAD-EVENTS-v1.json",
+  "selection":"Explicit native-player-diagnostic-session/11 selects native-player-control/10 and adds player.diagnostics.mesh-uploads. Sessions1..10 keep existing selections and reject this operation. Session11 inherits all session10 reads, audio, source verification and witnessed close. No implicit upgrade, observer polling, retries or history.",
+  "admission":"Exact native-player-mesh-upload-events/1 nested keys/literals, safe nonnegative counters and current source-context shape. mesh-instance carries exact148bytes, semantic render/object/mesh/material identities or explicit null/partial, ordered unique final changed-output fields and declared unresolved dependencies, never private cache/part/slot handles. material-data-settings carries exact16bytes and shared binding resource roles in fixed order, canonical project-relative path/lowercase SHA256 or explicit unavailable, never a unique referring draw. Reconcile unattributed event counts with retained records and complete with dropped count. Bounded scalar error/truncation semantics; source claims are not current-file or causal proof.",
+  "bounds":{"events":256,"dataBytes":524288,"nativeFrameBytes":540672,"hostCommandBytes":1048576,"completeMcpWireBytes":3153920,"pendingNativeRequests":1,"identityAndResourceUtf8Bytes":4096,"errorScalars":1024},
+  "sampling":"Reuse native samplingv2 ordinary five-object installed-SDK fixture. Two source-byte variants; each human/source-MCP/private-app-MCP journey makes exactly512explicit reads with25ms spacing. Require both actual categories and a buffer-write in each journey. No synthetic snapshot substitution or observer-triggered upload. Zero-event attempts remain valid; fixed coverage is not a performance qualification.",
+  "acceptance":[
+    "Before production changes freeze actual human service and source-MCP session11 rejection for both project variants and all dependencies/native binary.",
+    "Admit current compiler-indexed native observations; reject at least40 malformed controls across nested shapes, semantic identities, shared resource dependencies, fields, exact bytes, counts, source context and error bounds. Controlled unavailable/failure DTOs remain labeled; synthetic GPU source session is not ordinary source proof.",
+    "Exercise exact data/frame/command/wire bounds and one-byte-over, selected version and status/request/owner correlation, fragmented transport, busy, detach, timeout and no retry. Preserve inherited tests.",
+    "Human/source-MCP/private application MCP deliver both actual categories with exact source/object/component/resource hashes, owner/project revision; stale/closed owner, unsupported old session, restart, inherited operations and normal witnessed close. Use private build without installing or replacing active user client.",
+    "Actual source/private-app tools/list includes new version, command and strict arguments; targeted types/lint and real TS/Cargo guard. Keep original case identities and failures/skips explicit."
+  ],
+  "remaining":["Workbench mesh display and source/navigation contract","controller/dynamic geometry/internal/UI and other uploads","observer overhead, capacity, memory/GPU/full R16/R17/R18 qualification"],
+  "qualification":"NOT_RUN","formalAdmission":false
+}

@@ -13,20 +13,18 @@ import { join, resolve } from 'node:path';
 
 import { StudioSettingsService } from '../studio/settings/studio-settings-service.ts';
 import { ProviderModelCatalogService } from '../studio/settings/provider-model-catalog-service.ts';
-import { StudioAssetJobBroker } from '../studio/workspace/studio-asset-job-broker.ts';
-import { StudioChangeSetService } from '../studio/workspace/studio-change-set-service.ts';
+import { StudioAssetJobBroker } from '../studio/workspace/asset-jobs/index.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
 
 const repository = resolve(process.cwd());
 const temporary = mkdtempSync(join(tmpdir(), 'ai-game-studio-p26-'));
 const projectRoot = join(temporary, 'tank-workflow');
-const scriptHostPath = join(
+const worldRuntimePath = join(
   repository,
   'target',
   'debug',
-  process.platform === 'win32'
-    ? 'project-script-host.exe'
-    : 'project-script-host',
+  process.platform === 'win32' ? 'game-runtime.exe' : 'game-runtime',
 );
 const kernelCliPath = join(
   repository,
@@ -68,7 +66,7 @@ const png = Buffer.from(
 );
 
 try {
-  cpSync(join(repository, 'examples', 'tank-arena'), projectRoot, {
+  cpSync(join(repository, 'fixtures', 'authoring', 'tank-arena'), projectRoot, {
     recursive: true,
   });
   rmSync(join(projectRoot, '.git'), { recursive: true, force: true });
@@ -81,16 +79,18 @@ try {
   const registry = new StudioCommandRegistry({
     projectRoot,
     kernelCliPath,
-    scriptHostPath,
+    worldRuntimePath,
   });
   const discovered = registry.execute('test.discover').data as Array<{
     path: string;
   }>;
   assert.equal(discovered.length, 1);
-  const testResult = registry.execute('test.run', {
-    test: discovered[0]!.path,
-    ticks: 2,
-  }).data as { status: string };
+  const testResult = (
+    await registry.executeAsync('test.run', {
+      test: discovered[0]!.path,
+      ticks: 2,
+    })
+  ).data as { status: string };
   assert.notEqual(testResult.status, 'failed');
 
   registry.execute('debug.breakpoint.set', {
@@ -100,10 +100,12 @@ try {
   registry.execute('debug.watch.set', {
     path: 'tank:player/core:transform2d.position',
   });
-  const debugResult = registry.execute('test.run', {
-    test: discovered[0]!.path,
-    ticks: 3,
-  }).data as {
+  const debugResult = (
+    await registry.executeAsync('test.run', {
+      test: discovered[0]!.path,
+      ticks: 3,
+    })
+  ).data as {
     pausedAt?: {
       callStack?: unknown[];
       scopes?: Record<string, unknown>;
@@ -227,7 +229,27 @@ try {
   let voiceRequests = 0;
   let modelCatalogRequests = 0;
   let lastRequestBody = '';
-  const wav = Buffer.from('524946462400000057415645666d7420', 'hex');
+  // A complete PCM fixture is required by the current candidate decoder.
+  const sampleRate = 24000;
+  const samples = 2400;
+  const wav = Buffer.alloc(44 + samples * 2);
+  wav.write('RIFF', 0);
+  wav.writeUInt32LE(wav.length - 8, 4);
+  wav.write('WAVEfmt ', 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20);
+  wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(sampleRate, 24);
+  wav.writeUInt32LE(sampleRate * 2, 28);
+  wav.writeUInt16LE(2, 32);
+  wav.writeUInt16LE(16, 34);
+  wav.write('data', 36);
+  wav.writeUInt32LE(samples * 2, 40);
+  for (let i = 0; i < samples; i++)
+    wav.writeInt16LE(
+      Math.round(Math.sin((i * Math.PI * 2 * 440) / sampleRate) * 4000),
+      44 + i * 2,
+    );
   const fetchImpl = (async (
     input: string | URL | Request,
     init?: RequestInit,
@@ -464,7 +486,10 @@ try {
   assert.equal(generated.actualCostCny, 0.14);
   assert.equal(generationRequests, 1);
   assert.match(lastRequestBody, /"size":"1280\*1280"/u);
-  const imported = broker.select(generated.id, generated.candidates[0]!.id);
+  const imported = await broker.select(
+    generated.id,
+    generated.candidates[0]!.id,
+  );
   assert.equal(imported.status, 'awaitingImportApproval');
   assetChanges.approve(imported.importChangeSetId!);
   assetChanges.apply(imported.importChangeSetId!);
@@ -475,7 +500,7 @@ try {
   assert.equal(allText(projectRoot).includes(secret), false);
 
   const voicePending = broker.submit({
-    kind: 'audio',
+    kind: 'speechGeneration',
     parameters: { voice: 'longanhuan_v3.6', sampleRate: 24000 },
     prompt: '发现敌军，请准备战斗。',
     outputName: 'p26-voice.wav',
@@ -485,7 +510,7 @@ try {
   assert.equal(voicePending.providerId, 'aliyun-bailian');
   assert.equal(voicePending.modelId, 'qwen-audio-3.0-tts-flash');
   const voice = await broker.approveAndRun(voicePending.id);
-  assert.equal(voice.status, 'awaitingReview');
+  assert.equal(voice.status, 'awaitingReview', voice.error ?? undefined);
   assert.equal(voiceRequests, 1);
   assert.match(lastRequestBody, /"format":"wav"/u);
 
@@ -550,57 +575,6 @@ try {
   );
   assert.equal(openAiRequests, 1);
 
-  const legacyRoot = join(temporary, 'legacy-provider-project');
-  cpSync(projectRoot, legacyRoot, { recursive: true });
-  rmSync(join(legacyRoot, '.aigame', 'local', 'asset-jobs'), {
-    recursive: true,
-    force: true,
-  });
-  writeFileSync(
-    join(legacyRoot, '.ai', 'providers.json'),
-    `${JSON.stringify({
-      schemaVersion: '1.0.0',
-      providers: [
-        { id: 'local-placeholder', kind: 'local-placeholder', paid: false },
-        {
-          id: 'aliyun-bailian',
-          kind: 'external-http',
-          paid: true,
-          enabled: false,
-        },
-      ],
-    })}\n`,
-  );
-  const legacyRegistry = new StudioCommandRegistry({
-    projectRoot: legacyRoot,
-    kernelCliPath,
-    scriptHostPath,
-  });
-  new StudioAssetJobBroker({
-    projectRoot: legacyRoot,
-    registry: legacyRegistry,
-  });
-  const migratedProviders = JSON.parse(
-    readFileSync(join(legacyRoot, '.ai', 'providers.json'), 'utf8'),
-  ) as {
-    schemaVersion: string;
-    providers: Array<{ id: string; kind: string; models?: unknown[] }>;
-  };
-  assert.equal(migratedProviders.schemaVersion, '2.0.0');
-  assert.equal(
-    migratedProviders.providers.find((item) => item.id === 'aliyun-bailian')
-      ?.kind,
-    'aliyun-bailian',
-  );
-  assert.ok(
-    (migratedProviders.providers.find((item) => item.id === 'aliyun-bailian')
-      ?.models?.length ?? 0) >= 6,
-  );
-  assert.ok(
-    migratedProviders.providers.some((item) => item.id === 'openai'),
-    'Provider migration must add the built-in OpenAI adapter to older projects',
-  );
-
   const schemaTwoRoot = join(temporary, 'schema-two-missing-provider-project');
   cpSync(projectRoot, schemaTwoRoot, { recursive: true });
   rmSync(join(schemaTwoRoot, '.aigame', 'local', 'asset-jobs'), {
@@ -624,19 +598,20 @@ try {
   const schemaTwoRegistry = new StudioCommandRegistry({
     projectRoot: schemaTwoRoot,
     kernelCliPath,
-    scriptHostPath,
+    worldRuntimePath,
   });
-  new StudioAssetJobBroker({
+  const providerBytes = readFileSync(schemaTwoProviderPath);
+  const schemaTwoBroker = new StudioAssetJobBroker({
     projectRoot: schemaTwoRoot,
     registry: schemaTwoRegistry,
   });
-  const repairedSchemaTwoProviders = JSON.parse(
-    readFileSync(schemaTwoProviderPath, 'utf8'),
-  ) as { providers: Array<{ id: string }> };
+  // Discovery must not rewrite project authority merely by constructing/reading a broker.
   assert.ok(
-    repairedSchemaTwoProviders.providers.some((item) => item.id === 'openai'),
-    'Schema 2 projects created before OpenAI support must be repaired too',
+    schemaTwoBroker.providers().some((item) => item.id === 'openai'),
+    'Built-in provider discovery remains available without rewriting project files',
   );
+  assert.deepEqual(readFileSync(schemaTwoProviderPath), providerBytes);
+  schemaTwoRegistry.dispose();
 
   const cancelRoot = join(temporary, 'cancel-project');
   cpSync(projectRoot, cancelRoot, { recursive: true });
@@ -647,7 +622,7 @@ try {
   const cancelRegistry = new StudioCommandRegistry({
     projectRoot: cancelRoot,
     kernelCliPath,
-    scriptHostPath,
+    worldRuntimePath,
   });
   const waitingFetch = ((_input: string | URL | Request, init?: RequestInit) =>
     new Promise<Response>((_resolve, reject) => {
@@ -680,8 +655,8 @@ try {
   assert.equal((await cancellation).status, 'cancelled');
 
   rmSync(join(projectRoot, 'tests'), { recursive: true, force: true });
-  assert.throws(
-    () => registry.execute('test.run', { ticks: 1 }),
+  await assert.rejects(
+    async () => await registry.executeAsync('test.run', { ticks: 1 }),
     /项目中没有可运行的测试/u,
   );
 
@@ -738,7 +713,7 @@ try {
         },
         dynamicallyDiscoveredModel: dynamicallyDiscovered.modelId,
         secureMainProcessBridge: true,
-        legacyConfigMigrated: true,
+        providerConfigReadOnly: true,
         secretRedacted: true,
       },
       specializedEditors: ['material', 'animation', 'prefab'],

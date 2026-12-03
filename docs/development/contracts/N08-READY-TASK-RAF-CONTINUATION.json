@@ -1,0 +1,33 @@
+{
+  "identity": "n08-ready-task-raf-continuation/1",
+  "status": "FROZEN_BEFORE_REVISION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ready-task-slot-before-v5kbkcue\\viewport-presentation-scheduler.ts",
+      "sha256": "754c4fbc21b2e8045e570d96e11a0234324ee96b7f45cb26d6b50d7df62de603"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ready-task-slot-before-v5kbkcue\\EngineViewport.tsx",
+      "sha256": "80c516e79f39be4b193d1f877d7e5203b81d255ebf28804555385ddc27eef952"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-ready-task-presentation.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ready-task-slot-before-v5kbkcue\\check-ready-task-presentation.mjs",
+      "sha256": "ac1add3d36b91218fe98f34fdcd7fd582164bf5e83ca55904640a635d05904a3"
+    }
+  ],
+  "basis": "docs/development/contracts/N08-READY-TASK-PRESENTATION.json",
+  "failedInputs": [
+    "artifacts/engine-functional/N08/input-diagnostics-off/run-1iVgfS/result.json",
+    "artifacts/engine-functional/N08/input-diagnostics-off/run-TpoNGF/result.json"
+  ],
+  "change": "Do not suppress the existing RAF draw after a successful task presentation. RAF must check the current committed frame and existing main GPU completion fence normally. Keep at most one successful task presentation per RAF interval and the unchanged two0/4ms preparation tasks. No additional scheduler handles or CPU busy polling. Guard reentrant requestPreparation while presenting. Default/no-callback callers unchanged. Bound is one RAF draw and at most one successful task draw per interval, not slot replacement.",
+  "required": [
+    "Original RAF-only scheduler tests unchanged; new continuation tests with post/during successful requestPreparation, errors and stale handles",
+    "Existing whole-frame PNG/pointer/pending/readback/device/retirement assertions and actual task-present counts",
+    "Original ordinary600warmup120input100ms budget; retain both failed slot-replacement windows"
+  ],
+  "qualification": "NOT_RUN"
+}

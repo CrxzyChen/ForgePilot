@@ -1,0 +1,15 @@
+{
+  "identity": "n08-ordinary-input-entry/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "inherits": "docs/development/contracts/N08-INPUT-COMPOSED-MARKER-V2.json",
+  "entry": "Use existing window.aiGameStudio.workspace.runtimeInput(input, expected) with projectRoot/sessionId/generation from owned runtime and project. This is the exact existing Workbench onInput bridge. Observe semantic acceptance and composited pixels; do not call it physical keyboard testing.",
+  "comparison": "Original workspace.execute(runtime.input) remains a separately retained compatibility route and is measured unchanged after eliminating duplicate authoring/SCM refresh. Never substitute this new collector for its prior failures.",
+  "bounds": "Identical1198objects32actors4parts,600warmup120alternatinginputs,full1280x720DPI1viewport,1pixelcompositedPNG,2secondactiondeadline,100msP95upperbound. Command and observer costs reported separately but neither subtracted from qualification.",
+  "checks": [
+    "Input receipt retains action/value/source/auditId/inputSequence",
+    "Expected project/session/generation is provided, stale identity rejected by existing production path",
+    "Original full-world commit ledger, reliable audio balance, normal stop and PID/birth retirement retained"
+  ],
+  "qualification": "NOT_RUN; no full preset/DPI profile or physical input claim."
+}

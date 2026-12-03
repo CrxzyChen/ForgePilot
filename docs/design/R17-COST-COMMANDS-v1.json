@@ -1,0 +1,15 @@
+{
+  "identity": "r17-cost-commands/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "selection": "Optional costObservation='native-cost-observation/1' on ordinary runtime.start/run and runtime.restart. Omission disables observation for the new session; unknown versions/types reject before replacing a live session. Selection persists across a scene transition within that session.",
+  "read": "runtime.read_costs takes exactly one domain: systems, resource-fingerprints, resource-decode, gpu-residency or backend-phases. Last three return explicit UNAVAILABLE/NOT_IMPLEMENTED. Supported domains return NO_SESSION, DISABLED, NOT_SAMPLED or OBSERVED, always qualification=NOT_EVALUATED. An incomplete inner observation remains explicitly incomplete.",
+  "systemSample": "Latest admitted native advance only, retaining native session/revision/sequence, start/committed-through Tick, failed-Tick flag and native-system-cost/1 data. Call success is not Tick commit. Read does not advance or enable observation. Exact native retries and default execution remain unchanged.",
+  "resourceSample": "Latest compiler preparation only: open, replace-scene, save-revision or restore, with manifest path, source project revision when preparation succeeds, PREPARED/FAILED and native-resource-fingerprint-cost/1 data. Source revision differs from execution revision; label both. No repeated resource payload in every Tick/publication.",
+  "bounds": {"innerSystemBytes": 524288, "innerResourceBytes": 524288, "selectedCommandBytes": 1048576, "history": "One selected domain per read; no combined unlimited history. Native collectors retain their frozen row/byte budgets. The full MCP envelope has its separate existing admission mechanism."},
+  "lifecycle": "Worker selection participates in pool configuration. Controller stop/restart clears old system samples and disables selection until explicitly reselected. Resource observation is owned by the session's latest preparation, not compiler cache entries. Reads verify the owner generation/identity after awaiting Worker data; source or session changes cannot relabel old results.",
+  "acceptance": ["Original ordinary-entry baseline is preserved with unsupported read/selection errors", "Three presets through direct registry, source MCP and ordinary private packaged Rust/Electron MCP", "Default disabled, enabled system/resource records, unsupported domains explicit, repeated reads detached", "Advance updates sample identity/Tick; invalid selection preserves current session; restart omission disables; stop returns NO_SESSION", "Source files unchanged and complete MCP replies retained", "Actual TS/Cargo dependency guard and relevant original host/control regressions"],
+  "limitations": "This adds ordinary command delivery for already implemented measurements. GUI presentation, missing attribution domains, observer overhead and full performance/memory qualification remain separate work.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

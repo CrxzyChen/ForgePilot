@@ -1,0 +1,26 @@
+{
+  "acceptanceId": "P61-01",
+  "fixtureRevision": "native-scene-physics/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Ordinary scene compiler initial rigid bodies in 2D /6 and 3D /7. This is an implementation slice, not full P61-01 acceptance.",
+  "contract": {
+    "selection": "Explicit physics field: version native-scene-physics/1, dimension 2d or 3d, gravity vector, capacity 1..8192, layers array of 1..32 unique names and collidesWith name arrays. /6 requires 2d, /7 requires 3d. No persistence mailbox until full solver saves exist.",
+    "source": "Scene components are authoritative. One enabled matching transform and collider per enabled root physical object; optional matching rigidbody, otherwise fixed. Disabled, parented, duplicate, cross-dimension and orphan rigidbody configurations reject; no silent omission. Generic runtime structural creation and guest writes to physical components or their bound transforms are denied by source-derived engine write policy /2.",
+    "geometry": "Box uses positive size times positive transform scale divided by two; 2D circle and 3D sphere require equal final extents. Offset is local offset times scale. Half extents/radius .001..1000; scaled offset +/-1000. Position/rotation use native-physics/3 component pose rules.",
+    "motion": "static maps fixed, dynamic maps dynamic, kinematic maps velocity-based kinematic. Velocity +/-1000, fixed requires zero. Dynamic mass .01..1000, gravityScale +/-1000, linearDamping 0..1000. Static/kinematic require default inert mass=1, gravityScale=0, linearDamping=0. Density=1, restitution=0, friction=.5. isTrigger maps sensor. Body ID equals semantic object ID, max128.",
+    "layers": "Sort layer names to assign bits deterministically; each body's membership is its layer bit and filter is declared collidesWith bits. Both sides must permit a pair; no implicit all-layer fallback.",
+    "cost": "Cold source compilation only, O(scene components + layer count squared), plus deterministic O(bodies log bodies) sorting; cached project definition invalidates with observed scene/manifest revisions. No added Tick transport or Node work."
+  },
+  "expectations": [
+    "Ordinary project loader compiles 2D and 3D scenes, scaled boxes/balls, local offsets, mass/dynamics, sensors and layer masks from authored components without a second pose source",
+    "Fresh native processes execute compiled scenes for 120 fixed ticks; one-tick and eight-tick batches yield identical component state; motion follows velocity/gravity and write protection remains active",
+    "Invalid version/dimension/fields/layers/geometry/activation/hierarchy/capacity/orphan components/persistence reject with addressable diagnostics before a live world replaces its predecessor",
+    "No physics selection leaves previous nonphysical manifests unchanged and does not admit physical builtin components",
+    "Capability discovery reports initial scene physics only with limitations, never guest motion/query support or physical saves",
+    "Independent development Player consumes the ordinary compiled package for 120 ticks without Node. Physical observation returns explicit native-player-observation/2, components, checkpoint null and SDK_PHYSICS_SAVE_UNAVAILABLE; it must not fabricate a restorable checkpoint. Nonphysical observation retains its existing output."
+  ],
+  "motionOracle": { "initialX": 0.1, "velocityX": 1, "gravity": 0, "ticks": 120, "fixedHz": 60, "expectedX": 2.1, "absoluteTolerance": 0.00002, "batchStateComparison": "exact" },
+  "gravityOracle": { "initialY": 0, "velocityY": 0, "gravityY": -2, "gravityScale": 1, "ticks": 120, "expectedY": -4, "absoluteTolerance": 0.05, "basis": "Constant acceleration for two seconds; bounded fixed-step integration error." },
+  "command": "node scripts/check-r10-physics-project.ts",
+  "qualification": "NOT_RUN"
+}

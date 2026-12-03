@@ -1,0 +1,21 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "static-resource-async/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "commands": [
+    "cargo test -p ai-game-player --bin ai-game-player resource_lane --offline -- --nocapture",
+    "cargo test -p ai-game-player --bin ai-game-player static_resource --offline -- --include-ignored --nocapture"
+  ],
+  "artifactEnvironment": "AIGAME_STATIC_RESOURCE_ARTIFACTS",
+  "expectations": [
+    "Held background job permits 100 nonblocking polls without duplicate submissions",
+    "Cancellation prevents stale publication; replacement waits until the single active job completes",
+    "Completion and cancellation wake presentation after result publication or channel disconnection",
+    "Reordered resources preserve the live result instead of discarding it or starting duplicate reads",
+    "Actual GPU renderer with the window resource lane returns pending on cold submission and eventually presents two instances from one decode/upload",
+    "Eight warm frames perform no additional read/decode/upload; clearing references releases resident meshes",
+    "Existing hash, payload-budget and synchronous observation checks remain correct"
+  ],
+  "qualification": "NOT_RUN",
+  "limitations": "Static mesh CPU read/decode only. Cancellation discards results but cannot interrupt an ongoing filesystem/decode call. GPU upload, textures and animation remain on their existing paths. Worker count is bounded per renderer, not yet across repeated renderer destruction. No complete input latency or memory qualification implied."
+}

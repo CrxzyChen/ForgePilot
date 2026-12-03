@@ -1,0 +1,36 @@
+{
+  "identity": "r18-standalone-player-window/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "originalCases": [
+    "P91-01-C1",
+    "P91-01-C2",
+    "P92-01-C1",
+    "P92-01-C4"
+  ],
+  "sourceJourney": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\run-hcrdXs\\observations.json",
+    "sha256": "e08d656f59843d3ba72035789256086f1e74a837624dea0bebdffaf8cf4fd37e"
+  },
+  "frames": 4,
+  "tick": 144,
+  "expectedDrawables": {
+    "3d": 1152,
+    "mixed": 1153,
+    "2d": 1152
+  },
+  "modes": [
+    "ordinary",
+    "controlled-device-rebuild"
+  ],
+  "scope": "Existing byte-identical standalone game packages with actual normal PlayerApp/window/worker/renderer, bounded capture at Tick144 without inputs. Empty working directory and environment without Node/Studio. Source directories are not renamed in this run.",
+  "assertions": [
+    "Normal process exit0, four completed presented smoke frames at Tick144, wgpu surface and valid PNG.",
+    "Full expected drawable counts. 3D/mixed controller mesh resources and main/shadow submissions present, controller outputs retired on close.",
+    "Actual UI before/after retirement captured and glyph residency released.",
+    "Ordinary device recovery attempts0; controlled destruction/rebuild after frame1 attempts1. Recovered final PNG matches ordinary final PNG exactly.",
+    "All copied package bytes unchanged after normal exit. No package build or installation."
+  ],
+  "deviceScope": "Controlled explicit destruction/recreation of the owned rendering device through existing smoke hook, not physical GPU removal, admin GPU history or second audio device.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

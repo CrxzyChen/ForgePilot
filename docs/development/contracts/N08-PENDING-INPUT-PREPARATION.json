@@ -1,0 +1,35 @@
+{
+  "identity": "n08-pending-input-preparation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\Workbench.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-preparation-before-ygnr6zc5\\Workbench.tsx",
+      "sha256": "51799a9f35c6fa922c79dc33a23d17201b79922517a380f81a2bdad08625311a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-preparation-before-ygnr6zc5\\EngineViewport.tsx",
+      "sha256": "f5adbfc30dfdbb456d165b4db7bb65b05f0bfb184a4cc6aea24fa78421022f6c"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-preparation-before-ygnr6zc5\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-store.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-preparation-before-ygnr6zc5\\workbench-runtime-store.ts",
+      "sha256": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-caIu4v/capture-SYey5K/input-tail-stage-analysis.json",
+  "behavior": "Prioritize host-admitted input acceptance at the existing store presentation boundary. While current-session audit says queued/inFlight input, suppress only starting a fresh warm preparation task. Continue existing GPU candidate preparation and every ordinary RAF draw; no frame hold, no cancellation, no timers, no simulation change. Publish private pending boolean atomically with frame; do not invalidate React content solely for pending status. Unchanged task allowance, synchronized composition, resource admission and lifecycle.",
+  "checks": [
+    "Accepted input reaches presentation without RAF and stale sessions rejected",
+    "Pending-only flag notifies frame subscribers without changing content, clear/reset semantics",
+    "Real viewport pending controls preserve whole PNG, device recovery and no-starvation",
+    "Actual ordinary120 inputs and observed suppression count"
+  ],
+  "qualification": "NOT_RUN"
+}

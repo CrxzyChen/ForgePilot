@@ -1,0 +1,30 @@
+{
+  "identity": "r17-incremental-changeset-watch-scope/1",
+  "status": "FROZEN_BEFORE_WATCH_SCOPE_IMPLEMENTATION",
+  "parent": {
+    "path": "D:\\game-creator\\docs\\testing\\R17-INCREMENTAL-CHANGESET-REFRESH-v1.json",
+    "sha256": "d843049b7ddc92503b374e81d107aa4f64bfad3fe6bbc52adc7e012f39d7853a"
+  },
+  "failure": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-incremental-changeset-refresh\\candidate-0-DxPYG9\\result.json",
+    "sha256": "611de98e263b6d25d609a56613ccd8749b2984737ce1036d534f9716fd951673"
+  },
+  "events": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-incremental-changeset-refresh\\candidate-0-DxPYG9\\0-mixed-common\\refresh-events.jsonl",
+    "sha256": "d43c31bc93ef893d0f6a2d44cdf185fd75bedcaf8dff1159724331f02d628bea"
+  },
+  "nativeScopeProbe": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-incremental-changeset-refresh\\watch-scope-yHbEPf\\result.json",
+    "sha256": "049be64c5d8b167f4d253864fa6e7b5db88a54c77da879b385012d35cfa84c74"
+  },
+  "finding": "All8extra full reads follow filename-less project-root watcher events after apply. Their specific native cause is unmeasured; treating them as addressed proposal events is unsafe. The project watcher also observes unrelated transaction/source activity.",
+  "correction": "Give proposal contents their own recursive native directory watcher. Missing/unknown filenames and watcher errors inside that scope still invalidate the complete proposal view. The project watcher monitors directory/ancestor lifecycle; its filename-less events check actual directory identity and reattach/full-refresh on change, missing directory or unavailable watcher. An unchanged directory identity with a healthy dedicated watcher needs no second contents invalidation. Never ignore a filename-less event from the dedicated watcher. This supersedes only the original ambiguous project-wide missing-filename routing.",
+  "lifecycle": "Attach after service creates the directory, stat actual dev/ino identity, retire old watchers on project close/switch, reattach on ancestor/directory replacement and propagate full invalidation across the gap. Any open/error event invalidates all; later project events retry attachment. No cached record contents or mtime identity.",
+  "required": [
+    "Keep original21assertions and original zero-full-read GUI work gate.",
+    "Add real-filesystem directory create/delete/replacement and root-unknown event tests, dedicated unknown/error fallback, retired watcher callbacks and failed-attach recovery.",
+    "Repeat original history0and864 GUI journeys, external same-size/mtime edit/delete/restore, 56actions each, normal close and independent evidence verification."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,writeFileSync,readFileSync,readdirSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {desktopTarget} from '../../../studio/contracts/desktop-target.ts';
+import {writePortablePackageZip,extractPortablePackageZip} from '../../../studio/workspace/portable-package-archive.ts';
+const out=resolve('artifacts/engine-product/N12','desktop-platforms-source-'+process.argv[2]);mkdirSync(out);
+const cases=[];
+for(const [os,arch,target] of [['win32','x64','windows-x86_64'],['linux','x64','linux-x86_64'],['linux','arm64','linux-aarch64'],['darwin','x64','macos-x86_64'],['darwin','arm64','macos-aarch64']])assert.equal(desktopTarget(os,arch),target);
+for(const [os,arch] of [['win32','arm64'],['linux','ia32'],['freebsd','x64'],['darwin','unknown']])assert.throws(()=>desktopTarget(os,arch),/NATIVE_TARGET_UNSUPPORTED/);
+cases.push('explicit-target-identities-and-rejection');
+const bundle=join(out,'neutral-package'),zip=join(out,'neutral.zip');mkdirSync(join(bundle,'game'),{recursive:true});
+writeFileSync(join(bundle,'Player'),'trusted fixture executable bytes');writeFileSync(join(bundle,'game','中文 file.json'),'unicode 🧪 and exact bytes');
+writePortablePackageZip(bundle,zip,'Player');const bytes=readFileSync(zip),dest=join(out,'extracted');mkdirSync(dest);extractPortablePackageZip(bytes,'neutral-package',dest,'Player');
+assert.deepEqual(readFileSync(join(dest,'neutral-package','game','中文 file.json')),readFileSync(join(bundle,'game','中文 file.json')));assert.deepEqual(readFileSync(join(dest,'neutral-package','Player')),readFileSync(join(bundle,'Player')));
+cases.push('portable-zip-unicode-content-and-executable-mode');
+const reject=(name,mutate)=>{const copy=Buffer.from(bytes);mutate(copy);const dest=join(out,name);mkdirSync(dest);assert.throws(()=>extractPortablePackageZip(copy,'neutral-package',dest,'Player'));assert.deepEqual(readdirSync(dest),[]);cases.push(name);};
+reject('traversal-before-any-write',b=>{for(let at=b.indexOf('neutral-package');at>=0;at=b.indexOf('neutral-package',at+1))b.write('../evil-package',at);});
+reject('payload-corruption-before-any-write',b=>{const i=b.indexOf('trusted fixture');assert(i>0);b[i]^=1;});
+reject('oversized-directory-rejected',b=>b.writeUInt32LE(0xffffffff,b.length-6));
+reject('nonregular-entry-rejected',b=>{const c=b.readUInt32LE(b.length-6);b.writeUInt32LE((0o120777*65536)>>>0,c+38);});
+reject('unsupported-compression-rejected',b=>{const c=b.readUInt32LE(b.length-6);b.writeUInt16LE(8,c+10);});
+reject('truncated-metadata-rejected',b=>b.writeUInt16LE(0xffff,b.length-12));
+const alias=join(out,'aliases');mkdirSync(alias);writeFileSync(join(alias,'A'),'one');
+// ZIP records are authenticated against their central directory, including mode.
+reject('local-central-size-disagreement',b=>b.writeUInt32LE(99,18));
+writeFileSync(join(out,'result.json'),JSON.stringify({status:'PASS',cases,scope:'Portable source and archive contracts on current host; no Linux/macOS execution claim'},null,2)+'\n',{flag:'wx'});console.log('PASS',cases.length);

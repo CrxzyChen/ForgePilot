@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Studio native preview input accounting; not OS input or input-to-present timing qualification",
+  "expectations": [
+    "Each accepted input returns an audit identity and monotonically increasing sequence; audit metadata never enters native game input or checkpoints",
+    "Expose constant-size counters in runtime summary and at most 4096 ordered audit events on explicit trace reads, with exact truncation count and independent snapshots",
+    "Track accepted, submitted and applied inputs using committed Tick prefixes; failed or uncommitted inputs are never reported applied",
+    "Stop explicitly cancels unsent inputs and marks submitted inputs unconfirmed if their committed outcome is unavailable; late observed receipts may resolve unconfirmed inputs before stop completes",
+    "Restore cancels outstanding old-world inputs and separately records host-generated physical input synchronization; restarting creates a distinct audit identity",
+    "The accounting identity accepted = applied + cancelled + unconfirmed + queued + inFlight holds after each transition; rejections do not increment accepted",
+    "Normal shared Studio commands verify ordering, capacity rejection, pause/step, stop disposition and restart identity with a real native child; controlled delayed host replies verify the stop/commit race without claiming actual OS latency"
+  ],
+  "command": "node scripts/check-r10-native-studio-input-audit.ts",
+  "qualification": "NOT_RUN"
+}

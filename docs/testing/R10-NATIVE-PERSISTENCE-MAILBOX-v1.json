@@ -1,0 +1,27 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Opt-in native execution mailbox; not disk dispatch or project SDK availability",
+  "version": "native-persistence-mailbox/1",
+  "limits": { "retainedRequests": 16, "slotBytes": 64, "sequenceMaximum": 9007199254740991 },
+  "expectations": [
+    "Absent opt-in exposes no persistence SDK and emits no mailbox fields in checkpoints or ordinary Tick deltas; compiled program and process adapters accept only explicit native-persistence-mailbox/1 declarations and reject missing or undeclared checkpoint state",
+    "Committed requests have engine-generated monotonic IDs, validated slots and system ownership",
+    "Mailbox opt-in changes execution revision; removing mailbox state without the matching revision cannot restore",
+    "Failed Ticks roll back new requests, explicit outcomes, consumption and sequence together with all other state",
+    "Outcomes are explicit bounded Tick inputs, retained in the committed Tick receipt for trace recording, validated atomically before any mutation; unknown, duplicate, repeated or incompatible results reject",
+    "Pending and unconsumed completed records survive a fresh VM checkpoint restore, and replaying identical outcomes produces identical receipts and checkpoints",
+    "Only the owning system can consume its completed record; expired callback functions reject",
+    "Unchanged Ticks do not clone or emit mailbox snapshots",
+    "Session advance validates the entire outcome batch before advancing, applies it only to the first Tick, reuses the identical request receipt on retry and rejects conflicting retries",
+    "Process restore allocates a fresh session; stale-session outcomes reject even when request IDs match, while fresh-session continuation yields the same checkpoint"
+  ],
+  "remaining": [
+    "Authoring manifest propagation, TS types and SDK discovery",
+    "Player and Studio I/O dispatch and durable trace input recording",
+    "Disk commit and close race outcomes, durable idempotency",
+    "Load transition reconciliation so restoring pending save requests cannot repeat disk side effects",
+    "Window integration, full scene transitions and performance qualification"
+  ]
+}

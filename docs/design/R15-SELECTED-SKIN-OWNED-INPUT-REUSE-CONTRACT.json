@@ -1,0 +1,39 @@
+{
+  "identity": "r15-selected-skin-owned-input-reuse/1",
+  "status": "FROZEN_BEFORE_CONSTRUCTION",
+  "failure": "artifacts/engine-functional/R15/P82-01/run-6wcKZd/result.json",
+  "originalMeasurement": "artifacts/engine-functional/R15/selected-release-frames/run-mBbnEu/result.json",
+  "cpuP95Ms": 17.0553,
+  "budgetMs": 16.7,
+  "diagnostic": "artifacts/engine-functional/R15/player-render-phase-diagnostic/run-wkAO0q/result.json",
+  "observedStages": {
+    "itemsP95Ms": 4.6932,
+    "residencyAnimationP95Ms": 9.303,
+    "surfaceAcquireP95Ms": 0.0503
+  },
+  "finding": "FrameSkinCache constructs a complete vertices/palette/original-attribute byte key on every alias draw, although selected admission already retains identical immutable BoundMesh and Model owners. The neutral32actor/fourpart frame repeats those large copies/comparisons before existing exact-output reuse.",
+  "snapshots": {
+    "crates/player/src/animation_frame_skin.rs": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r15-selected-skin-input-reuse\\run-stKSDC\\animation_frame_skin.rs",
+      "sha256": "55e6f7e2ed005526ea0fcf86ce314a4f99d371262d2dcf9a418b04a12ba72ffc"
+    },
+    "crates/player/src/animation_draw.rs": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r15-selected-skin-input-reuse\\run-stKSDC\\animation_draw.rs",
+      "sha256": "7b27997b3d834b4f870052d0e60b8551ee3c722b797450da9ac627a4c3140b40"
+    }
+  },
+  "construction": "Add private frame-local selected-owner encode path keyed by strongly retained Arc<BoundMesh>, Arc<Model>, part and exact-bounds mode. First encounter still runs original full GpuSkinner input validation and packing. Subsequent calls reuse only those same unchanged owners within the same renderer/device/frame. Unselected and uncached/reference paths keep original exact-byte implementation. No SDK/public pointer/array index, pose resampling, topology/LOD/batch/workload or budget change.",
+  "budgets": {
+    "maxCombinedEntries": 256,
+    "maxCombinedRetainedBytes": 67108864,
+    "lifetime": "One renderer frame; source/model/pose owners prevent identity reuse; next frame fresh. Charge retained bounds/input/output payload without key byte copies. No GPU handle exposed."
+  },
+  "acceptance": [
+    "Original Rust identities/assertions/112ignore reasons retained and actual regression",
+    "Real GPU selected versus existing full exact-input reference packed vertices/bounds and malformed input/cancel/lifecycle parity",
+    "Original source/binary current actual neutral640drawables120warm600frames three repetitions with unchanged16.7ms/8ms",
+    "Affected original R15 and cross-round receipts refreshed; no observer qualification or favorable retries"
+  ],
+  "qualification": "NOT_RUN",
+  "caution": "The code finding is proven; contribution to measured CPU still requires actual default validation. Conservative bounds calculation is unchanged."
+}

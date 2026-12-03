@@ -1,0 +1,31 @@
+{
+  "identity": "n08-player-commit-endpoint/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/player-engine-partial-progress-tfwo6xze/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\crates\\player\\src\\main.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\player-commit-endpoint-before-brqlt2s8\\main.rs",
+      "sha256": "9fa321fbb1537c607016f275ac14ae0952abe390ba11026cf02dbf049e6b613f"
+    },
+    {
+      "path": "D:\\game-creator\\crates\\player\\src\\commit_ledger.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\player-commit-endpoint-before-brqlt2s8\\commit_ledger.rs",
+      "sha256": "a395c7e0d00714cbfb7ace8a8748d1c474a1afffa8b4ffd5ca73b589908a7e3b"
+    },
+    {
+      "path": "D:\\game-creator\\crates\\player\\src\\complete_frame_profile.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\player-commit-endpoint-before-brqlt2s8\\complete_frame_profile.rs",
+      "sha256": "4dc5d599c859a70caa1e6e1800de17d25c2eeda2955c607161d18e7e88fb11d8"
+    }
+  ],
+  "behavior": "Opt-in --profile-commits N selects1..4200 successfulnativecommits inordinary --native-window-input-trace. Rejectduplicate/missing/outofrange target,non-native,smoke/frame-profile/interactive/control/diagnostic conflicts. Ownexistingbounded43200ledger only,noCPUframeprofile/GPUqueryallocation. Exitafterordinary admittednativeTick reaches target,thenexistingworker/audio/controllerclose. Earlymanualclose,invalidledger,missingtarget orworker notclosed mustfail. Emitstructuredcommit-profile report withactualframecount,geometry,adapter,ledger andretirement.180secondwatchdogwake bounded; no extra repeatingpoll orTick/source/input changes.",
+  "required": [
+    "UnitCLIboundary/conflict/end-report/watchdog tests",
+    "Original5commit-ledger andcomplete-frame-profile tests unchanged",
+    "Realordinarymixed4200native window;fullorderedledger,600..4200 clock,14negativecontrols,normalexit/ownership/audio;noGPUorphysicalpresentclaim",
+    "Original --profile-frames4200 path retained, prior3223native endpointfailure neverrewritten",
+    "Current source-boundRelease build; noinstall/publication"
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,29 @@
+{
+  "identity": "n08-transient-render-attachments/1",
+  "date": "2026-10-22",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "measuredBaseline": "artifacts/engine-product/N08/gpu-submit-diagnosis-6kd451so/probe-popnst5z/measurement-4sq67y1j/result.json",
+  "finding": {
+    "formalFrames": 3600,
+    "resolveStoreP95Ms": 1.318912,
+    "resolveStoreSumMs": 1073.910784,
+    "totalPassSumMs": 7762.506752,
+    "dominantWork": "3D drawing, 6473.791488 ms summed. The smaller resolve/store interval is the measured candidate for removing unconsumed attachment stores; its total is not assumed to be removable.",
+    "driverSubmitP95Ms": 0.0636,
+    "priorLongTail": "The historical 68.7346 ms presentation gap was not reproduced and remains unresolved. No driver-versus-OS scheduling cause is claimed."
+  },
+  "change": "Discard only the main pass's four-sample color and depth attachments after the pass. Color still resolves to the single-sample presentation/capture target. Both transient attachments are cleared on every use and have RENDER_ATTACHMENT-only usage, with no content reader after the pass.",
+  "preserve": [
+    "4x MSAA, resolution, rendering order, shaders, depth tests, clear values and single-sample resolve/capture",
+    "Shadow depth storage and all attachments with later readers",
+    "Input/audio/window thread isolation, ordered authoritative ticks, render credit, pose validation and bounded publication",
+    "GPU errors, numeric and bounds checks, deadlines, device-loss handling, failed-session and resource retirement",
+    "Balanced power policy, clocks, present mode, scheduling priority and affinity"
+  ],
+  "validation": [
+    "Same isolated GPU marker/counter diagnostic after change, raw interval reconstruction, complete sample coverage and read-only clock telemetry; explicitly account for power-state variation",
+    "Original mixed-pipeline MSAA resize/capture test on actual GPU, explicitly running its existing ignored identity",
+    "Ordinary uninstrumented Player and Studio frame/input/lifecycle/image/device verification and window event-loop latency",
+    "Stable 60 Hz, full matrix, 60-minute and physical photon qualification remain unclaimed without their own evidence"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": "n08-interactive-pose-invalidation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baselines": [
+    "artifacts/engine-product/N08/host-services-verification-_cj1nptk/service-ordinary-results.json",
+    "artifacts/engine-product/N08/host-services-verification-bsg1c82n/service-ordinary-results.json",
+    "artifacts/engine-product/N08/host-services-verification-bsg1c82n/pose-precheck-independent.stdout"
+  ],
+  "finding": "Redraw-ready consumption alone is insufficient: one current-binary120-input window passed at62.657ms and another failed at132.8367ms; neither recorded redraw-ready consumption. Native cadence uses only execution revision/distance and every1/2/4draws; newly committed interactive pose changes can wait an additional LOD cycle after asynchronous preparation and display phase. Do not attribute the pass to the earlier correction.",
+  "change": [
+    "Only accepted and committed input invalidates the ordinary renderer pose cadence once",
+    "The existing cadence mask refreshes visible/shadow-demand actors once after invalidation; no fixture/action/object special case",
+    "Invalidation during an in-flight GPU candidate remains pending after that candidate commits",
+    "No-input cadence1/2/4, actor clock/order/source checks, GPU bounds validation, one candidate and exact-data held reuse remain",
+    "No forced all-frame full-rate animation and no relaxed sample/latency threshold"
+  ],
+  "cost": "Conservative global interactive invalidation until actor-level dependency metadata exists; changed input can cause extra visible actor deformation, which must pass unchanged CPU/GPU/input gates. No extra simulation command, channel, world traversal or pose preparation.",
+  "measurementCorrection": "Move Redraw CPU timer before newly added ready-commit admission so no callback work is omitted. Prior bsg1c82n frame CPU timings exclude this newly moved admission phase and are not current complete-frame acceptance. Keep both prior raw frame runs as limited diagnostics.",
+  "required": [
+    "In-flight invalidation is not lost",
+    "No-input cadence and stale clock rejection remain",
+    "Three fresh failed-scenario precheck windows before full current-binary Player/Studio matrix",
+    "Ordinary pose/material inputs, exact image, restore/cancel/close and real audio device lifecycle",
+    "Preserve all failed/invalidated collections and the favorable precheck; no retrospective phase selection"
+  ]
+}

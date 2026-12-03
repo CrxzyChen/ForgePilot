@@ -1,0 +1,19 @@
+{
+  "identity": "r18-rollback-proposal-audit/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "originalCases": [
+    "P92-01-C2"
+  ],
+  "failureBaseline": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-rollback-proposal-audit\\failure-baseline.json",
+    "sha256": "b90612d1967f2c7ac185b1cd544d26e3e17922b761c70b572a6c51612e92a668"
+  },
+  "contract": [
+    "After CHANGESET_ROLLBACK_CONFLICT from an addressed inverse proposal, append one changeset.rollback-proposal-validation rejected event to the owning project audit, with that original persisted change identity and fixed errorCode.",
+    "Record no submitted summary, file contents, path error details or arbitrary exception text. Do not grant approval, create a proposal or commit source on rejection.",
+    "Only this known rejection is added; preserve original errors and successful proposal/approval/apply/inverse behavior. No logging on worker scratch instances or duplicate transport logging.",
+    "Resolve the existing target on rejection only; no new read/copy work on successful proposals. If concurrent removal/replacement makes the original target unavailable, preserve the original rejection and do not fabricate target metadata."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

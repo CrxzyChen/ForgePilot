@@ -1,0 +1,14 @@
+{
+  "identity": "r16-studio-retained-owners/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "qualification": "NOT_RUN",
+  "question": "Do retired session/view/audio objects remain strongly reachable in the renderer after repeated actual close/reopen, or is the observed RSS growth outside live JS ownership?",
+  "protocol": "Two independent fresh ordinary Workbench parents,3cycles then6cycles,each ending atChromiumDPR1 after the same1/1.5/2 rotation. Reuse the current hash-verified status-containment build. Original UI200/audio32,120distinct completed captures,>=120Ticks percycle,static threeDPR pixel pairs,stale-token rejection,native/clock/audio retirement assertions stay unchanged. Keep the original30cycle runner unchanged. These are explicitly shorter ownership diagnostics,not replacements for30x3 qualification.",
+  "snapshot": "After all loop close/RSS samples and only once per parent,enable CDPHeapProfiler and stream takeHeapSnapshot(exposeInternals=true,captureNumericValue=false,reportProgress=false) chunks directly to a local file,maximum512MiB. Preserve incomplete/oversize outputs as failed diagnostics. Store exact snapshot bytes,hash,pre/post heap counters and command identity. Snapshot may triggerGC; no post-snapshot RSS enters any budget, and no later workload follows it. Existing within-run pre-snapshot32MiB assertions remain intact but never establish30cycle acceptance.",
+  "analysis": "Parse the versioned snapshot metadata,node/edge field strides and names rather than hardcoding indices. Distinguish weak edges,shallow bytes,retained paths,constructor/prototype nodes and native/embedder objects. Independent parents have unrelated object IDs; compare owner counts/types and explicit retaining paths,not IDs or absoluteRSS across parents. One-entry pinned-font warm cache is intentional. Absence of a JS owner does not prove GPU/driver/Blink allocations are freed or the original RSS budget passes.",
+  "constraints": "No cache clear,policy flag,forcedGC during workload,inputcount reduction,product source change,OS setting,installation or user-client restart. One sequential3/6 pair;no overlapping builds/checks while workload runs. All previous failures retained.",
+  "references": [
+    "https://chromedevtools.github.io/devtools-protocol/tot/HeapProfiler/",
+    "https://developer.chrome.com/docs/devtools/memory-problems/heap-snapshots"
+  ]
+}

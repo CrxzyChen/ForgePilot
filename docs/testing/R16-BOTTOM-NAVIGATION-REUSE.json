@@ -1,0 +1,11 @@
+{
+  "identity": "r16-bottom-navigation-reuse/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "source": "artifacts/engine-functional/r16-bottom-navigation/original-workbench.tsx",
+  "sha256": "0ebf74ad49e713e81a9d060aff344627ce4de58174f647f6392e99315a7a2cd2",
+  "reason": "Current main-world event-work diagnostic records50254steady HTML onclick assignments across6lifetimes. Bottom navigation is inside WorkbenchRuntimeView although its seven tabs and collapse button depend only on selected panel,problem count and stable setters. This is a specific recurring-work candidate,not proof it accounts for all50254calls or RSS growth.",
+  "baseline": "Compile exact original bottomItems and navigation JSX from the frozen Workbench source into a focused production-React Electron fixture. Bind extraction.600unchanged parent updates must produce zero native onclick assignments after initial mount; original code is expected to fail this work case. Keep interaction assertions separate.",
+  "behavior": "Preserve exact labels,order,class,aria-pressed,problem badge,collapse32 and expand max(110,current),DOM shape and originalCSS. Actual mouse,Enter,Space and focus checks;problem count changes and replacement callbacks must update. Candidate is the actual imported product component. Compare initial screenshot and geometry with baseline.",
+  "implementation": "Memoized bottom navigation receiving selected panel,problem count and existing React state setters. Default shallow comparison,no custom comparator hiding changes,no event-delegation or React/native prototype patch in product. All runtime bodies and live Tick labels remain subscribed.",
+  "limits": "Work-count and component interaction evidence are not RSS qualification. Current full Studio diagnostic required; long qualification only after a passing short diagnostic. Keep139.1015625MiB original failure and formal32/48unchanged until applicable acceptance passes."
+}

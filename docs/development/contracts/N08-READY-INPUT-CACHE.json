@@ -1,0 +1,31 @@
+{
+  "identity": "n08-ready-input-cache-retention/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ready-input-cache-before-lseqj_iu\\webgl3d-renderer.ts",
+      "sha256": "165b772aec4379da519269cf0e19383f4689332f159f7963dc9d7c7cf0c84fe9"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-ready-input-gpu.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ready-input-cache-before-lseqj_iu\\check-ready-input-gpu.mjs",
+      "sha256": "ba5da7416841dc750562554e315d543c246881758240e9a914f5f76e1d8059fc"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-ready-input-ownership.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ready-input-cache-before-lseqj_iu\\check-ready-input-ownership.mjs",
+      "sha256": "34dc2e652d54a53291edaa97be1479042c835370b964b2d3cd6c2d1727b423f5"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-KxZUhr/capture-A0mzkn/input-latency-analysis.json",
+  "baselineP95Ms": 137.834,
+  "behavior": "Retain only context-owned copied matrix and frustum caches during synchronous deliberate draw-ready replacement for same owner/scope/resources. Keep cadence/GPU/CPU abort and controller bounds clear. Always remove scoped retention marker in finally. Generic abort, error, resource/device/generation invalidation still clear all caches. Exact private-version or numeric equality admission and bounded capacity remain unchanged.",
+  "checks": [
+    "Real GPU before/after retirement matrix/frustum entries preserved and final complete PNG unchanged",
+    "Generic cancellation clears both caches",
+    "Replacement retirement failure clears retention marker",
+    "Original ready-only lifecycle and 120 ordinary inputs"
+  ],
+  "qualification": "NOT_RUN"
+}

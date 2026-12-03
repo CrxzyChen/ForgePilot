@@ -1,0 +1,13 @@
+{
+  "identity": "r17-review-close-order-control/1",
+  "status": "FROZEN_BEFORE_CONTROL",
+  "baseline": "artifacts/engine-functional/r17-review-weak-owners/candidate-UmNawq/verified.json",
+  "parentProfile": "docs/testing/R17-REVIEW-WEAK-OWNERS-v1.json",
+  "workflow": "Repeat the same current private bundle,864-history clone and256complete review/confirm/cancel cycles with the unchanged weak-reference observer and correctness assertions.",
+  "intervention": "In the private renderer only, wrap Node.prototype.removeChild. Immediately before removing a connected, open HTMLDialogElement matching .complete-change-review, call its ordinary native close(). Forward the original removeChild receiver/argument/result unchanged. Count256such pre-detach closes. All host cancellation, confirmation, source/history checks and normal app close remain unchanged. Do not change production source or native prototypes in the user's app.",
+  "hypothesis": "Current ReviewDialog uses passive useEffect cleanup, so native close can run after React removes the dialog. All256dialog WeakRefs remained alive while most editor DOM WeakRefs were collected. Moving only native close before detach tests that ordering, without assuming a particular Chromium root cause.",
+  "observation": "Same weak/DOM/heap boundaries and zero successful-call remote objectIds. No HeapProfiler, snapshots, forcedGC, manual memory pressure, delayed selected readings, new history or omitted business assertions. Preserve this control even if it has no effect; do not retry for a preferred memory result.",
+  "admission": "A positive weak-collection/memory signal permits a production lifecycle-order fix with its own current build and regressions. A negative signal rejects this hypothesis; do not adopt the workaround or infer non-leakage.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

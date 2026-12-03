@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {copyFileSync,mkdtempSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {build} from 'esbuild';
+import {hashFile,runEngineGate} from '../engine/evidence.ts';
+
+const contractPath=resolve('docs/development/contracts/N08-UI-CANVAS-POOL.json');
+const contract=JSON.parse(readFileSync(contractPath,'utf8')),baseline=JSON.parse(readFileSync(contract.baseline,'utf8'));
+assert.equal(hashFile(baseline.snapshot),baseline.sha256);
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/ui-canvas-pool-'));
+const compiled=await build({entryPoints:['scripts/engine-product/ui-canvas-pool-probe.mjs'],outfile:join(out,'renderer.js'),bundle:true,platform:'browser',metafile:true,logLevel:'silent',plugins:[{name:'frozen-canvas-surface',setup(api){api.onResolve({filter:/^frozen-ui-canvas-pool-baseline$/},()=>({path:baseline.snapshot,namespace:'frozen-canvas'}));api.onLoad({filter:/.*/,namespace:'frozen-canvas'},()=>({contents:readFileSync(baseline.snapshot,'utf8'),loader:'ts',resolveDir:resolve('studio/electron/renderer')}));}}]});
+const font=resolve('third-party/ai-game-sans-sc/AIGameSansSC.ttf');copyFileSync(font,join(out,'font.ttf'));
+writeFileSync(join(out,'index.html'),'<!doctype html><meta charset="utf-8"><script src="renderer.js"></script>');
+const main=join(out,'main.mjs');
+writeFileSync(main,`import {app,BrowserWindow} from 'electron';import {writeFileSync} from 'node:fs';
+const out=${JSON.stringify(out)},kind=process.argv[2];app.setPath('userData',out+'/user-'+kind);
+app.whenReady().then(async()=>{let win,result;try{win=new BrowserWindow({show:false,webPreferences:{contextIsolation:true,nodeIntegration:false}});await win.loadFile(out+'/index.html');result=await win.webContents.executeJavaScript('window.checkCanvasPool('+JSON.stringify(kind)+')');result.versions=process.versions;}catch(error){result={status:'FAIL',kind,error:String(error.stack??error)};}finally{writeFileSync(out+'/'+kind+'.json',JSON.stringify(result,null,2));win?.destroy();app.exit(result.status==='PASS'?0:1);}});`);
+const electron=createRequire(import.meta.url)('electron');
+const kinds=['context-reuse-empty-state','bounded-exclusive-idle-ownership','document-loss-and-failure-isolation','nine-lifetime-exact-surface-parity'];
+await runEngineGate('N08','engine-product-development/1','ui-canvas-pool','REAL_CANVAS_REUSE_NOT_MEMORY_QUALIFICATION',kinds.map(kind=>({id:kind,async run(){
+ const env={...process.env};delete env.ELECTRON_RUN_AS_NODE;delete env.NODE_OPTIONS;
+ const child=spawn(electron,[main,kind],{env,windowsHide:true,stdio:['ignore','pipe','pipe']});let stderr='',timedOut=false;
+ child.stderr.on('data',b=>stderr+=b);const timer=setTimeout(()=>{timedOut=true;child.kill();},45000);
+ const exit=await new Promise((yes,no)=>{child.once('close',yes);child.once('error',no);}).finally(()=>clearTimeout(timer));
+ writeFileSync(join(out,kind+'-process.json'),JSON.stringify({exit,timedOut,stderr},null,2));
+ const receipt=join(out,kind+'.json'),result=JSON.parse(readFileSync(receipt,'utf8'));
+ assert(!timedOut);assert.equal(exit,0,JSON.stringify(result));assert.equal(result.status,'PASS');return{receipt};
+}})),[process.argv[1],contractPath,contract.baseline,baseline.snapshot,electron,font,...Object.keys(compiled.metafile.inputs).filter(p=>!p.startsWith('frozen-canvas:'))],()=>readdirSync(out,{withFileTypes:true}).filter(e=>e.isFile()).map(e=>join(out,e.name)));
+console.log(JSON.stringify({raw:out}));

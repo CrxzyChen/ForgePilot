@@ -1,0 +1,20 @@
+{
+  "identity": "n08-animation-clock-conversion/1",
+  "status": "FROZEN_BEFORE_CANDIDATE",
+  "createdAt": "2026-10-20T08:38:04.842040+00:00",
+  "productionChanged": false,
+  "qualification": "NOT_RUN",
+  "basis": "Measured native animation controller preparation0.409ms,actions0.289ms,event preparation0.165ms. All use already decoded Clock through evaluate, which constructs an intermediate JSON graph and deserializes Instance for time evaluation. Measure eliminating this exact conversion, not an unvalidated cache.",
+  "candidate": "Borrow one-call InstanceTime fields from typed Clock. Existing Instance API delegates to identical shared instance_position validation/calculation body. Keep initial strict Clock JSON decoding and all instance/rate/precision/overflow validation; no persistent state/cache/protocol/SDK or renderer change.",
+  "validation": "All64 original animation tests with exact source-derived identities plus84 boundary comparisons (including nonfinite, signedzero, invalididentities, precision/rates) and120 alternating batches x128 original/candidate equal-result comparisons. Runtime caller patch is isolated and explicitly not yet compiled. >=25% local conversion gain permits subsequent runtime candidate only; ordinary correctness/latency acceptance still required.",
+  "scope": "Synthetic pretyped clock conversion cost only; no claim that128calls is an observed fullframe count, no end-to-end speedup. Retain failed tests/logs; no benchmark retry for favorable timing.",
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\probe-animation-clock-conversion.py": "a9cc71c956e53813d1de0da08574467224b41bb4a71f25bf3115a6e07eab8611",
+    "D:\\game-creator\\scripts\\engine-product\\animation-clock-conversion-probe.rs": "155faf1bae81f236c335f2bf12b76ee878b0cf17bd957945664b8ad143b00753",
+    "D:\\game-creator\\crates\\engine-runtime\\src\\native_execution\\animation_clock.rs": "ca039f3ce0ed0c3e8a398ae2fe165d2bea78d38b38f5eda1e3a7387bf91a61af",
+    "D:\\game-creator\\crates\\animation\\src\\animation_instance.rs": "6dad9c2fd881ae88f77650e6a04cc09fb9898bd783dc690645bf6945ef0d61af",
+    "D:\\game-creator\\Cargo.toml": "445ce7d1fe6aba71ea7470bccd70d208b6d91933505e4cdbbd50a4057c8c6b84",
+    "D:\\game-creator\\Cargo.lock": "786b6410f3706092f3f9b0911a3eeb3e9b26352513a837f0750564e69ae376e1",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\native-compound-cost-check-ji7hmB\\world-commit-phases-analysis.json": "b156736b9feb5ebbb0563644ce524cbf53b5515293fb79f39c1fdc022af7f727"
+  }
+}

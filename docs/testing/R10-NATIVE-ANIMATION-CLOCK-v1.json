@@ -1,0 +1,11 @@
+{
+  "version": "r10-native-animation-clock/1",
+  "selection": "native-animation-clocks/1 compiled program capability",
+  "sdk": ["readAnimation(instanceId)", "controlAnimation({instance,control:{op,...}})"],
+  "commands": ["pause", "resume", "seek", "speed", "play"],
+  "semantics": "Source-bound static instances; engine-owned flat component clocks; commands ordered within Tick and applied after guest success; reads observe committed clocks evaluated at current fixed Tick",
+  "bounds": {"instances":4096,"animations":256,"clipsPerAnimation":256,"commandsPerTick":256},
+  "assertions": ["independent clocks and permissions", "pause/resume/seek/speed/play continuity", "guest failure rolls back state and discards commands", "stale SDK scope rejected", "source-bound checkpoint continuation and forged clock rejection"],
+  "exclusions": ["ordinary project manifest/compiler admission", "renderer projection", "events", "dynamic prefab clocks", "full animation acceptance"],
+  "qualification": "NOT_RUN"
+}

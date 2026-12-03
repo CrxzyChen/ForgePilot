@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "fixture": "fixtures/r10/native-render-2d via ordinary development build",
+  "command": "node scripts/check-r10-native-worker-cancel.ts",
+  "report": "artifacts/r10-native-worker-dispatch-v2/run-*/result.json",
+  "expectations": [
+    "Existing complete 500ms hold and close cases remain passing",
+    "At Tick120 an injected worker hold allows four ordered Winit dispatch events",
+    "A separate cancellation event is acknowledged within100ms without closing the window",
+    "The in-flight Tick aborts with SDK_EXECUTION_CANCELLED, last committed and presentation ticks remain120",
+    "Cancellation completion is recorded within1000ms; at the probe scheduled150ms after cancellation the window and renderer still exist, cancellation is complete and worker released",
+    "Only the later verification event ends the probe window; this is not a user cancellation closing the window"
+  ],
+  "scope": "Development correctness and controlled Winit responsiveness; not real OS F8 input, 512-object release qualification, accepted/applied input conservation or input-to-visible latency. No performance threshold is relaxed."
+}

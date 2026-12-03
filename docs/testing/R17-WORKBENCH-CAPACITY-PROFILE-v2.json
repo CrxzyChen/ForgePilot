@@ -1,0 +1,46 @@
+{
+  "identity": "r17-workbench-capacity-profile/2",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "authority": [
+    "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+    "docs/design/R17-WORKBENCH-COMPLETE-REVIEW-CONTRACT-v2.json",
+    "docs/design/R17-WORKBENCH-REVIEW-REVISION-CONTRACT-v2.json"
+  ],
+  "scope": "Actual private ordinary Electron desktop complete-review capacity scenarios, with diagnostic control CPU/memory/latency samples. Source/2D fixture only; not full R17/R18 performance qualification or every editor journey.",
+  "fixture": "Current verified ordinary private resource-review build and neutral current Game SDK project, copied into a new owned directory. One proposal contains the complete set, with real text before/after and addressed inverse. No transaction splitting, clipping, fallback or forced GC.",
+  "scenarios": [
+    {
+      "id": "one-inline-boundary",
+      "files": 1,
+      "bytesPerFile": 262144,
+      "unit": "ASCII UTF8 bytes"
+    },
+    {
+      "id": "sixteen-medium-files",
+      "files": 16,
+      "bytesPerFile": 131072,
+      "unit": "ASCII UTF8 bytes"
+    },
+    {
+      "id": "two-large-complete-files",
+      "files": 2,
+      "bytesPerFile": 3145728,
+      "unit": "ASCII UTF8 bytes"
+    }
+  ],
+  "rationale": "Exercise the existing 256KiB inline representation boundary, full sixteen-operation/file cardinality with 2MiB aggregate and larger separately delivered files totaling 6MiB. All submitted operation inputs remain below the unchanged4MiB per-operation limit, and selected bytes remain below32MiB per side. These three admitted profiles do not assert maximum aggregate capacity.",
+  "procedure": "Run each fixed scenario once in the declared order. Ordinary renderer propose -> default v2 common review -> complete metadata confirmation -> each complete file confirmation after actual Monaco readiness -> approve -> apply -> propose addressed inverse -> same full review -> apply inverse. Verify exact file length/hash after apply, absence after inverse and exact final project fingerprint. Preserve errors and partial counts; no retry-to-green inside a run.",
+  "measurement": "Observe actual main IPC durations (including async wait), main process CPU/memory and event-loop-delay histogram. Every50ms sample process.memoryUsage, resourceUsage and app process metrics, plus boundary samples. Retain raw samples, versions, actual CPU/OS and window dimensions. Sampled working sets are not a proven peak; maxRSS is used only if available and its units are documented. IPC requestApproval includes automated renderer review time and must not be called pure approval latency. Electron process memory is reported in its own named units; do not add it to Node RSS or infer child RSS. Main event-loop delay is diagnostic, not real user input latency.",
+  "limits": {
+    "ordinaryColdProposalMs": 60000,
+    "perWaitWatchdogMs": 60000,
+    "reviewSessionTtlMs": 300000,
+    "outerWatchdogMs": 600000,
+    "rawSamplesMax": 20000,
+    "mainRssSafetyBytes": 1073741824
+  },
+  "classification": "Proposal60s and main RSS1GiB retain original R17 scope. The per-wait and outer watchdogs bound the observer; timeout means incomplete/failed evidence, never product performance PASS. Remaining stage durations and main event-loop delay are diagnostic; no invented experience threshold or moving threshold after failure. Each full metadata/file review must finish within the unchanged fixed TTL.",
+  "expected": "All three complete scenarios apply and restore exactly. Any original runtime guard rejection, incomplete metadata/file presentation, expiry, failed apply/inverse or missing scenario is recorded as a real failure. This baseline admits performance implementation; it does not require all later qualification targets to pass.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

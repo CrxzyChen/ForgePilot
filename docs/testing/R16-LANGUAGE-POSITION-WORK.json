@@ -1,0 +1,11 @@
+{
+  "identity": "r16-language-position-work/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "parent": "docs/architecture/0027-framework-owned-runtime-performance.md",
+  "evidence": "artifacts/engine-functional/R16/ui-audio-retainer-diagnostic/run-Ukm9rA/result.json",
+  "problem": "Actual Workbench repeated reference queries allocate source-prefix line arrays for each symbol; search also splits the whole source for each match. The separate heap sampler attributes over1GiB estimated temporary allocation to these reference paths in8cycles.",
+  "change": "Index newline offsets once per actual read source within the current operation. Binary-search UTF16 line/column and reuse line boundaries for previews. Do not introduce a persistent metadata-only cache or suppress refreshes.",
+  "invariants": ["Exact symbol/reference/filter results and one-based UTF16 positions, including CRLF and missing-id first-position behavior", "Exact trimmed search previews and5000-match cap", "Same-size/same-mtime external edits observed on the next query", "Borrowed source text and current project files remain unchanged"],
+  "workBudget": "For neutral200objects and400search matches, observed newline-split input characters must be <=8times the input source characters per operation. This specifically guards repeated line-array allocation, not all language-service complexity or full R16 timing/RSS.",
+  "limits": "Keep original editor assertions and the same full lifecycle fixture, including its exported/negative JSON artifacts. This change does not establish that all workspace snapshot file I/O is bounded or that the32MiB lifecycle budget passes."
+}

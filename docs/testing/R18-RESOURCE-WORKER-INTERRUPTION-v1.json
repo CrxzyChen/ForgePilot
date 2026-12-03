@@ -1,0 +1,33 @@
+{
+  "identity": "r18-resource-worker-interruption/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "sourceJourney": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\run-hcrdXs\\observations.json",
+    "sha256": "e08d656f59843d3ba72035789256086f1e74a837624dea0bebdffaf8cf4fd37e"
+  },
+  "workerSource": {
+    "path": "D:\\game-creator\\studio\\model\\model-import-preview-worker.ts",
+    "sha256": "489840b8694ceb955f5600c4c840c6904b113baa630f0f59228d14ababa6730a"
+  },
+  "presets": [
+    "3d",
+    "mixed"
+  ],
+  "originalCases": [
+    "P91-01-C2",
+    "P92-01-C3"
+  ],
+  "scope": "Actual animation-resource preview executor and current worker/builder on unchanged complete projects. A private source-derived worker emits the already-supported reading progress after its first real project read; no delay or fake resource result. Abort at that boundary, await child closure, recover using the untouched default worker.",
+  "assertions": [
+    "Two real active workers admitted; third task receives original BUSY rejection.",
+    "Each instrumented worker records its actual first project read before abort; CANCELLED rejection and task.closed required.",
+    "No old successful resource delivery; two default-worker recovery tasks both succeed after cancellation, with32actors/384corners and matching identities.",
+    "Project source bytes unchanged; generated worker is test-only and never selected through renderer/project input."
+  ],
+  "limits": [
+    "Boundary is actual source reading inside resource preparation, not cancellation of every nested native I/O stage.",
+    "The instrumented worker adds one progress event/read witness; no timing, GPU or memory qualification."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

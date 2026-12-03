@@ -1,0 +1,11 @@
+{
+  "identity": "n08-joint-matrix-reuse-numeric/1",
+  "strictDiagnostic": "artifacts/engine-functional/N08/joint-matrix-reuse-gpu/run-xmlFuS/result.json",
+  "status": "BITWISE_DIAGNOSTIC_FAILED_EXISTING_NUMERICAL_CONTRACT_SEPARATE",
+  "existingAuthority": [
+    "scripts/engine/check-r15-controller-async-pool.ts: actual GPU full-field absolute error <1e-5",
+    "scripts/engine/check-r15-controller-morph-gpu.ts: actual GPU/native morph absolute error <3e-5"
+  ],
+  "clarification": "Initial new diagnostic chose bit equality, stricter than the unchanged existing GPU contract; it failed and remains FAIL with its original assertions/source. Separate derived measurement applies the existing stricter1e-5 absolute bound to every finite lane and resulting bounds, retains nonfinite classes and identical validation decisions, and counts every bit/signedzero difference. No original test or runtime validation threshold is changed. Passing numerical admission does not mean bitwise equivalence.",
+  "observed": "90comparisons/552960fields:55bit differences,0signedzero differences,maximum7.450580596923828e-9;54valid and36rejected cases match. No performance decision from this result. Actual ordinary PNG and original pool/lifecycle assertions remain required."
+}

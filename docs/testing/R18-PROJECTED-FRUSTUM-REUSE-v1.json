@@ -1,0 +1,10 @@
+{
+ "identity":"r18-projected-frustum-reuse/1","status":"FROZEN_BEFORE_FAILURE_BASELINE",
+ "originalCases":["P91-02-C1","P91-02-C3"],
+ "evidence":"artifacts/engine-functional/r18-current-720p-profile/verified-wtPpfG/record.json",
+ "failure":"Every visibleFor invocation computes a fresh projection*model matrix before the existing numeric frustum cache can recognize unchanged input. Current720p mixed profile attributes625.502ms inclusive sampled intervals to visibleFor over10.198621seconds; this is sampled attribution, not exact CPU or a promised saving.",
+ "scope":"Reuse validated private model-matrix versions and two context-owned projection versions for main/shadow. Frustum rows may use those versions instead of recomputing/comparing the combined matrix. Versions are opaque internal tokens resolving only to private copied Float32 matrices; never SDK/IPC fields or mutable DTO identity. Keep the legacy numeric path for unretained entries. Exact bound, depth and outline checks remain. Failed or changed model inputs retain original matrix validation; cold/changed frustum results use the unchanged multiplication and conservative-frustum oracle.",
+ "capacity":"Retain existing4096model/8192frustum row and4MiB per-cache limits. Charge token/matrix ownership conservatively. Projection versions are limited to main/shadow. Finish prunes unseen rows; clear/generation/context retirement releases all cache-owned versions. No unbounded history or strong DTO/GL/resource reference in tokens.",
+ "verification":"Before editing, record fresh multiplication counts for actual current3d fixture static primitive transforms under unchanged main/shadow views. After repair require zero warm unchanged multiplications, exact original visibility and matrix results, dirty transform/camera/bounds/outline/depth invalidation, invalid numerics, forged tokens, output isolation, capacity and retirement. Preserve original numeric-cache tests. Relevant real renderer checks must pass before acceptance; product repair must not be called full-frame qualification.",
+ "qualification":"NOT_RUN","formalAdmission":false
+}

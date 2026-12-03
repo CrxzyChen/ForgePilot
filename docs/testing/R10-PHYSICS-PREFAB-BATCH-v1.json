@@ -1,0 +1,12 @@
+{
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Compiled 2D/3D physical Prefab multi-root batch, based on archived ordinary-project programs",
+  "expectations": [
+    "64 physical roots at x=100+3*i, zero initial velocity, zero gravity; reverse catalog/object order to exercise identity-based mapping.",
+    "Tick 0 creates two instances, 128 bodies. Duplicate instance rejects without consuming reservations; 128 ordinary motion intents fill the shared 256 budget; further motion or birth rejects.",
+    "Tick 1 checks all 128 bound x positions within .0001 and destroys all roots; another 128 ordinary intents are accepted.",
+    "Tick 2 has only the three initial objects; recreating the original instance ID succeeds.",
+    "Tick 3 checks all 64 recreated positions and exactly 67 total objects; independent Player runs without Node PATH."
+  ],
+  "performanceQualification": "NOT_RUN"
+}

@@ -1,0 +1,225 @@
+{
+  "version": "project-cleanup-acceptance/1",
+  "date": "2026-09-30",
+  "status": "PASS",
+  "scope": "PROJECT_CLEANUP_ONLY",
+  "construction": "WAITING_FOR_NEW_PLAN",
+  "qualification": "NOT_EVALUATED",
+  "gitHead": "36427446f7a737f517ee94343c5bbc423fbce5b1",
+  "sourceWorktreeStatusBeforeReportsSha256": "8d4269ca0f467a5c01419051d8871638896ffcc526b9881a6de36bc153d90b19",
+  "sourceHashes": {
+    "path": "artifacts/project-cleanup/2026-09-30/current-source-hashes.json",
+    "count": 2540,
+    "sha256": "c7014c1cd5e31499d4e16ed26ce31caf6862d62a278450dea43a96ca192add7b"
+  },
+  "versions": {
+    "node": "v24.11.1",
+    "cargo": "cargo 1.91.1 (ea2d97820 2025-10-10)",
+    "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)"
+  },
+  "removals": {
+    "scripts": 88,
+    "historicalCommandDefinitions": 62,
+    "additionalNpmAliases": 15,
+    "historicalGameFiles": 227,
+    "oldBuildProducts": 149,
+    "oldBuildProductBytes": 2354377320
+  },
+  "verification": {
+    "hygieneGroups": 4,
+    "sdkGroups": 11,
+    "installedContractCases": 79,
+    "positiveTypeDiagnostics": 0,
+    "negativeTypeExamplesRejected": 20,
+    "runtimeUnitTests": {
+      "passed": 261,
+      "failed": 0,
+      "ignored": 0
+    },
+    "playerUnitTests": {
+      "passed": 163,
+      "failed": 0,
+      "ignored": 100
+    },
+    "nativeTransportTests": {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    },
+    "saveProbeTests": {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    },
+    "preservedChecks": 16,
+    "knowledgeInitializationConfigurations": 6,
+    "workspaceAllTargets": "PASS",
+    "studioBuild": "PASS",
+    "roadmapAccepted": "1/15"
+  },
+  "unmeasured": [
+    "Removed legacy gameplay and release workflows do not establish current SDK coverage.",
+    "Removed legacy script-world animation/event/socket parity fixtures must be replaced under a new plan.",
+    "GPU/window/performance qualification remains explicitly unmeasured.",
+    "Other statically migrated runners were not all executed."
+  ],
+  "buildRecovery": {
+    "interruptedLog": "artifacts/project-cleanup/2026-09-30/check-accepted.log",
+    "failedLinkLog": "artifacts/project-cleanup/2026-09-30/check-accepted-resumed.log",
+    "cacheDeletion": "REJECTED_NOT_EXECUTED",
+    "cacheArchive": "artifacts/project-cleanup/2026-09-30/incremental-cache-before-recovery",
+    "fullCheckCargoIncremental": "0",
+    "defaultIncrementalBuildAfterArchive": "PASS",
+    "sdkAfterDefaultBuild": "PASS"
+  },
+  "evidence": [
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-final-exit.json",
+      "sha256": "0e6c7f4a64fad956557db6df569f2306bd3e114318aa7462eabf30172669b0ad"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-accepted-final.log",
+      "sha256": "1f22b5f637e09a966f92fc029b7ff052db2e089db8ae2fafcc9cad91bbf45045"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/player-save-probe-final-exit.json",
+      "sha256": "7a4112724a1b3e8dacea617a1b894ce28c7ea06c28715f1775519ddd1d16fe6a"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/player-save-probe-final.log",
+      "sha256": "fe4aae99fb5abe0a9a3b68ee486240f6d5dc8167b86b5d4c7ca4d9bd5430e51f"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/native-transport-accepted.log",
+      "sha256": "4a7a5a6b2d13d57d73c6a72c53b9b14868b65b444d07fee346c14bd2693077c0"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/workspace-rust-check-accepted.log",
+      "sha256": "c3e1c302034298076be2df7e85fdcbb58d184e18733e4d545493d2e6f38a83c1"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/electron-build-final.log",
+      "sha256": "302e3ace04d9cd7b5b18ebf77e1992d7d4e0ff27e37c20bd46911804119510a3"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/board-accepted.log",
+      "sha256": "65976012e7d4e1cf078df95f3229b18404cf3dbdabf53fab808f926a39ba41e4"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/knowledge.log",
+      "sha256": "f031b080391d4e1f9e8b0242a491409df9cba9fe8ffaa0c34c8834b89004b54f"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/preserved-tests-accepted.json",
+      "sha256": "222a500dc89dacd5818f1e6b9ac46c2109bcc5dbc7136428a6a8bb1476a9fd00"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/snapshot.json",
+      "sha256": "7dda57b1207384cb1fef2442847b37e1b926aa8eb606698c6efdb02592af4f46"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/current-source-hashes.json",
+      "sha256": "c7014c1cd5e31499d4e16ed26ce31caf6862d62a278450dea43a96ca192add7b"
+    },
+    {
+      "path": "artifacts/single-game-sdk-v1/run-ozMBO4/result.json",
+      "sha256": "cfab034811fc682e0f450534b93aa92c71505433e8155ba24c75cd5c984c7a93"
+    },
+    {
+      "path": "artifacts/single-game-sdk-v1/run-ozMBO4/installed-contract.json",
+      "sha256": "70b897571e75e3ae1359632418181ad8d20394f9ed59dafd9d94df838960bed9"
+    },
+    {
+      "path": "artifacts/project-hygiene/run-B30kxw/result.json",
+      "sha256": "ea4774963e0c6b31bf5e86d3352c38ac5f0f97d1c93836b3c511840f7486c3d9"
+    },
+    {
+      "path": "docs/testing/PROJECT-CLEANUP-INVENTORY.json",
+      "sha256": "31103efaef47babe503c48686bde6cca75766420fd04ee37de83b2afcd690dd3"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/default-build-recovered-exit.json",
+      "sha256": "1432a75515a3391d37a96371bd042312ad395a40db318713e3e653ab0ee3b3f6"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/default-build-recovered.log",
+      "sha256": "0a12ccd75d9f8d7585382dabf8918dccbb56962bedea8efc69864be8d3fe91d1"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/sdk-default-build-recovered-exit.json",
+      "sha256": "6b9c7d163d7a9acb8bf4654ed165aa7856e7999a8a00eb9661bc83efbc72d011"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/sdk-default-build-recovered.log",
+      "sha256": "79b64bdc2da27d51f9729afd1dcd9f47096797dcf480ef47b499556ef51cdce4"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/player-incremental-cache-archived.json",
+      "sha256": "fc38f51941cf6984ba76b5bbc25898a8ae6ddf8afc5c614f43e9ac1c5e7f07a0"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-p16-editor.ts.log",
+      "sha256": "0506dac423ea8a83febb2b8f5a7486c48e118329caa396ac8c30e0a7bcf9a345"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-p17-authoring.ts.final.log",
+      "sha256": "0b05ed17878f0865db89f8a7e7a35d1be1587d72837173cbf9dfef9ba682fdc0"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-p23-interaction-regressions.ts.retry.log",
+      "sha256": "6808156f569a4c306997830c40efa7036c110e38ebdf714395be567e48d38153"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-p32-completion-recovery.ts.log",
+      "sha256": "1c2cb5f067da3b4bb507d5019f4d0fd96326ecdd130f7b8c95ddfcb44946c8ac"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-p32-scoped-authorization.ts.log",
+      "sha256": "9b00c879a64aa84b55b4658fd9130ac762bf4cc568d46dd196c4a8a044d2f8e5"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-p32-retry-bounds.ts.log",
+      "sha256": "5b17258e0f3a3fb42b36bc9abfacb51d929517ee23054cf6720059b165fe7de6"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-p32-changeset-isolation.ts.log",
+      "sha256": "19d50ee8b94441a89f0bc0d79b053fb542de3e3fd7a64284d7b7f775e112c657"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-p32-authoring-publication.ts.retry.log",
+      "sha256": "b76224a01060df17dac0c6703c7a3d67e285e98483b8fb79f51b660043841439"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-p38-model-knowledge-plan.ts.log",
+      "sha256": "c2e6822a4e886caa8f3721bbc0bbcbc675f470c18804a19bc80f59c65ca1a616"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-p38-model-knowledge-transaction.ts.final.log",
+      "sha256": "9c87220d68041aed11dda88f800d432870c36ad6126dbfeaab585c9d2f660ee9"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-p38-completion-isolation.ts.log",
+      "sha256": "d40f0e5ce2493b183c22143fa2437a1b58caf2b648390de167513869ace49d58"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-p38-completion-concurrency.ts.log",
+      "sha256": "eb2c1142a9833e399639973f9a3e5159bdbb38a30a45bcd7ff33fceec152dcf6"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-p38-observation-goal.ts.log",
+      "sha256": "6bf144177efe32396791418fc17f23d54aed8ba4a6108ff9e9c51ad4ff2b72ff"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-p38-plan-identity.ts.log",
+      "sha256": "a167897dc7ffd2fd306c5b8e4b8ffc5df6d8492feff646e32770dc8607d1d1d3"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-r10-capability-sdk-references.ts.log",
+      "sha256": "24960bfd56c519e62c64ede9ad042e5c4d357243a2abbf98f40ac3c27ab4bbf3"
+    },
+    {
+      "path": "artifacts/project-cleanup/2026-09-30/check-r10-bundled-capability-references.mjs.retry.log",
+      "sha256": "f4ce6541effc6cbe08de8b774ad407c611c20a20635fdff56eb45e68efae4cf6"
+    }
+  ]
+}

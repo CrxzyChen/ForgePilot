@@ -1,0 +1,12 @@
+{
+  "identity": "n08-ready-task-observer/1",
+  "status": "FROZEN_BEFORE_OBSERVER_FIX",
+  "failure": "artifacts/engine-functional/N08/ready-task-window/run-7pw2np/result.json",
+  "source": {
+    "path": "D:\\game-creator\\scripts\\fixtures\\controller-viewport-capture.ts",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ready-task-present-before-fbufyc12\\controller-viewport-capture.ts",
+    "sha256": "c85cbd872b4274b32c4420811bd574778edbb566d56005a41e608a442bd95e8b"
+  },
+  "change": "Async GPU lifecycle observer must record actual completed presentations after both RAF and timer callbacks. Preserve every existing pending tick, composed image, no blocking wait, no early readback, input responsiveness and retirement assertion. Use original RAF for deferred compositor baseline capture; do not treat preparation as presentation. Source functional API unchanged.",
+  "scope": "Test observer only. Original failure retained; no input timing collector changes."
+}

@@ -1,0 +1,10 @@
+{
+  "identity": "r16-lifecycle-record-writes/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "sourceGate": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-MQFY4w/result.json",
+  "raw": "artifacts/engine-functional/r16-ui-audio-workbench-lifecycle/run-3krp4u",
+  "hypothesis": "Original probe rewrites growing cycles and process-observations arrays at every boundary. Final files2.53MB/0.19MB imply repeated serialization work,not proof of retainedRSS. Compare same complete recorded values written per row instead,with aggregates reconstructed outside sampling.",
+  "stage1": "Replay actual30cycle and61observation records with allattempts in six independent installedElectron main processes AB/BA/AB;Nodeinspector sampling with collectedobjects included;keep complete source data in both arms,identical order,unchanged JSON encoding andno forcedGC. Compare reconstructed aggregates deeply and byte-for-byte canonical JSON against original;report rawtree estimates,unmapped sampleweights,serializedbytes and all record counts. No Workbench inference from replay.",
+  "stage2": "Only if replay shows substantial work reduction,freeze exact originalprobe specialization for per-record writes. Keep original arrays/assertions/120frames/32voices/DPI/baseline/30cycles/limits;parent reconstructs canonical aggregates after child exit. No changes to product or complete legacy observer. Preserve originalFAIL and failures;no qualification from diagnostics.",
+  "qualification": "NOT_RUN"
+}

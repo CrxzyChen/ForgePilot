@@ -1,0 +1,27 @@
+{
+  "identity": "r17-review-envelope-profile/2",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_PRODUCT_EDITS",
+  "authority": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "mapsTo": ["P88-01-C1", "P88-01-C2", "P88-02-C2", "P88-02-C4", "P89-01-C2"],
+  "measurement": "Actual stdout UTF-8 JSON-RPC response line, including id, text content, structuredContent, escaping, duplicated fields and LF. No inner-array proxy.",
+  "pageBytes": 262144,
+  "fixture": "Immutable source/5 neutral 2D current Game SDK project in private copies. Ordinary project.file.create proposals only. No product files or user projects mutated by the observer.",
+  "cases": [
+    {"id": "aggregate-preview-over-one-page", "expected": "Two individually legal 140000-byte text files can form one reviewed atomic proposal; the aggregate is served in bounded review pages without missing content or silently splitting the transaction."},
+    {"id": "full-read-complete-envelope", "expected": "An admitted 120000-byte text proposal is read through a complete bounded envelope. Full operations and diff duplication count. Larger results require explicit identity-bound continuation, never implicit truncation."},
+    {"id": "escaped-file-page-complete-envelope", "expected": "A 300000-code-unit UTF-8 text containing U+0001 is read with requested limit32768. Every actual response is at most262144 bytes; following nextOffset reconstructs the complete exact file and hash."},
+    {"id": "unicode-file-page-complete-envelope", "expected": "Astral Unicode, quotes, backslashes and tabs reconstruct exactly across pages; offsets and total retain their documented UTF-16 unit."},
+    {"id": "stale-and-out-of-scope-read-rejected", "expected": "A stale proposalHash and a file outside the proposal are rejected without granting approval or writing source."}
+  ],
+  "filePageImplementationContract": {
+    "scope": "First implementation increment bounds existing change.read_file responses. It does not admit oversized aggregate previews or complete change.read responses, and does not claim whole-review completeness or approval qualification.",
+    "transport": "Choose a positive prefix no longer than the requested domain page and recompute nextOffset. Count the exact complete duplicated JSON-RPC envelope and LF for the actual request id. Preserve id/proposalHash/path/side/fileHash/exists/offset/total/offsetUnit, and leave input unchanged. Never end a shortened page between an existing surrogate pair.",
+    "ownership": "Stateless projection of the existing hash-validated read. No cursor store, new authority, background queue or cache. Existing stale/hash/path checks remain before projection. Read grants no approval. Existing service lifetime and synchronous read semantics remain; cancellation/queue qualification belongs to the later full-review protocol.",
+    "failure": "If envelope metadata alone cannot fit, fail with CHANGESET_REVIEW_ENVELOPE_EXCEEDED instead of returning partial metadata or a non-progressing page. A request id larger than the budget cannot be bounded by any valid echoed JSON-RPC error; reject before output rather than emit an oversized frame. Test this projection error directly.",
+    "cost": "Input text remains bounded by32768 UTF-16 units from the existing domain. At most logarithmic prefix probes with one bounded envelope per probe; no full-file copy or retained page cache is added. Peak RSS is measured separately, not inferred from response bytes."
+  },
+  "remainingFullReviewContract": "A later frozen implementation must supply complete set/page counts, version/content identity, authenticated expiration and cancellation, missing-page detection and exact complete-review approval binding; preserve native Codex approval, audit and addressed rollback. These scenarios are NOT_IMPLEMENTED by the file-page increment.",
+  "legacy": "Retain original aggregate256KiB rejection tests and source snapshots. Do not relabel them as v2 capacity passes.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -2,10 +2,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 
-import {
-  CodexProcessManager,
-  type CodexStudioState,
-} from '../studio/electron/codex-process-manager.ts';
+import { CodexProcessManager, type CodexStudioState } from '../studio/electron/codex-process-manager.ts';
 
 const repository = resolve(process.cwd());
 const projectRoot = resolve(

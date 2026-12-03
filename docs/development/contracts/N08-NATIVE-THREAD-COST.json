@@ -1,0 +1,52 @@
+{
+  "identity": "n08-native-thread-cost/1",
+  "frozenAt": "2026-10-20T15:36:28.540303+00:00",
+  "productionChanged": false,
+  "purpose": "Distinguish advance-plus-pose and pose-encoding wall-time growth from executing-thread CPU accounting; diagnostic only, no performance promotion.",
+  "sources": {
+    "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\game-runtime.rs": "5a3f6b083e231811188f2c196f9150723cb874532b1e74cd98747a453c0a7ccc",
+    "D:\\game-creator\\studio\\runtime-host\\native-session-host.ts": "989fba8e4cdd2e7795d99c0af7c09a02e0e58de0a14774533767e016e2cac495",
+    "D:\\game-creator\\studio\\runtime-host\\spawn-native-worker-pipes.ts": "e2cca9fd3fdf7f9d33bdd8c0725ee138b403aa98cf2873e43852891dbac4e92a",
+    "D:\\game-creator\\studio\\runtime-host\\adapters\\native-runtime-client.ts": "0a50eb2873bbf3e6d40f42c7335642d3d07eb2f3e4f6074aad52f07f01686a83",
+    "D:\\game-creator\\studio\\workspace\\runtime-session-worker.ts": "7245804c1706e561412e91a83df45ed504cc0cad32104a84b65c2f12008732da",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-studio-engine-profile.mjs": "a333128280a58a1013c44db7096c1747690d37f67999536983b361d22604b0d0",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-studio-window-clock.mjs": "f2c7be92d9de722511b12d1fe6ec9b8032819d75039f03cca5b6b4e926cf764f",
+    "D:\\game-creator\\scripts\\engine-product\\check-studio-engine-profile.mjs": "6503180f3dd2811dd14f97295fa41e389891de27d69c078e2ddc3c7b8b71e2d7",
+    "D:\\game-creator\\docs\\architecture\\0027-framework-owned-runtime-performance.md": "7c219652a37d75b44b37d9923beb77a457c3c3196e29d9a6984faf3f8a9dbb60",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\deferred-render-final-verification.json": "a547b3ddbea6e3abcdbb74023a9bf48cae8b80ab96164e6710aff6349c31fbff",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\deferred-render-progress-rmahpwn7\\result.json": "9b3ef360e945374f09e9e7e7c58be6c2464b84fa46f0814895622e2d34397388",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-gRN920\\capture-fjurVi\\result.json": "b9a9bbee46153f047512010566e4cde57daefec7cf5e568f8c46f02f86f38663"
+  },
+  "method": {
+    "api": [
+      "GetThreadTimes(current thread)",
+      "QueryThreadCycleTime(current thread)",
+      "Instant"
+    ],
+    "units": {
+      "cpu": "100ns accounting units, not a resolution promise",
+      "cycles": "raw cycles, NEVER converted to time",
+      "wall": "nanoseconds"
+    },
+    "aggregation": {
+      "ticksPerBlock": 60,
+      "maxBlocks": 120,
+      "maxStderrBytes": 65536,
+      "partialFinalBlock": "not emitted if killed; explicitly unobserved; never fabricate zero"
+    },
+    "limitations": [
+      "CPU accounting can quantize across phase boundaries; aggregate across blocks and retain zero deltas.",
+      "Wall minus CPU is a residual, not proof of a specific scheduler, driver, GC or wait cause.",
+      "Advance-plus-pose includes both simulation and pose observation; existing simulation wall sum is a separate nested metric.",
+      "Cycle differences can reflect frequency or CPU implementation as well as changed work.",
+      "Trace overhead must be measured; traced window is not ordinary performance acceptance."
+    ]
+  },
+  "validation": [
+    "disabled stderr quiet; enabled cap enforced; API failures not represented as zero",
+    "paired full mixed state/pose/UI/audio/physics equality with current production executable",
+    "original ordinary4200 draw collector and budgets unchanged; retain overload failure",
+    "current renderer settings preserveDrawingBuffer=true/desynchronized=false; no UI edits"
+  ],
+  "nextAction": "Attribute before any new optimization; preserve prior failures and user no-flicker observation."
+}

@@ -1,0 +1,30 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-access-work/2",
+  "status": "FROZEN_EXPECTATIONS",
+  "fixture": {
+    "objects": 512,
+    "active": 256,
+    "readsPerActivePerTick": 8,
+    "writesPerActivePerTick": 1,
+    "ticks": 32,
+    "repetitions": 3,
+    "batchSizes": [1, 8],
+    "observers": [false, true],
+    "manifest": "native-project/5"
+  },
+  "expectations": [
+    "All twelve fresh-process runs have identical checkpoints and ordered Tick deltas",
+    "Active updates=32 and inactive updates=0; all other values unchanged",
+    "Module compilations remain 1; callbacks and module instantiations equal committed ticks",
+    "Every ordinary request sends exactly the UTF-8 bytes of the identity/input advance envelope, never a project/world payload",
+    "Only 256 changed component values are returned per Tick; no object or derived matrix deltas for field-only writes",
+    "Observer reuses immutable initial512 values with zero copies; copies only final surviving changed256 values per advance batch, while validating every intermediate Tick; count=256*32/batch"
+  ],
+  "commands": ["node scripts/check-r10-native-access-work.ts"],
+  "report": "artifacts/r10-native-access-work-v2/result.json",
+  "qualification": "NOT_RUN",
+  "limitations": "Operation correctness/work gate; not timing, memory qualification or proof against every possible host-side JSON conversion.",
+  "previousRevision": "R10-NATIVE-ACCESS-WORK-v1.json",
+  "change": "Stricter copy-work expectations for immutable source reuse and existing batch coalescing; identical fixture scale, state/transport assertions and repetitions. v1 evidence is preserved."
+}

@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P59-04",
+  "revision": "native-partial-capability-contracts/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "Valid native project discovery attaches backend-specific partial contracts to core, 2d, 3d and ui; legacy and invalid selections must not claim native support",
+    "Reuse the installed SDK's operation cost descriptions and limits; state clearly that capability composition and each operation's selection remain separately validated",
+    "Version capability-contract/2 to permit explicitly NOT_IMPLEMENTED per-operation counters with an empty counter list; retain contract/1 validation unchanged",
+    "Missing instrumentation keeps admission INCOMPLETE and forbids implementation=complete even with otherwise resolvable references",
+    "Human and actual MCP discovery agree; returned contract mutation cannot affect later discoveries",
+    "Schema, admission and isolated bundled discovery support both contract versions and retain NOT_EVALUATED qualification"
+  ],
+  "command": "node scripts/check-r10-native-partial-capability-contracts.ts"
+}

@@ -1,0 +1,27 @@
+{
+  "identity": "r14-player-motion-work/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION_NOT_ACCEPTED",
+  "round": "r14-physics-navigation/1",
+  "selection": "observeMotionWork: native-player-motion-work/1 in the trusted --observe-runtime request",
+  "source": "Existing sole Game SDK and selected native-scene-physics/2 compiled native-physics/4; selected3D navigation stays native-navigation/1. This is host observation, not a guest API or authoring-source flag.",
+  "delivery": "Optional motion_work in actual independent Player observation; absent without the exact selection. Unknown or malformed selection rejects before simulation. Existing default observation fields and request limit remain unchanged.",
+  "fields": {
+    "version": "native-player-motion-work/1",
+    "physics": "Existing runtime PhysicsTickWork scalar DTO or null if physics is not admitted; exact17 fields unchanged.",
+    "navigation": "Existing runtime navigation work scalar DTO or null if navigation is not admitted; exact7 fields unchanged.",
+    "contacts": "Existing runtime native-contact-work/1 scalar DTO or null if stay content is not selected; exact7 fields unchanged.",
+    "ticks": "At most10000 records under the existing trusted observation Tick bound, each {tick, elapsed_ms}. Sample monotonic host duration around the actual NativePlayer::step; no clock is exposed to the guest and no Tick is skipped. This includes Player derived projection work, not GPU or input-to-visible time."
+  },
+  "defaultCost": "Without selection, no per-Tick Instant sampling, timing vector allocation or optional DTO generation. Existing observation already performs explicit cold component output; that remains outside the timed region.",
+  "counterLifetime": "Process-local work only, not authoritative state or solver save. Existing runtime reset/retry semantics remain authoritative. No live solver, handles, graph arrays or navigation path arrays cross the port.",
+  "qualificationWorkload": "Use the original R14 reference hardware and fixed256/256 bodies,32 manual characters,64 navigation agents and16 obstacles;120 warm plus600 measured Ticks and three repetitions. Preserve original timing/CPU/RSS/work budgets. Diagnostics-off authoritative full solver save equality is a separate real Rust test, not inferred from a matching render snapshot.",
+  "scope": "Headless actual exported Player execution and selected diagnostics. Physical window/focus/device and whole P79/P80 acceptance remain separate and NOT_RUN until executed.",
+  "acceptance": [
+    "Actual current Player baseline: default output lacks the new DTO; exact requested selection is rejected as unsupported before implementation.",
+    "Actual admission negatives, default-off output, selected field identity and exact original scalar counters; selected timing records correspond one-for-one to completed physical Ticks.",
+    "Actual full encoded solver/script/world save equality with diagnostics enabled/disabled, using Player runtime ownership; preserve original tests and default behavior.",
+    "Three reference-scale Release Player repetitions with120 warm and600 measured actual steps; retain raw timings and process CPU/RSS, compare matching SDK state and original budgets."
+  ],
+  "remainingDecisions": [],
+  "qualification": "NOT_RUN"
+}

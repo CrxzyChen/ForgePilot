@@ -1,0 +1,56 @@
+{
+  "identity": "n08-worker-ordinary-early-preparation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-21T00:05:53.431620+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\worker-ordinary-before-hpkz8xop\\EngineViewport.tsx",
+      "sha256": "924cab24935117c5b5ca08a948f13231fcd0e8207dc5b592636672d8e7447c99"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-client.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\worker-ordinary-before-hpkz8xop\\viewport-worker-client.ts",
+      "sha256": "6ceee7f33c949d33c47263e0c28400f06008373c1643b97c787cb5a13d7489d8"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-presenter.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\worker-ordinary-before-hpkz8xop\\viewport-worker-presenter.ts",
+      "sha256": "f19fb93e3e6324b122eeb5dd9b5e60c164ebb388e412b604142062286248cfde"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-server.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\worker-ordinary-before-hpkz8xop\\viewport-worker-server.ts",
+      "sha256": "412b9d0fffa64564475468ddc9c931f076042848bdb435ade22f9bae931602e3"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-protocol.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\worker-ordinary-before-hpkz8xop\\viewport-worker-protocol.ts",
+      "sha256": "80d4df7f954a7be89fc05826efe7f50671dbb2ff7e0a4cf793618ebf42140913"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-render.worker.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\worker-ordinary-before-hpkz8xop\\viewport-render.worker.ts",
+      "sha256": "11ba0a9d36e9b17c65fd8608e38a134e785c5142061c93bfa5d06a862d25a790"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\worker-ordinary-before-hpkz8xop\\webgl3d-renderer.ts",
+      "sha256": "7bba0126570b53158cba861e4b60d152c46ba458f1835fd53d06b48df0de9528"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/worker-ack-final-verification.json",
+  "scope": "Isolated current ordinary EngineViewport candidate using existing Worker resource/bitmap ownership and explicit early preparation. No default switch before qualification.",
+  "changes": [
+    "Transmit bounded optional inputPresentationRevision in private view DTO; presenter checks current committed input revision before resuming old pending preparation, exactly as current direct renderer. No authoritative tick coalescing.",
+    "Reuse archived Worker integration structure but preserve all intervening ordinary direct changes and RAF-only dispatch/publication. Current owner/resources and host callback identity retained; no legacy task-clock restoration.",
+    "Build current candidate by source-bound overlay; retain current source as direct control. No installation or active-client replacement."
+  ],
+  "checks": [
+    "Actual EngineViewport three frames/stable envelopes, resize and resource/identity/visibility/close/reopen boundaries; failures retire old owners; correct snapshot/overlay/picking.",
+    "Original private held-ACK/mixed-pixel/lifecycle tests after private DTO change; malformed input revision rejects before admission.",
+    "Prior frozen performance thresholds remain: same1198objects,120input ABBA bothB P95<=100ms and <=meanA+5ms;4200draw A/B >=5% success callback rate benefit; no favorable resampling."
+  ],
+  "qualification": "NOT_RUN",
+  "ordinaryAdopted": false
+}

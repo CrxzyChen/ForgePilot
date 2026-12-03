@@ -1,0 +1,27 @@
+{
+  "version": "ca01-accesskit-read-only-patches/1",
+  "reason": "Align native setter availability/return values with declared read-only and action support; no writable application API added.",
+  "edits": [
+    {
+      "path": "src/node.rs",
+      "anchor": "                    if let Some((target_node, target_tree)) = tree.state().locate_node(node.id()) {",
+      "addition": "                    // CA01: do not dispatch a write the node does not support.\n                    if node.is_read_only() || !node.supports_action(Action::SetValue, &filter) {\n                        return;\n                    }\n",
+      "after": false,
+      "count": 2
+    },
+    {
+      "path": "src/node.rs",
+      "anchor": "        fn set_selected_text_range(&self, range: NSRange) {\n            self.resolve_with_context(|node, tree, context| {\n",
+      "addition": "                // CA01: a readable range is not a writable selection.\n                if !node.supports_action(Action::SetTextSelection, &filter) {\n                    return;\n                }\n",
+      "after": true,
+      "count": 1
+    },
+    {
+      "path": "src/node.rs",
+      "anchor": "                if selector == sel!(setAccessibilityValue:) {\n",
+      "addition": "                // CA01: report the same action support enforced by the setter.\n                if selector == sel!(setAccessibilitySelectedTextRange:) {\n                    return node.supports_text_ranges() && node.supports_action(Action::SetTextSelection, &filter);\n                }\n",
+      "after": false,
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { build } from 'esbuild';
+import { hashFile, runEngineGate } from './evidence.ts';
+import { ownedProcessObserverSource } from './owned-process-observer-source.ts';
+import { perRecordObserverSource, reconstructLifecycleRecords } from './lifecycle-record-writes.ts';
+
+const contract = 'docs/testing/R16-PCM-WARM-CACHE-PROPOSAL.json';
+const spec = JSON.parse(readFileSync(contract, 'utf8'));
+for (const name of ['product']) assert.equal(hashFile(spec[name]), spec[name + 'Sha256']);
+const base = resolve('artifacts/engine-functional/r16-pcm-warm-cache-proposal');
+const out = mkdtempSync(join(base, 'run-'));
+const electron = createRequire(import.meta.url)('electron') as string;
+const inputs = new Set<string>([contract, spec.product, electron,
+  'scripts/engine/check-r16-pcm-warm-cache-proposal.ts', 'scripts/engine/evidence.ts',
+  'scripts/engine/owned-process-observer-source.ts', 'scripts/engine/owned-process-tree.py',
+  'scripts/engine/lifecycle-record-writes.ts', 'package-lock.json']);
+const files: string[] = [];
+for (const mode of ['baseline', 'candidate']) {
+  const renderer = join(out, mode + '.js');
+  const bundled = await build({ entryPoints: ['scripts/engine/r16-pcm-warm-cache-proposal-probe.ts'],
+    bundle: true, format: 'esm', platform: 'browser', outfile: renderer, metafile: true, logLevel: 'silent',
+    define: { CACHE_VERIFIED_PCM: mode === 'candidate' ? 'true' : 'false' },
+  });
+  for (const p of Object.keys(bundled.metafile!.inputs)) inputs.add(p);
+  files.push(renderer);
+}
+type Pcm = { rate: number; frames: number; channels: number; hashes: string[] };
+type Arm = { mode: string; pid: number; rootBirth: string; semantics: { contexts: number; [key: string]: unknown }; cycles: Array<{
+  cycle: number; frame: { contexts: number; cacheEntries: number; cacheBytes: number; pcm: Pcm[] }; renderer: { rssBytes: number; birth: string; pid: number }; tree: { rssBytes: number };
+}>; raw: string };
+const arms: Arm[] = [];
+let aborted = false;
+await runEngineGate('R16', 'r16-game-ui-audio/1', 'pcm-warm-cache-proposal', 'OWNER_DECISION_PROPOSAL_NOT_PRODUCT_OR_FROZEN_ACCEPTANCE', [
+  ...(spec.arms as string[]).map((mode, index) => ({ id: `independent-parent-${index}-${mode}`, async run() {
+    assert(!aborted, 'Prior arm incomplete; no overlapping or replacement arm');
+    const arm = join(out, 'arm-' + index + '-' + mode); mkdirSync(arm);
+    const html = join(arm, 'index.html'), main = join(arm, 'main.mjs');
+    writeFileSync(html, `<html><body><script type="module" src="../${mode}.js"></script></body></html>`);
+    writeFileSync(main, `import assert from 'node:assert/strict';import {execFile} from 'node:child_process';import {writeFileSync} from 'node:fs';import {app,BrowserWindow} from 'electron';
+const out=${JSON.stringify(arm)},write=(name,value)=>writeFileSync(out+'/'+name+'.json',JSON.stringify(value));
+app.setPath('userData',out+'/user-data');
+${perRecordObserverSource(ownedProcessObserverSource(resolve('scripts/engine/owned-process-tree.py')))}
+app.whenReady().then(async()=>{let win,failed,rendererPid,rendererBirth,semantics;const cycles=[];
+try{win=new BrowserWindow({show:false,webPreferences:{backgroundThrottling:false}});await win.loadFile(${JSON.stringify(html)});
+assert.equal(await win.webContents.executeJavaScript('typeof window.decoderCycle==="function"'),true);rendererPid=win.webContents.getOSProcessId();write('initial-tree',await tree('initial'));
+for(let cycle=0;cycle<30;cycle++){const frame=await win.webContents.executeJavaScript('window.decoderCycle()');
+assert.equal(frame.pcm.length,4);assert(frame.pcm.every(p=>p.rate===48000&&p.frames===48000&&p.channels===2));assert.equal(frame.contexts,${mode === 'candidate' ? '4' : '(cycle+1)*4'});
+const owned=await tree('closed-'+cycle);assert.equal(win.webContents.getOSProcessId(),rendererPid);const renderer=owned.processes.find(p=>p.pid===rendererPid);assert(renderer);rendererBirth??=renderer.birthFileTime100ns;assert.equal(renderer.birthFileTime100ns,rendererBirth);assert.equal(owned.rssBytes,owned.processes.reduce((n,p)=>n+p.rssBytes,0));
+const row={cycle,frame,renderer:{pid:rendererPid,birth:rendererBirth,rssBytes:renderer.rssBytes,privateBytes:renderer.privateBytes},tree:owned};cycles.push(row);write('cycle-'+cycle,row);}
+semantics=await win.webContents.executeJavaScript('window.decoderSemantics()');
+}catch(error){failed=String(error.stack??error);}finally{write('result',{status:failed?'FAIL':'PASS',failed,mode:${JSON.stringify(mode)},pid:process.pid,rootBirth,rendererPid,rendererBirth,cycles,semantics,versions:process.versions,qualification:'NOT_RUN',scope:'Isolated native decoder control; no output device, forced GC or exclusions.'});win?.destroy();app.exit(failed?1:0);}});`);
+    files.push(html, main);
+    const env = { ...process.env }; delete env.ELECTRON_RUN_AS_NODE;
+    const started = Date.now(); let stdout = '', stderr = '';
+    const child = spawn(electron, [main], { env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+    child.stdout.on('data', data => { stdout += data; });
+    child.stderr.on('data', data => { stderr = (stderr + data).slice(-65536); });
+    const timer = setTimeout(() => { aborted = true; child.kill(); }, 120000);
+    const exit = await new Promise<number | null>((yes, no) => { child.on('close', yes); child.on('error', no); }).finally(() => clearTimeout(timer));
+    if (exit !== 0) aborted = true;
+    writeFileSync(join(arm, 'process.json'), JSON.stringify({ exit, stdout, stderr, elapsedMs: Date.now() - started }));
+    const records = reconstructLifecycleRecords(arm);
+    for (const name of readdirSync(arm)) if (name.endsWith('.json')) files.push(join(arm, name));
+    assert.equal(exit, 0, stderr); assert.equal(records.cycles, 30); assert.equal(records.observations, 31);
+    const result = JSON.parse(readFileSync(join(arm, 'result.json'), 'utf8')) as Arm & { status: string };
+    assert.equal(result.status, 'PASS');
+    result.raw = arm; arms.push(result);
+    console.log(JSON.stringify({ arm: index, mode, cycles: 30, contexts: result.cycles.at(-1)!.frame.contexts }));
+    return { receipt: join(arm, 'result.json'), pid: result.pid, rootBirth: result.rootBirth, records };
+  } })),
+  { id: 'exact-native-pcm-and-predeclared-residency-decision', run() {
+    assert.equal(arms.length, 6); assert.equal(new Set(arms.map(a => a.pid + ':' + a.rootBirth)).size, 6);
+    const expected = arms[0]!.cycles[0]!.frame.pcm;
+    for (const arm of arms) {
+      for (const [i, row] of arm.cycles.entries()) {
+        assert.equal(row.cycle, i); assert.deepEqual(row.frame.pcm, expected);
+        assert.equal(row.frame.contexts, arm.mode === 'candidate' ? 4 : (i + 1) * 4);
+        assert.equal(row.frame.cacheEntries, arm.mode === 'candidate' ? 4 : 0);
+        assert.equal(row.frame.cacheBytes, arm.mode === 'candidate' ? 4 * 48000 * 2 * 4 : 0);
+      }
+      const { contexts: _contexts, ...semantics } = arm.semantics;
+      const { contexts: _baselineContexts, ...baselineSemantics } = arms[0]!.semantics;
+      assert.deepEqual(semantics, baselineSemantics);
+      assert.equal(semantics.error, 'EncodingError');
+      assert.deepEqual(semantics.recovery, expected[0]);
+      assert.deepEqual(semantics.concurrent, expected.slice(1));
+      assert.deepEqual(semantics.restored, expected[0]);
+      assert.equal((semantics.changed as Pcm).rate, 44100);
+      // Native resampling can round by one frame. Exact baseline PCM/shape
+      // equality above is the contract; do not predict the decoder's rounding.
+      assert((semantics.changed as Pcm).frames > 0);
+    }
+    const rows = arms.map(a => {
+      const warm = a.cycles[0]!.renderer.rssBytes, treeWarm = a.cycles[0]!.tree.rssBytes;
+      const growth = a.cycles.map(c => (c.renderer.rssBytes - warm) / 1048576);
+      return { mode: a.mode, pid: a.pid, peakRendererMiB: Math.max(...growth), finalRendererMiB: growth.at(-1),
+        peakTreeMiB: Math.max(...a.cycles.map(c => (c.tree.rssBytes - treeWarm) / 1048576)), raw: a.raw };
+    });
+    const median = (mode: string) => rows.filter(r => r.mode === mode).map(r => r.peakRendererMiB).sort((a, b) => a - b)[1]!;
+    const baselineMedian = median('baseline'), candidateMedian = median('candidate');
+    const pairsLower = [0, 2, 4].every(i => {
+      const pair = rows.slice(i, i + 2); return pair.find(r => r.mode === 'candidate')!.peakRendererMiB < pair.find(r => r.mode === 'baseline')!.peakRendererMiB;
+    });
+    const signal = pairsLower && baselineMedian - candidateMedian >= spec.signal.minimumMedianPeakRendererReductionMiB && candidateMedian <= baselineMedian * spec.signal.maximumCandidateToBaselinePeakRatio;
+    const analysis = { rows, baselineMedian, candidateMedian, pairsLower, diagnosticSignal: signal, productAdopted: false, qualification: 'NOT_RUN', decision: signal ? 'REQUIRES_OWNER_CONTRACT_DECISION_BEFORE_PRODUCT_INTEGRATION' : 'DO_NOT_ADOPT_OR_RUN_FULL_WORKBENCH_CANDIDATE' };
+    const path = join(out, 'analysis.json'); writeFileSync(path, JSON.stringify(analysis, null, 2)); files.push(path); return analysis;
+  } },
+], [...inputs], () => files);

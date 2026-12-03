@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Player Worker host dispatch of committed SDK requests; window consumer not wired",
+  "expectations": [
+    "Only committed requests identified by session and generated request ID can reach configured storage; failed Ticks publish no requests",
+    "Saved and failed outcomes enter the next successful Tick exactly once and are included in its persistence input trace",
+    "native-player-save/2 projects known outcomes including its own saved result into the file; loading cancels other pending records rather than reissuing old writes",
+    "Successful load constructs a replacement world, resets old outcome inputs and updates cancellation; failed load preserves the live world",
+    "Successful load ends its requesting world and returns a host receipt; other unfinished requests in that world receive cancellation receipts",
+    "Latest 16 session/request receipts are reused on retries without duplicate storage actions; unknown stale sessions reject",
+    "Unconfigured saves and corrupt loads return failures to the requesting game on its next Tick without terminating valid simulation"
+    ,"A separate Rust reader process receives only the storage path and continues the SDK-created save to the identical full checkpoint, without creating the cancelled slot"
+  ],
+  "remaining": "Durable cross-crash idempotency/commit-close lookup, window scheduling/input reconciliation, authoring manifest/types/discovery, Studio format parity, resource/scene transitions and performance qualification"
+}

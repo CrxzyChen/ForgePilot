@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Direct session and real Worker host observeNative operate with observation mirror disabled and return equivalent committed records",
+    "Keys and optional identity guard are validated and copied before queueing; caller mutation cannot change queued requests",
+    "Unguarded query sees the ordered committed prefix, including preceding restore; explicit session/revision/Tick guard rejects superseded state before native dispatch",
+    "Failed Tick observation reports failed=true and only committed state; subsequent valid restore clears failure",
+    "256 keys and 1MiB selected record charge limits remain; malformed inputs reject without requests or world changes",
+    "Native reply identity, shape, selected key order, object existence, component type/flags and bounded values validate before exposure; malformed replies terminate the session transport",
+    "Close rejects pending observation, leaves no native child or outstanding request; returning values creates no retained observation projection",
+    "Existing synchronous observe, rendering and default Studio routing remain unchanged"
+  ],
+  "scope": "Explicit host API and queue integration, not default mirror replacement or lifecycle memory qualification"
+}

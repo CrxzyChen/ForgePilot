@@ -1,0 +1,22 @@
+{
+  "version": "r10-installed-capability-test/2",
+  "acceptanceId": "P59-04",
+  "status": "FROZEN",
+  "command": "node scripts/check-r10-installed-capability-test.mjs",
+  "expectations": [
+    "Production registry and real stdio MCP expose the same fixed recipe and execute its embedded source fixture in native processes",
+    "Each execution opens two independent native processes, commits two Ticks, restores the initial checkpoint into a new world, and repeats as separate one-Tick batches with identical full checkpoints",
+    "Actor value is 4, protected value is 41; detached reads do not expose mutable state; schema-invalid and unauthorized writes are rejected",
+    "Cumulative counters are read_field=12, write_field=6, read_batch=2, write_batch=2, read_view=view_read=0, overflow=false; restored counters reset before accumulating the same workload",
+    "Production bundles and native worker run outside the repository using a copied Electron runtime, compiler and binaries, without npm or standalone Node in the test launch",
+    "Human and MCP execution agree on fixture, native binary, revision and checkpoint hashes; durable test.result reproduces the receipt",
+    "Unknown recipe and extra executable/path arguments are rejected; failed runtime remains failed; prior preview state is unchanged",
+    "Only the actually implemented recipe resolves in the installed catalog; the seven remaining repository recipe references remain unresolved and capability admission stays INCOMPLETE",
+    "Listed source and deployed bundle inputs remain unchanged; local execution evidence does not claim a full dependency or release qualification",
+    "SDK recipe runs outside the main input thread and validates 46 frozen operations, 79 named cases, zero positive type errors and rejection of all 20 expected-invalid examples without suppression",
+    "Human/MCP SDK recipe results and runtime.sdk.describe agree; script.api reads the packaged declaration even when the project declaration is forged",
+    "Missing and corrupt installed declarations yield failed SDK receipts, never project-file fallback; current native core contract references the installed SDK recipe while the source audit script remains available"
+  ],
+  "qualification": "NOT_RUN",
+  "recipes": ["native:component-access/1", "native:sdk-contract/1"]
+}

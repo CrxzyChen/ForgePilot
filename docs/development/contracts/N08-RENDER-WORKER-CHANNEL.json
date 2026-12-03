@@ -1,0 +1,64 @@
+{
+  "identity": "n08-render-worker-channel/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/render-worker-picture-progress-01zg5cts/result.json",
+  "sources": [
+    {
+      "path": "studio/electron/renderer/EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-channel-before-u1h1066g\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-worker-content.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-channel-before-u1h1066g\\viewport-worker-content.ts",
+      "sha256": "e1e697b663032e650c84fb64011f93b560b1d732393539ee1f992261fbe188b0"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-worker-presenter.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-channel-before-u1h1066g\\viewport-worker-presenter.ts",
+      "sha256": "d42b1554f23cf2b3e4fd0384e35f881c3da5c76daca441b88fe3d7b842adc0cb"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-worker-picture-consumer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-channel-before-u1h1066g\\viewport-worker-picture-consumer.ts",
+      "sha256": "2990ebdb7ef1814297e072ea71268e01718a1008e3b118307e4abfaae87bfcc5"
+    },
+    {
+      "path": "studio/electron/renderer/webgl-surface.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-channel-before-u1h1066g\\webgl-surface.ts",
+      "sha256": "083fe8af046e685e6ad0146efa0fba34afb75b4de3af0e2839b00b9541165375"
+    },
+    {
+      "path": "studio/electron/renderer/webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-channel-before-u1h1066g\\webgl3d-renderer.ts",
+      "sha256": "0d6c0fc5f539280c23e1db36dc6c7c49f6c6a6e5c8ed29af508a5f05c074fe62"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-resource-budget.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-channel-before-u1h1066g\\viewport-resource-budget.ts",
+      "sha256": "c517f1e2066398c930b08efd50c8c0544a1d1a2bd66f1cf6182ac36955351669"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-draw-observation.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-channel-before-u1h1066g\\viewport-draw-observation.ts",
+      "sha256": "29ef34e9c1693c4d0b93ad9c58ca557802d85b2f204cb84603210eaedd864515"
+    }
+  ],
+  "scope": "Production viewport Worker channel: bounded frame/view publication ownership, retained original host snapshots for overlay/picking and input observations, explicit resource and image ownership, replacement/cancellation. Integrate ordinary entry after real channel parity and lifecycle checks.",
+  "invariants": [
+    "Runtime frame transport explicitly selects installed frame header fields; commitObservation remains host-owned and is not copied into the runtime protocol. Original observed snapshots identify actual published frames.",
+    "One picture outstanding, at most two sent presentation snapshots plus one latest unsent presentation. View-only invalidation does not replay a runtime frame serial. No authoritative simulation or input drops.",
+    "Resource replacement retires GPU transaction before closing bitmap resources. New worker lifetime uses a new internal generation; stale messages close transferred images and never update UI. Failed channels do not continue decoding.",
+    "Imported image transfers preserve ownership and orientation; generic 3D overrides require native and flipped ImageBitmap decoding matching existing HTML image unpack behavior. No raw public renderer handles.",
+    "RAF-only publication and existing two0/4ms preparation tasks; desynchronized false and preserved context. Keep100ms input/16.7ms full-frame budgets and original qualification workload.",
+    "No installation/publication or active-client restart."
+  ],
+  "checks": [
+    "Actual resident channel mixed scene and HTML-reference pixel parity, exact published snapshot/view identity",
+    "Observed-frame metadata isolation, view-only submission, bounded slow receiver, stale messages, resource replacement, pending close and failed session handling",
+    "Ordinary entry actual window, HUD/input binding and lifecycle before input candidate-control-repeat and sustained capture",
+    "Original relevant protocol/scheduler/renderer regressions, types/lint/architecture"
+  ],
+  "qualification": "NOT_RUN",
+  "ordinaryEntry": "PENDING_IMPLEMENTATION"
+}

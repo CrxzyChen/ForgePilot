@@ -1,0 +1,8 @@
+{
+  "identity": "r16-recorder-identity-admission/1",
+  "problem": "The ordinary capture driver uses owned-process-tree.py to admit an elevated recorder. That observer also requests memory accounting and reports NOT_RUN when VM reads are denied,although PROCESS_QUERY_LIMITED_INFORMATION can verify the recorder PID,birth and non-exited state.",
+  "baseline": "artifacts/engine-functional/r16-studio-wpr-window/run-e2U5Dx/recorder-live-first-failure.json",
+  "required": "Verify a real OS process using only limited query rights and exact PID/birth. Reject wrong birth,exited process and invalid PID. Identity verification must have its own scope/status and must never fabricate memory/tree accounting. Keep the original full observer failure and capture probe timeout. Do not modify a running recorder or its bound inputs.",
+  "cases": ["current-process-identity", "wrong-birth-rejected", "exited-process-rejected", "invalid-pid-rejected", "actual-elevated-recorder-identity"],
+  "limits": "Internal admission probe only. No WPR command,privilege change or Studio launch. The actual elevated case needs a currently live recorder; otherwise remains NOT_RUN. It cannot establish GPU/frame,RSS or formal R16 acceptance. Capture-driver integration waits for the original one-shot recorder to become terminal."
+}

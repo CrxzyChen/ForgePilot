@@ -1,0 +1,15 @@
+{
+  "identity": "studio-paint-invalidation/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "task": "N08-01",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-sdPmFi/candidate.json",
+  "failure": "artifacts/engine-product/N08/studio-startup-memory-matrix-y4_96ra3/result.json",
+  "heapEvidence": "artifacts/engine-product/N08/gpu-sparse-heap-progress-exso_woq/result.json",
+  "question": "Which DOM paint/layout invalidations recur during steady actual Workbench gameplay, before and after live DPI changes? Sampled SkPath/ServicePaintCache growth does not identify its upstream producer.",
+  "work": "Three original complete lifetimes, 120 distinct composed frames each, 32 audio voices, DPI rotation and transitions, retirement, all forty assertions and six static pixel comparisons. No changed product, capacity, visual style, numerical budget, forced GC or cache trim.",
+  "observation": "Six separately sealed traces around frames 20..31 and 80..91 of each lifetime. Record timeline and invalidation events and DOM identities before/after each trace. Unknown or retired node IDs remain explicit. No inferred node identity from a timestamp or ordinal. Source specialization must reverse exactly.",
+  "bounds": {"traces": 6, "maxTraceBytes": 33554432, "readBytes": 1048576, "commandTimeoutMs": 20000, "sealTimeoutMs": 15000, "watchdogMs": 240000},
+  "acceptance": "All original functional assertions and paired pixels pass, six lossless nonempty traces contain Paint events, source hashes unchanged. This establishes observation coverage only; event counts do not prove allocation bytes or causality. Any overload or unavailable trace remains failure.",
+  "sources": ["https://raw.githubusercontent.com/chromium/chromium/152.0.7977.65/gpu/command_buffer/client/raster_implementation.cc", "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.65/third_party/blink/renderer/core/inspector/inspector_trace_events.cc"],
+  "qualification": "DIAGNOSTIC_ONLY"
+}

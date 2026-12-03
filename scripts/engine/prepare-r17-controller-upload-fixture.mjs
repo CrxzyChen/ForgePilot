@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,mkdtempSync,writeFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {build} from 'esbuild';
+import {createControllerProjectFixture} from './controller-project-fixture.ts';
+import {prepareNativePlayerPackage} from '../../studio/workspace/player-build-service.ts';
+import {hashFile} from './evidence.ts';
+import {walk} from '../r10/architecture-inventory.ts';
+const base=resolve('artifacts/engine-functional/r17-controller-upload-events');mkdirSync(base,{recursive:true});const out=mkdtempSync(join(base,'fixture-'));
+const fixture=createControllerProjectFixture(out),path=join(fixture.root,'controller.player.json');
+assert.equal(fixture.manifest.version,'game-project/9');
+const result=prepareNativePlayerPackage(fixture.root,{id:'fixture:controller-upload',name:'Controller upload observation',version:'1'},fixture.manifest.scene,'functional-r17');
+writeFileSync(path,JSON.stringify(result.payload,null,2)+'\n');
+const deps=await build({entryPoints:[process.argv[1]],bundle:true,platform:'node',format:'esm',packages:'external',write:false,metafile:true,logLevel:'silent'});
+const inputs=[...Object.keys(deps.metafile.inputs),...walk(fixture.root),'docs/design/R17-CONTROLLER-UPLOAD-EVENTS-v1.json','package.json','package-lock.json'];
+const record=join(out,'fixture.json');writeFileSync(record,JSON.stringify({identity:'r17-controller-upload-fixture/1',status:'COMPILED_NOT_WINDOW_VERIFIED',root:fixture.root,package:path,hashes:Object.fromEntries(inputs.map(p=>[p,hashFile(p)])),qualification:'NOT_RUN',formalAdmission:false},null,2)+'\n');
+console.log(JSON.stringify({record,package:path}));

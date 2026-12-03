@@ -1,0 +1,21 @@
+{
+  "identity": "r18-pose-decoder-ownership/1",
+  "originalCases": ["P91-01-C3", "P91-02-C1", "P92-01-C4"],
+  "scope": "PRIVATE_DECODER_WORK_AND_SEMANTICS_NOT_PERFORMANCE_QUALIFICATION",
+  "baseline": "artifacts/engine-functional/r18-current-studio-phases/prepared-Jgz5gK/review.json",
+  "missingAssertion": "The installed deflate decoder must not copy its freshly sliced, unexposed numeric ArrayBuffer a second time during complete controller admission.",
+  "change": "Consume only the decoder's fresh private ArrayBuffer using existing transferred presentation admission. Keep the bounded inflate, exact-range slice, complete numeric/catalog/request validation and public independent-copy API.",
+  "work": {"additionalAdmissionCopyBytesPerPacket": 0, "newCaches": 0},
+  "verification": [
+    "Freeze a failing original decoder result with the same zero-copy assertion before editing product code.",
+    "Compare every canonical field and numeric bit for six original full 32-actor captures; preserve signed zero and caller isolation.",
+    "Reject corrupt streams, truncation, trailing bytes, invalid sizes, late actor identity/pins/numbers and wrong request order; retain the previous accepted packet.",
+    "Exercise the installed decoder with the pinned Release runtime, ordinary fixture and public canonical observation reference; verify normal retirement."
+  ],
+  "limits": [
+    "This removes one redundant numeric copy in poseRefresh; it does not establish a frame-rate improvement, memory trend, GPU or physical-input qualification.",
+    "Do not rerun unchanged long-duration or 18-window matrices. No reduced fixture, skipped Tick, threshold change, installation or active-client replacement."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

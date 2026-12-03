@@ -1,0 +1,17 @@
+import { mkdirSync,mkdtempSync,writeFileSync,readFileSync } from 'node:fs';
+import { join,resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import ts from 'typescript';
+import { hashFile } from './evidence.ts';
+const roots=['studio/electron/workbench-change-review.ts'];
+const lintRoots=[...roots,process.argv[1],'scripts/engine/check-r17-workbench-review-host.mjs','scripts/engine/check-r17-workbench-admission-baseline.mjs','scripts/engine/r17-workbench-admission-probe.mjs'];
+const parent=resolve('artifacts/engine-functional/r17-workbench-review-host-methods');mkdirSync(parent,{recursive:true});const out=mkdtempSync(join(parent,'run-'));
+const lintConfig=join(out,'tsconfig.json');writeFileSync(lintConfig,JSON.stringify({extends:resolve('tsconfig.json'),files:lintRoots.map(p=>resolve(p)),include:[],exclude:[]},null,2));
+const parsed=ts.parseJsonConfigFileContent(ts.readConfigFile('tsconfig.json',p=>ts.sys.readFile(p)).config,ts.sys,process.cwd());
+const program=ts.createProgram(roots,{...parsed.options,incremental:false,composite:false,noEmit:true});
+const diagnostics=ts.getPreEmitDiagnostics(program),types=join(out,'types.txt'),lintPath=join(out,'lint.txt');
+writeFileSync(types,ts.formatDiagnostics(diagnostics,{getCanonicalFileName:p=>p,getCurrentDirectory:()=>process.cwd(),getNewLine:()=> '\n'}));
+const lint=spawnSync(process.execPath,[resolve('node_modules/oxlint/bin/oxlint'),'--tsconfig='+lintConfig,...lintRoots],{windowsHide:true,encoding:'utf8'});writeFileSync(lintPath,`${lint.stdout??''}${lint.stderr??''}${lint.error??''}`);
+const inputs=[...new Set([...lintRoots,'tsconfig.json','package-lock.json',process.execPath,'docs/design/R17-WORKBENCH-COMPLETE-REVIEW-CONTRACT-v2.json',...program.getSourceFiles().map(f=>f.fileName)])];
+const report={status:!diagnostics.length&&lint.status===0?'PASS':'FAIL',diagnostics:diagnostics.length,lintExitCode:lint.status,hashes:Object.fromEntries(inputs.map(p=>[p,hashFile(p)])),artifactHashes:Object.fromEntries([types,lintPath,lintConfig].map(p=>[p,hashFile(p)])),qualification:'NOT_RUN',desktopAdoption:false};
+writeFileSync(join(out,'result.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({out,status:report.status,diagnostics:diagnostics.length,lintExitCode:lint.status,errors:readFileSync(types,'utf8')+readFileSync(lintPath,'utf8')}));if(report.status!=='PASS')process.exitCode=1;

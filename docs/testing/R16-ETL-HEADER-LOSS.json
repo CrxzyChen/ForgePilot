@@ -1,0 +1,13 @@
+{
+  "identity": "r16-etl-header-loss/1",
+  "baseline": "artifacts/engine-functional/r16-controlled-etl-integrity/run-6k6xu7cz/result.json",
+  "observed": "Full installed tracerpt conversion finished in88.8884503seconds with13755403events,861buffers processed and0events lost. Its actual summary has no Total Buffers Lost field;the complete integrity check correctly remainsFAIL/BUFFER_LOSS:UNAVAILABLE.",
+  "change": "Use installed Windows OpenTraceFromFile on the existing local ETL and read the returned TRACE_LOGFILE_HEADER EventsLost/BuffersLost,finalized times,pointer size and buffer count. Close the returned processing handle without ProcessTrace;no event playback or live logger consumption. Compare event-loss/count identity with the retained actual complete tracerpt summary. Reject missing and invalid ETL paths;ABI or API absence isNOT_RUN,never zero loss.",
+  "checks": ["actual-controlled-header-and-complete-decoder-loss-match", "actual-capability-header-and-complete-decoder-loss-match", "missing-etl-rejected", "invalid-etl-rejected"],
+  "limits": "Header read alone does not prove full file readability;only existing completed tracerpt establishes that separate layer. Merged-header counters are the installed API's reported file/session counters,not inferred zeroes for every provider/session. No WPR command,privilege change,OS policy,installation/publication or formal GPU/frame acceptance.",
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-opentracefromfile",
+    "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-etw_open_trace_options",
+    "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-trace_logfile_header"
+  ]
+}

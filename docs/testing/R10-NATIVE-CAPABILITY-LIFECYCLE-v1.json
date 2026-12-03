@@ -1,0 +1,17 @@
+{
+  "version": "r10-native-capability-lifecycle/1",
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Native empty-2d fixture: human capability enablement and actual MCP ChangeSet produce exactly equal manifest and note bytes; undo restores original authoritative fingerprint",
+    "Enabling 3d and ui changes metadata only: native selection bytes stay unchanged and ui:state remains not-selected",
+    "All four actual descriptors, components and installed skill contents agree through human registry and MCP; missing registrations never become complete",
+    "Close and reopen actual MCP process before approval; proposal identity, reviewed bytes and hash persist exactly in a distinct process",
+    "Unapproved shared-service apply rejects, approved actual MCP apply matches reviewed hashes, repeated apply has no second side effect",
+    "Actual MCP proposes an inverse transaction; preview is read-only, reviewed inverse applies through normal authorization, restores owned bytes and preserves an unrelated file",
+    "Reopen registry and MCP after rollback: enabled capabilities and unchanged native selection match the original; unknown capability proposal is rejected atomically",
+    "Inject a prepared two-file journal into the isolated fixture with only one after-image written; reopening the product registry restores both before-images and removes the journal; subsequent reopening is idempotent"
+  ],
+  "limits": "Additional native shared-transaction coverage. Does not replace all legacy P17/P19 cases, install a public recipe, qualify rendering/input/runtime performance, or simulate an actual OS crash. Journal injection is confined to the test fixture."
+}

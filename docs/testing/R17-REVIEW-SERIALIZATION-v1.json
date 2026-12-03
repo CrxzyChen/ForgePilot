@@ -1,0 +1,33 @@
+{
+  "identity": "r17-review-serialization/1",
+  "status": "FROZEN_BEFORE_REPAIR",
+  "preparedAtUnixNs": 1792201775029987700,
+  "sourcesBefore": [
+    {
+      "target": "D:\\game-creator\\studio\\server\\engine-mcp-server.ts",
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-review-serialization\\prepared-ipp12b52\\engine-mcp-server.ts",
+      "sha256": "ab85b497574341c64de94a92fc90a1215588a4a6f25046f3e48257af6ee7b57a"
+    },
+    {
+      "target": "D:\\game-creator\\studio\\server\\mcp-change-review.ts",
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-review-serialization\\prepared-ipp12b52\\mcp-change-review.ts",
+      "sha256": "e19ba3cdbd7088513b68a0f170a18a70d0fa557c211bcf8c80e681e1a21c9c7f"
+    }
+  ],
+  "work": "Ordinary inline change.read:reuse the first JSON body for requires() sizing;serialize the final JSON-RPC frame once,check its exact UTF8 bytes including LF,submit that same string to existing McpOutput. Target top-level body serializations3to2 and matching complete frame serializations3to2 per successful inline read.",
+  "preserve": [
+    "Both content.text and structuredContent remain byte-identical to original canonical frame",
+    "256KiB inclusive complete envelope includes actual request ID and LF",
+    "Oversized newly opened session is canceled;output failure and request cancellation remain governed by existing owner",
+    "Default-ID requires() threshold and binary/omitted text gates unchanged",
+    "No cross-request cache or independent output queue;errors and page commit path unchanged"
+  ],
+  "validation": [
+    "Actual child JSON.stringify observation and exact ordinary wire bytes",
+    "Independent old-source requires() parity at limit and Unicode cases",
+    "Exact threshold,one-byte-over,oversized identity,page cancellation and complete review regressions",
+    "Original bounded output and terminal handling regressions"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

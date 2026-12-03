@@ -1,0 +1,34 @@
+{
+  "identity": "r17-native-input-log-selection-admission/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "parentContract": "docs/design/R17-NATIVE-INPUT-LOG-CONTRACT-v1.json",
+  "baseline": {
+    "receipt": "artifacts/engine-functional/R17/P88-02-recording-selection/run-xmVir9/result.json",
+    "receiptSha256": "2f03cd987fef951a61372140bc1718d782110576f0bc9e6a4469fee84bd14148",
+    "passed": 3,
+    "failed": 6
+  },
+  "recipeContract": "native-input-log/1 contains default scripts/runtime.json semantics only; it has no selected manifest selector.",
+  "requirement": "Resolve the selected scene catalog manifest before replacing the preview. Reject selected persistence/external I/O first, then reject non-default manifest recording with an addressed unavailable error. Existing ordinary selected-scene restart remains supported without recording. Recheck persistence after opening before any authoritative Tick.",
+  "preserved": "No recipe version/schema extension, no fabricated selected-manifest replay, no external I/O, no source or log writes on rejection. Original input-log bounds, cases, budgets, and formal dependencies remain.",
+  "verticalSlice": {
+    "presets": [
+      "2d",
+      "3d",
+      "mixed"
+    ],
+    "controls": [
+      "default-persistence-rejection",
+      "selected-persistence-rejection",
+      "selected-manifest-rejection"
+    ],
+    "assertions": [
+      "exact session/generation/Tick/status preserved by preflight rejection",
+      "existing preview advances after rejected recording",
+      "ordinary non-recorded selected-scene restart succeeds",
+      "no source/input-log writes"
+    ]
+  },
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

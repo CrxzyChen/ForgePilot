@@ -1,3 +1,4 @@
+import {desktopTarget} from '../contracts/desktop-target.ts';
 import {
   existsSync,
   mkdirSync,
@@ -8,7 +9,7 @@ import {
 import { dirname, join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 
-import { ProjectError } from '../project/project-types.ts';
+import { ProjectError } from '../contracts/project.ts';
 
 export type StudioSettingsScope = 'studio' | 'project' | 'agent' | 'ai-tools';
 
@@ -142,7 +143,7 @@ export class StudioSettingsService {
       tickRate: 60,
       capabilities: [],
       scriptRuntime: 'scripts/runtime.json',
-      buildTargets: ['windows-x86_64'],
+      buildTargets: [desktopTarget(process.platform,process.arch)],
       project: {},
     };
   }

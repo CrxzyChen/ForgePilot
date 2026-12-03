@@ -1,0 +1,36 @@
+{
+  "identity": "r16-audio2-observation/1",
+  "frozen": true,
+  "status": "FROZEN_TARGET_NOT_RUN",
+  "qualification": "NOT_RUN",
+  "selection": "presentation-audio2-components/1",
+  "scope": "Internal committed component observation only; independent from public Project10/audio2, SDK or host-output availability.",
+  "includes": [
+    "render:*",
+    "core:transform",
+    "core:transform2d",
+    "core:transform3d",
+    "animation:clock",
+    "audio:voice",
+    "ui:state",
+    "audio:bus",
+    "audio:listener",
+    "audio:emitter"
+  ],
+  "excludes": [
+    "all other types",
+    "untyped components"
+  ],
+  "legacy": "all-components/1 and presentation-components/1..4 retain exact meaning; historical negative presentation-components/5 remains unsupported.",
+  "authority": "Selection filters only derived cold projection and committed delta, never authoritative writes, rollback, snapshots or checkpoint.",
+  "transitions": "Changes from included to excluded emit a tombstone. Excluded to included emit complete type/enabled/value. Disabled selected components remain resident and become inactive only in the audio projection. Object membership/state is preserved.",
+  "work": "Idle committed ticks do not emit unchanged component rows or request world snapshots. TS cold and restored selection matches Rust per-Tick selection.",
+  "cases": [
+    "old-version and new selection membership",
+    "authoritative rollback and membership transitions",
+    "TypeScript cold/restore parity",
+    "real Runtime source2 32voice journey batches1/4/8 vs full observation; dirty audio2 components reach strict publication",
+    "schema installation reserves voice/bus/listener/emitter and preserves exact source-state schema fields"
+  ],
+  "installation": "Source2 installs exact engine component descriptors; public project selection stays unavailable until both output hosts are ready."
+}

@@ -1,0 +1,11 @@
+{
+  "identity": "r16-studio-repaint-attribution/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "qualification": "NOT_RUN",
+  "parent": "docs/testing/R16-STUDIO-STEADY-TRACE.json",
+  "baseline": "artifacts/engine-functional/R16/studio-skia-trace/run-P2xOb4/result.json",
+  "question": "Which actual DOM nodes invalidate layout/paint during the steady public fixture? Existing trace has601Layout,1202Paint and1208RasterTask events inside600Ticks. Full-document Paint clip alone does not prove full-document rasterization or identify a cause.",
+  "protocol": "One hash-verified ordinary Workbench/current Release runtime trace. Original120warm and600measured Tick/callback workload,32voices,200rows/20visible,text source changes every60Ticks,logical1280x720 at ChromiumDPR1. Add only installed disabled-by-default-devtools.timeline.invalidationTracking and disabled-by-default-blink.invalidation categories to original steady categories. Save CDP DOM.getDocument with depth-1/pierce before tracing and after steady sampling; retain backend and frontend IDs distinctly. No injected observer, animation suppression, CSS intervention or product change.",
+  "analysis": "Preserve all raw invalidations including reasons,node IDs,stacks and unmatched DOM identities. Join using matching protocol identity, not display name alone. Distinguish paint clip, dirty region, tile raster, CPU duration and GPU time. This measures invalidation availability/attribution, not frame budget, memory qualification or cause without an independently measured intervention.",
+  "limits": "No replay of identical GPU-category probe. No overlapping build/check jobs, no OS settings, no cache clear/forced GC. Existing lifecycle FAIL and GPU main-pass NOT_RUN remain unchanged."
+}

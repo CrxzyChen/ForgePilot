@@ -1,0 +1,16 @@
+{
+  "identity": "r16-post-click-allocation-sampling/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-bJMjMG/result.json",
+  "question": "After scene clone removal, target reuse, bottom navigation memoization and stable canvas click routing, which current renderer and main callsites still allocate? Previous source profiles are historical.",
+  "workload": "Reuse exact latest original30cycle baseline bundles and copied fixture, with its first six complete original cycles. Keep full original observer and assertions,120 distinct captures/cycle,UI200/audio32,DPR transitions and static capture pairs. No compact-observer substitution. Six profiled cycles are diagnostic only.",
+  "sampling": {
+    "samplingInterval": 65536,
+    "stackDepth": 32,
+    "includeObjectsCollectedByMajorGC": true,
+    "includeObjectsCollectedByMinorGC": true
+  },
+  "method": "Start renderer CDP and main-process Node inspector heap allocation sampling before the first cycle. Read the renderer cumulative profile after each original closed RSS sample. Stop and save both profiles after the sixth sample; the main profile is read only at the end to avoid profiling repeated serialization of its own calltree. Save requested parameters, replies and monotonic intervals. Do not add native memory tracing, heap snapshots, collectGarbage or cache clearing.",
+  "analysis": "Map callsites against exact bound generated bundles and matching embedded source-map content, including the actual shared baseline build root. Preserve anonymous/native/evaluated and profiler/observer frames. Independently verify profile nodes, sample weights and source totals. Main and renderer estimates are separate and are not additive RSS.",
+  "limits": "Sampling including collected objects estimates cumulative allocation, not retained objects, leaks or RSS. Profiling perturbs timing/allocation. Current122.89453125MiB original long FAIL remains. Previous profile used a compact observer and older product: no controlled causal delta is inferred. No product,qualification-runner,system-scale,installation or publication changes."
+}

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {assemblyFixture} from './fixture.mjs';
+import {prepareNativePlayerPackage} from '../../../studio/workspace/player-build-service.ts';
+import {prepareWebPlayerPackage} from '../../../studio/workspace/web-player-service.ts';
+const out=resolve('artifacts/engine-product/N13',`physics-advanced-web-rejection-${process.argv[2]}`);mkdirSync(out);
+const root=join(out,'project');mkdirSync(root);assemblyFixture(root);
+const manifest=JSON.parse(readFileSync(join(root,'project.aigame.json')));
+const native=prepareNativePlayerPackage(root,{id:manifest.id,name:manifest.name,version:'test'},manifest.entry.scene,manifest.engine.version);
+assert.equal(native.payload.runtime.native.program.physics.version,'native-physics/6');
+assert.equal(native.payload.runtime.native.program.physics.assemblies.length,2);
+assert.throws(()=>prepareWebPlayerPackage(root,{width:640,height:360,inputBindings:{}}),e=>e.code==='WEB_CAPABILITY_UNSUPPORTED');
+const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+writeFileSync(join(out,'result.json'),JSON.stringify({status:'PASS',cases:[{name:'valid-native-assemblies-source',status:'PASS'},{name:'web-physics-rejected-before-export',status:'PASS'}],hashes:Object.fromEntries(['studio/workspace/web-player-service.ts','studio/compiler/native-scene-physics.ts','studio/compiler/native-physics-assemblies.ts','scripts/engine-product/physics-advanced/fixture.mjs','scripts/engine-product/physics-advanced/web-rejection.mjs'].map(p=>[p,sha(p)])),scope:'A valid source compiling to native-physics/6 is explicitly unsupported by Web; no new Web physics support.'},null,2)+'\n',{flag:'wx'});
+console.log('PASS valid native advanced physics; explicit Web rejection');

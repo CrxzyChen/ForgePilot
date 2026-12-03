@@ -1,0 +1,15 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "obj-resource-preview/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "commands": ["node scripts/check-r10-obj-resource-loader.ts", "node scripts/check-r10-native-render3d-webgl.ts <native-OBJ-run>"],
+  "expectations": [
+    "Duplicate instances share one request; eight unchanged selections add no reads",
+    "Replacing a content version discards the late old reply; corrupted bytes do not publish; explicit retry recovers",
+    "Removing references and disposing release retained sources; replies after disposal do not publish",
+    "Actual browser SHA256-verified OBJ draws match Player foreground mask IoU >= 0.98; missing asset never falls back to a cube"
+  ],
+  "limits": {"references":1024,"fileBytes":8388608,"retainedUtf16Bytes":33554432},
+  "qualification":"NOT_RUN",
+  "limitations":"No cancellation of the existing assetPreview IPC read; serial bounded active request discards stale results. Full Workbench journey, GPU byte budgets and device loss remain pending."
+}

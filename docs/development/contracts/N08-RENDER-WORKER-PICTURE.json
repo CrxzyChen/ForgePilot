@@ -1,0 +1,44 @@
+{
+  "identity": "n08-render-worker-picture/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/render-worker-resident-progress-zfafuohx/result.json",
+  "sources": [
+    {
+      "path": "studio/electron/renderer/webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-picture-before-oltw0upe\\webgl3d-renderer.ts",
+      "sha256": "4fba4f95d8e2b994522efd74e819bf7b764cf678ffc533125a78772be5b9c398"
+    },
+    {
+      "path": "studio/electron/renderer/webgl2d-sprites.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-picture-before-oltw0upe\\webgl2d-sprites.ts",
+      "sha256": "42d35521a94753cb296369c615b6b18cf27a1b0b0ac9a47e1723e7ab55774304"
+    },
+    {
+      "path": "studio/electron/renderer/webgl-context-lifecycle.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-picture-before-oltw0upe\\webgl-context-lifecycle.ts",
+      "sha256": "bc47c1c85c7aa26837cb13443cf28aff14cffbff0a0ea5a67491cc3fa63713c7"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-picture-before-oltw0upe\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    }
+  ],
+  "scope": "Typed OffscreenCanvas rendering, bitmap sprite input, bounded Worker picture presenter and host RAF consumer. Exercise actual 3D plus 2D pixels and visible canvas handoff before ordinary-entry integration.",
+  "invariants": [
+    "Keep desynchronized false, preserved default framebuffer, existing RAF scheduler and two preparation tasks at 0/4ms. No authoritative tick or input dropping.",
+    "One transferred picture awaiting acknowledgement; no new draw until publication acknowledgement. Receiver publishes bitmap and corresponding overlay within the same RAF. Reused pixels never transfer the discarded OffscreenCanvas default buffer.",
+    "Pending output preserves old displayed picture and matching overlay. Failure closes the presenter and retires GPU resources. Disposal cancels queued callbacks and closes locally owned pending bitmaps. Transferred bitmap ownership belongs to receiver.",
+    "ImageBitmap sprite inputs must be decoded with imageOrientation none, premultiplyAlpha none, colorSpaceConversion none; verify textured orientation and alpha against HTMLImageElement. Generic 3D HTML texture inputs remain unsupported in Worker until separately admitted.",
+    "No installation, publication, active-client replacement or budget/workload changes."
+  ],
+  "checks": [
+    "Scheduler one-output bound, wrong acknowledgements, no publication from tasks, retained picture, dispose and failure",
+    "Real Worker actual 32 actors/128 parts plus selected 2D textured sprite and shape, all pixels versus main-thread renderer",
+    "Visible bitmaprenderer host RAF receipt identity, unchanged old picture while waiting, resize and retirement",
+    "Types, targeted lint and architecture guard"
+  ],
+  "qualification": "NOT_RUN",
+  "ordinaryEntry": "NOT_INTEGRATED",
+  "inputBudget": "NOT_QUALIFIED"
+}

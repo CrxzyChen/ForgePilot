@@ -1,0 +1,14 @@
+{
+  "identity": "r16-native-heap-sampling/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-HZoH36/result.json",
+  "purpose": "The current original30cycle RSS failure peaks134.859375MiB with Browser30.96484375/GPU53.30859375/Tab50.26171875MiB contributions. Prior allocator aggregates do not identify live native allocation call sites. Enable installed Electron44.1.1 native heap sampling on an isolated exact-build diagnostic before selecting another product change.",
+  "sampling": { "mode": "all", "samplingRate": 65536, "stackMode": "native-with-thread-names" },
+  "method": "Reuse the exact current failed30cycle build and fixture. Six complete original cycles with120different frames,32audio pairs,full runtime observer,in-session DPR transitions and original close sampling. After each original close request deterministic:false detailed MemoryInfra dump, DOM/heap/geometry/PID-birth observations. Begin contentTracing.enableHeapProfiling and startRecording after app ready, before measured cycles. Use contentTracing.stopRecording to persist full native trace. Require six associated native heap dumps with nonempty stack maps and process-role attribution; unavailable samples remain failure, not fabricated success.",
+  "analysis": "Resolve native sampled live allocations via trace map strings/nodes/types and public version-matched symbol files when available. Preserve raw addresses, module IDs, counts and sampled size estimates. Compare same-DPR closes; retain unmatched or unsymbolized frames explicitly. Estimates are not exact allocations, RSS or proof of a leak.",
+  "limits": "Diagnostic only; no product edits, forcedGC, heap purge, cache caps, working-set trim or altered acceptance budget. Six cycles are not thirty-cycle qualification. Keep current134.859375MiB RSS failure and formal32/48,R16 2/6 unchanged.",
+  "documentation": [
+    "https://github.com/electron/electron/blob/v44.1.1/docs/api/content-tracing.md",
+    "https://github.com/electron/electron/blob/v44.1.1/docs/api/structures/enable-heap-profiling-options.md"
+  ]
+}

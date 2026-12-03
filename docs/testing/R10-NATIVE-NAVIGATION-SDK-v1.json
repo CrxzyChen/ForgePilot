@@ -1,0 +1,25 @@
+{
+  "version": "r10-native-navigation-sdk/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Explicit compiled native-navigation/1 source and scoped QuickJS destination/cancel/status APIs consumed by engine navigation and real 3D physics phases",
+  "limits": {"agents": 128, "commandsPerTick": 128, "querySchedulingUnitsPerTick": 64},
+  "semantics": [
+    "Admission requires a cold native host, declared semantic agents mapped to unique existing kinematic capsule bodies and matching transform write authority",
+    "navigate and cancelNavigation enqueue bounded commands, one per agent per Tick; script failure discards all pending commands",
+    "readNavigation observes the last committed engine state, including destination/mesh revision and follow status; it does not copy path arrays",
+    "All guest functions check callback lifetime before reading request getters and again after conversion; unauthorized writes reject before queue mutation",
+    "After successful scripts, engine applies navigation commands, advances bounded search and submits nonzero steering through the existing character physics queue",
+    "Explicit character or physics motion conflicting with automatic following rejects rather than producing two moves; failure after native phase disables the session",
+    "Removed physical agents are cancelled and cannot keep submitting movement",
+    "Source navigation configuration participates in execution identity; undeclared capability is absent from SDK",
+    "Complete external save remains rejected while full solver persistence is unavailable; diagnostic component snapshots are not navigation restoration"
+  ],
+  "checks": [
+    "Real compiled program and QuickJS script set a destination, reach through native character movement, cancel and retarget without scripted path loops",
+    "Repeated fresh executions produce identical component and navigation state",
+    "Unauthorized/expired/invalid/duplicate commands reject with bounded queue and no premature navigation observation",
+    "Script exception after queued navigation does not advance navigation or physics; failed execution cannot continue",
+    "Missing physics, unsupported body, duplicate mappings, invalid geometry/settings and changed source identity are checked"
+  ],
+  "qualification": "NOT_RUN; ordinary project compiler/schema/types, dynamic obstacle SDK, production save/Studio/Player/AI and performance acceptance remain required"
+}

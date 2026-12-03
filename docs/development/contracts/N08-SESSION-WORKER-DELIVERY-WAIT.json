@@ -1,0 +1,47 @@
+{
+  "identity": "n08-session-worker-delivery-wait/1",
+  "createdAt": "2026-10-20T17:36:19.157812+00:00",
+  "status": "FROZEN_BEFORE_OBSERVATION",
+  "previous": "D:\\game-creator\\artifacts\\engine-product\\N08\\session-schedule-final-verification.json",
+  "previousSha256": "4581a4eaa836c5f977d5e44dfa6d1e312e08486058bc6e884997ec228ed01f2a",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\runtime-host\\native-session-schedule.ts": "1460a88cd43ee909c627fa0c6421802b67b88a0636ffb4416b1a4a28918b6421",
+    "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts": "de51314317b8ccebfec575740dca34dfe020a81fc6db2de6a48b5b6366437d41",
+    "D:\\game-creator\\studio\\runtime-host\\native-session-host.ts": "28c1c318845de46e2ec7b1d9e708ebbeb8847604b5488398f0d7dd438ea1b28e",
+    "D:\\game-creator\\studio\\workspace\\runtime-session-worker.ts": "6454b43db8bb9fcd44e160cb57a6741fb1336801ea7981599573367ba57907dd",
+    "D:\\game-creator\\studio\\workspace\\studio-command-registry.ts": "c86ba0e98a33fabbed6342b8ecff2a591e3d151461f1f01ec3a64cf68f915688",
+    "D:\\game-creator\\scripts\\engine-product\\host-wait-observer.mjs": "f5ca61c5fd25ab4683ade9b655a957ada1ddecb48a9ab407de9134ac81dfe0bf",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-studio-engine-profile.mjs": "a333128280a58a1013c44db7096c1747690d37f67999536983b361d22604b0d0",
+    "D:\\game-creator\\scripts\\engine-product\\capture-session-schedule-window.mjs": "cd7931e4f51699d576eee2c314b9ca5e72a3d6ee9e01c81f0a781a9c6cef3526"
+  },
+  "scope": "Same phase observations without CPU profiler. Timestamp immediately before Worker postMessage and at main decode entry. Compare only with exact equal performance.timeOrigin and same process PID. Delay includes Worker serialization, delivery and main queue; GC overlap is not automatically exclusive causation.",
+  "constraints": [
+    "Preserve1198objects32actors4200draws600warm3600measured and12negative controls",
+    "One native schedule/execution process; native100ms debt unchanged",
+    "Main and native clock origins never directly subtracted",
+    "Input admission, audit, persistence, UI and no-flicker configuration unchanged",
+    "CPU profile samples are statistical attribution, not exact per-Tick causal timing"
+  ],
+  "phaseKinds": {
+    "1": "scheduled advance begin",
+    "2": "scheduled advance end",
+    "10": "chunk begin with first Tick",
+    "11": "native request posted",
+    "12": "prior publication flushed, awaiting response",
+    "13": "response promise resolved",
+    "14": "accounting and UI complete",
+    "15": "summary publication queued",
+    "16": "busy released",
+    "20": "host response decode begins",
+    "21": "host response resolves"
+  },
+  "qualification": "NOT_RUN",
+  "previousContract": "D:\\game-creator\\docs\\development\\contracts\\N08-SESSION-MAIN-WAIT-PROFILE.json",
+  "previousContractSha256": "c3eb5b459059e617e8cbd4c79b3b3502360fa62f7d81ac4fc424dad9b011f597",
+  "evidence": {
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-AcHVSq\\capture-8axVLp\\result.json": "5afbf38ed5a55ed987b1450d6f34f110f37de70094804d1a6b4f1668639cb570",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-AcHVSq\\capture-8axVLp\\session-main-wait-analysis.json": "f811b1d429aad9a1ca81472037649b79a92a290c51c900829e5de594b2e4e76d",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-AcHVSq\\capture-8axVLp\\session-main-wait.json": "5aad85fb6528133c8fdde1e5ddef102fbf61087293d11c4ed0d9c58d53046a31"
+  },
+  "baseline": "Main enclosed mean0.1398ms; prior publication mean1.8576ms/P952.5830ms. Main CPU profile600..4200start took64.7357ms and is diagnostic only; identify its transition rather than blame production."
+}

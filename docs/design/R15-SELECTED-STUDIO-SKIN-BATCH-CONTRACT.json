@@ -1,0 +1,22 @@
+{
+  "identity": "r15-selected-studio-skin-batch/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-01",
+  "frozen": true,
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "before": "artifacts/engine-functional/R15/studio-frame-after/run-cwATPR/result.json",
+  "diagnostic": "artifacts/engine-functional/R15/studio-phase-diagnostic/run-ZZPTRw/result.json",
+  "observed": "Current basic2 full topology Studio18.2/18.4/18.1ms FAIL_ALL3. Earlier scoped walk diagnostic output acquisition P954.3ms includes validation/keys/GPU update/read wait, not isolated GPU attribution. Four compatible actual new outputs are synchronously read separately; batch improvement must be measured.",
+  "selection": "Private selected1.9 ordinary renderer frame preparation before shadow/main draws. Keep original synchronous acquire API and original tests intact. No SDK/content/protocol/controller3 expansion.",
+  "validation": "Every current binding/clock/source/backend/geometry mapping is validated before a plan; every incoming Float32 palette is validated for exact size, finite/affine values before lookup. Original kernels produce identical immutable output buffers. Collect unique misses by original verified private owner and exact bits. Copy resulting actual GPU buffers into bounded staging chunks, read once per chunk, run original per-output tangent flag/finite position/exact bounds validation. Do not substitute CPU estimates or skip validation. Publish rows and new drawable entries only after the complete preparation succeeds; held old leases survive any failure.",
+  "ownership": "One synchronous frame transaction, max4096 requests, max256 resident plus pending unique outputs, inherited64MiB copied immutable inputs and256MiB combined pool GPU payload. One context-owned staging buffer grows only when needed, at most16MiB GPU and one16MiB transient CPU read array. Include staging in pool/viewport GPU accounting; no unbounded output history. Last consumer/context/generation teardown frees staging; active live rows may reuse staging capacity. Separate physical readback calls, validated output rows, staging allocations/capacity and copied bytes; never count four validated rows as four GPU readbacks.",
+  "failure": "Validation/pressure rejects before publish. Allocation/update/copy/read/numeric failure deletes newly created rows/kernels, leaves old leases and committed entries unchanged, restores original GL state and reports failure. No pending ticket can be observed as a ready model; no fabricated successful bounds. Derived transaction does not establish world/solver/I/O rollback.",
+  "cases": [
+    "Actual original synchronous GPU output and batched buffers/bounds exactly equal for independent palettes/owners; duplicates share; mixed live hits/new misses; malformed/affine/size/influence failures stay negative",
+    "Copied input/source ownership, current clock/metadata checks, queued pressure, staging chunks/growth/zero-repeat-allocation, injected read/copy/update/storage failures and old lease isolation",
+    "Last release, removed actors, generation/session/context teardown and reconstruction, all original synchronous pool assertions and original default1/2/4 Studio cadence retained",
+    "Original full512/32x4 two-host pixels and uninstrumented120warm600x3 keep16.7ms and every failure; controller3/fulljourney/RSS/input/totalGPU not granted by readback reduction"
+  ],
+  "acceptance": "Partial preparation work; P82/R15 acceptance remains governed by all frozen parent cases"
+}

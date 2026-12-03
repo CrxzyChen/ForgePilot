@@ -1,0 +1,11 @@
+{
+  "identity": "n08-studio-window-surfaces/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_CORRECTED_COLLECTION",
+  "failure": "artifacts/engine-functional/N08/studio-window-commit-clock/run-ySaTLV/result.json",
+  "raw": "artifacts/engine-product/N08/studio-window-clock-prepared-4e4KMM/capture-YEmTsu/result.json",
+  "finding": "Initial preflight correctly observed DPI1,1280x720 CSS viewport and game UI,20 DOM row recipients and all corners visible, but rejected inactive/background backing1x1. Existing EngineViewport uniformBackground logic explicitly retains one painted pixel for an empty solid scene; NativeGameUi paints real game UI independently via per-node native-ui2-pixels canvases. No gameplay, renderer or resource change is needed.",
+  "amendment": "Supersede only the erroneous full-size background/WebGL backing assumption in N08-STUDIO-WINDOW-CLOCK.json. Keep original geometry failure and source snapshots. In this unchanged empty-background mixed fixture, require1280x720 CSS viewport/UI and the actual canvas2d background1x1 path, record inactive WebGL backing separately, and verify all attached game UI paint canvases have positive backing sizes matching their CSS dimensions at actualDPI1. Require20 visible recipients and no visible world drawables. Do not force WebGL, enlarge the clear pixel or remove UI/audio load.",
+  "observer": "Use the existing draw observer without its WebGL-only geometry parameter, because its registry canvas is also used for the canvas2d reuse branch. Check actual mixed-surface geometry before and after collection, record surface identities and reuse counts. The former WebGL-only observer and its tests remain unchanged. These callbacks do not measure native UI paint or composed frames.",
+  "scope": "All other frozen workload, sample windows, clock integrity, process identity, normal retirement and qualification limits remain. No performance threshold is relaxed; no acceptance item is completed by this surface correction."
+}

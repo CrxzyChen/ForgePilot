@@ -1,0 +1,22 @@
+{
+  "identity": "r17-mcp-input-framing/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "maxFrameBytes": 67379200,
+  "formula": "16 admitted4MiB semantic JSON inputs +256KiB total proposal metadata +8192bytes reserve for16operation wrappers and admitted4096byte request identity/progress metadata. Existing domain limits still apply. This preserves canonical JSON serialization within existing R17 source-authoring maxima; arbitrary whitespace/Unicode escape expansion is wire capacity, not free metadata.",
+  "behavior": "Count raw bytes before UTF8 decoding/JSON.parse. Frame terminators LF, CR or CRLF excluded. At first over-limit byte discard all buffered fragments, emit one fixed JSON-RPC -32600 id:null error with data.code MCP_INPUT_FRAME_LIMIT/maxFrameBytes/operationStatus NOT_DISPATCHED. Discard remainder through next terminator, then resume. EOF preserves ordinary final unterminated frame, but never dispatches an oversized suffix. Fixed-size slabs bound fragment metadata; close releases storage. Retain existing UTF8 replacement decoding semantics, parse-error handling, request order and input-close disposal.",
+  "baselineCases": [
+    "exact-and-plus-one-framed-ping",
+    "unterminated-overflow-and-resynchronization"
+  ],
+  "profile": "Actual private Rust/Electron server on independent neutral2d roots. Exact bound valid ping padded with JSON whitespace must succeed; plus-one must reject before dispatch. Unterminated plus-one must reject while input stays open; after delimiter ordinary ping succeeds. Actual oversized actor must send all bytes; no synthetic stdout/error callback.",
+  "constraints": [
+    "No global per-tool payload capacity or media qualification is inferred",
+    "Raw whitespace and escape-heavy JSON can hit wire limit even if compact semantic payload is smaller",
+    "No bound claimed for kernel pipe buffers, current incoming chunk, decoded object, async request accumulation or RSS",
+    "No benchmark/performance qualification; fixed500ms observation only detects pre-delimiter response",
+    "No expansion of existing16operation/4MiB semantic budgets"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {build} from 'esbuild';
+import electron from 'electron';
+import {runEngineGate,hashFile} from '../engine/evidence.ts';
+const contract=resolve('docs/development/contracts/N08-GPU-CERTIFICATE-COPY-FEASIBILITY.json');for(const row of JSON.parse(readFileSync(contract,'utf8')).sources)assert.equal(hashFile(row.path),row.sha256);
+const root=resolve('studio/electron/renderer'),archive=resolve('artifacts/engine-product/N08/gpu-morph-integration-before-3lhdx9k8'),pool=join(archive,'pool-certificate-candidate.ts'),certificate=join(archive,'candidate-skin-output-certificate.ts'),skinner=join(root,'webgl-animation-skinner.ts');
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/gpu-certificate-copy-pairs-')),files=[];const save=(name,data)=>{const p=join(out,name);writeFileSync(p,data);files.push(p);return p;};
+const source=resolve('scripts/engine-product/gpu-certificate-copy-pairs-probe.mjs'),bundle=join(out,'renderer.js');
+const built=await build({entryPoints:[source],outfile:bundle,bundle:true,platform:'browser',metafile:true,logLevel:'silent',plugins:[{name:'isolated-three-paths',setup(api){
+ api.onResolve({filter:/^certificate:(read|copy)$/},args=>({path:args.path.split(':')[1],namespace:'certificate-pool'}));
+ api.onLoad({filter:/.*/,namespace:'certificate-pool'},()=>({contents:readFileSync(pool,'utf8'),loader:'ts'}));
+ api.onResolve({filter:/^\./,namespace:'certificate-pool'},args=>args.path==='./skin-output-certificate.ts'?{path:certificate}:args.path==='./webgl-animation-skinner.ts'&&args.importer==='copy'?{path:skinner,namespace:'copy-skinner'}:{path:resolve(root,args.path)});
+ api.onLoad({filter:/.*/,namespace:'copy-skinner'},()=>{let contents=readFileSync(skinner,'utf8');const before='gl.bufferData(gl.COPY_WRITE_BUFFER,bytes,gl.DYNAMIC_READ);';assert.equal(contents.split(before).length,2);contents=contents.replace(before,'gl.bufferData(gl.COPY_WRITE_BUFFER,bytes,gl.DYNAMIC_COPY);');return{contents,loader:'ts'};});
+ api.onResolve({filter:/^\./,namespace:'copy-skinner'},args=>({path:resolve(root,args.path)}));
+}}]});files.push(bundle);
+const html=save('index.html','<canvas></canvas><script src="renderer.js"></script>'),result=join(out,'result.json');
+const main=save('main.cjs',`const{app,BrowserWindow}=require('electron'),fs=require('node:fs');app.setPath('userData',${JSON.stringify(join(out,'profile'))});app.whenReady().then(async()=>{let w;try{w=new BrowserWindow({show:false,webPreferences:{backgroundThrottling:false}});await w.loadFile(${JSON.stringify(html)});const r=await w.webContents.executeJavaScript('window.run().catch(e=>({status:"FAIL",error:String(e),stack:e.stack}))');fs.writeFileSync(${JSON.stringify(result)},JSON.stringify(r));w.close();app.exit(r.status==='PASS'?0:1)}catch(e){fs.writeFileSync(${JSON.stringify(result)},JSON.stringify({status:'FAIL',error:String(e)}));w?.close();app.exit(1)}});`);
+await runEngineGate('N08','engine-product-development/1','gpu-certificate-copy-pairs','ROTATED_FULL_READ_CERTIFICATE_READ_CERTIFICATE_COPY_ISOLATED_ONLY',[{id:'actual128-morph-fields-bounds-and12-rotated-triplets',run(){const run=spawnSync(electron,[main],{encoding:'utf8',windowsHide:true,timeout:60000});save('process.json',JSON.stringify({exit:run.status,error:run.error?.message,stdout:run.stdout,stderr:run.stderr}));files.push(result);assert(!run.error);const r=JSON.parse(readFileSync(result,'utf8'));assert.equal(r.status,'PASS',r.error+' '+r.stack);assert.equal(run.status,0);assert.equal(r.fields,2*128*384*16);assert.equal(r.bounds,2*128*6);assert.equal(r.pairs,12);assert.equal(r.ownedAfterClose,0);assert.equal(r.allocations,r.deletions);return r;}}],[import.meta.filename,contract,pool,certificate,skinner,...Object.keys(built.metafile.inputs).filter(p=>!p.startsWith('certificate-pool:')&&!p.startsWith('copy-skinner:'))],()=>files);

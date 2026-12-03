@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { cpSync,mkdirSync,mkdtempSync,readdirSync,writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join,resolve } from 'node:path';
+import { hashFile,readJson,runEngineGate } from './evidence.ts';
+import { workspaceFingerprint } from '../../studio/workspace/workspace-fingerprint.ts';
+import { texturedReviewGlb } from './r17-glb-review-fixtures.mjs';
+import { StudioCommandRegistry } from '../../studio/workspace/studio-command-registry.ts';
+import { StudioChangeSetService } from '../../studio/workspace/changesets/index.ts';
+import { discoverTaskService } from '../../studio/tasks/index.ts';
+import { serveComputeService } from '../../studio/workspace/compute-service.ts';
+const receipt=process.argv[2];assert(receipt);const source=readJson(receipt);assert.equal(source.status,'PASS');
+for(const[p,h]of Object.entries({...source.hashes,...source.artifactHashes}))assert.equal(hashFile(p),h,p);
+const fixture=readJson(Object.keys(source.artifactHashes).find(p=>p.endsWith('config.json')));
+assert.equal(fixture.extraFormats?.length,4,'Complete review requires the JPEG/JPEG-extension/MP3/OGG fixture set; build resource evidence with --media-fixtures.');
+const parent=resolve('artifacts/engine-functional/r17-workbench-complete-review');mkdirSync(parent,{recursive:true});
+const out=mkdtempSync(join(parent,'run-')),root=join(out,'project');cpSync(fixture.root,root,{recursive:true});
+const textured=[false,true].map((changed,index)=>{const path=join(root,'.aigame/local/asset-candidates',`complete-textured-${index}.glb`);writeFileSync(path,texturedReviewGlb(changed).bytes);return {path,hash:hashFile(path)};});
+process.env.AIGAME_COMPUTE_SERVICE_DIRECTORY=join(out,'fixture-service');let service;
+const connection=await discoverTaskService({directory:join(out,'fixture-service'),endpoint:id=>`\\\\.\\pipe\\forgepilot-tasks-${id}`,start:async config=>{service=await serveComputeService(config,{worldRuntimePath:join(fixture.appRoot,'target/debug/game-runtime.exe')});}});
+const kernelCliPath=join(fixture.appRoot,'target/debug/kernelctl.exe'),registry=new StudioCommandRegistry({projectRoot:root,kernelCliPath});
+let legacy;try{legacy=await new StudioChangeSetService({projectRoot:root,kernelCliPath,registry}).propose({summary:'Current unversioned desktop caller fixture',operations:[{command:'project.file.create',input:{path:'legacy-review.txt',content:'unversioned review fixture'}}]});}finally{registry.dispose();connection.close();await service?.close();}
+assert.equal(legacy.reviewProtocol,undefined);
+const config=join(out,'config.json');writeFileSync(config,JSON.stringify({...fixture,out,root,textured,legacy:{id:legacy.id,proposalHash:legacy.proposalHash}},null,2));
+const fingerprint=workspaceFingerprint(root),probe=resolve('scripts/engine/r17-workbench-complete-review-probe.mjs'),electron=createRequire(import.meta.url)('electron'),artifacts=[config];
+await runEngineGate('R17','r17-studio-ai-delivery/1','P88-01-workbench-complete-review-ui','ACTUAL_DESKTOP_COMPLETE_REVIEW', [{id:'ordinary-electron-full-review-approval-apply-inverse',async run(){
+  const env={...process.env};delete env.ELECTRON_RUN_AS_NODE;for(const k of Object.keys(env))if(k.startsWith('AIGAME_STUDIO_')&&k.includes('GATE'))delete env[k];
+  const child=spawn(electron,[probe,config],{env,windowsHide:true,stdio:['ignore','pipe','pipe']});let stdout='',stderr='';child.stdout.on('data',b=>stdout+=b);child.stderr.on('data',b=>stderr+=b);
+  const timer=setTimeout(()=>child.kill(),360000);const exitCode=await new Promise((r,j)=>{child.once('close',r);child.once('error',j);}).finally(()=>clearTimeout(timer));
+  writeFileSync(join(out,'process.json'),JSON.stringify({exitCode,stdout,stderr},null,2));artifacts.push(...readdirSync(out).filter(p=>/\.(json|png|txt)$/u.test(p)&&p!=='config.json').map(p=>join(out,p)));
+  const ui=readJson(join(out,'ui-result.json'));assert.deepEqual(ui.errors,[]);assert.equal(ui.cases.length,18);assert(ui.cases.every(c=>c.status==='PASS'),JSON.stringify(ui.cases));assert.equal(exitCode,0);assert.equal(workspaceFingerprint(root),fingerprint);return {...ui,sourceRestored:true};
+}}],[process.argv[1],probe,receipt,config,electron,process.execPath,'scripts/engine/r17-glb-review-fixtures.mjs',...textured.map(f=>f.path),'docs/design/R17-WORKBENCH-COMPLETE-REVIEW-CONTRACT-v2.json',...Object.keys(source.hashes),...Object.keys(source.artifactHashes).filter(p=>p.startsWith(fixture.appRoot))],()=>artifacts);

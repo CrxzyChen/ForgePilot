@@ -1,0 +1,11 @@
+{
+  "version": "r10-physics-save-island-policy/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "expectations": [
+    "A future split deadline is at most the locked backend's 16 sleep scans ahead; arbitrary u32 values must not defer pending work indefinitely",
+    "Expired deadlines and remaining durations 0 through 16 are admitted, including near-u32-boundary states",
+    "bootstrapped=false is only admitted for the initial tick with empty active and persistent island sets and no contact edges; existing solver topology cannot be silently reinitialized on load",
+    "Ordinary initial, sleeping, wake, deletion/reuse and internal boundary continuation fixtures remain valid"
+  ],
+  "boundary": "Cold-path semantic admission only. No arbitrary external restore or host persistence is enabled."
+}

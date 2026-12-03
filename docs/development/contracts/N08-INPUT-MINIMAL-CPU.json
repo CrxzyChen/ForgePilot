@@ -1,0 +1,10 @@
+{
+  "identity": "n08-input-minimal-cpu/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "parent": "docs/development/contracts/N08-INPUT-OPTIONAL-DIAGNOSTICS-OFF.json",
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-2OMzXB/capture-F79IOE/result.json",
+  "sourceReceipt": "artifacts/engine-functional/N08/input-diagnostics-off/run-2CFxa4/result.json",
+  "method": "Use the exact bound ordinary build and successful diagnostics-off collector. Add only V8 renderer CPU sampling at1000us for the120input interval, at most40000samples/32MiB. Original pixels, input identity, geometry, complete ledger, audio and process retirement remain. Optional GPU/stage/native trace remains absent. Keep all profiling and observer time in the recorded100ms budget; CPU profile is diagnostic, never performance qualification.",
+  "analysis": "Apply the existing source-map-bound renderer attribution to actual bundle/maps. Preserve idle, program, GC and unmapped samples; exclusive weights are not exact CPU duration or causal delay. Do not repeat rejected GL validation or static-preparation trials solely because their functions are hot. Source revision and earlier failures stay explicit.",
+  "qualification": "NOT_RUN"
+}

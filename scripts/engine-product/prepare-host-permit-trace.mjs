@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/prepare-host-input-trace-checked.mjs');let code=readFileSync(source,'utf8');
+const anchor="let code=readFileSync(source,'utf8');";assert.equal(code.split(anchor).length,2);
+code=code.replace(anchor,anchor+"\ncode=code.replace('./host-input-trace-transform.mjs','./host-permit-trace-transform.mjs');");
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/host-permit-build-adapter-')),generated=join(out,'prepare.mjs');writeFileSync(generated,code);
+writeFileSync(join(out,'method.json'),JSON.stringify({source,sha256:hashFile(source),generated,generatedSha256:hashFile(generated),helperSha256:hashFile('scripts/engine-product/host-permit-trace-transform.mjs')},null,2));await import(pathToFileURL(generated).href);

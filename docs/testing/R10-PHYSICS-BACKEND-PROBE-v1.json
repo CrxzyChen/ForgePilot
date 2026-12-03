@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P61-01",
+  "version": "r10-physics-backend-probe/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Backend conformance experiment before native SDK integration; not capability acceptance",
+  "backend": {"rapier2d": "0.36.0", "rapier3d": "0.36.0", "scalar": "f32", "features": ["enhanced-determinism", "serde-serialize"], "parallel": false, "simd8": false},
+  "dt": 0.016666666666666666,
+  "cases": {
+    "2d": {"gravity": [0, -9.81], "ball": {"position": [0, 3], "radius": 0.5}, "floorTop": 0, "sensorCenter": [0, 1.5], "sensorHalfExtents": [2, 0.1], "ticks": 240, "checkpointTick": 60, "restHeight": [0.48, 0.52], "sensorStarted": 1, "sensorStopped": 1, "restoreContinuation": "exact positions, events and serialized final world"},
+    "3dWall": {"floorTop": 0, "wallCenter": [1, 1, 0], "wallHalfExtents": [0.1, 2, 5], "capsuleHalfHeight": 0.5, "capsuleRadius": 0.25, "start": [0, 0.76, 0], "desired": [2, -0.1, 1], "offset": 0.01, "translationX": [0, 0.66], "translationZ": [0.8, 1.01], "grounded": true},
+    "3dSlope": {"degrees": [20, 60], "maxClimbDegrees": 45, "minSlideDegrees": 45, "capsuleHalfHeight": 0.5, "capsuleRadius": 0.25, "offset": 0.01, "desired": [1, -0.05, 0], "shallowMinX": 0.5, "shallowMinY": 0.15, "steepMaxX": 0.05}
+  },
+  "repetitions": "3 fresh processes, exact JSON equality excluding host metadata",
+  "command": "node scripts/check-r10-physics-backend-probe.ts",
+  "notCovered": ["native SDK integration", "AI tools", "full collision-layer matrix", "rendering", "performance qualification", "cross-platform determinism"],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,8 @@
+{
+  "identity":"r15-flat-record-group-serialization/1","parent":"r15-render-animation/1","task":"P83-02",
+  "frozen":true,"statusAtFreeze":"NOT_IMPLEMENTED","remainingDecisions":[],
+  "baseline":"Current dFwFgK complete CPU P9516.8ms,120warm132measured one short run still over16.7ms. Earlier primitive helper only skips callbacks for absent asset/texture; normal source also uses native OBJ asset references.",
+  "selection":"Extend the proven no-negative-zero JSON fast branch to each plain scalar-only asset/texture/material record. Reflect at most16 enumerable data properties, require Object/null prototype and absent inherited/own toJSON; every scalar is checked for negative zero. No retained object, identity cache or field omission. Arrays/nested values/accessors/functions/symbols/BigInt/oversized records use the exact original replacer. JSON bytes and original admission/grouping unchanged for all current supported references.",
+  "acceptance":"Independent original group key bytes for actual-style OBJ/image references, order/extra fields/signed-zero/undefined/nonfinite/getter/toJSON/nested fallbacks, plus current original normal pixel/cadence/GPU/context/lifecycle. Parent full qualification and thresholds unchanged.",
+  "qualification":"NOT_RUN"
+}

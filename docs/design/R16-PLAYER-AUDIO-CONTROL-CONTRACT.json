@@ -1,0 +1,19 @@
+{
+  "identity": "r16-player-audio-control/1",
+  "parent": "docs/design/R16-DELIVERY-CONTRACT.json",
+  "date": "2026-10-06",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Connect native-audio-device/1 to ordinary Player process control using explicitly enabled --audio-device-stdio. No debug/probe requirement, public audio2 source admission remains a separate prerequisite. This is a structured process-control interface, not an in-game graphical device picker.",
+  "transport": "UTF-8 JSON Lines on the launched process stdin/stdout, opt-in only. Emit one exact device snapshot with requestId device:attached, then one exact reply per consumed request. Clients filter protocol native-audio-device/1 from other existing structured Player reports. One consumed request is in flight at a time; pipe backpressure does not add an unbounded host queue. All reads, response waiting and writes occur on a dedicated control thread, never the window/input thread.",
+  "bounds": "At most4096 bytes per request line excluding newline. Reject malformed UTF-8/JSON, duplicate fields, extra fields, invalid requests and oversized lines without native I/O. Oversized or unterminated input returns a structured transport error and ends that input stream instead of scanning unbounded input. Existing underlying port retains one active/four queued operations and5000ms deadlines from admitted request; blocked native operations remain owned after timeout.",
+  "startup": "A detached control handle can submit semantic requests and read snapshots, but cannot publish game state, mutate world/clock or own the native endpoint. Explicit requests atomically cancel any subsequent automatic startup selection under the same mailbox lock. Already-admitted startup operations retain their original order; no newer automatic selection may overtake an explicit request.",
+  "lifecycle": "EOF/write failure detaches the control stream without mutating playback. Explicit close retires output through the same device port; a failed close can be retried. Main Player shutdown still owns native retirement. An OS-blocked stdin/stdout helper must never be joined on the window thread; process exit closes its inherited handles. Do not claim cancellation or rollback of external pipe I/O.",
+  "acceptance": [
+    "Preserve missing ordinary-control entry baseline and immutable source/binary snapshots before implementation.",
+    "Use actual port/Host with deterministic injected native operations to exercise exact framing, malformed/duplicate/oversized input, stale session/revision, explicit startup cancellation ordering, recovery, failed retirement retry, timeout and EOF independence.",
+    "Keep original Rust case identities/assertions; run full Rust and actual TS/Cargo dependency guard after production changes.",
+    "Exercise the built Player binary control stream using actual native output after public project admission; internal or injected-host stream evidence is not ordinary project/window acceptance.",
+    "Human and AI tools send the same exact semantic requests. Guest SDK methods and authoritative audio clocks remain unchanged. Distinct physical endpoints, ordinary-window loopback and frozen combined qualification remain separately required."
+  ],
+  "qualification": "NOT_RUN"
+}

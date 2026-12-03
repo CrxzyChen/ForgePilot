@@ -1,0 +1,21 @@
+{
+  "identity": "n08-input-stage-acquisition/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-sLOqkr/capture-s6XKC4/result.json",
+  "method": "Same original120input/600warmup. In isolated build wrap existing actual instanced submission, certificate.enqueue and certificate.read with same-renderer-clock begin/end. At most4096rows, no GPU queries/polls or changed return/error semantics. All phases nested in original acquisition wall time; not additive with parent.",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\input-stage-cpu.mjs",
+      "sha256": "457ab07f18aa47e9ab39c6f26e5afa8971d4d0816e527463df11e830c9c268d0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts",
+      "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "sha256": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593"
+    }
+  ],
+  "qualification": "DIAGNOSTIC_NOT_QUALIFICATION"
+}

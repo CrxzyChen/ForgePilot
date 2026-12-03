@@ -1,0 +1,34 @@
+{
+  "identity": "engine-functional-r11-r18/1",
+  "date": "2026-09-30",
+  "status": "PASS",
+  "scope": "PLANNING_ONLY",
+  "planningCasesPassed": 4,
+  "renderedBoardCasesPassed": 12,
+  "evidence": {
+    "planning": "artifacts/engine-functional-planning/run-xPozBk/result.json",
+    "board": "artifacts/engine-functional-board/run-mRVd0q/result.json"
+  },
+  "historicalBoardEvidence": "artifacts/round10-board-ui-BVmCQO",
+  "documents": 27,
+  "functionalTaskCount": 48,
+  "functionalAccepted": 0,
+  "functionalCaseCount": 192,
+  "functionalCaseStatus": "NOT_RUN",
+  "qualification": "NOT_RUN",
+  "implementationStatus": "NOT_STARTED",
+  "constructionGoalCreated": false,
+  "baselineR10Accepted": 15,
+  "limitations": [
+    "Planning and board checks do not establish implemented engine capabilities or performance.",
+    "Actual API/backend subsets and per-domain CPU/memory budgets must be frozen by each round contract/baseline before its implementation."
+  ],
+  "sourceHashes": {
+    "docs/design/ENGINE-FUNCTIONAL-PLAN.json": "5eb19c80fab80a6d7a381214171eb113b641869c2b296475d1875a0a8c943673",
+    "lib/roadmap.ts": "b15a0a045037336aa6aec9927f76c417087436c8ba1d9c4039558679d801677f",
+    "lib/engine-development.ts": "7477a4cf80c86271328c23f3d77c559a737dbcd884914ebcd076a66c20f0bf68",
+    "app/page.tsx": "a7eeb9cc337bce952f3ca973b67f947b75593a76402ad731adb4f01ff5c95601",
+    "components/engine-development-panel.tsx": "a7f5f3fd29d22002968d1b40c8e6d9651dc23e4e77aa08ba8e3e5fa1416a1fd8",
+    "tsconfig.json": "f512cc4ddb82b5906432f858a3a92f8e2b6e52ae7f38fa9859c2f43529272e59"
+  }
+}

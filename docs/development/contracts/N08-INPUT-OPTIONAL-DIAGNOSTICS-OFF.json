@@ -1,0 +1,14 @@
+{
+  "identity": "n08-input-optional-diagnostics-off/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "basis": "artifacts/engine-product/N08/primitive-plan-progress-4qijy6uf/result.json",
+  "control": "artifacts/engine-product/N08/input-capture-page-prepared-18Cx72/capture-SbTj33/result.json",
+  "builder": "scripts/engine-product/prepare-studio-engine-profile.mjs",
+  "collectorSource": "artifacts/engine-product/N08/input-game-picking-adapter-Unh3B3/capture.mjs",
+  "sourceReceipt": "artifacts/engine-functional/N08/input-game-picking/run-a7lYZv/result.json",
+  "purpose": "Separate optional diagnostic overhead from the unchanged product baseline. Previous captures use opt-in animation timer queries, per-stage renderer/host/Worker trace and native compound-cost output. This new capture builds the ordinary product with only existing full commit collection and scalar runtime progress, then uses the same composed marker and capturePage observer.",
+  "changes": "Do not enable the optional GPU/fence trace, native compound-cost flag or stage hooks. Omit only their report retrieval and diagnostic-file existence assertions from the derived collector. Assert those globals are absent and native args do not contain the compound-cost flag. No renderer/runtime production source edits, no replacement with fabricated empty reports.",
+  "preserved": "Current source hashes, exact1198object/32actor/4part mixed fixture and SDK, 600warmup120alternating ordinary identity-checked Workbench inputs,1280x720DPI1,real PNG decoding and all attempts,100msP95 upper-bound including all observer costs,2second action deadline,full ordered commit ledger,original GL validation/fences/timeouts,normal composition,DYNAMIC_READ,two prechecks,audio balance and13process retirement. Never subtract measured overhead or replace prior failures.",
+  "validation": "Original latency analyser and its five negative controls. Assert zero optional diagnostic globals and no native trace flag; build method must contain only ordinary main commit collection, renderer observer definition and runtime progress scalars. Source/build/fixture/receipt hashes bound. Sequential control is indicative, not a causal overhead estimate.",
+  "qualification": "NOT_RUN. A separately labelled narrow mixedDPI1 semantic-to-composited-pixel upper bound; no full preset/DPI/repetition, full frame, physical keyboard or scanout claim. Remaining required ledger/capture instrumentation stays included."
+}

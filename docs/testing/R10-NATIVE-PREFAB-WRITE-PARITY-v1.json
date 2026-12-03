@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "fixture": "Native /5 2D parent/child prefab, editor instance and runtime catalog instance",
+  "expectations": [
+    "Create, instantiate, root apply and root revert produce identical source bytes through shared human commands and real MCP ChangeSets, without ID normalization",
+    "Preview and unauthorized apply leave source unchanged; approval bytes equal applied bytes; retries cannot duplicate effects",
+    "Source and instance component IDs survive apply/revert and parent relationships remain intact",
+    "Stale prefab approval and a failed multi-operation proposal preserve all authoritative files",
+    "The resulting scene and explicit prefab catalog execute in the native runtime, render derived parent/child transforms, and replay from a checkpoint in another process"
+  ],
+  "limits": "Shared-command versus real MCP parity, not a model-driven AI journey or complete subtree override/merge semantics"
+}

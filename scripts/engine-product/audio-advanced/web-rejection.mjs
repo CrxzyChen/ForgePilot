@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {audioAdvancedFixture} from './fixture.mjs';
+import {prepareNativeProjectDefinition} from '../../../studio/compiler/native-project-loader.ts';
+import {prepareWebPlayerPackage} from '../../../studio/workspace/web-player-service.ts';
+const out=resolve('artifacts/engine-product/N13',`audio-advanced-web-rejection-${process.argv[2]}`);mkdirSync(out);
+const f=audioAdvancedFixture(out);assert.equal(prepareNativeProjectDefinition(f.root).command.audio.version,'native-audio-controls/4');
+assert.throws(()=>prepareWebPlayerPackage(f.root,{width:640,height:360,inputBindings:{}}),e=>e.code==='WEB_CAPABILITY_UNSUPPORTED');
+writeFileSync(out+'/result.json',JSON.stringify({status:'PASS',cases:['valid native controls/4','explicit Web export rejection'],scope:'No browser audio input or DSP capability inferred.'},null,2)+'\n',{flag:'wx'});
+console.log('PASS valid native audio4 and Web rejection');

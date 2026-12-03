@@ -1,0 +1,28 @@
+{
+  "identity": "r17-descriptor-return/1",
+  "round": "r17-studio-ai-delivery/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "authority": "docs/design/R17-AUTHORING-CONTRACT-v1.json costs: component.types/runtime.sdk.describe",
+  "maxReturnedJsonBytes": 1048576,
+  "measurement": "UTF-8 bytes of compact JSON data payload, inclusive. Object keys, escaping, arrays and repeated aliases count at every occurrence.",
+  "outcome": "Complete detached description at or below budget; structured DESCRIPTOR_RETURN_BUDGET_EXCEEDED above budget. No truncation or fabricated selection/qualification success.",
+  "implementation": "Cold discovery only. Incremental accounting before return/schema validation without serializing a second aggregate JSON copy. Producers retain current selection/schema validation and reread current source; no cache.",
+  "cases": [
+    "component-exact-boundary",
+    "component-boundary-plus-one",
+    "component-escaped-utf8-aggregate",
+    "sdk-schema-exact-boundary",
+    "sdk-schema-boundary-plus-one",
+    "sdk-source-amplification",
+    "selection-isolation-2d",
+    "selection-isolation-3d",
+    "selection-isolation-mixed"
+  ],
+  "baseline": "Run the same production-entry cases before implementation, preserving source snapshots and raw observations, including actual accepted oversized bytes.",
+  "scopeLimitations": [
+    "Does not bound source parsing, descriptor construction peak RSS, arbitrary schema diagnostics, or complete command/MCP envelopes.",
+    "Does not certify installed distribution, latency, memory retention, R17 formal admission, or R16 dependency completion."
+  ],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

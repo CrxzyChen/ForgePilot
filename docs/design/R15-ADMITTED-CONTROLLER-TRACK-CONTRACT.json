@@ -1,0 +1,13 @@
+{
+  "identity": "r15-admitted-controller-track/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "statusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "baseline": "ETzESy: actual Release Runtime batch1 render-consumer CPU mean11.64..12.53ms exceeds frozen8ms; batch4/8 and all RSS budgets pass. Controller PoseProgram repeatedly calls sample_clip_at and sample_track, rechecking every immutable key and target on every actor sample.",
+  "selection": "Cold-admit private immutable tracks and clip target maps within native PoseProgram. Validate every original key, target, duplicate, tangent, quaternion and budget before installation. Hot sampling validates dynamic time and overflow and uses the original interpolation arithmetic and ordering with binary segment lookup. Keep unadmitted public sample_track/sample_clip_at validation unchanged; no SDK, content, protocol or output capability change.",
+  "ownership": "Admitted keys are owned by one PoseProgram and replaced/dropped with the source; no global cache, Tick result cache, actor sharing or skipped pose requests. Move keys into private admitted storage rather than duplicate full clips; root-only admitted tracks retain their existing bounded source copy. Semantic IDs remain public; target indices are private derivations.",
+  "acceptance": "Original animation/runtime tests remain unchanged. Differential exact-f64 comparison against original validated sampling covers every path/interpolation, key and fractional/endpoint phases, antipodal rotations, cubic overflow and malformed admission. Actual full32actor512static32follower720Tick batch1/4/8 timing-on/off3repetitions final components/script and detached poses identical, each measured CPU<=8ms, simulationP95<=8/P99<=16.7, RSS512/warmgrowth16MiB, processes absent after close. Further Studio, Player and whole-parent qualification remains separate. Never lower budgets or suppress full pose/output validation.",
+  "qualification": "NOT_RUN"
+}

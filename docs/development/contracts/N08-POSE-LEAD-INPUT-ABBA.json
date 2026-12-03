@@ -1,0 +1,24 @@
+{
+  "identity": "n08-pose-lead-input-abba/1",
+  "status": "FROZEN_BEFORE_SAMPLING",
+  "createdAt": "2026-10-21T01:51:39.235875+00:00",
+  "order": [
+    "A1",
+    "B1",
+    "B2",
+    "A2"
+  ],
+  "control": "artifacts/engine-product/N08/input-capture-page-prepared-n6wcr3/prepared.json",
+  "candidate": "artifacts/engine-product/N08/input-capture-page-prepared-OCryBD/prepared.json",
+  "samplesPerWindow": 120,
+  "gate": "Each B P95<=100ms and<=mean(A1,A2 P95)+5ms. Any collection failure or B absolute budget failure stops adoption. Preserve every sample; no favorable resampling. All original input identity, publication, pixel, ledger/audio and process retirement assertions retained.",
+  "scope": "Workbench semantic input through native Tick and renderer to Electron capturePage1pixel PNG decode upper bound, not physical keyboard/scanout/photons. Same1198objects,32actors,4parts. Cadence/ownership observations active equally; extra future hooks only in B. No heavy work while timing.",
+  "lifetime": "Require actual future-candidate cancellation observed during input changes, at most1 active and0 afterstop; do not infer this from pixel pass alone.",
+  "hashes": {
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-n6wcr3\\prepared.json": "e2a41280c63e308ce13c26f9a651811080bdfbc4fc56cc168400d8aa25861d1c",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-OCryBD\\prepared.json": "59db05c31c30ada6bd2a1bed5fe46d6953ec3e8e6ace55aead5dc29c4dd08d83",
+    "D:\\game-creator\\scripts\\engine-product\\capture-pose-lead-input.mjs": "237cb87a30d84b4598b9d05bd984751bfc86a6ee4df4094b6558606d2979fbc3",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\pose-lead-analysis.json": "2295177d15a43f4702c0ac2f05f1ee6ff9371024145c8fb818972ca63b6ced42"
+  },
+  "qualification": "NOT_RUN"
+}

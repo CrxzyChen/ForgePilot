@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Internal worker-owned parsed advance values may become projection storage after full validation; no game-specific branch",
+  "assertions": [
+    "Ordinary direct advance retains caller-receipt isolation and full validation",
+    "Host-only advancement returns only an independent raw frame or summary, never the projection-owned parsed deltas",
+    "All intermediate ticks and metadata validate before any state or transfer counter publication",
+    "Worker projection performs zero component-value deep copies for surviving transferred records, while ordinary observation still returns independent copies",
+    "Full host advance and summary advance preserve state, counters, timing, failure and checkpoint semantics",
+    "Mutation of a returned host receipt or observation never changes subsequent observations",
+    "Close releases transferred values; caches, worker heap budgets and lifecycle qualification limits remain unchanged"
+  ],
+  "command": "node scripts/check-r10-native-advance-ownership.ts",
+  "qualification": "NOT_RUN"
+}

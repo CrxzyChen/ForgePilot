@@ -1,0 +1,39 @@
+{
+  "identity": "n08-display-busy-retry/1",
+  "status": "FROZEN_BEFORE_CORRECTION",
+  "baseline": {
+    "report": "D:\\game-creator\\artifacts\\engine-product\\N08\\present-tail-diagnosis-9183r8vq\\probe-oma06h_8\\measurement-fzba1l9d\\result.json",
+    "sha256": "4f0a3897b3b526ae1881080a3c9147251410a6c1392d28faddfaa78a94d250b5",
+    "presentation": 4063,
+    "tick": 4066,
+    "gapMs": 34.0541,
+    "previousPresentToAdmissionMs": 19.0362,
+    "queueMs": 0.0529,
+    "renderToPresentMs": 14.965,
+    "gpuMainMs": 1.273856,
+    "priorRenderFinishedNs": 68510328600,
+    "busyRedrawNs": 68510321200,
+    "nextAdmissionNs": 68527134800,
+    "busyToFinishedUs": 7.4,
+    "finishedToNextAdmissionMs": 16.8062
+  },
+  "cause": "An attempted redraw advances the display deadline before checking render credit. A busy rejection consumes the due opportunity; the real render completion just afterwards does not restore it, imposing another display-period wait. This is proven for the new34.0541ms tail, not retrospective attribution of the old58.224ms sample.",
+  "correction": "Retain the pre-attempt due slot when admission fails for busy render credit. Suppress deadline requests while waiting for the existing render completion wake. On actual Frame completion release that suppression; retry the latest validated state at the preserved due slot, advancing to one future display deadline after successful admission. No catch-up queue.",
+  "invariants": [
+    "One render frame credit; no polling/spinning or wait on window input dispatch.",
+    "Simulation, display rate, present mode and GPU fences unchanged.",
+    "Latest validated snapshot; original identity/admission/expiry/device/failure checks preserved.",
+    "No completion wake from a fabricated receipt. Cancellation, replacement, hide/restore and close retain actual retirement.",
+    "Deferred host CPU work remains counted. Existing performance assertions and ignore baselines unchanged."
+  ],
+  "newDiagnosticFields": [
+    "busyDeferredRedraws",
+    "waitingForRender"
+  ],
+  "validation": [
+    "Deterministic scheduler boundary and real RenderOwner completion tests, existing lifecycle/cancellation/profile assertions.",
+    "Source-bound ordinary Player and Studio frames,1440 software inputs,32 lifecycle checks,actual settled/device-recreated pixels and independent audio.",
+    "Window event-loop mixed/UI latency; stable60Hz remains unqualified unless its original gates pass.",
+    "Same-binary isolated old/fixed comparison, preserve every run and original58ms unassigned tail."
+  ]
+}

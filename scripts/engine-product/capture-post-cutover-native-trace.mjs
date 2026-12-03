@@ -1,0 +1,23 @@
+/** Full120 real pixels; first20 native/browser trace with gated first screenshots. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const contract=resolve('docs/development/contracts/N08-POST-CUTOVER-NATIVE-TRACE.json');
+const spec=JSON.parse(readFileSync(contract,'utf8'));
+for(const row of spec.sources)assert.equal(hashFile(row.path),row.sha256,row.path);
+const source=resolve('scripts/engine-product/capture-gl-service-focused.mjs');
+const gate=JSON.parse(readFileSync(spec.publicationCaptureDerivation,'utf8'));
+assert.equal(gate.patches.length,3);
+let code=readFileSync(source,'utf8');
+code=code.replaceAll('N08-GL-SERVICE-FOCUSED.json','N08-POST-CUTOVER-NATIVE-TRACE.json');
+code=code.replace('browser-gl-service-focused-observer.mjs','browser-gl-thread-trace-observer.mjs');
+code=code.replace("'gl-service-focused','FOCUSED_GPU_SERVICE_CATEGORIES_FIRST20_FULL120'","'post-cutover-native-trace','CURRENT_PRODUCTION_CUTOVER_NATIVE_BROWSER_FIRST20_FULL120'");
+const anchor="const anchor='const out=mkdtempSync';";assert.equal(code.split(anchor).length,2);
+code=code.replace(anchor,`patches.push(...${JSON.stringify(gate.patches.slice(1))});\n`+anchor);
+code=code.replace('[import.meta.filename,helper]','[import.meta.filename,helper,'+JSON.stringify(resolve('scripts/engine-product/input-publication-gate.mjs'))+']');
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/post-cutover-native-capture-adapter-')),generated=join(out,'capture.mjs');
+writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sha256:hashFile(source),contract,contractSha256:hashFile(contract),gatePatches:gate.patches.slice(1),generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

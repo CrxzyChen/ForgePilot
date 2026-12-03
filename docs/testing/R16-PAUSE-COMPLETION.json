@@ -1,0 +1,14 @@
+{
+  "identity": "r16-pause-completion/1",
+  "task": "P85-01-C4",
+  "baseline": "Original host-clock-control run-uYl8Kh: pause returned at tick11, then tick12 committed. Scheduling cancellation does not retire an already dispatched advance.",
+  "requirements": [
+    "Async runtime.pause cancels future scheduling immediately and waits for the complete admitted advance, including publication and any accepted release batch.",
+    "Preserve all admitted ticks; do not discard results, fabricate rollback or weaken the original host-clock tick-stability assertion.",
+    "Concurrent pauses share existing work; native advance failure propagates and keeps failed-session handling.",
+    "A pause superseded by stop or replacement rejects as stale instead of acknowledging the replacement session.",
+    "Synchronous pause remains a scheduling request; it cannot synchronously await native completion."
+  ],
+  "method": "Hold an actual NativeSessionHost advance behind a test-owned promise; verify async pause remains pending, then release it and inspect committed state. Include concurrent pause, rejected advance and stop supersession.",
+  "qualification": "NOT_RUN"
+}

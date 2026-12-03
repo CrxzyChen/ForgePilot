@@ -1,0 +1,56 @@
+{
+  "identity": "n08-main-frame-gpu/1",
+  "status": "FROZEN_BEFORE_BUILD_CAPTURE",
+  "createdAt": "2026-10-20T04:12:56.438863+00:00",
+  "method": "First128actual submittedmain frames of currentordinary1198object32actor mixed workload. Four sequential nonnested EXT_disjoint_timer_query_webgl2 intervals perframe;512queries total;max4liveframes. First originalmainfence observation associatedwith exactdiagnostic frameID/tick. Poll queryavailability only inexisting fencepoll callbacks, readresults onlyafteravailable; noextra fence/wait/flush/timer.",
+  "intervals": [
+    "clear-shadow: after draw-ready resume through clear andshadow submission",
+    "main-setup: visibility/light/material setup before mainloop",
+    "main-draw: actual mainloop submission",
+    "overlay-composite: selected2d overlay and finallinearcomposite"
+  ],
+  "validation": [
+    "2observercases covering8sequentialqueries and10faults/incomplete outcomes; noforeignqueryend, noreadbeforeavailability,exactresourcesretired.",
+    "Original4200callbacks/600warm3600measured/nativecommit clock/12negativecontrols/actualownedprocessretirement retained. No screenshot orprocesscensus during128frame collection.",
+    "Analyzer checks128frames512finite>=0results,stageorder,matchingfence clocks,created=deleted/live0. Missing/wrongorder/negative/disjoint-or-error/foreignframe/clockregression/ownership corruptions reject."
+  ],
+  "interpretation": [
+    "GPUcommandinterval canincludeGPUidle betweenqueuedcommands; nothardwareunit utilization. Fence readiness includes pollinginterval, do not subtract sumsasqueue-time identity.",
+    "No browserraster/OSpresentation/physicalinput qualification. No otherGPUtimer observer enabled; foreignquery refuses.",
+    "Observerincomplete/disjoint/unavailable remainfailure/unavailable; noresampling tohideit."
+  ],
+  "invariants": [
+    "Production unchanged:preserveDrawingBuffertrue,desynchronizedfalse,RAF-only0/4ms,oneinputreplacement; originalvalidation retained.",
+    "No forcedGC,installation/publication oractiveclientreplacement."
+  ],
+  "qualification": "NOT_RUN",
+  "basis": "artifacts/engine-product/N08/cadence-progress-idnu7zs_/result.json",
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\main-frame-gpu-observer.ts": "edf25aa68287690b235ad5d1ffb1f2f1b273a29c16d87a6ae4a1e2d4e895f6a9",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-main-frame-gpu.mjs": "cce0916c2c2c33c7314147894048268804b3978b3f60cd553c86ddbb2c3f2693",
+    "D:\\game-creator\\scripts\\engine-product\\check-main-frame-gpu-observer.mjs": "4f0197c2cb498859c6d7b0d8119bacd7bf99aa30b958a708cd635eb9d521f8ff",
+    "D:\\game-creator\\scripts\\engine-product\\capture-main-frame-gpu.mjs": "c8ae66d99237282271dd702850c5e47256f654895e6ff5afea0e7cb80e503f54",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "7bba0126570b53158cba861e4b60d152c46ba458f1835fd53d06b48df0de9528",
+    "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb",
+    "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts": "6f5fb7291d133abdcfd69184f3404f14f02564b97e854eb898f057cdcad1cb60",
+    "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts": "44aa4507985f8d42dd5d1b70fb276d16105b7bd5f20d4df598f65bbfa3e6a541",
+    "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx": "924cab24935117c5b5ca08a948f13231fcd0e8207dc5b592636672d8e7447c99",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+  },
+  "preCollectionCorrection": {
+    "reason": "TypedWebGLliteral union includes rejected numberargument; identicalexplicitthreevalue comparison. No behavior relaxation, beforeanyGPUcapture.",
+    "before": {
+      "D:\\game-creator\\artifacts\\engine-product\\N08\\main-frame-gpu-type-repair-uekavoc1\\main-frame-gpu-observer.ts": "efa07c4cd28976b3c36c7c802189838df41efc30f8de95cab4b0bfc0d31d4f3a",
+      "D:\\game-creator\\artifacts\\engine-product\\N08\\main-frame-gpu-type-repair-uekavoc1\\N08-MAIN-FRAME-GPU.json": "1a2cb12a6e16fb5fccdd4183ce263aa486a655f031c6cd673e3d5ff268bcb957"
+    },
+    "failedLog": "D:\\game-creator\\artifacts\\engine-product\\N08\\main-frame-gpu-observer-check.log"
+  },
+  "stripModeCorrection": {
+    "reason": "Node striponly forbids parameterproperties; explicitreadonlyfields andassignments, unchangedbehavior beforecapture.",
+    "before": {
+      "D:\\game-creator\\artifacts\\engine-product\\N08\\main-frame-gpu-strip-repair-oixvh3gl\\main-frame-gpu-observer.ts": "0ac7700a362a208f43d3d463166d505ac2bd245c756e8398924321ef48350fed",
+      "D:\\game-creator\\artifacts\\engine-product\\N08\\main-frame-gpu-strip-repair-oixvh3gl\\N08-MAIN-FRAME-GPU.json": "b25f1866ad67806623d4c9d2f13893151f5c199655f5fb20900d64768423f6e2"
+    },
+    "failedLog": "D:\\game-creator\\artifacts\\engine-product\\N08\\main-frame-gpu-observer-fixed.log"
+  }
+}

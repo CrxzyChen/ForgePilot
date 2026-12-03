@@ -1,0 +1,15 @@
+{
+  "identity": "r16-post-frame-compact-allocation-sampling/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-IP7TU9/result.json",
+  "question": "After content-verified reference-index reuse and immutable viewport frame/content separation, which current main/renderer allocation callsites still dominate the ordinary mixed workload?",
+  "workload": "Reuse the exact completed long-run build, same project and original assertions. Six cycles of120distinct frames,32voices,200rows and rotatingDPR. Retain the previously isolated compact scalar telemetry observer so it does not request full reconstructed state; ordinary Workbench is unchanged. Exactly eight observer substitutions, same as the earlier compact allocation diagnostic.",
+  "sampling": {
+    "samplingInterval": 65536,
+    "stackDepth": 32,
+    "includeObjectsCollectedByMajorGC": true,
+    "includeObjectsCollectedByMinorGC": true
+  },
+  "analysis": "Use existing source-map analyzer and independently verify profile nodes/sample weights. Preserve anonymous/native/evaluated/observer locations. Keep actual complete-source hashes and generated probe specialization. No product change, forcedGC, heap snapshots, native memory tracing or cache clear.",
+  "limits": "Cumulative sampled bytes are not live/retained bytes or RSS. Earlier estimates cannot establish causal numerical improvement across runs. Preserve current104.49609375MiB original30-cycle failure and earlier compact137.765625MiB failure. This is not a new long memory qualification or permission to alter acceptance workload."
+}

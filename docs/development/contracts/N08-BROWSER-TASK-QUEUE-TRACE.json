@@ -1,0 +1,39 @@
+{
+  "identity": "n08-browser-task-queue-trace/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\browser-task-before-gny_vcsy\\webgl3d-renderer.ts",
+      "sha256": "3503fbb638b449b694c9c97a60ae1a4b484fbaa168bf4973bad4abc977e9da4c"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\browser-task-before-gny_vcsy\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\callback-queue-observer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\browser-task-before-gny_vcsy\\callback-queue-observer.ts",
+      "sha256": "43210df84dc9025b07c0f967b9d249efff659226bba3f8cbad6449b7633b79d2"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/callback-queue-progress-6rg3f4lq/result.json",
+  "prepared": "artifacts/engine-product/N08/input-capture-page-prepared-ywphOZ/prepared.json",
+  "scope": "First20inputs of original120input collector. Reuse passive4096job queue table and original16384scalar trace; bounded Chromium trace categories toplevel/devtools.timeline/v8.execute/blink.user_timing. No additional GPU queries or callbacks/polls.",
+  "limits": {
+    "traceBytes": 33554432,
+    "usageRows": 64,
+    "marks": 64,
+    "inputs": 20,
+    "sealTimeoutMs": 15000
+  },
+  "clockMapping": "Match all explicit performance.mark input/start/end timestamps to Chrome trace events; verify one renderer PID/TID and offset spread<=2us. Only analyze queue intervals fully inside sealed trace. Clip and union nested spans before time aggregation; do not sum parent and child CPU times.",
+  "checks": [
+    "Original120inputpixel/ledger/audio/13processretirement",
+    "Trace seal/no loss/no overflow/all22marks and clock mapping",
+    "Actual renderer thread/frame/timer spans and same-clock queue matching",
+    "Corruption controls; unknown categories and uncovered time remain explicit"
+  ],
+  "qualification": "NOT_RUN; diagnostic overhead cannot qualify ordinaryinput/fullframe."
+}

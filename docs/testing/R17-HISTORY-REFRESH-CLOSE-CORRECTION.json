@@ -1,0 +1,10 @@
+{
+  "identity": "r17-history-refresh-close-correction/1",
+  "status": "FROZEN_BEFORE_CANDIDATE_WORKBENCH_RUN",
+  "failure": "artifacts/engine-functional/r17-authoring-history-refresh/baseline-864-ziOV1N/result.json",
+  "observed": "All 56 actions, eight apply and eight undo passed; retained history unchanged; project.close returned ok; application exited code 0 without forced cleanup. Renderer window.close evaluation lost its CDP response during window destruction; driver waited for timeout and marked the cell FAIL. Original failure remains unchanged.",
+  "correction": "After confirmed project.close, race the window.close CDP acknowledgement against the already registered child exit promise. Retain either acknowledgement or exit-before-ack metadata. Normal child exit code 0, no forced termination, full action/receipt/source/phase checks remain mandatory. A CDP error while the process is alive still fails.",
+  "scope": "Candidate short workbench regression only; do not retroactively promote the failed baseline, repeat its business run, change business timeouts, or substitute this for formal qualification.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

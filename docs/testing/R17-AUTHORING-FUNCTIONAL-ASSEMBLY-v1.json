@@ -1,0 +1,83 @@
+{
+  "identity": "r17-authoring-functional-assembly/1",
+  "status": "FROZEN_BEFORE_CASE_ASSEMBLY",
+  "task": "P88-01",
+  "caseIds": [
+    "P88-01-C1",
+    "P88-01-C2",
+    "P88-01-C3",
+    "P88-01-C4"
+  ],
+  "references": {
+    "authorization": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\P89-01-authorization-integration\\run-3nGBCc\\result.json",
+      "sha256": "6bcc245ecd6d27685b8033ea79725fc37ea1a61a07999f049d5836d995fdcbe0"
+    },
+    "ordinaryApproval": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\P89-01-ordinary-approval-isolation\\run-Qx007D\\result.json",
+      "sha256": "be90bed65bf8773ba42d7f188f31ae4905cfed8573039314365ed0c1e59855c3"
+    },
+    "lifetime": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\P89-01-async-authoring-lifetime\\run-Z62Uum\\result.json",
+      "sha256": "2c6c0a3631dacb67b8f255adc713be6edf5d90f0a88e406486bb5db0ed3e8dff"
+    },
+    "recovery": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\P88-01-source-recovery\\run-OpFKWJ\\result.json",
+      "sha256": "9fc70cd5dae72c9a6d30e988fae919127bfee7582b4ba512b254135216a59b7d"
+    },
+    "templates": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\P89-01-template-integration\\run-mTaeXZ\\result.json",
+      "sha256": "1fbf312a0cc85dd205ec4a26a916ae14c1f5e8556898aac9abd72e91283e3909"
+    },
+    "ticks": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\P88-01-control-tick-separation\\run-1r4sdx\\result.json",
+      "sha256": "7cd86fa9b2ba64653ed6d824ce340a4e6ebcd87763ae9b9ff239c57715e2a785"
+    },
+    "sourceAdmission": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\selected-source-admission\\run-lag0AY\\result.json",
+      "sha256": "fc2574d62bee13bf6b033e77455daa7a35fb5673aafd390ac3d1fa9d4f534a3f"
+    },
+    "desktop": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\P88-01-workbench-complete-review-ui\\run-A6V9yq\\result.json",
+      "sha256": "2119564eee889152535d911b1dca57ad336aa485afa1d12ad9d520706149f607"
+    },
+    "discovery": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-discovery-revision\\record-mgzvuwzn\\record.json",
+      "sha256": "e57aacc93dcd5874b27c54015881d13b98a951751e14841acec42866edaca379"
+    },
+    "baseline": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-baseline-assembly\\run-zpbpnrdm\\result.json",
+      "sha256": "2f989412764ea264b6c89bcc68900f3f987afff72371165d2c02d4f4757b13bb"
+    },
+    "plan": {
+      "path": "D:\\game-creator\\docs\\design\\ENGINE-FUNCTIONAL-PLAN.json",
+      "sha256": "e0c5b07fae2c5dbe08a896b5996303077847919bf235e5fc299e107152cac8bd"
+    }
+  },
+  "counts": {
+    "authorization": 15,
+    "ordinaryApproval": 30,
+    "lifetime": 9,
+    "recovery": 2,
+    "templates": 3,
+    "ticks": 2,
+    "sourceAdmission": 10,
+    "desktop": 1
+  },
+  "method": [
+    "Require original raw gate cases to pass with no failures, required skips or input drift; revalidate current declared inputs before reuse.",
+    "C1: three presets,24changes each, exact source hash chains, human/MCP diff equality and144approval/apply authority chains; current9entry discovery parity.",
+    "C2: actual unapproved/hash/stale/policy rejections preserve source/proposal bytes and durable rejection events; real worker cancellation/stale/closed owner, missing resource/backend rejection and18ordinary GUI review cases.",
+    "C3: three actual partial recovery and three external-conflict refusals preserve their real source-only guarantees; project switching/reopening, local rules and complete template references.",
+    "C4: current216orderedTick samples, exact default/edited/observed state equality and fixed admitted revision; current host-produced SDK evidence binds explicit inputs and executable bytes.",
+    "Counters and raw costs are functional evidence; later performance/memory/GPU/physical-input qualification is separate. No formal dependency is removed."
+  ],
+  "limits": [
+    "Only the frozen neutral source/4 and source/5 operations and original selected GUI review/recovery scope are covered.",
+    "SDK metadata stays partial/NOT_BOUND; the host-executed report covers its explicit inputs. No transitive binary build or installation attestation.",
+    "Source rollback does not establish solver or external-I/O rollback.",
+    "R16 dependency, R17 full numerical qualification and R18 composite qualification remain open."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

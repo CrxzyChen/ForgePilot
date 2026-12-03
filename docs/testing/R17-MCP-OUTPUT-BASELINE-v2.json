@@ -1,0 +1,14 @@
+{
+  "identity": "r17-mcp-output-baseline/2",
+  "status": "FROZEN_BEFORE_RESPONSIVENESS_ACTOR_AND_PRODUCT_CHANGES",
+  "supersedesInterpretation": "R17-MCP-OUTPUT-CONTRACT-v1.json's pending-callback counter is not proof of buffered memory on this host. Retain both initial runs; no product writer has been changed.",
+  "observedHost": "Source Node v24.11.1 win32. Actual stdout Socket writes returned true and writableLength stayed zero; callbacks were deferred. A write call itself took 265.6632 ms while the reader was paused. Establish request responsiveness directly rather than treating deferred callbacks as a proven memory queue.",
+  "case": "ping-output-submitted-while-reader-stalled",
+  "fixture": "Neutral source/5 2d project with an exactly 2 MiB durable test report. Start the actual MCP server with a transparent stdout/write-stream observer. Complete an initial ping to remove startup from the stall window. Pause reading, request the report, wait for its actual write-submit observation, then send another ping. Observe for a fixed 500 ms before resuming the reader. A responsive output path submits the ping while the first reply cannot drain. Preserve both replies after resuming and the source/report bytes.",
+  "observation": "Observe actual stdout.write and any createWriteStream({fd:1}) write invocation/return/callback, constructor, timestamps and public writableLength. The observer never changes write order, delays callbacks, releases output or creates protocol replies. The parent alone controls whether its pipe is read.",
+  "expected": "The ping is processed and its response submitted during the blocked-reader window; report and ping remain complete and correctly addressed after drain. Missing ping submission is a responsiveness failure, not an inferred allocation leak.",
+  "implementationDirection": "If the actual responsiveness baseline fails, move stdout I/O to a genuinely asynchronous owner, retain bounded outstanding output admission, maintain complete-review callback-before-commit semantics, and explicitly retire a failed transport. Existing large media capacities must not silently inherit text budgets. Re-freeze any necessary failure/deadline semantics before implementation.",
+  "limits": ["This is one functional responsiveness baseline, not P95 latency, peak RSS, allocator retention, throughput or installed-host qualification.", "The two v1 callback-count runs remain useful raw observations but do not establish buffered-memory growth or justify terminating a healthy synchronous writer merely because callbacks have not run.", "No source behavior is modified by this baseline; the native test report is a stored DTO, not an executed test."],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

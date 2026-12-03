@@ -1,0 +1,13 @@
+{
+  "identity": "r17-game-build-phases/2",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases": ["P88-02-C4", "P89-02-C2"],
+  "selection": "Caller-owned WorkspaceCommandCostObserver explicitly selects workspace-command-cost/2. Preserve v1's command set, snapshot format and behavior. V2 adds build.windows, build.read_report and release.package. Ordinary StudioGameBuildService is unchanged when no caller selects observation; no new MCP/GUI/SDK tool or default history.",
+  "phases": ["build-source-revision", "build-manifest-read", "build-config-read", "build-native-prepare", "build-output-select", "build-payload-copy", "build-payload-hashes", "build-report-admission", "build-manifest-write", "build-archive", "build-archive-hash", "build-report-write", "build-report-read"],
+  "semantics": "Existing synchronous work is wrapped in named inclusive monotonic intervals, with bounded parent IDs and unchanged returned value/error identity. Build payload copy includes actual resource validation/copy, font license subprocess and provenance writes. Build archive includes Compress-Archive subprocess and its existing timeout. Native prepare includes installed compiler and validation, not separately resolved per-module startup. Repeated source revision checks remain individually recorded. No phase allocation/history/clock reading without an observed context; lazy async context and retirement are preserved.",
+  "bounds": {"records": 128, "returnedBytes": 65536},
+  "validation": "Before implementation record v2 rejection as the failure baseline. Preserve old v1 test identities/assertions. Three original source/5 presets each build development and release through both default and observed ordinary service, with source hashes unchanged, exact report/on-disk receipt, all output hashes/archive hashes, and equal reproducible payload hashes across arms. Verify read-report parity, invalid-config error propagation and observed failure without success publication. Inspect original build return budget and final-hash boundary regressions, types/lint and actual architecture guard.",
+  "limits": "These source service builds prove functional wiring and actual phase records, not independent cold-process sampling, observer overhead or full cold-build qualification. The service is shared by MCP and Studio but selecting a source caller context does not establish propagation across MCP/worker/process boundaries. Build reports/archives retain original output locations and randomness; compare reproducible payload hashes, not ZIP timestamps or build IDs. No change to timeouts, budgets, permissions, output cleanup, source revision guards, report format or source ownership.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

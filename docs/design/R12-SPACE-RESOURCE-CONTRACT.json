@@ -1,0 +1,106 @@
+{
+  "version": "r12-space-resource-contract/1",
+  "identity": "r12-space-resources/1",
+  "task": "P72-01",
+  "date": "2026-10-01",
+  "frozen": true,
+  "qualification": "NOT_RUN",
+  "remainingDecisions": [],
+  "sdk": {
+    "name": "Game SDK",
+    "version": "game-sdk/2",
+    "import": "@aigame/sdk",
+    "declaration": "sdk/game-sdk/game-sdk.d.ts",
+    "declarationSha256": "17d907c7d7949722f50347d632addec722b5878f88f8c4d8cc2933e427a0dfe1",
+    "backend": "game-runtime",
+    "library": "ai-game-runtime",
+    "selectedManifests": ["game-project/6", "game-project/7", "game-project/8"],
+    "newPublicOperations": [],
+    "assetControl": "Semantic resource references in ordinary components drive host requests, cancellation and last-reference release. Scripts use checked component and object APIs; no filesystem, GPU handle, thread or direct decoder access. No guest asset mailbox is claimed in R12."
+  },
+  "matrix": [
+    {
+      "id": "hierarchy-transforms",
+      "operations": ["ctx.writeField", "ctx.writeBatch", "ctx.writeObjectState", "ctx.readObject"],
+      "sources": ["crates/engine-world/src/native_components/transform_cache.rs", "crates/engine-world/src/native_components/transform2d.rs", "crates/engine-world/src/native_components/transform3d.rs", "studio/presentation/native-transform3d-projection.ts"],
+      "current": {"engine":"IMPLEMENTED_NOT_QUALIFIED", "compiler":"ADMITTED_NOT_QUALIFIED", "guest":"COMPONENT_WRITES_AVAILABLE", "studio":"DERIVED_PROJECTION_NOT_QUALIFIED", "player":"RUNTIME_DTOS_NOT_QUALIFIED"},
+      "target": {"engine":"INCREMENTAL_2D_3D", "compiler":"EXPLICIT_DIMENSIONS", "guest":"CHECKED_COMPONENT_AND_OBJECT_WRITES", "studio":"RUNTIME_MATRIX_DELTAS", "player":"RUNTIME_MATRIX_DELTAS"},
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "committed-spatial-candidates",
+      "operations": ["ctx.querySpatialSnapshot"],
+      "sources": ["crates/engine-world/src/native_spatial.rs", "crates/engine-world/src/native_components/spatial2d.rs", "crates/engine-world/src/native_components/spatial3d.rs", "crates/engine-script-quickjs/src/world_bindings/spatial_binding.rs", "crates/engine-runtime/src/native_execution/spatial.rs"],
+      "current": {"engine":"IMPLEMENTED_NOT_QUALIFIED", "compiler":"ADMITTED_NOT_QUALIFIED", "guest":"OPTIONAL_BOUND_NOT_QUALIFIED", "studio":"NATIVE_HOST_NOT_QUALIFIED", "player":"SAME_RUNTIME_NOT_QUALIFIED"},
+      "target": {"engine":"VERSIONED_INCREMENTAL_AABB_TREE", "compiler":"6_2D_7_3D_8_MIXED", "guest":"COMMITTED_DETACHED_CANDIDATES", "studio":"SAME_QUERY_SEMANTICS", "player":"SAME_QUERY_SEMANTICS"},
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "resource-admission-closure",
+      "operations": ["ctx.writeField", "ctx.writeObjectState"],
+      "sources": ["studio/compiler/native-resource-catalog.ts", "studio/compiler/native-player-package.ts", "crates/player/src/native_resources.rs"],
+      "current": {"engine":"IMMUTABLE_METADATA_ONLY", "compiler":"MESH_AUDIO_CATALOG_IMAGE_NOT_ADMITTED", "guest":"SEMANTIC_COMPONENT_REFERENCES_ONLY", "studio":"TEXTURE_IMPORT_SEPARATE_NOT_QUALIFIED", "player":"STANDALONE_TEXTURE_DECODER_EXISTS_CATALOG_IMAGE_NOT_ADMITTED"},
+      "target": {"engine":"NO_ASSET_BYTES_IN_WORLD", "compiler":"EXPLICIT_CATALOG_3_MESH_IMAGE_AUDIO", "guest":"NO_NEW_ASSET_API", "studio":"HASHED_BOUNDED_DEPENDENCY_CLOSURE", "player":"VERSIONED_IMAGE_ADMISSION_AND_PORTABLE_PACKAGE"},
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "resident-resource-lifecycle",
+      "operations": ["ctx.writeField", "ctx.setComponentEnabled", "ctx.writeObjectState", "ctx.destroy"],
+      "sources": ["crates/player/src/static_mesh_gpu.rs", "crates/player/src/static_texture_source.rs", "crates/player/src/resource_pool.rs", "crates/player/src/resource_read_lane.rs", "crates/player/src/static_resource_tests.rs", "crates/player/src/static_texture_async_tests.rs"],
+      "current": {"engine":"WORLD_DOES_NOT_OWN_IO", "compiler":"HASH_CLOSURE_EXISTS_NOT_QUALIFIED", "guest":"CHECKED_REFERENCES_ONLY", "studio":"RENDERER_CACHE_EXISTS_NOT_QUALIFIED", "player":"BOUNDED_CPU_POOL_GPU_CACHE_EXISTS_NOT_QUALIFIED"},
+      "target": {"engine":"ORDERED_SIMULATION_UNCHANGED", "compiler":"REVALIDATED_CONTENT_VERSIONS", "guest":"NO_CACHE_MANAGEMENT_REQUIRED", "studio":"SHARED_IDENTITY_INVALIDATION_POLICY", "player":"CANCEL_STALE_RELEASE_DEVICE_GENERATION_AND_DIAGNOSTICS"},
+      "qualification": "NOT_RUN"
+    }
+  ],
+  "spatial": {
+    "authority": "Game IR local transforms, hierarchy, component and object flags; caches and trees are derived and rebuilt on explicit load/recovery.",
+    "dimensions": {"game-project/6":"2D affine, shape2d rectangles", "game-project/7":"3D affine, spatial:bounds3d", "game-project/8":"Independent 2D/3D affine caches on one object graph; every query must select space."},
+    "visibility": "Component writes are visible immediately; object metadata commits at callback exit. All spatial callbacks query the last complete committed Tick, not pending component/hierarchy changes. Failed Tick preserves prior derived matrices/index; failed session cannot continue.",
+    "queries": {
+      "region":"Inclusive AABB overlap, ordered semantic object ID; distance is zero.",
+      "nearest":"Distance to AABB, ordered distance then semantic object ID within radius.",
+      "ray":"Normalized finite nonzero ray, AABB entry distance then semantic object ID; candidate only, never triangle/collider contact."
+    },
+    "filter":"u32 layer overlap, include_disabled defaults false, include_hidden defaults true; component disabled removes its bounds; 2D shapes use layer bit 1, 3D bounds carry explicit layers.",
+    "results":"Detached bounded semantic IDs, snapshotTick and selected mixed space; never live handles. Explicit limit selects deterministic first K candidates (ID for region, distance/ID for nearest/ray), not a promise of all matches. Requested limit outside 1..256 rejects SDK_SPATIAL_QUERY_LIMIT. IDs can lack current components after later structural changes.",
+    "limits":{"objects":65536,"hits":256,"coordinateAbsolute":1000000000,"queryLimitMin":1},
+    "cost":"Changed-root descendant propagation and ancestor dependencies only; unchanged static matrices recomputed zero. Spatial update touches affected bounds; query worst O(N) nodes, bounded heap O(log limit). Global overlap may hit all nodes; local-query fixture budgets are not a universal complexity guarantee.",
+    "errors":["SDK_SPATIAL_UNAVAILABLE","SDK_SPATIAL_SPACE_REQUIRED","SDK_SPATIAL_REQUEST_INVALID","SDK_SPATIAL_INVALID","SDK_SPATIAL_QUERY_LIMIT","SDK_LIFECYCLE_INVALID"],
+    "rollback":"Component/hierarchy transaction and derived publication only; does not certify physics solver, GPU or external-I/O rollback."
+  },
+  "resources": {
+    "authority":"Stable semantic resource ID plus SHA256 source/derived content version in authoring; format/decode options and current device generation are part of compatible residency identity. Paths are project-relative addresses, not identity or mtime-only versions.",
+    "targetCatalog":"native-resource-catalog/3",
+    "targetPlayerEntry":"native-player/9",
+    "targetPlayerSceneCatalog":"native-player/10",
+    "implementationStatus":"TARGET_NOT_IMPLEMENTED",
+    "formats":{"mesh":["obj","static glb"],"image":["png","jpeg"],"audio":["wav metadata retained; playback qualification belongs to R16"]},
+    "entryFields":["id","kind","projectPath","sourceHash","derivedHash"],
+    "dependencyClosure":"Catalog unique IDs; authoritative references and admitted GLB-contained dependencies; package copies every admitted standalone mesh/image and checks hashes. External URI escapes, missing referenced files, corrupt bytes, duplicate/conflicting versions and unavailable formats reject. Existing catalog /1 and /2 never gain image support implicitly.",
+    "load":"Visible admitted mesh/sprite/material references trigger bounded asynchronous CPU load in the ordinary window path. A complete validated result is published only for the still-current project/content request/device generation. No synchronous I/O/decode in input dispatch.",
+    "cancel":"Reference withdrawal, replacement, project switch or close cancels queued requests and invalidates active completions. Running decoder may finish cooperatively but its stale result must never reach GPU/cache; queues and retained payloads reclaimed with explicit terminal counters.",
+    "residency":"Share compatible content/format/options within the same device; source modification changes version and invalidates only dependent assets. Zero visible references release GPU payloads; explicit device loss recreates resources under a new generation, rejects old completions. Project switch releases project-owned CPU/GPU caches; no durable GPU identity.",
+    "limits":{"catalogEntries":1024,"catalogBytes":1048576,"fileBytes":67108864,"projectResourceBytes":268435456,"gpuPayloadBytes":402653184,"cpuWorkers":2,"cpuQueuedTasks":8,"standaloneImageDimension":4096},
+    "budgetMeaning":"Conservative decoded/GPU payload charge, not process RSS, driver residency or VRAM measurement; aggregate scope and mip/vertex/index/material texture costs must be named in evidence.",
+    "errors":["NATIVE_RESOURCE_VERSION","NATIVE_RESOURCE_ENTRY","NATIVE_RESOURCE_PATH","RESOURCE_CONTENT_HASH_MISMATCH","STATIC_RESOURCE_QUEUE_FULL","STATIC_RESOURCE_GPU_BUDGET_EXCEEDED","RENDER_DEVICE_LOST","RENDER_DEVICE_RECOVERY_LIMIT"],
+    "failureScope":"Presentation failure/cancellation returns structured diagnostics and no fabricated ready state; simulation authority is unchanged. File/hash validation before publication remains required; no blanket external-I/O rollback."
+  },
+  "fixture": {
+    "id":"neutral-space-resources-v1","objects":1024,"staticObjects":960,"movingObjects":64,"sharedMeshes":4,"sharedTextures":8,"ticks":600,"seed":1201,
+    "grid":[32,32],"spacing":4,"hierarchyParentIndex":0,"hierarchyChildIndices":[1,16],"parentAffectedObjects":17,
+    "movingIndices":[960,1023],"mixedDimensions":true,"textureDimensions":[128,128],"meshTrianglesEach":12,
+    "ordinaryLocalQueriesPerTick":3,"queryKinds":["region","nearest","ray"],"batches":[1,4,8],"warmupTicks":120,"repetitions":3,"releaseCycles":30,"deviceGenerations":4,"windowSize":[1280,720],"windowInputEvents":120
+  },
+  "budgets": {
+    "status":"FROZEN_TARGET_NOT_RUN",
+    "referenceMachineId":"bfe49c926b66fc9441406ab53832193d6d964d4a12040cf79b18c4ccbf579508",
+    "hardwareBinding":"P72-02 records fresh OS/CPU/GPU/driver/power/display identity before implementation; same R11 reference machine, hardware changes require explicit new contract version, never silent relaxation.",
+    "tickElapsedP95Ms":8,"tickElapsedP99Ms":16.7,"meanProcessCpuMsPerTick":8,
+    "frameElapsedP95Ms":16.7,"inputToVisibleP95Ms":100,"closeMs":2000,"coldResidentReadyMs":5000,
+    "runtimePeakRssMiB":512,"playerPeakRssMiB":1024,"warmRssGrowthMiB":16,"postCycleRssGrowthMiB":32,
+    "work":{"unchangedStaticTransformComputationsPerDimension":0,"ordinaryMovingComputationsPerDimensionPerTick":64,"parentOnlyComputationsPerDimension":17,"ordinarySpatialUpdatesPerDimensionPerTick":64,"localQueryMaxVisitedNodes":512,"localQueryMaxTestedLeaves":128,"ordinaryTickFullWorldCopies":0,"unchangedModuleRecompilations":0,"warmRepeatedResourceReads":0,"warmRepeatedDecodes":0,"warmStaticUploads":0,"afterLastReferenceGpuPayloadBytes":0,"acceptedOldVersionCompletions":0},
+    "sampling":"CPU: 120 warmup + 600 measured fixed Ticks, 3 Release repetitions, original full rebuild/scan oracle and same input/seed/batch equivalence. GPU/presentation: real adapter and window 1280x720 with all 1024 instances/4 meshes/8 textures, 120 warm + 600 measured presentations, 120 posted input transitions; record per-stage CPU/GPU/frame and gaps separately. Cold load plus 30 release/load cycles; four actual device generations using explicit device.destroy, not real unplug claim.",
+    "unmeasured":"Physical input/photon latency and full R18 long run remain NOT_RUN. Offscreen tests certify adapter/resource correctness only, never window input or whole-engine qualification."
+  },
+  "excludes":["guest filesystem/network/GPU handles","new public asset mailbox APIs in R12","triangle-level exact hit claims","unbounded scene streaming","skeletal animation qualification (R15)","audio playback qualification (R16)","solver or external-I/O rollback claims","reclassifying original ignored tests as passed"]
+}

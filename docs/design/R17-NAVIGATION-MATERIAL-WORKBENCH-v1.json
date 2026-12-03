@@ -1,0 +1,15 @@
+{
+  "identity": "r17-navigation-material-workbench/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "parent": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "scope": "Use unchanged neutral 2d/3d/mixed fixtures and complete isolated production Workbench. Test actual Inspector color text and numeric fields, and Monaco navigation source editing through native text/key events and ordinary Save. No injected authoring command substitutes the UI action.",
+  "cases": [
+    "All presets: invalid material roughness 1.5 (3d/mixed) or shape size.x -1 (2d) rejected without source/history change; draft retained then Escape restores original. Commit color #336699 and roughness 0.4 or size.x 10 with one ordinary transaction each and full source hash parity to same semantic reference commands.",
+    "3d/mixed: edit selected assets/navigation/neutral.nav.json agent speed from 0.5 to 2 in actual Monaco, no write while typing, explicit Save exactly one project.file.write transaction and complete source parity. Close/reopen retains source and source editor can reopen it.",
+    "2d: attempt explicit native-scene-navigation/1 selection in scripts/runtime.json through Monaco; Save rejects NATIVE_AUTHORING_SELECTION_INVALID, preserving source and history. Restore draft, retain existing 2D shape alternative. No fallback or fabricated navigation support.",
+    "All presets: close/reopen, runtime still stopped at tick zero; separately compile saved source and execute three native batches of eight ticks without failure. This does not prove visual material pixels or active navigation path following."
+  ],
+  "preserves": "Original contracts, 48 tasks/192 cases, existing failures and R16 formal dependency. No installation/publication or active client replacement.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

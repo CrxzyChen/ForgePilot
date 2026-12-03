@@ -1,0 +1,22 @@
+{
+  "identity": "n08-gpu-certificate-readback-integrity/1",
+  "status": "FROZEN_AFTER_FAILED_BASELINE_BEFORE_FIX",
+  "parent": "docs/development/contracts/N08-GPU-MORPH-CERTIFICATE.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\gpu-output-raster-summary-prototype.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-morph-before-wrx5zkgv\\before-integrity-gpu-output-raster-summary-prototype.ts",
+      "sha256": "3d3718b99eee9c279af11f795026944a91a14de82d810588320ebba78d3804ac"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\gpu-morph-certificate-prototype.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-morph-before-wrx5zkgv\\before-integrity-gpu-morph-certificate-prototype.ts",
+      "sha256": "f8baa2e6e54bb4ba1c5068cb3fe9472bc605f5747320eed81f7716efbce5a348"
+    }
+  ],
+  "scope": "Invalidate private GPU framebuffer before every draw and CPU summary scratch before every read. Validate every certified block has complete sentinel and finite ordered coordinate bounds before any bounds mutation. Incomplete/silent read or draw must not reuse old successful proof; malformed proof aborts, uncertain genuine proof uses unchanged CPU fallback. No production source changed.",
+  "validation": [
+    "Same four actual silent/partial read/draw fault cases must all fail closed, retain original failed baseline.",
+    "Rerun actual morph numeric/state/cost and allocation/pending-loss lifecycle after base storage behavior changes."
+  ]
+}

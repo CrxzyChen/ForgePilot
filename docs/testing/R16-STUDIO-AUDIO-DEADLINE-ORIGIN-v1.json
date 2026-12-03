@@ -1,0 +1,66 @@
+{
+  "identity": "r16-studio-audio-deadline-origin/1",
+  "status": "FROZEN_BEFORE_ORIGIN_OBSERVER_IMPLEMENTATION",
+  "originalCase": "P85-02-C4",
+  "failureBaseline": "D:\\game-creator\\artifacts\\engine-functional\\r16-current-studio-audio-work\\prepared-xqo3f5wc\\audit-g5vtngle\\result.json",
+  "failureBaselineSha256": "d75b419d3cfe8b655c67652d0c620b2a7762ddc8278bc33068bba38b88452933",
+  "raw": "D:\\game-creator\\artifacts\\engine-functional\\r16-current-studio-audio-work-on\\run-pBhBtY\\result.json",
+  "rawSha256": "b8deff4d3b79fdf1c961ca1bde85cce4e8da4f77e97fd3f2d7f8db11a3a2c7f5",
+  "observedFirstCohorts": [
+    {
+      "cohort": "source-cohort:1",
+      "tick": 26,
+      "deadline": 0.04133333333333333,
+      "sourceCallContextTime": 0.032,
+      "remainingLeadMs": 9.333333333333332
+    },
+    {
+      "cohort": "source-cohort:2",
+      "tick": 26,
+      "deadline": 0.052000000000000005,
+      "sourceCallContextTime": 0.032,
+      "remainingLeadMs": 20.000000000000004
+    },
+    {
+      "cohort": "source-cohort:3",
+      "tick": 27,
+      "deadline": 0.06,
+      "sourceCallContextTime": 0.04,
+      "remainingLeadMs": 19.999999999999996
+    },
+    {
+      "cohort": "source-cohort:4",
+      "tick": 511,
+      "deadline": 8.430666666666665,
+      "sourceCallContextTime": 8.410666666666666,
+      "remainingLeadMs": 19.999999999999574
+    },
+    {
+      "cohort": "source-cohort:5",
+      "tick": 541,
+      "deadline": 8.94,
+      "sourceCallContextTime": 8.92,
+      "remainingLeadMs": 19.999999999999574
+    }
+  ],
+  "failure": "Existing direct association compares the initial deadline to a later source.start interception clock. Current raw first cohort has 9.333333333333332ms remaining, while all scheduled calls remain future and original sound/work/input checks pass.",
+  "diagnosis": "Product chooses context.currentTime+0.02 before node creation; existing probe samples context.currentTime at source.start. These are distinct clock reads. The actual earlier read is currently unobserved; do not infer its value by subtracting 0.02.",
+  "method": {
+    "observation": "Private reversible observer records the actual single context.currentTime read used to choose the deadline, its actual deadline, context owner and cohort identity. Keep the later source.start clock and all original raw records unchanged.",
+    "semantics": "No extra product clock read, await, delay, retry, deadline adjustment or source call. Preserve the original returned cursor, thrown error and cleanup. Bounded observer failures remain explicit.",
+    "association": "Join an actual observed origin to every source start in the same owner/cohort. Assert actual deadline minus actual origin equals original 0.02 with original 1e-9 numerical tolerance. Independently preserve future-deadline, same-cohort deadline, offset, generation, tick and all source-order assertions.",
+    "controls": "Retain original seven scheduled-device controls and original eleven direct-clock corruptions. Add advancing-clock control reproducing the invalid later-read equality, read-count equivalence, owner/cohort association and missing/duplicate/fabricated-origin rejections.",
+    "capture": "One fixed off/on current-source pair after controls. Original 700 Tick/32 voice workload, sound windows and actual pending-input assertions unchanged. No other builds/checks during actual capture. Preserve every failure; no repeated unchanged pair for green."
+  },
+  "originalAssertionsPreserved": "Original FIRST_COHORT_LEAD_CHANGED and prior immediate-start failures remain in immutable receipts; any origin-based comparison is separately versioned, never rewriting raw sourceCallContextTime.",
+  "originalElevenClockNegativeControls": "NOT_RUN on the current invalid direct-association baseline",
+  "thresholdsWorkloadAndProductChanged": false,
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "sources": {
+    "D:\\game-creator\\studio\\electron\\renderer\\native-audio-web-device-v2.ts": "badfb774a14a55792989989ee67b1af06923a45ddf091c2ce1874ba3f091a044",
+    "D:\\game-creator\\scripts\\engine\\r16-studio-audio-journey-probe.mjs": "e7869bfa6679e560763156c34af2a0e712edb535f77726538f8fd9478bcad12d",
+    "D:\\game-creator\\scripts\\engine\\check-r16-scheduled-audio-candidate.py": "7931e29a26784b00377c2a0b9c63d167714bedad5bf839b0b6681abcdc053bf1",
+    "D:\\game-creator\\scripts\\engine\\check-r16-scheduled-audio-device.mjs": "9ea7429d53f792d47c7e404aee303ab0dc945e11a8519ff307b91f9dfa4f96cf"
+  }
+}

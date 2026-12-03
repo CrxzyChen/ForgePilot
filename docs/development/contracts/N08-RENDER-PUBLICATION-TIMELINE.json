@@ -1,0 +1,171 @@
+{
+  "identity": "n08-render-publication-timeline/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "date": "2026-10-22",
+  "baseline": "artifacts/engine-product/N08/render-tail-1797iqr2/baseline.json",
+  "scope": "Ordinary shared GameHost rendering execution, detached preparation, GPU pose publication and repeated state presentation; same neutral mixed load, source-bound Release, serial windows.",
+  "measurement": {
+    "selection": "AI_GAME_PLAYER_RENDER_TIMELINE=1; default off",
+    "clock": "One process monotonic epoch across owners. Per-thread bounded records, output after retirement; no timing controls authoritative state.",
+    "capacityPerThread": 131072,
+    "render": [
+      "frame installation/UI paint",
+      "device poll",
+      "snapshot/draw demand",
+      "controller bounds/prepare",
+      "resources/uploads",
+      "swapchain acquire",
+      "encoding",
+      "queue submit",
+      "present"
+    ],
+    "publication": [
+      "simulation commit",
+      "queued preparation",
+      "prepare start/end",
+      "window delivery/install",
+      "render admission/start",
+      "GPU pose submit",
+      "map callback dispatch",
+      "validated publication",
+      "draw pose source",
+      "post-present"
+    ],
+    "limits": [
+      "Wall time includes driver calls and OS preemption; not CPU cycles",
+      "Map callback dispatch is not GPU hardware completion timestamp",
+      "Surface acquire/present waits do not establish physical vblank or input-to-photon",
+      "Separate repeated scene Tick from held/published pose identity",
+      "Truncation, unmatched spans, missing phase coverage or source changes invalidate diagnosis"
+    ]
+  },
+  "invariants": [
+    "Preserve ordinary swapchain/direct-presentation settings and window low-latency dispatch",
+    "No skipped authoritative ticks, discarded reliable events, stale session/generation acceptance, or unbounded frame backlog",
+    "Preserve GPU validation, compact status/bounds checks, cancellation, deadlines and actual resource retirement",
+    "Freeze a measured bottleneck and chosen correction before behavior changes; do not optimize from aggregate 10-11ms alone"
+  ],
+  "validation": [
+    "Targeted phase/accounting tests",
+    "Actual source-bound before/after ordinary render timeline",
+    "Original ordinary Player/Studio input, lifecycle, full CPU/GPU, image/device and cadence gates",
+    "GameHost callback/probe latency after change",
+    "Full profile matrix and 60-minute qualification remain separate until executed"
+  ],
+  "correction": {
+    "status": "FROZEN_BEFORE_IMPLEMENTATION",
+    "evidence": [
+      {
+        "path": "artifacts/engine-product/N08/render-publication-260owmb_/result.json",
+        "sha256": "e0e95527e61298c40c4d895bc45d50f461fe52577c55dd7fc36f74afd5a7a009"
+      },
+      {
+        "path": "artifacts/engine-product/N08/render-publication-yenkboev/result.json",
+        "sha256": "e8dfafaa8ad809a4132515089edfcbb450a8e5878873faacad72511fe218f19a"
+      }
+    ],
+    "findings": {
+      "snapshotRetirementP95Ms": 1.5095,
+      "controllerVersionsP95Ms": 0.2507,
+      "uiPaintP95Ms": 0.033,
+      "parseP95Ms": 2.1592,
+      "resourcesP95Ms": 2.0362,
+      "encodeP95Ms": 1.7367,
+      "encoderFinishP95Ms": 0.9296,
+      "submitP95Ms": 0.1375,
+      "presentP95Ms": 0.3832,
+      "poseSubmitToMapDispatchP95Ms": 14.9283,
+      "poseMapToPublicationP95Ms": 2.3517,
+      "observedRepeat": {
+        "presentation": 3734,
+        "tick": 3736,
+        "nextTick": 3737,
+        "committedBeforeAdmissionMs": 6.118,
+        "preparationWorkMs": 8.6893,
+        "readyAfterAdmissionMs": 2.961
+      }
+    },
+    "changes": [
+      "Reuse the already validated semantic controller demand for one additional nonblocking publication poll after resource/instance preparation and before render encoding; no second pose submission, sampling, culling or unvalidated binding installation.",
+      "Keep at most one previous snapshot until after the draw/present attempt, then release on the same render owner before its completion acknowledgement; include this work in complete CPU accounting and cancellation/failure retirement."
+    ],
+    "invariants": [
+      "Late publication must match current prepared session/revision/scene and Tick; detach invalidates retained demand.",
+      "Resident validation/error futures/map/numeric bounds/deadline checks remain authoritative. No waiting, polling loop, force-refresh cadence, or direct-present mode changes.",
+      "Existing render wrapper and settled image/lifecycle semantics remain intact; ordinary shared RenderService explicitly opts into late publication.",
+      "Retain old failures/repeated-Tick observations. No stable-60Hz claim from mean rate or a single zero-repeat window."
+    ],
+    "requiredEvidence": [
+      "Source-bound before/after 4200-frame ordinary timelines; separate pre-present latency from total execution including old snapshot release.",
+      "Actual GPU late publication: no extra deformation submissions, old/new identity admission, detach and expired candidate rejection.",
+      "Original Player/Studio input/cadence/CPU/GPU/image/device/lifecycle cases; GameHost callback/probe checks; audio retirement."
+    ],
+    "followup": {
+      "status": "FROZEN_BEFORE_SECOND_CORRECTION",
+      "evidence": {
+        "path": "artifacts/engine-product/N08/render-publication-kbpi0dz3/result.json",
+        "sha256": "303151747daf57e008ef095abae8e497f68b417403f0f5d3f200c84c02c6e72d"
+      },
+      "findings": {
+        "latePublications": 3,
+        "poseCandidates": 900,
+        "submitToMapP95Ms": 14.8155,
+        "prePresentP95Ms": 8.4944,
+        "totalExecutionP95Ms": 9.8427,
+        "repeatedStates": 4
+      },
+      "decision": "Move the single opportunistic poll to after render submission/present; GPU work can overlap resource preparation and encoding. Keep actual drawn pose identity captured before encoding; a later published front is only eligible for a subsequent draw. No wait or repeated poll loop. This tests earlier completion/publication and avoids requesting old-state frames solely to drain GPU work, without claiming same-frame pose pixels.",
+      "failureCoverage": "Retire a held previous snapshot on the render owner even if installation panics/fails before normal draw accounting.",
+      "probeRepair": "Actual GPU fixture uses ordinary compact controller state and installs its UI; full observer overload remains preserved as a diagnostic failure; no capacity changes. Add actual GPU timestamps as diagnostic compute-only evidence."
+    },
+    "packIsolation": {
+      "status": "FROZEN_BEFORE_IMPLEMENTATION",
+      "baseline": {
+        "path": "artifacts/engine-product/N08/render-tail-1797iqr2/before-pack-binding.json",
+        "sha256": "eeeb4f7ee9a92cce8d9beca952126ec1d3edb10847a11d4c216728ff629798bc"
+      },
+      "measurement": {
+        "actualMorphSkinMs": 0.035296,
+        "actualValidatePackMs": 2.002592,
+        "scope": "One actual 32-actor GPU compute sample; dev host, hardware timestamps exclude queue/driver/map waits. Not a window or performance qualification."
+      },
+      "hypothesis": "128 dispatches share writable status storage. Installed wgpu-core 30.0.1 compute flush_bindings drains conflicts before each dispatch; separate status buffers should remove this dependency while keeping per-part validation. Must establish benefit by measurement, not infer from source alone.",
+      "changes": [
+        "One 48-byte status allocation per semantic actor/part, shared across two output slots because at most one GPU candidate exists. Each dispatch writes a distinct buffer; a workgroup atomic records invalid vertices.",
+        "The existing 16+32*rows compact readback layout/size is retained: copy per-part bounds with invalid flag in minimum.w, reject that flag before any bounds/publication. No vertices are read back in production.",
+        "Account every status allocation before resource creation; keep exact native vertices/bounds, selected actor holds, private owned provenance, finite/orthogonal checks, one candidate, deadline/cancellation and failed-session handling.",
+        "If actual GPU pack time falls sufficiently, return the single opportunistic publication poll to before encoding so validated completion can affect this actual draw. Draw-pose trace is then recorded after the poll."
+      ],
+      "requiredEvidence": [
+        "Actual GPU stage timestamps before/after on the same request and device.",
+        "Original 600-Tick/37-epoch residency numeric, held-byte, conservative-bound and intentional late-invalid-output assertions unchanged.",
+        "Original ordinary fixed-Tick PNG/device recreation, Player/Studio inputs, lifecycle, CPU/GPU and cadence; complete total CPU accounting remains required."
+      ]
+    },
+    "completionDrain": {
+      "status": "FROZEN_BEFORE_IMPLEMENTATION",
+      "evidence": {
+        "path": "artifacts/engine-product/N08/render-publication-e9u72fgb/result.json",
+        "sha256": "dda6b1a235694d4b14c68bdff7fc085d2ebbadd9da1cdca00a9480636fa6bbe6"
+      },
+      "observed": {
+        "sameDrawPublications": 601,
+        "poseUpdates": 900,
+        "submitToMapP95Ms": 5.1263,
+        "mapToPublicationP95Ms": 12.0273,
+        "repeatedTicks": 1,
+        "tail": {
+          "presentation": 1014,
+          "tick": 1016,
+          "acquireMs": 40.469,
+          "submitMs": 11.8474,
+          "executionMs": 61.8913,
+          "presentGapMs": 68.7346
+        }
+      },
+      "decision": "Keep the one pre-encoding nonblocking device poll for same-draw adoption. After recording actual present identity, drain only already dispatched callbacks/error futures using try_recv/Future::poll; never poll/wait on the device, rerun preparation, or resubmit. Publish validated completion for future draws and clear the completion-only redraw demand.",
+      "trace": "Post-submit drain must never rewrite the already submitted pose identity or relabel publication as pixels. Record it separately. Preserve actual-present accounting if later validation fails; keep device-loss recovery and failed-session handling.",
+      "tailLimit": "The isolated long tail lies inside acquire/submit wall spans, without GPU-vs-driver/OS-preemption attribution; preserved, not explained away or qualified as stable60."
+    }
+  }
+}

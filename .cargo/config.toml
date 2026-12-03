@@ -1,2 +1,5 @@
+[build]
+build-dir = ".local/disposable/cargo/{workspace-path-hash}"
+
 [target.wasm32-wasip1]
 runner = "node ../../scripts/wasi-runner.mjs"

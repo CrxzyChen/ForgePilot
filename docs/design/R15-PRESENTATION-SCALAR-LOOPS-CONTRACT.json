@@ -1,0 +1,12 @@
+{
+  "identity": "r15-presentation-scalar-loops/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "statusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "scope": "Mechanically replace temporary arrays and callback closures inside the existing conservative-frustum corner loop and exact numeric-cache comparison. Keep the same algorithm, eight-corner order, every matrix multiplication/addition and Math.fround, six plane comparisons, tolerance, all eight corner overflow checks and exact Object.is comparison. No early visible return, center-only cull, approximation, cache-key, threshold or SDK change.",
+  "evidence": "Current default short3qVULO totalCPU P9520.6ms remains over16.7ms. After-cold nonminified CDP158Ayb observes conservativeFrustumVisible178062us and equality182061us plus71968us nested equality callbacks over252 presentations; diagnostic attribution only.",
+  "ownership": "No new retained values or owner. Existing matrix/frustum cache limits, copying, failure handling, invalidation and fallbacks remain. Scalar variables replace private temporary arrays only.",
+  "acceptance": "Freeze an exact original source oracle before editing; independent seed1501 random bounds/matrix/depth/outline and clip-plane threshold cases plus all original finite, shape, overflow, sparse, negative zero and invalid inputs compare result/error against the original. Retain all original standalone and cache identities/assertions. Current real normal main/shadow/reference, cadence/device/resize and async composed-frame checks and original GPU validation remain required. Re-measure default completeCPU; parent120warm600frame x3 and all budgets unchanged."
+}

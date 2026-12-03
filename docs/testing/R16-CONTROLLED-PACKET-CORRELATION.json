@@ -1,0 +1,9 @@
+{
+  "identity": "r16-controlled-packet-correlation/1",
+  "baseline": "artifacts/engine-functional/r16-controlled-gpu-decoder/run-t1kmpwaq/result.json",
+  "question": "Does the retained controlled recording contain present calls and packet boundaries that can support later frame attribution?",
+  "cases": ["retained-inputs", "complete-event-read", "packet-and-present-pairs", "ambiguous-boundary-rejections"],
+  "procedure": "Read all69953already-decoded XML events with exact100ns timestamps. Pair DXGI42/43 on process/thread; legacyDMA175/177 on context/sequence/submission; HW progress450/451 on queue/fence. Retain unmatched/duplicate/noncompletion/zero-sequence events. Once a key becomes ambiguous, quarantine it for the rest of the trace. Resolve only globally unambiguous context/device/queue maps; preserve all conflicts. Header PID never establishes DMA ownership. Keep sampledPID39060 role evidence separate from continuous lifetime proof.",
+  "limits": "Present-call completion is not display completion. Queue/progress/legacy-boundary wall intervals are not isolated GPU execution/mainpass time. No frame association by nearest time,matching counts,or inferred clocks. No timeline extrapolation from rundown,hardware changes,new capture,source change to pending request,installation or publication. Original hostFAIL and formal32/48 remain. Missing exactGPU timestamps/frame identities must stay explicit.",
+  "references": ["https://github.com/GameTechDev/PresentMon/blob/main/PresentData/PresentMonTraceConsumer.cpp", "https://github.com/GameTechDev/PresentMon/blob/main/PresentData/GpuTrace.cpp"]
+}

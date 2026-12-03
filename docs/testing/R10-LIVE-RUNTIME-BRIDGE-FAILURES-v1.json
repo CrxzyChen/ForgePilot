@@ -1,0 +1,16 @@
+{
+  "version": "r10-live-runtime-bridge-failures/1",
+  "scope": "Transport bounds and uncertain operation outcomes; supplements live-runtime-bridge/1",
+  "limits": {"requestBytes":262144,"responseBytes":4194304,"timeoutMs":30000},
+  "assertions": [
+    "Oversize encoded request rejects before client network dispatch",
+    "Raw oversize request rejects before owner dispatch",
+    "Oversize owner reply becomes structured error rather than oversized wire reply",
+    "Client rejects oversized response from incompatible endpoint",
+    "Malformed JSON and malformed success/error envelopes reject",
+    "Truncated response and cancellation reject with outcome unknown; one request only",
+    "Already aborted request performs no owner mutation",
+    "Cancellation does not claim rollback of an already dispatched owner operation"
+  ],
+  "qualification":"NOT_RUN"
+}

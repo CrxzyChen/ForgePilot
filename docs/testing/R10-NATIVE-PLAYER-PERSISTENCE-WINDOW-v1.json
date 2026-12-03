@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "fixture": "fixtures/r10/native-player-persistence/game.js",
+  "scope": "Two real Winit/wgpu Player processes using the identical explicitly compiled package and isolated host save directory",
+  "expectations": [
+    "First launch receives missing then saved, reaches Tick 6, presents three frames and captures its GPU surface",
+    "Second launch loads the same slot at Tick 2, consumes the saved completion from disk and reaches Tick 6 without saving again",
+    "Slot bytes remain unchanged across the second launch; process IDs and restored session identities differ",
+    "Final semantic presentation payloads are identical, with actor x=5; both captures are nonempty PNGs"
+  ],
+  "limitations": [
+    "Compiled neutral package bypasses authoring manifest/types/discovery which remain unimplemented",
+    "No OS input, pause, corrupt-file or scene-switch journey in this gate",
+    "Same machine development binary; not clean-machine delivery or performance qualification",
+    "Capture confirms GPU output exists, not an image-quality tolerance gate"
+  ]
+}

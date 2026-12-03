@@ -1,0 +1,9 @@
+{
+  "identity": "r16-reference-query/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "work": "Workbench full reference-index reads must generate zero WorkspaceSnapshots. Expose a typed read-only IPC through the existing trusted handle wrapper; preserve the complete project.references command and its filters, errors and snapshot.",
+  "ownership": "Delegate to the existing per-project StudioLanguageService. Preserve actual content reads, discovery, same-size/same-mtime invalidation and detached query results. No new cache, metadata shortcut, index bound or changed Workbench refresh dependency.",
+  "cases": ["thirty-reference-queries-no-workspace-snapshots", "legacy-command-filter-and-snapshot-parity", "same-size-mtime-and-result-isolation", "invalid-filter-errors-preserved"],
+  "acceptance": "Registry behavior and original reference-reuse regression; real Electron current preload/main/Workbench interaction and original six then thirty-cycle lifecycle. No memory qualification inferred from reduced work. Preserve failed experiments and original full-state observer, captures, audio, DPI transitions and every-close RSS sampling.",
+  "limits": "Targeted work reduction only. R16 and formal roadmap status change only after frozen round cases pass."
+}

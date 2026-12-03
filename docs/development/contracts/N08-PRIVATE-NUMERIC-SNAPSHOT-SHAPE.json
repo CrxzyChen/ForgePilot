@@ -1,0 +1,12 @@
+{
+  "identity": "n08-private-numeric-snapshot-shape/1",
+  "status": "FROZEN_BEFORE_SHAPE_REPAIR",
+  "failure": "artifacts/engine-functional/N08/private-numeric-snapshot/run-O528va/result.json",
+  "source": {
+    "path": "studio/electron/renderer/studio-presentation-numeric-cache.ts",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\numeric-snapshot-before-_7bc2rp9\\cache-before-shape-fix.ts",
+    "sha256": "2917ccda1146ee156782c8903d441a63f31272caa77166e0ca07de3d3bb49b45"
+  },
+  "repair": "Strong numeric identity requires ordinary Array.prototype, exactly length+1 own keys, and own data descriptors with primitive numeric values at every lane. No extras/hidden/symbol properties, holes, accessors or custom prototype. All other private arrays retain original WeakRef plus detached enumerable numeric copy. Do not invoke custom iterators/getters in new admission. Existing352byte overhead and4096/4MiB bounds unchanged.",
+  "checks": "Seven specific extra/hidden/symbol/sparse/accessor/prototype/iterator variants must retain weak identity; original numeric parity/lifetime/borrow assertions and actual ordinary GPU/input/sustained windows must be rebound to final source. Preserve first-candidate passes and104.9127msFAIL as superseded, never final acceptance."
+}

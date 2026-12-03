@@ -1,0 +1,13 @@
+{
+  "identity": "ui-glyph-raster/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "task": "N08-01",
+  "failedCandidate": "artifacts/engine-functional/N08/ui-text-raster-workbench/run-Z8qVKE/result.json",
+  "failurePixels": "artifacts/engine-product/N08/studio-observer-async-workbench-cNb4wW/pixel-review.json",
+  "baseline": "artifacts/engine-product/N08/ui-text-raster-before-jn8vmly4/result.json",
+  "change": "Restore the pre-experiment HTML leaf canvas backend exactly; retain CPU raster preference only for OffscreenCanvas glyph generation. ImageBitmap leases, geometry, font, failure atomicity and budgets unchanged. This isolates the glyph producer from the failed two-module experiment.",
+  "correctness": "Compare both modules against frozen pre-experiment sources. Retain all prior semantic/pixel/failure/200-node assertions and add mixed Chinese/ASCII/digits at DPI 1/1.5/2, because the actual ordinary pixel failure occurs on digits. Reject any pixel regression before rebuilding ordinary entry. HTML text and image contexts both retain default options.",
+  "ordinary": "If isolated pixel checks pass, verify actual ordinary native-bootstrap three lifetimes/360 frames/audio32/six original static pixel pairs/forty unchanged assertions/retirement. Actual fixture is 20 rows/24 semantic nodes despite inherited UI200 label; separate 200-node surface case must remain distinct. Observe six active/closed provider dumps at three DPI values before numeric qualification.",
+  "qualification": "NOT_RUN",
+  "numeric": "Only a behaviorally verified integrated candidate may enter original untraced three-window first-failure-stop matrix. No budgets, workload, sampling, warmup, idle, GC or purge changes; no favorable retry. CPU/GPU timing remains N08-02. Preserve all prior failures."
+}

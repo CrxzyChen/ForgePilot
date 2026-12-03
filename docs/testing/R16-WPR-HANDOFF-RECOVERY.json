@@ -1,0 +1,11 @@
+{
+  "identity": "r16-wpr-handoff-recovery/1",
+  "baselines": [
+    "artifacts/engine-functional/r16-studio-wpr-window/run-e2U5Dx/recorder-live-first-failure.json",
+    "artifacts/engine-functional/r16-studio-wpr-window/run-e2U5Dx/capture-limited-controller.json"
+  ],
+  "confirmed": "Original ordinary driver rejects elevated recorder because full memory observer is unavailable. A separately admitted real PID/birth launches the identical bound probe,which times out waiting45seconds for CAPTURING. Old elevated recorder remains live/ARMED with no WPR start command and unchanged CPU time. Cause of this stall is not confirmed;no selected text is reported by owner.",
+  "change": "Separate limited-query driver retains original workload/probe/assertions and all input checks. Fixed file-output entry runs the original recorder unchanged with its stdout/stderr redirected to addressable files,removing console rendering from control-flow deadlines. It does not prove console selection caused the observed stall. New retry uses fresh nonce/control/output and exact verified old build/fixture bytes;old live source/request/state are preserved.",
+  "checks": ["original-driver-assertions-and-command-body-preserved", "file-output-validation-never-records", "unbound-entry-and-reused-entry-reject-before-recording", "fresh-request-and-original-failure-preserved"],
+  "limits": "No timeout extension,source/workload reduction,privilege change,OS setting,installation or publication. Original recorder120second/30second and probe45second bounds remain. Dry validation/model-free identity tests cannot qualify live WPR/GPU. Old recorder is not restarted or treated as terminal from stale state. Actual retry waits for owner action."
+}

@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+import {hostTraceTransform} from './host-input-trace-transform.mjs';
+const contract=resolve('docs/development/contracts/N08-HOST-INPUT-TRACE.json');
+for(const row of JSON.parse(readFileSync(contract,'utf8')).sources)assert.equal(hashFile(row.path),row.sha256,row.path);
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/host-input-build-adapter-'));
+const absoluteImports=(code,source)=>code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const source=resolve('scripts/engine-product/prepare-studio-engine-profile.mjs');
+let code=readFileSync(source,'utf8');
+const anchor='code = code.replace(/';assert.equal(code.split(anchor).length,2);
+const hook="  const file = id.split('?')[0];";
+code=code.replace(anchor,`replace(${JSON.stringify(hook)},${JSON.stringify(hook+'\n  code=globalThis.__n08HostTransform(code,file,edits);')});\n`+anchor);
+const profile=join(out,'profile.mjs');writeFileSync(profile,absoluteImports(code,source));
+const parent=resolve('scripts/engine-product/prepare-pending-input-production.mjs');
+code=absoluteImports(readFileSync(parent,'utf8'),parent);
+code=code.replace("resolve('scripts/engine-product/prepare-studio-engine-profile.mjs')",JSON.stringify(profile));
+const generated=join(out,'prepare.mjs');writeFileSync(generated,code);
+globalThis.__n08HostTransform=hostTraceTransform;
+try{await import(pathToFileURL(generated).href);}finally{delete globalThis.__n08HostTransform;}
+writeFileSync(join(out,'derivation.json'),JSON.stringify({source,parent,profile,generated,contract,hashes:Object.fromEntries([source,parent,profile,generated,contract,import.meta.filename,resolve('scripts/engine-product/diagnostic-host-input-trace.ts'),resolve('scripts/engine-product/host-input-trace-transform.mjs')].map(p=>[p,hashFile(p)]))},null,2));

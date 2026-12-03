@@ -1,0 +1,37 @@
+{
+  "identity": "n08-palette-admission/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\animation\\native-controller-palette.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-admission-before-zra54t93\\native-controller-palette.ts",
+      "sha256": "ec3bbf3f923c3c10752a72cbbfa7933e083b004835b8a4c8f58a9721a65d6dc5"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-model-resource.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-admission-before-zra54t93\\selected-skin-model-resource.ts",
+      "sha256": "53a79d1da5761b0155b7edaee6588421657adf2b1a5911af29b486722b23075e"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-admission-before-zra54t93\\selected-skin-output-pool.ts",
+      "sha256": "04fdb7ad017bb41cec2510ab5cfab957edd5c00fae7b81365923fc5536c7f5d5"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-admission-before-zra54t93\\webgl-animation-skinner.ts",
+      "sha256": "c182b47b21a7be7580a8535d39fd7094ff1ff94ea5d9081572073877efcbffc5"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/output-cost-finite-sum-progress-g8utcp9q/result.json",
+  "behavior": "Within one selected-model presentation transaction, share one private copied palette per owned NativeControllerPaletteFrame, actor and compatible skin group. Native group lookup yields only an existing semantic skin ID, never bytes or indices. Public packedPalette continues to return detached copies. Opaque renderer tokens own private bytes; pool validates shape on every request, finite/affine content once per token and lazily encodes exact byte key once after existing morph checks. Only copies escape to pending GPU rows. Generic Uint8Array calls retain full validation and fresh encoding each call. Whole GPU output validation, atomic publication, cadence and scheduler remain unchanged.",
+  "ownership": "Batch map cleared after model-plan creation on success/failure; opaque token WeakMap retains copied bytes/key only while request lives. Hard4096 token count,1024B native palettes and16MiB conservative bytes+key+metadata budget. No cross-frame cache or mutation trust based on caller object identity. Different frame/actor/incompatible group never shares. The same frame/group can be reused across four compatible material parts.",
+  "checks": [
+    "Original controller palette detachment, groups and22negatives unchanged",
+    "Opaque token forgery, copied bytes mutation, frame/group/actor separation, bone mismatch and mutable generic poisoning",
+    "Measured work32owned admissions/keys versus128parts and bounded release",
+    "Original realGPU async pool and actual EngineViewport PNG/device/idle checks",
+    "Ordinary120input bound with full ledger and normal13PIDretirement"
+  ],
+  "implementationNotes": "Two existing unbound static-method lint findings in the pool are addressed by this:void annotations on class-qualified static methods; emitted runtime behavior unchanged. Original palette gate fixture was stale; fresh six-case compiler/runtime admission run-O8E07l provides current pose evidence without changing original assertions."
+}

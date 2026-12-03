@@ -1,0 +1,36 @@
+{
+  "identity": "n08-display-projection-owner/1",
+  "date": "2026-10-23",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "parent": "docs/development/contracts/N08-SERVICE-AUTONOMY.json",
+  "baseline": "artifacts/engine-product/N08/host-services-verification-kpnxmm4f/after/build-binding.json",
+  "scope": "Ordinary scheduled Studio/Player display conversion, derived cameras/lights and visual mesh LOD move to the existing PresentationPreparer. Gameplay camera selection/transforms, authoritative animation clocks, root motion, physics and necessary owned input capture remain with simulation. No new thread or per-Tick ACK.",
+  "ownership": [
+    "Simulation captures owned dirty-object inputs, deletions, transform matrices and independent animation-binding inputs from its existing DTO cache. It does not transfer live world/VM references or clone the whole world each Tick.",
+    "The first capture after cold startup/world replacement moves the admitted derived cache into a seed. PresentationPreparer exclusively owns and advances that cache thereafter; simulation never locks or reads it.",
+    "Each batch has an exact world/commit identity plus a contiguous private projection sequence. Controls may advance commit sequence without a visual delta; a projection delta cannot be skipped, reordered or replayed.",
+    "A versioned immutable resource environment is seeded once per world. Dirty-object conversion, primary-camera checks, light catalog checks, visual LOD and display-state assembly share the original conversion implementation.",
+    "Full display states may coalesce only after ordered batch consumption and validation. Reliable UI/input/persistence/audio events retain their existing paths and ordering.",
+    "Ordinary projection preparation is selected explicitly by the scheduled visual path. Cold startup/replacement baselines, explicit diagnostic observers and unscheduled deterministic callers retain their separate synchronous contracts; none is a fallback after preparation failure.",
+    "An explicit full projection refresh rebuilds from current simulation-owned DTOs at its existing cold lifecycle boundary. A stale local projection must never masquerade as a current diagnostic snapshot."
+  ],
+  "bounds": {
+    "reliableQueueBytes": 33554432,
+    "frameReservationBytes": 8388608,
+    "derivedCacheBytes": 8388608,
+    "policy": "Captured input including a first seed is measured before admission. Deferred frames reserve the existing full output maximum, then shrink to actual owned output after preparation. Actual prepared output is rechecked before publication. Persistent derived cache and its resource environment have an explicit independent bound; existing resource/render/audio budgets are separate. Charge owned capacities without recurring JSON serialization. No unbounded delta backlog."
+  },
+  "failures": [
+    "Identity/sequence/resource/camera/LOD/unsupported-component failure is terminal to the preparation stream and triggers existing failed-session cancellation.",
+    "Replacing or closing a world cannot reactivate retired output. An already captured old batch remains independent of subsequent simulation mutations, and is either ordered before the replacement or explicitly discarded on terminal cancellation.",
+    "Capture and preparation costs are reported separately. Shorter simulation time alone does not establish faster complete frames or lower input latency."
+  ],
+  "verification": {
+    "frozenSnapshotAndPaletteEquivalence": "NOT_RUN",
+    "ownedCaptureDeletionCameraLodSequenceNegativeCases": "NOT_RUN",
+    "slowPreparationIndependentSimulationInputAudio": "NOT_RUN",
+    "ordinaryPlayerStudioInputLifecycleCadence": "NOT_RUN",
+    "stable60Hz": "NOT_QUALIFIED",
+    "fullMatrixSixtyMinutesPhoton": "NOT_RUN"
+  }
+}

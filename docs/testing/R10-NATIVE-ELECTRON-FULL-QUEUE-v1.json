@@ -1,0 +1,18 @@
+{
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "fixture": "Existing 1280x720 native-render-2d EngineViewport; 40px per movement unit; 256 authoritative input slots",
+  "repetitions": 3,
+  "expectations": [
+    "Preserve existing Chromium press/release, DOM focus, hidden/static drawable checks",
+    "Hold Right, fill 256 accepted movement inputs without advancing, then transfer actual DOM focus from canvas to a button",
+    "Viewport emits one release. HTTP test adapter surfaces actual NATIVE_INPUT_QUEUE_LIMIT and deferred release details to renderer without retrying or manufacturing an accepted reply; Tick remains unchanged",
+    "First manual step drains the full frame and moves 40px; next step applies host release and movement stops; a third step remains stationary, verified from actual Canvas pixels",
+    "Refocus plus late key-up adds no input or Tick; subsequent fresh press/release moves exactly once",
+    "Exactly eight renderer input attempts, one rejection, accepted=applied=264, queuePeak=256, final position [5,0], release control pending=0/deferred=queued=1",
+    "Run three fresh Electron/native sessions; retain raw pixels, rejection, frame transitions and source hashes"
+  ],
+  "command": "node scripts/check-r10-native-render-electron.ts --full-queue",
+  "scope": "Real EngineViewport and Chromium events through HTTP test adapter to production Studio registry/native runtime; not production Workbench IPC/error panel, Windows OS injection, window blur or latency qualification",
+  "qualification": "NOT_RUN"
+}

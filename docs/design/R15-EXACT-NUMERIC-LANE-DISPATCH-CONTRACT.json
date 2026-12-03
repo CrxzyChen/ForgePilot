@@ -1,0 +1,9 @@
+{
+  "identity":"r15-exact-numeric-lane-dispatch/1","parent":"r15-render-animation/1","task":"P83-02",
+  "frozen":true,"statusAtFreeze":"NOT_IMPLEMENTED","remainingDecisions":[],
+  "baseline":"Current complete short CPU5t4MOe17.9ms exceeds16.7; CDP rPjo3A attributes173153us to exact lane comparison across252frames. Diagnostic, not qualification.",
+  "selection":"Specialize only the existing three- and16-lane exact comparison with literal-index short-circuit Object.is expressions. Every original length and lane remains compared in original order; all other sizes use original loop. No tolerance, f32 key normalization, identity-only caching or skipped admission.",
+  "ownership":"Existing cache limits/pruning/copy isolation/invalidations unchanged. New pure helper is private renderer implementation, no SDK API.",
+  "acceptance":"Frozen original equality oracle over deterministic ordinary/Float32/Float64 arrays, all lanes changed belowf32, signed zero, NaN/Inf, malformed/sparse/length cases and every late mismatch. Original matrix/frustum/cache identities/assertions, normal cull/cadence/GPU/context/lifecycle remain required.",
+  "qualification":"NOT_RUN"
+}

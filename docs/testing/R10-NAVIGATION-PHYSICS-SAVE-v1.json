@@ -1,0 +1,16 @@
+{
+  "version": "r10-navigation-physics-save/1",
+  "scope": "Complete script-host navigation and physical checkpoint restoration",
+  "format": "AIGEXEC2 for navigation, retain AIGEXEC1 for physics without navigation",
+  "expectations": [
+    "Capture only committed healthy execution; reject queued navigation and obstacle commands.",
+    "Retain source-authoritative geometry, agent bindings, permissions and settings; external saves cannot replace them.",
+    "Restore navigation requests, bounded search progress, obstacle revision, follow cursor and guest-visible last committed observations alongside the full solver.",
+    "Check navigation presence against the source, validate observation/token/state correspondence, and reconstruct tokens from admitted navigation state.",
+    "Restore a complete candidate before replacing any live session; corrupt or source-mismatched state preserves the caller's existing execution.",
+    "Exercise movement, cancellation, retargeting, obstacle changes and removed agents; continued script state, components and complete save bytes match uninterrupted execution.",
+    "Keep component-only checkpoint APIs rejecting physical worlds; retain mailbox completion and cancellation policy."
+  ],
+  "limits": {"navigationWorldBytes": 524288, "agents": 128},
+  "boundary": "Core/host integration only until ordinary Studio, Player, window and performance evidence is separately recorded."
+}

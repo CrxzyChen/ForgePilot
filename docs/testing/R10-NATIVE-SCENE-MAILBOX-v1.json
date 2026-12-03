@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Rust QuickJS transactional scene request mailbox; automatic host dispatch and public template selection remain pending",
+  "contract": "native-persistence-mailbox/2 adds requestScene(sceneId), operation scene and a scene field; save/load v1 wire representation and execution identity stay unchanged",
+  "expectations": [
+    "requestScene exists only with explicit mailbox v2, never in disabled or v1 worlds",
+    "Requests are bounded by the existing total 16 mailbox entries, stable semantic scene IDs, active callback scope and system ownership",
+    "Failed Tick rolls back request creation, request sequence, script state and receipt consumption",
+    "Only committed requests appear at the ordered session yield boundary; pending requests prevent consuming later input frames",
+    "Failed scene dispatch may return a system-scoped failure outcome on a later committed Tick; save/load success cannot satisfy a scene request",
+    "Checkpoint restoration reproduces v2 requests and deterministic continuation; selecting v1 against v2 state is rejected",
+    "Legacy persistence and native session tests continue to pass; Player rejects unsupported scene dispatch explicitly"
+  ],
+  "qualification": "NOT_RUN"
+}

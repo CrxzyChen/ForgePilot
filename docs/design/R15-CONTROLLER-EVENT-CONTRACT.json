@@ -1,0 +1,38 @@
+{
+  "version": "r15-controller-events/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Engine-internal event timeline prerequisite. This document does not grant selected compiler, SDK, Studio or Player controller support or P82-02 acceptance.",
+  "selection": {
+    "sdk": "game-sdk/2",
+    "target": "native-scene-animation/3",
+    "controller": "native-animation-controller/1",
+    "currentAvailability": "NOT_IMPLEMENTED_UNAVAILABLE",
+    "newPublicOperations": []
+  },
+  "clock": {
+    "source": "Existing admitted animation clock; finite absolute source tick, simulation tick <=9007199254740991, forward rational speed only.",
+    "interval": "Markers in (previousAbsoluteTick,currentAbsoluteTick], including completed loop cycles, sorted by absolute source position then semantic marker ID. Non-loop playback clamps at clip duration.",
+    "discontinuity": "Play and seek reset the cursor to the new absolute position and increment a persisted playback epoch; reset emits no historical markers. Pause and unchanged time emit no markers. Ordinary resume/speed changes preserve the cursor.",
+    "identity": "Occurrence identity is (semantic actor instance,playback epoch,semantic marker,loop cycle). Integer epoch/cycle must remain exactly representable; no GPU, palette or array handles.",
+    "restore": "Resource hash, instance, clip, epoch, absolute source position and authoritative simulation tick persist. Source hash changes or cursor ahead of the committed clock reject before continuation. Runtime must verify hashes against admitted bytes; the pure evaluator is not a resource loader."
+  },
+  "events": {
+    "markerSchema": "Strict native-animation-events/1 object with clips:[{id,durationTicks,markers:[{id,tick}]}]. Clip and marker semantic IDs are unique, duration is finite positive, marker tick is finite in [0,duration]. Duplicate end/start markers are distinct semantic markers and remain distinct occurrences.",
+    "targetMarkers": { "clip:attack": [15,45] },
+    "actorsPerTickMax": 32,
+    "eventsPerTickMax": 256,
+    "clipsMax": 256,
+    "markersPerResourceMax": 256,
+    "resourceBytesMax": 262144,
+    "transaction": "Prepare a complete bounded actor batch and detached cursor/event results after successful guest callbacks, before authoritative mutation. Reject duplicate actors, unknown clips, reversed time, changed resource or overflow without modifying supplied cursors. Publish cursors and next-Tick event mailbox only with successful commit. Guest or downstream failure discards prepared results and preserves terminal failed-session handling.",
+    "delivery": "Runtime-owned core:animation-marker from engine:animation, delivered through defineSystem.onEvent on the next committed Tick, never ctx.onEvent. Engine event source restore validation must be installed with the selected capability, not globally authorized by this pure module.",
+    "cost": "Cold strict resource parsing and semantic lookup index; hot O(actors*log(clips)+crossedMarkers*log(crossedMarkers)), bounded32 actors and256 occurrences. No per-material controller duplication, resource reread, full-world snapshot or per-frame definition parsing."
+  },
+  "qualification": {
+    "core": "Unignored Rust tests must cover 32 independent timelines, loop identity/source order, pause/speed/seek/no replay, cursor serialization/resource rejection, global event overflow and whole-batch failure atomicity.",
+    "selected": "NOT_IMPLEMENTED: compiler schema and native runtime transaction/mailbox/checkpoint integration, controller/blend/layer/socket/root/IK/retarget/morph and actual two-host proof remain required by the parent contract.",
+    "performance": "Parent fixture and budgets unchanged. Core tests and unavailability baseline do not establish window, GPU, default path or full workload qualification."
+  }
+}

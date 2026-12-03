@@ -1,0 +1,11 @@
+.static-resource-view { min-width: 0; height: 100%; overflow: auto; padding: 12px; box-sizing: border-box; color: var(--text); background: var(--surface); font-size: 11px; line-height: 1.5; }
+.static-resource-view header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.static-resource-view header strong, .static-resource-view p, .static-resource-view dd { overflow-wrap: anywhere; }
+.static-resource-view header span, .static-resource-view p { color: var(--muted); }
+.static-resource-view dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 8px; }
+.static-resource-view dd { margin: 0; font-family: Consolas, monospace; font-size: 10px; }
+.static-resource-view textarea { appearance: none; width: 100%; height: 40vh; min-height: 160px; resize: none; box-sizing: border-box; color: var(--text); max-height: 60vh; overflow: auto; margin: 8px 0; padding: 8px; border: 1px solid var(--line); background: var(--surface-2); font-family: Consolas, monospace; font-size: 10px; }
+.static-resource-view textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.static-resource-view [role="alert"] { color: var(--danger); }
+.static-resource-image { display: flex; align-items: center; justify-content: center; padding: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.static-resource-image img { display: block; max-width: 100%; max-height: 60vh; object-fit: contain; }

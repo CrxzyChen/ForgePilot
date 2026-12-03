@@ -1,0 +1,85 @@
+{
+  "identity": "n08-host-input-trace/1",
+  "createdAt": "2026-10-20T01:39:41.474656+00:00",
+  "scope": "Diagnostic ordinary production build; all120 original pixel cases and retirement assertions; main process only",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\runtime-host\\native-session-host.ts",
+      "sha256": "6e0741d37077ba3e42f78102851b21e7e0caae728abd0af22ab067639b854d1a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts",
+      "sha256": "cfc12c8f1b9d6d612b07f8d6fe6f24ba4acaf30ca925b9436c8afff41c6550e0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\runtime-session-worker.ts",
+      "sha256": "7245804c1706e561412e91a83df45ed504cc0cad32104a84b65c2f12008732da"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "643cdf17f055e71eb2615f7474bf8c5b10124b24525ddc0c33e2777e9d3022e0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "sha256": "924cab24935117c5b5ca08a948f13231fcd0e8207dc5b592636672d8e7447c99"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "sha256": "8ecb2518cc17ad6ac36dc4c7a7a274bbcf945a3470a151dc15342c5b8514b21e"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\Workbench.tsx",
+      "sha256": "08bf309d2405b3a5f4d1ac4e8c932d042df358332018721efa99f2d0b3455278"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\diagnostic-host-input-trace.ts",
+      "sha256": "63d8fe7fea209fc5bd6d009351976d473ae5c6525a3d1b05cbb6b92d8053615e"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\host-input-trace-transform.mjs",
+      "sha256": "75ae576358967090755e3cb1c38684b5b809509022a17d5c54b5fb584c937ef3"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-host-input-trace.mjs",
+      "sha256": "b227ed29969ce41ce38c4e0a053fafd20ef60f7d6f9b075062328d38cfc4aa0b"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-host-input-trace.mjs",
+      "sha256": "39a0aa736ac49be165f9b4e2d64eeca7c0edfc84e8fc1a1ecd010b5b7f483aaa"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-pending-input-production.mjs",
+      "sha256": "30757164741fbcac447275d1ff09737b2942143d7483eadf39ea9ac0fc892b24"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-pending-input-production.mjs",
+      "sha256": "159bbca8976dd4a6cce717053c4237fa5ff89b970ca5d7709713fe5fe311b019"
+    }
+  ],
+  "clock": "electron-main-performance; no subtraction with renderer/native clocks",
+  "capacity": 16384,
+  "enabled": "after warmup until120 inputs finish",
+  "phases": [
+    "accept to queueReturn",
+    "accept to exact sequence advanceBegin",
+    "sendBegin to sendEnd synchronous serialization/post",
+    "sendEnd to replyEnter includes worker/native/transport/main event queue, not exclusively native execution",
+    "decodeBegin to decodeEnd",
+    "decodeEnd to adoptEnd",
+    "adoptEnd to advanceReturn",
+    "advanceReturn to applied",
+    "applied to commitEmitBegin",
+    "commitEmitBegin to commitEmitEnd"
+  ],
+  "gc": "perf_hooks GC startTime/duration; overlap is not exclusive CPU attribution",
+  "invariants": [
+    "NativeUI2",
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "RAF-only publication",
+    "no removal of validation",
+    "original120 PNG and100ms P95 budget retained"
+  ],
+  "qualification": "NOT_RUN",
+  "optimization": "Only after measured evidence; no product change in this diagnostic"
+}

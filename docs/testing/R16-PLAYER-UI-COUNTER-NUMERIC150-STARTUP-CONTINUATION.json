@@ -1,0 +1,42 @@
+{
+  "identity": "r16-player-ui-counter-numeric150-startup-continuation/1",
+  "date": "2026-10-10",
+  "status": "FROZEN_BEFORE_FIRST_CONTINUATION_EXECUTION",
+  "method": "D:\\game-creator\\artifacts\\engine-functional\\r16-player-ui-counter-numeric150-startup-continuation\\prepared-fd8e087p\\method.json",
+  "build": "artifacts/engine-functional/R16/release-player-build/run-tLtCKl/result.json",
+  "preservedFirstPair": "artifacts/engine-functional/R16/player-ui-counter-numeric150-startup/run-Aqed6B/result.json",
+  "previousCaseVector": [
+    "PASS",
+    "PASS",
+    "FAIL",
+    "FAIL",
+    "FAIL",
+    "FAIL"
+  ],
+  "failureEvidence": "artifacts/engine-functional/r16-player-ui-counter-numeric150-startup/run-1GOLQA/launch-1-false/native/launch.pending.json",
+  "failedPendingPidQuery": "artifacts/engine-functional/r16-player-ui-counter-numeric150-startup/run-1GOLQA/launch-1-false/pending-owner-query.json",
+  "failureInterpretation": "Old mutable state remainsPREPARED while pending snapshot records a created/suspended Native40764. The owner exited before publication/handshake completed;original stderr was not retained,so exact OS exception remainsunknown. Independent successfulCIM query proves that PIDABSENT;notlive or a missing-query-as-absence. No original third-parent rendering is inferred.",
+  "changedMechanism": "V2 Node reads a creation JSON published once,never the mutable state target during creation. Python creates immutablecreated.pending and renames once tocreated.json before resume. Mutablelaunch state remains for finalexit evidence. Retain creation-phase stderr until readiness/remove listener beforeNative resume;no hot tracing added. Original ownership/stdIO/native args/position/visibility/termination checks preserved. Newcollector retains everyoriginal firstcollector assertion and records all files even for failed handoff.",
+  "matrix": "Only previously uncompleted repetitions1/2 off/on,four new Nativewindows;do not repeat already-passed pair0. Same currentbinary/SDK/compiler/originalUI200/audio32/4clips/all1320 sampledframes/original600 sampleindex window/all five OS brackets and unchangedbudgets. Stoplater launches after firstfailure. Combine with exact firstpair only after independent source/identity/raw checks;wholeold gateFAIL remains.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "formalProgress": 33,
+  "R17WorkOrderApproved": false,
+  "inputs": {
+    "scripts/engine/r16-owned-startup-position.py": "d2bfe6e66be282f7d1ffca55aa79b9355d53255aefc6f80ec2037fe88316a4db",
+    "scripts/engine/r16-owned-startup-position.ts": "0fe29ef6224703123bd13047c86dacff9e9b5b677c0b153a5f51db9ddff81c2a",
+    "scripts/engine/r16-owned-startup-position-v2.py": "17b9b6837f54be4f5559b03fac182f8a8de20055b8a9adbcdaf578ef47a410e7",
+    "scripts/engine/r16-owned-startup-position-v2.ts": "b4eb901ac2bc8d69020f6acb61374708bb5e423884d1f268bf2b029ab056fa96",
+    "docs/testing/R16-PLAYER-UI-COUNTER-NUMERIC150-STARTUP.json": "87fc1cafb2dc0ce4322f6ba0c2326afaf70facdab5ee41acf9d73fa202bcdda0",
+    "D:\\game-creator\\artifacts\\engine-functional\\r16-player-ui-counter-numeric150-startup\\prepared-uze74dv4\\method.json": "a1292c99009e59af32279db43972100f2f1ff3b9c90de328b4b153591de4f6ed",
+    "D:\\game-creator\\artifacts\\engine-functional\\r16-player-ui-counter-numeric150-startup-continuation\\prepared-fd8e087p\\method.json": "216c75c32c0d0fc61f1e08b66d514edc7f14191777068934ec78ace098e64737",
+    "D:\\game-creator\\artifacts\\engine-functional\\r16-player-ui-counter-numeric150-startup-continuation\\prepared-fd8e087p\\collector.ts": "a5c0964a85778d43618da027ee174a5febe63cded620a7876512416dbc0b19df",
+    "D:\\game-creator\\artifacts\\engine-functional\\r16-player-ui-counter-numeric150-startup\\prepared-uze74dv4\\collector.ts": "cfd65e0f43888a395de4567ff4de7073501cff4d31863eaa22ae23b6d1ed306a",
+    "artifacts/engine-functional/R16/release-player-build/run-tLtCKl/result.json": "3543598a8fe00a5f855904d0f2c2cfc11ffac9188d7e7f0559f4b4fec414b5db",
+    "artifacts/engine-functional/R16/player-ui-counter-numeric150-startup/run-Aqed6B/result.json": "efabf2773b981c13e1ae39894d906fca282b5952f2ac99c69258e2c0ff58f532",
+    "artifacts/engine-functional/r16-player-ui-counter-numeric150-startup/run-1GOLQA/launch-1-false/native/launch.pending.json": "b11bb4d7afe0d4cd0fc67ea9b3cf0b1cd273888b45b1687ec62d87c8a7651cfa",
+    "artifacts/engine-functional/r16-player-ui-counter-numeric150-startup/run-1GOLQA/launch-1-false/pending-owner-query.json": "bd8962097f4da84787e397ce3e3a2402254f13a6f6c9e9416177cd9701ff3bdb",
+    "docs/testing/ROUND-16-CRITERIA.md": "23fd1f2f6ef4b567baa4f2e8eecddc1f48116c442f87ed91a505c90eca4f0cf2",
+    "docs/design/R16-MEASUREMENT-CONTRACT.json": "dc61d451dbb996761ea794d16ab1ac71857181b489c6001053daae4ff2beb77b"
+  }
+}

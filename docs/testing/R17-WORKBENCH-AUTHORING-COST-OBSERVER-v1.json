@@ -1,0 +1,41 @@
+{
+  "identity": "r17-workbench-authoring-cost-observer/1",
+  "status": "FROZEN_BEFORE_OBSERVER_PILOT",
+  "profile": "docs/testing/R17-WORKBENCH-AUTHORING-COST-v1.json",
+  "baseline": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\workbench-authoring-journey\\run-fHFabD\\result.json",
+    "sha256": "6b719f52e8b8dd44eaf26fe8873a4081187a2ec86509ba7f0f62e2af8d692b75"
+  },
+  "prepared": "artifacts/engine-functional/r17-workbench-authoring-cost/prepared-vtBdLq/prepared.json",
+  "contentSize": [
+    1440,
+    920
+  ],
+  "limits": {
+    "singleReplyBytes": 134217728,
+    "compressedRepliesBytes": 8589934592,
+    "actionSeconds": 90,
+    "cellSeconds": 5400,
+    "pilotCellSeconds": 900
+  },
+  "limitRationale": "These are observer capture and deadlock ceilings, not accepted product capacity or latency targets. Current unchanged 72-operation baseline completes in150.641s; largest captured proposal is about24KiB. Full profile keeps864 growing proposals per session and all ordinary list traffic. Preserve complete replies as SHA256-addressed lossless gzip level1 blobs; the8GiB per-session storage ceiling avoids unbounded diagnostic storage and is not a proven upper bound. Exceedance fails collection without pruning, truncation, favorable retry or raising limits in the same version. Reply serialization/compression/write occurs after handler time but before actual IPC delivery; report observer duration separately and retain its perturbation in renderer latency. Do not subtract it or claim observer equivalence.",
+  "pilot": {
+    "presets": [
+      "2d",
+      "3d",
+      "mixed"
+    ],
+    "cycles": [
+      0,
+      1,
+      2
+    ],
+    "forwardPerPreset": 24,
+    "undoPerPreset": 24,
+    "scope": "Geometry, complete IPC capture and actual GUI undo closure only. No warm/measured sampling or performance qualification. Three fresh sessions. Full matrix cannot start before a separately reviewed pilot."
+  },
+  "fullSchedule": "Use parent fixed8warm+100measured cycles per slot per preset and repetition. No production history deletion, cache clearing or restarts between phases. Target1000ms remains independent of watchdog ceilings.",
+  "representation": "Journal start/end records preserve channel, full arguments, monotonic handler and observer boundaries. Every complete JSON reply is stored losslessly by SHA256, UTF8 length and gzip path. Identical whole replies may share one immutable blob. No partial payload elision. Long pending review approval handlers overlap review subcalls; do not sum them or label them isolated computation.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

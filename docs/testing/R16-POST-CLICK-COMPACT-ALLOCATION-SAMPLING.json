@@ -1,0 +1,17 @@
+{
+  "identity": "r16-post-click-compact-allocation-sampling/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-bJMjMG/result.json",
+  "question": "Current full-observer profile attributes207512840estimated renderer allocation bytes to isolated-world runtime-publication-subscription callback. Does changing only the diagnostic scalar telemetry subscription remove this observer callsite while preserving original assertions/static pixels?",
+  "workload": "Same current build and original fixture as the full-observer profile. Same six full cycles,all assertions,sampling flags,120distinctframes/cycle. One additional substitution: scalar telemetry uses onRuntimePublication instead of reconstructed onRuntimeState. Actual Workbench already uses publications and is unchanged.",
+  "sampling": {
+    "samplingInterval": 65536,
+    "stackDepth": 32,
+    "includeObjectsCollectedByMajorGC": true,
+    "includeObjectsCollectedByMinorGC": true
+  },
+  "method": "Start renderer CDP and main-process Node inspector heap allocation sampling before the first cycle. Read the renderer cumulative profile after each original closed RSS sample. Stop and save both profiles after the sixth sample; the main profile is read only at the end to avoid profiling repeated serialization of its own calltree. Save requested parameters, replies and monotonic intervals. Do not add native memory tracing, heap snapshots, collectGarbage or cache clearing.",
+  "analysis": "Map callsites against exact bound generated bundles and matching embedded source-map content, including the actual shared baseline build root. Preserve anonymous/native/evaluated and profiler/observer frames. Independently verify profile nodes, sample weights and source totals. Main and renderer estimates are separate and are not additive RSS.",
+  "limits": "Paired cumulative samples are estimates affected by timing and sampling. This measures observer attribution, not RSS qualification or a product fix. The original122.89453125MiB long failure and older compact137.765625MiB failure remain; do not run another unchanged long observer matrix.",
+  "pairedFullProfile": "artifacts/engine-functional/R16/post-click-allocation-sampling/run-eiqNys/result.json"
+}

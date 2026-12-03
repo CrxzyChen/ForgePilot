@@ -1,0 +1,89 @@
+{
+  "identity": "r17-independent-construction-work-order-proposal/1",
+  "date": "2026-10-10",
+  "status": "APPROVED_INDEPENDENT_CONSTRUCTION_ONLY",
+  "reason": "R16集成功能支持检查已通过；整轮结项实际4FAIL。按现行计划必须等R16完成才施工R17。建议新增施工顺序例外，使主线独立创作功能继续推进；所有R16/R17验收义务保留。",
+  "authority": {
+    "plan": "docs/design/ENGINE-FUNCTIONAL-PLAN.json",
+    "round": "R17.dependsOn=[R16]",
+    "firstTask": "P87-01.entryRoundDependencies=[R16]",
+    "agentContract": "AGENTS.md Required workflow: earliest unfinished item and frozen round dependencies",
+    "priorDeferral": "docs/testing/R16-SECOND-OUTPUT-DEFERRAL.json only authorizes P86 work before physical P85-02-C3 completes"
+  },
+  "currentEvidence": {
+    "formalAccepted": 33,
+    "totalTasks": 48,
+    "r16Accepted": 3,
+    "r16Tasks": 6,
+    "integration": "artifacts/engine-functional/R16/P86-01/run-v4-dbfj7vm5/result.json",
+    "integrationCases": [
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS"
+    ],
+    "integrationFormalAdmission": false,
+    "closing": "artifacts/engine-functional/R16/P86-02/run-bu0j6lpg/result.json",
+    "closingCases": [
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL"
+    ],
+    "closingBindings": 64263,
+    "recomputedNumerics": 156,
+    "recomputedNumericsOverBudget": 0,
+    "qualification": "NOT_RUN",
+    "resolvedSincePreviousProposal": [
+      "实际150%Player功能/限定性能/生命周期补齐",
+      "P85-01在负责人批准范围内正式通过",
+      "音频C1/C2/C4当前支持通过，真实第二输出暂缓",
+      "P86四项当前集成功能支持通过",
+      "已复现preload异常订阅监听器泄漏修复"
+    ],
+    "preservedOutstanding": [
+      "第二真实输出设备A-B-A，负责人暂缓，不自动重问",
+      "Studio成功路径RSS趋势归因与零中心容差标定",
+      "Studio默认GPU逐帧时序与完整测量开关资格",
+      "整轮预算/工作量/FP适用范围汇总与当前证据准入",
+      "P84等历史闭包漂移、112原Rust忽略适用性核对、全部旧FAIL"
+    ]
+  },
+  "requestedWorkOrder": {
+    "allowed": [
+      "P87-01：冻结R17当前SDK/后端、人工与AI共享创作/权限/事务/审计/恢复及两端交付边界，未获资格范围明确标注。",
+      "P87-02：按原2d/3d/mixed、每预设8修改、3旅程、seed1701建立中立夹具与真实失败基线。",
+      "P88-01/P88-02：在合同/失败基线冻结后，实施不依赖未验R16设备/性能结论的创作、事务恢复、诊断/回放/独立构建缺口。"
+    ],
+    "executionException": "仅允许独立施工先行。R17正式任务状态/案例验收在原前置条件满足前仍不提升；施工证据按明确范围另记。",
+    "prerequisiteBehavior": "依赖未验R16输出的场景保持NOT_RUN/失败，不造成功。R16所有验收继续保留，R17整轮验收仍必须等R16完成；R18依赖不变。",
+    "sourceChanges": "先行实施允许相关源码修复；影响既有R16证据时必须记录漂移并按实际变化验证，不恢复历史PASS或静默放宽标准。",
+    "noNewPermissions": [
+      "不安装、发布、替换用户活动客户端或改变系统设置",
+      "不恢复历史R10Goal",
+      "不创建新线程或调用子代理",
+      "不删除或重标失败/忽略/未测，不降低夹具规模、数值预算或原断言"
+    ]
+  },
+  "alternative": "维持原串行施工顺序，继续只处理R16剩余验收。",
+  "preservedPlanMutation": false,
+  "ownerApproval": {
+    "identity": "r17-owner-independent-construction-approval/1",
+    "status": "AUTHORIZED_BY_DIRECT_USER_REPLY",
+    "recordedAtUtc": "2026-10-11 03:45:05 UTC",
+    "userReply": "批准独立施工先行",
+    "receipt": "artifacts/engine-functional/r17-independent-construction-approval/approved-ejn4ki4e/approval.json",
+    "receiptSha256": "cc6f3d361451cc1742b2d3e5a4980c45c6fe494068954648825bec240662d28b",
+    "proposalBeforeSha256": "3b2ad842e1df37f0d33b1cc95518f9fc9adaee3ff21c777fe21a87d6d1e36eb7",
+    "formalAcceptanceDependenciesPreserved": true
+  },
+  "sourceReviewHashes": {
+    "docs/design/ENGINE-FUNCTIONAL-PLAN.json": "09f68f00c237d8ed7bc4f7856bef595103ac42f901a24d0bffb2569f1028953a",
+    "docs/testing/ROUND-16-CRITERIA.md": "23fd1f2f6ef4b567baa4f2e8eecddc1f48116c442f87ed91a505c90eca4f0cf2",
+    "docs/testing/ROUND-17-CRITERIA.md": "59eaa584fa3e544926e4ef204f4fae3d9de81d889b52ed1a2c2d328d7c3e15ce",
+    "docs/rounds/ROUND-17-STUDIO-AI-DELIVERY.md": "169ba1d30fbce5010509295d91398c7bb499b86b17917f554b9bf7fcb254f8cc",
+    "docs/testing/R16-SECOND-OUTPUT-DEFERRAL.json": "a87f3b508eb00043feaabd4bd2354a06dd0815cd036d4add3a939751455d2cb1",
+    "artifacts/engine-functional/R16/P86-02/run-bu0j6lpg/result.json": "9c8a509e1d1507386c9f9537e72e7414fa031dbe4fe3f7da91def435d8a97278",
+    "artifacts/engine-functional/r16-renderer-ownership-review/review-2f03afjy/work-order-proposal.json": "9fbc939cb75c8653f9850e9953f2421c66786720b24236e6f90666a770ffc25c"
+  }
+}

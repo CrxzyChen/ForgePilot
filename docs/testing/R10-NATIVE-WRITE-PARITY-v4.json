@@ -1,0 +1,29 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-native-write-parity.ts --3d",
+  "fixture": {
+    "manifest": "native-project/7",
+    "space": "3d",
+    "ticks": 3,
+    "objects": ["fixture:parity-actor", "fixture:parity-camera"],
+    "actorPosition": [4, 2, 3],
+    "actorRotation": [0, 30, 0],
+    "actorScale": [1.5, 1.5, 1.5],
+    "color": "#ffcc44",
+    "roughness": 0.4,
+    "cameraPosition": [0, 0, 10],
+    "cameraFovDegrees": 60,
+    "cameraNear": 0.1,
+    "cameraFar": 100
+  },
+  "expectations": [
+    "Human shared commands and actual MCP ChangeSet produce equivalent source after normalizing only generated component IDs; undo restores exact initial source",
+    "Preview, unapproved service apply and wrong proposal hash do not mutate source; approved bytes equal applied hashes",
+    "Repeated apply cannot duplicate edits or transaction identity; stale source rejects without overwrite",
+    "Native session advances three ordered ticks without failure and consumes the authored 3D transform, cube material, and camera; numeric conversion tolerance 1e-6",
+    "Keep source/runtime/runner hashes and structured report; no screenshot, performance or autonomous model journey claim"
+  ],
+  "scope": "Native 3D transform/material/camera authoring transaction slice; not all 3D capability qualification"
+}

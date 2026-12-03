@@ -1,0 +1,53 @@
+{
+  "version": "native-ui-document/1",
+  "nodes": [
+    {
+      "id": "menu:panel",
+      "parent": null,
+      "kind": "panel",
+      "anchors_min": [0, 0],
+      "anchors_max": [1, 1],
+      "offsets": [80, 60, -80, -60],
+      "visible": true,
+      "enabled": true,
+      "clip_children": true,
+      "text": ""
+    },
+    {
+      "id": "menu:title",
+      "parent": "menu:panel",
+      "kind": "label",
+      "anchors_min": [0, 0],
+      "anchors_max": [0, 0],
+      "offsets": [40, 30, 800, 80],
+      "visible": true,
+      "enabled": true,
+      "clip_children": false,
+      "text": "原生界面 · 中文菜单"
+    },
+    {
+      "id": "menu:start",
+      "parent": "menu:panel",
+      "kind": "button",
+      "anchors_min": [0, 0],
+      "anchors_max": [0, 0],
+      "offsets": [40, 120, 320, 180],
+      "visible": true,
+      "enabled": true,
+      "clip_children": false,
+      "text": "开始游戏"
+    },
+    {
+      "id": "menu:clip",
+      "parent": "menu:panel",
+      "kind": "button",
+      "anchors_min": [1, 0],
+      "anchors_max": [1, 0],
+      "offsets": [-80, 220, 80, 260],
+      "visible": true,
+      "enabled": true,
+      "clip_children": false,
+      "text": ""
+    }
+  ]
+}

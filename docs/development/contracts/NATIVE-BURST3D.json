@@ -1,0 +1,36 @@
+{
+  "identity": "native-burst3d/1",
+  "date": "2026-10-26",
+  "request": "Reusable engine muzzle flash / short visual effects",
+  "baseline": "No native emitter or engine-owned effect lifetime. Beach-head toggles an opaque crossed mesh for two simulation ticks in battle.ts; static point lights have no envelope.",
+  "contract": {
+    "selection": "Explicit render:burst3d component with version native-burst3d/1, exact compiler and Player descriptor, selected native-scene-render/1 in game-project/9 or /10. Existing packages without this component retain behavior; older Players reject the unknown render component.",
+    "authority": "IR owns the preset. Permission-checked SDK writeField/writeBatch sets startTick and seed once per emission. -1 is idle. A new startTick replaces the previous burst in this emitter; overlapping bursts require separate emitters. Visual effects are coalescible state, never reliable gameplay or audio events.",
+    "time": "Age is committed simulation tick minus startTick at fixed 60 Hz. In onFixedUpdate, context.tick is pre-commit: write context.tick + 1 for immediate emission in the resulting commit. No wall clock or hidden timer. Host pause freezes sampling; a gameplay-only script pause does not stop the runtime clock. Expired/future/idle bursts produce no draws or light. Restoring a checkpoint restores the corresponding effect age, not external audio/I/O.",
+    "visual": "The visual module samples up to 16 instances of an existing static mesh per emitter, deterministic seeded velocity spread, gravity, scale and alpha envelopes. World-space emission uses explicit captured origin; local-space emission follows the object's affine transform. No runtime ECS particles, extra thread or per-Tick particle updates.",
+    "light": "Optional ordinary point-light on the same object shares the burst envelope and is not multiplied by particle count. Existing four-point-light budget remains enforced.",
+    "resources": "Existing hash-pinned static GLB resources and transparent sorting. Alpha fading requires authored BLEND material; no additive blend, flipbook or GPU particle simulation is claimed. Mesh parse cache retains immutable template; sampled instances are disposable. An idle/expired emitter retains a generic MeshResource dependency within existing budgets, without instance buffers or draw submission. Resource preparation owns residency independently from visibility selection. Re-trigger reuses decoded/uploaded mesh; removing the source dependency retires it.",
+    "bounds": "At most 16 emitters and 256 particle instances per scene, 1..120 lifetime ticks, bounded velocity/gravity/spread/scale. Exact fields, finite values and integer tick/count/seed validated. No animation, LOD, material override or camera on burst object in v1.",
+    "failure": "Invalid descriptor/source rejects admission; invalid dynamic effect state rejects output under existing failed-session handling. No silent truncation, stale cache fallback or unbounded event queue. Disable/delete/replacement drops derived effects with the scene. GPU recovery uses existing resource ownership."
+  },
+  "validation": {
+    "status": "PASSED_SCOPED",
+    "required": ["Compiler and independent Player admission", "Deterministic lifetime, pause, replacement, invalid state and bounds", "Ordinary preview and Player package with actual transparent mesh and pulsed light", "Beach-head firing preview", "Focused effect cost/resource reuse measurement"],
+    "unit": {"passed": 4, "failed": 0, "ignored": 0, "filteredOut": 728, "explicitGpuCase": true, "log": "artifacts/burst3d-resource-tests.log"},
+    "evidence": {
+      "ordinaryPaths": "artifacts/native-burst3d-u8id0Z/result.json",
+      "pauseResumeRestartStop": "artifacts/native-burst3d-u8id0Z/lifecycle.json",
+      "admissionNegatives": "artifacts/burst3d-admission-Jkgw57/result.json",
+      "actualGpuResourceReuse": "artifacts/native-burst3d-vA4P15/resource-residency.json",
+      "bundledStudioPreview": "artifacts/native-burst3d-build/probe-result.json",
+      "gamePixels": "artifacts/tripo-game-view-20261026/burst-verification-accepted/result.json",
+      "gameInputConsequences": "artifacts/tripo-game-view-20261026/burst-verification-accepted/firing-assertions.json",
+      "focusedCost": "artifacts/native-burst3d-u8id0Z/performance-summary.json",
+      "sourceBinding": "artifacts/native-burst3d-u8id0Z/acceptance.json"
+    },
+    "cost": {"activeSamples": 56, "renderExecutionP95Ms": 1.7763, "maxHostCpuMs": 0.0741, "scope": "Three-particle neutral fixture after builds ended; not a before/after comparison. Repeated emit/expire GPU check separately confirms exactly one mesh read, decode and upload, zero idle instance buffers and release on removal."},
+    "gameScope": "ChangeSet-applied runtime preview copy only. One successful fire preserves ammo/hit/audio ownership and triggers three-tick mesh/light output. Removed State.flash countdown and per-Tick muzzle visibility writes. Original project is unchanged. Actual GPU images verify basic authored geometry; not final photorealistic art. Bundled preview service/compiler worker and native window checked; no Electron shell UI assertion.",
+    "fixedFailures": ["Duplicate particle semantic IDs rejected native mesh admission; derived stable per-particle IDs now used", "Opaque edge-on muzzle mesh was invisible in ordinary camera; authored BLEND geometry refitted in preview", "Trigger used pre-commit clock and lost first visible sample; authoring now uses context.tick + 1", "Expired effects removed mesh residency and caused repeated load/upload; generic resource-only dependency now separates ownership from drawing"],
+    "notClaimed": ["General Niagara equivalent or particle editor", "Additive blending, flipbooks, GPU particle simulation or bloom", "Stable 60 Hz qualification", "Physical input-to-photon measurement", "Auditory acceptance", "Original game project migration", "Packaged release or installed client upgrade"]
+  }
+}

@@ -1,3 +1,4 @@
+import type { StudioChangeSet } from '../studio/contracts/commands/changesets.ts';
 import assert from 'node:assert/strict';
 import {
   appendFileSync,
@@ -11,16 +12,10 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-import type {
-  ProjectRuntimeResult,
-  RuntimeInput,
-} from '../studio/runtime/project-script-runtime.ts';
-import type { RuntimeObservation } from '../studio/runtime/runtime-observation-service.ts';
-import { ProjectError } from '../studio/project/project-types.ts';
-import {
-  StudioChangeSetService,
-  type StudioChangeSet,
-} from '../studio/workspace/studio-change-set-service.ts';
+import type { ProjectRuntimeResult, RuntimeInput } from '../studio/contracts/runtime-observation-types.ts';
+import type { RuntimeObservation } from '../studio/workspace/runtime-observation-service.ts';
+import { ProjectError } from '../studio/contracts/project.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
 
 const repository = resolve(process.cwd());
@@ -33,11 +28,11 @@ const playerExecutablePath = join(
   'debug',
   'ai-game-player.exe',
 );
-const scriptHostPath = join(
+const worldRuntimePath = join(
   repository,
   'target',
   'debug',
-  'project-script-host.exe',
+  'game-runtime.exe',
 );
 
 type CheckpointResult = {
@@ -89,13 +84,13 @@ function phase(result: ProjectRuntimeResult): string {
   return state?.phase ?? 'missing';
 }
 
-function applyChange(
+async function applyChange(
   changes: StudioChangeSetService,
   summary: string,
   command: string,
   input: Record<string, unknown>,
-): StudioChangeSet {
-  const proposed = changes.propose({
+): Promise<StudioChangeSet> {
+  const proposed = await changes.propose({
     summary,
     operations: [{ command, input, description: summary }],
   });
@@ -141,7 +136,7 @@ function assertProjectErrorCode(callback: () => unknown, code: string) {
 }
 
 try {
-  cpSync(join(repository, 'examples', 'tank-arena'), projectRoot, {
+  cpSync(join(repository, 'fixtures', 'authoring', 'tank-arena'), projectRoot, {
     recursive: true,
     filter: (source) =>
       !['.git', '.aigame', 'out', 'dist'].includes(
@@ -152,29 +147,31 @@ try {
     projectRoot,
     kernelCliPath,
     playerExecutablePath,
-    scriptHostPath,
+    worldRuntimePath,
   });
   const changes = new StudioChangeSetService({
     projectRoot,
     kernelCliPath,
     registry,
   });
-  const navigate = (
+  const navigate = async (
     checkpointId: string,
     ticks: number,
     inputs: RuntimeInput[] = [],
   ) => {
     const startedAt = performance.now();
     try {
-      const result = registry.execute('runtime.navigate_checkpoint', {
-        checkpointId,
-        ticks,
-        inputs,
-        seed: 20260903,
-        inputLogId: `tank-${checkpointId}`,
-        width: 640,
-        height: 360,
-      }).data as CheckpointResult;
+      const result = (
+        await registry.executeAsync('runtime.navigate_checkpoint', {
+          checkpointId,
+          ticks,
+          inputs,
+          seed: 20260903,
+          inputLogId: `tank-${checkpointId}`,
+          width: 640,
+          height: 360,
+        })
+      ).data as CheckpointResult;
       console.log(
         JSON.stringify({
           gate: 'P30 checkpoint timing',
@@ -200,7 +197,7 @@ try {
     }
   };
 
-  const menu = navigate('menu', 1);
+  const menu = await navigate('menu', 1);
   assert.equal(phase(menu.result), 'menu');
   assert.match(menu.observation.observationId, /^observation:[a-f0-9]{24}$/u);
   assert.match(
@@ -316,7 +313,7 @@ try {
     'RUNTIME_OBSERVATION_ID_INVALID',
   );
 
-  const menuAgain = navigate('menu', 1);
+  const menuAgain = await navigate('menu', 1);
   assert.equal(
     menuAgain.observation.frameArtifact.sha256,
     menu.observation.frameArtifact.sha256,
@@ -327,7 +324,7 @@ try {
     menu.observation.drawables.length,
   );
 
-  const play = navigate('play', 20, startInputs);
+  const play = await navigate('play', 20, startInputs);
   assert.equal(phase(play.result), 'playing');
   assertProjectErrorCode(
     () =>
@@ -337,22 +334,22 @@ try {
       }),
     'RUNTIME_OBSERVATION_CHECKPOINT_MISMATCH',
   );
-  const paused = navigate('pause', 20, [
+  const paused = await navigate('pause', 20, [
     ...startInputs,
     { tick: 2, action: 'pause', value: 1 },
     { tick: 3, action: 'pause', value: 0 },
   ]);
   assert.equal(phase(paused.result), 'paused');
-  const won = navigate('win', 560, winInputs);
+  const won = await navigate('win', 560, winInputs);
   assert.equal(phase(won.result), 'won');
   assert(won.observation.audio.events.length > 0);
-  const lost = navigate('lose', 900, startInputs);
+  const lost = await navigate('lose', 900, startInputs);
   assert.equal(phase(lost.result), 'lost');
   const firstWonTick = won.result.snapshots.find(
     (snapshot) => phase({ ...won.result, scene: snapshot.scene }) === 'won',
   )?.tick;
   assert(firstWonTick !== undefined);
-  const restart = navigate('restart', firstWonTick + 3, [
+  const restart = await navigate('restart', firstWonTick + 3, [
     ...winInputs,
     { tick: firstWonTick + 1, action: 'restart', value: 1 },
     { tick: firstWonTick + 2, action: 'restart', value: 0 },
@@ -362,7 +359,7 @@ try {
   const scenePath = 'scenes/main.game.json';
   const sceneBefore = readFileSync(join(projectRoot, scenePath), 'utf8');
 
-  const missingSeed = applyChange(
+  const missingSeed = await applyChange(
     changes,
     'Seed missing player texture',
     'scene.component.update',
@@ -384,7 +381,7 @@ try {
         drawable.componentId === 'tank:player/sprite' && drawable.fallback,
     ),
   );
-  const missingRepair = applyChange(
+  const missingRepair = await applyChange(
     changes,
     'Repair player texture by stable asset ID',
     'scene.component.update',
@@ -407,7 +404,7 @@ try {
     captureProject(registry, 'missing-texture-rollback'),
     'RUNTIME_RESOURCE_REFERENCE_MISSING',
   );
-  applyChange(
+  await applyChange(
     changes,
     'Restore player texture after rollback proof',
     'scene.component.update',
@@ -419,7 +416,7 @@ try {
     },
   );
 
-  const visualSeed = applyChange(
+  const visualSeed = await applyChange(
     changes,
     'Seed pivot and invisible layer defects',
     'scene.component.update',
@@ -439,7 +436,7 @@ try {
     objectId: 'tank:player',
     componentId: 'tank:player/sprite',
   });
-  const visualRepair = applyChange(
+  const visualRepair = await applyChange(
     changes,
     'Repair player pivot and render layer',
     'scene.component.update',
@@ -465,7 +462,7 @@ try {
     captureProject(registry, 'visual-rollback'),
     'RUNTIME_DRAWABLE_PIVOT_OUT_OF_RANGE',
   );
-  applyChange(
+  await applyChange(
     changes,
     'Restore player pivot and render layer after rollback proof',
     'scene.component.update',
@@ -477,7 +474,7 @@ try {
     },
   );
 
-  const uiSeed = applyChange(
+  const uiSeed = await applyChange(
     changes,
     'Seed off-screen start button',
     'scene.component.update',
@@ -492,7 +489,7 @@ try {
   assertDiagnostic(uiBefore, 'RUNTIME_UI_BOUNDS_OVERFLOW', {
     objectId: 'tank:ui/start',
   });
-  const uiRepair = applyChange(
+  const uiRepair = await applyChange(
     changes,
     'Restore reachable start button bounds',
     'scene.component.update',
@@ -515,7 +512,7 @@ try {
     captureProject(registry, 'ui-rollback'),
     'RUNTIME_UI_BOUNDS_OVERFLOW',
   );
-  applyChange(
+  await applyChange(
     changes,
     'Restore start button after rollback proof',
     'scene.component.update',
@@ -538,7 +535,7 @@ try {
   assertDiagnostic(hashBefore, 'RUNTIME_RESOURCE_HASH_MISMATCH', {
     assetId: 'tank-arena-example:asset/tank-sprite-v1',
   });
-  const hashRepair = applyChange(
+  const hashRepair = await applyChange(
     changes,
     'Reimport changed tank sprite and refresh its source hash',
     'resource.reimport',
@@ -556,7 +553,7 @@ try {
     captureProject(registry, 'hash-rollback'),
     'RUNTIME_RESOURCE_HASH_MISMATCH',
   );
-  applyChange(
+  await applyChange(
     changes,
     'Reimport tank sprite after rollback proof',
     'resource.reimport',
@@ -578,11 +575,12 @@ try {
     { tick: 2, action: 'fire', value: 1 },
     { tick: 3, action: 'fire', value: 0 },
   ];
-  const audioBefore = navigate('audio-before', 12, audioInputs).observation;
+  const audioBefore = (await navigate('audio-before', 12, audioInputs))
+    .observation;
   assertDiagnostic(audioBefore, 'RUNTIME_AUDIO_CLIP_MISSING', {
     assetId: 'tank-arena-example:asset/fire-v1',
   });
-  const audioRepair = applyChange(
+  const audioRepair = await applyChange(
     changes,
     'Repair missing fire sound resource path',
     'resource.repair_reference',
@@ -591,7 +589,8 @@ try {
       replacementPath: 'assets/imported/fire-v1.wav',
     },
   );
-  const audioAfter = navigate('audio-after', 12, audioInputs).observation;
+  const audioAfter = (await navigate('audio-after', 12, audioInputs))
+    .observation;
   assert.equal(
     audioAfter.diagnostics.some(
       (item) => item.code === 'RUNTIME_AUDIO_CLIP_MISSING',
@@ -600,10 +599,10 @@ try {
   );
   changes.rollback(audioRepair.id);
   assertDiagnostic(
-    navigate('audio-rollback', 12, audioInputs).observation,
+    (await navigate('audio-rollback', 12, audioInputs)).observation,
     'RUNTIME_AUDIO_CLIP_MISSING',
   );
-  applyChange(
+  await applyChange(
     changes,
     'Restore fire sound path after rollback proof',
     'resource.repair_reference',

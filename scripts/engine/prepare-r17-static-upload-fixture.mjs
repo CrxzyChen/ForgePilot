@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {build} from 'esbuild';
+import {createSpriteProject} from './sprite-project-fixture.ts';
+import {createNativePlayerPackagePreparer} from '../../studio/workspace/player-build-service.ts';
+import {hashFile} from './evidence.ts';
+import {walk} from '../r10/architecture-inventory.ts';
+const base=resolve('artifacts/engine-functional/r17-static-upload-events');mkdirSync(base,{recursive:true});
+const out=mkdtempSync(join(base,'fixture-'));
+const fixture=createSpriteProject(out);
+fixture.put('scripts/sprites.ts',`import {defineSystem} from '@aigame/sdk';export const update=defineSystem({onFixedUpdate(ctx){
+ctx.writeField('fixture:sprite-0','instance:sprite2d','/texture',Math.floor(ctx.tick/15)%2?'image:r15-replacement':'image:r15-atlas');
+}});`);
+const manifest=JSON.parse(readFileSync(join(fixture.root,'project.aigame.json'),'utf8'));
+const binary=resolve('target/debug/ai-game-player.exe');
+const prepare=createNativePlayerPackagePreparer({imageInspectorExecutable:binary,uiFontPath:resolve('third-party/ai-game-sans-sc/AIGameSansSC.ttf')});
+const prepared=prepare(fixture.root,{id:manifest.id,name:manifest.name,version:'upload-events'},manifest.entry.scene,manifest.engine.version);
+const entry=prepared.payload.runtime.native.source_index.entries[0];
+assert.equal(entry.sourceSha256,hashFile(join(fixture.root,entry.path)));
+assert.equal(entry.sceneId,fixture.scene.id);
+const pkg=join(fixture.root,'upload.player.json');writeFileSync(pkg,JSON.stringify(prepared.payload)+'\n');
+const deps=await build({entryPoints:[process.argv[1]],bundle:true,platform:'node',format:'esm',packages:'external',write:false,metafile:true,logLevel:'silent'});
+const hashes=Object.fromEntries([...new Set([process.argv[1],binary,...Object.keys(deps.metafile.inputs),...walk(fixture.root)])].map(p=>[p,hashFile(p)]));
+const record=join(out,'fixture.json');writeFileSync(record,JSON.stringify({identity:'r17-static-upload-fixture/1',root:fixture.root,package:pkg,binary,source:entry,hashes,scope:'Ordinary compiler-indexed64-sprite source; one normal SDK texture reference alternates every15Ticks. Static events occur only on actual cache-miss upload; no forced cache flush or renderer instrumentation in fixture. No performance qualification.'},null,2)+'\n');
+console.log(JSON.stringify({record,sha256:hashFile(record)}));

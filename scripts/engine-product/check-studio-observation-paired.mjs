@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/check-owned-constraint-paired.mjs'),priorPath=resolve('artifacts/engine-functional/N08/owned-constraint-paired/run-NiQUsM/result.json');
+const prior=JSON.parse(readFileSync(priorPath,'utf8'));assert.equal(prior.status,'PASS');const bound=Object.entries(prior.hashes).find(([p])=>resolve(p)===source);assert(bound);assert.equal(hashFile(source),bound[1]);assert.deepEqual(prior.changedInputs,[]);
+const contract=resolve('docs/development/contracts/N08-STUDIO-OBSERVATION-PAIRED.json');
+let code=readFileSync(source,'utf8');const edits=[];
+function replace(before,after){assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});}
+replace("'owned-constraint-paired','FROZEN_OLD_CURRENT_RELEASE_EQUIVALENCE_AND_PAIRED_COST_NOT_QUALIFICATION'","'studio-observation-paired','CURRENT_RELEASE_STUDIO_OPTIONAL_OBSERVATION_COST_NOT_QUALIFICATION'");
+replace("'three-fresh-pairs-300ticks-complete-poses-physics-and-bounded-native-cost'","'three-fresh-pairs-66ticks-optional-observations-preserve-complete-poses-physics'");
+replace('const executable=side?currentExe:old.snapshot,child=','const executable=currentExe,child=');
+replace('client,render:true,seed:1801,','client,render:true,observeSdkAccess:side===1,observeSdkSpatial:side===1,seed:1801,');
+replace('assert.deepEqual(normalize(av),normalize(bv));',`const optional=['sdk_access_work','world_work','backend_work','contact_work','sdk_spatial_work','spatial_work'];for(const field of optional){assert.equal(av[field],undefined);if(field!=='contact_work')assert(bv[field]&&typeof bv[field]==='object',field);delete av[field];delete bv[field];}assert.deepEqual(normalize(av),normalize(bv));`);
+replace('tick<=300','tick<=66');replace('samples.length,300','samples.length,66');replace('run,ticks:300,','run,ticks:66,');replace('ticksPerPair:300,completeTickComparisons:900','ticksPerPair:66,completeTickComparisons:198');
+replace("identity:'n08-owned-constraint-paired/1',qualification:'NOT_RUN',runs","identity:'n08-studio-observation-paired/1',sideLabels:['current-observation-disabled','current-Studio-observation-enabled'],qualification:'NOT_RUN',runs");
+replace("path,pairs:3,ticksPerPair:66","path,sideLabels:['current-observation-disabled','current-Studio-observation-enabled'],pairs:3,ticksPerPair:66");
+replace("resolve('docs/development/contracts/N08-OWNED-CONSTRAINT-PAIRED.json')","resolve('docs/development/contracts/N08-OWNED-CONSTRAINT-PAIRED.json'),"+[source,priorPath,contract,import.meta.filename].map(p=>JSON.stringify(p)).join(','));
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,prefix,_q,p)=>prefix+JSON.stringify(pathToFileURL(resolve(dirname(source),p)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/studio-observation-paired-adapter-')),generated=join(out,'check.mjs');writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),contract,contractSha256:hashFile(contract),edits,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

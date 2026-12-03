@@ -1,0 +1,21 @@
+{
+  "identity": "r17-mcp-replay-retirement/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "cases": [
+    "cancel-active-native-replay",
+    "stdin-close-active-native-replay",
+    "output-failure-active-native-replay"
+  ],
+  "ticks": 3600,
+  "trigger": "Observe a real native advance with expected_tick>=1, then100ms ownership observation; require replay reply absent and original child still live. No worker hold or fabricated protocol.",
+  "limits": {
+    "startMs": 30000,
+    "caseMs": 45000,
+    "retirementMs": 15000
+  },
+  "expected": "Cancelled replay returns no result and writes no replay report; one fresh1tick replay on same connection completes with comparison NOT_RUN (never fabricated hash qualification). Input closure and output failure also retire the native child without completed3600tick report. Output failure exits1 with structured warning while stdout unread. Exact source/seeded report remain unchanged. Original actual test actor and historical results unchanged.",
+  "candidateFinding": "MCP currently neither creates a replay.run AbortController nor forwards callTool signal to registry.executeAsync. Registry replay service already accepts caller/lifetime signal; only the MCP bridge is under examination.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

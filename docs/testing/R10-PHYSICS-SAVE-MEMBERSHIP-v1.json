@@ -1,0 +1,18 @@
+{
+  "version": "r10-physics-save-membership/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "backend": "rapier/0.36.0",
+  "scope": "Active/persistent island membership and modified/removed-object queues; contact links and other solver graphs remain separate admission work",
+  "limits": {"islandSlots":8193,"queuedHandles":16384},
+  "checks": [
+    "Island VecMap counts and free-slot lists exactly partition bounded storage",
+    "Body/island membership indices agree in both directions; no missing, duplicate, fixed or stale member handles",
+    "Awake/split selectors address occupied islands; sleep changes queued by the engine remain valid",
+    "New non-fixed bodies may await membership only with pending modification; disabled/fixed bodies cannot acquire memberships",
+    "Modified queues reject duplicate, future-generation and out-of-range handles; live flags agree with queue membership",
+    "Deleted stale modified handles remain permitted only within allocated slots and past generations; removed colliders match retired identities",
+    "Real 2D/3D insertion, sleeping, wake, removal/reuse and active contact checkpoints pass without mutations",
+    "Well-checksummed membership, count, selector, free-slot and queue tampering rejects before backend world deserialization"
+  ],
+  "qualification": "NOT_RUN; island contact links, narrow/broad phase caches, host binding and full external restoration remain required"
+}

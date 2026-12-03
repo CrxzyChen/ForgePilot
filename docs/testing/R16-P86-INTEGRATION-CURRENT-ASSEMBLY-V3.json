@@ -1,0 +1,40 @@
+{
+  "identity": "r16-p86-integration-current-assembly/3",
+  "date": "2026-10-10",
+  "status": "FROZEN_BEFORE_ASSEMBLY_EXECUTION",
+  "task": "P86-01",
+  "inherits": "docs/testing/R16-P86-INTEGRATION-CURRENT-ASSEMBLY-V2.json",
+  "ownerDeferral": "docs/testing/R16-SECOND-OUTPUT-DEFERRAL.json",
+  "criteria": {
+    "path": "docs/testing/ROUND-16-CRITERIA.md",
+    "sha256": "23fd1f2f6ef4b567baa4f2e8eecddc1f48116c442f87ed91a505c90eca4f0cf2"
+  },
+  "caseIds": ["P86-01-C1", "P86-01-C2", "P86-01-C3", "P86-01-C4"],
+  "previousAssembly": "artifacts/engine-functional/R16/P86-01/run-dmrtldvt/result.json",
+  "playerCollection": "artifacts/engine-functional/r16-p86-player-counter-entry/run-90v0jkkj/result.json",
+  "playerAudit": "artifacts/engine-functional/r16-p86-player-counter-entry/audit-1k4qunq3/result.json",
+  "studioGate": "artifacts/engine-functional/R16/studio-ui-observation-window/run-J4778z/result.json",
+  "studioAudit": "artifacts/engine-functional/r16-studio-ui-observation-window/evidence-zd9y31uy/result.json",
+  "studioMethod": "artifacts/engine-functional/r16-p86-studio-counter-entry/prepared-DxhEOs/method.json",
+  "previousRunner": {
+    "status": "AVAILABLE",
+    "command": "python -X utf8 scripts/engine/check-p86-integration-current-v2.py"
+  },
+  "runner": {
+    "status": "AVAILABLE",
+    "command": "python -X utf8 scripts/engine/check-p86-integration-current-v3.py"
+  },
+  "criteriaInterpretation": "The unchanged P86-01-C4 criterion checks that ordinary template/human/MCP/Player entries use the verified strategy, retaining actual window/device evidence. Current C1-C3 and audio/pause parity bind those ordinary paths. Supplement with six unchanged Release Player windows exercising the complete original thirty-case UI/audio input journey at actual144DPI, including deliberate blur/focus restoration and resize, and six current whole-source Studio Workbench windows exercising the unchanged original twenty-action probe at DPR1/1.5/2. Independent audits verify equal authoritative decisions, SDK state, composed pixels and terminal resources with counters off/on. This is functional entry equivalence. The previous V2 assembly treated the unresolved historical uninterrupted latency matrix as required full measurement neutrality; that stronger claim remains INCOMPLETE and is not admitted here. The numerical/complete workload gate remains P86-02-C2. No original case, assertion, workload or threshold changes.",
+  "coverageLimits": [
+    "Second actual physical output A-to-B-to-A remains DEFERRED_NOT_RUN; P85-02 is not accepted.",
+    "The historical150% uninterrupted UI-counter matrix remains FAIL with two unexplained focus/geometry parents; no replacement, diagnosis or full measurement-neutrality PASS.",
+    "The first new Player comparison remains FAIL because it equated temporal pending queue occupancy. V2 excludes only pending from decision identity while preserving both ledgers and the original256 input-event bound; authoritative accepted/sequence/action/value fields and exactly-once commits remain exact.",
+    "Player covers actual144DPI; Studio covers original ChromiumDPR1/1.5/2, which does not establish physical DPI of the monitor.",
+    "The isolated Studio on build specializes exactly two existing observation booleans; this is not a shipped UI toggle. Complete ordinary Studio sources are built afresh and bound.",
+    "Current first-three-case evidence is reused only after every immutable source/artifact binding is rechecked. Native-runtime applicability excludes exactly two external TS files and does not promote its historical complete TS-host parent.",
+    "Formal task remains PLANNED with original dependencies and cases NOT_RUN while the prerequisite is ACTIVE. Supporting four-case PASS does not add accepted tasks.",
+    "Full R16 RSS/GPU/CPU numerical qualification is NOT_RUN or previously failed, never PASS. No product/SDK/criteria/budget change, system setting, installation, publication or active-client restart."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

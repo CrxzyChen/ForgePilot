@@ -1,0 +1,75 @@
+{
+  "identity": "r17-baseline-assembly/1",
+  "status": "FROZEN_BEFORE_BASELINE_ASSEMBLY",
+  "task": "P87-02",
+  "caseIds": [
+    "P87-02-C1",
+    "P87-02-C2",
+    "P87-02-C3",
+    "P87-02-C4"
+  ],
+  "references": {
+    "originalContract": {
+      "path": "D:\\game-creator\\docs\\design\\R17-AUTHORING-CONTRACT-v1.json",
+      "sha256": "9c91998d015af97395ae8daa943aec8354118398cd1074e5e58328dd8eed0146"
+    },
+    "currentContract": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-original-case-closure\\contract-current-cbkmz6\\record.json",
+      "sha256": "85e29bcc9fed7836fc93a9e30ba6618b49c70f93be1e7f4d717cf35657137f90"
+    },
+    "fixtureAdmission": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\fixture-v5-admission\\run-kKmbWS\\result.json",
+      "sha256": "c38dab734d112255c5a61f6fe392bfdb59f88e8de63dddefa00ceca88b131a78"
+    },
+    "fixture": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-authoring-fixture-v5\\prepared-rWVgmF\\fixture.json",
+      "sha256": "25e33de5d3c2c9a95545094d824365c043a39b72560044a631bbfb77dce7bd4a"
+    },
+    "authoringParity": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\P88-01-source-parity\\run-0ooW7M\\result.json",
+      "sha256": "a76533f272d688a0ca1cf87504b66cd6ec0d9637ee373761f3a16fc9d439a43c"
+    },
+    "failureLedger": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-failure-ledger\\record-f0hrejor\\record.json",
+      "sha256": "80057354ca668649a9545a1d4a32155126e8c846d186786db643451e3d2adca7"
+    },
+    "observationBaselineReview": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-acceptance-gate-scope\\baseline-coverage-wv_uwzaa\\audit.json",
+      "sha256": "e8b738e533f8b75b30e07f7de287250d98cfcc9d48d8fb33306d44ca8ea3955c"
+    },
+    "currentHeadless": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-original-case-refresh\\record-b02qlsla\\record.json",
+      "sha256": "9f4a41dd8eac4ebe90e1a1a2df7de1ebbc7ffa0304b6343fe8bace17d119f9ea"
+    },
+    "latencyProfile": {
+      "path": "D:\\game-creator\\docs\\testing\\R17-CONTROL-TAIL-PROFILE-v2.json",
+      "sha256": "52ecea6914bf55995f8aa97f913fbc2fff4587d3831a0cdd5a4a1ac1f85f6808"
+    },
+    "policy": {
+      "path": "D:\\game-creator\\docs\\design\\ENGINE-ACCEPTANCE-POLICY-v2.json",
+      "sha256": "17235509eff96614c912684c8725bfc89ac75b45ba06132bd52a8b8ae0fe4669"
+    },
+    "plan": {
+      "path": "D:\\game-creator\\docs\\design\\ENGINE-FUNCTIONAL-PLAN.json",
+      "sha256": "e0c5b07fae2c5dbe08a896b5996303077847919bf235e5fc299e107152cac8bd"
+    },
+    "caseAssemblySnapshot": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-baseline-assembly\\prepared-3m34rv3h\\R17-ORIGINAL-CASE-ASSEMBLY-v2.json",
+      "sha256": "3e48c0521f9d9f973fbf52b0f10baa9d3911335d7e80a0cdd7e50965cae2a43b"
+    }
+  },
+  "method": [
+    "Verify frozen source/5 fixture parameters, all3presets,3cycles of8operations, admitted bytes and source hashes.",
+    "Preserve the historical24case ledger and its original pending labels. Emit a versioned normalized baseline in which pending/unexecuted scopes are NOT_RUN, with recordedStatus and address retained; never relabel a failure.",
+    "Read actual registered historical report statuses/errors/skips and verify their immutable hashes. A historicalFAIL count is not the current defect count.",
+    "Reuse the exact frozen observation-baseline audit only for its historical observable state and component scope. Independently verify current216Tick default/edited/observed equality; no solver-state claim.",
+    "Verify original8warm/24measured/3journeys and recorded hardware, plus the separately versionedv2qualification profile8warm/100measured/3runs; no requirement for later performance qualification to pass this baseline."
+  ],
+  "limits": [
+    "This executes baseline evidence assertions; it is not implementation, capacity, whole-round performance, GPU/device or physical-input qualification.",
+    "Frozen baseline source epochs remain historical. Current headless receipts bind executable bytes and recorded source inventory but do not establish a fresh Cargo build attestation.",
+    "R16 formal dependency and24original formal R17 statuses remain unchanged."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

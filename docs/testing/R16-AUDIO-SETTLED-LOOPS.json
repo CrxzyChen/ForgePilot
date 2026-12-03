@@ -1,0 +1,18 @@
+{
+  "identity": "r16-audio-settled-loops/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "source": "artifacts/engine-functional/r16-audio-settled-loops/original-output.ts",
+  "sha256": "b1d4e80ff4956366925c7bafbd8c3bd3d9ec797a17d926cac77f7650bbb3e41b",
+  "reason": "Previous current compact renderer sample attributes9575900cumulative bytes to reconcile including transientSet/add/iteration. Product source unchanged in the intervening runtime-details extraction. Existing per-voice fast path still visits32voices and allocates membership state each Tick.",
+  "target": "600hot committed Tick updates with identical admitted immutable payload and32live playing loops: zero reconcile Map.get,Set construction/add and Map.values enumeration after settlement. Preserve output starts/gains/stops, exact nonloop endpoints, admission/stale Tick checks and current phase after interruption.",
+  "ownership": "One optional Row[] witness per output owner, referencing its current already validated plan. Establish only after successful reconciliation of a nonempty all-playing-loop plan with all intended cursors live. Reuse only same Row[] after availability/running/disposed guards. Clear on every new plan and stopAll (pause/loss/replacement/session/catalog/clear/dispose); failures never establish witness. No global cache or content/permission bypass.",
+  "baseline": "Freeze actual product source; bundle frozen file resolving its original dependencies and compare actual existing fixture. Instrument native collection methods synchronously only around600updates, forward receivers and restore in finally. Baseline must retain its work failure before product edit.",
+  "semantics": [
+    "gain/seek/loop/playing/catalog/session/revision/mutable changes",
+    "pause/resume,device loss/replacement and failed start",
+    "pending decode completes at latest Tick; invalid payload remains atomic",
+    "nonloop/mixed plans expire exactly; untouched loops continue",
+    "32voice cleanup and disposal"
+  ],
+  "verification": "Existing11audio2-output and4live-loop-reuse cases unchanged; focused reference/candidate differential event logs including gains/offsets/errors/work, then current full Workbench6cycles and original30if6passes. Preserve32MiB first-warm budget and previous135.5MiB failure. Work counts are not actual-device or RSS qualification."
+}

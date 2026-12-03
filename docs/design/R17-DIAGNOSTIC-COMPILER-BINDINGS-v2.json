@@ -1,0 +1,12 @@
+{
+  "identity": "r17-diagnostic-compiler-bindings/2",
+  "status": "FROZEN_BEFORE_CORRECTED_BASELINE_AND_PRODUCT_EDITS",
+  "parentContract": "docs/design/R17-DIAGNOSTIC-RETURN-CONTRACT-v1.json",
+  "priorChecker": "scripts/engine/check-r17-diagnostic-return.ts",
+  "priorReceipt": "artifacts/engine-functional/R17/P88-02-diagnostic-return/run-CWpAUx/result.json",
+  "priorFacts": "Both real entries returned 16000 rows and more than 1 MiB in each case. The raw FAIL and parser observations remain. The prior receipt did not bind the external installed TypeScript module bytes, so it is not adopted as complete compiler-identity evidence.",
+  "correction": "Keep both case identities, source scales, original byte budget and rejection assertions. Before the new baseline actor bind package-lock.json, node_modules/typescript/package.json and node_modules/typescript/lib/typescript.js. Record the actual installed package version. No product edits or altered parser outcomes between baseline versions.",
+  "checker": "scripts/engine/check-r17-diagnostic-return-v2.ts",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

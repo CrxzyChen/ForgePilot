@@ -1,0 +1,11 @@
+{
+  "identity": "r16-studio-status-paint/1",
+  "status": "FROZEN_BEFORE_CONSTRUCTION",
+  "authority": "docs/architecture/0027-framework-owned-runtime-performance.md",
+  "baseline": "artifacts/engine-functional/R16/studio-repaint-attribution/run-gAEyln/result.json",
+  "audit": "artifacts/engine-functional/r16-studio-repaint-attribution-evidence/run-mp8xlmhj/result.json",
+  "finding": "Two backend-ID-bound text nodes, runtime-summary-grid ARTICLE STRONG and status-bar SPAN, each record599Text changed layout invalidations during600Ticks. Overall599Layout,1198Paint,1206RasterTask. This establishes invalidation source, not full-window raster area or GPU execution cost.",
+  "change": "Apply CSS layout/paint containment to runtime summary articles and the existing overflow-clipped footer. Preserve tokens, natural grid sizing, status text, every-Tick updates, geometry, user actions, authoritative Tick ordering and game rendering. Do not throttle/hide diagnostics or add a benchmark-specific path. No whole-window promotion or rendering backend change.",
+  "validation": "Fresh ordinary Workbench with the same invalidation observer and workload. Retain all raw counts, DOM identities and both source snapshots. Compare layout dirty-object scope and actual raster tasks/durations separately. Check real Electron geometry, text, footer controls and focus at minimum width and Chromium150% as appropriate. Targeted CSS/UI checks only; no new Rust/protocol change or automatic packaging/full suites.",
+  "failure": "If containment gives no useful reduction or causes geometry/interaction regression, preserve the negative evidence and revise/revert only this owned change. Never mark the32MiB lifecycle or completeGPU/frame timing accepted from a local style or trace result."
+}

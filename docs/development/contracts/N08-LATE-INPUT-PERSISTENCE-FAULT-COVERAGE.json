@@ -1,0 +1,17 @@
+{
+  "identity": "n08-late-input-persistence-fault-coverage/1",
+  "status": "FROZEN_BEFORE_TEST_ADAPTATION",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\scripts\\engine-product\\check-session-schedule-persistence-lifecycle.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-fault-before-zptu7xha\\check-session-schedule-persistence-lifecycle.mjs",
+      "sha256": "4f6c40b5b8442a1cdb020e596cab02620f0eb609e8333246d5dc04530fd9e64e"
+    }
+  ],
+  "evidence": {
+    "D:\\game-creator\\artifacts\\engine-functional\\N08\\session-schedule-persistence-lifecycle\\run-7wQBT5\\result.json": "06ac41cadef736f1f6607be0b0fc90db68dd02487de5bafea059f1e1618c5af0"
+  },
+  "failure": "Atomic wait run5/6: post-before-failure injector timed out because normal idle flush no longer required an overdue branch.",
+  "change": "Keep original failure predicate and all real-commit/settled/retirement assertions. Apply existing one25ms stall also when arming post-before-failure so overdue branch is explicit rather than dependent on incidental timing.",
+  "productionChanged": false
+}

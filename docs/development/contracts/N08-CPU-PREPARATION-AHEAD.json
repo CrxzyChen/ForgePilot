@@ -1,0 +1,47 @@
+{
+  "identity": "n08-cpu-preparation-ahead/1",
+  "status": "FROZEN_BEFORE_CANDIDATE",
+  "createdAt": "2026-10-20T23:42:04.106968+00:00",
+  "basis": "artifacts/engine-product/N08/run-loop-cadence-final-verification.json",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\cpu-preparation-before-gvrcsiks\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "7bba0126570b53158cba861e4b60d152c46ba458f1835fd53d06b48df0de9528"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\electron\\renderer\\webgl-controller-model-resource.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\cpu-preparation-before-gvrcsiks\\studio\\electron\\renderer\\webgl-controller-model-resource.ts",
+      "sha256": "b6991cc172c7caf499f8e58f2ae3a69ac9258a8b70d999b14805f5e9c8f93ada"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\electron\\renderer\\controller-frame-bounds-cache.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\cpu-preparation-before-gvrcsiks\\studio\\electron\\renderer\\controller-frame-bounds-cache.ts",
+      "sha256": "99e57e240ea36a8599cc2d312ad38acef9737d792bfe3e1a299e23f57449e25b"
+    },
+    {
+      "source": "D:\\game-creator\\docs\\development\\ENGINE-PLAN.json",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\cpu-preparation-before-gvrcsiks\\docs\\development\\ENGINE-PLAN.json",
+      "sha256": "fbe43a36deb8250e50eb1dca9e0c2553813606f61e499309698f06c2810d5534"
+    }
+  ],
+  "mechanism": "Only pure CPU request/palette/bounds preparation may run in an existing task while the preceding main GPU fence is pending. No second GPU transaction, extra poll/task or early publication. Candidate remains isolated until ordinary evidence passes.",
+  "ownership": [
+    "Require owned immutable controller packet and private immutable drawable publication. Foreign/mutable input retains original path.",
+    "One speculative request plan per viewport, at most128requests; existing128KiB bounds cache retained. Cache key includes session/generation/tick/packet/drawables/viewport epoch and every resource state property identity/value.",
+    "Speculative errors invalidate only the warm result; the original request/validation order remains authoritative. Cancellation/disposal and changes invalidate speculative ownership.",
+    "Actual request and demand checks remain; only fully admitted palette and bounds use existing caches. Report prepared/hit/discard/failure/work counts, not just local microbench time."
+  ],
+  "validation": [
+    "Exact request/palette/bounds parity, mutation/resource/session/owner invalidation, foreign inputs, failure order, capacity and cleanup.",
+    "Real ordinary candidate must show actual warm results consumed and no GPU preparation overlap; preserve all original window/input/ledger/process/negative controls.",
+    "Predeclare sequential A/B/B/A120input: both B P95<=100ms and<=mean(A P95)+5ms. Same native binary/workload/observer. No favorable timing resampling.",
+    "Separate A/B4200draw: candidate successful-callback rate must improve at least5percent, Tick and original assertions must pass; only then consider promotion. Local checks do not establish benefit."
+  ],
+  "invariants": [
+    "preserveDrawingBuffer=true,desynchronized=false,RAF-only,0/4ms/max2tasks,main GPU barrier,all validation and120pixel input deadline unchanged.",
+    "Do not repeat prior GPU-overlap or higher polling experiments. No install/publication."
+  ],
+  "qualification": "NOT_RUN",
+  "ordinaryAdopted": false
+}

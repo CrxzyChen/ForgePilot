@@ -1,0 +1,28 @@
+{
+  "identity": "r15-detached-canvas-surface-release/1",
+  "status": "FROZEN_BEFORE_CONSTRUCTION",
+  "failure": "artifacts/engine-functional/R15/P83-02/run-1nc1qn/result.json",
+  "rawBudgets": "artifacts/engine-functional/r15-closing/run-vIkw8l/numeric-budgets.json",
+  "rawCycles": "artifacts/engine-functional/r15-studio-same-host-cycles/run-4WBRke/rep-1/window/studio.json",
+  "heapDiagnostic": "artifacts/engine-functional/R15/studio-cycle-heap-diagnostic/run-v6k3Hn/result.json",
+  "observations": {
+    "postCycleGrowthMiB": 43.484375,
+    "budgetMiB": 32,
+    "gpuGrowthMiB": 32.38671875,
+    "browserGrowthMiB": 12.9375,
+    "rendererGrowthMiB": -1.8125,
+    "ownedGpuObjects": 0
+  },
+  "inference": "Residual GPU process growth is not proof of JavaScript object leak or physical VRAM. Existing lifecycle loses context but leaves detached canvas dimensions at full presentation size; explicitly release owned default drawing buffer and submit deletion before loss. Driver/allocator contribution remains measured, not assumed solved.",
+  "construction": "Only owned, detached, nonlost context after all renderer resources disposed: zero detached canvas width to release default drawing buffer; flush pending deletion; request existing context loss. Never allocate a new context, block with finish, force GC, reload renderer, clear unrelated caches or change connected StrictMode/mode-switch canvas.",
+  "sources": {
+    "studio/electron/renderer/webgl-context-lifecycle.ts": "7acd71a0391e1dbf9d24ce1a17d3dde0a9baa76b07331c71d64349156b0548ce"
+  },
+  "original": "D:\\game-creator\\artifacts\\engine-functional\\r15-detached-surface-release\\run-ahayt4\\original-webgl-context-lifecycle.ts",
+  "acceptance": {
+    "originalRetirementAssertions": "RETAINED",
+    "realLifecycle": "Four complete original720source/720presentation sessions, samePID/birth, original8RAF+500ms idle; verify each detached width zero, nonblocking flush before context loss, four lost events, no connected flush/loss",
+    "defaultQualification": "Original three repetitions x three reopens and32MiB bound; close2000ms/input100ms/frame16.7ms unchanged. No old PASS retag or rerun for favorable samples."
+  },
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,5 @@
+{
+ "identity":"r15-studio-cost-entry/1","parent":"r15-studio-live-cost-diagnostic/1","frozen":true,"remainingDecisions":[],
+ "baseline":"Actual Wi3r4Q diagnostic fixture fails before normal runtime opens: project-session-service exports a composition object, not a class prototype. Actual runtime-session-worker dispatches advanceForHost on the returned native-project-session class; the initially named advance prototype wrapper was incorrect. No stage cost or product failure is inferred.",
+ "clarification":"Wrap the existing composition object's open and the actual runtime-host NativeProjectSession class prototype advanceForHost/renderSnapshot. Use accurate worker.project.advanceForHost phase name. Original receiver/method/return/failure, normal sessionProjectionFactories and worker protocol remain unchanged. Preserve original baseline/failure and all workload/timer/bounds requirements."
+}

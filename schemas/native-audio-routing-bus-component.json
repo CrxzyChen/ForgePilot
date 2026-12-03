@@ -1,0 +1,56 @@
+{
+  "type": "audio:bus",
+  "label": "Native audio bus",
+  "fields": [
+    {
+      "name": "schemaVersion",
+      "type": "string",
+      "default": "native-audio-bus/2"
+    },
+    {
+      "name": "busId",
+      "type": "string",
+      "default": "bus:master"
+    },
+    {
+      "name": "volume",
+      "type": "number",
+      "default": 1
+    },
+    {
+      "name": "muted",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "solo",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "bypass",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "send",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "name": "sendGain",
+      "type": "number",
+      "default": 1
+    },
+    {
+      "name": "filterEnabled",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "cutoffHz",
+      "type": "number",
+      "default": 20000
+    }
+  ]
+}

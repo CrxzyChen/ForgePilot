@@ -1,115 +1,88 @@
 # ForgePilot · AI-native Game Studio
 
-ForgePilot（铸航，原 AI Game Studio / AI Game Kernel）是面向 AI 协作的游戏开发工作室。
-人类与 Agent 共享文件化项目、语义工具和可追溯的开发流程，覆盖场景、脚本、
-素材生成、调试、测试及独立游戏打包。Tank 是示例，不是引擎限定的游戏类型。
+当前交付为 N18-02，活动区留守角色的卸载与恢复已完成。下一项制作任务等待负责人选择。详见[当前清单](docs/development/ENGINE-CHECKLIST.md)与[机器计划](docs/development/ENGINE-PLAN.json)（修订 166）。
 
-ForgePilot 0.4.0 Preview is a file-native Electron game IDE built so a human
-and Codex can operate the same project through the same semantic commands. It
-contains general 2D/3D project descriptors and proof paths; Tank Arena is
-retained only as an example and regression project.
 
-Round 05 has been accepted by the product owner. Independent P33 no-coaching
-validation is deferred, not passed. See [R5 acceptance](docs/rounds/ROUND-05-ACCEPTANCE.json)
-and [delivery notes](docs/ROUND-05-DELIVERY.md). Historical AI Game Studio names,
-package IDs and protocol namespaces are retained for compatibility. This
-repository does not bundle local credentials, machine caches or binary releases.
+ForgePilot（铸航，原 AI Game Studio / AI Game Kernel）是面向人类与 AI 协作的文件化游戏开发工作室。
+Game IR 是创作权威；Studio、AI 工具、运行世界与独立 Player 通过版本化语义合同交互。
 
-The project name is a working product name, not a trademark clearance claim.
-ForgePilot's original code is licensed under [Apache-2.0](LICENSE), matching
-Codex's license. Commercial use, modification and redistribution are permitted
-under its terms. Third-party components retain their own licenses; see
-[third-party notices](THIRD-PARTY-NOTICES.md).
+当前唯一玩法入口为 **Game SDK**：`@aigame/sdk`、`GameContext`、`game-sdk/2`，运行后端
+`game-runtime`。历史 SDK 与项目不受支持，没有自动迁移或回退。
+架构权责见 [ADR 0028](docs/architecture/0028-single-game-sdk-and-engine-ownership.md)，
+玩法接口见 [SDK 文档](docs/SCRIPT_API.md)，目标能力边界见
+[引擎能力范围](docs/design/ENGINE-CAPABILITY-SCOPE.md)。已存在接口不代表完整能力或性能通过。
 
-## Product shape
+当前开发身份为 **`engine-product-development/1`**，从 2026-10-17 当前代码起点重新建立。
+旧未完成工程推进已取消，不继续旧 Goal，也不沿用旧轮次依赖和完成率。
+历史记录（2026-11-15）重新对照Godot官方文档、ADR0029/0035与实际源码：N12全部12项、N13七项完成有界合同；N13-02/08/09/11仍IMPLEMENTING且A1 NOT_RUN。职责主干、实际依赖与495条登记旧路径清退保持；不等于Godot全能力或完整产品资格。代码缺口与环境NOT_RUN分列，性能/设备/发行独立；本次仅核查和更新文档，不改实现、原断言或验收状态。 [逐项审计与剩余缺口](docs/development/N12-N13-CAPABILITY-AUDIT.md)，性能入口仍N08-09。
+先明确职责、状态与交接，再实施普通入口，线程/调度方案后置。
+WorldRuntime持玩法权威，Interaction持输入/UI交互，Servers持领域状态，Platform持设备；N11替换的旧字段与路径已按来源清退；原验收与失败按来源范围保留，完整框架与性能资格以机器计划为准。
 
-- Frameless Electron project manager and multi-document workbench.
-- Project Files and Scene hierarchy on the left; Inspector or Copilot on the
-  right; diagnostics, tests, profiling, and Event Timeline below.
-- File-backed Scenes, objects, Components, Prefabs, resources, TypeScript,
-  Systems, Commands, Events, replays, tests, build settings, `AGENTS.md`, and
-  project Skills.
-- One command/capability registry shared by Studio UI, Engine MCP, tests,
-  ChangeSets, audit, undo, and rollback.
-- Sandboxed QuickJS project runtime and a generic wgpu standalone Windows
-  player.
+- [引擎建设总纲](docs/development/ENGINE-DEVELOPMENT.md)
+- [目标架构](docs/development/ENGINE-MAINLINE-ARCHITECTURE.md)
+- [代码组织、模块边界与清退方案](docs/development/ENGINE-CODE-ORGANIZATION.md)
+- [实现规格](docs/development/ENGINE-IMPLEMENTATION.md)
+- [验收与测量](docs/development/ENGINE-VALIDATION.md)
+- [开发 Checklist](docs/development/ENGINE-CHECKLIST.md)
+- [机器计划与验收条件](docs/development/ENGINE-PLAN.json)
+- [当前代码基线](docs/development/ENGINE-BASELINE.md)
+- [实际模块入口与检查方法](docs/ENGINE-FRAMEWORK-WORKFLOW.md)
+- [重置与历史隔离记录](docs/development/RESET-RECORD.md)
 
-## Repository shape
+工程面板只读取新计划。文档、清单和面板通过 `npm run sync:engine:board-docs`
+同步。公开检出可运行 `npm run check:engine:planning:source`；持有原始验收归档时可运行 `npm run check:engine:planning`。已有代码、架构、预算与失败
+事实保留；旧资料从[历史索引](docs/history/README.md)按需查阅。
 
-- `studio/`: Electron shell, project manager, workbench, semantic commands,
-  language service, runtime integration, build service, and Engine MCP server.
-- `crates/player/`: generic standalone wgpu player used by Release builds.
-- `crates/script-host/`: native sandboxed TypeScript/QuickJS host.
-- `crates/engine-mcp/`: native launcher for the project Engine MCP server.
-- `templates/`: neutral Empty, Empty 2D, Empty 3D, and platform layers.
-- `examples/pong-2d/`: ordinary Empty 2D project.
-- `examples/collect-room-3d/`: ordinary Empty 3D project.
-- `examples/tank-arena/`: migrated ordinary project used for current regression.
-- `examples/tank-legacy-regression/`: quarantined P0-P13 Game IR/Tank prototype.
-- `lib/roadmap.ts`: version-controlled source for the human progress dashboard.
-- `docs/rounds/ROUND-04-CHECKLIST.md`: authoritative current delivery state.
+## 工程结构
 
-## Run from source
+- `studio/`：工程管理、编辑、编译、语义工具、授权事务、审计和运行宿主。
+- `crates/engine-core/`、`engine-world/`：基础类型与无VM依赖的常驻世界。
+- `crates/engine-script-quickjs/`：QuickJS、模块加载、沙箱和基础SDK绑定。
+- `crates/engine-runtime/`：统一运行库与 `game-runtime` 程序；组合现有世界、脚本和计算后端。
+- `crates/player/`：独立Player入口与薄Host，装配共享Application，适配平台事件与诊断。资源、渲染和设备分别归Resources、Rendering与Platform。
+- `crates/` 中其他库：物理、动画、导航、UI、资源和工具底层。
+- `templates/`：当前 Game SDK、2D、3D、mixed 及平台创作模板。
+- `fixtures/engine/`：按职责归位的中立引擎夹具；`fixtures/r10/`保留有效案例身份，各用例按安装合同运行。
+- `fixtures/authoring/`：编辑、资源和事务测试数据，包含当前声明和惰性模块桩；不是可玩游戏。
+- `examples/tank-legacy-regression/`：底层 Game IR 格式和语义工具的隔离回归夹具，不是旧玩法 SDK 入口。
+- `schemas/`：创作格式和工具协议；`lib/roadmap.ts`：新引擎计划的活动看板来源。
+- `docs/architecture/`：接受的架构决策；`docs/testing/`：方法、报告和限定范围的证据。
 
-Requirements are Node.js 22.13+, npm, Rust 1.91+, and Windows C++ build tools.
+旧 Pong、Tank Arena、Collect Room 玩法项目及废弃测试源码已退出当前工程，原内容另存快照。
+历史报告的源路径和哈希不修改。内部 `native_*` 模块、私有协议和 crate 名保留实现身份，
+不构成第二套 SDK。
+
+## 从源码运行和检查
+
+首次提交改动请阅读[协作指南](CONTRIBUTING.md)，其中列出 PR 检查、原生构建工具及历史证据的使用条件。
+
+当前已验证的Windows开发路径需Node.js、npm、项目指定Rust工具链及Windows C++构建工具。Ubuntu和macOS已有来源限定的原生构建及普通Player／Studio原生预览证据，具体目标与限制见当前验收合同；这不代表所有发行版、移动/Web或完整Electron外壳均已验收。
+`rust-toolchain.toml`、锁文件和环境检查定义具体要求。
 
 ```powershell
-npm install
+npm ci
+npm run build:game-runtime
 npm run studio:desktop
 ```
 
-The project manager can create Empty, Empty 2D, or Empty 3D projects and open
-existing project directories. The complete Round 03 gate is:
+Studio 可从当前模板创建 2D、3D 或 mixed 工程；打开项目必须通过当前 SDK 准入。
+上述命令由操作者启动客户端，不属于自动清理或验收动作。
 
 ```powershell
+npm run check:project:hygiene
+npm run check:sdk:single
 npm run check
 ```
 
-That command formats, lints, type-checks, exercises P14-P21, builds the
-standalone player and script host, packages Studio, and runs clean-install,
-update, and portable-uninstall lifecycle checks.
+清理门禁检查废弃入口、源码依赖、声明一致性、夹具用途和旧构建产物。SDK 门禁检查新建、
+独立编译、执行、恢复、Studio 命令及 Player，并拒绝旧项目和运行包。完整 `check` 执行
+清理门禁、lint、宿主类型检查、当前运行程序构建及相关 Rust 测试。Player 测试串行运行。
+游戏源码按自己的安装声明检查，不把不同项目的 ambient SDK 合并进宿主。
 
-## Package Studio and games
+这些检查不包含发布、安装、真实窗口/GPU 性能资格或第三方服务资格。忽略、失败及未测用例
+必须在报告中分别记录；历史 round 聚合门禁不能作为当前修订的验收。
 
-```powershell
-npm run package:studio:windows
-npm run check:p20:installed
-```
+## 许可证
 
-The current installed-style portable Studio candidate is written under
-`artifacts/studio-windows/AI-Game-Studio-0.3.0-preview.1-scene-ux-fix-win-x64`.
-Game Release
-builds contain `ai-game-player.exe`, the compiled project package, manifests,
-licenses, and required assets. They exclude Studio, Codex, Node.js, Rust,
-project source, tests, replays, credentials, cache, and audit state.
-
-The current Preview 1 Studio ZIP SHA-256 is
-`94b9c8b89a685e071690bef6c9783fbae4de8775714e1a04040dae9da54490e9`.
-On Windows, Studio launches the bundled native `codex.exe app-server`
-directly with a hidden window and inherited stdio pipes; opening a project no
-longer surfaces a console window.
-The real Empty 2D Tank acceptance project and its Development/Release evidence
-are recorded in [the Tank completion increment](docs/TANK-COMPLETION-INCREMENT.md).
-
-## Documentation
-
-- [Studio user guide](docs/STUDIO_USER_GUIDE.md)
-- [Project format](docs/PROJECT_FORMAT.md)
-- [TypeScript API](docs/SCRIPT_API.md)
-- [Engine MCP and Skills](docs/ENGINE_MCP_AND_SKILLS.md)
-- [Capability and extension guide](docs/EXTENSION_GUIDE.md)
-- [Round 03 migration](docs/MIGRATION_ROUND03.md)
-- [Round 03 specification](docs/rounds/ROUND-03-GENERAL-AI-STUDIO.md)
-- [Round 03 checklist](docs/rounds/ROUND-03-CHECKLIST.md)
-- [Round 04 real game-authoring specification](docs/rounds/ROUND-04-REAL-GAME-AUTHORING.md)
-- [Round 04 checklist](docs/rounds/ROUND-04-CHECKLIST.md)
-- [Round 04 human observation board](docs/testing/ROUND-04-HUMAN-OBSERVATION.md)
-- [Round 04 evidence index](docs/testing/ROUND-04-EVIDENCE-INDEX.md)
-- [P27 Preview release evidence](docs/testing/P27-PREVIEW-RELEASE-EVIDENCE.md)
-- [P20 release evidence](docs/testing/P20-RELEASE-EVIDENCE.md)
-- [Tank completion increment](docs/TANK-COMPLETION-INCREMENT.md)
-- [0.3.0 Preview 1 limitations](docs/RELEASE_LIMITATIONS-0.3.0-preview.1.md)
-
-The P0-P13 Game IR documents remain as historical prototype references. Their
-code and fixtures live under `examples/tank-legacy-regression/` and are not a
-production dependency of Studio, Engine MCP, or the generic player.
+原始代码采用 [Apache-2.0](LICENSE)。第三方依赖保持各自许可证，见
+[第三方声明](THIRD-PARTY-NOTICES.md)。项目名称为工作名称，不是商标核准声明。

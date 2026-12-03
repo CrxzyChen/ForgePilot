@@ -1,0 +1,17 @@
+{
+  "identity": "studio-dynamic-paint-layers/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "task": "N08-01",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-IDH3pg/candidate.json",
+  "failedMatrix": "artifacts/engine-product/N08/studio-startup-memory-matrix-do0nmsis/result.json",
+  "currentPaintTrace": "artifacts/engine-functional/N08/studio-current-paint-trace/run-oagZpr/result.json",
+  "rejectedStaticPanel": "artifacts/engine-functional/N08/studio-static-panel-workbench/run-JnYnKJ/result.json",
+  "selectedCss": ".runtime-summary-grid{background:#090d13;transform:translateZ(0)}.status-bar,.native-game-ui{transform:translateZ(0)}",
+  "hypothesis": "Retain static document paint while the three observed dynamic regions (metric group, status bar, native game UI) update their own layers. Fixed identity transforms avoid the will-change LCD hint. The summary group paints the existing document-area background #090d13, from styles.css, to retain opaque text raster without changing the approved visual appearance.",
+  "workload": "Original three lifetimes/360 changing captures/six static game-row pairs/forty assertions/audio32/DPI transitions/retirement; inject only experimental CSS. No product edit. Producer trace predates empty-canvas reuse but the same summary/status DOM and per-frame canvas publication remain; it motivates this experiment, not current memory acceptance.",
+  "pixels": "Three exact full-window on/off PNG comparisons at actual physical 150/200/100% sizes; exact metric/card/text, status controls and native UI node/canvas geometry, state and hit checks. All existing pixel assertions retained.",
+  "mechanism": "Twelve existing-frame metadata samples, three same-backend dynamic layers per sample. Across each same-DPI interval dynamic layer paintCount must increase and document paintCount must remain stable. Record layer physical bounds and RGBA payload estimates.",
+  "resourceAdmission": "Three mounted region layers; browser-owned, invalidated by data/style/DPI and retired on DOM unmount. The original 128 MiB compositor policy and whole-process budgets remain. Before adoption, inspect actual layer and provider resource costs; bbox RGBA estimates are not actual tile holdings or driver bytes.",
+  "bounds": "Use existing 15-second commands, 1 MiB metadata cap and 240-second workload watchdog. Preserve failed static-panel and observation setup records. No cadence, resolution, quality, load, memory-budget, GC, purge, installation or publication changes.",
+  "qualification": "DIAGNOSTIC_ONLY"
+}

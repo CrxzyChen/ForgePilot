@@ -1,0 +1,64 @@
+"""Bind complete candidate attribution and the rejected CPU-only ready cutover trial."""
+import datetime,hashlib,json,pathlib,re,shutil,tempfile
+root=pathlib.Path.cwd();base=root/'artifacts/engine-product/N08';hashes={};archives={};substitutions=[]
+read=lambda p:json.loads(pathlib.Path(p).read_text(encoding='utf8'))
+def sha(p):
+ with open(p,'rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def bind(p):
+ p=pathlib.Path(p).resolve();hashes[str(p)]=sha(p);return p
+contracts=[bind(root/'docs/development/contracts'/n) for n in ['N08-CANDIDATE-LATENCY.json','N08-CPU-READY-CUTOVER.json']]
+spec=read(contracts[1]);candidate=bind(base/'cpu-ready-cutover-candidate-8rqsi_2q/sources.json');candidate_sources=read(candidate)
+for r in spec['sources']+candidate_sources:
+ p=bind(r['snapshot']);assert sha(p)==r['sha256'];archives[sha(p)]=p
+for n in ['N08-CANDIDATE-LATENCY-before-capacity-revision.json','prepare-candidate-latency-before-newline-fix.mjs','prepare-candidate-latency-before-capacity-revision.mjs','prepare-cpu-ready-cutover-before-anchor-fix.mjs','check-cpu-ready-cutover-gpu-before-specific-fixtures.mjs','check-cpu-ready-cutover-gpu-before-cpu-hold.mjs']:
+ p=bind(base/n);archives[sha(p)]=p
+def verify(mapping):
+ for p,h in mapping.items():
+  if pathlib.Path(p).is_file() and sha(p)==h:bind(p)
+  else:
+   assert h in archives,(p,h)
+   row=dict(source=p,expectedSha256=h,snapshot=str(archives[h]))
+   if row not in substitutions:substitutions.append(row)
+gates=[]
+for name,status in [('candidate-latency-capture','FAIL'),('candidate-latency-capture-capacity','PASS'),('cpu-ready-cutover-ownership','PASS'),('cpu-ready-cutover-gpu','FAIL'),('cpu-ready-cutover-gpu-specific','FAIL'),('cpu-ready-cutover-gpu-held','PASS'),('cpu-ready-cutover-window','PASS'),('cpu-ready-cutover-input-capture','PASS'),('cpu-ready-cutover-control-capture','PASS')]:
+ log=bind(base/(name+'.log'));matches=re.findall(r'D:\\game-creator\\artifacts\\engine-functional\\[^\r\n;]+\\run-[A-Za-z0-9]+',log.read_text(encoding='utf8'));assert len(matches)==1,(name,matches)
+ p=bind(pathlib.Path(matches[0])/'result.json');g=read(p);assert g['status']==status and not g['skips'] and not g['changedInputs'] and bool(g['failures'])==(status=='FAIL') and all(c['status']==status for c in g['cases'])
+ verify(g['hashes']);verify(g['artifactHashes']);gates.append(dict(name=name,path=str(p),status=status,scope=g['scope'],cases=g['cases']))
+failed=bind(base/'input-capture-page-prepared-hZs9dO/capture-MrtlPY/result.json');f=read(failed);assert f['status']=='FAIL' and f['presentationInputTrace']['overflow']==2141 and len(f['presentationInputTrace']['rows'])==16384 and len(f['inputs'])==120 and 'retirement' not in f
+windows=[]
+for label,folder in [('candidate-boundary-diagnostic','input-capture-page-prepared-n73UlD/capture-vOxbJd'),('cpu-only-cutover','input-capture-page-prepared-ef6Fpu/capture-8C0DFz'),('restored-control','input-capture-page-prepared-p9AS1q/capture-AK7VNC')]:
+ p=bind(base/folder/'result.json');raw=read(p);latency,stage,timing=[read(bind(p.parent/n)) for n in ['input-latency-analysis.json','input-tail-stage-analysis.json','input-gpu-timing-analysis.json']]
+ assert raw['status']=='PASS' and raw['retirement']==dict(checked=13,alive=[]) and raw['webglContext']['desynchronized'] is False and raw['finalRuntime']['status']=='paused' and 'hostScheduleOverload' not in raw['finalRuntime']
+ assert latency['status']=='COLLECTION_VALIDATED' and latency['budget']=='FAIL' and latency['upperBoundMs']['samples']==120 and len(latency['negativeControls'])==5
+ assert stage['status']=='ALL120_STAGES_VALIDATED' and len(stage['negativeControls'])==3 and timing['status']=='MEASURED_NOT_QUALIFIED' and len(timing['negativeControls'])==10
+ for r in [latency,stage,timing]:verify(r['hashes'])
+ a=timing['animation'];assert a['queries']['created']==a['queries']['deleted'] and a['queries']['live']==0 and not a['measuredWithoutCompletedFence'] and a['measured']+len(a['pending'])==a['queries']['created']
+ assert raw['coldReadiness'][-1]['retry'] is False
+ windows.append(dict(label=label,raw=str(p),input=latency['upperBoundMs'],budget=latency['budget'],commits=latency['commits'],stages=stage['stages'],animation={k:v for k,v in a.items() if k!='pairs'},initialReadiness=raw['renderReadiness'],resolvedReadiness=raw['coldReadiness'][-1]))
+analysis_path=bind(base/'input-capture-page-prepared-n73UlD/capture-vOxbJd/candidate-latency-analysis.json');attribution=read(analysis_path);verify(attribution['hashes']);assert attribution['status']=='ALL120_CANDIDATE_BOUNDARIES_PAIRED' and len(attribution['samples'])==120 and len(attribution['negativeControls'])==8 and attribution['completedCandidates']==577 and attribution['candidateStarts']==578 and not attribution['cancellations'] and len(attribution['initialBoundary'])==2 and attribution['trailingCandidate']['ready'] is None
+assert attribution['oldPublications']==dict(inputs=57,total=57,withAnimation=26,alreadyReady=43)
+for p in (analysis_path.parent/'candidate-analysis-tools').iterdir():bind(p)
+cut_path=bind(base/'input-capture-page-prepared-ef6Fpu/capture-8C0DFz/cpu-ready-cutover-analysis.json');cuts=read(cut_path);verify(cuts['hashes']);assert cuts['cutovers']==10 and cuts['allReadyNeverWaitedAnimationGpu'] and cuts['allCommittedInputAndWholeLatestDraw'] and len(cuts['negativeControls'])==4
+gpu=next(g for g in gates if g['name']=='cpu-ready-cutover-gpu-held')['cases'][0]['details'];assert gpu['actualPngEqual'] and gpu['devicePngEqual'] and gpu['ownedAfterClose']==0 and gpu['noAnimationGpuWaitOnReplacedCandidate'] and gpu['replacements'] and all(not r['hadGpuWait'] and r['stage']=='draw-ready' for r in gpu['replacements']) and any(r['old']==121 and r['next']==135 for r in gpu['gpuRetainedGuards'])
+window=next(g for g in gates if g['name']=='cpu-ready-cutover-window')['cases'][0]['details'];assert window['actualPngEqual'] and window['devicePngEqual'] and window['ownedAfterClose']==0 and window['sceneRegions']==[672,672,672]
+for pattern in ['candidate-latency*.log','cpu-ready-cutover*.log']:
+ for p in base.glob(pattern):bind(p)
+for n in ['prepare-candidate-latency.mjs','analyze-candidate-input.py','analyze-candidate-latency.py','analyze-cpu-ready-cutovers.py','record-candidate-latency-cutover.py']:bind(root/'scripts/engine-product'/n)
+production=[]
+for r in spec['sources']:assert sha(bind(r['path']))==r['sha256'];production.append(r)
+for r in candidate_sources:
+ if pathlib.Path(r['path']).parent.name=='engine-product':assert not pathlib.Path(r['path']).exists()
+previous=bind(base/'selected-validation-worker-progress-4xqtslij/result.json');out=pathlib.Path(tempfile.mkdtemp(prefix='candidate-latency-cutover-progress-',dir=base))
+report=dict(identity='n08-candidate-latency-cutover-progress/1',status='FULL_CANDIDATE_ATTRIBUTION_COMPLETE_CPU_ONLY_CUTOVER_NOT_ADOPTED',createdAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),previous=str(previous),contracts=[str(p) for p in contracts],candidateSources=candidate_sources,productionRestoredExactly=production,archivedSourceSubstitutions=substitutions,gates=gates,windows=windows,attribution=dict(path=str(analysis_path),**{k:v for k,v in attribution.items() if k not in ['hashes','samples','slowest','raw','identity']}),cutovers=dict(path=str(cut_path),**{k:v for k,v in cuts.items() if k not in ['hashes','raw','identity']}),gpu=gpu,window=window,failedOverflowCapture=dict(raw=str(failed),rows=16384,overflow=2141,inputs=120,qualification='REJECTED_INCOMPLETE_TRACE',retirement='NOT_RUN_AFTER_EARLY_FAILURE',cleanupExit=f.get('cleanupExit')),findings=[
+ 'Completed source-bound all120input candidate attribution. Existing warm-start event covered only71/120inputs; added generator entry, complete-validation barrier and publication events without changing scheduling.577complete candidates,165RAF/412preparation starts, oneexplicitinitialboundary andoneunfinishedtail.8negativecontrols rejectmissing/wrong boundaries,sequence,order,overflow andforeignfence. All120intervals partition exactly onrendererclock; no GPU/CPU/idle timeguess.',
+ '57inputs published oneoldercandidate beforestartingtarget;31oldcandidates hadnoanimationGPUquery,43werealreadyready atinputframearrival. Allinput frame-to-start median8.05/P9525.3ms,start-to-ready4.25/30.1ms,ready-to-publication5.7/11.2ms.26targetcandidates involvedanimationGPU: start-to-readymedian26.2/P9538.5ms;94withoutanimation4.1/4.9ms. Differentquantiles neveradded. Diagnosticinput108.8836msFAIL;162GPUqueriesretired,161measured andonePENDING remains.',
+ 'First diagnostic build failed on generated-string newline; preserved andfixed. Firstcapture overflowed16384rowsby2141andcorrectlyfailed before retirementqualification. Explicit diagnosticv3capacity32768 wasthenfrozen, not a production resource/inputbudgetchange. Reused original input/stage assertions inexactderivedanalyzers withonly versionedcapacityextension; newcapture12002rows/nooverflow/13processretirement passed.',
+ 'New narrow runtime trial allowed onecommitted-input cutover only for ready candidates that neverentered asynchronousanimationGPUwaiting. Monotonic hadGpuWait proof preserves bothpending andready-after-GPU candidates; generalabort cacheclearing, wholelatest snapshot, owner/scope/resources, normalcomposition and2prechecks stayed.6ownershipcases passed. ActualGPUpositive no-animation candidate0 replacedby135 matchesreferencePNG; oldGPUcandidate121 remained andpublishedwhilelatest135waiting. Originalfirsttest expectedGPUcandidate replacement andfailed; retainedasnegativecontrol. Secondpositive test racedpublication; explicit test-onlyRAFhold madeactualCPUbarrier exercise deterministic. Both failuresretained.',
+ 'Wholemain/shadowPNG,Gamepointer,Scene672picking,5200msidle,actualdevice recovery andallGPU/Sync retirement pass. Ordinarywindow exercised10cutovers; allflags prove ready/neverwaitedGPU andmatchcommittedinput andwholenewdraw.4corruptioncontrols passed. Those10conditional samples P9596.2461ms versusremaining110P95140.842ms aredifferentinputs, notpairedcausal evidence.',
+ 'Overall120input trialP95140.0009ms andfreshrestoredcontrol135.0997ms bothFAIL100ms. Control also differsfromprior107.06ms; preservevariation anddo notclaimallslowdowncausedbycutover. ThereisnoordinaryP95benefit supporting adoption. Archivedimplementation/tests/adapters andrestoredall6preexistingfilesbyte-exact. Latestcontrol135.0997ms remainsfailure; earlier107.06ms isnotdiscarded. Noacceptanceadvanced.'
+],next='Investigate committed input queuing versus native Tick request/commit/publication using current actual sequence and tick evidence. Separate command entry/acceptance, input application tick, in-flight request and renderer receipt by semantic identifiers; use each clock only within its own domain. Inspect whether avoidable extra Tick/IPC serialization remains before proposing an ordinary scheduler/control change. Keep whole-frame retention,2prechecks,allvalidation andbudgets; do not repeat archived Worker or ready-cutover variants without genuinely new causal evidence.',limitations=['N08-02 remains IMPLEMENTING/allthreeacceptance NOT_RUN. Fullframe/input/defaultprofile/physicalscanout qualification incomplete.','N06listening deferred andadministratorheapterminal stillnotprovided. No install/package/publication or userclientreplacement.'],hashes=hashes)
+result=out/'result.json';result.write_bytes((json.dumps(report,ensure_ascii=False,indent=2)+'\n').encode())
+plan_path=root/'docs/development/ENGINE-PLAN.json';plan=read(plan_path);task=next(t for m in plan['milestones'] for t in m['tasks'] if t['id']=='N08-02');assert task['status']=='IMPLEMENTING' and all(a['status']=='NOT_RUN' for a in task['acceptance']) and not any('candidate-latency-cutover-progress-' in p for p in task['evidence']);shutil.copyfile(plan_path,out/'ENGINE-PLAN.before.json');task['evidence'].append(result.relative_to(root).as_posix())
+task['implementation']['completed'].append('补齐全部120输入候选边界：577完整候选（165 RAF/412预处理），初始缺开始与末尾未完成均显式保留，8负控通过。57输入先提交旧帧，其中31旧候选无动画GPU、43已准备好；frame到候选P95 25.3ms、准备30.1ms、准备好到提交11.2ms，分位数不相加。首次16384轨迹溢出2141条判FAIL并保留；显式诊断v3上限32768后12002条完整采集通过，生产预算不变。实现仅从未等待GPU的CPU-ready候选替换：6所有权、实际正负GPU/整帧PNG/Scene672/闲置/设备/回收通过，保留两次测试未触发失败。普通120输入实际10次合法替换，但总体P95 140.0009ms，对照135.0997ms均FAIL，未采纳，6文件精确恢复。条件组10样本96.2461ms不当作因果收益；此前107.06ms低值及波动保留。')
+task['implementation']['remaining'][0]='继续解决普通输入超100ms：最新原路径对照135.0997ms，之前107.06ms，均FAIL；完整候选诊断108.8836ms。数值Worker和CPU-only-ready替换均经实现/生命周期及普通对照后撤回，不无新因果证据重复。下一步依据真实inputSequence/应用Tick/在途请求/提交发布标识检查输入排队与原生Tick衔接，区分命令进入/接受、应用Tick、请求在途及renderer接收，按各自时钟测量，定位可消除的额外Tick或IPC串行等待后再改普通调度/控制路径。保持2次预检查、完整旧画面、有序权威Tick、全部校验、正常无闪烁合成和设备暂缓。'
+plan_path.write_bytes((json.dumps(plan,ensure_ascii=False,indent=2)+'\n').encode());print(json.dumps(dict(result=str(result),files=len(hashes),gates=len(gates),sources=len(production))))

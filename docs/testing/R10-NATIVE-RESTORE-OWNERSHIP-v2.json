@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-restore-ownership/2",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Direct NativeProjectSession.restore captures an independent checkpoint synchronously before its queued operation",
+    "NativeSessionHost.restore retains MessagePort structured-clone isolation before returning to its caller",
+    "Only the internal worker may hand off its exclusively owned received checkpoint; it relinquishes the message argument and the session does not clone the complete graph again",
+    "Both routes use identical revision checks, native restore validation, observation copying, atomic failure and identity replacement",
+    "A caller changing the original checkpoint while earlier operations are queued cannot change the restored state",
+    "A real worker with a whole-checkpoint clone trap can restore the complete 512-object fixture; malformed data remains rejected without changing committed state",
+    "Private restore projection consumes the already isolated checkpoint values after complete bounded validation with zero component copies",
+    "Ordinary fromCheckpoint retains independent mutable values; observations never return transferred mutable storage"
+  ],
+  "commands": ["node scripts/check-r10-native-restore-ownership.ts"],
+  "report": "artifacts/r10-native-restore-ownership-v2/run-*/result.json",
+  "scope": "Internal Node message ownership; game SDK, native checkpoint/protocol and lifecycle budgets unchanged. No mutable engine state is returned."
+}

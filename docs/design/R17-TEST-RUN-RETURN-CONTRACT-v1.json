@@ -1,0 +1,14 @@
+{
+  "identity": "r17-test-run-return/1",
+  "round": "r17-studio-ai-delivery/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "authority": "Existing runtime-test-report-view.ts 2 MiB report return limit; this contract applies the same ceiling to the separate MCP test.run summary, without changing the durable report or native execution budget.",
+  "maxReturnedBytes": 2097152,
+  "measurement": "UTF-8 compact JSON of the complete test.run structured data, including report identity, hash, path, message and detailTool. MCP text/structured duplication is separate.",
+  "behavior": "Preserve existing replies exactly when within budget. If diagnostics make the complete summary exceed the budget, retain execution status and passed=false for failed tests, omit the diagnostics array contents with explicit diagnosticsStatus=OMITTED_OVER_BUDGET and diagnosticsCount, and preserve the durable report identity/hash/detailTool. Re-admit this reduced reply and reject TEST_RESULT_RESPONSE_LIMIT if other metadata still exceeds the same ceiling. Never rewrite durable evidence or rerun a test to satisfy a response limit.",
+  "cases": ["native-completed-test", "native-small-script-failure", "native-large-script-failure-and-recovery"],
+  "fixture": "Neutral source/5 2d project, native-project-test/1 with one executable object-existence assertion at tick 1. Ordinary and 3 MiB guest Error messages flow through actual game-runtime and source MCP test.run. Verify the persisted report hash/content, summary retrieval, explicit oversized diagnostic-page rejection and a later independent passing test in the same MCP server.",
+  "limits": ["Native binary bytes are bound; this does not qualify current Rust source or an installed distribution.", "The native transport, full report construction/persistence, CPU/RSS and complete MCP envelope are not qualified by this reply cap.", "The initial failure baseline must demonstrate the actual execution path before product edits."],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

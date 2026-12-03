@@ -1,0 +1,20 @@
+/** Add an audit read after measurement and pause, preserving all input checks. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/capture-input-tail-trace.mjs');
+const contract=resolve('docs/development/contracts/N08-INPUT-QUEUE-TIMELINE.json');
+let code=readFileSync(source,'utf8');
+const marker="const out=mkdtempSync";
+assert.equal(code.split(marker).length,2);
+const extra=`replace("    state.pause={tick:state.finalRuntime.tick};", "    state.pause={tick:state.finalRuntime.tick};state.inputAuditReport=await command('runtime.read_trace');");\n`;
+code=code.replace(marker,extra+marker);
+code=code.replace("'ALL120_INPUT_STAGE_DIAGNOSTIC_NOT_PERFORMANCE_QUALIFICATION'", "'ALL120_INPUT_QUEUE_DIAGNOSTIC_NOT_PERFORMANCE_QUALIFICATION'");
+code=code.replace('[import.meta.filename,source,gatePath,contract]', '[import.meta.filename,source,gatePath,contract,'+JSON.stringify(import.meta.filename)+','+JSON.stringify(contract)+']');
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,path)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),path)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/input-queue-capture-adapter-')),generated=join(out,'capture.mjs');
+writeFileSync(generated,code);
+writeFileSync(join(out,'method.json'),JSON.stringify({source,sourceSha256:hashFile(source),observer:import.meta.filename,observerSha256:hashFile(import.meta.filename),contract,contractSha256:hashFile(contract),generated,generatedSha256:hashFile(generated),extra},null,2));
+await import(pathToFileURL(generated).href);

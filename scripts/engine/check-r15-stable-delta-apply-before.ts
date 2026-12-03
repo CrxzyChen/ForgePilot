@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,mkdtempSync,writeFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {build} from 'esbuild';
+import {runEngineGate,hashFile} from './evidence.ts';
+const source='studio/presentation/native-render-bridge.ts';
+mkdirSync('artifacts/engine-functional/r15-stable-delta-before',{recursive:true});
+const out=mkdtempSync(resolve('artifacts/engine-functional/r15-stable-delta-before/run-')),oracle=join(out,'original-bridge.mjs');
+const compiled=await build({entryPoints:[source],outfile:oracle,bundle:true,platform:'node',format:'esm',packages:'external',metafile:true,logLevel:'silent'});
+await runEngineGate('R15','r15-render-animation/1','stable-delta-apply-before','BASELINE',[{id:'freeze-original-complete-bridge-identity-order-error-and-admission-oracle',run(){assert(compiled.metafile);return{oracle,oracleSha256:hashFile(oracle),originalSourceSha256:hashFile(source),numericFailure:'artifacts/engine-functional/R15/P83-02/run-Ryrjln/result.json',passiveHeaps:'artifacts/engine-functional/R15/studio-cycle-heap-diagnostic/run-wxrWkR/result.json',qualification:'NOT_RUN'};}}],['scripts/engine/check-r15-stable-delta-apply-before.ts','docs/design/R15-STABLE-DELTA-APPLY-CONTRACT.json',...Object.keys(compiled.metafile!.inputs)],()=>[oracle]);

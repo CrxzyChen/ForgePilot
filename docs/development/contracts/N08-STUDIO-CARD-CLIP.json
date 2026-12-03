@@ -1,0 +1,15 @@
+{
+  "identity": "studio-card-clip/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "task": "N08-01",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-H6KYnY/candidate.json",
+  "failure": "artifacts/engine-product/N08/studio-startup-memory-matrix-hbghnpxk/result.json",
+  "allocationEvidence": "artifacts/engine-product/N08/stable-shell-gpu-pairs-oalVXU/gpu-pairs-analysis.json",
+  "rejectedLayerExperiment": "artifacts/engine-product/N08/studio-css-experiment-review-6xs2h133/result.json",
+  "selectedCss": ".runtime-summary-grid article{border-radius:0}",
+  "hypothesis": "The current metric cards retain an 8px rounded paint-containment clip although their legacy background/border variables do not paint a card in the approved shell. A rectangular containment clip can avoid creating a rounded path for changing Tick content without a new compositor layer or a text rasterization change. Confirm actual computed appearance before adopting; do not infer visual invisibility from CSS source alone.",
+  "scope": "Runtime summary metric cards only. Keep layout/paint containment, dimensions, density, fonts, content, updates, clipping bounds and the approved theme. No change to game UI or cache capacities.",
+  "work": "Current ordinary native-bootstrap Workbench, original three lifetimes / 360 changing frames / audio32 / forty original assertions / three DPI transitions / six original game-row pixel comparisons. Save full-window enabled/disabled PNG pairs, geometry and computed card background/border/radii/containment/overflow. Compare full RGBA offline under the existing bounded transport.",
+  "acceptance": "Adoption requires identical full-window RGBA and geometry at all three DPI values, actual transparent card backgrounds and non-painted borders, and independent evidence that rounded clipping commands are removed without changing text or raster output. Rejected earlier experiments and the original numeric failure remain. Short correctness or mechanism results do not qualify memory.",
+  "qualification": "DIAGNOSTIC_ONLY"
+}

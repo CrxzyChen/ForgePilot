@@ -1,0 +1,14 @@
+{
+  "identity": "r18-studio-commit-ledger/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": ["P90-02-C4", "P91-02-C1", "P92-01-C4"],
+  "parentContract": "docs/testing/R18-FRAME-TICK-ADMISSION-v2.json",
+  "selection": "Trusted NativeProjectSession/NativeSessionHost option collectCommitLedger, default false. Selection also enables existing native-tick-timing/1; no game SDK or project setting, no new timer in the TS host.",
+  "capacity": {"commits": 43200, "basis": "Same bounded observation capacity as Player:180seconds times240Hz. This is not a performance budget or completeness guarantee. Overflow retains the prefix, counts omitted commits and invalidates admission without dropping simulation work."},
+  "semantics": "Bind session/revision/Tick at open. Record each validated native committed timing exactly once before derived projection. Native timing labels the input Tick, so the output ledger labels the resulting committed state Tick+1. Duration is existing native elapsed simulation time, not Worker/IPC/projection time or CPU/fullframe duration.",
+  "frontier": "Explicit worker query returns the last ledger-recorded native commit at query handling, with session/revision/status. It is an acknowledged commit observation cut, not an instantaneous read of the separate native process, and not automatically a renderer presentation association. No whole history copy on frontier queries.",
+  "lifecycle": "Any advance transport/validation/projection failure, failed native Tick, restore or world replacement invalidates the observation without changing ordinary lifecycle behavior. Graceful selected host close serializes the report once after session retirement; quiescent retire-compiler closes the worker too. Abrupt or busy forced close has no complete final report. Idle worker reuse starts a new ledger. Default unselected close/pool behavior unchanged.",
+  "validation": ["Preserve real pre-change host receipts with native timings but no continuous ledger", "Check exact capacity, overflow, malformed timing, gaps, failure, identity replacement, detached reports and default-off behavior", "Use current ordinary session Worker with pinned runtime and neutral current-SDK fixture; compare each ledger duration and Tick against native replies", "Run original host summary/lifecycle and actual dependency guard; keep actual renderer frame association and observer qualification separate"],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

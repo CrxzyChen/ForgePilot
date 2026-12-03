@@ -1,0 +1,15 @@
+{
+  "acceptanceIds": ["P62-01", "P62-02", "P62-03"],
+  "revision": "native-audio-ui-admission/1",
+  "status": "FROZEN_BASELINE_EXPECTATIONS",
+  "command": "node scripts/check-r10-native-audio-ui-admission.ts",
+  "fixtures": {"presets": ["empty-2d", "empty-3d", "empty"], "components": ["audio:source", "ui:text"]},
+  "expectations": [
+    "Create fresh projects using ordinary ProjectManager template composition; baseline native preparation succeeds.",
+    "Independently request each known component in builtin_components without touching installed project files or bypassing manifest admission.",
+    "Record actual selection outcome and diagnostic for all six combinations. NATIVE_BUILTIN_UNSUPPORTED is missing native capability, not successful capability delivery.",
+    "Restore original manifest between probes and verify its bytes; preserve generated project and relevant source hashes.",
+    "Admission alone never proves audio output or UI input. Full P62 acceptance remains unchanged."
+  ],
+  "qualification": "NOT_RUN"
+}

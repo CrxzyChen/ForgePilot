@@ -1,0 +1,16 @@
+{
+  "identity": "r15-selected-animation-binding-type/1",
+  "parent": "r15-selected-animation-residency/1",
+  "frozen": true,
+  "remainingDecisions": [],
+  "typeAlias": "AnimationSceneBinding",
+  "schemaVersion": "1.9.0",
+  "branchType": "{schemaVersion:'1.9.0';descriptorPath:null;sourceHash:string;machine?:never}",
+  "beforeSha256": "2e36512cb96e5bbbbf26e66bcba9f94ada4635ee63f63039e9ede463f57e66cd",
+  "afterSha256": "bc07ed688802cbb7125755846d40b00f62af692f185d625e4e66fc78ade6d274",
+  "baseline": "artifacts\\engine-functional\\R15\\selected-residency-before\\run-YmTaZM\\result.json",
+  "delta": "One exact additional derived binding branch declares verified immutable presenter residency. All1.8 and older internal branches, authoritative animation2 clocks, semantic Game SDK operations and outer runtime protocol/schema stay unchanged. Only selected admitted game-project9/render1 emit1.9 after both host paths are implemented; not controller3 availability or acceptance.",
+  "distanceAnchor": "Actor cadence uses minimum f64 Euclidean distance from current presentation camera to each active material-part world origin after f32 serialization. All parts must share exact source revision and clock state; a changed set of parts changes actor revision. Zero speed and paused clocks hold. Generation/device/control changes refresh immediately.",
+  "gpuAccounting": "Resident selected packed GPU output buffers are deduplicated by actual private allocation and charged with existing static payload. Studio counts actual skin input/output/palette allocations and static/OBJ resources together under256MiB. Driver/render targets/transient submitted compute scratch and total residency require separate actual qualification; payload accounting is not full GPU memory measurement.",
+  "implementation": "WIRED_UNVERIFIED_NO_PARENT_ACCEPTANCE"
+}

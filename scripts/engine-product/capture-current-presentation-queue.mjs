@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const contract=resolve('docs/development/contracts/N08-CURRENT-PRESENTATION-QUEUE.json'),source=resolve('artifacts/engine-product/N08/input-game-picking-adapter-Unh3B3/capture.mjs'),receipt=resolve('artifacts/engine-functional/N08/input-game-picking/run-a7lYZv/result.json');
+assert.equal(hashFile(source),JSON.parse(readFileSync(receipt,'utf8')).hashes[source]);
+let code=readFileSync(source,'utf8');const edits=[];const replace=(before,after)=>{assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});};
+replace("'input-game-picking','ORDINARY_GAME_INPUT_WITHOUT_UNUSED_EDITOR_PICKING_NOT_PHYSICAL_QUALIFICATION'","'current-presentation-queue','FULL120_CURRENT_SOURCE_CALLBACK_QUEUE_DIAGNOSTIC_NOT_QUALIFICATION'");
+replace('if(index===19){state.presentationInputTrace=', 'if(index===119){state.presentationInputTrace=');
+replace("await evaluate('window.__n08FenceTrace.begin()');",`state.optionalDiagnostics=await evaluate('({gpu:typeof window.__n08GpuBatchTrace,schedule:typeof window.__n08ScheduleTrace,drawControl:typeof window.__n08DrawControl})');assert.deepEqual(state.optionalDiagnostics,{gpu:'undefined',schedule:'undefined',drawControl:'undefined'});for(const native of state.runningProcesses.nativeIdentities)assert(!native.args.includes('--trace-compound-cost'));await evaluate('window.__n08FenceTrace.begin()');`);
+replace("    for(const name of ['schedule-timeline.json','native-compound-cost.jsonl','native-compound-cost-receipt.json']){const path=join(out,name);assert(existsSync(path));artifacts.push(path);}","    state.optionalStageReports='NOT_ENABLED';assert.equal(state.inputRendererTimes.length,120);assert(state.presentationInputTrace.rows.length>0&&state.presentationInputTrace.rows.length<=32768);");
+replace('[process.argv[1],import.meta.filename,','[process.argv[1],import.meta.filename,'+[import.meta.filename,source,receipt,contract].map(p=>JSON.stringify(p)).join(',')+',');
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/current-presentation-queue-capture-adapter-')),generated=join(out,'capture.mjs');writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),receipt,receiptSha256:hashFile(receipt),contract,contractSha256:hashFile(contract),edits,generated,generatedSha256:hashFile(generated)},null,2));await import(pathToFileURL(generated).href);

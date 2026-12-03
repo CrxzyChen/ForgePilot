@@ -1,0 +1,10 @@
+{
+  "identity": "r15-studio-cycle-heap-observation/1",
+  "parent": "r15-studio-same-host-cycle-measurement/1",
+  "task": "P83-02",
+  "frozen": true,
+  "remainingDecisions": [],
+  "baseline": "BLBnWO same surviving Studio host9cycles has two RSS growth failures34.199/56.477MiB vs32 despite GPUobjects0 and child exits. Failedrep0cycle2 browser+41.832/GPU+17.953/renderer-3.133MiB. Browser OS RSS includes Node workers; current evidence does not attribute V8 live/committed heap, backing stores or allocator retention.",
+  "construction": "Separate diagnostic extension of the unchanged same-host cycle fixture. Preserve default owner/resource/Worker/publication/render routes and full workload, no cache clear/reload/forced GC/new production protocol. One actual host warm full720Tick session and3full reopen cycles. Observe main-isolate process.memoryUsage and Chromium Runtime.getHeapUsage via debugger attached only to owned fixture window after normal release. Passive worker entry forwards every original MessagePort.postMessage exactly and samples process.memoryUsage on the existing fully disposed receipt, immediately and500ms later; at most8 numeric records for4sessions, no hotTick collection. Worker rss is whole-process RSS, not isolate attribution; heapUsed/heapTotal/arrayBuffers/external identify their actual scope. The main/renderer diagnostic overhead and file observation are separate; failed or unavailable introspection is explicitly NOT_RUN. Do not inspect user processes or dump object contents.",
+  "acceptance": "Bind existing failed measurement, source snapshots and diagnostic inputs. Same survivor PID births/GPU0/native absence and full720Tick/presentation checks retain. Record original receipt/return/error, numeric heap/backing store fields and threadId with observation timestamps; verify exactly4disposed receipts and at most8samples, no forcedGC or added native operation. No numeric improvement or qualification inferred from instrumented measurements. Diagnose ownership/retention before selecting a separately frozen production remedy; existing two failures remain immutable."
+}

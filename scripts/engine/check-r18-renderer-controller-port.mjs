@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {mkdirSync,mkdtempSync,writeFileSync,existsSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {build} from 'esbuild';
+import {runEngineGate,hashFile,readJson} from './evidence.ts';
+const reference='artifacts/engine-functional/R15/studio-controller-wire-reuse-before/run-AMGPUz/result.json',basis=readJson(reference),frames=basis.cases[0].details.frames;
+const snapshots=frames.map(p=>{assert.equal(hashFile(p),basis.hashes[p]);return readJson(p);});
+const base=resolve('artifacts/engine-functional/r18-renderer-controller-ownership');mkdirSync(base,{recursive:true});const out=mkdtempSync(join(base,'electron-'));
+const bundle=await build({entryPoints:['scripts/engine/r18-renderer-controller-port-probe.ts'],outfile:join(out,'renderer.js'),bundle:true,platform:'browser',format:'esm',metafile:true,logLevel:'silent'});
+const html=join(out,'index.html'),main=join(out,'main.mjs'),raw=join(out,'result.json'),log=join(out,'process.json');
+writeFileSync(html,'<!doctype html><meta charset="utf-8"><title>Controller ownership check</title><script type="module" src="renderer.js"></script>');
+writeFileSync(main,`import{app,BrowserWindow}from'electron';import{writeFileSync}from'node:fs';app.setPath('userData',${JSON.stringify(join(out,'profile'))});void(async()=>{await app.whenReady();const w=new BrowserWindow({show:false,webPreferences:{contextIsolation:true,nodeIntegration:false,backgroundThrottling:false}});let r;try{await w.loadFile(${JSON.stringify(html)});r=await w.webContents.executeJavaScript('window.runOwnership('+${JSON.stringify(JSON.stringify(snapshots))}+')');r.versions=process.versions;}catch(e){r={status:'FAIL',error:String(e.stack??e)};}writeFileSync(${JSON.stringify(raw)},JSON.stringify(r,null,2));w.close();if(r.status!=='PASS')process.exitCode=1;app.quit();})();`);
+const electron=createRequire(import.meta.url)('electron'),files=[html,main,join(out,'renderer.js')];
+await runEngineGate('R18','r18-engine-qualification/1','renderer-controller-port','ACTUAL_ELECTRON_PRIVATE_CONTROLLER_TRANSFER',[{id:'installed-port-receiver-full32actor-values-rejection-refresh-retirement',async run(){
+ const env={...process.env};delete env.ELECTRON_RUN_AS_NODE;delete env.NODE_OPTIONS;
+ const child=spawn(electron,[main],{env,windowsHide:true,stdio:['ignore','pipe','pipe']});let stdout='',stderr='',timedOut=false;
+ child.stdout.on('data',b=>stdout+=b);child.stderr.on('data',b=>stderr+=b);
+ const timer=setTimeout(()=>{timedOut=true;child.kill();},45000);const exit=await new Promise((r,j)=>{child.once('close',r);child.once('error',j);}).finally(()=>clearTimeout(timer));
+ writeFileSync(log,JSON.stringify({pid:child.pid,exit,timedOut,stdout,stderr}));files.push(log,...[raw].filter(existsSync));const result=existsSync(raw)?readJson(raw):null;assert(!timedOut);assert.equal(exit,0,JSON.stringify(result));assert.equal(result.status,'PASS');assert.equal(result.rows.length,9);assert.equal(result.closed,1);assert(result.rows.every(r=>r.copiedBytes===0&&r.consumedBuffers===1));return{raw,fullFrames:6,actorsPerFrame:32,rejectionRecoveryPairs:3,normalExit:true};
+}}],[process.argv[1],reference,...frames,electron,'docs/testing/R18-RENDERER-CONTROLLER-OWNERSHIP-v1.json',...Object.keys(bundle.metafile.inputs)],()=>files);
+console.log(JSON.stringify({raw}));

@@ -1,0 +1,36 @@
+{
+  "identity": "n08-primitive-visibility-obj/1",
+  "status": "FROZEN_BEFORE_OBJ_EXTENSION",
+  "parent": "docs/development/contracts/N08-PRIMITIVE-VISIBILITY-PLAN.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-presentation-numeric-cache.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\primitive-plan-before-f2_3gd6z\\builtin-studio-presentation-numeric-cache.ts",
+      "sha256": "130fa95fbcac8061f94c22a02f0e18907b47b89fdc172494ddbb4e0147398464"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\primitive-plan-before-f2_3gd6z\\builtin-webgl3d-renderer.ts",
+      "sha256": "cdf21324a921072471551682f0ee63536220ebf30e424a0aac334c2d116adde4"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-primitive-plan.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\primitive-plan-before-f2_3gd6z\\builtin-check-primitive-plan.mjs",
+      "sha256": "226efa586651a7b6a5c9457db0a9f46f9a3ebae758b841c5eb79083c1669104a"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-primitive-plan-window.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\primitive-plan-before-f2_3gd6z\\builtin-check-primitive-plan-window.mjs",
+      "sha256": "ed4bfb7016c39f03be0e107efad1ed90198cc2cd9e4d93b4fcddbaaee575a191"
+    }
+  ],
+  "reason": "Actualbuiltin-only window reuses32/672matrixrows;most staticgeometry is hash-admitted OBJ. Preserve firstbuiltin sources and evidence;extendresource invalidation before measuringwholeinput.",
+  "behavior": "Extend only to actual cached OBJ meshbounds. Existing meshBuffer lookup/source/budget/resource loading stays. Plan also keys weak identity of the existing context mesh record;earlymodel lookup checks its source equals currentassetSources value. Changedmissing source,geometry replacement,context/generation orprojection invalidates;GLB/general remainoriginal. Weakgeometryreference keeps noGPUhandle alive.",
+  "budget": "Builtin384B extra;OBJ448B includingweakgeometry proof,chargedwithin originalmatrix4096rows/4MiB. Replace charge exactly;capacitymiss recomputeswithoutcache. Originalmesh/resource andGPUbudgets/failurechecksunchanged.",
+  "validation": [
+    "Builtinallchecks preserved;addgeometryidentity/missinggeometry/changedbounds invalidation andcharge transition/capacity tests.",
+    "ActualfullGame/Scene image/input/idle/device sameTick/camera/resource branches andsource-freeze, largerframe-rowreduction required.",
+    "Ordinarycandidate/control original120input onlyafterfunctionalchecks."
+  ],
+  "qualification": "NOT_RUN"
+}

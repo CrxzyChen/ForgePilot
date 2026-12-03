@@ -1,9 +1,15 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { BrowserWindow } from 'electron';
-import { StudioChangeSetService } from '../workspace/studio-change-set-service.ts';
+import { StudioChangeSetService } from '../workspace/changesets/index.ts';
 import { StudioCommandRegistry } from '../workspace/studio-command-registry.ts';
 
 // Real renderer + preload + IPC + durable review service, isolated gate only.
@@ -59,8 +65,8 @@ export async function verifyChangeReview(
       }
     }
   };
-  const make = (name: string) =>
-    reviewer.propose({
+  const make = async (name: string) =>
+    await reviewer.propose({
       summary: '审核反馈测试 · ' + name,
       operations: [
         {
@@ -92,7 +98,7 @@ export async function verifyChangeReview(
     );
   try {
     window.setBounds({ x: 80, y: 80, width: 960, height: 640 });
-    const change = make('review-normal');
+    const change = await make('review-normal');
     await open(change.id);
     const presentation = await js(`(() => {
       const dialog=document.querySelector('.studio-change-review-dialog'), input=dialog.querySelector('textarea'), button=dialog.querySelector('button[type="submit"]');
@@ -159,7 +165,7 @@ export async function verifyChangeReview(
     );
     await screenshot('history-960-150.png');
 
-    const stale = make('review-stale');
+    const stale = await make('review-stale');
     await open(stale.id);
     await fill('意见在审批冲突后仍应保留。');
     reviewer.approve(stale.id); // Another reviewer acts while this dialog is open.
@@ -185,7 +191,7 @@ export async function verifyChangeReview(
     await js(`document.querySelector('[aria-label="取消审核反馈"]').click()`);
     await wait(`!document.querySelector('.studio-change-review-dialog')`);
 
-    const legacy = make('review-legacy');
+    const legacy = await make('review-legacy');
     reviewer.reject(legacy.id);
     await open(legacy.id, 'feedback');
     await fill('为旧拒绝记录补充具体修正意见。');
@@ -200,6 +206,65 @@ export async function verifyChangeReview(
     );
     for (const name of ['review-normal', 'review-stale', 'review-legacy'])
       assert.equal(existsSync(join(root, 'notes', name + '.txt')), false);
+    const owned = await make('inverse-owned');
+    reviewer.approve(owned.id);
+    reviewer.apply(owned.id);
+    const unrelatedPath = join(root, 'notes', 'inverse-human.txt');
+    writeFileSync(unrelatedPath, 'Unrelated human work must survive.\n');
+    const inverse = await reviewer.proposeRollback({
+      id: owned.id,
+      expectedProposalHash: owned.proposalHash,
+      summary: '精确撤销 · 仅恢复指定事务的文件',
+    });
+    const inverseCard = `.changeset-card[data-change-id="${inverse.id}"]`;
+    await wait(
+      `Boolean(document.querySelector(${JSON.stringify(inverseCard)}))`,
+    );
+    await js(
+      `document.querySelector(${JSON.stringify(inverseCard)}).scrollIntoView({block:'center'})`,
+    );
+    const inversePresentation = await js(`(() => {
+      const card=document.querySelector(${JSON.stringify(inverseCard)}), link=card.querySelector('.changeset-file-link'), button=Array.from(card.querySelectorAll('footer button')).find(item=>item.textContent.trim()==='批准');
+      const c=card.getBoundingClientRect(), l=link.getBoundingClientRect();
+      return { approveEnabled:!button.disabled, linkFont:parseFloat(getComputedStyle(link).fontSize), buttonFont:parseFloat(getComputedStyle(button).fontSize), nativeButton:getComputedStyle(button).borderTopStyle==='outset', contained:l.left>=c.left && l.right<=c.right, rootOverflow:document.documentElement.scrollWidth>innerWidth, file:link.textContent.trim() };
+    })()`);
+    assert.equal(inversePresentation.approveEnabled, true);
+    assert.equal(inversePresentation.nativeButton, false);
+    assert.equal(inversePresentation.contained, true);
+    assert.equal(inversePresentation.rootOverflow, false);
+    assert(
+      inversePresentation.linkFont >= 9 && inversePresentation.linkFont <= 12,
+    );
+    assert(
+      inversePresentation.buttonFont >= 9 &&
+        inversePresentation.buttonFont <= 12,
+    );
+    assert.equal(inversePresentation.file, 'notes/inverse-owned.txt');
+    assert.equal(
+      readFileSync(join(root, 'notes/inverse-owned.txt'), 'utf8'),
+      'never applied\n',
+    );
+    await screenshot('inverse-review-960-150.png');
+    const clickInverse = (label: string) =>
+      js(
+        `Array.from(document.querySelector(${JSON.stringify(inverseCard)}).querySelectorAll('footer button')).find(item=>item.textContent.trim()===${JSON.stringify(label)}).click()`,
+      );
+    await clickInverse('批准');
+    await wait(
+      `document.querySelector(${JSON.stringify(inverseCard)})?.dataset.status==='approved'`,
+    );
+    assert.equal(reviewer.read(inverse.id).status, 'approved');
+    assert(existsSync(join(root, 'notes/inverse-owned.txt')));
+    await clickInverse('应用');
+    await wait(
+      `document.querySelector(${JSON.stringify(inverseCard)})?.dataset.status==='applied'`,
+    );
+    assert.equal(reviewer.read(inverse.id).status, 'applied');
+    assert.equal(existsSync(join(root, 'notes/inverse-owned.txt')), false);
+    assert.equal(
+      readFileSync(unrelatedPath, 'utf8'),
+      'Unrelated human work must survive.\n',
+    );
     const result = {
       ok: true,
       presentation,
@@ -209,7 +274,13 @@ export async function verifyChangeReview(
       historyAfterReload: true,
       conflictPreservesDraft: true,
       legacySupplement: true,
-      noProjectSourceApplied: true,
+      noRejectedSourceApplied: true,
+      inverseReview: {
+        presentation: inversePresentation,
+        realIpcApprovalAndApply: true,
+        exactOwnedRestore: true,
+        unrelatedHumanPreserved: true,
+      },
       evidence,
     };
     writeFileSync(

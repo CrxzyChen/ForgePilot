@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/capture-input-candidate-gap.mjs'),contract=resolve('docs/development/contracts/N08-CURRENT-FENCE-STAGES-v2.json');let code=readFileSync(source,'utf8');const edits=[];
+const replace=(before,after)=>{assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});};
+replace('method.edits.length,6','method.edits.length,7');
+replace("['EngineViewport.tsx','main.ts'","['EngineViewport.tsx','controller-gpu-candidate.ts','main.ts'");
+replace("'input-candidate-gap','CURRENT120_EXISTING_FENCE_AND_CALLBACK_GAPS_NOT_QUALIFICATION'","'current-fence-stages','CURRENT120_EXISTING_QUERY_VALIDATION_STAGES_NOT_QUALIFICATION'");
+replace('window.__n08Gap.begin(c);','window.__n08Gap.begin(c);window.__n08FenceStages.begin(c);');
+replace('gap:window.__n08Gap.end()','gap:window.__n08Gap.end(),fences:window.__n08FenceStages.end()');
+replace('state.candidateGap=r.gap;','state.candidateGap=r.gap;state.fenceStages=r.fences;assert.equal(r.fences.identity,\'n08-current-fence-stages/2\');');
+replace('[state.publicationMilestones,state.candidateGap]','[state.publicationMilestones,state.candidateGap,state.fenceStages]');
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/current-fence-stages-collector-')),generated=join(out,'capture.mjs');writeFileSync(generated,code);
+writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),contract,contractSha256:hashFile(contract),adapter:import.meta.filename,adapterSha256:hashFile(import.meta.filename),edits,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

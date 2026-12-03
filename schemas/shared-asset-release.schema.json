@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forgepilot.dev/schemas/shared-asset-release.schema.json",
+  "title": "shared-asset-release / 3 (immutable /1 and /2 readers)",
+  "description": "Authoring-only snapshot protocol. Runtime additionally enforces ownership, safe relative paths, closure integrity, version guards, exact byte budgets and immutable hashes.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "enum": [
+        "shared-asset-release/1",
+        "shared-asset-release/2",
+        "shared-asset-release/3"
+      ]
+    },
+    "libraryId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "assetId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 999999
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 64
+      },
+      "maxItems": 16,
+      "minItems": 0
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 2048
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "previousHash": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": ["model", "material", "texture", "environment"]
+        },
+        "resourceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "path",
+              "kind",
+              "mime",
+              "bytes",
+              "sha256",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "path": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": ["mesh", "material", "image"]
+              },
+              "mime": {
+                "type": "string"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 268435456
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "status": {
+                "const": "ready"
+              },
+              "source": {
+                "type": "object"
+              }
+            }
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(assets|models)/",
+                "maxLength": 2048
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 268435456
+              }
+            },
+            "required": ["path", "sha256", "bytes"]
+          },
+          "maxItems": 256,
+          "minItems": 1
+        },
+        "sourceProject": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name"]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "sourceGuards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(assets|models)/",
+                "maxLength": 2048
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 268435456
+              }
+            },
+            "required": ["path", "sha256", "bytes"]
+          },
+          "maxItems": 257,
+          "minItems": 0
+        },
+        "payloadBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 268435456
+        }
+      },
+      "required": [
+        "kind",
+        "resourceId",
+        "assets",
+        "files",
+        "sourceProject",
+        "provenance",
+        "sourceGuards",
+        "payloadBytes"
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "libraryId",
+    "assetId",
+    "revision",
+    "name",
+    "tags",
+    "note",
+    "createdAt",
+    "previousHash",
+    "content"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "const": "shared-asset-release/1"
+          }
+        },
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "properties": {
+              "sourceProject": {
+                "type": "object"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "content": {
+            "properties": {
+              "kind": {
+                "const": "environment"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "version": {
+            "const": "shared-asset-release/3"
+          },
+          "content": {
+            "properties": {
+              "assets": {
+                "maxItems": 0,
+                "type": "array"
+              },
+              "files": {
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "properties": {
+                    "path": {
+                      "pattern": "^assets/environments/.+\\.environment\\.json$",
+                      "type": "string"
+                    },
+                    "bytes": {
+                      "maximum": 16384,
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "payloadBytes": {
+                "maximum": 16384,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "else": {
+        "properties": {
+          "content": {
+            "properties": {
+              "assets": {
+                "minItems": 1,
+                "type": "array"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    }
+  ]
+}

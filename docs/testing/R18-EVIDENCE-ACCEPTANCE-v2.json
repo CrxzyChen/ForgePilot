@@ -1,0 +1,13 @@
+{
+  "identity": "r18-evidence-acceptance/2",
+  "status": "FROZEN_BEFORE_EXPANDED_GRAPH_ACQUISITION",
+  "originalCase": "P92-02-C3",
+  "parent": "docs/testing/R18-EVIDENCE-ACCEPTANCE-v1.json",
+  "correction": "The existing filename grammar omitted19root addressed references, including review and preflight reports and a source snapshot. Its281-report result and14controls are preserved as incomplete coverage, not original-case admission. Add every local artifacts path-plus-SHA256 reference regardless of filename. Parse addressed JSON documents as reports and hash other addressed files; retain the original unaddressed-report grammar too.",
+  "incompleteAcquisition": "artifacts/engine-functional/r18-evidence-acceptance/run-5_ncfvwq/result.json",
+  "incompleteVerification": "artifacts/engine-functional/r18-evidence-acceptance/verified-w78i22g5/record.json",
+  "reuse": "Reuse only independently verified bytes whose size and mtime remain identical, and rehash changed/new files. Rebuild the expanded graph and independently verify its coverage and current bytes. Reused hashes never reuse the incomplete graph verdict.",
+  "preserves": "All24case identities, original assertions and failures/skips, source-era applicability, prior15scoped counts, formal33/48 and all original numerical/device obligations. No current case acceptance until expanded verification passes.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

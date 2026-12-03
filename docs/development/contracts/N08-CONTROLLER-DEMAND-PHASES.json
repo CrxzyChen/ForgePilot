@@ -1,0 +1,210 @@
+{
+  "identity": "n08-controller-demand-phases/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "scope": "Isolated diagnostic extends original21event trace with12coarse synchronous candidate pre-submission markers22..33. No per-drawable observers, CPU/browser/heap profiler, extra GPU query/poll or scheduling change. Exact marker order and disjoint conservation to existing controller-fence submission; retain original32768capacity/120inputs/load/lifecycle. Auxiliary projection removes only22..33 for original causal/input/queue checks, preserving raw trace unchanged. Nested markers34..37 split only existing whole demand call: admission, palette preparation, bounds transform and visibility tests. Same32768bound and no per-object clock. Nested intervals conserve the parent24..25interval.",
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-kX7Xrx/capture-zMZcQ4/controller-presubmit-analysis.json",
+  "rejectedAlternative": "artifacts/engine-product/N08/instanced-overlap-progress-",
+  "events": {
+    "1": "existing fence submission;value1 main draw pending-timeout policy,0 controller output",
+    "2": "existing fence poll result",
+    "3": "validateAndPublish start",
+    "4": "validateAndPublish end",
+    "5": "RAF draw start",
+    "6": "RAF draw end with actual renderTick and pending flag",
+    "7": "preparation task start",
+    "8": "preparation task end status",
+    "9": "existing input-committed runtime store event, tick+applied inputSequence",
+    "10": "viewport frame source tick delivered",
+    "11": "warm candidate start tick",
+    "12": "prepare attempt latest tick",
+    "13": "candidate draw-ready barrier tick",
+    "14": "whole frame publication original candidate tick",
+    "15": "main draw fence still pending;previous/latest ticks",
+    "16": "RAF queued, schedule ID",
+    "17": "same RAF callback entered",
+    "18": "preparation task queued, schedule ID and requested delay0or4ms",
+    "19": "same task callback entered",
+    "20": "RAF canceled",
+    "21": "preparation task canceled"
+  },
+  "bounds": "32768 five-number rows; no overflow. Scheduler IDs separate from fence IDs; queued-before-trace events with ID0 are unobserved. Pending at end explicitly censored. Original load,120pixel/order/ledger/audio/retirement unchanged.",
+  "sources": [
+    {
+      "path": "studio/electron/renderer/webgl3d-renderer.ts",
+      "sha256": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-presentation-scheduler.ts",
+      "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+    },
+    {
+      "path": "studio/electron/renderer/selected-skin-output-pool.ts",
+      "sha256": "fd0abeac94563887cf22716d2b221170638bab039702d32c5d66d14db481e5d3"
+    },
+    {
+      "path": "studio/electron/renderer/EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "studio/electron/renderer/workbench-runtime-store.ts",
+      "sha256": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6"
+    },
+    {
+      "path": "studio/electron/renderer/controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "studio/electron/renderer/skin-output-certificate.ts",
+      "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+    },
+    {
+      "path": "studio/electron/renderer/webgl-animation-skinner.ts",
+      "sha256": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593"
+    },
+    {
+      "path": "studio/electron/renderer/webgl-animated-model-resource.ts",
+      "sha256": "e40e16339de78bd4edd59020ecd1e037010a3541a4b299033ef0010f08dcc485"
+    },
+    {
+      "path": "scripts/engine-product/prepare-early-candidate-timeline.mjs",
+      "sha256": "9304cb175b9ce9397cff779fa9c4e8fde2c80d5ec24f623880c1b6e928bb329b"
+    },
+    {
+      "path": "scripts/engine-product/capture-input-causal-timeline.mjs",
+      "sha256": "00969f68413a1e6736c200c582a6ff8c10cb191f0a1447479503d2fb8f41e285"
+    },
+    {
+      "path": "scripts/engine-product/analyze-input-causal-timeline.py",
+      "sha256": "75ce4cad9ed892fd0fc40923691891c59080ad616af4ffc4af0f0d71ca9e28a7"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-content-source.ts",
+      "sha256": "23a93a2b0cdb14a56989580e82f398b8ddf1173d72f89b03dfa3ad0832d554a8"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-resource-targets.ts",
+      "sha256": "7111e0b1b455cd5355a293fafe50ea832a5a7785e90f0fbaeab7d93dd61eadac"
+    },
+    {
+      "path": "studio/engine-math/animation-math.ts",
+      "sha256": "2eb9022be6a0e3578237b445ccc8bbbd2c184ba685eced5a4978b7f49fcc51e7"
+    },
+    {
+      "path": "studio/animation/native-controller-palette.ts",
+      "sha256": "be1d6fa10c225999b4c976093bc85a6082c1915d72ddf1a9a1df595c417e4e51"
+    },
+    {
+      "path": "studio/electron/renderer/native-ui-surface-v2.ts",
+      "sha256": "1573ce332b3b2eac7be540a9b862164489b78fe2f4ebe7fd78c6f24f2a602ff3"
+    },
+    {
+      "path": "studio/electron/renderer/webgl-controller-model-resource.ts",
+      "sha256": "b6991cc172c7caf499f8e58f2ae3a69ac9258a8b70d999b14805f5e9c8f93ada"
+    }
+  ],
+  "required": [
+    "All120 causal associations and original negative controls",
+    "Schedule ID uniqueness, FIFO time, one terminal perqueued callback, explicit trailing pending",
+    "Current observation alone does not establish causal GPU duration or physical display",
+    "Do not repeat earlier rejected preparation overlap without distinct evidence"
+  ],
+  "qualification": "NOT_RUN",
+  "patches": {
+    "studio/electron/renderer/webgl3d-renderer.ts": [
+      [
+        22,
+        "  cpuPhases?.begin(snapshot.tick);"
+      ],
+      [
+        23,
+        "  const requests:SelectedAnimatedModelRequest[]=[];"
+      ],
+      [
+        24,
+        "  const demand=snapshot.payload.controller?prepareWebGlControllerDemand"
+      ],
+      [
+        25,
+        "  if(demand){"
+      ],
+      [
+        26,
+        "    const prepared=snapshot.payload.controller"
+      ]
+    ],
+    "studio/electron/renderer/webgl-controller-model-resource.ts": [
+      [
+        27,
+        "  const plans:SelectedSkinModelRequest[]=requests.map(request=>{"
+      ],
+      [
+        28,
+        "  const result=yield* selectedSkinModelsTransaction"
+      ],
+      [
+        34,
+        " let frames=demandFrames.get(raw);"
+      ],
+      [
+        35,
+        " const bounds=new Map<string,RenderBounds>(),needed=new Set<string>();"
+      ],
+      [
+        36,
+        " for(const request of requests){const mask=test(request,bounds.get(request.drawableId)!);"
+      ],
+      [
+        37,
+        " const result={frame,bounds,needed,work:"
+      ]
+    ],
+    "studio/electron/renderer/selected-skin-output-pool.ts": [
+      [
+        29,
+        "    const basePayload=this.payloadBytes-(this.certificate?.gpuBytes??0);"
+      ],
+      [
+        30,
+        "    let grewStaging=false;"
+      ],
+      [
+        31,
+        "      if(pending.some(row=>row.plan.morph)){"
+      ],
+      [
+        32,
+        "      if(deferred&&needed){"
+      ],
+      [
+        33,
+        "      if(deferred){this.pendingPayload="
+      ]
+    ]
+  },
+  "stageNames": [
+    "candidate-entry",
+    "resource-camera-setup",
+    "animation-request-collection",
+    "controller-demand-palette-bounds",
+    "cadence-budget",
+    "controller-admission-decisions",
+    "controller-model-plans",
+    "skin-model-plans",
+    "output-pool-admission",
+    "output-storage-prepare",
+    "deformation-submission",
+    "gather-certificate-submission",
+    "fence-construction-flush"
+  ],
+  "demandStageNames": [
+    "demand-admission",
+    "palette-prepare",
+    "bounds-transform",
+    "visibility-tests",
+    "demand-return"
+  ]
+}

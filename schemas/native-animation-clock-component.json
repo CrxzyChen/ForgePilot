@@ -1,0 +1,61 @@
+{
+  "type": "animation:clock",
+  "label": "Animation clock",
+  "fields": [
+    {
+      "name": "schemaVersion",
+      "type": "string",
+      "default": "1.0.0"
+    },
+    {
+      "name": "instanceId",
+      "type": "string",
+      "default": "animation-instance:a"
+    },
+    {
+      "name": "animationId",
+      "type": "string",
+      "default": "animation:test"
+    },
+    {
+      "name": "clipId",
+      "type": "string",
+      "default": "clip:move"
+    },
+    {
+      "name": "simulationTicksPerSecond",
+      "type": "number",
+      "default": 60
+    },
+    {
+      "name": "anchorTick",
+      "type": "number",
+      "default": 0
+    },
+    {
+      "name": "positionTick",
+      "type": "number",
+      "default": 0
+    },
+    {
+      "name": "speedNumerator",
+      "type": "number",
+      "default": 1
+    },
+    {
+      "name": "speedDenominator",
+      "type": "number",
+      "default": 1
+    },
+    {
+      "name": "playing",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "default": true
+    }
+  ]
+}

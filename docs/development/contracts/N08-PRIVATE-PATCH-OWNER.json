@@ -1,0 +1,26 @@
+{
+  "identity": "n08-private-patch-owner/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\native-runtime-publication.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\private-patch-owner-before-cnnkn_3q\\native-runtime-publication.ts",
+      "sha256": "25e44e984ae22e1ed439ddd480b1156b7d7da440b4e0125ad8f8396712c865ac"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-render-bridge.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\private-patch-owner-before-cnnkn_3q\\native-render-bridge.ts",
+      "sha256": "896ec65317d383aaf5779379abc1075b6806155e7cd4048b8260b55e61ab3c97"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/current-input-three-runs-progress-nchl6j6a/result.json",
+  "observed": "Current CPU sample attributes555.95ms self weight to private consume across15.684s. Changed patch entries are recursively frozen by native-render-bridge then traversed again to register private ownership in the subscriber.",
+  "change": "Internal patch application accepts the receiver-owned deep-freeze function. Only explicit message-port-transfer/1 uses the private consumer at entry admission; subscription reuses its existing module-private proof. Default patch API and mutable bridge copying unchanged. Keep prototype/cycle/eager property capture and all numeric/order/identity/rollback/error behavior. No protocol, SDK, polling, quality, input budget or context setting change.",
+  "required": [
+    "136actual Worker ticks full value parity between frozen original and current; count graph traversal across both patch application and ownership, never only the second phase",
+    "Negative controls: malformed order, duplicate IDs, cycles, exotic object, failed candidate leaves baseline untouched, generic callback isolation, removal/reorder/restart and private proof reuse",
+    "Current targeted TypeScript and original publication/bridge/lifecycle checks",
+    "Actual ordinary unprofiled120input and Game/Scene lifecycle if retaining change; preserve previous360input failure baseline"
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,5 @@
+import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{runEngineGate}from'./evidence.ts';
+await runEngineGate('R15','r15-render-animation/1','studio-immutable-transport-before','BASELINE',[{id:'existing-detached-mutable-encoder-and-normal-electron-publisher',run(){
+ const source=readFileSync('studio/workspace/native-runtime-publication.ts','utf8');assert(source.includes('patch: structuredClone(patch)'));assert(source.includes('snapshot: structuredClone(snapshot)'));
+ return{currentOwnership:['artifacts/engine-functional/R15/studio-controller-ownership/run-W6YoIP/result.json','artifacts/engine-functional/R15/controller-studio-host/run-s1nW7n/result.json','artifacts/engine-functional/R15/studio-controller-prewarm/run-NmV1B6/result.json'],scope:'No current ownership-only performance measured; old original immutable-candidate clone is still present.'};
+}}],['studio/workspace/native-runtime-publication.ts','studio/workspace/studio-command-registry.ts','studio/electron/main.ts','scripts/fixtures/controller-live-viewport-capture.ts','docs/design/R15-STUDIO-IMMUTABLE-TRANSPORT-CONTRACT.json']);

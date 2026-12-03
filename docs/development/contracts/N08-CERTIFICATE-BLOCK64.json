@@ -1,0 +1,23 @@
+{
+  "identity": "n08-certificate-block64/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "source": {
+    "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts",
+    "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-block64-before-9wqg4b4z\\skin-output-certificate.ts"
+  },
+  "behavior": "Isolated candidate only:64vertices per certificate block instead of256;4096block capacity instead of1024. Preserve every integer validation operation and whole CPU fallback. Descriptor4x1024/output8x1024 packing keeps texture dimensions within existing WebGL2 minimum limits. Four blocks per row with guarded padding and one interleaved readPixels. Source staging and all GL state/error/fence rules unchanged; extra GPU/CPU storage explicitly charged by exported constants. Distinct from previously rejected layout-only packed-raster, whose256vertex serial loop was unchanged.",
+  "required": [
+    "Original350CPU/reference/candidate comparisons,4faultcontrols,10lifecycle cases plus64vertex partition edges andtail faults",
+    "Same128parts49152vertices30alternatingpairs with fullsubmit/fence/read timing, GPUtimer and raw samples",
+    "Adopt only if complete-pipeline median improves>=10percent andP95 doesnotregress; ifeligible currentordinarycontrol+two120inputcaptures each<=100ms and<=control+5ms plusoriginalGameScene/pool/lifecycle/budget checks before production retention"
+  ],
+  "productionInvariant": [
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "RAF-only",
+    "0/4ms max2tasks",
+    "no validation removal"
+  ]
+}

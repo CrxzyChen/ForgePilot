@@ -1,0 +1,15 @@
+{
+  "version": "r10-native-ui-state-source/1",
+  "catalog": "native-ui-catalog/4",
+  "documents": "Each document requires stateBindings:[{node,key:{object,component},maxTextBytes}] in addition to /3 fields. The compiler derives staticTextBytes from actual unbound text; user totals are rejected.",
+  "assertions": [
+    "Actual document text and reservations use UTF-8 bytes and the existing 65536-byte aggregate ceiling",
+    "Unknown/duplicate nodes, missing or wrong-type state components, panel text, forged totals and schema overrides reject before execution",
+    "One state key bound across documents uses the smallest text reservation",
+    "Source edits change execution identity and old versions reject new fields",
+    "An ordinary authored project executes permitted UI state writes and restores the same checkpoint",
+    "Unsupported host presentation and Player export fail explicitly rather than ignore bindings"
+  ],
+  "qualification": "NOT_RUN",
+  "notCovered": ["Studio state publication", "Player state rendering", "full layout validation", "performance qualification"]
+}

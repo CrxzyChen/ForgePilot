@@ -1,0 +1,13 @@
+{
+  "identity": "r16-mixed-player-attached-dpi200-scenes/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parents": ["docs/testing/R16-MIXED-PLAYER-SCENE-JOURNEY.json", "docs/testing/R16-MIXED-PLAYER-SCENE-FAILURE-AUDIO.json", "docs/testing/R16-MIXED-PLAYER-DPI200-INPUT.json"],
+  "fontProfile": "docs/design/R16-FONT-PROFILE-2.json",
+  "scope": "Current Release Project10/GameSDK2 UI200/audio32 native-player/16. Preserve original22normal scene phases, two exact terminal image failure cases and two separate instrumented failure-audio cases on actual192DPI. No OS display changes.",
+  "specialization": "Reuse original helper definitions/body and current owned192DPI placement wrapper. Replace only exact DPI1 assertion with2 and physical1280x720client assertion with2560x1440, each occurring exactly once. Keep actions, expected vectors, resource errors, exit status, original negative empty stdout, restoration and cleanup assertions unchanged. Decorated window can exceed monitor; original captured panel/input points must be fully visible and PID-owned.",
+  "normal": "Four same-parent main/next transitions, five authority sessions,120committedTicks each,9accepted semantic decisions committed once. All160audio cursors retire; old-session stops precede new-session starts. Six real device inventory brackets preserve hostSession/endpoint/generation1.",
+  "failureAudio": "Original two failures keep empty stdout; two separate observed failures retire64cursors, report incomplete failed-session status/exact native error, retired=true,clockFailed=false,truncated=false. Failed sessions never count as successful continuation.",
+  "evidence": "Current source/build/compiler/resource hashes, complete helper dependencies including monitor-definition source,PIDbirth,GetDpiForWindow192,owned panel,all original24phase identities/vectors,scaled actual composed pixels and terminal cleanup.",
+  "limits": "Posted functional window inputs only. No physical input/latency, whole-window-fit, source export/reopen,30cycle repetitions, second endpoint or GPU/RSS/full-round qualification.",
+  "qualification": "NOT_RUN"
+}

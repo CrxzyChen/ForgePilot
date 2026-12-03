@@ -1,0 +1,20 @@
+{
+  "identity": "n08-production-publication-overlap/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/publication-overlap-progress-zd2y0ylg/result.json",
+  "frozenSources": "D:/game-creator/artifacts/engine-product/N08/production-overlap-before-c0vch0du/result.json",
+  "behavior": [
+    "Ordinary NativeStudioRuntime uses one complete committed summary slot only for running scheduled advances. Explicit scheduled parameter is operation-local. No reliable event merging or dropping.",
+    "Next permitted native request is posted before draining the previous summary. Commit admission, shared Rust scheduler, authoritative Tick seriality, budgets and workload are unchanged.",
+    "All immediate/control publications drain the older value first. Pause/manual step/restore/switch/stop retain ordered publication. Stop drains before generation teardown and always retires all owners even on publication errors.",
+    "A fallback timer of 16ms drains a lone value; this is a requested delay, not a wall-time guarantee. Clear slot and cancel timer before calling the consumer. No retry of failed deliveries.",
+    "If drain throws after posting the next request, still await and account for its committed reply before failing; do not abandon RPC ownership or fabricate input uncertainty. Fallback failure stops scheduling and leaves an observable failed session even if the failure notification also throws."
+  ],
+  "verification": [
+    "Production owner FIFO, bounds, stale timers, consumer failure and fallback",
+    "Real NativeStudioRuntime continuous/pause/manual/stop/reopen, pending and in-flight publication failure, save/restore and world replacement, immutable held summaries",
+    "Original ordinary 600 warmup/120 input path, separate command and observer latency; retain failures and original 100ms input budget"
+  ],
+  "acceptance": "NOT_RUN; prior prototype input windows failed at Tick765 and652, 7/120 and2/120 samples above100ms. No performance qualification."
+}

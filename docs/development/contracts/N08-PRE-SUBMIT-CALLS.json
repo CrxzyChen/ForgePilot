@@ -1,0 +1,39 @@
+{
+  "identity": "n08-pre-submit-calls/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "basis": "D:\\game-creator\\artifacts\\engine-product\\N08\\current-fence-stages-progress-pxny8ewf\\result.json",
+  "basisSha256": "1a1dfd1f470236998117c3202ae56e96a5550fae5755181f81f6a9942515f8dd",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-controller-model-resource.ts": "b6991cc172c7caf499f8e58f2ae3a69ac9258a8b70d999b14805f5e9c8f93ada",
+    "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-model-resource.ts": "8bebe5b7ad62117a758eed6701a8945c856c612d74bd6d6b4f8414a87112b1c4",
+    "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts": "fd0abeac94563887cf22716d2b221170638bab039702d32c5d66d14db481e5d3",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-current-fence-stages.mjs": "3d53d18acb7d8e3f055d09a031f54968dbe22a2aff0c336722aabaa5be3b9dcd",
+    "D:\\game-creator\\scripts\\engine-product\\capture-current-fence-stages.mjs": "e1a79b2e531b7f3ecdee150d7cdad5e47c69848b76b2b7fd06cd022c150c31c0",
+    "D:\\game-creator\\scripts\\engine-product\\input-fence-stages.mjs": "60a998f5c81c0a5f301b5f7385d8553e582b893d8fcddd7198bed7f8dedd44e2"
+  },
+  "scope": "Extendcurrentfence/milestone120inputdiagnostic onlyinisolatedbuild. Bounded scalar checkpoints aroundexistingrenderer resource/camera/budget,requestlist,demand,cadence,controlleradmission/paletteplans,skinmodelplanning andpoolacquireAllSteps firstnext. OriginalGLcalls/validation/scheduler/publication unchanged.",
+  "bounds": "32768scalarrows,selectedcanvas only,inactive/foreign reads0,parseonlynumericsequence/ticksuffixofprivateidentity. Exactsnapshot plus temporaloccurrence identifiesrepeatedcandidates. Preserveoriginalno-flicker settings,alloriginalinput/negativecontrols and13retirements.",
+  "stages": {
+    "110": "renderer resources retained/camera begins",
+    "120": "camera/budget/lighting done,request list begins",
+    "130": "requestlistdone",
+    "140": "controllerdemanddone",
+    "150": "cadence/animationbudgetdone,batchbegins",
+    "160": "batchresolved",
+    "170": "shadowcasterpreparationdone",
+    "210": "controllertransactionentry",
+    "220": "controllerrequestadmissiondone",
+    "230": "controllerpalette/plansdone",
+    "310": "skintransactionentry",
+    "320": "modelPlan batchdone",
+    "330": "skinrequestsflattened,count",
+    "340": "beginAsyncInstancedBatchreturned",
+    "350": "leasesreadybeforederivedmodels",
+    "360": "derivedmodelscommitted",
+    "410": "poolfirstacquireAllSteps.nextbegins,count",
+    "420": "poolfirstnextreturned,doneflag"
+  },
+  "decision": "Partitionsamepublication-tailcohortandnofence vsfreshfence. Stagewalltimes includeGC/preemptionandGPUcalls; never callthem pureCPUselftime. No-fence reasonmustuseactualskinrequestcount/firstnextdoneflag. Onlytrialoptimizationafterdominantconcretecallobserved; keeporiginalbudgets/errors andexistingrejectedvariants."
+}

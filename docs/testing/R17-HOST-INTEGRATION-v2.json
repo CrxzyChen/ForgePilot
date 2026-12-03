@@ -1,0 +1,49 @@
+{
+  "identity": "r17-host-integration/2",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "originalCases": [
+    "P89-01-C1",
+    "P89-01-C4"
+  ],
+  "sourceJourney": "artifacts/engine-functional/R17/P88-02-completed-authoring-journey/run-rpbUnr/result.json",
+  "preparedDelivery": "artifacts/engine-functional/r17-ordinary-approval-isolation/delivery-P8lgLs/prepared.json",
+  "playerBuild": "D:\\game-creator\\artifacts\\engine-functional\\r17-current-native-build\\prepared-lVEuxp\\player-build-binding.json",
+  "presets": [
+    "2d",
+    "3d",
+    "mixed"
+  ],
+  "seed": 1701,
+  "ticks": 24,
+  "inputRecipe": "Tick0 has no input, ticks1..23 commit one input:neutral value tick%5. Each completed source fixture preserves the original24 authored changes and installed Game SDK2 bytes.",
+  "paths": [
+    "ordinary SDK compiler plus NativeProjectSession",
+    "ordinary StudioCommandRegistry and its real native preview Worker",
+    "ordinary private Rust/Electron MCP runtime controls",
+    "ordinary build.windows portable Player from an empty working directory with the original owned source temporarily unavailable"
+  ],
+  "checks": "Compare every declared semantic component at committedTick24, not renderer handles. Assert source byte hashes unchanged, exact seed/tick/input recipe, no failed host, unchanged default recording disabled, stale Tick guards reject without advancement, and normal stop/close. Verify built-file hashes and no bundled Node/Electron/TS/JS. Record raw host replies, Player output and MCP transcript. Preserve any baseline failure; do not weaken comparisons.",
+  "binaryApplicability": "Current Cargo --locked ordinary debug-profile Player/runtime build attestation, fresh artifacts validated by Cargo. Exact binaries match unchanged private MCP delivery. Functional parity only; no release/performance/physical-device qualification.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "dimensions": {
+    "functional": "NOT_RUN",
+    "workloadCapacity": "NOT_RUN",
+    "performance": "NOT_RUN",
+    "diagnostic": "NOT_RUN"
+  },
+  "limitations": [
+    "Studio controller/Worker semantics do not establish Workbench renderer, GUI input, GPU pixels or physical audio.",
+    "Component equality does not establish full solver, private script checkpoint or external-I/O rollback equality.",
+    "P89-01-C2 approvals and C3 current template initialization remain separate; this probe cannot complete P89 or waive R16.",
+    "No LLM, install, publication, user-client restart or latency/memory qualification."
+  ],
+  "previousProfile": {
+    "path": "docs\\testing\\R17-HOST-INTEGRATION-v1.json",
+    "sha256": "541badcc3343849e94fa2945fc1e94e74c0e8b82a764d58d749196733de5d7a8"
+  },
+  "originalActorSnapshot": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-current-native-build\\prepared-lVEuxp\\check-r17-host-integration-before.ts",
+    "sha256": "e53fcd706cd61b022f040bddb3d1c5e1c5739d03f91be07840093ccbf18ec59d"
+  }
+}

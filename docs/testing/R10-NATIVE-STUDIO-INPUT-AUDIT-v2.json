@@ -1,0 +1,13 @@
+{
+  "acceptanceId": "P59-03",
+  "version": "native-studio-input-audit-evidence/2",
+  "inheritsExpectations": "R10-NATIVE-STUDIO-INPUT-AUDIT-v1.json",
+  "additionalExpectations": [
+    "Plain and persistent advance paths each repeat failed-prefix accounting three times using real native execution",
+    "A three-tick batch failing its second tick reports exactly one applied and two queued inputs; stop cancels exactly the remaining two",
+    "Complete local native dependency and host source fingerprints match before and after the check"
+  ],
+  "command": "node scripts/check-r10-native-studio-input-audit.ts",
+  "scope": "Studio command input accounting, controlled delayed/lost reply and real failed-tick paths; not OS latency qualification",
+  "qualification": "NOT_RUN"
+}

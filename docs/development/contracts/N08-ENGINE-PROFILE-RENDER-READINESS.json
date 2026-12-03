@@ -1,0 +1,8 @@
+{
+  "identity": "n08-engine-profile-render-readiness/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "failure": "artifacts/engine-functional/N08/studio-engine-profile-window/run-7m9rLg/result.json",
+  "observed": "Current mixed source admitted1198 objects and1153 visible drawables, UI ready, native pausedTick1, viewport1280x720/DPI1. WebGL backing1x720 and nonlost context; collector rejected geometry before continuous sampling. Ordinary cleanup exited0. Width1 is set by EngineViewport's render error catch, but first raw capture omitted the user-visible resource/error status; exact cause remains unknown.",
+  "diagnostic": "Same prepared current ordinary window and byte-identical source; add bounded renderer resource-status text, retry-button presence, canvas dataset, visibility and a screenshot immediately before the unchanged initial geometry assertion. No readiness retries, resource reload, changed timing, lowered load or relaxed assertion. Retain both failures; do not count this rerun as performance measurement.",
+  "scope": "Locate real render failure before extending performance. No product acceptance or historical-plan dependency."
+}

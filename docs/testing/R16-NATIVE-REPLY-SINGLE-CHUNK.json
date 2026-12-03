@@ -1,0 +1,15 @@
+{
+  "identity": "r16-native-reply-single-chunk/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": "studio/runtime-host/adapters/native-runtime-client.ts",
+  "snapshot": "artifacts/engine-functional/r16-native-reply-single-chunk/original.ts",
+  "sha256": "aa9df5d100a2df96b1d0034f27b33fc4750418f3f33df8ca5f2a692f7301065d",
+  "implementation": "Convert a complete single response Buffer synchronously to UTF8 without Buffer.concat; preserve multipart assembly, validation, queue, budgets, errors, capture and result ownership. No buffer escapes.",
+  "verification": [
+    "Before edit measure actual Buffer.concat calls and copied bytes; single-chunk zero-copy assertion must fail.",
+    "All split positions including UTF8 interiors and malformed UTF8 match native decode; capture consumed once and independent of transport buffer reuse.",
+    "Original client and reply-frame tests; current native UI session tests; targeted lint and typecheck."
+  ],
+  "qualification": "NOT_RUN",
+  "limits": "Transport allocation reduction only. No retained RSS claim, workload/budget/baseline change or formal roadmap acceptance."
+}

@@ -1,0 +1,12 @@
+{
+  "identity": "r17-control-continuation-fixture-restore/1",
+  "status": "FROZEN_BEFORE_RERUN",
+  "profile": "docs/testing/R17-CONTROL-CONTINUATION-v1.json",
+  "observedFailure": "The first actual continuation reached the post-cancellation fixture restore, then failed ENOENT for fixtures/r10/game-project/scripts/movement.ts. Original assertions and the failure remain unchanged.",
+  "failedAdaptation": "artifacts/engine-functional/r17-control-continuation/adaptation-Rf9hW2/adaptation.json",
+  "missingHistoricalPath": "fixtures/r10/game-project/scripts/movement.ts",
+  "currentPath": "fixtures/r10/native-project/scripts/movement.ts",
+  "rationale": "Restore from the same current native-project fixture that the original actor copied into its isolated project at initialization. Do not recreate a removed historical fixture, alter gameplay contents or change any assertion.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,91 @@
+{
+  "identity": "r17-player-upload-observer-pair/5",
+  "status": "FROZEN_BEFORE_ACTORS",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "originalCase": "P88-02-C4",
+  "fixture": "artifacts/engine-functional/r17-animation-static-upload/fixture-CqILoE/fixture.json",
+  "binary": "target/debug/ai-game-player.exe",
+  "preset": "ordinary SDK10 full animation:512static/32actors/128skins, unchanged source and package",
+  "orders": [
+    [
+      "off",
+      "uploads"
+    ],
+    [
+      "uploads",
+      "off"
+    ],
+    [
+      "off",
+      "uploads"
+    ]
+  ],
+  "warmSlots": 8,
+  "measuredSlots": 100,
+  "intervalMs": 100,
+  "operations": [
+    "read-renderer-uploads",
+    "read-static-uploads",
+    "read-mesh-uploads",
+    "read-controller-uploads",
+    "read-frame-uploads"
+  ],
+  "method": [
+    "Use current ordinary control14 window with common resource-decode selection and native-window-input-trace in both modes. Existing admission explicitly rejects profile-frames with control3+. Preserve that guard: v1 combined CPU/GPU profiling attempt remains failed. No product edits, forced uploads, GC, simulation stepping, synthetic inputs, runtime replacement or altered workload.",
+    "Three separate processes per mode, sequential cells in frozen order. Both modes first use identical bounded resource readiness observation. Require two successive complete post-submission renderer resource snapshots with matching control reply owner and stable nonempty source session/generation (distinct native identities), advancing source Tick and frame, same device generation, all five exact fixture path/hash allocations and their declared payload sizes, and positive selected-animation output payload. Retry only missing semantic readiness, at most100 attempts/30seconds with100ms between attempts; protocol errors fail. Readiness is not a latency, stability or GPU-completion predicate and does not prove all128 skin outputs independent or warmed. Retain every readiness request. Only then begin fixed108 wall-clock slots, first8 warm, next100 measured. Off makes no upload request; uploads cycles five operations with at most one pending. Late slots execute and retain lateness, never drop or reschedule.",
+    "Each slot records external monotonic timestamps, actual request latency and reply bytes/events when selected, and GetProcessTimes Player CPU deltas using one owned process handle and unchanged creation identity. Record observer process CPU separately. Native simulation/render/driver threads are combined Player CPU, not pure upload CPU or child-tree memory.",
+    "Drain bounded raw stdout/stderr identically in both modes. After all measurement slots, request one renderer GPU sample in both modes and preserve its actual reply or unavailability, then normal close. This single endpoint GPU observation is outside CPU sampling and does not supply complete GPU frame timing. Complete CPU frame timing and full GPU profile remain NOT_RUN; do not infer physical end-to-end latency.",
+    "Report each repetition/mode separately: all100slot CPU/elapsed/lateness samples, measured request categories20each, nearest-rank summaries, total CPU per measured elapsed and observed Tick advances, then within-pair differences. No invented numerical overhead tolerance or qualification PASS. Fixed debug binary and common resource-decode and window-trace observers mean this measures incremental manual upload-read overhead on an ordinarily admitted window, not uninstrumented release performance.",
+    "All replies must retain original256event/512KiB limits and valid category-specific formats. Off must emit no unsolicited upload replies. Normal request-close witness, exit0, no forced cleanup, unchanged input hashes and completed108slots are functional collection requirements. A failure remains a failure; do not replace it with a favorable repeat.",
+    "This first measured full-animation scenario does not replace remaining2d/mixed/controller/texture-heavy profiles, human/MCP/GUI observation costs, memory trends, state parity or full R17/R18 qualification. Parent actual GPU parity and current delivery evidence remain separately scoped.",
+    "Before actors bind Python and Node executable/version/hash, the profile, actor, fixture and native source/binary identities. At readiness and after sampling read only the owned PID/birth window under observer-thread per-monitor-v2 DPI context, restore that context, record GetDpiForWindow and physical/logical client extent. Require frozen96dpi/1280x720 and unchanged geometry; never move/resize a window or alter display settings. Record cold-readiness time separately. v2 startup-contaminated samples remain intact; no retrospective reclassification."
+  ],
+  "limits": {
+    "wireBytesPerStream": 134217728,
+    "lineBytes": 8388608,
+    "cellSeconds": 90,
+    "nativeReplyBytes": 540672
+  },
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "priorFailures": [
+    "artifacts/engine-functional/r17-player-upload-observer-pair/matrix-1fnbykyl/result.json",
+    "artifacts/engine-functional/r17-player-upload-observer-pair/matrix-5j0r3sm4/result.json",
+    "artifacts/engine-functional/r17-player-upload-observer-pair/matrix-mlw4o9_e/result.json",
+    "artifacts/engine-functional/r17-player-upload-observer-pair/matrix-oiwtzps4/result.json"
+  ],
+  "routingCorrection": "v3 retains the supported v2 control14 routing and common observers; only the predeclared semantic readiness and metadata completeness change. Full CPU/GPU frame timing remains NOT_RUN.",
+  "priorEpoch": "artifacts/engine-functional/r17-player-upload-observer-pair/analysis-gt8eanyh/audit.json",
+  "readiness": {
+    "operation": "read-renderer-resources",
+    "maxAttempts": 100,
+    "deadlineSeconds": 30,
+    "pollIntervalMs": 100,
+    "successiveReadySnapshots": 2,
+    "expectedDpi": 96,
+    "physicalClient": [
+      1280,
+      720
+    ],
+    "logicalClient": [
+      1280,
+      720
+    ],
+    "models": {
+      "assets/r15-cube.obj": 2176,
+      "assets/r15-part-0.glb": 23056,
+      "assets/r15-part-1.glb": 23056,
+      "assets/r15-part-2.glb": 23056,
+      "assets/r15-part-3.glb": 23056
+    },
+    "windowTitle": "Neutral animation upload"
+  },
+  "identityCorrection": "v3 wrongly equated independently generated resource-decode/control owner and native simulation sourceSession. Retain100 readiness observations, zero sampling slots and forced owned-process cleanup as failed harness evidence. v4 verifies the response control owner, stable positive sourceGeneration and nonempty sourceSession across two advancing complete snapshots. No product or workload change, no numerical criterion change.",
+  "identitySourceBindings": {
+    "crates/player/src/main.rs": "d1ceb463172df750654d6283c24808226b6d586f55d2adf7bcc138b6b480221c",
+    "crates/player/src/native_player.rs": "bea7942a2930750feca0840663e266d901bc1702f2fe8aa036d929cf623235f4",
+    "crates/player/src/resource_decode_live.rs": "b869559fd89a86dd691f5ff0757f23d0998de975c8f1005ae480c6a4206ace8b",
+    "crates/player/src/player_control_stdio.rs": "2f670bd33172e6ccd8166342ee3d19627e4a198d5a27b1f36ed70b15bdc24904"
+  },
+  "windowCorrection": "v4 established two semantic ready snapshots but wrongly required exactly one visible top-level window per PID; Windows also returned a second owned window. Retain that zero-sample forced-cleanup harness failure without inferring the unknown helper class. v5 enumerates and records all visible owned candidates with title/class, selects exactly one with the immutable package project.name used by player_window_attributes, then validates physical extent/DPI. PID/creation identity and all timing/resource criteria remain unchanged."
+}

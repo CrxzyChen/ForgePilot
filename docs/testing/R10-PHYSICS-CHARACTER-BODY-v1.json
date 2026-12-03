@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P61-01",
+  "revision": "native-physics-character-body/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "cargo test --locked -p ai-game-physics --lib",
+  "requirements": [
+    "Provide body-bound read-only 3D character motion. Resolve position, capsule half-height/radius and collision groups from the resident body; the caller provides desired translation and controller settings only.",
+    "Only a stationary velocity-kinematic, non-sensor, single local-Y capsule with zero collider offset and upright world Y axis is supported. Reject dynamic/fixed bodies, other shapes, offset/tilted capsules and nonzero velocity explicitly.",
+    "Automatically exclude the queried body and sensors, retain its collision memberships/filter, and preserve the existing 256 collision-result bound.",
+    "The existing controller validates desired displacement <=10 per axis, offset, slope and snap settings. No shape, position or caller-selected collision layer override is accepted by the body-bound entrypoint.",
+    "For the existing wall/floor fixture, the body-bound result must exactly equal the independent virtual-capsule result: X displacement in [0,0.67], Z in [0.8,1.01], grounded=true and a wall contact; upward departure must clear grounded.",
+    "Changing the authoritative capsule radius changes collision correction; changing collision groups changes candidates. Restoring the solver checkpoint reproduces the result exactly.",
+    "Queries leave Tick, body pose/velocity, solver work and checkpoint identity unchanged. Query diagnostic counters may increase; rejected body configurations do not start a query.",
+    "This is an engine-only prerequisite for transaction-integrated character SDK and scene configuration, not completed character delivery or performance qualification."
+  ]
+}

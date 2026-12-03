@@ -1,0 +1,10 @@
+{
+  "identity": "r16-post-reply-allocation/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-LIsV9K/result.json",
+  "driverSource": "scripts/engine/check-r16-main-residency-range.ts",
+  "driverSha256": "ba4a7d0e82c8bc5a6203ab95f85ca6f4b24a0e7d0d3aa03c9ab33e0a61da3ac2",
+  "method": "Build current complete isolated Workbench; copy exact latest neutral project. Six cycles,120 distinct captures and32voices each;full legacy observer and MessagePort remain. Both main/renderer V8 allocation sampling65536bytes/32frames includes naturally collected objects;main naturalGC and heapspaces plus renderer Runtime.getHeapUsage. Capture profile-referenced actual script sources,source maps,all raw boundaries and source bindings. No forcedGC or heap snapshots.",
+  "purpose": "Locate remaining allocation callsites on current product after reference UTF8 and native reply buffer optimizations. Older profiles precede these edits.",
+  "limits": "DIAGNOSTIC ONLY; profiler perturbs memory and time. Sixcycles cannot qualify original30cycle/32MiB budget. No causal before/after RSS comparison or formal advancement."
+}

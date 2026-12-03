@@ -1,0 +1,25 @@
+{
+  "acceptanceId": "P60-03",
+  "version": "r10-player-save-io-faults/2",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Rust Player production save transaction on actual temporary filesystem; deterministic injected I/O failures, not power-loss durability",
+  "faults": [
+    "partial-write",
+    "sync",
+    "rename",
+    "rename-and-cleanup"
+  ],
+  "expectations": [
+    "Each failed replacement returns exactly one failed receipt with SAVE_WRITE_FAILED and matching request and slot identity",
+    "Original slot bytes remain identical and a subsequent production read returns the original payload",
+    "Ordinary cleanup removes incomplete temporary files; failed cleanup remains visible in diagnostics without replacing the primary failure",
+    "Successful replacement changes saved payload and leaves no temporary files",
+    "Truncated and integrity-corrupt files are rejected without changing their bytes",
+    "Fault injection is scoped to a test thread and absent from production binaries; no process-global environment override",
+    "For every injected write failure, SDK dispatch retries replay the same terminal receipt without another write, including after the consumer Tick fails",
+    "A failed consumer Tick rolls back receipt consumption; retry consumes the original failure exactly once",
+    "An explicit new SDK save request after recovery has a different ID, succeeds, and is consumed exactly once; cached success retries do not repeat I/O"
+  ],
+  "command": "node scripts/check-r10-player-save-io-faults.ts",
+  "qualification": "NOT_RUN"
+}

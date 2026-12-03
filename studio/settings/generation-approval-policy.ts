@@ -1,6 +1,5 @@
+import type { AssetGenerationApprovalPolicy } from '../contracts/commands/asset-jobs.ts';
 import { resolve } from 'node:path';
-
-import type { AssetGenerationApprovalPolicy } from '../workspace/studio-asset-job-broker.ts';
 
 type GenerationContext = {
   projectRoot: string | null;

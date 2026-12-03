@@ -1,0 +1,77 @@
+{
+  "identity": "r16-current-capability-audit/1",
+  "status": "SOURCE_AUDIT_NOT_CONTRACT_OR_ACCEPTANCE",
+  "round": "r16-game-ui-audio/1",
+  "formalProgress": "0/6",
+  "sourceHashes": {
+    "studio/compiler/native-ui-catalog.ts": "9a86b939d1e6a6c55e830a4e8851798212551b12def8cd059cf2e1cd6525fb1f",
+    "studio/compiler/native-ui-source.ts": "17d463afe237bdd1b212adea2a2869bcd4922b1b255811ee301e03468529e7ce",
+    "studio/compiler/native-ui-state-source.ts": "299d3d014885911956bf35af24503811aaa50c9d07b96d1b371affd19f90d4ee",
+    "studio/compiler/native-audio.ts": "82f2ee24869b216a8f5fd285517805e9c08bfc220a5005e5fe8aab8d1f93418d",
+    "studio/compiler/game-sdk-contract.ts": "e7df6e15c5ad82979ee4ba9bd63c3274cf2ef13a290a09a988bc4199b4d6b32d",
+    "sdk/game-sdk/description.ts": "8f4a927c5dd82ac820f7ad427391ec31e8a3347714fac0797c3dde9c9e661793",
+    "schemas/native-audio-source.schema.json": "dc3758afad3bd5a0aeff31d38bdca1c0db856e4583534a3643dea564f72693e3",
+    "crates/ui/src/document.rs": "789a7d33284f2e6f48655eb1f2110470688497d2fa14be9ab68c857423c3a533",
+    "crates/ui/src/session.rs": "0a5ac23c56d2603823ae7ee3cbee180c00c1f10695f7bd2f38b6eb0896875028",
+    "studio/electron/renderer/native-ui-surface.ts": "d2e7261cbc3cc30fcde727bab25bb2ed0cd6f829b6ad0e0fa9ecf24f7328aaaa",
+    "studio/electron/renderer/native-audio-output.ts": "2d349abc045a08e169d502c3b4870e271afe56e8ace5ef77670e5a8d0ee5be6f",
+    "crates/player/src/native_audio_output.rs": "a897c0bbc8e886407ca71ace545fa3e58dd7fdb7b6052e6774a4cb22c1f440f1",
+    "crates/player/src/native_ui_window.rs": "953c742babecbeb2ce55cfc9c5e369f6d3fa6b0ff06d07d930544ade6b188ccb",
+    "crates/player/src/unicode_text.rs": "eb2f39d6819fb9c7eff912571a1033c383f7ffd6cd569449368e4d88cb29af90"
+  },
+  "rows": [
+    {
+      "feature": "UI source, layout and incremental state",
+      "engine": "Document/1 supports panel, button and label; retained Session has semantic node lookup and viewport/state work counters.",
+      "compiler": "Catalog/1–/4 selection and state-document bindings exist.",
+      "guest": "Sole game-sdk/2; no new UI SDK has been installed by this audit.",
+      "studio": "NativeUiSurface retains DOM entries and accepts bounded patches, but cold replace creates every node including clipped rows.",
+      "player": "Native UI presentation consumes derived layout; existing text renderer uses bundled Noto Sans SC.",
+      "gap": "Freeze explicit image/font resource and document extensions; verify full list visibility strategy, focus route and source invalidation on both hosts."
+    },
+    {
+      "feature": "Chinese text and fallback",
+      "engine": "Document nodes contain text; no resource-specific font selector is present in the inspected Document/1 Node.",
+      "compiler": "Future font contract and invalid selection examples are not frozen.",
+      "guest": "Text writes must continue through permitted state/semantic commands, with no native font handles.",
+      "studio": "Browser surface support alone is not proof of portable glyph/fallback parity.",
+      "player": "Bundled font and 512-glyph cache exist; cache clears at capacity, and glyph lookup does not declare a missing-character fallback policy.",
+      "gap": "Freeze missing font/character outcomes, portable resource versions, bounded glyph lifetime and exact 100/150/200 percent DPI acceptance."
+    },
+    {
+      "feature": "Voice controls and shared decode",
+      "engine": "Existing committed voice timeline must remain authoritative; external playback is not solver or component rollback.",
+      "compiler": "Explicit native-scene-audio/1 under project/6–/9; bindings/1, 1–32 buses, 1–128 voices; pinned WAV verification and 256 MiB decoded admission.",
+      "guest": "ctx.readAudio and ctx.controlAudio exist in game-sdk/2. Controls require bound component write permissions, commit after callbacks, and are discarded on guest failure.",
+      "studio": "Bounded background load/decode, shared PCM entries, at most128 cursors, and host-supplied bus gain/mute exist.",
+      "player": "Background output consumer, shared residency and Rodio default-device sinks exist.",
+      "gap": "Freeze authoritative dynamic buses, basic spatial attenuation, explicit device selection/recovery, and actual device-output verification; playback counters alone are insufficient."
+    }
+  ],
+  "fixture": {
+    "id": "neutral-ui-audio-v1",
+    "listItems": 200,
+    "visibleRows": 20,
+    "audioVoices": 32,
+    "cycles": 30,
+    "dpiScales": [
+      1,
+      1.5,
+      2
+    ],
+    "seed": 1601
+  },
+  "next": "Freeze P84-01 exact content/API/backend/lifetime/cost/permission decisions and executable positive/negative examples; then P84-02 honest baseline. Existing implementation is reusable evidence only after current contract-specific execution.",
+  "pendingDecisions": [
+    "Image/font content schema and version routing",
+    "Font fallback and missing-glyph errors",
+    "List visible-row work and retained-object budgets",
+    "Bus/emitter/listener state ownership and precise attenuation",
+    "Host device selection and recovery protocol",
+    "Real audio capture identity and signal matching criteria",
+    "Frozen CPU/memory/queue/cold/hot/30-cycle thresholds"
+  ],
+  "acceptance": "NOT_RUN",
+  "capabilityRegistrationChanged": false,
+  "caution": "Static source inspection identifies reuse and gaps; it does not qualify five-layer delivery or actual UI/audio performance."
+}

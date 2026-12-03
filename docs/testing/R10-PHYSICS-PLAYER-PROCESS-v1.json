@@ -1,0 +1,10 @@
+{
+  "version": "r10-physics-player-process/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "expectations": [
+    "For each physical dimension, a separate writer test process advances 60 ticks, commits a Player /4 save, then records the uninterrupted state at tick 92",
+    "After writer exit, an independent reader test process opens the same source, restores tick 60, and continues 32 ticks",
+    "Reader complete physical checkpoint bytes, cached components and presentation equal the writer reference",
+    "Record process IDs and exit codes; tests do not launch or qualify a rendered window or installed release"
+  ]
+}

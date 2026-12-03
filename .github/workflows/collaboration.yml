@@ -1,0 +1,43 @@
+name: Collaboration baseline
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  windows-source:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install locked workspace dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Check source, plan, types, lint and licenses
+        run: npm run check:collaboration
+      - name: Run model and build preparation tests
+        shell: pwsh
+        run: >
+          node --test
+          studio/model/model-surface-inspection.test.ts
+          studio/workspace/build-camera-surface.test.ts
+          studio/workspace/build-scene-entry.test.ts
+          studio/workspace/mobile-startup-bounds.test.ts
+          studio/workspace/player-staging-budget.test.ts
+          studio/workspace/static-mesh-lod-cook.test.ts
+      - name: Build the desktop editor
+        run: npm run build:electron
+      - name: Check the native clock host
+        run: cargo check --locked -p studio-host-clock --bin studio-host-clock

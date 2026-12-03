@@ -1,0 +1,79 @@
+{
+  "identity": "n08-tick-preparation-boundaries/1",
+  "status": "MEASUREMENT_BEFORE_OPTIMIZATION",
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\tick-preparation-baseline-g8mse7px",
+  "sourceHashes": {
+    "crates/player/src/native_player.rs": "80870c594ac28748ddf51d91f36028aa8ccca0d32d667c9c578df144831fcf75",
+    "crates/player/src/native_player_worker.rs": "70f8152cf487a4e4da6628a561f35d554d0d03d492eea81cc7b6f7bb8c6046ac",
+    "crates/player/src/worker_cost_profile.rs": "1c8e272145282c0ea62c9dd301723d44a39692716c96f20da88407d9e9710987",
+    "crates/player/src/native_controller_projection.rs": "d9297603e07c04aa2714d42611cd4e552d76ccde851c7e1d56d30d12ce7e5342",
+    "crates/player/src/native_controller_palette.rs": "c937c58f662cb3beecf39a7a1ab875d08b32d2f93d37ecfecb2d9dedfe44cc1a",
+    "crates/engine-runtime/src/native_execution/animation_clock/presentation.rs": "d6dd3962717860ba43a397d0a474177ace52cbc4099b14d6ef3f1c071f6df9da"
+  },
+  "ordinaryBuild": "artifacts/engine-product/N08/host-services-verification-9k721yst/after/build-binding.json",
+  "stages": [
+    "inputAdmission",
+    "runtimeExecution",
+    "projectionDelta",
+    "displayConversion",
+    "cameraLodUiAudio",
+    "poseRequests",
+    "poseSampling",
+    "poseAdmission",
+    "snapshot",
+    "controllerFrame",
+    "outputAdmission"
+  ],
+  "measurement": {
+    "selection": "Existing AI_GAME_PLAYER_WORKER_PROFILE, default off",
+    "maxTicks": 3600,
+    "units": "elapsed wall milliseconds, not thread CPU",
+    "identity": "before/after session, revision, tick",
+    "boundary": "Worker command begins through reply construction; excludes dispatch/channel wait and GPU presentation",
+    "residual": "Explicit total minus measured phases; failed phases remain partial, never qualified",
+    "qualification": "Diagnostic only; separate observer-off ordinary input/frame/lifecycle validation required"
+  },
+  "dependencies": {
+    "required": [
+      "authoritative input order and simulation commit",
+      "world-dependent reads captured on runtime owner",
+      "immutable session/revision/tick identity",
+      "output byte accounting and bounded queues",
+      "failed session rejection and ordered reliable events"
+    ],
+    "candidates": [
+      "pure detached palette/visual preparation with no world access",
+      "unconsumed diagnostic materialization",
+      "unchanged resource-derived computation"
+    ],
+    "prohibited": [
+      "second gameplay world",
+      "unbounded preparation queue",
+      "skip authoritative ticks or release events",
+      "mixed-generation poses/resources",
+      "hide work by moving it outside measured total",
+      "remove validation or failure propagation"
+    ]
+  },
+  "retainedFailures": [
+    "studio-pose-input-Gyq4IV/capture-TYLMIN HELD_POSE_NOT_DISTINCT: cause unassigned; zero latency samples",
+    "N08-02 full matrix not qualified",
+    "N08-03 60-minute stability not run"
+  ],
+  "acceptance": {
+    "cpuFrameP95Ms": 16.7,
+    "softwareInputP95Ms": 100,
+    "cadenceHz": 60,
+    "ordinaryHosts": [
+      "Player",
+      "Studio"
+    ],
+    "lifecycle": [
+      "pause/step/resume",
+      "restore/scene replacement",
+      "cancel/close/retirement",
+      "stale results rejected"
+    ],
+    "physicalInputToPhoton": "NOT_RUN"
+  }
+}

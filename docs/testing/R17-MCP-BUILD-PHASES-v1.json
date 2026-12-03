@@ -1,0 +1,13 @@
+{
+  "identity": "r17-mcp-build-phases/1",
+  "contract": "docs/design/R17-MCP-BUILD-PHASES-v1.json",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "baselineDelivery": "artifacts/engine-functional/r17-player-diagnostic-commands-v8/prepared-q6Mhx8/prepared.json",
+  "entries": ["source-mcp", "packaged-mcp"],
+  "presets": ["2d", "3d", "mixed"],
+  "profiles": ["development", "release"],
+  "observerRequestTimeoutMs": 90000,
+  "observerWireBytesPerProcess": 16777216,
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

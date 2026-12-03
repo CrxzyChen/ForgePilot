@@ -1,0 +1,15 @@
+{
+  "revision": "r10-studio-audio-revision/1",
+  "acceptanceId": "P60-02",
+  "relatedAcceptance": "P62-01",
+  "fixture": "Existing native audio snapshot with identical voice timeline and revised resource content hash",
+  "expected": [
+    "Resource version change stops the old cursor immediately and loads/decodes the new version once",
+    "An unchanged resource identity preserves the cursor and PCM",
+    "Resource removal cannot keep playing the old PCM and emits NATIVE_AUDIO_RESOURCE_MISSING",
+    "A late old-version load cannot decode, publish or start after a newer version supersedes it"
+  ],
+  "command": "node scripts/check-r10-studio-audio-output.ts",
+  "device": "Injected device with actual bounded WAV read; not signal or hardware qualification",
+  "performanceQualification": false
+}

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync,mkdtempSync,writeFileSync } from 'node:fs';
+import { join,resolve } from 'node:path';
+import { hashFile } from '../engine/evidence.ts';
+import { rustInputs,verifiedRustRegression } from '../r10/architecture-rust-regression.ts';
+const rust=verifiedRustRegression();mkdirSync('artifacts/engine-product/N04',{recursive:true});const out=mkdtempSync(resolve('artifacts/engine-product/N04/player-release-build-'));
+const hashes=Object.fromEntries([...rustInputs(),import.meta.filename].map(p=>[p,hashFile(p)]));
+const args=['build','--locked','--release','-p','ai-game-player','--bin','ai-game-player'];
+const child=spawnSync('cargo',args,{encoding:'utf8',windowsHide:true,timeout:900000,maxBuffer:16*1024*1024});writeFileSync(join(out,'cargo.log'),child.stdout+'\n'+child.stderr);
+const changedInputs=Object.entries(hashes).filter(([p,h])=>hashFile(p)!==h),binary=resolve('target/release/ai-game-player.exe');const status=child.status===0&&!child.error&&!changedInputs.length?'PASS':'FAIL';
+writeFileSync(join(out,'result.json'),JSON.stringify({identity:'engine-current-player-functional-build/1',status,command:['cargo',...args],exit:child.status,error:child.error?.message,hashes,changedInputs,binaries:status==='PASS'?{[binary]:hashFile(binary)}:{},rustReport:rust.report,log:join(out,'cargo.log'),logHash:hashFile(join(out,'cargo.log')),scope:'Current-source Release Player build for ordinary functional window checks; no packaging, installation, publication or performance qualification.'},null,2));console.log(JSON.stringify({out,status,binary}));assert.equal(status,'PASS');

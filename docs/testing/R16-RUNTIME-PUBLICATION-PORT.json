@@ -1,0 +1,28 @@
+{
+  "identity": "r16-runtime-publication-port/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "sources": {
+    "studio/electron/main.ts": {
+      "source": "artifacts/engine-functional/r16-runtime-port/original-0.txt",
+      "sha256": "6f8692977b6f311c3074502f71da55068ecb3e5781f4a866a9a75fca612a64a6"
+    },
+    "studio/electron/preload.ts": {
+      "source": "artifacts/engine-functional/r16-runtime-port/original-1.txt",
+      "sha256": "aafb32e124d0ad698a483b521633041621667e51e511103bb05ab64cebe90fa5"
+    },
+    "studio/electron/contracts.ts": {
+      "source": "artifacts/engine-functional/r16-runtime-port/original-2.txt",
+      "sha256": "79c98a67fb03b75a1e2a961e525b22e9c5209361563b2f02b8aa12c557c9709f"
+    },
+    "studio/electron/renderer/Workbench.tsx": {
+      "source": "artifacts/engine-functional/r16-runtime-port/original-3.txt",
+      "sha256": "757df588c6a995bb8c0bcbaf8f89b5b5552091caf76edb2aec93df9fbdd3d29e"
+    }
+  },
+  "target": "Ordinary Workbench runtime publication listener receives unchanged RuntimePublicationDelivery directly through a dedicated main-world MessagePort. Same applyRuntimePublication, payload ownership, subscription refresh and authoritative ticks. Legacy onRuntimeState/onRuntimePublication APIs and their current diagnostic listeners remain supported without altered semantics.",
+  "ownership": "One active primary publication port per main Studio window and current workspace identity/root. Renderer owns port and opaque UUID subscription ID. Main owns sender and outstanding serial count; at most256unacknowledged publication messages and no additional queue. ACK follows synchronous consumer invocation, independent of UI painting ACK. Existing shared publication producer remains authoritative; requested refresh rebuilds its original full baseline.",
+  "authorization": "Open/close IPC validates current mainWindow webContents, exact top frame and renderer URL, current root and workspace lifetime. Do not expose ipcRenderer. Preload forwards only a port/control event matching its pending UUID. Renderer accepts only same-window matching handoff; stale/duplicate ports close. Private refresh/ack records have exact version/keys/types and monotonic sequence.",
+  "lifecycle": "No delivery until first refresh. Ready/refresh ack handshake resolves in bounded5seconds. Cancel before handoff closes late ports. Dispose clears timers/listeners/pending promises and closes main owner by UUID; stale close cannot retire replacement. Workspace disposal/change, main frame navigation/reload, crash, port close, malformed controls, sender failure, overflow and consumer exception retire owner and report an explicit error. No silent old-IPC fallback, unbounded queue, dropped Tick success or GPU/renderer restart.",
+  "verification": "Freeze original actual preload interface failure. Exercise production core owner with bounded fake endpoints for ordering, readiness, exact control rejection, overflow, current-owner invalidation and disposal. Exercise real context-isolated sandboxed Electron with production preload/main registration/renderer helper, authentic frame/root rejection, cancel/handoff/replacement, refresh, stop/reopen and original decoder including binary controller transport. Run original subscription/store/publication regression and full current Workbench6then30onlyif6passes; no change to32MiB/120distinctframes criteria.",
+  "limits": "Prior isolated allocation median38.1042913367%reduction is a mechanism result, not proof of live product/RSS success. Preserve48.26953125MiB six and120.984375MiB long failures. No installation/publication. Formal32/48, R16 2/6, qualificationNOT_RUN."
+}

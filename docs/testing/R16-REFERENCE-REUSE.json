@@ -1,0 +1,11 @@
+{
+  "identity": "r16-reference-reuse/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "source": "artifacts/engine-functional/r16-reference-reuse/original-language-service.ts",
+  "sha256": "3f8cffc799454cbe8c05d239aacfcac4d1d5e143db592819d900faab88249168",
+  "work": "After warm query,30 unchanged reference queries must parse zero source JSON documents. Fresh filesystem enumeration and content reads remain mandatory. Original reference graph/filter/order/UTF16 locations must equal frozen implementation.",
+  "ownership": "One complete index entry per StudioLanguageService/project. Record exact text content digests plus existence for every actually-read dependency,including script/schema paths outside text discovery. Validate current discovery and every dependency on each query;never rely on size/mtime. Cache serialized index only,so returned values remain independently owned.",
+  "bounds": "At most512 discovered paths and512 dependency paths;at most1048576 UTF16 code units in stored path metadata and1048576 UTF16 code units serialized index. Oversize/malformed/read-failure or inconsistent rereads do not populate cache. No source trees/whole source text retained.",
+  "invalidations": "Same-size/same-mtime changes,script message references,missing→present/deleted script/schema,scene add/delete/rename,components/runtime changes,malformed→valid,filters,caller mutation and project isolation. No skipping directory or content checks.",
+  "limits": "Work reduction is not RSS qualification. Preserve122.89453125MiB long FAIL. Run original language-position regression and current Studio lifecycle after implementation;do not modify formal progress on narrow passes."
+}

@@ -1,0 +1,13 @@
+{
+  "revision": "r10-ui-source-async/1",
+  "scope": "Nonblocking file IO and async hash during source admission; not a latency qualification",
+  "extends": "R10-UI-SOURCE-LOADING-v1.json",
+  "cases": [
+    "All source loading and real native process cases remain valid",
+    "Cancellation after opening starts rejects before transport creation",
+    "Exactly 4 MiB source accepted and hashed exactly; one extra byte rejected",
+    "Loading yields to event-loop work; no claim about JSON parse latency"
+  ],
+  "readChunkBytes": 65536,
+  "qualification": "NOT_RUN"
+}

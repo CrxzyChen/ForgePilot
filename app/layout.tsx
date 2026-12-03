@@ -13,9 +13,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'AI Game Studio · Round 05 Control',
+  icons: { icon: '/favicon.svg' },
+  title: 'ForgePilot · 引擎成品开发',
   description:
-    'AI Game Studio 让 Copilot 把方块 Tank 升级成正式完整游戏的阶段门禁、AI 控制边界与开发进度。',
+    '从当前代码起点建设原生游戏引擎：开发里程碑、交付清单、验收条件与实际进度。',
 };
 
 export default function RootLayout({

@@ -1,0 +1,20 @@
+{
+  "identity": "r16-dpi-spare-retirement/2",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "product": "studio/electron/renderer/native-ui-surface-v2.ts",
+  "source": "artifacts/engine-functional/r16-dpi-spare-retirement/original.ts",
+  "sha256": "4d03c003d0e423948b9e48d8e9e47ec4d9949deaa174db96f86f4453ccb94634",
+  "candidate": "artifacts/engine-functional/r16-dpi-spare-retirement/candidate.ts",
+  "candidateSha256": "81b85e4e34a1217a38c3ccb65130708f4c83d9d1e7154cf521e3450b2bc6bd7d",
+  "before": "        prior.run = undefined;\n        this.#spares.set(id, prior);",
+  "after": "        prior.run = undefined;\n        // Old-DPI storage must be resized before reuse; retain the empty canvas.\n        if (dpiChanged && prior.canvas) {\n          prior.canvas.width = 0;\n          prior.canvas.height = 0;\n        }\n        this.#spares.set(id, prior);",
+  "scope": "Only after every changed leaf has staged successfully and old live leaf is replaced, zero detached old-DPI spare backing dimensions. Retain per-owner HTMLCanvas/DOM and ordinary same-DPI storage reuse; no pools, cap changes or workload changes.",
+  "cases": [
+    "Original real preload reset/delta/ACK/throwing-consumer atomic-retirement assertions retained.",
+    "Six live DPI transitions1/1.5/2/1/2/1.5: detached old-DPI storage0pixels; current live pixels unchanged.",
+    "Following same-DPI full repaint retains useful spare storage, no further canvas creations, exact live pixels/geometry/markup/work versus baseline."
+  ],
+  "adoption": "Isolated candidate only until original assertions, exact pixels and meaningful retained pixel reduction pass; canvas dimensions are logical backing estimates, not native GPU RSS or full qualification. Distinct full-workload measurement remains necessary for RSS qualification.",
+  "qualification": "NOT_RUN",
+  "precondition": "Initialize local surface to DPI2 before six measured transitions1/1.5/2/1/2/1.5. Original run had initialDPI1 and first1 step was same-DPI, so original bound assertion correctly failed. Both initial driver/contract and failed receipts retained; no bound/pixel/atomicity assertion changed."
+}

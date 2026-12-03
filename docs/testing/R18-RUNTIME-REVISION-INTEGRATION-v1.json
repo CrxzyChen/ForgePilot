@@ -1,0 +1,35 @@
+{
+  "identity": "r18-runtime-revision-integration/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "originalCases": [
+    "P91-01-C2",
+    "P91-01-C3",
+    "P92-01-C2",
+    "P92-01-C3",
+    "P92-01-C4"
+  ],
+  "fixture": "D:\\game-creator\\artifacts\\engine-functional\\r18-runtime-revision-integration\\prepared-uctx4rts\\fixture.json",
+  "fixtureSha256": "75dc2199a01a97fdb1747489905d729607e0faf0f9ff7acb321c42c722cdb623",
+  "preparedDelivery": "D:\\game-creator\\artifacts\\engine-functional\\r17-ordinary-approval-isolation\\delivery-0Kh1UD\\prepared.json",
+  "seed": 1801,
+  "presets": [
+    "3d",
+    "mixed",
+    "2d"
+  ],
+  "hosts": [
+    "Studio ordinary command registry/native worker",
+    "ordinary private Rust/Electron MCP"
+  ],
+  "reuseActor": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-runtime-revision-integration\\prepared-uctx4rts\\check-r17-runtime-revision-integration.mjs",
+    "sha256": "e3fc0cb6bbcbc34025159cc187c177f8b4bcdfdebc6c88aed618e372d3873ef6"
+  },
+  "scope": "Full-size authored combined sources,1024 static objects/32 actors/4 parts. Source/resource corruption, record/replay identity, preserved paused state on recording preflight failure, failed owner retirement without recording, stale guard rejection, source restoration. This does not cover GPU, physical devices, cancellation/queue overload or all original criteria.",
+  "sourceChange": "Change the authored audio bus volume to0.5; the combined SDK deliberately overwrites UI text at Tick0, so a static UI text edit cannot be an observation oracle. All original failure/recovery assertions retained.",
+  "reasonExistingEvidenceInsufficient": "R17 revision checks did not include the full R18 controller/UI/audio/navigation composition or these authored changes. Reuse the existing test mechanism, execute missing combination once per host/preset.",
+  "stopCondition": "Six complete preset/host cells and normal host cleanup; preserve every failure. No timing qualification and no repetition of approval/build/GUI journeys.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "preparedDeliverySha256": "0d5fe69432681fc2a628ac1a3ada8ce984027ba82c3a03c8c0eea8d74a774e25"
+}

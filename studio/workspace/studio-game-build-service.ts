@@ -1,39 +1,61 @@
-import { createHash } from 'node:crypto';
+import { prepareCameraSurface } from './build-camera-surface.ts';
+import type { SourceHandoff } from '../contracts/source-handoff.ts';
+import { verifySourceHandoff } from './source-handoff.ts';
+import { embeddedModelImages } from '../contracts/android-build.ts';
+import { inspectEmbeddedModel } from './binary-review-inspection.ts';
+import {desktopTarget, type DesktopTarget} from '../contracts/desktop-target.ts';
+import {rejectRestrictedBuild} from './restricted-platform-preflight.ts';
+import {writePortablePackageZip} from './portable-package-archive.ts';
+import { workspaceSyncCostPhase as costPhase } from './workspace-command-cost.ts';
+import { createNativePlayerPackagePreparer } from './player-build-service.ts';
+import { prepareNativeTextures } from './native-texture-preparation.ts';
+import { prepareBuildMeshLod, stageMeshLodDelivery } from './build-static-mesh-lod.ts';
+import { prepareSceneEntry } from './build-scene-entry.ts';
+import { prepareShadowFocus } from './build-shadow-focus.ts';
+import { createHash, randomBytes } from 'node:crypto';
+import { animationDeliveryClosure } from '../animation/animation-delivery-closure.ts';
 import { spawnSync } from 'node:child_process';
 import {
+  closeSync,
+  chmodSync,
+  constants,
   copyFileSync,
   cpSync,
   existsSync,
+  lstatSync,
   mkdirSync,
+  openSync,
   readFileSync,
   readdirSync,
+  renameSync,
   rmSync,
   statSync,
   writeFileSync,
 } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { basename, dirname, join, posix, relative, resolve } from 'node:path';
 
 import { readProjectManifest } from '../project/project-schema.ts';
-import { ProjectError } from '../project/project-types.ts';
-import { ProjectScriptRuntime } from '../runtime/project-script-runtime.ts';
-import { runtimeProjectRevision } from '../runtime/runtime-input-log.ts';
-import {
-  readPackageVerification,
-  verifyGamePackage,
-} from './game-package-verification.ts';
-import type { SceneDocument } from './scene-authoring-service.ts';
+import { ProjectError } from '../contracts/project.ts';
+import { assertJsonReturnBudget } from '../contracts/json-return-budget.ts';
+import { gameBuildExecutableName, gameBuildExecutablePath, packagedAssetManifest, packagedBuildManifest, reserveGameBuildOutput, retireSupersededGameBuildOutput } from './game-build-output.ts';
+import { assertWorkspaceSourcesReadable } from './transactions/read-guard.ts';
+import { withWorkspaceWriteLock } from './workspace-write-lock.ts';
+import { captureRuntimeProjectRevision, runtimeProjectRevision } from '../runtime-host/runtime-input-log.ts';
+import { readPackageVerification, verifyGamePackage } from './game-package-verification.ts';
 
 export type GameBuildProfile = 'development' | 'release';
 
 export type GameBuildReport = {
   ok: true;
   kind: 'ai-game-kernel/game-build';
+  /** Execution identity; content equivalence is represented by reproducibleCoreHash. */
+  buildId: string;
   profile: GameBuildProfile;
   projectId: string;
   projectRevision?: string;
   gameVersion: string;
   engineVersion: string;
-  target: 'windows-x86_64';
+  target: DesktopTarget;
   packageName: string;
   outputDirectory: string;
   executable: string;
@@ -61,16 +83,48 @@ export type GameBuildReport = {
 };
 
 type PlayerPackagePreparation = {
+  nativeResources?: import('../contracts/runtime-session-protocol.ts').RuntimeAssetReference[];
+  animationClosure: ReturnType<typeof animationDeliveryClosure>;
+  fontClosure?: {version:"text-font-closure/1";files:Array<{path:string;sha256:string;bytes:number}>};
   payload: Record<string, unknown>;
-  reachableAssets: Set<string>;
+  modelExports: Record<string, unknown>[];
   reachability: GameBuildReport['reachability'];
 };
+
+const BUILD_REPORT_BUDGET_BYTES = 256 * 1024;
+function assertBuildReportReturnBudget(
+  report: GameBuildReport,
+  operation: 'build.windows' | 'build.native' | 'build.read_report',
+  profile: GameBuildProfile,
+): void {
+  const details = {
+    operation,
+    profile,
+    maxReturnedBytes: BUILD_REPORT_BUDGET_BYTES,
+    ...(operation !== 'build.read_report'
+      ? { buildId: report.buildId, outputDirectory: report.outputDirectory }
+      : {}),
+  };
+  assertJsonReturnBudget(report, BUILD_REPORT_BUDGET_BYTES, {
+    exceeded: () => new ProjectError(
+      'BUILD_REPORT_BUDGET_EXCEEDED',
+      '完整构建报告超过 256 KiB，未返回成功报告；请缩小构建范围或开发包诊断文件清单。',
+      details,
+    ),
+    invalid: () => new ProjectError(
+      'BUILD_REPORT_INVALID',
+      '构建报告必须是无循环的普通 JSON 数据。',
+      details,
+    ),
+  });
+}
 
 export type StudioGameBuildServiceOptions = {
   projectRoot: string;
   kernelCliPath?: string;
   runtimeExecutablePath: string;
-  scriptHostPath?: string;
+  /** Host-selected engine font for UI2 compilation. */
+  uiFontPath?: string;
   engineVersion: string;
 };
 
@@ -83,8 +137,20 @@ const EXCLUDED_CLASSES = [
   '.aigame cache/audit/recovery data',
   'tests and replays (Release)',
   'source-only and draft assets',
-  'TypeScript source and source maps',
+  'TypeScript source and source maps (except Development diagnostics)',
 ];
+
+// Diagnostic files share the package's private-data boundary. cpSync's default
+// recursive copy otherwise includes local credentials and recreates links.
+function admitDiagnosticCopy(path: string): boolean {
+  const name = basename(path).toLowerCase();
+  if (['.git', '.ai', '.codex', '.agents', '.aigame', 'node_modules', 'agents.md'].includes(name) ||
+      name === '.env' || name.startsWith('.env.')) return false;
+  const info = lstatSync(path);
+  if (info.isSymbolicLink() || (!info.isDirectory() && !info.isFile()))
+    throw new ProjectError('BUILD_DIAGNOSTIC_LINK_UNSUPPORTED', '开发包诊断只接受普通文件和目录。');
+  return true;
+}
 
 function sha256(path: string): string {
   return createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -104,42 +170,63 @@ function portableName(name: string): string {
   return value || 'AI-Game';
 }
 
-function stringsIn(value: unknown): string[] {
-  if (typeof value === 'string') return [value];
-  if (Array.isArray(value)) return value.flatMap(stringsIn);
-  if (value && typeof value === 'object') {
-    return Object.values(value as Record<string, unknown>).flatMap(stringsIn);
+function matchesPublishedPackage(report: GameBuildReport): boolean {
+  const {outputDirectory: bundle, zipPath, files} = report;
+  if (!files || typeof files !== 'object' || !report.zipSha256) return false;
+  const entries = readdirSync(bundle, {recursive: true, withFileTypes: true});
+  const expected = new Set([...Object.keys(files), 'BUILD-MANIFEST.json']);
+  // Development copies these two source directories even when they are empty.
+  const directories = new Set<string>(report.profile === 'development'
+    ? ['diagnostics', 'diagnostics/tests', 'diagnostics/replays'] : []);
+  for (const path of expected)
+    for (let parent = posix.dirname(path); parent !== '.' && !directories.has(parent); parent = posix.dirname(parent))
+      directories.add(parent);
+  for (const entry of entries) {
+    const path = join(entry.parentPath, entry.name);
+    const name = relative(bundle, path).replaceAll('\\', '/');
+    if (entry.isDirectory()) {
+      if (!directories.has(name)) return false;
+      continue;
+    }
+    if (!entry.isFile() || !expected.delete(name)) return false;
+    if (name === 'BUILD-MANIFEST.json') {
+      if (readFileSync(path, 'utf8') !== JSON.stringify(packagedBuildManifest(report), null, 2) + '\n') return false;
+    } else if (sha256(path) !== files[name]) return false;
   }
-  return [];
+  return expected.size === 0 && sha256(zipPath) === report.zipSha256;
+}
+
+function describeBuildFailure(error: unknown) {
+  return {
+    code: error instanceof ProjectError ? error.code
+      : error instanceof Error ? (error as NodeJS.ErrnoException).code ?? error.name : 'UNKNOWN',
+    message: error instanceof Error ? error.message : String(error),
+    ...(error instanceof ProjectError && error.details !== undefined ? { details: error.details } : {}),
+  };
 }
 
 export class StudioGameBuildService {
   readonly #root: string;
   readonly #runtimeExecutablePath: string;
-  readonly #scriptRuntime: ProjectScriptRuntime;
   readonly #engineVersion: string;
+  readonly #preparePlayer: ReturnType<typeof createNativePlayerPackagePreparer>;
 
   constructor(options: StudioGameBuildServiceOptions) {
     this.#root = resolve(options.projectRoot);
     this.#runtimeExecutablePath = resolve(options.runtimeExecutablePath);
-    this.#scriptRuntime = new ProjectScriptRuntime({
-      projectRoot: this.#root,
-      scriptHostPath:
-        options.scriptHostPath ??
-        join(
-          dirname(this.#runtimeExecutablePath),
-          process.platform === 'win32'
-            ? 'project-script-host.exe'
-            : 'project-script-host',
-        ),
-    });
     this.#engineVersion = options.engineVersion;
+    this.#preparePlayer = createNativePlayerPackagePreparer({
+      imageInspectorExecutable: this.#runtimeExecutablePath,
+      uiFontPath: options.uiFontPath,
+    });
   }
 
-  execute(
-    command: 'build.windows' | 'build.read_report' | 'release.package',
-    input: { profile?: GameBuildProfile } = {},
-  ): GameBuildReport {
+  async execute(
+    command: 'build.windows' | 'build.native' | 'build.read_report' | 'release.package',
+    input: { profile?: GameBuildProfile; target?: unknown; source?: SourceHandoff } = {},
+  ): Promise<GameBuildReport> {
+    if(command==='build.windows'&&process.platform!=='win32')throw new ProjectError('BUILD_TARGET_MISMATCH','build.windows requires a Windows host; use build.native.');
+    if (Object.hasOwn(input, 'target')) rejectRestrictedBuild(this.#runtimeExecutablePath, input.target);
     const profile: GameBuildProfile =
       command === 'release.package'
         ? 'release'
@@ -151,166 +238,467 @@ export class StudioGameBuildService {
       );
     }
     if (command === 'build.read_report') return this.readReport(profile);
+    if (input.source !== undefined) return this.build(profile, input.source);
     return this.build(profile);
   }
 
-  build(profile: GameBuildProfile): GameBuildReport {
-    const projectRevision = runtimeProjectRevision(this.#root);
+  #building = false;
+  async build(profile: GameBuildProfile, source?: SourceHandoff, textureDelivery?: typeof embeddedModelImages): Promise<GameBuildReport> {
+    if (this.#building)
+      throw new ProjectError('BUILD_BUSY', '当前项目已有正在运行的构建。');
+    this.#building = true;
+    try {
+      return await this.#build(profile, source, textureDelivery);
+    } finally {
+      this.#building = false;
+    }
+  }
+
+  async #build(profile: GameBuildProfile, source?: SourceHandoff, textureDelivery?: typeof embeddedModelImages): Promise<GameBuildReport> {
+    const target=desktopTarget(process.platform,process.arch),os=target.split('-')[0]!;
+    assertWorkspaceSourcesReadable(this.#root);
+    const snapshot = costPhase('build-source-revision', () => captureRuntimeProjectRevision(this.#root));
+    const projectRevision = snapshot.revision;
+    verifySourceHandoff(this.#root, source);
     if (!existsSync(this.#runtimeExecutablePath)) {
       throw new ProjectError(
         'BUILD_TOOLCHAIN_MISSING',
         'Studio 安装缺少通用 ai-game-player Runtime。',
       );
     }
-    const manifest = readProjectManifest(
+    if(process.platform!=='win32'){
+      const probe=spawnSync(this.#runtimeExecutablePath,['--native-target-profile'],{encoding:'utf8',timeout:5000,maxBuffer:64*1024,windowsHide:true});
+      const abi=os==='linux'?'gnu':'darwin';
+      let actual;try{actual=JSON.parse(probe.stdout);}catch{}
+      if(probe.status!==0||actual?.version!=='native-target/1'||actual.os!==os||actual.arch!==target.slice(os.length+1)||actual.abi!==abi)throw new ProjectError('BUILD_TARGET_MISMATCH','Trusted Player must match this native OS and architecture.');
+    }
+    const manifest = costPhase('build-manifest-read', () => readProjectManifest(
       join(this.#root, 'project.aigame.json'),
-    );
+    ));
     const buildConfigPath = join(
       this.#root,
       'build',
-      `windows.${profile}.json`,
+      `${os}.${profile}.json`,
     );
     const fallbackConfigPath = join(
       this.#root,
       'build',
-      'windows.release.json',
+      process.platform==='win32'?'windows.release.json':'desktop.release.json',
     );
     const configPath = existsSync(buildConfigPath)
       ? buildConfigPath
       : fallbackConfigPath;
-    const config = JSON.parse(readFileSync(configPath, 'utf8')) as {
-      version?: string;
-    };
+    let config: { version?: string };
+    try {
+      config = costPhase('build-config-read', () => JSON.parse(readFileSync(configPath, 'utf8')) as {
+        version?: string;
+      });
+    } catch (cause) {
+      const invalidJson = cause instanceof SyntaxError;
+      throw new ProjectError(
+        invalidJson ? 'BUILD_CONFIG_INVALID' : 'BUILD_CONFIG_READ_FAILED',
+        invalidJson ? '构建配置不是有效 JSON。' : '无法读取构建配置。',
+        {
+          operation: process.platform==='win32'?'build.windows':'build.native',
+          profile,
+          path: relative(this.#root, configPath).replaceAll('\\', '/'),
+          cause: {
+            code: cause instanceof Error
+              ? (cause as NodeJS.ErrnoException).code ?? cause.name
+              : 'UNKNOWN',
+            message: cause instanceof Error ? cause.message : String(cause),
+          },
+        },
+      );
+    }
     const gameVersion = config.version ?? '0.1.0';
-    const prepared = this.#playerPackage(
+    const prepared = await this.#playerPackage(
       manifest.id,
       manifest.name,
       gameVersion,
       manifest.entry.scene,
     );
-    const playerPackage = prepared.payload;
-
-    const packageName = `${portableName(manifest.name)}-${gameVersion}-${profile}-win-x64`;
-    const profileRoot = this.#outputRoot(profile);
-    const bundle = join(profileRoot, packageName);
-    this.#assertOutput(bundle);
-    mkdirSync(profileRoot, { recursive: true });
-    rmSync(bundle, { recursive: true, force: true });
-    mkdirSync(join(bundle, 'game'), { recursive: true });
-
-    const executableName =
-      profile === 'release'
-        ? `${manifest.name}.exe`
-        : `${manifest.name} Development.exe`;
-    copyFileSync(this.#runtimeExecutablePath, join(bundle, executableName));
-    writeFileSync(
-      join(bundle, 'game', 'player-package.json'),
-      `${JSON.stringify(playerPackage, null, 2)}\n`,
-      'utf8',
-    );
-    this.#copyRuntimeAssets(bundle, prepared.reachableAssets);
-    if (profile === 'development') {
-      for (const directory of ['tests', 'replays']) {
-        if (existsSync(join(this.#root, directory))) {
-          cpSync(
-            join(this.#root, directory),
-            join(bundle, 'diagnostics', directory),
-            { recursive: true },
-          );
-        }
-      }
-    }
-
-    writeFileSync(
-      join(bundle, 'THIRD-PARTY-NOTICES.txt'),
-      'AI Game Kernel runtime: MIT OR Apache-2.0.\nwgpu, winit, serde and transitive Rust dependencies retain their upstream licenses.\nProject assets and Scene documents: project-owned or appropriately licensed content.\n',
-      'utf8',
-    );
-    writeFileSync(
-      join(bundle, 'SIGNING-LIMITATION.txt'),
-      'This MVP Windows package is unsigned. Public distribution requires an organization code-signing certificate and installer reputation workflow.\n',
-      'utf8',
-    );
-    writeFileSync(
-      join(bundle, 'README.txt'),
-      `${manifest.name}\n\nRun ${executableName}. Controls follow the game's authored input bindings and in-game help. Escape is a game action, not a forced exit. Close the window to exit; Q also exits when the project has not bound it. This portable player contains the generic wgpu renderer and sandboxed project script runtime. It does not require AI Game Studio, Codex, Node.js, Rust, source files, tests, credentials, or an engine checkout. Delete this folder to uninstall.\n`,
-      'utf8',
-    );
-    this.#writeProvenance(bundle, prepared.reachableAssets);
-
-    const payloadHashes = Object.fromEntries(
-      filesBelow(bundle).map((path) => [
-        relative(bundle, path).replaceAll('\\', '/'),
-        sha256(path),
-      ]),
-    );
-    const reproducibleCoreHash = createHash('sha256')
-      .update(JSON.stringify(payloadHashes))
-      .digest('hex');
-    const report: GameBuildReport = {
-      ok: true,
-      kind: 'ai-game-kernel/game-build',
-      profile,
-      projectId: manifest.id,
-      projectRevision,
-      gameVersion,
-      engineVersion: this.#engineVersion,
-      target: 'windows-x86_64',
-      packageName,
-      outputDirectory: bundle,
-      executable: executableName,
-      zipPath: `${bundle}.zip`,
-      zipSha256: null,
-      fileCount: Object.keys(payloadHashes).length + 1,
-      reproducibleCoreHash,
-      files: payloadHashes,
-      excludedClasses: EXCLUDED_CLASSES,
-      diagnosticsIncluded: profile === 'development',
-      signing: 'unsigned-portable-mvp',
-      reachability: prepared.reachability,
-      diagnostics: prepared.reachability.orphanedAssets.map((path) => ({
-        code: 'BUILD_ASSET_ORPHANED',
-        severity: 'warning' as const,
-        path,
-        message: `资源未从入口 Scene 到达，已从包中排除：${path}`,
-      })),
-    };
-    writeFileSync(
-      join(bundle, 'BUILD-MANIFEST.json'),
-      `${JSON.stringify({ ...report, outputDirectory: '.', zipPath: `${packageName}.zip` }, null, 2)}\n`,
-      'utf8',
-    );
-    this.#zip(bundle, report.zipPath);
-    if (runtimeProjectRevision(this.#root) !== projectRevision)
+    if (costPhase('build-source-revision', snapshot.recheck) !== projectRevision)
       throw new ProjectError(
         'BUILD_REVISION_CONFLICT',
-        '构建期间项目已改变，请重新构建。',
+        '编译期间项目已改变，请重新构建。',
       );
-    report.zipSha256 = sha256(report.zipPath);
-    const reportRoot = join(this.#root, '.aigame', 'local', 'builds');
-    mkdirSync(reportRoot, { recursive: true });
-    writeFileSync(
-      join(reportRoot, `${profile}.json`),
-      `${JSON.stringify(report, null, 2)}\n`,
-      'utf8',
-    );
-    return report;
+    const playerPackage = prepared.payload;
+    const checkCameraSurface = prepareCameraSurface(this.#root, playerPackage);
+    const sceneEntry = prepareSceneEntry(this.#root, playerPackage);
+    const checkShadowFocus = prepareShadowFocus(this.#root, playerPackage);
+    const lod = await prepareBuildMeshLod(this.#root, prepared.nativeResources ?? [], playerPackage,
+      new Set(prepared.animationClosure.files.map(file => file.path)));
+
+    const packageName = `${portableName(manifest.name)}-${gameVersion}-${profile}-${process.platform==='win32'?'win-x64':target}`;
+    if (/[\\/]/u.test(packageName))
+      throw new ProjectError('BUILD_OUTPUT_UNSAFE', '构建包名必须是单个文件名。');
+    const profileRoot = this.#outputRoot(profile);
+    const requestedBundle = join(profileRoot, packageName);
+    this.#assertOutput(requestedBundle);
+    const selectedOutput = costPhase('build-output-select', () => reserveGameBuildOutput(this.#root, requestedBundle));
+    const bundle = selectedOutput.bundle;
+
+    let archiveStarted = false;
+    let pendingReport: string | undefined;
+    let published = false;
+    try {
+      const executableName = gameBuildExecutableName(manifest.name, profile, process.platform);
+      const packagedAssets = costPhase('build-payload-copy', () => {
+        const executablePath = gameBuildExecutablePath(this.#root, bundle, executableName);
+        copyFileSync(this.#runtimeExecutablePath, executablePath, constants.COPYFILE_EXCL);
+        if(process.platform!=='win32')chmodSync(gameBuildExecutablePath(this.#root,bundle,executableName),0o755);
+        const animationManifestGuard = prepared.animationClosure.files.find(
+          (file) => file.path === 'assets/asset-manifest.json',
+        );
+        if (
+          animationManifestGuard &&
+          sha256(this.#projectPath(animationManifestGuard.path)) !==
+            animationManifestGuard.sha256
+        )
+          throw new ProjectError(
+            'BUILD_ANIMATION_STALE',
+            '动画资产清单在构建期间发生变化。',
+          );
+        const registered = this.#writeAssetManifests(bundle, prepared.reachability.assets);
+        if (lod.records.length) writeFileSync(join(bundle, 'STATIC-MESH-LOD.json'),
+          JSON.stringify({version:'static-mesh-lod-build/1',resources:lod.records},null,2)+'\n');
+        stageMeshLodDelivery(join(bundle,'game'),lod.outputs);
+        for (const resource of prepared.nativeResources ?? []) {
+          const expected = resource.derivedHash ?? resource.sourceHash;
+          const destination = join(bundle, 'game', resource.projectPath);
+          if (sha256(this.#projectPath(resource.projectPath)) !== expected)
+            throw new ProjectError('BUILD_NATIVE_RESOURCE_STALE', resource.id);
+          this.#copyProjectFile(resource.projectPath, destination);
+          if (sha256(destination) !== expected)
+            throw new ProjectError('BUILD_NATIVE_RESOURCE_STALE', resource.id);
+          if (resource.kind === 'mesh') sceneEntry.stagedMesh(resource.projectPath, destination);
+        }
+        writeFileSync(
+          join(bundle, 'game', 'player-package.json'),
+          `${JSON.stringify(playerPackage, null, 2)}\n`,
+          'utf8',
+        );
+        if (prepared.nativeResources?.length)
+          writeFileSync(
+            join(bundle, 'NATIVE-RESOURCE-CATALOG.json'),
+            JSON.stringify(
+              {
+                version: prepared.nativeResources.some(resource=>resource.kind==='reflection-probes') ? 'native-resource-catalog/5'
+                  : prepared.nativeResources.some(resource=>resource.kind==='light-probes') ? 'native-resource-catalog/4'
+                  : prepared.nativeResources.some((resource) => resource.kind === 'image')
+                  ? 'native-resource-catalog/3'
+                  : prepared.nativeResources.some((resource) => resource.kind === 'audio')
+                    ? 'native-resource-catalog/2' : 'native-resource-catalog/1',
+                resources: prepared.nativeResources,
+              },
+              null,
+              2,
+            ),
+          );
+        for (const file of prepared.fontClosure?.files ?? []) {
+          if(sha256(this.#projectPath(file.path))!==file.sha256)throw new ProjectError('TEXT_FONT_CHANGED',file.path);
+          this.#copyProjectFile(file.path,join(bundle,'game',file.path));
+          if(sha256(join(bundle,'game',file.path))!==file.sha256)throw new ProjectError('TEXT_FONT_CHANGED',file.path);
+        }
+        for (const file of prepared.animationClosure.files) {
+          // The runtime manifest is filtered separately; never replace it with the full authoring manifest.
+          if (file.path === 'assets/asset-manifest.json') continue;
+          if (sha256(this.#projectPath(file.path)) !== file.sha256)
+            throw new ProjectError(
+              'BUILD_ANIMATION_STALE',
+              `动画依赖已变化：${file.path}`,
+            );
+          this.#copyProjectFile(file.path, join(bundle, 'game', file.path));
+          if (sha256(join(bundle, 'game', file.path)) !== file.sha256)
+            throw new ProjectError(
+              'BUILD_ANIMATION_STALE',
+              `动画依赖复制期间发生变化：${file.path}`,
+            );
+        }
+        if (prepared.animationClosure.bindings.length)
+          writeFileSync(
+            join(bundle, 'ANIMATION-EXPORT-COMPATIBILITY.json'),
+            `${JSON.stringify(
+              {
+                ...prepared.animationClosure,
+                sourceManifestGuard: prepared.animationClosure.files.find(
+                  (file) => file.path === 'assets/asset-manifest.json',
+                ),
+                files: prepared.animationClosure.files.map((file) =>
+                  file.path === 'assets/asset-manifest.json'
+                    ? {
+                        ...file,
+                        sha256: sha256(join(bundle, 'game', file.path)),
+                        bytes: statSync(join(bundle, 'game', file.path)).size,
+                      }
+                    : file,
+                ),
+              },
+              null,
+              2,
+            )}\n`,
+            'utf8',
+          );
+        if (profile === 'development') {
+          for (const directory of ['tests', 'replays']) {
+            if (existsSync(join(this.#root, directory))) {
+              cpSync(
+                join(this.#root, directory),
+                join(bundle, 'diagnostics', directory),
+                { recursive: true, filter: admitDiagnosticCopy },
+              );
+            }
+          }
+        }
+
+        const fontLicense = spawnSync(
+          this.#runtimeExecutablePath,
+          ['--font-license'],
+          {
+            encoding: 'utf8',
+            windowsHide: true,
+            timeout: 5000,
+            maxBuffer: 64 * 1024,
+          },
+        );
+        if (
+          fontLicense.status !== 0 ||
+          !fontLicense.stdout.includes('SIL OPEN FONT LICENSE')
+        )
+          throw new ProjectError(
+            'GAME_PACKAGE_FONT_LICENSE_MISSING',
+            'Player 未提供内置字体许可，请更新运行时后重新打包。',
+          );
+        writeFileSync(
+          join(bundle, 'NOTO-SANS-SC-OFL.txt'),
+          fontLicense.stdout,
+          'utf8',
+        );
+        writeFileSync(
+          join(bundle, 'THIRD-PARTY-NOTICES.txt'),
+          'AI Game Kernel runtime: MIT OR Apache-2.0.\nwgpu, winit, serde and transitive Rust dependencies retain their upstream licenses.\nNoto Sans SC is embedded in the Player under SIL OFL 1.1; see NOTO-SANS-SC-OFL.txt.\nProject assets and Scene documents: project-owned or appropriately licensed content.\n',
+          'utf8',
+        );
+        writeFileSync(
+          join(bundle, 'SIGNING-LIMITATION.txt'),
+          process.platform==='win32'?'This MVP Windows package is unsigned. Public distribution requires an organization code-signing certificate and installer reputation workflow.\n':'This native portable package is unsigned. Signing, notarization, installation and distribution qualification are separate.\n',
+          'utf8',
+        );
+        writeFileSync(
+          join(bundle, 'README.txt'),
+          `${manifest.name}\n\nRun ${executableName}. Controls follow the game's authored input bindings and in-game help. Escape is a game action, not a forced exit. Close the window to exit; Q also exits when the project has not bound it. This portable player contains the generic wgpu renderer and sandboxed project script runtime. It does not require AI Game Studio, Codex, Node.js, Rust, source files, tests, credentials, or an engine checkout. Delete this folder to uninstall.\n`,
+          'utf8',
+        );
+        if (prepared.modelExports.length) {
+          writeFileSync(
+            join(bundle, 'MODEL-EXPORT-COMPATIBILITY.json'),
+            `${JSON.stringify({ schemaVersion: '1.0.0', models: prepared.modelExports }, null, 2)}\n`,
+            'utf8',
+          );
+        }
+        return registered;
+      });
+
+      if (textureDelivery === embeddedModelImages) {
+        // Decode the staged, hash-checked assets with the Player before shipping
+        // their original bytes. Runtime uses the same decoder and mip filter.
+        const inspected = new Set<string>();
+        const signal = new AbortController().signal;
+        for (const resource of prepared.nativeResources ?? []) {
+          const hash = resource.derivedHash ?? resource.sourceHash;
+          if (resource.kind !== 'mesh' || !resource.projectPath.toLowerCase().endsWith('.glb') || inspected.has(hash)) continue;
+          const bytes = readFileSync(join(bundle, 'game', resource.projectPath));
+          if (createHash('sha256').update(bytes).digest('hex') !== hash)
+            throw new ProjectError('BUILD_NATIVE_RESOURCE_STALE', resource.id);
+          try {
+            await inspectEmbeddedModel(bytes, this.#runtimeExecutablePath, signal);
+          } catch (cause) {
+            throw new ProjectError('BUILD_MODEL_TEXTURE_INSPECTION_FAILED', resource.projectPath, {cause:String(cause)});
+          }
+          inspected.add(hash);
+        }
+      } else {
+        await prepareNativeTextures(this.#runtimeExecutablePath, join(bundle, 'game', 'player-package.json'));
+      }
+      const compiled = playerPackage.runtime as {native?:{save_evolution?:unknown}} | undefined;
+      if (compiled?.native?.save_evolution!==undefined) {
+        const probe=spawnSync(this.#runtimeExecutablePath,['--save-evolution-identity',join(bundle,'game','player-package.json')],{encoding:'utf8',timeout:30000,maxBuffer:1024*1024,windowsHide:true});
+        if (probe.error||probe.status!==0) throw new ProjectError('BUILD_SAVE_COMPATIBILITY', 'Cannot admit save compatibility identities: '+(probe.error?.message??probe.stderr));
+        let identity:Record<string,unknown>;
+        try {identity=JSON.parse(probe.stdout);} catch {throw new ProjectError('BUILD_SAVE_COMPATIBILITY','Invalid compatibility identity report.');}
+        if (identity.version!=='native-save-compatibility-report/1'||identity.projectId!==manifest.id||!Array.isArray(identity.identities)||!identity.identities.length)
+          throw new ProjectError('BUILD_SAVE_COMPATIBILITY','Compatibility report differs from built project.');
+        writeFileSync(join(bundle,'SAVE-COMPATIBILITY.json'),`${JSON.stringify(identity,null,2)}\n`,'utf8');
+      }
+      const payloadHashes = costPhase('build-payload-hashes', () => Object.fromEntries(
+        filesBelow(bundle).map((path) => [
+          relative(bundle, path).replaceAll('\\', '/'),
+          sha256(path),
+        ]),
+      ));
+      for (const asset of packagedAssets) {
+        const path = `game/${asset.path}`;
+        const actual = payloadHashes[path];
+        if (!actual || (asset.sha256 !== undefined && asset.sha256 !== actual) ||
+            (asset.bytes !== undefined && asset.bytes !== statSync(join(bundle, path)).size))
+          throw new ProjectError('BUILD_ASSET_PROVENANCE_MISMATCH',
+            `素材登记与交付文件不一致：${asset.path}；请核对登记的 SHA-256 和字节数。`,
+            { assetId: asset.id, path: asset.path, declaredSha256: asset.sha256, deliveredSha256: actual });
+      }
+      const reproducibleCoreHash = createHash('sha256')
+        .update(JSON.stringify(payloadHashes))
+        .digest('hex');
+      const report: GameBuildReport = {
+        ok: true,
+        kind: 'ai-game-kernel/game-build',
+        buildId: `build:${randomBytes(12).toString('hex')}`,
+        profile,
+        projectId: manifest.id,
+        projectRevision,
+        gameVersion,
+        engineVersion: this.#engineVersion,
+        target,
+        packageName,
+        outputDirectory: bundle,
+        executable: executableName,
+        zipPath: `${bundle}.zip`,
+        zipSha256: null,
+        fileCount: Object.keys(payloadHashes).length + 1,
+        reproducibleCoreHash,
+        files: payloadHashes,
+        excludedClasses: EXCLUDED_CLASSES,
+        diagnosticsIncluded: profile === 'development',
+        signing: 'unsigned-portable-mvp',
+        reachability: prepared.reachability,
+        diagnostics: [
+          ...(selectedOutput.relocated
+            ? [
+                {
+                  code: 'BUILD_OUTPUT_RELOCATED',
+                  severity: 'warning' as const,
+                  path: relative(this.#root, requestedBundle).replaceAll(
+                    '\\',
+                    '/',
+                  ),
+                  message:
+                    '原包路径已占用，新包已使用独立目录。请使用本次报告的 outputDirectory 和 zipPath。',
+                },
+              ]
+            : []),
+          ...prepared.reachability.orphanedAssets.map((path) => ({
+            code: 'BUILD_ASSET_ORPHANED',
+            severity: 'warning' as const,
+            path,
+            message: `资源未从入口 Scene 到达，已从包中排除：${path}`,
+          })),
+        ],
+      };
+      // Reserve the exact final SHA256 string width before publishing an archive
+      // or successful receipt. The placeholder is only an admission candidate.
+      costPhase('build-report-admission', () => assertBuildReportReturnBudget(
+        { ...report, zipSha256: '0'.repeat(64) },
+        process.platform==='win32'?'build.windows':'build.native',
+        profile,
+      ));
+      costPhase('build-manifest-write', () => writeFileSync(
+        join(bundle, 'BUILD-MANIFEST.json'),
+        `${JSON.stringify(packagedBuildManifest(report), null, 2)}\n`,
+        'utf8',
+      ));
+      costPhase('build-archive', () => {
+        this.#zip(bundle, report.zipPath, executableName, () => { archiveStarted = true; });
+      });
+      report.zipSha256 = costPhase('build-archive-hash', () => sha256(report.zipPath));
+      const reportRoot = join(this.#root, '.aigame', 'local', 'builds');
+      let previous: GameBuildReport | undefined;
+      costPhase('build-report-write', () => {
+        mkdirSync(reportRoot, { recursive: true });
+        const temporary = join(reportRoot, `.${profile}-${randomBytes(12).toString('hex')}.pending`);
+        const descriptor = openSync(temporary, 'wx');
+        pendingReport = temporary;
+        try {
+          writeFileSync(descriptor, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+        } catch (reason) {
+          try { closeSync(descriptor); }
+          catch (error) {
+            throw Object.assign(new ProjectError(
+              'BUILD_REPORT_WRITE_FAILED',
+              describeBuildFailure(reason).message,
+              { failure: describeBuildFailure(reason), cleanup: [describeBuildFailure(error)] },
+            ), { cause: reason });
+          }
+          throw reason;
+        }
+        closeSync(descriptor);
+        withWorkspaceWriteLock(this.#root, () => {
+          assertWorkspaceSourcesReadable(this.#root);
+          lod.checkPolicy();
+          checkShadowFocus();
+          sceneEntry.recheck();
+          checkCameraSurface();
+          if (costPhase('build-source-revision', () => runtimeProjectRevision(this.#root)) !== projectRevision)
+            throw new ProjectError('BUILD_REVISION_CONFLICT', '构建期间项目已改变，请重新构建。');
+          const receipt = join(reportRoot, `${profile}.json`);
+          if (lstatSync(receipt, {throwIfNoEntry: false})?.isFile()) {
+            try { previous = this.readReport(profile); }
+            catch { /* Unknown historic receipts confer no cleanup rights. */ }
+          }
+          renameSync(temporary, receipt);
+          published = true;
+          pendingReport = undefined;
+        });
+      });
+      if (previous?.kind === report.kind && previous.ok && previous.profile === profile &&
+          previous.target === target && previous.projectId === manifest.id && previous.packageName === packageName &&
+          previous.outputDirectory !== bundle && previous.zipPath === previous.outputDirectory + '.zip') {
+        const superseded = previous;
+        try {
+          retireSupersededGameBuildOutput(this.#root, requestedBundle, superseded.outputDirectory,
+            () => matchesPublishedPackage(superseded));
+        } catch { /* A locked or replaced former publication stays outside the new receipt. */ }
+      }
+      return report;
+    } catch (reason) {
+      // Texture preparation settles only after child close. Retire this attempt
+      // before build() releases its busy flag; never clear the requested old path.
+      const cleanup: unknown[] = [];
+      try { if (!published) selectedOutput.retire(archiveStarted); }
+      catch (error) { cleanup.push(describeBuildFailure(error)); }
+      if (pendingReport) {
+        try { rmSync(pendingReport, { force: true }); }
+        catch (error) { cleanup.push({ path: pendingReport, ...describeBuildFailure(error) }); }
+      }
+      if (cleanup.length) {
+        const failure = describeBuildFailure(reason);
+        throw Object.assign(new ProjectError(
+          reason instanceof ProjectError ? reason.code : 'BUILD_FAILED',
+          failure.message,
+          { failure, cleanup },
+        ), { cause: reason });
+      }
+      throw reason;
+    }
   }
 
   readReport(profile: GameBuildProfile): GameBuildReport {
-    const path = join(
-      this.#root,
-      '.aigame',
-      'local',
-      'builds',
-      `${profile}.json`,
-    );
-    if (!existsSync(path))
-      throw new ProjectError(
-        'BUILD_REPORT_NOT_FOUND',
-        `尚未运行 ${profile} 构建。`,
+    return costPhase('build-report-read', () => {
+      const path = join(
+        this.#root,
+        '.aigame',
+        'local',
+        'builds',
+        `${profile}.json`,
       );
-    return JSON.parse(readFileSync(path, 'utf8')) as GameBuildReport;
+      if (!existsSync(path))
+        throw new ProjectError(
+          'BUILD_REPORT_NOT_FOUND',
+          `尚未运行 ${profile} 构建。`,
+        );
+      const report = JSON.parse(readFileSync(path, 'utf8')) as GameBuildReport;
+      assertBuildReportReturnBudget(report, 'build.read_report', profile);
+      return report;
+    });
   }
 
   verifyPackage(profile: GameBuildProfile, expectedZipSha256: string) {
@@ -326,310 +714,43 @@ export class StudioGameBuildService {
     return readPackageVerification(this.#root, id);
   }
 
-  #playerPackage(
+  async #playerPackage(
     projectId: string,
     projectName: string,
     gameVersion: string,
     entryScene: string,
-  ): PlayerPackagePreparation {
-    let scene: SceneDocument;
-    try {
-      scene = JSON.parse(
-        readFileSync(this.#projectPath(entryScene), 'utf8'),
-      ) as SceneDocument;
-    } catch (error) {
-      throw new ProjectError(
-        'BUILD_SCENE_INVALID',
-        `启动 Scene 无法读取：${entryScene}`,
-        String(error),
-      );
-    }
-    if (
-      scene.schemaVersion !== '2.0.0-alpha.1' ||
-      !['2d', '3d', 'ui', 'mixed'].includes(scene.space) ||
-      !Array.isArray(scene.objects)
-    ) {
-      throw new ProjectError(
-        'BUILD_SCENE_INVALID',
-        '启动 Scene 必须是 Round 03 通用 Scene 2.0 格式。',
-      );
-    }
-    const compiled = this.#scriptRuntime.compile();
-    const projectManifest = readProjectManifest(
-      join(this.#root, 'project.aigame.json'),
-    );
-    const sceneRoot = this.#projectPath(projectManifest.paths.scenes);
-    const scenes = Object.fromEntries(
-      (readdirSync(sceneRoot, { recursive: true }) as string[])
-        .filter((name) => name.endsWith('.json'))
-        .sort((left, right) => left.localeCompare(right))
-        .map((name) => {
-          const path = `${projectManifest.paths.scenes}/${name.replaceAll('\\', '/')}`;
-          return [
-            path,
-            JSON.parse(
-              readFileSync(this.#projectPath(path), 'utf8'),
-            ) as SceneDocument,
-          ];
-        }),
-    );
-    const projectSettings = JSON.parse(
-      readFileSync(this.#projectPath('settings/project.json'), 'utf8'),
-    ) as { tickRate?: number };
-    let inputActions: Array<{ id: string; keys: string[] }> = [];
-    const assets =
-      (
-        JSON.parse(
-          readFileSync(this.#projectPath('assets/asset-manifest.json'), 'utf8'),
-        ) as { assets?: Array<Record<string, unknown>> }
-      ).assets ?? [];
-    const inputPath = join(this.#root, 'input', 'actions.json');
-    if (existsSync(inputPath)) {
-      const input = JSON.parse(readFileSync(inputPath, 'utf8')) as {
-        actions?: Array<{ id?: string; bindings?: string[] }>;
-      };
-      inputActions = (input.actions ?? []).flatMap((action) =>
-        typeof action.id === 'string' && Array.isArray(action.bindings)
-          ? [{ id: action.id, keys: action.bindings }]
-          : [],
-      );
-    }
-    const audioBusPath = join(this.#root, 'audio', 'buses.json');
-    const audioBuses = existsSync(audioBusPath)
-      ? ((
-          JSON.parse(readFileSync(audioBusPath, 'utf8')) as {
-            buses?: Array<{ id: string; volume: number; muted: boolean }>;
-          }
-        ).buses ?? [])
-      : [{ id: 'audio:bus/master', volume: 1, muted: false }];
-    const assetRecords = assets.flatMap((asset) => {
-      const id = typeof asset.id === 'string' ? asset.id : null;
-      const path = typeof asset.path === 'string' ? asset.path : null;
-      return id && path ? [{ id, path, asset }] : [];
-    });
-    const prefabRoot = join(this.#root, 'prefabs');
-    const prefabs = existsSync(prefabRoot)
-      ? Object.fromEntries(
-          (readdirSync(prefabRoot, { recursive: true }) as string[])
-            .filter((name) => name.endsWith('.json'))
-            .sort((left, right) => left.localeCompare(right))
-            .map((name) => {
-              const path = `prefabs/${name.replaceAll('\\', '/')}`;
-              return [
-                path,
-                JSON.parse(
-                  readFileSync(this.#projectPath(path), 'utf8'),
-                ) as Record<string, unknown>,
-              ];
-            }),
-        )
-      : {};
-    const reachableScenes = new Set([entryScene]);
-    const reachablePrefabs = new Set<string>();
-    const reachableScripts = new Set<string>();
-    const reachableAssets = new Set<string>();
-    for (const system of compiled.manifest.systems) {
-      const declaration = compiled.manifest.modules.find(
-        (module) => module.id === system.module,
-      );
-      if (declaration) reachableScripts.add(declaration.source);
-    }
-    const scan = (value: unknown) => {
-      const values = new Set(stringsIn(value));
-      for (const [path, document] of Object.entries(scenes)) {
-        if (values.has(path) || values.has(document.id))
-          reachableScenes.add(path);
-      }
-      for (const path of Object.keys(prefabs)) {
-        if (values.has(path)) reachablePrefabs.add(path);
-      }
-      for (const moduleEntry of compiled.manifest.modules) {
-        if (values.has(moduleEntry.source))
-          reachableScripts.add(moduleEntry.source);
-      }
-      for (const asset of assetRecords) {
-        if (values.has(asset.id) || values.has(asset.path)) {
-          reachableAssets.add(asset.path);
-        }
-      }
-    };
-    const processedScenes = new Set<string>();
-    const processedPrefabs = new Set<string>();
-    const processedScripts = new Set<string>();
-    let changed = true;
-    while (changed) {
-      changed = false;
-      for (const path of [...reachableScenes].sort()) {
-        if (processedScenes.has(path)) continue;
-        const document = scenes[path];
-        if (!document) {
-          throw new ProjectError(
-            'BUILD_REACHABLE_SCENE_MISSING',
-            `可达 Scene 不存在：${path}`,
-          );
-        }
-        processedScenes.add(path);
-        scan(document);
-        changed = true;
-      }
-      for (const path of [...reachablePrefabs].sort()) {
-        if (processedPrefabs.has(path)) continue;
-        const document = prefabs[path];
-        if (!document) {
-          throw new ProjectError(
-            'BUILD_REACHABLE_PREFAB_MISSING',
-            `可达 Prefab 不存在：${path}`,
-          );
-        }
-        processedPrefabs.add(path);
-        scan(document);
-        changed = true;
-      }
-      for (const path of [...reachableScripts].sort()) {
-        if (processedScripts.has(path)) continue;
-        if (!existsSync(this.#projectPath(path))) {
-          throw new ProjectError(
-            'BUILD_REACHABLE_SCRIPT_MISSING',
-            `可达脚本不存在：${path}`,
-          );
-        }
-        processedScripts.add(path);
-        const source = readFileSync(this.#projectPath(path), 'utf8');
-        const literals = [
-          ...Object.keys(scenes),
-          ...Object.values(scenes).map((document) => document.id),
-          ...Object.keys(prefabs),
-          ...assetRecords.flatMap((asset) => [asset.id, asset.path]),
-          ...compiled.manifest.modules.map((module) => module.source),
-        ].filter((value): value is string => typeof value === 'string');
-        scan(literals.filter((literal) => source.includes(literal)));
-        changed = true;
-      }
-    }
-    const reachableModuleIds = new Set(
-      compiled.manifest.modules
-        .filter((module) => reachableScripts.has(module.source))
-        .map((module) => module.id),
-    );
-    const runtimeManifest = {
-      ...compiled.manifest,
-      modules: compiled.manifest.modules.filter((module) =>
-        reachableModuleIds.has(module.id),
-      ),
-      systems: compiled.manifest.systems.filter((system) =>
-        reachableModuleIds.has(system.module),
-      ),
-    };
-    const runtimeModules = compiled.modules.filter((module) =>
-      reachableModuleIds.has(module.id),
-    );
-    const runtimeMetadata = {
-      ...compiled.metadata,
-      moduleHashes: Object.fromEntries(
-        Object.entries(compiled.metadata.moduleHashes).filter(([id]) =>
-          reachableModuleIds.has(id),
-        ),
-      ),
-      sourceMapHashes: Object.fromEntries(
-        Object.entries(compiled.metadata.sourceMapHashes).filter(([id]) =>
-          reachableModuleIds.has(id),
-        ),
-      ),
-      outputHash: createHash('sha256')
-        .update(JSON.stringify(runtimeModules))
-        .digest('hex'),
-    };
-    const reachableAssetRecords = assetRecords
-      .filter((asset) => reachableAssets.has(asset.path))
-      .map((asset) => asset.asset);
-    const reachability: GameBuildReport['reachability'] = {
-      scenes: [...reachableScenes].sort(),
-      prefabs: [...reachablePrefabs].sort(),
-      scripts: [...reachableScripts].sort(),
-      assets: [...reachableAssets].sort(),
-      orphanedAssets: assetRecords
-        .filter((asset) => !reachableAssets.has(asset.path))
-        .map((asset) => asset.path)
-        .sort(),
-    };
-    const payload = {
-      schemaVersion: '1.0.0',
-      kind: 'ai-game-studio/player-package',
-      engineVersion: this.#engineVersion,
-      project: { id: projectId, name: projectName, version: gameVersion },
+  ): Promise<PlayerPackagePreparation> {
+    const prepared = costPhase('build-native-prepare', () => this.#preparePlayer(
+      this.#root,
+      { id: projectId, name: projectName, version: gameVersion },
       entryScene,
-      scene,
-      scenes: Object.fromEntries(
-        Object.entries(scenes).filter(([path]) => reachableScenes.has(path)),
-      ),
-      prefabs: Object.fromEntries(
-        Object.entries(prefabs).filter(([path]) => reachablePrefabs.has(path)),
-      ),
-      runtime: {
-        tickRate: projectSettings.tickRate ?? 60,
-        manifest: runtimeManifest,
-        modules: runtimeModules,
-        metadata: runtimeMetadata,
-        memoryBytes: compiled.manifest.budgets.memoryBytes,
-        stackBytes: compiled.manifest.budgets.stackBytes,
-      },
-      inputActions,
-      audioBuses,
-      assets: reachableAssetRecords,
-      reachability,
+      this.#engineVersion,
+    ));
+    return {
+      payload: prepared.payload,
+      reachability: prepared.reachability,
+      nativeResources: prepared.resources,
+      modelExports: [],
+      animationClosure: prepared.animationClosure,
+      ...(prepared.fontClosure ? {fontClosure: prepared.fontClosure} : {}),
     };
-    return { payload, reachableAssets, reachability };
   }
 
-  #copyRuntimeAssets(bundle: string, reachableAssets: Set<string>): void {
+  #writeAssetManifests(bundle: string, reachablePaths: readonly string[]) {
     const manifestPath = join(this.#root, 'assets', 'asset-manifest.json');
-    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as {
-      assets?: Array<{ path?: string; status?: string }>;
-    };
-    const outputManifest = {
-      ...manifest,
-      assets: [] as Array<{ path?: string; status?: string }>,
-    };
-    for (const asset of manifest.assets ?? []) {
-      if (
-        asset.status !== 'ready' ||
-        typeof asset.path !== 'string' ||
-        !reachableAssets.has(asset.path)
-      )
-        continue;
-      this.#copyProjectFile(asset.path, join(bundle, 'game', asset.path));
-      outputManifest.assets.push(asset);
-    }
+    const manifest = packagedAssetManifest(JSON.parse(readFileSync(manifestPath, 'utf8')), reachablePaths);
     mkdirSync(join(bundle, 'game', 'assets'), { recursive: true });
     writeFileSync(
       join(bundle, 'game', 'assets', 'asset-manifest.json'),
-      `${JSON.stringify(outputManifest, null, 2)}\n`,
+      `${JSON.stringify(manifest, null, 2)}\n`,
       'utf8',
     );
-  }
-
-  #writeProvenance(bundle: string, reachableAssets: Set<string>): void {
-    const manifest = JSON.parse(
-      readFileSync(join(this.#root, 'assets', 'asset-manifest.json'), 'utf8'),
-    ) as { assets?: unknown[] };
     writeFileSync(
       join(bundle, 'ASSET-PROVENANCE.json'),
-      `${JSON.stringify(
-        {
-          schemaVersion: '1.0.0',
-          assets: (manifest.assets ?? []).filter(
-            (asset) =>
-              asset &&
-              typeof asset === 'object' &&
-              typeof (asset as { path?: unknown }).path === 'string' &&
-              reachableAssets.has((asset as { path: string }).path),
-          ),
-        },
-        null,
-        2,
-      )}\n`,
+      `${JSON.stringify({ schemaVersion: '1.0.0', assets: manifest.assets }, null, 2)}\n`,
       'utf8',
     );
+    return manifest.assets;
   }
 
   #projectPath(path: string): string {
@@ -656,7 +777,7 @@ export class StudioGameBuildService {
     return join(
       this.#root,
       'out',
-      profile === 'release' ? 'windows-release' : 'windows-development',
+      `${desktopTarget(process.platform,process.arch).split('-')[0]}-${profile}`,
     );
   }
 
@@ -671,9 +792,12 @@ export class StudioGameBuildService {
     }
   }
 
-  #zip(bundle: string, zipPath: string): void {
+  #zip(bundle: string, zipPath: string, executable: string, started: () => void): void {
     this.#assertOutput(zipPath);
-    rmSync(zipPath, { force: true });
+    if (lstatSync(zipPath, {throwIfNoEntry: false}))
+      throw new ProjectError('BUILD_OUTPUT_BUSY', '本次构建的归档路径已被占用。');
+    started();
+    if(process.platform!=='win32'){writePortablePackageZip(bundle,zipPath,executable);return;}
     const windowsRoot = process.env.SystemRoot ?? 'C:\\Windows';
     const powershell = join(
       windowsRoot,

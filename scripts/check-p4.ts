@@ -3,18 +3,10 @@ import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import {
-  AiChangeCoordinator,
-  type ChangePlanner,
-} from '../examples/tank-legacy-regression/studio-server/ai-change-coordinator.ts';
+import { AiChangeCoordinator, type ChangePlanner } from '../examples/tank-legacy-regression/studio-server/ai-change-coordinator.ts';
 import { CodexAppServerClient } from '../studio/server/codex-app-server-client.ts';
 import { handleControlRequest } from '../examples/tank-legacy-regression/studio-server/json-rpc-control-server.ts';
-import {
-  ControlError,
-  KernelControlService,
-  type ChangeSet,
-  type JsonValue,
-} from '../examples/tank-legacy-regression/studio-server/kernel-control-service.ts';
+import { ControlError, KernelControlService, type ChangeSet, type JsonValue } from '../examples/tank-legacy-regression/studio-server/kernel-control-service.ts';
 
 const repository = process.cwd();
 const temporary = mkdtempSync(join(tmpdir(), 'ai-game-kernel-p4-'));

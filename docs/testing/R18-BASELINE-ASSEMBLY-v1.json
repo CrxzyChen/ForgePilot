@@ -1,0 +1,244 @@
+{
+  "identity": "r18-baseline-assembly/1",
+  "status": "FROZEN_BEFORE_ASSEMBLY",
+  "contract": {
+    "path": "D:\\game-creator\\docs\\design\\R18-COMBINED-CONTRACT-v1.json",
+    "sha256": "5cf2f0169c7d638567a7271fca6cd7370e6aaf5e31e4720a9b5516354b79238e"
+  },
+  "contractExecution": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-01\\run-kJOIJB\\result.json",
+    "sha256": "ee7c087386d94bf7eb0c06d9a39041b84516362c75706e67ae911dbb062bd0cc"
+  },
+  "composition": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-baseline\\current-delivery-registration-r63nu1xl\\record.json",
+    "sha256": "c782b03e4b9523eef535689b27bdd15becb36b5f0bf65a1a8e95d5ee8f40ebbf"
+  },
+  "observer": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-observer-baseline\\reverified-a6f3rowr\\record.json",
+    "sha256": "f0d51439d7fb096c8b6a4e4c05498f9c9c7c48a5a109682ac8a9b302bc1c634b"
+  },
+  "cases": [
+    "P90-02-C1",
+    "P90-02-C2",
+    "P90-02-C3"
+  ],
+  "notExecuted": [
+    "P90-02-C4"
+  ],
+  "reasonForMissingNumericCase": "Independent active-memorytrend tolerance and exact release/window/observer admission still require qualification-method closure; existing frozen targets do not imply those missing values are measured.",
+  "originalCases": [
+    {
+      "id": "P90-01-C1",
+      "scenario": "能力合同、交付矩阵及字段可见性/生命周期定义",
+      "expected": "每项feature映射到引擎内部、编译准入、guest、Studio和Player；支持/不支持明确，未实现不可注册",
+      "status": "NOT_RUN",
+      "task": "P90-01",
+      "kind": "contract"
+    },
+    {
+      "id": "P90-01-C2",
+      "scenario": "SDK成本、预算、权限及失败范围合同",
+      "expected": "每个高频操作写明复杂度、返回值大小/有效期、失效/回收、超预算错误及恢复边界",
+      "status": "NOT_RUN",
+      "task": "P90-01",
+      "kind": "contract"
+    },
+    {
+      "id": "P90-01-C3",
+      "scenario": "Schema/模板/描述与无效选择反例",
+      "expected": "合法样例准入；未知版本/后端/权限配置拒绝；模板资源引用完整",
+      "status": "NOT_RUN",
+      "task": "P90-01",
+      "kind": "contract"
+    },
+    {
+      "id": "P90-01-C4",
+      "scenario": "精确子集与剩余决策冻结",
+      "expected": "形成可执行case参数；未确定值阻止相关实现项启动，不把规划文档当能力验收",
+      "status": "NOT_RUN",
+      "task": "P90-01",
+      "kind": "contract"
+    },
+    {
+      "id": "P90-02-C1",
+      "scenario": "固定中立夹具、输入和随机种子",
+      "expected": "生成版本化fixture/hash，规模保持本轮fixture参数；不使用特定游戏名字或数据分支",
+      "status": "NOT_RUN",
+      "task": "P90-02",
+      "kind": "baseline"
+    },
+    {
+      "id": "P90-02-C2",
+      "scenario": "现有实现和缺口失败基线",
+      "expected": "逐case记录PASS/FAIL/NOT_IMPLEMENTED/NOT_RUN及失败位置；基线记录验收不要求待实现功能或性能先通过",
+      "status": "NOT_RUN",
+      "task": "P90-02",
+      "kind": "baseline"
+    },
+    {
+      "id": "P90-02-C3",
+      "scenario": "工作量计数、原始采样与等价参照",
+      "expected": "计数器启停不改状态；原始结果绑定修订；单步/批次或全量参照明确",
+      "status": "NOT_RUN",
+      "task": "P90-02",
+      "kind": "baseline"
+    },
+    {
+      "id": "P90-02-C4",
+      "scenario": "预算与采样方法冻结",
+      "expected": "实现前固定CPU/内存/队列/工作量阈值和适用参考硬件；后续变更另版本，失败后不得静默改小规模",
+      "status": "NOT_RUN",
+      "task": "P90-02",
+      "kind": "baseline"
+    },
+    {
+      "id": "P91-01-C1",
+      "scenario": "2D/3D/mixed从模板创作到预览、保存重开及独立运行",
+      "expected": "世界、空间、运动、动画、UI、音频与生命周期组合一致",
+      "status": "NOT_RUN",
+      "task": "P91-01",
+      "kind": "implementation"
+    },
+    {
+      "id": "P91-01-C2",
+      "scenario": "中断/取消/超载、损坏内容、不支持选择和缺交付证据",
+      "expected": "明确失败不伪报；各域恢复保证和会话隔离可复核",
+      "status": "NOT_RUN",
+      "task": "P91-01",
+      "kind": "implementation"
+    },
+    {
+      "id": "P91-01-C3",
+      "scenario": "至少3次完整旅程与60分钟运行，触发项目/资源/设备失效",
+      "expected": "无旧结果/泄漏/队列积压；随机/回放及失效结果保持",
+      "status": "NOT_RUN",
+      "task": "P91-01",
+      "kind": "implementation"
+    },
+    {
+      "id": "P91-01-C4",
+      "scenario": "人工与AI均使用公开语义入口和普通SDK样例",
+      "expected": "无私有缓存补丁、特定游戏快路径或基准专用启动",
+      "status": "NOT_RUN",
+      "task": "P91-01",
+      "kind": "implementation"
+    },
+    {
+      "id": "P91-02-C1",
+      "scenario": "锁定硬件驱动/构建/修订，600热身+3600帧采样，3次重复",
+      "expected": "720p/60Hz候选目标：整帧P95<=16.7ms，输入到可见P95<=100ms；最终档案须满足冻结目标",
+      "status": "NOT_RUN",
+      "task": "P91-02",
+      "kind": "implementation"
+    },
+    {
+      "id": "P91-02-C2",
+      "scenario": "缺GPU/输入样本、失败/忽略必测、超预算或修改规模",
+      "expected": "资格拒绝/NOT_RUN；不得降目标、删内容、跳Tick或用平均FPS转绿",
+      "status": "NOT_RUN",
+      "task": "P91-02",
+      "kind": "implementation"
+    },
+    {
+      "id": "P91-02-C3",
+      "scenario": "冷启动、资源变化、设备重建与60分钟长时运行分别测量",
+      "expected": "原始样本、最大值、分位数、驻留与队列峰值有身份和预算",
+      "status": "NOT_RUN",
+      "task": "P91-02",
+      "kind": "implementation"
+    },
+    {
+      "id": "P91-02-C4",
+      "scenario": "发布能力矩阵、限制、开发规范及AI完整旅程结果",
+      "expected": "运行内部/编译准入/guest/Studio/Player分别绑定证据；仅经验证档案可宣称性能",
+      "status": "NOT_RUN",
+      "task": "P91-02",
+      "kind": "implementation"
+    },
+    {
+      "id": "P92-01-C1",
+      "scenario": "SDK、编译准入与两端宿主纵向接线",
+      "expected": "同一fixture经普通SDK、Studio预览和独立Player获得匹配结果；可选能力选择与不支持后端明确",
+      "status": "NOT_RUN",
+      "task": "P92-01",
+      "kind": "integration"
+    },
+    {
+      "id": "P92-01-C2",
+      "scenario": "人工与AI命令、审批、非法写入和过期结果",
+      "expected": "同语义产物一致；未授权/冲突/过期请求拒绝并审计，不绕过校验事务",
+      "status": "NOT_RUN",
+      "task": "P92-01",
+      "kind": "integration"
+    },
+    {
+      "id": "P92-01-C3",
+      "scenario": "模板初始化、资源引用、重开与失效",
+      "expected": "新项目安装当前合同与知识资源；既有本地规则保持；该域资源/任务恢复边界明确",
+      "status": "NOT_RUN",
+      "task": "P92-01",
+      "kind": "integration"
+    },
+    {
+      "id": "P92-01-C4",
+      "scenario": "默认入口与测量入口同路径",
+      "expected": "普通模板/人工/MCP/Player共享已验证策略；提供窗口/设备证据时不以headless代替",
+      "status": "NOT_RUN",
+      "task": "P92-01",
+      "kind": "integration"
+    },
+    {
+      "id": "P92-02-C1",
+      "scenario": "逐项功能、负例和生命周期整轮验收",
+      "expected": "本轮前5项全部适用case已通过；0失败、0必测忽略；仅声明范围可完成",
+      "status": "NOT_RUN",
+      "task": "P92-02",
+      "kind": "acceptance"
+    },
+    {
+      "id": "P92-02-C2",
+      "scenario": "工作量和冻结性能预算验收",
+      "expected": "按本轮夹具冷热/变更测量；相关FP规则有计数和预算；未测/超预算不得资格PASS",
+      "status": "NOT_RUN",
+      "task": "P92-02",
+      "kind": "acceptance"
+    },
+    {
+      "id": "P92-02-C3",
+      "scenario": "原始证据、测试身份、失败与忽略核对",
+      "expected": "保留断言/case身份；明确适用性与排除理由；报告绑定当前源/二进制/工具/项目修订",
+      "status": "NOT_RUN",
+      "task": "P92-02",
+      "kind": "acceptance"
+    },
+    {
+      "id": "P92-02-C4",
+      "scenario": "两端交付矩阵、文档与看板结项",
+      "expected": "能力按内部/准入/guest/Studio/Player分别计；证据先通过再更新lib/roadmap.ts；负责人确认单列",
+      "status": "NOT_RUN",
+      "task": "P92-02",
+      "kind": "acceptance"
+    }
+  ],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN",
+  "historicalFailures": [
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-01\\run-mEavwH\\result.json",
+      "sha256": "ba8addb12c78f57a67e2d52fcad25061fbd2c523f1da838a30b3c30d243c97df"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-02-observer-baseline\\run-Ef9l3W\\result.json",
+      "sha256": "a86e7e95037451926163ab239bc1905c3df27ea4e377c0dad56c8eba0b9fe00d"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-02-observer-baseline\\run-PZcK8e\\result.json",
+      "sha256": "fb3b32b145f05c8fd1c20c4d278e713372f4da90d134d62678483a33795f19b9"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-02-observer-baseline\\run-5gfVPA\\result.json",
+      "sha256": "4a90292e7e38c34bfcbc46e67ff7becdae6a044fb58b1fc1f15ac4bd916410a8"
+    }
+  ],
+  "preserveOriginalCaseIdentity": true
+}

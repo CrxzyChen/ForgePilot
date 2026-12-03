@@ -1,0 +1,10 @@
+{
+  "identity": "r17-resource-decode-delivery-fixture-correction/1",
+  "originalActor": "artifacts\\engine-functional\\r17-resource-decode-delivery\\actor-before-restart-correction.mjs",
+  "sha256": "978a5a3895385bb6bc4630ef2cc24e3a5b26293e12ef7dcce246e2bb5f47c7c5",
+  "baseline": "artifacts/engine-functional/R17/resource-decode-delivery/run-KAIKv2/result.json",
+  "initialCurrent": "artifacts/engine-functional/R17/resource-decode-delivery/run-Dn0s7z/result.json",
+  "originalFailuresPreserved": 12,
+  "reason": "Ordinary runtime restart retires the compiler worker, so a fresh worker legitimately repeats cold preparation. Do not change worker retention or suppress actual decoding to satisfy an incorrect cache assumption. Assert fresh restart actual rows and separately exercise same-cache reuse. Preserve v1/no-selection resource-decode UNAVAILABLE including after stop; test NO_SESSION after explicit v2 stop instead.",
+  "scope": "Acceptance fixture correction; original contract and snapshots retained, no performance relaxation or formal acceptance."
+}

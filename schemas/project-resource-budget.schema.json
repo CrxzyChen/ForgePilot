@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aigame.local/schemas/project-resource-budget.schema.json",
+  "title": "Project resource residency budget",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "projectScale", "targetDevice"],
+  "properties": {
+    "version": { "enum": ["project-resource-budget/1", "project-resource-budget/2", "project-resource-budget/3"] },
+    "projectScale": { "enum": ["small", "medium", "large"] },
+    "targetDevice": { "enum": ["integrated", "discrete"] },
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "catalogSourceBytes": { "type": "integer", "minimum": 268435456, "maximum": 1073741824 },
+        "presentationFrameBytes": { "type": "integer", "minimum": 8388608, "maximum": 33554432 },
+        "animationSourceEntries": { "type": "integer", "minimum": 1, "maximum": 32 },
+        "animationSourceResidentBytes": { "type": "integer", "minimum": 1, "maximum": 4294967296 },
+        "animationModelResidentBytes": { "type": "integer", "minimum": 1, "maximum": 4294967296 },
+        "animationDecodedResidentBytes": { "type": "integer", "minimum": 1, "maximum": 4294967296 },
+        "gpuResidentBytes": { "type": "integer", "minimum": 1, "maximum": 17179869184 }
+      }
+    }
+  },
+  "oneOf": [
+    { "properties": {
+      "version": { "const": "project-resource-budget/1" },
+      "limits": { "type": "object", "properties": { "catalogSourceBytes": false, "presentationFrameBytes": false, "animationSourceEntries": false } }
+    } },
+    { "properties": {
+      "version": { "const": "project-resource-budget/2" },
+      "limits": { "type": "object", "properties": { "catalogSourceBytes": false, "presentationFrameBytes": false, "animationSourceEntries": {} }, "required": ["animationSourceEntries"] }
+    }, "required": ["limits"] },
+    { "properties": {
+      "version": { "const": "project-resource-budget/3" },
+      "limits": { "type": "object", "properties": { "animationSourceEntries": {}, "presentationFrameBytes": {} }, "required": ["animationSourceEntries", "presentationFrameBytes"] }
+    }, "required": ["limits"] }
+  ]
+}

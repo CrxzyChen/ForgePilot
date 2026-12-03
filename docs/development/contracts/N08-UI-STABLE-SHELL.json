@@ -1,0 +1,11 @@
+{
+  "identity": "ui-stable-shell/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "task": "N08-01",
+  "baseline": "artifacts/engine-product/N08/paint-trace-28tdh3kg/paint-analysis.json",
+  "problem": "The actual trace records removal/insertion of native-ui2-node, its fill and canvas on each addressed leaf update. The surface reuses two paint buffers but replaces the whole live DOM leaf.",
+  "change": "Retain the addressed semantic outer element and fill element; stage all pixels first as before. At commit, synchronize changed attributes/geometry and exchange only attached canvas buffers. Preserve detached staging-shell metadata for the next reuse, glyph leases, focus, order, capacity accounting and fail-before-commit behavior.",
+  "acceptance": ["Actual Electron before/after surface pixel and geometry parity across image visibility, clipping, DPI, enabled/focus and ordered membership changes", "Repeated addressed updates retain outer/fill DOM identity, with bounded two-buffer ownership", "Controlled preparation failure preserves the full live frame; disposal zeros all owned canvas storage", "Original paint capacity/resize failure cases remain passing", "Ordinary native-bootstrap Workbench original three-lifetime functionality and pixels, then original numeric workload separately"],
+  "bounds": "No new canvas or glyph capacity, no extra retained frame, no quality or update-rate change, no GPU flags or forced GC. Source snapshot is preserved before editing. No claim of solver rollback or elimination of all OS-private growth.",
+  "qualification": "IMPLEMENTATION_PENDING_VALIDATION"
+}

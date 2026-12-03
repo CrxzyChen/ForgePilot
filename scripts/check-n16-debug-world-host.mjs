@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync,cpSync,existsSync} from 'node:fs';
+import {resolve,join,relative,sep} from 'node:path';
+import {createHash} from 'node:crypto';
+import {StudioCommandRegistry} from '../studio/workspace/studio-command-registry.ts';
+import {NativeSessionHost} from '../studio/workspace/session-host-service.ts';
+import {SAVE_EVOLUTION_SOURCE_DEBUG} from '../studio/contracts/save-evolution-debug.ts';
+import {SCRIPT_DEBUG_WORLD,WORLD_SAVE,WORLD_LOAD} from '../studio/contracts/script-debug-world.ts';
+const [runtimeArg,playerArg,sourceArg,slotsArg,attempt]=process.argv.slice(2);assert(runtimeArg&&playerArg&&sourceArg&&slotsArg&&attempt);
+const out=resolve('artifacts/engine-product/N16/04-debug-world-persistence',attempt);mkdirSync(out);
+const root=join(out,'project'),origin=resolve(sourceArg);cpSync(origin,root,{recursive:true,filter:p=>!relative(origin,p).split(sep).some(x=>['.aigame','out','.git','.ai','.codex','.agents'].includes(x))});
+const slots=join(root,'.aigame/local/native-preview-saves');mkdirSync(slots,{recursive:true});cpSync(resolve(slotsArg,'progress.json'),join(slots,'progress.json'));
+const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex'),originalHash=sha(join(slots,'progress.json'));
+const tool=n=>resolve('target/debug',n+(process.platform==='win32'?'.exe':''));
+const registry=new StudioCommandRegistry({projectRoot:root,kernelCliPath:tool('kernelctl'),worldRuntimePath:resolve(runtimeArg),playerExecutablePath:resolve(playerArg),uiFontPath:resolve('third-party/ai-game-sans-sc/AIGameSansSC.ttf'),runtimeOwner:'studio-runtime-owner/1',runtimeExecution:'native-run-loop/1'});
+const call=async(c,a={})=>(await registry.executeAsync(c,a)).data,id=v=>({session:v.snapshot.session,revision:v.snapshot.revision,stop:v.snapshot.stop});
+const wait=async(test)=>{const end=Date.now()+120000;while(Date.now()<end){const v=await call('runtime.script_debug.read');if(test(v))return v;await new Promise(r=>setTimeout(r,25));}throw Error('World debug pause timeout');};
+const read=()=>call('runtime.script_debug.read'),commit=v=>call('runtime.script_debug.commit_tick',id(v));
+const save=(v,slot='world')=>call('runtime.script_debug.save_world',{...id(v),version:WORLD_SAVE,slot,write:'replace'});
+const load=(v,slot='world')=>call('runtime.script_debug.load_world',{...id(v),version:WORLD_LOAD,slot});
+const records={},checks=[];const pass=s=>{checks.push(s);console.log('PASS',s);};
+try{
+ await call('runtime.script_debug.start',{saveEvolution:SAVE_EVOLUTION_SOURCE_DEBUG});let v=await wait(v=>v.snapshot.state==='paused');
+ await assert.rejects(commit(v),e=>e.code==='SCRIPT_DEBUG_WORLD_SELECTION');await assert.rejects(save(v));await call('runtime.stop');pass('old-mode-refuses-world-and-retains-selection');
+ await call('runtime.script_debug.start',{saveEvolution:SAVE_EVOLUTION_SOURCE_DEBUG,worldDebug:SCRIPT_DEBUG_WORLD});v=await wait(v=>v.snapshot.state==='paused');assert.equal(v.worldDebug,SCRIPT_DEBUG_WORLD);
+ await call('runtime.script_debug.load_progress',{...id(v),version:'native-save-evolution-debug-load/1',slot:'progress'});v=await wait(v=>v.snapshot.state==='paused');assert.equal(v.worldDebug,SCRIPT_DEBUG_WORLD);records.loadedProgress=v;
+ await assert.rejects(save(v),e=>e.code==='SCRIPT_DEBUG_WORLD_BOUNDARY');assert(!existsSync(join(slots,'world.json')));assert.deepEqual(id(await read()),id(v));
+ const committed=await commit(v);assert.equal(committed.snapshot.state,'ready');assert.equal(committed.snapshot.tick,1);assert(committed.snapshot.stop>v.snapshot.stop);assert.equal(committed.snapshot.variables,undefined);records.committed=committed;pass('explicit-real-tick-commit-not-implicit-save-or-stack-capture');
+ await assert.rejects(save(v),e=>e.code==='SCRIPT_DEBUG_STALE_STOP');await assert.rejects(call('runtime.script_debug.save_world',{...id(committed),version:WORLD_SAVE,slot:'world'}));
+ const saving=save(committed);await assert.rejects(call('runtime.script_debug.step',id(committed)),e=>e.code==='SCRIPT_DEBUG_BUSY');const saved=await saving;assert.equal(saved.receipt.capturedTick,1);assert(saved.sessionActive);assert.deepEqual((await read()).snapshot,committed.snapshot);records.saved=saved;
+ const bytes=readFileSync(join(slots,'world.json')),envelope=JSON.parse(bytes),data=JSON.parse(envelope.payload);assert.equal(envelope.dataVersion,9);assert.equal(data.version,'native-player-world-save/1');assert.equal(data.mode,'committed-world');assert.equal(data.world.compatibility.progress.values.bag.length,64);assert.equal(data.world.compatibility.progress.values.quests.length,32);assert.equal(data.world.compatibility.progress.values.chapter,2);records.file=data;pass('complete-world-and-progress-saved-as-explicit-format');
+ await assert.rejects(call('runtime.script_debug.load_progress',{...id(committed),version:'native-save-evolution-debug-load/2',slot:'world'}),e=>e.code==='SCRIPT_DEBUG_SAVE_VERSION');
+ const reopened=await load(committed);assert.equal(reopened.snapshot.state,'ready');assert.equal(reopened.snapshot.tick,1);assert.notEqual(reopened.snapshot.session,committed.snapshot.session);assert.equal(reopened.snapshot.stop,0);assert.equal(reopened.configuration.breakpoints.length,0);assert.equal(reopened.snapshot.variables,undefined);assert.equal(reopened.worldLoad.tick,1);records.reopened=reopened;
+ await assert.rejects(save(committed),e=>e.code==='SCRIPT_DEBUG_STALE_STOP');await save(reopened,'roundtrip');const restored=JSON.parse(JSON.parse(readFileSync(join(slots,'roundtrip.json'))).payload);assert.deepEqual(restored,data);pass('exact-source-new-session-restores-complete-world-tick-without-old-stack');
+ await call('runtime.script_debug.step',id(reopened));const running=await wait(v=>v.snapshot.state==='paused');assert.equal(running.snapshot.tick,1);const advanced=await commit(running);assert.equal(advanced.snapshot.tick,2);await save(advanced,'advanced');const changed=JSON.parse(JSON.parse(readFileSync(join(slots,'advanced.json'))).payload);assert.notDeepEqual(changed,data);records.advanced=advanced;
+ const back=await load(advanced);assert.equal(back.snapshot.tick,1);await save(back,'back');assert.deepEqual(JSON.parse(JSON.parse(readFileSync(join(slots,'back.json'))).payload),data);pass('continue-from-restored-tick-and-rewind-world-not-only-progress');
+ await call('runtime.script_debug.save_progress',{...id(back),version:'native-save-evolution-debug-save/1',slot:'pure',write:'replace'});await assert.rejects(load(back,'pure'),e=>e.code==='SCRIPT_DEBUG_WORLD_FORMAT');assert.deepEqual(id(await read()),id(back));
+ const migrated=await call('runtime.script_debug.load_progress',{...id(back),version:'native-save-evolution-debug-load/3',slot:'world'});assert.equal(migrated.progressLoad.version,'native-save-evolution-debug-load/3');const progressOnly=await wait(v=>v.snapshot.state==='paused');assert.equal(progressOnly.snapshot.tick,0);records.progressOnly=progressOnly;pass('world-and-progress-load-contracts-remain-distinct');
+ await assert.rejects(load(progressOnly,'missing'));assert.deepEqual(id(await read()),id(progressOnly));assert.deepEqual(readFileSync(join(slots,'world.json')),bytes);assert.equal(sha(join(slots,'progress.json')),originalHash);
+ await call('runtime.stop');await registry.retireRuntimeSessions();await NativeSessionHost.shutdownIdleWorkers();
+ writeFileSync(join(out,'result.json'),JSON.stringify({status:'PASS',checks,records,binaries:{runtime:sha(runtimeArg),player:sha(playerArg)},originalSlotUnchanged:true},null,2)+'\n');
+}catch(error){writeFileSync(join(out,'failure.json'),JSON.stringify({checks,records,error:String(error),stack:error.stack},null,2));throw error;}
+finally{await registry.retireRuntimeSessions();registry.dispose();await NativeSessionHost.shutdownIdleWorkers();}

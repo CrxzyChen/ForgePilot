@@ -1,0 +1,9 @@
+{
+  "identity": "r16-viewport-target-observer/1",
+  "status": "FROZEN_BEFORE_CORRECTED_BASELINE",
+  "original": "artifacts/engine-functional/R16/viewport-resource-targets/run-zrXRFQ/result.json",
+  "finding": "Original600-update component collection passes all image/visibility/project/retirement assertions but work gate fails4197 total drawable.filter calls. The initial observer counted drawing filters as well as target selection. This overbroad count is preserved; it cannot be presented as4197 resource-target scans.",
+  "correction": "Keep total filter calls and every direct caller stack location. Count only direct calls in EngineViewport render (old three target expressions) or computeViewportResourceTargets (extracted expressions). Calls inside draw/effect callbacks remain visible in total counts but are not resource-target work. Production bundle is unminified for this component fixture. Exact source-map-independent caller names are saved in raw output for audit.",
+  "baseline": "Bundle the hash-verified original EngineViewport source snapshot inputs/149 from run-zrXRFQ via an explicit esbuild onLoad override. Other component dependencies remain current and unchanged. Bind the original gate and snapshot alongside current test sources; the original source file is never restored over current work. Candidate uses the current component without override.",
+  "preserved": "Original test case identities and every functional assertion,600 frozen-payload Tick updates,DPR1.5,latest renderTick600,source/visibility/retry/project/unmount behavior and zero resource-target scans budget. Save both broad failed baseline and corrected before/after runs. No change to product workload or RSS gates."
+}

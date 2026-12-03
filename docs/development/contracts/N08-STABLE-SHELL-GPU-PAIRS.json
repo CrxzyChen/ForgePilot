@@ -1,0 +1,21 @@
+{
+  "identity": "studio-stable-shell-gpu-pairs/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "task": "N08-01",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-H6KYnY/candidate.json",
+  "failure": "artifacts/engine-product/N08/studio-startup-memory-matrix-hbghnpxk/result.json",
+  "baseline": "All three original windows completed 39 lifetimes and 4680 frames. Windows 1 and 2 passed; window 3 failed DPI 1.5 tree endpoint 46.96875 MiB and positive-owner slope 50.8989025298 MiB against 30.72 MiB. GPU endpoint 39.7421875 MiB is already largely present before Stop. Existing detached WebGL cleanup is implemented; no missing cleanup is inferred.",
+  "question": "At DPI 1.5, which GPU allocator resources remain live while paused and which remain after normal Stop? Compare three lifetime brackets and distinguish resource ownership, reusable tiles, alias views and allocator reservation without treating OS counters as an exact decomposition.",
+  "boundaries": [6, 18, 36],
+  "phases": ["before-close", "after-close"],
+  "collection": "The current candidate and exact third failed window actor, 39 lifetimes, 4680 changing frames, all forty original assertions, 32 audio sources, original native child retirement and deadlines. Add six separately sealed detailed deterministic:false memory-infra dumps only: after the original before-close native sample and before Stop; after the original completed cycle sample. No heap sampling, GC, idle wait, cache purge, extra warmup, product change or unchanged numerical retry.",
+  "observation": "Each dump retains phase, cycle, native role PID/birth association, geometry, DOM/heap and timing. Maximum 32 MiB per trace, 1 MiB reads, 15 second command/seal limits and original 1200 second workload watchdog. An instrumented failure remains a failure, never a skipped sample.",
+  "preflight": "Real Electron collects all six separately sealed traces with required Browser/Tab/GPU providers. A failed dump remains INCOMPLETE. Reject out-of-order, duplicate or unknown phase calls before requesting a trace.",
+  "analysis": "Verify all input hashes and 39/4680 completion. Retain every allocator node and graph alias, require persistent Browser/Tab/GPU identities, compare both within-cycle retirement and same-phase endpoints. Do not sum overlapping providers or fill absent nodes with zero.",
+  "qualification": "DIAGNOSTIC_ONLY",
+  "limitations": [
+    "Instrumentation changes timing and allocation. This does not qualify N08-01 or erase the failed matrix.",
+    "Native boundaries precede the dump and are adjacent evidence, not atomic allocator measurements.",
+    "Hearing validation remains deferred by the owner. No installation, publication or active-client replacement."
+  ]
+}

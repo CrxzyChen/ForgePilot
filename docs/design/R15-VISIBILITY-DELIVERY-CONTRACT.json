@@ -1,0 +1,23 @@
+{
+  "identity": "r15-visibility-delivery/1",
+  "parent": "docs/design/R15-RENDER-ANIMATION-CONTRACT.json",
+  "frozen": true,
+  "remainingDecisions": [],
+  "selection": "Ordinary selected render1 static cube, OBJ and UV GLB; no new SDK operation, authored field or public handle. Animated presentation bounds are consumed only when current derived bounds exist; missing deformation bounds stay conservative.",
+  "algorithm": "Private per-part local AABB from validated cold vertices. Transform eight corners with full affine model and active view-projection. Reject only when every corner is outside the same homogeneous clip plane, with relative float32 tolerance1e-5. WGPU uses zero-to-one depth; WebGL uses minus-one-to-one. Include local outline expansion. Touching, near-plane intersections, shear, negative scale and reflected cameras must stay conservative.",
+  "ownership": "Presentation owns cached local bounds with mesh hash/device generation and current derived animation bounds. Bounds do not enter Game IR or SDK. Camera and object state changes recompute visibility, never alter committed ticks, clocks, input, save or material/resource identities. O(parts) bounded pass is allowed; no resource reread, world copy or geometry rebuild on camera changes.",
+  "shadow": "Evaluate directional light frustum separately. A main-camera culled object remains eligible to cast into visible receivers. Do not derive shadow eligibility from main visibility. Authored hidden objects remain excluded. Source mask and mirrored culling remain identical between passes.",
+  "residency": "All admitted scene resource references remain retained across camera visibility changes. Cull affects submission only; last semantic reference/removal/dispose owns release. Reappearing resources do not re-decode or re-upload simply because they left the frustum.",
+  "counters": "Actual candidate, cull, main draw and shadow caster submissions at renderer sites. Unchanged cold allocation/texture and input/upload counters retained. No inferred GPU time or frame-rate claim.",
+  "baseline": "Fresh512-static source from templates, orthoHeight3 initially; actual Player and ordinary EngineViewport pixels and candidate/submission counts before culling. Immutable source/binaries captured; historical30-height mesh-instance fixture is not this baseline.",
+  "scenario": [
+    "Fresh512 SDK camera height3/30, camera translation, perspective and full affine transforms; save/new-process independent Player state",
+    "Actual720p two-host images remain within existing frozen thresholds, and initial source pixels match before baseline",
+    "Main submissions decrease for offscreen parts; light-frustum submissions remain independent; shadow of an off-camera caster remains observable",
+    "Analytical boundary, near-plane, reflected/sheared/scaled model/camera, outline and invalid finite bounds cases",
+    "Camera revisit has zero source reread/static upload/rebuild, same pixels and bounded retained resources",
+    "Selected animation15/30m cadence1/2/4 remains a separate required construction and full120warm600frame3run qualification remains required"
+  ],
+  "qualification": "NOT_RUN",
+  "ownerAccepted": false
+}

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {hashFile} from '../engine/evidence.ts';
+const sourceManifest=resolve('artifacts/engine-product/N08/worker-ordinary-candidate-jh2MOB/manifest.json');
+const prior=JSON.parse(readFileSync(sourceManifest,'utf8'));assert.equal(hashFile(prior.candidate),prior.sha256);
+const contract=resolve('docs/development/contracts/N08-WORKER-HELD-BACKBUFFER.json');
+const before='new ViewportWorkerClient({canvas:webGlCanvas,prepareBeforeAck:true,',after='new ViewportWorkerClient({canvas:webGlCanvas,prepareBeforeAck:true,drawBeforeAck:true,';
+let code=readFileSync(prior.candidate,'utf8');assert.equal(code.split(before).length,2);code=code.replace(before,after);
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/worker-held-candidate-')),candidate=join(out,'EngineViewport.tsx');writeFileSync(candidate,code);
+const manifest=join(out,'manifest.json');writeFileSync(manifest,JSON.stringify({identity:'n08-worker-held-candidate/1',source:prior.source,candidate,sha256:hashFile(candidate),sourceManifest,before,after,hashes:Object.fromEntries([import.meta.filename,sourceManifest,prior.candidate,prior.source,contract].map(p=>[p,hashFile(p)])),ordinaryAdopted:false,qualification:'NOT_RUN'},null,2));
+console.log(JSON.stringify({manifest,candidate}));

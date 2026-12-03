@@ -1,0 +1,13 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "A host-selected report must match its expected SHA256 before its outcome or input hashes are consumed",
+    "Every host-required source, fixture, runner or binary path must be covered by the report and match current bytes; an omitted, changed or missing input cannot bind",
+    "Failed or unrun reports cannot bind as passed evidence; evidence paths and input paths cannot escape the engine root through traversal or junctions",
+    "A real current SDK discovery result can be checked without changing its NOT_RUN performance qualification",
+    "Matching input hashes does not establish trusted execution, complete dependency coverage, installed binary identity or full capability qualification"
+  ],
+  "scope": "Host-selected local evidence integrity and explicit input revision matching"
+}

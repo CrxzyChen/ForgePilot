@@ -1,0 +1,8 @@
+{
+  "identity":"n08-cold-worker-stages/1",
+  "status":"FROZEN_BEFORE_CAPTURE",
+  "baseline":"artifacts/engine-product/N08/studio-engine-profile-prepared-P12t4N/capture-FvoNex/cold-schedule-analysis.json",
+  "question":"Locate the elapsed16.3443ms median before main reply in native request/pipe wait, parse, projection, committed pose and Worker encoding.",
+  "method":"Extend the current source-bound isolated cold schedule build. At most64 scalar phase records piggyback on existing Worker replies; main4096x6 ring freezes at overload. Record direct pipe write/arrival, native reply parse, request, projection, pose decode/accept, presentation and reply preparation. Keep every original collector assertion and actual failure. No product protocol or scheduling changes, extra message, profiler, installation or publication.",
+  "interpretation":"Use same-Worker durations and containment to pair request ordinals and committed ticks. Main/Worker origins use performance.timeOrigin for approximate same-host ordering only, never independent hardware calibration. Native commit clock and simulation measurements remain separate. Nested costs overlap; waits include OS scheduling. Omitted/final incomplete records stay explicit. Diagnostic success does not qualify N08-02."
+}

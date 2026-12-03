@@ -1,0 +1,37 @@
+{
+  "identity": "r17-review-delivery-contract/2",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "authority": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "failureBaseline": "artifacts/engine-functional/R17/P88-01-review-envelope-v2/run-4EmskD/result.json",
+  "scope": "Internal shared complete-snapshot delivery component for the full-review protocol. No public tool, expanded proposal admission, approval grant or whole-review acceptance is established by this component alone.",
+  "version": "review-delivery/2",
+  "binding": "A host-owned owner key plus exact change id, proposalHash and baseFingerprint. Tool callers cannot select the owner key. Every page, completion and receipt consumption must match that owner and the current host-supplied binding. Mismatch retires the owner's stale session; wrong-owner access must not retire another owner's session.",
+  "snapshot": "Immutable JSON string supplied by the trusted host after domain admission, SHA256 over its complete UTF-8 encoding. Manifest includes snapshot hash, encoded bytes, UTF-16 units, page count, expiry and binding. Pages expose exact JSON fragments and their index/offset/hash; reconstruct and JSON.parse the complete snapshot before treating it as a complete DTO. No field truncation and no claim that omitted/binary file content was reviewed.",
+  "limits": {
+    "pageUtf16Units": 16384,
+    "wireBytes": 262144,
+    "liveSessions": 8,
+    "retainedUtf8Bytes": 134217728,
+    "retainedUtf16Bytes": 134217728,
+    "ttlMs": 300000
+  },
+  "limitMeaning": "Explicit internal retention and transport protection limits, not calibrated RSS or universal project capacity. Both UTF8 bytes and UTF16 storage charge are enforced before retaining a snapshot. The host owns transient serialization costs and must measure them when integrating. Full MCP response including request id, duplicated JSON/text and LF must fit; failed projection does not mark a page delivered.",
+  "ownership": "The store owns immutable snapshots, bounded offsets/delivery bitmap, random256-bit session and receipt identifiers and expiry timers. Page generation is synchronous with no work queue. Retained snapshot capacity is charged per session even when strings alias. TTL is fixed at opening and is never extended by reads. Sessions retire on explicit cancellation, host AbortSignal, timeout, stale binding, successful one-shot receipt consumption or store disposal.",
+  "completion": "All distinct page indices must have passed full-envelope admission. Duplicate or out-of-order reads are allowed but never fill a missing page. Completion requires the exact whole-snapshot hash and issues an idempotent random receipt. Receipt consumption is owner/binding/snapshot-bound and one-shot. It proves delivery only; it never invokes apply, grants native Codex permission, or proves semantic review. Integration must separately bind all required file/asset evidence and retain approval/audit/rollback.",
+  "controls": [
+    "Complete reconstruction of multi-page JSON containing Unicode and all escape classes with exact whole hash and complete wire-byte measurements.",
+    "Missing page and duplicate reads cannot complete; out-of-order complete traversal can.",
+    "Cross-owner, wrong snapshot, stale binding and receipt replay reject.",
+    "Projection failure or pre-aborted read cannot advance delivery.",
+    "Explicit cancellation, host cancellation, expiry timer and disposal retire snapshots and receipts with exact charge reclamation.",
+    "Session-count and both aggregate byte budgets reject without evicting live authorized reviews or corrupting counters. Capacity can be reused after retirement."
+  ],
+  "integrationRequired": [
+    "Versioned ordinary MCP propose/read/read-page/complete/apply/addressed inverse vertical slice, including >256KiB aggregate preview.",
+    "Complete file set and before/after text or structured binary asset evidence; DTO delivery alone cannot satisfy this requirement.",
+    "Native Codex authorization, server/bridge ownership, stale source, missing-page, reconnect/cross-session, cancellation and queue regressions.",
+    "Source/bundled parity, actual working-memory peaks and full v2 performance qualification."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

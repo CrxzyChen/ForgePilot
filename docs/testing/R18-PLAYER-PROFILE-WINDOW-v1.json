@@ -1,0 +1,22 @@
+{
+  "identity": "r18-player-profile-window/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": ["P90-02-C4", "P92-01-C4"],
+  "scope": "Enable the existing default-off ordinary Player frame collector to retain the required 600 warmup plus 3600 measured presentations. This is collection infrastructure, not performance qualification.",
+  "requirements": {
+    "selection": "--profile-frames accepts 1..4200 only; still requires ordinary native window trace and excludes --smoke. Unselected execution and --smoke retain their existing behavior.",
+    "deadline": "Profile windows have a fixed 180 second watchdog, allowing 70 seconds at target 60Hz and bounded slower failure collection. Ordinary smoke retains 30 seconds. This watchdog is not a performance budget.",
+    "cpu": "Retain all 4200 sampled presentations and original 64 unsampled-detail allowance; keep bounded truncation and discarded work explicit.",
+    "gpu": "Retain 4200 timestamp pairs in aligned query chunks, including the third chunk; preserve raw device timestamps, presentation associations and bounded readback after window exit.",
+    "preservation": "No simulation speed, worker scheduling, runtime state, SDK, memory/performance budget or original assertion changes. Worker cost profile remains independently bounded and does not become a complete simulation ledger."
+  },
+  "validation": [
+    "Current bound Release executable rejects 4200 before implementation; preserve the actual command and error.",
+    "New CPU ledger regression fails before fix, preserves 4200 rows after fix and reports overflow explicitly.",
+    "Selection/deadline boundaries, original complete-frame/GPU decoder/worker-cost/control conflicts remain covered.",
+    "Real hardware GPU readback crosses both query boundaries with 4200 unique observations; CPU-only or ignored device case cannot pass.",
+    "New private source-bound Release Player completes 4200 presentations in an ordinary owned window; verify every CPU/GPU identity, raw pair and normal exit. Preserve any incomplete or failed result."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

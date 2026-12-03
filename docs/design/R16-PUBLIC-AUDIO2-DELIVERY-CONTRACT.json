@@ -1,0 +1,20 @@
+{
+  "identity": "r16-public-audio2-delivery/1",
+  "parent": "docs/design/R16-DELIVERY-CONTRACT.json",
+  "date": "2026-10-06",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Complete ordinary source admission and host delivery for the frozen Project10 and Player15/16 envelopes, using the already implemented selected audio2 runtime and both host output owners.",
+  "selection": "Each Project10 scene selects at least one of UI catalog5/document2 or audio2/bindings2, with explicit rendering1. UI-only, audio-only and mixed sources may share a Player16 catalog provided every nested source is independently admitted Player15. Older project/player envelopes continue rejecting audio2; no Player17/18, fallback or new Game SDK.",
+  "admission": "Compiler selects controls2 and its exact engine-owned bus/listener/emitter/voice schemas. Unselected engine audio components reject. Player independently validates exact source fields/capacities, semantic identities, binding sets/components, registry/SDK admission, resource ID/hash/metadata closure and inactive scene sources. A valid entry cannot authorize malformed inactive scenes. Bare version markers, null/older audio in Player15 and mixed old UI still reject; preserve existing original negative assertions and diagnostics where applicable.",
+  "resources": "Cold verification checks actual WAV bytes, hash, channels/rate/frames/decodedBytes against controls2, including inactive scenes and content aliases. Deduplicate actual decoding by content hash/format under existing budgets. Runtime/host state remains derived, and no source/resource success is implied by merely registering a component.",
+  "delivery": "Ordinary SDK module execution, publication, Studio output and Player15/16 projection must preserve bus/master/spatial semantics, current committed clocks, pause/resume, save/restore and scene-family replacement. Keep failed retirement owned. Cross-family source replacement must not leave the audio1 host consuming an audio2 packet or revive retired cursors.",
+  "acceptance": [
+    "Capture ordinary compiler audio-only/mixed failure baseline and immutable sources before edits.",
+    "Positive ordinary source/compiler/SDK and independent Player15/16 admission for audio-only, UI-only, mixed and mixed-family scene catalogs; exact negative matrix for missing/old/mixed selections, malformed components, source fields, capacities, clocks and resources.",
+    "Actual ordinary host publications and Player process/window device controls, including semantic inventory/select/recover/close through --audio-device-stdio; frozen device bounds and failure ownership remain.",
+    "Verify compiled resources, actual WAV metadata/content, aliases, scene replacement and restore independently of the compiler; retain all prior Rust identities and original assertions.",
+    "Update shared template instructions and installed-contract discovery only with implemented support and verify initialization reference closure; preserve project-local rules and historical generated fixtures.",
+    "Full Rust after production Rust changes, relevant TS/SDK checks, actual dependency guard and both host functional journeys. Ordinary endpoint loopback and frozen combined-load/performance qualification remain separately required; no ignored/unavailable physical endpoint substituted as a pass."
+  ],
+  "qualification": "NOT_RUN"
+}

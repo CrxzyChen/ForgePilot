@@ -1,0 +1,35 @@
+{
+  "identity": "r16-canvas-gpu-device-trace-focused/1",
+  "date": "2026-10-10",
+  "status": "FROZEN_BEFORE_FIRST_EXECUTION",
+  "parent": "artifacts/engine-functional/R16/canvas-gpu-device-trace/run-dL6h5V/result.json",
+  "parentRaw": "artifacts/engine-functional/r16-canvas-gpu-device-trace/run-9AMcup",
+  "fixturePackage": "D:\\game-creator\\artifacts\\engine-functional\\r16-player-input-latency\\run-C8l3w9\\fixture\\neutral-ui-audio\\input-latency.player.json",
+  "electron": "node_modules/electron/dist/electron.exe",
+  "originalCategories": [
+    "gpu",
+    "viz",
+    "cc",
+    "benchmark",
+    "disabled-by-default-gpu.device",
+    "disabled-by-default-gpu.service",
+    "disabled-by-default-gpu.decoder",
+    "disabled-by-default-skia.gpu"
+  ],
+  "categories": [
+    "disabled-by-default-gpu.device",
+    "disabled-by-default-gpu.service"
+  ],
+  "maxTraceBytes": 67108864,
+  "inputs": {
+    "scripts/engine/run-r16-canvas-gpu-device-trace-focused.py": "6ea0e7694f13bd2aef6b1d61979d78962fdf8c5a119fbbbc19cb5d636425d5fa",
+    "artifacts/engine-functional/R16/canvas-gpu-device-trace/run-dL6h5V/result.json": "0792c983fe3dcf7039d2d490dee4e5f1beae6487a9d7b992b0a8b11e71a0a955",
+    "artifacts/engine-functional/r16-canvas-gpu-device-trace/run-9AMcup/probe.mjs": "c206d72178d228e6417b212e57ad008544c9e7a6451b18ba1d5a756d02b2282d",
+    "artifacts/engine-functional/r16-canvas-gpu-device-trace/run-9AMcup/config.json": "61428dd70322a7d2e048135cdeae948c07c8a1014de97940b1da23149fc57787",
+    "docs/testing/R16-CANVAS-GPU-DEVICE-TRACE.json": "13ab76fd3a2fdacb73bca17bf0173d8214f711724c1a8f91b84998d5a77b1ace",
+    "node_modules/electron/dist/electron.exe": "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f"
+  },
+  "scope": "Single focused category-only retry after preserved GPU_DEVICE_TRACE_SIZE_LIMIT FAIL. Reuse exact current ordinary default Studio build and immutable original fixture; before and after verify all parent source/binary/build/raw artifact hashes. Only diagnostic category list changes: remove broad/per-command tracing, retain native GPU device and matching service categories. Preserve64MiB cap,20 original composed input/pixel/audio/owner-retirement assertions,150%DPR and actual Electron/Chrome versions. Explicit failed prior report and truncated raw trace remain unaccepted. Presence does not establish GPU complete main-pass/frame ownership; absent records means unavailable measurement, never zero GPU work. No privileged recording, backend or OS changes, client restart, install/publication/R17 decision or formal acceptance.",
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

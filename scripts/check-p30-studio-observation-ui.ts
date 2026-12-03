@@ -11,7 +11,7 @@ const temporary = mkdtempSync(join(tmpdir(), 'aigame-p30-studio-ui-'));
 const projectRoot = join(temporary, 'tank-arena');
 
 try {
-  cpSync(join(repository, 'examples', 'tank-arena'), projectRoot, {
+  cpSync(join(repository, 'fixtures', 'authoring', 'tank-arena'), projectRoot, {
     recursive: true,
     filter: (source) =>
       !['.git', '.aigame', 'out', 'dist'].includes(

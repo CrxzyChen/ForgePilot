@@ -5,7 +5,9 @@
   "sortPackageJson": false,
   "ignorePatterns": [
     "target/**",
+    "output/**",
     "generated/codex-app-server/**",
+    "studio/animation/animation-root-host.generated.js",
     "package-lock.json",
     "pnpm-lock.yaml",
     "yarn.lock",

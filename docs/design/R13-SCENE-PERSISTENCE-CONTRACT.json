@@ -1,0 +1,284 @@
+{
+  "version": "r13-scene-persistence-contract/2",
+  "identity": "r13-scene-persistence/1",
+  "task": "P75-01",
+  "date": "2026-10-01",
+  "frozen": true,
+  "qualification": "NOT_RUN",
+  "remainingDecisions": [],
+  "sdk": {
+    "name": "Game SDK",
+    "version": "game-sdk/2",
+    "import": "@aigame/sdk",
+    "backend": "game-runtime",
+    "library": "ai-game-runtime",
+    "declaration": "sdk/game-sdk/game-sdk.d.ts",
+    "declarationSha256": "17d907c7d7949722f50347d632addec722b5878f88f8c4d8cc2933e427a0dfe1",
+    "selectedManifests": ["game-project/6", "game-project/7", "game-project/8"],
+    "newPublicOperations": [],
+    "persistenceSelection": [
+      "native-persistence-mailbox/1",
+      "native-persistence-mailbox/2"
+    ],
+    "sceneSelection": "native-persistence-mailbox/2 plus scripts/scenes.json native-scene-catalog/1",
+    "operations": [
+      "ctx.requestSave",
+      "ctx.requestLoad",
+      "ctx.requestScene",
+      "ctx.takePersistenceResult"
+    ],
+    "authority": "SDK records checked semantic requests during a successful Tick; hosts execute ordered I/O and world replacement afterwards. No guest paths, filesystem, wall-clock, VM heap or GPU handles."
+  },
+  "matrix": [
+    {
+      "id": "complete-execution-state",
+      "sources": [
+        "crates/engine-runtime/src/native_execution/checkpoint.rs",
+        "crates/engine-runtime/src/native_execution/physics_checkpoint/wire.rs",
+        "crates/engine-runtime/src/native_execution/physics_checkpoint/transfer.rs",
+        "studio/runtime-host/native-persistent-save.ts",
+        "crates/player/src/native_player_save.rs"
+      ],
+      "current": {
+        "engine": "CHECKPOINTS_EXIST_NOT_QUALIFIED",
+        "compiler": "EXPLICIT_BACKEND_SELECTION",
+        "guest": "SEMANTIC_MAILBOX_ONLY",
+        "studio": "HOST_SAVE_PATH_EXISTS_NOT_QUALIFIED",
+        "player": "HOST_SAVE_PATH_EXISTS_NOT_QUALIFIED"
+      },
+      "target": {
+        "engine": "SOURCE_BOUND_COMPONENTS_INPUTS_RNG_EVENTS_SYSTEMS_AND_SELECTED_SOLVER",
+        "compiler": "FULL_CURRENT_DEPENDENCY_REVISION",
+        "guest": "SAVE_LOAD_RESULTS_AFTER_COMMIT",
+        "studio": "NEW_PROCESS_SAME_SCENE_COMPLETE_RESTORE",
+        "player": "NEW_PROCESS_SELECTED_COMPILED_SCENE_COMPLETE_RESTORE"
+      },
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "slot-integrity-and-atomic-commit",
+      "sources": [
+        "studio/runtime-host/player-save-store.ts",
+        "studio/runtime-host/native-physics-save.ts",
+        "crates/player/src/player_save.rs",
+        "crates/player/src/player_save_tests.rs"
+      ],
+      "current": {
+        "engine": "UNTRUSTED_CHECKPOINT_ADMISSION",
+        "compiler": "REVISION_REVALIDATION_EXISTS",
+        "guest": "NO_IO_PERMISSION",
+        "studio": "BOUNDED_ATOMIC_STORE_EXISTS",
+        "player": "BOUNDED_ATOMIC_STORE_EXISTS"
+      },
+      "target": {
+        "engine": "CANDIDATE_VALIDATION_BEFORE_LIVE_REPLACEMENT",
+        "compiler": "CHANGED_SOURCE_REJECTED",
+        "guest": "BOUNDED_OWN_SYSTEM_RESULTS",
+        "studio": "OLD_VALID_SLOT_PRESERVED_ON_PRECOMMIT_FAILURE",
+        "player": "OLD_VALID_SLOT_PRESERVED_ON_PRECOMMIT_FAILURE"
+      },
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "scene-and-pending-work-lifecycle",
+      "sources": [
+        "studio/compiler/native-scene-catalog.ts",
+        "studio/compiler/native-player-package.ts",
+        "studio/runtime-host/native-project-session.ts",
+        "crates/engine-runtime/src/native_execution/persistence.rs",
+        "crates/player/src/native_player_scenes.rs",
+        "crates/player/src/native_player_persistence_dispatch.rs"
+      ],
+      "current": {
+        "engine": "ORDERED_MAILBOX_AND_REPLACEMENT_EXIST",
+        "compiler": "VERSIONED_SCENE_CATALOG_EXISTS",
+        "guest": "OPTIONAL_REQUEST_SCENE_BOUND",
+        "studio": "WORKER_REPLACEMENT_EXISTS_NOT_QUALIFIED",
+        "player": "COMPILED_CATALOG_REPLACEMENT_EXISTS_NOT_QUALIFIED"
+      },
+      "target": {
+        "engine": "SOURCE_ADMITTED_NEW_WORLD_OR_KEEP_OLD_ON_PREPUBLICATION_REJECTION",
+        "compiler": "BOUNDED_VERSIONED_SCENE_DEFINITIONS",
+        "guest": "ORDERED_REQUESTS_AND_WORLD_SCOPED_IDS",
+        "studio": "CANCEL_OLD_WORLD_INPUTS_TASKS_RESOURCES_AND_CLOSE",
+        "player": "CANCEL_OLD_WORLD_INPUTS_TASKS_RESOURCES_AND_CLOSE"
+      },
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "restore-isolation-work-and-diagnostics",
+      "sources": [
+        "studio/presentation/native-world-projection.ts",
+        "studio/runtime-host/native-project-session.ts",
+        "studio/runtime-host/native-session-host.ts",
+        "scripts/check-r10-native-immutable-projection.ts",
+        "scripts/r10/navigation-host-save.ts"
+      ],
+      "current": {
+        "engine": "WORK_COUNTERS_EXIST",
+        "compiler": "BOUNDED_IMMUTABLE_DEFINITION_CACHE",
+        "guest": "NO_RESTORE_OR_CACHE_HANDLES",
+        "studio": "F03_PUBLIC_RESTORE_COPY_COUNT_FAILS",
+        "player": "WORKER_RECEIPTS_EXIST_NOT_QUALIFIED"
+      },
+      "target": {
+        "engine": "EXPLICIT_FULL_CAPTURE_RESTORE_ONLY_NO_HOT_WORLD_COPY",
+        "compiler": "SAME_VERSION_TYPESCRIPT_COMPILATION_REUSED",
+        "guest": "ORDERED_AUTHORITATIVE_TICKS_UNCHANGED",
+        "studio": "F03_ORIGINAL_ASSERTIONS_PASS_AND_REAL_WORK_ATTRIBUTED",
+        "player": "BOUNDED_WORKER_QUEUES_TERMINAL_RECEIPTS"
+      },
+      "qualification": "NOT_RUN"
+    }
+  ],
+  "state": {
+    "normal": "Complete committed Tick, semantic objects/components and enabled/visible/hierarchy state, held logical actions, seeded RNG, system getState values, pending ordered events and persistence records. Hidden module locals and VM heaps are not authoritative and are recreated.",
+    "physical": "Selected Rapier 2D/3D backend uses native-physics-transfer/1 containing complete AIGEXEC1 solver and driver metadata; navigation selection uses AIGEXEC2 with deterministic navigation decisions, pending routes, path versions and progress. Same source, solver ABI, architecture and platform only; component-only checkpoints cannot restore solver continuity.",
+    "derived": "Presentation matrices, spatial trees, renderer/image/mesh residency and runtime session IDs are rebuilt or replaced. GPU/audio device state, OS focus, physical key state and external I/O are not rewound.",
+    "pending": "Saved completion of the save request is projected into the saved mailbox. Restored unfinished persistence requests become NATIVE_SAVE_RESTORE_CANCELLED rather than replaying I/O. Navigation work restores only through the selected complete solver-save path. World replacement terminates old-world queued inputs and pending host requests with scoped receipts; no old result publishes into the replacement.",
+    "validation": "Read integrity is not admission. Construct and validate candidate state with installed source authority, policies and permissions before publishing. Prepublication rejection preserves current world; postpublication protocol/projection failure quarantines the session if safe continuation cannot be proved."
+  },
+  "slots": {
+    "outerFormatVersion": 1,
+    "maxEncodedBytes": 4194304,
+    "fixtureIds": ["slot-0", "slot-1", "slot-2", "slot-3"],
+    "grammar": "1..64 lowercase ASCII letters/digits/_/-, first alphanumeric; no paths or links",
+    "integrity": "SHA256 binds outer formatVersion, gameId, dataVersion and exact payload text. Root is trusted host composition; reject linked ancestors/slots, corrupt/truncated/nonfinite/oversized/unknown-format/wrong-game/source/scene content.",
+    "atomicWrite": "Exclusive temporary file, write and file fsync, close, final path validation, atomic rename. Inject failures before commit to prove previous valid slot unchanged. Cleanup failures remain diagnostics. No physical power-loss durability or external-I/O rollback claim.",
+    "studioFormats": [
+      "native-persistent-save/1 explicit host save",
+      "native-persistent-save/2 SDK mailbox",
+      "native-physics-persistent-save/1 complete physics/navigation"
+    ],
+    "playerFormats": [
+      "native-player-save/1 plain",
+      "native-player-save/2 mailbox",
+      "native-player-save/3 compiled scene catalog",
+      "native-player-save/4 complete physics/navigation"
+    ],
+    "compatibility": "Host-specific formats; same game, exact installed dependency revision and scene authority, execution semantics and selected solver ABI/platform. Studio restores the selected same-scene manifest; Player may select a saved semantic scene from its admitted compiled catalog. Cross-host save-format interchange and Studio cross-scene slot loading remain unavailable, not fallback or migration."
+  },
+  "scenes": {
+    "catalog": "native-scene-catalog/1",
+    "maxEntries": 256,
+    "maxSourceBytes": 1048576,
+    "maxCompiledBytes": 67108864,
+    "ordering": "At successful Tick commit, dispatch pending records in deterministic order. Construct admitted replacement before publishing; new authored scene starts at Tick 0 and declared seed. Old-world requests/remaining input frames receive terminal cancellation receipts. No new onEnter/onExit SDK callbacks are promised.",
+    "lifecycle": "Missing scene, invalid source, wrong backend or corrupt catalog reject without partial live-world replacement. Close cancels pending host work and fences completions; renderer/resources/audio intents belong to the replaced session. Committed disk writes cannot be undone by scene rollback.",
+    "cache": "Compiler owns bounded immutable definitions keyed by canonical project root, manifest, observation contract and full content hashes; 4 entries/8 MiB, invalidation on source/target change, eviction and process close. Reuse TS compiled code after 3-scene warmup; each newly constructed isolated VM may compile its 4 factories once on the explicit cold replacement path, never each ordinary Tick. Solver and VM construction work is charged separately from compiler cache reuse."
+  },
+  "cost": {
+    "request": "O(Q), Q <=16 pending plus unconsumed persistence records; owned semantic IDs valid only in the originating world; bounded independent result copy, own system consumes once with Tick rollback.",
+    "saveRestore": "Explicit O(objects + component/state payload + selected solver/navigation data), bounded by 4 MiB slot plus independently admitted checkpoint transfer limits. Full capture/serialization/candidate validation may occur only for an addressable save/restore/scene/inspection request, not input dispatch or every Tick.",
+    "dispatch": "Studio disk work is isolated in the session Worker; Player disk and simulation work are isolated in its world Worker. Fixed Tick order, bounded queues, cancellation and authoritative speed are preserved. Caller-facing async operations and window lifecycle remain responsive during slow I/O."
+  },
+  "fixture": {
+    "id": "neutral-scene-save-v1",
+    "scenes": 3,
+    "objectsPerScene": 256,
+    "saveSlots": 4,
+    "switches": 30,
+    "restores": 30,
+    "seed": 1301,
+    "sceneDimensions": ["2d", "2d", "3d"],
+    "systemsPerScene": 4,
+    "baseComponentsPerObject": 4,
+    "ticks": 600,
+    "warmupTicks": 120,
+    "repetitions": 3,
+    "batches": [1, 4, 8],
+    "inputEvents": 120,
+    "physicalBodiesPerPhysicalScene": 32,
+    "navigationAgents": 8,
+    "navigationGrid": [32, 32],
+    "selectedSceneBackends": [
+      "nonphysical",
+      "rapier2d",
+      "rapier3d-with-navigation"
+    ],
+    "continuationTicksPerRestore": 32,
+    "failureInputs": [
+      "truncated",
+      "digest",
+      "version",
+      "game",
+      "source",
+      "scene",
+      "oversized",
+      "slot",
+      "write-before-rename",
+      "stale-session",
+      "closed",
+      "failed-session"
+    ],
+    "supplementaryOriginalRegression": "F03 uses its original 512-component fixture unchanged; original physics/navigation save oracles and device ignores keep their identities."
+  },
+  "budgets": {
+    "status": "FROZEN_TARGET_NOT_RUN",
+    "referenceMachineId": "bfe49c926b66fc9441406ab53832193d6d964d4a12040cf79b18c4ccbf579508",
+    "tickElapsedP95Ms": 8,
+    "tickElapsedP99Ms": 16.7,
+    "meanProcessCpuMsPerTick": 8,
+    "saveCompletionP95Ms": 1000,
+    "restoreCompletionP95Ms": 1000,
+    "sceneSwitchCompletionP95Ms": 1000,
+    "coldSceneReadyMaxMs": 5000,
+    "inputServiceP95Ms": 100,
+    "closeMaxMs": 2000,
+    "runtimePeakRssMiB": 512,
+    "playerPeakRssMiB": 1024,
+    "warmRssGrowthMiB": 16,
+    "postCycleRssGrowthMiB": 32,
+    "work": {
+      "ordinaryTickFullWorldSnapshots": 0,
+      "unchangedModuleRecompilationsPerTick": 0,
+      "sameRevisionTypeScriptRecompilationsAfterSceneWarmup": 0,
+      "moduleCompilationsPerNewVm": 4,
+      "pendingPersistenceRecords": 16,
+      "hostQueuedOperations": 16,
+      "acceptedOldWorldCompletions": 0,
+      "liveWorldsAfterClose": 0,
+      "F03PublicRestoreCopiedComponents": 512,
+      "F03PublicRestoreReusedImmutableComponents": 0
+    },
+    "sampling": "Current Release binaries and bound reference machine. Per scene 120 warm+600 measured Ticks, 3 repetitions; full-state/batch/diagnostics equivalence. Four slots, 30 save/new-process restore pairs with 32 continuation Ticks and 30 ordered scene switches. Record per-operation raw timing, source/ABI/project/slot hashes, worker queues, final/cycle memory and terminal receipts. Slow I/O input/close observations are separate ordinary host checks, not a rendered-frame or audio-device qualification.",
+    "unmeasured": "Physical power loss, external-I/O rollback, physical input/photon latency, cross-platform solver compatibility, cross-host save interchange, Studio cross-scene slot load and R18 whole-frame/long-run qualification remain unavailable or NOT_RUN."
+  },
+  "errors": [
+    "SDK_PERSISTENCE_UNAVAILABLE",
+    "SDK_SCENE_UNAVAILABLE",
+    "SDK_PERSISTENCE_LIMIT",
+    "SDK_PERSISTENCE_RECEIPT_INVALID",
+    "SDK_PERSISTENCE_SLOT_INVALID",
+    "SDK_CHECKPOINT_INVALID",
+    "SDK_PHYSICS_CHECKPOINT_INVALID",
+    "SDK_SESSION_FAILED",
+    "NATIVE_SAVE_FORMAT",
+    "NATIVE_SAVE_REVISION_CONFLICT",
+    "NATIVE_SAVE_RESTORE_CANCELLED",
+    "NATIVE_SCENE_UNKNOWN",
+    "SAVE_SIZE_LIMIT",
+    "SAVE_CORRUPT",
+    "SAVE_WRITE_FAILED",
+    "SAVE_SLOT_INVALID"
+  ],
+  "excludes": [
+    "new public SDK methods",
+    "historic SDK/project migration",
+    "cross-host save-format interchange",
+    "Studio cross-scene slot loading",
+    "user script VM heap persistence",
+    "OS/GPU/audio device rollback",
+    "physical power-loss durability",
+    "new physics/navigation gameplay algorithms",
+    "reclassifying original ignored or failed tests as passed"
+  ],
+  "revisions": [
+    {
+      "supersedes": "r13-scene-persistence-contract/1",
+      "source": "artifacts/engine-functional/r13-contract/contract-1-before-navigation-correction.json",
+      "sha256": "ebd0970f9e6a8bf2825f824482a11651ba924855ba9eaa19c60c9fcec0574750",
+      "reason": "Source audit confirms native-navigation.ts requires 3D physics. Move navigation from 2D to the 3D fixture before functional implementation; scene/object/cycle counts and budgets unchanged."
+    }
+  ]
+}

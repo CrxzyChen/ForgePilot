@@ -1,0 +1,29 @@
+{
+  "identity": "r17-change-public-read/1",
+  "status": "FROZEN_BEFORE_REPAIR",
+  "preparedAtUnixNs": 1792201346367044000,
+  "target": "D:\\game-creator\\studio\\workspace\\changesets\\index.ts",
+  "sourceBefore": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-change-public-read\\prepared-sr56c7j5\\changesets-before.ts",
+    "sha256": "25669a73407f246c74bab7c46ea3e75414aaec518ffeb478a077ec63b96d43e6"
+  },
+  "storedSeed": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-change-public-read\\prepared-sr56c7j5\\stored-seed.json",
+    "sha256": "a3b73f599f8d371c2e6381468a9cc992d4c28f91a330106c8bb3b6f734d1a29d"
+  },
+  "work": "Fresh read() of canonical durable ChangeSet returns its public graph with one disk read,zero private base64 body decodes and zero additional structuredClone. No cross-request cache; missing/invalid errors preserved. Recovery and noncanonical private bodies retain original decoder path.",
+  "scope": "Public service read() only; internal mutation #load and review snapshot capture unchanged.",
+  "cases": [
+    "Independent hash-bound old-source oracle for public values,durable writes and audit",
+    "Canonical records across statuses;caller nested mutations and external same-size/same-mtime update",
+    "Original malformed/noncanonical private-body behavior;invalid/missing IDs and invalid JSON",
+    "Apply/rollback/compensation receipt recovery;receipt mismatches fail closed",
+    "Actual original crash recovery and authorized domain suite;actual MCP wire read"
+  ],
+  "limits": [
+    "Unit receipt stub is not lock/crash proof;run original real process recovery cases",
+    "One measurement of changed candidate does not establish performance qualification"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

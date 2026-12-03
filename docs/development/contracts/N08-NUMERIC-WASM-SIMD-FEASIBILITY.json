@@ -1,0 +1,9 @@
+{
+  "identity": "n08-numeric-wasm-simd-feasibility/1",
+  "status": "FROZEN_BEFORE_SIMD_IMPLEMENTATION",
+  "parent": "docs/development/contracts/N08-NUMERIC-WASM-BATCH-FEASIBILITY.json",
+  "basis": "artifacts/engine-functional/N08/numeric-wasm-batch-feasibility/run-JiPWlo/result.json",
+  "reason": "Batch call removes host boundary overhead but measured totalmedian3.70msJSvs4.00msWASM; numericmedian1.50vs1.25ms. Test standardSIMD exact finite classification before deciding rejection; no production integration.",
+  "change": "Only replace 16 Float32-to-binary64 sum finiteness predicate with four standard SIMD f32x4 abs<=Float32MAX masks and all-lane conjunction. Every original Float32 lane is checked; NaN/Inf rejected. Finite16 Float32 sum cannot overflow binary64. Unit/orthogonality arithmetic remains original sequential binary64, no reassociation/FMA/relaxedSIMD. Sentinel/error/bounds order unchanged.",
+  "validation": "Preserve scalar and batch sources; all existing356 same errors/partialbounds/signedzero/threshold checks and full3MiB actual fenced GPU readback60 alternatingpairs. Compile includes +simd128; module support validated only on measured Electron, not assumed host delivery support. No budget change."
+}

@@ -1,0 +1,40 @@
+{
+  "revision": "r10-studio-audio-signal/1",
+  "acceptanceId": "P62-01",
+  "scope": "Real Electron Web Audio graph PCM tap, before system mixer and physical output; not hardware loopback or listening qualification",
+  "fixture": {
+    "project": "artifacts/r10-native-audio-window-v1/run-KyZwPN/empty-2d",
+    "wavSha256": "36e9ee1a4620c2bc878b7dbe9919fbbcd2c944d8f579b3ad94f2ba3521943da5",
+    "sampleRate": 8000,
+    "frames": 1000,
+    "frequencyHz": 440,
+    "voiceVolume": 0.01,
+    "nativeSnapshotTicks": [1, 5, 11]
+  },
+  "repetitions": 3,
+  "captureSeconds": 0.5,
+  "settleSeconds": 0.1,
+  "stages": [
+    "loop", "bus-half", "bus-mute", "bus-unmute", "global-pause",
+    "global-resume", "guest-pause", "guest-resume", "stop"
+  ],
+  "assertions": {
+    "fullGainRms": [0.0033, 0.0036],
+    "fullGainPeak": [0.0047, 0.0051],
+    "halfGainRmsRatio": [0.48, 0.52],
+    "frequencyHz": [436, 444],
+    "silencePeakMax": 0.000001,
+    "maxNonfiniteSamples": 0,
+    "loads": 1,
+    "decodes": 1,
+    "starts": 3,
+    "finalActiveVoices": 0,
+    "finalResidentBytes": 0,
+    "finalReservedBytes": 0,
+    "captureTimeoutMs": 10000
+  },
+  "command": "python -X utf8 scripts/check-r10-studio-audio-signal.py",
+  "observation": "Test-only parallel tap on production gain-to-destination connections; original connection remains. AudioWorklet records mono float PCM with render frame identity; its own output is silence. No microphone or system audio recording.",
+  "report": "artifacts/r10-studio-audio-signal-v1/run-*/result.json",
+  "notCovered": ["hardware output", "listening", "audio latency qualification", "spatial attenuation", "dynamic guest bus API", "N/N+1 allocation", "full Workbench", "Player", "performance"]
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aigame.dev/schemas/native-light-probes-resource.schema.json",
+  "title": "Native light probe resource /1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "bakerVersion", "source", "grid", "coefficients", "visibility", "valid"],
+  "properties": {
+    "version": { "const": "native-light-probes-resource/1" },
+    "bakerVersion": { "const": "light-probes-cpu/1" },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["contributors", "lightingHash", "dependencies"],
+      "properties": {
+        "contributors": {
+          "type": "array", "maxItems": 1024,
+          "items": { "type": "object", "additionalProperties": false, "required": ["id", "signature"], "properties": { "id": { "$ref": "#/$defs/id" }, "signature": { "$ref": "#/$defs/hash" } } }
+        },
+        "lightingHash": { "$ref": "#/$defs/hash" },
+        "dependencies": { "type": "array", "maxItems": 128, "items": { "$ref": "#/$defs/dependency" } }
+      }
+    },
+    "grid": {
+      "type": "object", "additionalProperties": false, "required": ["origin", "spacing", "counts"],
+      "properties": {
+        "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number", "minimum": -100000, "maximum": 100000 } },
+        "spacing": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number", "minimum": 0.1, "maximum": 100 } },
+        "counts": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 2, "maximum": 16 } }
+      }
+    },
+    "coefficients": {
+      "type": "array", "minItems": 8, "maxItems": 512,
+      "items": { "type": "array", "minItems": 9, "maxItems": 9, "items": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number", "minimum": -65504, "maximum": 65504 } } }
+    },
+    "visibility": {
+      "type": "object", "additionalProperties": false, "required": ["resolution", "range", "moments"],
+      "properties": {
+        "resolution": { "const": 8 },
+        "range": { "type": "number", "exclusiveMinimum": 0, "maximum": 100000 },
+        "moments": { "type": "array", "minItems": 8, "maxItems": 512, "items": { "type": "array", "minItems": 64, "maxItems": 64, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0, "maximum": 1 } } } }
+      }
+    },
+    "valid": { "type": "array", "minItems": 8, "maxItems": 512, "items": { "type": "boolean" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "maxLength": 256, "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$" },
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "dependency": {
+      "type": "object", "additionalProperties": false, "required": ["id", "kind", "sourceHash", "projectPath"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["mesh", "image"] },
+        "sourceHash": { "$ref": "#/$defs/hash" },
+        "derivedHash": { "$ref": "#/$defs/hash" },
+        "variant": { "type": "string", "maxLength": 256 },
+        "projectPath": { "type": "string", "minLength": 1, "maxLength": 1024 }
+      }
+    }
+  }
+}

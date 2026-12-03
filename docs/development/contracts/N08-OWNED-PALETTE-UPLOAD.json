@@ -1,0 +1,42 @@
+{
+  "identity": "n08-owned-palette-upload/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/third-precheck-progress-nt2ais_z/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-palette-admission.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\owned-palette-upload-before-w53_dqz0\\selected-skin-palette-admission.ts",
+      "sha256": "2b7079eea05069c2e54f675135fdf2440ebef5a90ebf7af339f7451be4e61687"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\owned-palette-upload-before-w53_dqz0\\selected-skin-output-pool.ts",
+      "sha256": "fd0abeac94563887cf22716d2b221170638bab039702d32c5d66d14db481e5d3"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\owned-palette-upload-before-w53_dqz0\\webgl-animation-skinner.ts",
+      "sha256": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593"
+    }
+  ],
+  "change": "Ordinary instanced morph output rows may retain existing module-owned selected palette tokens instead of per-part detached bytes. Dispatch admits exact private token/bone shape and copies its validated floats directly into existing kernel-owned upload array. Generic Uint8Array and noninstanced paths retain original copy,finite/affine checks and errors. Never expose retained private bytes; use intrinsic typed-array set into validated destination so overridden caller set cannot receive private data.",
+  "ownership": "Same frame/actor/compatible-skin batch token owns detached packed bytes, validated once. No cross-frame cache or global strong history. Token is retained only through pending transaction requests/rows; clear frame indexes asbefore. Add one private float view and frozen upload closure per token; charge additional256B in existing per-token metadata reservation. Existing4096row16MiB batch bound and64MiB/256MiB/16MiB pool bounds remain. Continue charging per-pending-row palette size conservatively even when bytes shared.",
+  "work": "For128private parts, eliminate128 pending palette copies and128 dispatch palette copies/finite-affine scans; original32 actor/group admission andkey generation remain. Generic mutable calls remain fully copied/validated; all GPU output/certificate/fallback/error/state checks andshaders unchanged.",
+  "checks": [
+    "Original palette admission assertions with current fixture evidence",
+    "Actual actor/group token parity, forgedtoken/bone/destination rejection, destination mutation/overridden set isolation andclosed-batch retained token semantics",
+    "ActualGPU full fields/bounds/private versusgeneric/frozen original, byte-copy/validation counters; generic mutation/errors unchanged",
+    "Original production10 lifecycle cases andlarge fallback oracle;GameScene full pixels/pending/idle/device/retirement",
+    "Types/lint/architecture; ordinary120input candidate-control-candidate; retain only ifbothcandidate P95 at least5ms belowcontrol, else exactrestore",
+    "Current retained-source sustained4200callback window before reporting delivery"
+  ],
+  "invariants": [
+    "two0/4ms preparation attempts",
+    "RAF-onlypublication",
+    "desynchronized:false",
+    "preserveDrawingBuffer:true",
+    "original load/quality/100ms input and16.7ms full-frame budget",
+    "no SDK or protocol representation change"
+  ],
+  "qualification": "NOT_RUN"
+}

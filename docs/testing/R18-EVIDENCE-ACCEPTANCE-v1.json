@@ -1,0 +1,19 @@
+{
+  "identity": "r18-evidence-acceptance/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "originalCase": "P92-02-C3",
+  "dimension": "evidence",
+  "baseline": "The current R18 original case has no executed evidence-audit receipt. Freeze the complete current status snapshot before graph acquisition; original case identities, recorded scope results and failures remain authoritative.",
+  "requirements": [
+    "Compare all24original case identities/scenarios/expectations against the frozen plan and combined contract. Preserve each original formal status and registered execution scope; do not infer functional acceptance from this audit.",
+    "Follow every addressable report reference selected by the existing R17 report-reference grammar from the complete R18 status snapshot. Record the grammar and all edges. Require referenced report hashes when declared; preserve complete raw cases, failures, skips, errors, qualification and scope fields, including absent versus empty fields.",
+    "Inventory SHA256 maps named hashes,bindings,artifactHashes,sourceHashes in every selected report. Keep each historical digest and origin. Hash each current file once; classify changed source/tool/binary inputs explicitly as historical scope, never silently promote them to current acceptance. Missing files and modified retained evidence block audit admission.",
+    "Evidence under artifacts is retained unless a separately evidenced mutable generated-input classification is added before admission; do not discard a mismatch to obtain PASS. Executed project-root-relative report references use the existing versioned execution-root resolution rule.",
+    "Audit source,binary,tool and project/SDK identities by their recorded scopes. Preserve every selected failure and ignore; expose unresolved qualification and device conditions. No numerical prerequisite is added to this evidence-only case.",
+    "Independently inspect the ledger against raw reports, graph references and current bindings, and exercise corruption controls for omitted cases/skip fields/failures, fabricated applicability, missing input or edge, and false qualification. Check stability before registration."
+  ],
+  "selectionLimits": "Report links use the already exercised R17 grammar, whose hash/data arrays are not executable instructions or recursive report links. Raw capture/fixture/binary files are covered by hash maps, not parsed as case reports. This is a new R18 scope audit; unchanged R17 acceptance is not rerun or reinterpreted.",
+  "formalProgress": "33/48",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

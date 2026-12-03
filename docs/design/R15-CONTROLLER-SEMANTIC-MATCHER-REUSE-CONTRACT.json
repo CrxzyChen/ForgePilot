@@ -1,0 +1,24 @@
+{
+  "identity": "r15-controller-semantic-matcher-reuse/1",
+  "status": "FROZEN_BEFORE_CONSTRUCTION",
+  "failure": "artifacts/engine-functional/R15/P83-02/run-1nc1qn/result.json",
+  "surfaceReleaseFollowup": "artifacts/engine-functional/R15/studio-same-host-cycles/run-FYyyLD/result.json",
+  "unresolved": {
+    "overBudgetCycles": 2,
+    "maxGrowthMiB": 41.46875,
+    "budgetMiB": 32
+  },
+  "source": "studio/resource-validation/native-controller-number-admission.ts",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\r15-controller-semantic-matchers\\run-7RZLd8\\original-native-controller-number-admission.ts",
+  "sourceSha256": "9f5708f69bd2cb858a3edd8e36eeeafef1455d29c4a19bd8b6676f7712302637",
+  "codeFinding": "Encoded numeric admission constructs RegExp from a constant semantic prefix separately for every actor, bone, node, pose, socket and morph validation. Every numeric lane/field, buffer detachment, full validation order and failure code remain required.",
+  "change": "Precompile the six literal prefix matchers used by this module once. This reuses immutable nonstateful regular expressions only; it does not cache acceptance of any caller data, alter regex grammar or skip validation.",
+  "scope": "Internal validation allocation only; no public protocol or new SDK method. No capacity change, fixture shrink, GC forcing or sampling/budget relaxation.",
+  "acceptance": [
+    "Exhaustive representative string boundary equivalence against original dynamic regex",
+    "Actual original encoded/private/transfer ownership and failure parity gates",
+    "Original full same-host9cycles/default32MiB bound; broader current receipts before formal PASS"
+  ],
+  "qualification": "NOT_RUN",
+  "rootCause": "Recurring allocations established by code; contribution to total RSS unmeasured, driver variability remains unresolved."
+}

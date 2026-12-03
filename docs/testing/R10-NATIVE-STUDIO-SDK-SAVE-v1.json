@@ -1,0 +1,15 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "entrypoint": "NativeSessionHost.advancePersistent(frames)",
+  "expectations": [
+    "One queued operation advances through explicit yield/1 boundaries, dispatches only committed requests to trusted storage, and continues remaining frames in order",
+    "Saved/missing/failed outcomes enter the next committed Tick; successful save projects known outcomes including itself into native-persistent-save/2 without mutating the live world",
+    "Successful SDK load replaces the world, cancels the current operation's remaining inputs and other queued calls from its old session",
+    "Loading /2 cancels file records still pending instead of reissuing old disk work",
+    "Separate native processes restore and continue to identical complete checkpoints and presentation; no repeat write on load",
+    "Unconfigured storage and corrupt saves yield terminal failure receipts; script failure publishes no I/O from its rolled-back Tick"
+  ],
+  "limitations": "Explicit trusted host API; Studio default controller and physical-input reconciliation not wired, no cross-crash idempotency/commit lookup, no Player format parity or full qualification"
+}

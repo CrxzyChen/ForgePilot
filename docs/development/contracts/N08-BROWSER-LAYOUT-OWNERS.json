@@ -1,0 +1,9 @@
+{
+  "identity": "n08-browser-layout-owners/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "basis": "artifacts/engine-product/N08/input-capture-page-prepared-lZs7P3/capture-afAwae/cache-steady-native-analysis.json",
+  "finding": "After removing profiler startup,254.085ms program samples inside cache waits contain89.415ms layout/paint,47.25ms browser task residual,74.72ms unresolved native inside JS,4.121ms Mojo residual and2.282ms explicit GC. React microtask encloses40.788ms unresolved native; enclosure is not proof React itself consumed it. Native-data getter from separate no-CPU trace excludes explicitGC and averages0.4377ms/read. No new production bottleneck is inferred from profiler startup168.078ms or diagnostic performance.mark.",
+  "capture": "Current fixed-presenter diagnostic build, original120inputs and all pixel/ledger/process checks. First8inputs only,32MiB trace and4096marks inherited. Add installed timeline.stack category. After trace is sealed, read DOMSnapshot once to associate invalidation backend node IDs with actual elements; retain missing nodes and trace stacks. Do not run CPU profiler, mutate UI or change workload/budgets.",
+  "invariants": "Preserve synchronized retained WebGL canvas, RAF-only visible publication,2prep tasks, validation and all current ordinary-source hashes. This is diagnostic evidence, not performance qualification.",
+  "qualification": "NOT_RUN"
+}

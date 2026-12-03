@@ -1,0 +1,18 @@
+{
+  "identity": "r17-player-diagnostic-commands/14",
+  "status": "FROZEN_BEFORE_HOST_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "selection": "Explicit native-player-diagnostic-session/14 selects native-player-control/13 and inherits session13 responses. player.diagnostics.frame-uploads requests exactly one next attempted presentation, returning FRAME_UPLOADS_OBSERVED/native-player-frame-upload-events/1. Earlier sessions reject this command. No implicit upgrade, polling, retries, retained history or observer-forced resource upload.",
+  "nativeContract": "docs/design/R17-FRAME-UPLOAD-EVENTS-v1.json",
+  "validation": "Exact keys and constants; safe integers, bounded Unicode semantic identities, actual buffer category sizes and texture byte products, explicit null/unavailable context, correct error/outcome/truncation relationship, exact exclusions. Engine shared-resource roles and UI image/font identity are not unique draw, causal source or authoring-file verification.",
+  "bounds": {"events":256,"dataBytes":524288,"nativeReplyBytes":540672,"hostReturnBytes":1048576,"completeMcpWireBytes":3153920,"pendingRequests":1,"nativeDeadlineMs":2000,"identityUtf8Bytes":4096,"errorScalars":1024},
+  "acceptance": [
+    "Capture actual preimplementation host session14 rejection with current source/binary identities before editing production; retain failure evidence.",
+    "Validate unchanged raw current native window and controlled GPU records; reject unknown keys, unsafe values, private identifiers, wrong category sizes, version/owner/request mismatch and all one-byte-over boundaries. Fragmented client, busy, timeout and detach preserve single-request no-retry semantics.",
+    "Exercise human command registry and source MCP with fresh compiled ordinary controller and UI2 projects, at least 512 sequential reads per journey, inherited reads, stale and closed session rejection, old session13 rejection of the new command, and witnessed normal process exits. UI2 records must distinguish observed actual texture calls from warm-cache absence; no fabricated cold evidence. If cold uploads precede observation, retain the missing coverage and implement a separately frozen follow-up instead of forcing cache misses.",
+    "Verify discovery and byte limits through actual MCP; targeted host type/lint checks and actual TS/Cargo dependency guard. Workbench controls and private packaged host remain separate unaccepted delivery work until separately exercised. No installation or active client replacement.",
+    "Preserve formal33/48, all48tasks/192cases, R17 original24 mappings and R16 dependency; diagnostic delivery alone does not establish performance, capacity, audio-device or whole-round qualification."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

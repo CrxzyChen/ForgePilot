@@ -1,0 +1,18 @@
+{
+  "identity": "r16-reference-stream-hash/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": "D:\\game-creator\\artifacts\\engine-functional\\r16-reference-stream-hash\\baseline-cfzwobso\\studio-language-service.ts",
+  "sha256": "932897b2856cd2f55c6d8feaf2fbe34c3a5c59396ad16e3655de9e89da82801a",
+  "hypothesis": "Warm reference-cache validation repeatedly allocates full decoded source strings. Current six-cycle main allocation profile attributes 18251000 estimated cumulative bytes to readFileSync under projectReferences/referenceIndex. This is not retained RSS.",
+  "profile": "artifacts/engine-functional/r16-current-anonymous-allocation/run-0tC8pj/main-allocations.json",
+  "scope": "One lazy 65536-byte scratch per StudioLanguageService. Stream UTF8 with StringDecoder and SHA256; digest must equal SHA256(readFileSync(path,utf8)) including malformed bytes and split Unicode. Read all bytes each query, no mtime shortcut. Original rebuild, errors, fresh independent results, capacities and filters unchanged. Finally close descriptor on read/hash failure.",
+  "checks": [
+    "Freeze old source and show actual warm-query full-file reads",
+    "30 warm queries same graph with zero whole-file source reads and bounded read buffers",
+    "split/malformed UTF8 digest parity",
+    "injected short reads and failure close exact owned descriptor",
+    "original six reference-cache cases unchanged"
+  ],
+  "qualification": "NOT_RUN",
+  "limits": "No claim of lower RSS, less total I/O, asynchronous main-thread execution or R16 qualification. No UI styling or protocol change."
+}

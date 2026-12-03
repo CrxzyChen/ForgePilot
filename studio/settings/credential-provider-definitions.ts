@@ -18,6 +18,21 @@ export type CredentialProviderDefinition = {
 
 export const CREDENTIAL_PROVIDER_DEFINITIONS: CredentialProviderDefinition[] = [
   {
+    id: 'tripo',
+    label: 'Tripo',
+    description: '文字／单图生成 3D 模型（官方 API）。',
+    fields: [
+      {
+        id: 'apiKey',
+        label: 'API Key',
+        kind: 'password',
+        secret: true,
+        required: true,
+        placeholder: 'tsk_…',
+      },
+    ],
+  },
+  {
     id: 'openai',
     label: 'OpenAI',
     description: 'OpenAI 官方 API；支持自定义兼容端点。',

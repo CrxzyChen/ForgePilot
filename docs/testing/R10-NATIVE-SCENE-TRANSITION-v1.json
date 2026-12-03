@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Trusted host scene lifecycle using actual native processes; SDK, Studio and Player integration remain pending",
+  "contract": "native-scene-catalog/1 maps stable scene IDs to project-relative native manifests; native-scene-transition/1 replaces only after successful open",
+  "expectations": [
+    "Unknown scene and invalid target leave the current world and generation unchanged",
+    "Successful switch starts target scene at Tick zero with a new generation and closes the former native process",
+    "Requests queued for an old generation after a switch receive cancellation and cannot advance the target world",
+    "Scene-local manifest is used for save revision validation and restoration",
+    "Close cancels a queued transition and releases all opened processes",
+    "Each transition returns one structured switched, failed or cancelled receipt with originating and final generation"
+  ],
+  "command": "node scripts/check-r10-native-scene-transition.ts",
+  "qualification": "NOT_RUN"
+}

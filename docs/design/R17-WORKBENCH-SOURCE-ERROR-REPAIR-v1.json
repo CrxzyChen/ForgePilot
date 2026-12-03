@@ -1,0 +1,14 @@
+{
+  "identity": "r17-workbench-source-error-repair/1",
+  "status": "FROZEN_AFTER_OBSERVED_FAILURE_BEFORE_REPAIR",
+  "baseline": "artifacts/engine-functional/R17/navigation-material-workbench/run-HudkLL/result.json",
+  "snapshots": "artifacts/engine-functional/r17-navigation-material-workbench/frozen-before-repair/sources.json",
+  "behavior": [
+    "Explicit model/scene/prefab/material/animation/WGSL editors keep precedence. Known source extensions json/md/toml/txt/ts open the ordinary code editor even if the asset scanner groups them under assets. Binary image/audio/model resources retain the resource preview.",
+    "Workbench displays App's existing error state in a nonmodal accessible alert with explicit dismiss; preserve the original message, do not steal focus or hide the dirty draft. Keep existing source validation, transaction, console and approvals unchanged.",
+    "Use existing Studio tokens. Bound error width and height, allow long messages to wrap/scroll, keep dismiss reachable at 960x640 and 150% content scale. Clear on explicit dismiss or existing operation reset."
+  ],
+  "actorCorrection": "The old actor used multiline Input.insertText; Monaco auto-indents typed newlines. A new actor uses equivalent one-line JSON for exact byte parity and native Undo to restore the original invalid draft. Original actor and failures stay immutable; compare production behavior separately from formatting effects.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

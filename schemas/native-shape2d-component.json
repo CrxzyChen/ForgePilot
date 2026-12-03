@@ -1,0 +1,8 @@
+{
+  "type":"render:shape2d","label":"Shape 2D","fields":[
+    {"name":"shape","type":"string","default":"rectangle","constraints":{"enum":["rectangle"]}},
+    {"name":"size","type":"vec2","default":{"x":1,"y":1},"constraints":{"minimum":0.001,"maximum":100000,"gpuFinite":true}},
+    {"name":"color","type":"color","default":"#49cddd","constraints":{"rgbaColor":true}},
+    {"name":"layer","type":"number","default":0,"constraints":{"minimum":-1000000,"maximum":1000000,"gpuFinite":true}}
+  ]
+}

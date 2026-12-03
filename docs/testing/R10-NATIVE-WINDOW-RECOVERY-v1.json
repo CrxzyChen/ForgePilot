@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P60-03",
+  "version": "r10-native-window-recovery/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Player window failure state and explicit F9 recovery from the last successful save in this session",
+  "expectations": [
+    "Guest script error or timeout preserves the last committed picture and Tick, pauses simulation, and displays recovery instructions in the window title",
+    "Failed and queued inputs are explicitly cancelled in the input audit; further gameplay input is rejected while recovery is pending",
+    "Only after a successful save is observed is its slot offered for recovery; no invented or automatically overwritten recovery slot",
+    "F9 submits one host load; duplicate requests while pending are rejected; missing/corrupt load keeps the window stopped with a diagnostic",
+    "Successful load replaces the session, clears failed-world input, restores prior pause mode, and continues with released input",
+    "Esc and normal window close remain usable; panic, disconnected worker and protocol errors retain fatal handling",
+    "Controller tests are labelled separately from actual Winit keyboard/window evidence"
+  ],
+  "command": "node scripts/check-r10-native-window-recovery.ts",
+  "qualification": "NOT_RUN",
+  "windowCommand": "python scripts/check-r10-native-window-recovery.py",
+  "windowMethod": "Three failure/recovery cycles in a real isolated Winit Player, Win32 PostMessage keyboard events (not hardware SendInput), title and production receipt assertions; 20s per transition; no pixel or performance qualification"
+}

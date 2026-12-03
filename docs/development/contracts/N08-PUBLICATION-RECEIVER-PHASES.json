@@ -1,0 +1,45 @@
+{
+  "identity": "n08-publication-receiver-phases/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\runtime-publication-port.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\publication-receiver-before-qdqunqdp\\runtime-publication-port.ts",
+      "sha256": "11f6f90fb745dbc01206612121cfe0db8a52fc3ce066f625a4e65f1164f83362"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\runtime-publication-subscription.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\publication-receiver-before-qdqunqdp\\runtime-publication-subscription.ts",
+      "sha256": "be2c5e0f9d1cb1008b7fcc258690e14101481e06d858b4d33e4fcad049b196e0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\native-runtime-publication.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\publication-receiver-before-qdqunqdp\\native-runtime-publication.ts",
+      "sha256": "25e44e984ae22e1ed439ddd480b1156b7d7da440b4e0125ad8f8396712c865ac"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\runtime-controller-port-layout.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\publication-receiver-before-qdqunqdp\\runtime-controller-port-layout.ts",
+      "sha256": "b2511c0057e5feb030ea71fc4d1eebfa8f3c1f3f59d70a11ef6aac8e1fc67263"
+    }
+  ],
+  "browserEvidence": "artifacts/engine-product/N08/input-capture-page-prepared-ywphOZ/capture-r8zqwN/browser-task-analysis.json",
+  "scope": "Diagnostic build only; passive synchronous clock boundaries within private publication delivery. Same original120 input capture, active table4096rows, no callbacks/polls/queries added, production sources unchanged.",
+  "phases": [
+    "accepted envelope and expand",
+    "order and application admission",
+    "applyRuntimePublication",
+    "ownRenderPayload",
+    "subscription bookkeeping",
+    "layout commit",
+    "store publish including synchronous listeners",
+    "receive ACK bookkeeping"
+  ],
+  "clock": "performance.now same renderer; quantized durations may be zero. Sum adjacent boundaries, never sum nested callbacks. Every row binds private port serial and original snapshot tick. Failed/incomplete/overflow rows cannot qualify.",
+  "checks": [
+    "Original120inputpixel/ledger/audio/13processretirement",
+    "Every receiver row complete/increasing boundaries/serial/tick/nonnegative; 4096cap and0overflow/error",
+    "Negative controls; source/bundle/derivation hashes bound"
+  ],
+  "qualification": "NOT_RUN; diagnostic overhead and first20 browser trace cannot qualify ordinary input or fullframe"
+}

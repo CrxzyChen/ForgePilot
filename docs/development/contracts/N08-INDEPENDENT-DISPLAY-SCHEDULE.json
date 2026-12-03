@@ -1,0 +1,10 @@
+{
+  "version": "n08-independent-display-schedule/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/host-services-verification-bzrgyrhs/simulation-owner-acceptance.json",
+  "scope": "Ordinary native window display scheduling, shared by Player and Studio; fixed authoritative simulation remains60Hz on its own owner.",
+  "mechanism": "Use the current monitor reported refresh period as the window's independent monotonic redraw deadline. Existing swapchain mode still performs actual presentation. This is refresh-rate pacing, not a claim of direct physical vblank timestamps. No new timer thread or speculative world is introduced.",
+  "rules": ["Committed ready frames mark display demand; they do not directly authorize a redraw", "Pending GPU work can request the next display opportunity even if no Tick completes", "At most one redraw request is pending; missed display opportunities coalesce without catch-up bursts", "Hidden or idle windows do not spin; candidate expiry and cancellation deadlines remain independent", "Monitor refresh updates are bounded, invalid/unavailable rates use60Hz", "OS exposure, resize, device recovery and explicit diagnostic redraws retain their existing exceptional paths", "No swapchain/direct-presentation change, interpolation or reduction of simulation work"],
+  "validation": ["Different monitor periods do not change simulation period", "Late wakes, pending request coalescing, visibility and GPU-only demand", "Actual ordinary Player/Studio frame, input, lifecycle and image checks", "Record selected monitor period and issued redraw count separately from actual scanout and simulation commits"],
+  "qualification": "Short-window performance and60minute stability remain separate; repeated Tick draws can represent a GPU publication and must be reported, not silently discarded."
+}

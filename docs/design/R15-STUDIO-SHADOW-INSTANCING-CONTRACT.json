@@ -1,0 +1,19 @@
+{
+  "identity": "r15-studio-shadow-instancing/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-01",
+  "frozen": true,
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "before": "artifacts/engine-functional/R15/studio-frame-after/run-3oOhqJ/result.json",
+  "observed": "Basic2 full topology Studio processing P95 18.8/18.8/19.0ms FAIL_ALL3; main opaque512 primitive submissions already instanced. Shadow still validates and submits each static caster separately. No performance improvement presumed.",
+  "selection": "Explicit internal selected1.9 draw flag; other callers keep default original behavior. Only consecutive opaque24byte primitive/OBJ casters with semantic object IDs, same actual geometry/texture ownership, count, alpha/cutoff, side and mirror policy batch. GLB, deformed/masked and different states retain original shader/draw path. No SDK/content/DTO change.",
+  "values": "Original shadow matrix, depth mapping, culling/front-face/UV/shader math and all GL state restoration remain; per-instance original Float32 model matrix, no reordering. Logical visibility caster submissions retain original meaning; physical instanced calls separately reported.",
+  "ownership": "Shadow-pass-owned StudioPrimitiveInstancePool retains detached80byte records;64buffers and16MiB CPU-estimate-plus-GPU budget. Actual GPU payload included with main instances, resources, geometry and animation in selected256MiB viewport budget. Actual buffer/texture identities and semantic first ID key group storage; current values/IDs checked before reuse. Stable rows upload0; shape/order changes explicitly replace storage. Session/generation/scene change, shadow pass replacement/removal, device context and dispose clear buffers; failed allocation/upload never publishes success.",
+  "validation": [
+    "Actual production shadow-pass texture sampled to color compares original versus instanced affine/mirrored depth, unchanged uploads, input/state/error/pressure and lifetime separately",
+    "Original current full512/32x4 two-host images and original1/2/4 Studio playback assertions execute unchanged",
+    "Current uninstrumented120warm600frames x3 keeps16.7ms and all failures; controller3/fulljourney/input/RSS/totalGPU not granted by this slice"
+  ],
+  "acceptance": "Partial construction only; P82/R15 stay unaccepted until all fixed parent cases and budgets pass"
+}

@@ -1,0 +1,18 @@
+{
+  "identity": "n08-draw-backpressure-continuation/1",
+  "status": "FROZEN_BEFORE_FIX",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\draw-backpressure-continuation-before-24ub3193\\EngineViewport.tsx",
+      "sha256": "f5adbfc30dfdbb456d165b4db7bb65b05f0bfb184a4cc6aea24fa78421022f6c"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\draw-backpressure-continuation-before-24ub3193\\webgl3d-renderer.ts",
+      "sha256": "5fd9374454631c195eb49fcf31c90f1ce0e09293ba4d52cdd7209e30143de5f5"
+    }
+  ],
+  "failure": "artifacts/engine-functional/N08/draw-backpressure-gpu/run-VST2BZ/result.json",
+  "behavior": "Main-draw fence pending reports pending, preserving existing actual pending-input probe contract. Preparation with renderPending but no animation transaction falls through to latest content/resource admission and polls main-draw completion; after ready it starts a whole latest candidate within original two-task allowance. Do not label a GPU-pending frame ready or remove probe assertions."
+}

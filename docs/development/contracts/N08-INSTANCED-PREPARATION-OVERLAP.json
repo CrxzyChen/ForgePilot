@@ -1,0 +1,23 @@
+{
+  "identity": "n08-instanced-preparation-overlap/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-18T19:27:03.684603+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\instanced-overlap-before-55hqsicq\\webgl3d-renderer.ts",
+      "sha256": "4213fb4a2c07c9dd6000e2439404905f3eabed99fbd0368a154456fc430e65b7"
+    }
+  ],
+  "previousRejected": "artifacts/engine-product/N08/gpu-preparation-overlap-progress-zecgqc24/result.json",
+  "newBasis": "artifacts/engine-product/N08/input-draw-aware-progress-11put3v_/result.json",
+  "reason": "Historical overlap trial preceded contiguous output and instanced batching. Current128 outputs use4 GPU submissions and no3MiB gather copy; latest animationGPUmedian0.579584ms/P951.547264ms while first-observed validationP9537.5ms and main-frame pending checks remain. Revisit only against this materially changed production cost; old failure remains.",
+  "behavior": "At most one prior main-frame fence plus one whole animation candidate. Allow same-context bounded animation preparation behind prior main, then require prior main completion before draw-ready barrier,default clear,shadow/main draw and publication. Preserve original snapshot/resources,2prechecks,normalcomposition,allnumeric/GLchecks andtimeouts.",
+  "checks": [
+    "Original3ownership/error/cancel cases against current code",
+    "ActualGPU128outputs/4instanced kernels, main-fence held pending, atmost2fences, old/new fullPNG,input,Scene,5200msidle,device and allretirement",
+    "Original120input collector,600warmup,100msbudget andadjacentcontrol ifneeded",
+    "No performance adoption from synthetic held-fence success; extend actualsimultaneouspending-disposal coverage ifperformance supportsadoption"
+  ],
+  "qualification": "NOT_RUN"
+}

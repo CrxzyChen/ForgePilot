@@ -1,0 +1,1376 @@
+{
+  "version": "r10-target-boundaries/1",
+  "identity": "r10-architecture/1",
+  "scope": "IMPLEMENTED_SOURCE_BOUNDARIES",
+  "actualSourceEnforcement": "P68-01_ENFORCED",
+  "domains": [
+    {
+      "id": "core",
+      "mayDependOn": []
+    },
+    {
+      "id": "world",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "guest",
+      "mayDependOn": [
+        "core",
+        "world"
+      ]
+    },
+    {
+      "id": "runtime",
+      "mayDependOn": [
+        "core",
+        "world",
+        "guest",
+        "physics",
+        "navigation",
+        "animation"
+      ]
+    },
+    {
+      "id": "player",
+      "mayDependOn": [
+        "core",
+        "runtime",
+        "animation",
+        "ui",
+        "interaction",
+        "platform-wait",
+        "platform-api",
+        "platform-drivers",
+        "resources",
+        "rendering",
+        "text",
+        "audio",
+        "storage",
+        "native-presentation",
+        "application",
+        "media"
+      ]
+    },
+    {
+      "id": "physics",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "navigation",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "animation",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "ui",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "contracts",
+      "mayDependOn": []
+    },
+    {
+      "id": "sdk",
+      "mayDependOn": [
+        "contracts"
+      ]
+    },
+    {
+      "id": "compiler",
+      "mayDependOn": [
+        "contracts",
+        "sdk",
+        "math",
+        "validation"
+      ]
+    },
+    {
+      "id": "host",
+      "mayDependOn": [
+        "contracts",
+        "compiler",
+        "validation"
+      ]
+    },
+    {
+      "id": "presentation",
+      "mayDependOn": [
+        "contracts",
+        "math",
+        "validation"
+      ]
+    },
+    {
+      "id": "control",
+      "mayDependOn": [
+        "contracts",
+        "compiler",
+        "host",
+        "presentation",
+        "sdk",
+        "math",
+        "validation"
+      ]
+    },
+    {
+      "id": "math",
+      "mayDependOn": [
+        "contracts"
+      ]
+    },
+    {
+      "id": "validation",
+      "mayDependOn": [
+        "contracts",
+        "math"
+      ]
+    },
+    {
+      "id": "interaction",
+      "mayDependOn": [
+        "core",
+        "runtime",
+        "ui",
+        "platform-api"
+      ]
+    },
+    {
+      "id": "platform-wait",
+      "mayDependOn": []
+    },
+    {
+      "id": "platform-api",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "platform-drivers",
+      "mayDependOn": [
+        "platform-api",
+        "core"
+      ]
+    },
+    {
+      "id": "resources",
+      "mayDependOn": [
+        "core",
+        "platform-api"
+      ]
+    },
+    {
+      "id": "rendering",
+      "mayDependOn": [
+        "core",
+        "animation",
+        "resources",
+        "platform-api",
+        "platform-drivers",
+        "platform-wait",
+        "text"
+      ]
+    },
+    {
+      "id": "text",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "ui-host",
+      "mayDependOn": [
+        "ui",
+        "text"
+      ]
+    },
+    {
+      "id": "audio",
+      "mayDependOn": [
+        "core",
+        "resources",
+        "platform-api"
+      ]
+    },
+    {
+      "id": "storage",
+      "mayDependOn": [
+        "platform-api",
+        "core"
+      ]
+    },
+    {
+      "id": "native-presentation",
+      "mayDependOn": [
+        "core",
+        "runtime",
+        "interaction",
+        "ui",
+        "text",
+        "rendering",
+        "audio",
+        "resources"
+      ]
+    },
+    {
+      "id": "application",
+      "mayDependOn": [
+        "core",
+        "runtime",
+        "native-presentation",
+        "rendering",
+        "audio",
+        "storage",
+        "text",
+        "resources",
+        "networking",
+        "platform-api",
+        "media"
+      ]
+    },
+    {
+      "id": "networking",
+      "mayDependOn": [
+        "core",
+        "platform-api"
+      ]
+    },
+    {
+      "id": "player-entry",
+      "mayDependOn": [
+        "player"
+      ]
+    },
+    {
+      "id": "web-entry",
+      "mayDependOn": [
+        "application"
+      ]
+    },
+    {
+      "id": "media",
+      "mayDependOn": [
+        "core",
+        "platform-api"
+      ]
+    }
+  ],
+  "sharedSymbols": [
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeProtocolVersion",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeProtocolVersion",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeSessionId",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeSessionId",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeSemanticId",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeSemanticId",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeHash",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeHash",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::Vector2",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "Vector2",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::Vector3",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "Vector3",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::Quaternion",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "Quaternion",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::LinearColor",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "LinearColor",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeSessionState",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeSessionState",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeEnvelope",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeEnvelope",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeControlAction",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeControlAction",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeControlMessage",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeControlMessage",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeStateMessage",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeStateMessage",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeInputValue",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeInputValue",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeInputActionMessage",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeInputActionMessage",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimePhysicsEventMessage",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimePhysicsEventMessage",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeAssetReference",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeAssetReference",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeTransform2D",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeTransform2D",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeTransform3D",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeTransform3D",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeCameraProjection",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeCameraProjection",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeDrawableProjection",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeDrawableProjection",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeLightProjection",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeLightProjection",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeRenderSnapshot",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeRenderSnapshot",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeAudioEvent",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeAudioEvent",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeDiagnostic",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeDiagnostic",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeDebugSnapshot",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeDebugSnapshot",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::RuntimeSessionMessage",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "RuntimeSessionMessage",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::PreviewHostId",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "PreviewHostId",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::PreviewSurfaceId",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "PreviewSurfaceId",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::PreviewHostMessageKind",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "PreviewHostMessageKind",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/runtime/runtime-session-protocol.ts::PreviewHostMessage",
+      "source": "studio/contracts/runtime-session-protocol.ts",
+      "name": "PreviewHostMessage",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/model/model-shadow-settings.ts::DirectionalShadowSettings",
+      "source": "studio/contracts/render-settings.ts",
+      "name": "DirectionalShadowSettings",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/workspace/scene-authoring-service.ts::SceneComponentDocument",
+      "source": "studio/contracts/scene-documents.ts",
+      "name": "SceneComponentDocument",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/workspace/scene-authoring-service.ts::SceneObjectDocument",
+      "source": "studio/contracts/scene-documents.ts",
+      "name": "SceneObjectDocument",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/workspace/scene-authoring-service.ts::SceneDocument",
+      "source": "studio/contracts/scene-documents.ts",
+      "name": "SceneDocument",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/workspace/scene-authoring-service.ts::PrefabDocument",
+      "source": "studio/contracts/scene-documents.ts",
+      "name": "PrefabDocument",
+      "owner": "contracts"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::SemanticId",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "SemanticId",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::GamePersistenceOutcome",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "GamePersistenceOutcome",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::GamePersistenceResult",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "GamePersistenceResult",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::GameSpatialQuery",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "GameSpatialQuery",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::GameSpatialSnapshot",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "GameSpatialSnapshot",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::GameMixedSpatialQuery",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "GameMixedSpatialQuery",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::GameMixedSpatialSnapshot",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "GameMixedSpatialSnapshot",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::GamePhysicsCommands",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "GamePhysicsCommands",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::GameCharacterCommand",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "GameCharacterCommand",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::GameCharacterMovement",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "GameCharacterMovement",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::GamePhysicsQuery",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "GamePhysicsQuery",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::GamePhysicsSnapshot",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "GamePhysicsSnapshot",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::GameObjectState",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "GameObjectState",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::GameObjectRecord",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "GameObjectRecord",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::Json",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "Json",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::ComponentKey",
+      "source": "crates/engine-core/src/lib.rs",
+      "name": "ComponentKey",
+      "owner": "core"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::ReadRequest",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "ReadRequest",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::WriteRequest",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "WriteRequest",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::TypedComponent",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "TypedComponent",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::InputValue",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "InputValue",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::InputEvent",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "InputEvent",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::GameEvent",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "GameEvent",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::ComponentView",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "ComponentView",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::GameContext",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "GameContext",
+      "owner": "sdk"
+    },
+    {
+      "id": "templates/sdk/files/scripts/game-sdk.d.ts::GameSystem",
+      "source": "sdk/game-sdk/game-sdk.d.ts",
+      "name": "GameSystem",
+      "owner": "sdk"
+    },
+    {
+      "id": "crates/script-host/src/native_components.rs::ComponentKey",
+      "source": "crates/engine-core/src/lib.rs",
+      "name": "ComponentKey",
+      "owner": "core"
+    },
+    {
+      "id": "crates/script-host/src/native_components.rs::WorldDelta",
+      "source": "crates/engine-world/src/native_components.rs",
+      "name": "WorldDelta",
+      "owner": "core"
+    },
+    {
+      "id": "crates/script-host/src/native_components.rs::ComponentData",
+      "source": "crates/engine-core/src/lib.rs",
+      "name": "ComponentData",
+      "owner": "core"
+    },
+    {
+      "id": "crates/script-host/src/native_components.rs::ComponentValidator",
+      "source": "crates/engine-world/src/native_components.rs",
+      "name": "ComponentValidator",
+      "owner": "world"
+    },
+    {
+      "id": "crates/script-host/src/native_components.rs::StorageError",
+      "source": "crates/engine-core/src/lib.rs",
+      "name": "StorageError",
+      "owner": "core"
+    },
+    {
+      "id": "crates/script-host/src/native_components.rs::ComponentView",
+      "source": "crates/engine-world/src/native_components.rs",
+      "name": "ComponentView",
+      "owner": "world"
+    },
+    {
+      "id": "crates/script-host/src/native_components.rs::FieldWrite",
+      "source": "crates/engine-world/src/native_components.rs",
+      "name": "FieldWrite",
+      "owner": "world"
+    },
+    {
+      "id": "crates/script-host/src/native_components.rs::ResidentComponents",
+      "source": "crates/engine-world/src/native_components.rs",
+      "name": "ResidentComponents",
+      "owner": "world"
+    },
+    {
+      "id": "crates/script-host/src/native_object_graph.rs::ObjectState",
+      "source": "crates/engine-world/src/native_object_graph.rs",
+      "name": "ObjectState",
+      "owner": "core"
+    },
+    {
+      "id": "crates/script-host/src/native_object_graph.rs::EffectiveState",
+      "source": "crates/engine-world/src/native_object_graph.rs",
+      "name": "EffectiveState",
+      "owner": "world"
+    },
+    {
+      "id": "crates/script-host/src/native_object_graph.rs::ObjectRecord",
+      "source": "crates/engine-world/src/native_object_graph.rs",
+      "name": "ObjectRecord",
+      "owner": "world"
+    },
+    {
+      "id": "crates/script-host/src/native_object_graph.rs::ObjectChange",
+      "source": "crates/engine-world/src/native_object_graph.rs",
+      "name": "ObjectChange",
+      "owner": "world"
+    },
+    {
+      "id": "crates/script-host/src/native_object_graph.rs::ObjectGraph",
+      "source": "crates/engine-world/src/native_object_graph.rs",
+      "name": "ObjectGraph",
+      "owner": "world"
+    },
+    {
+      "id": "crates/script-host/src/native_input_schema.rs::InputType",
+      "source": "crates/engine-runtime/src/native_input_schema.rs",
+      "name": "InputType",
+      "owner": "core"
+    },
+    {
+      "id": "crates/script-host/src/native_execution.rs::TickReceipt",
+      "source": "crates/engine-runtime/src/native_execution.rs",
+      "name": "TickReceipt",
+      "owner": "core"
+    },
+    {
+      "id": "crates/script-host/src/native_execution.rs::NativeModule",
+      "source": "crates/engine-core/src/execution.rs",
+      "name": "NativeModule",
+      "owner": "core"
+    },
+    {
+      "id": "crates/script-host/src/native_execution.rs::NativeSystem",
+      "source": "crates/engine-core/src/execution.rs",
+      "name": "NativeSystem",
+      "owner": "core"
+    },
+    {
+      "id": "crates/script-host/src/native_execution.rs::ExecutionError",
+      "source": "crates/engine-core/src/execution.rs",
+      "name": "ExecutionError",
+      "owner": "core"
+    },
+    {
+      "id": "crates/script-host/src/native_execution.rs::ExecutionWork",
+      "source": "crates/engine-runtime/src/native_execution.rs",
+      "name": "ExecutionWork",
+      "owner": "runtime"
+    },
+    {
+      "id": "crates/script-host/src/native_execution.rs::ExecutionCancellation",
+      "source": "crates/engine-runtime/src/native_execution.rs",
+      "name": "ExecutionCancellation",
+      "owner": "runtime"
+    },
+    {
+      "id": "crates/script-host/src/native_execution.rs::NativeExecution",
+      "source": "crates/engine-runtime/src/native_execution.rs",
+      "name": "NativeExecution",
+      "owner": "runtime"
+    },
+    {
+      "id": "studio/contracts/commands/animation-command-results.ts::AnimationCommandResults",
+      "source": "studio/contracts/commands/animation-command-results.ts",
+      "name": "AnimationCommandResults",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/animation-inputs.generated.ts::AnimationCommandInputs",
+      "source": "studio/contracts/commands/animation-inputs.generated.ts",
+      "name": "AnimationCommandInputs",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/animation-inputs.generated.ts::HttpsForgepilotDevSchemasAnimationInstanceSchemaJson",
+      "source": "studio/contracts/commands/animation-inputs.generated.ts",
+      "name": "HttpsForgepilotDevSchemasAnimationInstanceSchemaJson",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/animation-inputs.generated.ts::HttpsForgepilotDevSchemasAnimationRootMotionBindingSchemaJson",
+      "source": "studio/contracts/commands/animation-inputs.generated.ts",
+      "name": "HttpsForgepilotDevSchemasAnimationRootMotionBindingSchemaJson",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/animation-queries.ts::AnimationQueryCommand",
+      "source": "studio/contracts/commands/animation-queries.ts",
+      "name": "AnimationQueryCommand",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/animation-queries.ts::AnimationQueryRequest",
+      "source": "studio/contracts/commands/animation-queries.ts",
+      "name": "AnimationQueryRequest",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/animation-queries.ts::AnimationQueryProgress",
+      "source": "studio/contracts/commands/animation-queries.ts",
+      "name": "AnimationQueryProgress",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/animation-results.ts::AnimationMeshDependency",
+      "source": "studio/contracts/commands/animation-results.ts",
+      "name": "AnimationMeshDependency",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/animation-results.ts::AnimationProjectDependencies",
+      "source": "studio/contracts/commands/animation-results.ts",
+      "name": "AnimationProjectDependencies",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/animation-results.ts::AnimationSourcePreview",
+      "source": "studio/contracts/commands/animation-results.ts",
+      "name": "AnimationSourcePreview",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetGenerationCapability",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetGenerationCapability",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetJobKind",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetJobKind",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetJobStatus",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetJobStatus",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetFailureCategory",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetFailureCategory",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetJobFailure",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetJobFailure",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetJobAttempt",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetJobAttempt",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetCandidateMedia",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetCandidateMedia",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetCandidate",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetCandidate",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::StudioAssetJob",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "StudioAssetJob",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetModelDefinition",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetModelDefinition",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::ProviderDefinition",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "ProviderDefinition",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetProviderConnection",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetProviderConnection",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetGenerationApprovalMode",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetGenerationApprovalMode",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetGenerationApprovalPolicy",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetGenerationApprovalPolicy",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetProviderHealth",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetProviderHealth",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AudioMasterSpec",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AudioMasterSpec",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetEstimateInput",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetEstimateInput",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetSubmitInput",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetSubmitInput",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetToolOutputInput",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetToolOutputInput",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetEstimate",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetEstimate",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AudioCandidateInspection",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AudioCandidateInspection",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetCandidateInspection",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetCandidateInspection",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::ProjectAsset",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "ProjectAsset",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetCommandInputs",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetCommandInputs",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetCommandResults",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetCommandResults",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/asset-jobs.ts::AssetCommand",
+      "source": "studio/contracts/commands/asset-jobs.ts",
+      "name": "AssetCommand",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/changesets.ts::StudioChangeOperation",
+      "source": "studio/contracts/commands/changesets.ts",
+      "name": "StudioChangeOperation",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/changesets.ts::StudioFileDiff",
+      "source": "studio/contracts/commands/changesets.ts",
+      "name": "StudioFileDiff",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/changesets.ts::StudioChangeSetStatus",
+      "source": "studio/contracts/commands/changesets.ts",
+      "name": "StudioChangeSetStatus",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/changesets.ts::StudioChangeSet",
+      "source": "studio/contracts/commands/changesets.ts",
+      "name": "StudioChangeSet",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/changesets.ts::ChangeSetProposalInput",
+      "source": "studio/contracts/commands/changesets.ts",
+      "name": "ChangeSetProposalInput",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/changesets.ts::ChangeSetRollbackProposalInput",
+      "source": "studio/contracts/commands/changesets.ts",
+      "name": "ChangeSetRollbackProposalInput",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/changesets.ts::ChangeSetSummary",
+      "source": "studio/contracts/commands/changesets.ts",
+      "name": "ChangeSetSummary",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/changesets.ts::ChangeCommandInputs",
+      "source": "studio/contracts/commands/changesets.ts",
+      "name": "ChangeCommandInputs",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/changesets.ts::ChangeCommandResults",
+      "source": "studio/contracts/commands/changesets.ts",
+      "name": "ChangeCommandResults",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/changesets.ts::ChangeCommand",
+      "source": "studio/contracts/commands/changesets.ts",
+      "name": "ChangeCommand",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/changesets.ts::ChangeFileReadInput",
+      "source": "studio/contracts/commands/changesets.ts",
+      "name": "ChangeFileReadInput",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/changesets.ts::ChangeFilePage",
+      "source": "studio/contracts/commands/changesets.ts",
+      "name": "ChangeFilePage",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/history.ts::WorkspaceHistorySummary",
+      "source": "studio/contracts/commands/history.ts",
+      "name": "WorkspaceHistorySummary",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/history.ts::HistoryCommandInputs",
+      "source": "studio/contracts/commands/history.ts",
+      "name": "HistoryCommandInputs",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/history.ts::HistoryCommandResults",
+      "source": "studio/contracts/commands/history.ts",
+      "name": "HistoryCommandResults",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/history.ts::HistoryCommand",
+      "source": "studio/contracts/commands/history.ts",
+      "name": "HistoryCommand",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/json.ts::SchemaJsonValue",
+      "source": "studio/contracts/commands/json.ts",
+      "name": "SchemaJsonValue",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/json.ts::JsonSchemaDocument",
+      "source": "studio/contracts/commands/json.ts",
+      "name": "JsonSchemaDocument",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/model-jobs.ts::ModelJobCompletionContext",
+      "source": "studio/contracts/commands/model-jobs.ts",
+      "name": "ModelJobCompletionContext",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/model-jobs.ts::ModelBuildJob",
+      "source": "studio/contracts/commands/model-jobs.ts",
+      "name": "ModelBuildJob",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/model-jobs.ts::ModelDiagnostic",
+      "source": "studio/contracts/commands/model-jobs.ts",
+      "name": "ModelDiagnostic",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/model-jobs.ts::ModelBuildStartInput",
+      "source": "studio/contracts/commands/model-jobs.ts",
+      "name": "ModelBuildStartInput",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/model-jobs.ts::ModelBuildResult",
+      "source": "studio/contracts/commands/model-jobs.ts",
+      "name": "ModelBuildResult",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/model-jobs.ts::ModelJobCommandInputs",
+      "source": "studio/contracts/commands/model-jobs.ts",
+      "name": "ModelJobCommandInputs",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/model-jobs.ts::ModelJobCommandResults",
+      "source": "studio/contracts/commands/model-jobs.ts",
+      "name": "ModelJobCommandResults",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/model-jobs.ts::ModelJobCommand",
+      "source": "studio/contracts/commands/model-jobs.ts",
+      "name": "ModelJobCommand",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/model-jobs.ts::ModelBuildJobSummary",
+      "source": "studio/contracts/commands/model-jobs.ts",
+      "name": "ModelBuildJobSummary",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/result.ts::CommandError",
+      "source": "studio/contracts/commands/result.ts",
+      "name": "CommandError",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/result.ts::CommandResult",
+      "source": "studio/contracts/commands/result.ts",
+      "name": "CommandResult",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/studio-commands.ts::StudioCommandInputs",
+      "source": "studio/contracts/commands/studio-commands.ts",
+      "name": "StudioCommandInputs",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/studio-commands.ts::StudioCommandResults",
+      "source": "studio/contracts/commands/studio-commands.ts",
+      "name": "StudioCommandResults",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/studio-commands.ts::StudioCommand",
+      "source": "studio/contracts/commands/studio-commands.ts",
+      "name": "StudioCommand",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/studio-commands.ts::StudioCommandRequest",
+      "source": "studio/contracts/commands/studio-commands.ts",
+      "name": "StudioCommandRequest",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/contracts/commands/studio-commands.ts::StudioCommandResponse",
+      "source": "studio/contracts/commands/studio-commands.ts",
+      "name": "StudioCommandResponse",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-types.ts::AnimationMatrix",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationMatrix",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-lod-binding.ts::AnimationLodBinding",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationLodBinding",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-bone-lod-binding.ts::AnimationBoneLodBinding",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationBoneLodBinding",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-root-motion-binding.ts::AnimationRootMotionBinding",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationRootMotionBinding",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-root-motion.ts::AnimationRootMotionTarget",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationRootMotionTarget",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-constraint-binding.ts::AnimationConstraintBinding",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationConstraintBinding",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-constraint-binding.ts::AnimationConstraintOverride",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationConstraintOverride",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-types.ts::AnimationVector3",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationVector3",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-morph-binding.ts::AnimationMorphBinding",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationMorphBinding",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-morph-retarget-binding.ts::AnimationMorphRetargetBinding",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationMorphRetargetBinding",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-node-binding.ts::AnimationNodeBinding",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationNodeBinding",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-instance.ts::AnimationInstance",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationInstance",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-node-layer-binding.ts::AnimationNodeLayerBinding",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationNodeLayerBinding",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-layer-instance.ts::AnimationLayerInstance",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationLayerInstance",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-node-machine-binding.ts::AnimationNodeMachineBinding",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationNodeMachineBinding",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-state-machine.ts::AnimationMachineState",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationMachineState",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-crossfade.ts::AnimationCrossfade",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationCrossfade",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-scene-binding.ts::AnimationSceneBinding",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationSceneBinding",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-retarget-binding.ts::AnimationRetargetBinding",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationRetargetBinding",
+      "owner": "contracts"
+    },
+    {
+      "id": "studio/animation/animation-layer-binding.ts::AnimationLayerBinding",
+      "source": "studio/contracts/animation-bindings.ts",
+      "name": "AnimationLayerBinding",
+      "owner": "contracts"
+    }
+  ],
+  "internalPorts": [
+    {
+      "id": "world-access",
+      "owner": "world",
+      "availability": "EXISTING_RELOCATE",
+      "publicAvailable": false,
+      "contract": "Semantic IDs, scoped authority, same callback/tick commit and rollback behavior"
+    },
+    {
+      "id": "guest-callback-execution",
+      "owner": "guest",
+      "availability": "EXISTING_RELOCATE",
+      "publicAvailable": false,
+      "contract": "Current QuickJS invocation, sandbox and failed-session behavior only"
+    },
+    {
+      "id": "runtime-committed-output",
+      "owner": "runtime",
+      "availability": "EXISTING_RELOCATE",
+      "publicAvailable": false,
+      "contract": "Current sequential tick, committed receipts and snapshots only"
+    },
+    {
+      "id": "compiled-project",
+      "owner": "compiler",
+      "availability": "EXISTING_RELOCATE",
+      "publicAvailable": false,
+      "contract": "Current admission and normalized compilation, no new protocol"
+    },
+    {
+      "id": "session-control",
+      "owner": "host",
+      "availability": "EXISTING_RELOCATE",
+      "publicAvailable": false,
+      "contract": "Current start/pause/step/input/stop/cancel and persistence receipts"
+    },
+    {
+      "id": "committed-presentation",
+      "owner": "presentation",
+      "availability": "EXISTING_RELOCATE",
+      "publicAvailable": false,
+      "contract": "Current committed projection and resource invalidation only"
+    },
+    {
+      "id": "future-backend-extension",
+      "owner": "runtime",
+      "availability": "NOT_IMPLEMENTED",
+      "publicAvailable": false,
+      "contract": "Reserved internal dependency boundary only; no advertised capability or fake success"
+    },
+    {
+      "id": "world-restore-source",
+      "owner": "world",
+      "availability": "EXISTING_RELOCATE",
+      "publicAvailable": false,
+      "contract": "Borrowed existing checkpoint records via WorldRestoreSource; same restoration algorithm, no VM or solver dependency."
+    },
+    {
+      "id": "guest-vm-tick",
+      "owner": "guest",
+      "availability": "EXISTING_RELOCATE",
+      "publicAvailable": false,
+      "contract": "GuestVm owns persistent factories/context/runtime; trusted runtime installs existing backend SDK adapters through a borrowed callback. No serialization or new public binding."
+    },
+    {
+      "id": "runtime-admission-types",
+      "owner": "runtime",
+      "availability": "EXISTING_RELOCATE",
+      "publicAvailable": false,
+      "contract": "Re-export checked project schema admission DTOs only; Player cannot reach live world storage."
+    }
+  ],
+  "semanticPolicy": "Existing fields, operations, errors, versions and execution semantics unchanged; no capability implementation."
+}

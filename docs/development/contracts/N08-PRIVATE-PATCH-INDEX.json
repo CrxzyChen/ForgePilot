@@ -1,0 +1,34 @@
+{
+  "identity": "n08-private-patch-index/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/shadow-depth-reuse-census-progress-yj99droz/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-render-bridge.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\private-patch-index-before-joo5y3zg\\native-render-bridge.ts",
+      "sha256": "2b7a0e8499854cccdeaa5e1486f660a90002f426d58bf50d98ec1ba753aa9157"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\native-runtime-publication.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\private-patch-index-before-joo5y3zg\\native-runtime-publication.ts",
+      "sha256": "24f880a2d07e8e8ef3dcf9d0d1ed19af92a3d21c62f5d5d14d651c40a5fbe333"
+    }
+  ],
+  "change": "For internally constructed frozen collections with private immutable entries and unique semantic IDs, retain a weakly keyed bounded semanticID-to-index layout. Stable-order patches still own all changed entries in original order and preserve last-duplicate-wins, ignoredunknownIDs,anderrors. Copy baseline array via slice and assign known changed positions, eliminating full-array JS callbacks andlookup work. Reorders/removals retain original algorithm and rebuild layout. Generic callers and unproven arrays retain original behavior.",
+  "ownership": "ArrayWeakMap index contains onlysemanticID strings andinteger positions,neverrows,payloads,resources orparentarray; indexshared bylivearrays withsameorder/proof. Admit atmost4096uniqueIDs and512KiB conservative64+2*id.length perentry plus256B header, elsemarkcurrentlayoutunindexed andretain fullpath untilorderchange. Fourcollection layouts perlivepayload; no globalstronghistory. Cachedlayout boundtoexactprivateproof callback. PrivateWorker transfer andvalidatedStudio receiver enabled, genericconstructor/applyWithOwner withoutproof unchanged.",
+  "checks": [
+    "Frozen original/default/private exact arrays,unchanged identity,duplicatechanged/missingID,order/add/remove,source isolation,signedzero/failure baseline",
+    "Mutable/proxy/getter/genericfallback,proof mismatch,duplicatebaseIDs,count/bytecapacity andnegative controls",
+    "Actual1152drawable multi-frame sparse updates andobserved original1152lookups versuschanged-onlywork, fullvalue parity",
+    "Original worker/transport/publication andprivatepatch tests,types/lint/architecture",
+    "ActualGameScene pixels/inputs/pending/idle/device/retirement andordinary120candidate-control-candidate;retain onlyboth>=5msbelowcontrol elseexactrestore",
+    "Retainedcurrent source4200callbackwindow beforedelivery"
+  ],
+  "invariants": [
+    "No SDK/protocol change orpublic arrayindex/GLhandle",
+    "No droppedvalidation/nativeTick/input",
+    "two0/4mspreparations,RAF-only,desynchronized:false,preserveDrawingBuffer:true",
+    "Original100ms/16.7msandmemorybudgets unchanged"
+  ],
+  "qualification": "NOT_RUN"
+}

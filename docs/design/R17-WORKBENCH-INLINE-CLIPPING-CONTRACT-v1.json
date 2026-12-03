@@ -1,0 +1,16 @@
+{
+  "identity": "r17-workbench-inline-clipping/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "parent": "docs/design/R17-WORKBENCH-FILE-REVIEW-CONTRACT-v2.json",
+  "failureObservation": "Complete 480019-character before/after models and computed hunks exist, but the actual inline deleted-code text is blank. Geometry shows Monaco moving the modified lines-content origin to y=500096 and positioning its visible deleted view-zone back at y=119. The inner overflow:hidden container clips that text before the outer scroll viewport can show it.",
+  "evidence": "artifacts/engine-functional/R17/P88-01-workbench-file-review/run-exPzMi/result.json",
+  "sourceBasis": "Installed Monaco 0.52.2 linesLayout.js uses a 500000-pixel origin step and viewZones.js positions zones relative to bigNumbersDelta. This is a rendering correctness defect, not a revised latency or capacity budget.",
+  "change": "For the inline Diff's modified editor only, let internal lines-content expose negative-offset deleted view-zones. Keep the existing outer scrollable viewport clipping, all editor preferences, content/hash validation and Monaco virtualization unchanged.",
+  "cases": [
+    "The real Electron inline deleted OLD-FIRST glyph has positive visible area after intersection with every clipping ancestor; capture and inspect the settled image.",
+    "The real default editor still reports complete before/after hashes, restores tabs, and preserves error/retry/cancel/close behavior.",
+    "The outer viewport still clips editor content; ordinary small changes and side-by-side view remain unchanged. Verify actual mode switch and visible original/modified text."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

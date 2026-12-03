@@ -1,0 +1,16 @@
+{
+  "identity": "r17-static-mesh-workbench/1",
+  "status": "FROZEN_BEFORE_FIXTURE_AND_ACTUAL_JOURNEYS",
+  "parents": ["docs/design/R17-STATIC-UPLOAD-EVENTS-v1.json", "docs/design/R17-STATIC-RESOURCE-OPEN-v1.json"],
+  "baseline": "The registered open-audit-mcnf0x5o has two actual standalone PNG Workbench journeys, but explicitly no native mesh upload-to-resource-view journey. Existing byte/document controls and offscreen Rust mesh upload tests do not establish this missing full application path. This is a NOT_RUN coverage baseline, not an invented runtime failure.",
+  "fixture": "Two fresh projects from the selected empty-3d template and installed Game SDK, explicit game-project/10 and native-resource-catalog/3. Five ordinary mesh objects each switch their mesh field between their own content-distinct resource and the built-in primitive every5Ticks, offset0..4, through ordinary SDK writeField. One project uses three-vertex OBJ; one uses the retained valid GLB with two parts sharing one embedded4x4 sRGB image/mip chain and material. Distinct ordinary source comments/GLB extras provide per-object content identities. No private renderer API, cache flush, forced upload, in-memory render snapshot injection or inferred event.",
+  "sampling": "Up to512 explicit UI static-upload reads with25ms gaps, stop once an actual mesh resource event is visible; preserve attempt count. This is event-to-view interaction coverage, not the fixed512 performance/host sampling protocol or a latency claim. All-zero remains failure. Require complete observed per-resource group: OBJ vertices180bytes plus material16bytes; GLB mip64/16/4bytes plus two180byte vertex buffers and two16byte material buffers.",
+  "cases": [
+    "obj: actual full Workbench project compile/start, manual static upload records, compiler-indexed scene path/hash and actual resource path/hash, changed file rejection, exact original OBJ text in readonly resource view, return to original diagnostic session, normal close, project-close owned Player retirement and empty owner after reopen",
+    "glb: same full path, all three mesh upload categories located separately from real records into the same admitted raw GLB hex view with exact256byte prefix and category labels; no decoded model or unique referrer claim"
+  ],
+  "evidence": "Reuse existing prepared application only after source/binary/build hashes match. Bind fresh project compiler/source-index admission, installed SDK, native binaries, actual DOM event fields and screenshots. Preserve all failed runs and normal versus forced cleanup. No production modification is required if the existing admitted path passes; any discovered implementation defect needs its own retained failure and proportional fix/regression checks.",
+  "limits": ["Raw OBJ/GLB inspection is not model decoding/editing or import UI acceptance.", "File-byte limit is not whole-process memory or performance qualification.", "R16 dependency, R18 and other upload/cost/observer qualification gaps remain unchanged."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

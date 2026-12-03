@@ -1,0 +1,12 @@
+import assert from'node:assert/strict';import{readFileSync,mkdirSync,mkdtempSync,writeFileSync}from'node:fs';import{dirname,resolve,join}from'node:path';import{runEngineGate,hashFile}from'./evidence.ts';
+const measured='artifacts/engine-functional/R15/controller-qualified-studio-frames/run-aTelU9/result.json',pool='studio/electron/renderer/selected-skin-output-pool.ts';
+mkdirSync('artifacts/engine-functional/r15-readback-scratch-before',{recursive:true});const out=mkdtempSync(resolve('artifacts/engine-functional/r15-readback-scratch-before/run-')),original=join(out,'selected-skin-output-pool.ts');
+await runEngineGate('R15','r15-render-animation/1','readback-scratch-before','BASELINE',[{id:'current-full-three-run-studio-cpu-failure-and-recurring-zeroed-readback-allocation',run(){
+ const r=JSON.parse(readFileSync(measured,'utf8'));assert.equal(r.status,'PASS');assert.equal(r.cases.length,1);for(const k of['failures','skips','changedInputs'])assert.deepEqual(r[k],[]);
+ assert.equal(hashFile(pool),r.hashes[pool]);const d=r.cases[0].details;assert.equal(d.budgetFailuresPreserved,2);assert.equal(d.measurements.length,3);
+ for(const row of d.measurements){assert.equal(row.actualCommittedTicks,720);for(const v of row.observations){assert.equal(v.warmFrames,120);assert.equal(v.measuredFrames,600);if(v.mode==='gpu')assert.equal(v.gpuBudget,'PASS');}}
+ const source=readFileSync(pool,'utf8');assert(source.includes('const output=new Float32Array(c.bytes/4)'));assert(!source.includes('readbackScratch'));assert(source.includes('16*1024*1024-paletteBytes'));
+ // Freeze only this algorithm; unchanged imports resolve to their exact admitted modules.
+ writeFileSync(original,source.replace(/from\s*(['"])(\.[^'"]+)\1/gu,(_all,_quote,relative)=>'from '+JSON.stringify(resolve(dirname(pool),relative).replaceAll('\\','/'))));
+ return{measured,ordinaryCpuP95:d.measurements.map((m:any)=>m.observations.find((o:any)=>o.mode==='cpu').frameProcessingP95Ms),budget:16.7,original,sourceHash:hashFile(pool),oracleHash:hashFile(original),scope:'Immutable current complete three-run numeric failure and fresh zero-initialized array semantics. Measurement receipt PASS is not budget PASS.'};
+}}],['scripts/engine/check-r15-readback-scratch-baseline.ts','docs/design/R15-READBACK-SCRATCH-CONTRACT.json',pool,measured,'studio/electron/renderer/webgl-animation-skinner.ts','studio/electron/renderer/controller-gpu-candidate.ts','studio/electron/renderer/skin-output-numeric-kernel.ts','studio/animation/native-controller-morph-gpu.ts'],()=>[original]);

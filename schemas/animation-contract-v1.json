@@ -1,0 +1,21 @@
+{
+  "contractVersion": "1.0.0",
+  "schemas": [
+    {
+      "path": "schemas/animation-source.schema.json",
+      "sha256": "d57c4f61ba38b3116d3347e4209d6103223a9881740fec2e6a3a9c53d5e59214"
+    },
+    {
+      "path": "schemas/animation-instance.schema.json",
+      "sha256": "c886ceb8f70e2b07fec89bfed86f124bcb37808decc48c662dce1b29145601cd"
+    }
+  ],
+  "coordinates": "right-handed-y-up-meters",
+  "matrixLayout": "column-major",
+  "quaternionOrder": "xyzw",
+  "bindFormula": "inverse(meshBind) * boneWorldPose * inverseBoneWorldBind * meshBind",
+  "interpolation": ["STEP", "LINEAR", "CUBICSPLINE"],
+  "cubicTangents": "derivative-per-source-tick",
+  "determinism": "same-build-same-platform",
+  "migration": "explicit-versioned-preview-and-approval; no automatic source rewrite"
+}

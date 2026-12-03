@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,mkdtempSync,writeFileSync,readFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {build} from 'esbuild';
+import electron from 'electron';
+import {runEngineGate} from './evidence.ts';
+mkdirSync('artifacts/engine-functional/r15-controller-morph-pool-baseline',{recursive:true});
+const out=mkdtempSync(resolve('artifacts/engine-functional/r15-controller-morph-pool-baseline/run-')),files:string[]=[];
+const save=(n:string,s:string)=>{const p=join(out,n);writeFileSync(p,s);files.push(p);return p;};
+const source=resolve('studio/electron/renderer/selected-skin-output-pool.ts').replaceAll('\\','/');
+const renderer=save('renderer.ts',`import{SelectedSkinOutputPool}from${JSON.stringify(source)};
+window.run=()=>{const gl=document.querySelector('canvas').getContext('webgl2');if(!gl)throw Error('No WebGL2');
+const base=new Uint8Array(128),v=new DataView(base.buffer);for(const[slot,value]of[[0,1],[3,1],[6,1],[8,1],[11,1],[14,1],[20,1]])v.setFloat32(slot*4,value,true);
+const palette=new Uint8Array(new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]).buffer),pool=new SelectedSkinOutputPool(gl),owner={};
+const rows=pool.acquireAll([.25,-.25].map(w=>({owner,vertices:base,boneCount:1,palette,morph:{input:{},weights:[w,0]}})));
+const same=rows[0].buffer===rows[1].buffer;gl.bindBuffer(gl.COPY_READ_BUFFER,rows[0].buffer);const output=new Float32Array(16);gl.getBufferSubData(gl.COPY_READ_BUFFER,0,output);rows.forEach(r=>r.release());pool.dispose();
+return{same,observedX:output[0],wantedX:1.25,device:gl.getParameter(gl.VERSION),scope:'Actual pre-implementation private pool ignores unavailable extra morph descriptor and weights.'};};`);
+const deps=await build({entryPoints:[renderer],outfile:join(out,'renderer.js'),bundle:true,platform:'browser',metafile:true,logLevel:'silent'});files.push(join(out,'renderer.js'));
+const html=save('index.html','<canvas width="64" height="64"></canvas><script src="renderer.js"></script>'),result=join(out,'gpu.json');
+const main=save('main.cjs',`const{app,BrowserWindow}=require('electron'),fs=require('node:fs');app.setPath('userData',${JSON.stringify(join(out,'user-data'))});app.whenReady().then(async()=>{let w;try{w=new BrowserWindow({show:false,focusable:false,webPreferences:{backgroundThrottling:false}});await w.loadFile(${JSON.stringify(html)});fs.writeFileSync(${JSON.stringify(result)},JSON.stringify(await w.webContents.executeJavaScript('window.run()')));w.destroy();app.exit(0)}catch(e){fs.writeFileSync(${JSON.stringify(result)},JSON.stringify({error:String(e)}));w?.destroy();app.exit(1)}});`);
+await runEngineGate('R15','r15-render-animation/1','controller-morph-pool-baseline','BASELINE',[{id:'actual-pool-has-no-morph-input-and-extra-weight-keys-alias',run(){
+const c=spawnSync(electron as unknown as string,[main],{encoding:'utf8',windowsHide:true,timeout:60000});save('process.json',JSON.stringify({exit:c.status,error:c.error?.message,stdout:c.stdout,stderr:c.stderr}));files.push(result);
+assert(!c.error);assert.equal(c.status,0,c.stdout+c.stderr);const r=JSON.parse(readFileSync(result,'utf8'));assert.equal(r.same,true);assert.equal(r.observedX,1);assert.notEqual(r.observedX,r.wantedX);return r;
+}}],['scripts/engine/check-r15-controller-morph-pool-baseline.ts','docs/design/R15-CONTROLLER-MORPH-POOL-CONTRACT.json','scripts/engine/evidence.ts',...Object.keys(deps.metafile!.inputs).filter(p=>!p.startsWith('artifacts'))],()=>files);

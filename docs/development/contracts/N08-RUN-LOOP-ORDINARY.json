@@ -1,0 +1,57 @@
+{
+  "identity": "n08-run-loop-ordinary/1",
+  "status": "FROZEN_BEFORE_ORDINARY_SELECTION",
+  "createdAt": "2026-10-20T23:13:22.518633+00:00",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\studio\\electron\\main.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-ordinary-before-eeh3fy3b\\studio\\electron\\main.ts",
+      "sha256": "616d77a2e073197a487c5e1b9d0d7d95abb84a008c3af17bf71e2cdd18f24a92"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\studio-command-registry.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-ordinary-before-eeh3fy3b\\studio\\workspace\\studio-command-registry.ts",
+      "sha256": "7f250e51470fcb0dbd9d99886b6b2c38d0c50b0f2e5b978e59d398ec8bcfbd7e"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-ordinary-before-eeh3fy3b\\studio\\workspace\\runtime-control-service.ts",
+      "sha256": "1edd5c372e40c96d0b4e6b7f17de57f19261aec49996d6c1c33e9ed88dd0f0ae"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\native-runtime-stream-owner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-ordinary-before-eeh3fy3b\\studio\\workspace\\native-runtime-stream-owner.ts",
+      "sha256": "cf503705b49cc16222bd331613040d29f720bc48adfc99b5696b97aef34886e4"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-owner-host.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-ordinary-before-eeh3fy3b\\studio\\workspace\\runtime-owner-host.ts",
+      "sha256": "514e0f2f317c6a4923a28a32a2daa415a983da529f96167757b0e02b10c21b79"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-owner-worker.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-ordinary-before-eeh3fy3b\\studio\\workspace\\runtime-owner-worker.ts",
+      "sha256": "4ae54dd9258f8ea20c0ae8ec1deae2fddbb993b86de897294de5d2ac2827e1cf"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-studio-input-policy.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-ordinary-before-eeh3fy3b\\studio\\runtime-host\\native-studio-input-policy.ts",
+      "sha256": "f7a465c2a3d0a336e76b0253d18dabcaac599cb4a3fa2d3084194eede07804c8"
+    },
+    {
+      "source": "D:\\game-creator\\docs\\development\\ENGINE-PLAN.json",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-ordinary-before-eeh3fy3b\\docs\\development\\ENGINE-PLAN.json",
+      "sha256": "d10935b761dfff4765c8f2cff76f79bb50a7c224ba79736a7e6c62b003c0e8c6"
+    }
+  ],
+  "controllerGate": "artifacts/engine-functional/N08/run-loop-controller/run-2TDjde/result.json",
+  "invariants": [
+    "Ordinary Electron installs native-run-loop/1 through the existing runtime-owner Worker. No per-Tick controller advance RPC. No fallback to an older native binary.",
+    "Host queue policy /3 retains ordinary capacity256/perTick256/future64 and explicitly exposes independent releaseReserve256 and native-authoritative target admission. This does not change guest SDK input semantics.",
+    "Actual accepted/applied Tick drives audit and recording; unresolved acceptance is distinct from rejection. Lifecycle drains accepted commits and retains unknown outcomes on process loss.",
+    "Reuse the exact current nonflickering renderer configuration. No renderer edits. Validate same1198objects/32actors,4200draw600warm3600measured,120input before claiming ordinary performance or adoption.",
+    "Use isolated artifact builds; do not replace the active client, install or publish. Preserve earlier failures and all unavailable device qualification."
+  ],
+  "qualification": "NOT_RUN",
+  "ordinaryAdopted": false
+}

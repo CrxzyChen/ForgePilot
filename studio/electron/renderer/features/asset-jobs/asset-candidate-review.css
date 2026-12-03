@@ -1,0 +1,270 @@
+.asset-candidate-review {
+  width: min(1180px, calc(100vw - 40px));
+  height: min(820px, calc(100vh - 40px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font:
+    11px Inter,
+    'Segoe UI',
+    sans-serif;
+  overflow: hidden;
+}
+.asset-candidate-review[open] {
+  display: flex;
+  flex-direction: column;
+}
+.asset-candidate-review::backdrop {
+  background: var(--bg);
+  opacity: 0.7;
+}
+.asset-candidate-review * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.asset-candidate-review > header,
+.asset-candidate-review > nav,
+.asset-candidate-review > footer {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.asset-candidate-review > header {
+  justify-content: space-between;
+  background: var(--surface-2);
+}
+.asset-candidate-review header strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.asset-candidate-review header small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+.asset-candidate-review > nav {
+  flex-wrap: wrap;
+}
+.asset-candidate-review > nav > span {
+  flex: 1;
+  color: var(--muted);
+}
+.asset-candidate-review button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 4px 8px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.asset-candidate-review button:hover:not(:disabled) {
+  background: var(--surface-3);
+}
+.asset-candidate-review button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.asset-candidate-review button:focus-visible,
+.asset-candidate-review summary:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+.asset-candidate-review button.asset-candidate-select {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.asset-candidate-review svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+.asset-candidate-review > main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 30%);
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+}
+.asset-candidate-review h3 {
+  font-size: 11px;
+  margin: 0 0 10px;
+}
+.asset-candidate-model {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.asset-candidate-model .changeset-model-review {
+  flex: 1;
+  height: 0;
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+}
+.asset-candidate-model .changeset-model-review canvas {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 260px;
+  height: 0;
+}
+.asset-candidate-model .changeset-model-controls {
+  flex-shrink: 0;
+}
+.asset-candidate-model p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.asset-candidate-image {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  background: var(--bg);
+}
+.asset-candidate-model > audio {
+  width: 100%;
+}
+.asset-import-scope {
+  flex-shrink: 0;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.asset-import-scope ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  max-height: 180px;
+  overflow: auto;
+  border: 1px solid var(--line);
+}
+.asset-import-scope li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 7px;
+  border-bottom: 1px solid var(--line);
+}
+.asset-import-scope li:last-child {
+  border-bottom: 0;
+}
+.asset-import-scope li strong {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 10px;
+}
+.asset-import-scope li[data-import-action='delete'] strong {
+  color: var(--danger);
+}
+.asset-import-scope code {
+  overflow-wrap: anywhere;
+  font:
+    10px Consolas,
+    monospace;
+}
+.asset-import-scope .asset-import-warning {
+  color: var(--warning);
+}
+.asset-candidate-reference {
+  padding: 12px;
+  overflow: auto;
+  border-left: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.asset-candidate-reference img {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  background: var(--bg);
+}
+.asset-candidate-reference p {
+  color: var(--muted);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.asset-candidate-reference dl {
+  margin: 16px 0;
+}
+.asset-candidate-reference dt {
+  margin: 9px 0 3px;
+  color: var(--muted);
+}
+.asset-candidate-reference dd {
+  margin: 0;
+  font:
+    10px Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.asset-candidate-reference summary {
+  cursor: pointer;
+}
+.asset-candidate-review-error {
+  border-left: 2px solid var(--danger);
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+.asset-candidate-review-error strong,
+.asset-candidate-model [role='alert'] {
+  color: var(--danger);
+}
+.asset-candidate-review > footer {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  flex-wrap: wrap;
+}
+.asset-candidate-review > footer > p {
+  flex: 1;
+  color: var(--muted);
+  margin: 0;
+}
+.asset-candidate-preview-error {
+  color: var(--danger);
+}
+.asset-candidate-thumbnail {
+  padding: 0;
+  width: 100%;
+}
+@media (max-width: 700px) {
+  .asset-candidate-review {
+    width: calc(100vw - 16px);
+    height: calc(100vh - 16px);
+  }
+  .asset-candidate-review > main {
+    display: block;
+  }
+  .asset-candidate-model .changeset-model-review {
+    height: 330px;
+    flex: none;
+  }
+  .asset-candidate-model .changeset-model-review canvas {
+    min-height: 180px;
+  }
+  .asset-candidate-reference {
+    overflow: visible;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+  .asset-candidate-reference img {
+    max-height: 220px;
+  }
+  .asset-candidate-review > nav > span {
+    flex-basis: 100%;
+    order: 1;
+  }
+}

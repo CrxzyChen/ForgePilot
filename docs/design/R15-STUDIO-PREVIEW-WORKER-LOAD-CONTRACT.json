@@ -1,0 +1,10 @@
+{
+  "identity": "r15-studio-preview-worker-load/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "remainingDecisions": [],
+  "baseline": "f5z1x4 measured four ordinary animation-worker calls at mean846.7ms, including process startup/compiler work; each request creates one isolated process. Source worker eagerly imports StudioCommandRegistry and all approval/inspection/build handlers even for read-only model/animation resources. No exclusive startup percentage or improvement is inferred. Default dP1yeD still has all six input/cold numeric failures.",
+  "construction": "Keep the installed import-preview-worker/worker.js entry, one-shot IPC and actual process-close semantics. Keep exact existing resource builders statically reachable. Move other existing builder function bodies unchanged into model-import-preview-builders.ts; the entry lazily imports that module only for corresponding non-resource requests. Retain type exports used by the host adapter. No SDK, validation, admission, resource-cache, worker/queue limits, environment, timeout/cancellation or response/error contract changes. The worker entry is a private process entry; callable builder bodies retain their names in the builder module. Bundlers must include lazy closure, and direct TS/Electron bundles use the same ordinary entry.",
+  "acceptance": "Freeze the exact original bundled worker as an independent oracle before edits. Compare complete replies for all four model and animation resources, including guards/geometry/controller metadata, and representative non-resource query behavior; negative stale resource/hash/catalog inputs and cancellation still fail and actual process count returns0. Check that moved builder source is byte-for-byte the original pre-dispatch body. Preserve original resource/worker assertions and type/dependency guards. Then rerun real ordinary viewport cold/full-workload qualification on final source. No fabricated cold completion or baseline overwrite."
+}

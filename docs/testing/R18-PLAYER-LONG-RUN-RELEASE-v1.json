@@ -1,0 +1,136 @@
+{
+  "identity": "r18-player-long-run/4",
+  "status": "FROZEN_BEFORE_PLAYER_ACTORS",
+  "originalCases": [
+    "P91-01-C3",
+    "P91-02-C3",
+    "P92-01-C4"
+  ],
+  "originalContract": {
+    "path": "D:\\game-creator\\docs\\design\\R18-COMBINED-CONTRACT-v1.json",
+    "sha256": "5cf2f0169c7d638567a7271fca6cd7370e6aaf5e31e4720a9b5516354b79238e"
+  },
+  "sourceJourney": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-player-long-run\\release-profile-zzegrimn\\release-packages.json",
+    "sha256": "5372a84d7b3f653273baab54fa15fae020b81e4274cdf70fa45b3b571d8a206d"
+  },
+  "studioExecutionStatus": "docs/testing/R18-INDEPENDENT-CONSTRUCTION-STATUS.json",
+  "presets": [
+    "mixed",
+    "3d",
+    "2d"
+  ],
+  "scale": {
+    "id": "neutral-engine-profile-v1",
+    "presets": [
+      "2d",
+      "3d",
+      "mixed"
+    ],
+    "gameplayObjects": 1024,
+    "animatedActors": 32,
+    "materialsPerActor": 4,
+    "warmupFrames": 600,
+    "sampleFrames": 3600,
+    "repetitions": 3,
+    "longRunMinutes": 60,
+    "resolution": [
+      1280,
+      720
+    ],
+    "simulationHz": 60,
+    "seed": 1801
+  },
+  "durationSeconds": 3600,
+  "sampleSeconds": 30,
+  "logLimitBytes": 67108864,
+  "events": [
+    {
+      "atSeconds": 1200,
+      "kind": "default-audio-recover"
+    },
+    {
+      "atSeconds": 2400,
+      "kind": "surface-target-rebuild"
+    }
+  ],
+  "method": [
+    "One continuous owned ordinary packaged Player process per preset for3600seconds; sequential with Studio and other presets. Poll current registered Studio PID+birth before any Player launch.",
+    "Byte-identical completed game package in owned copy, minimal environment and empty working directory; external observer uses existing native-player-control/13 and native-player-live-decode/1 without replacing backend or SDK.",
+    "Actual96DPI monitor,1280x720physical client. At30second intervals preserve complete frame/resource replies, process PID+birth counters and zero pending observer requests. Committed Tick and rendered frame must advance.",
+    "At1200seconds recover the same actual default audio output via the existing semantic port; its generation must advance and become ready. Audio close is terminal and is never repurposed as recoverable; no second physical output is requested.",
+    "At2400seconds resize only the owned window to1281x721, witness real larger frame targets, then restore1280x720 and require original frame-target entries and logical payload. This exercises surface target recreation, not physical GPU loss or a replacement device generation.",
+    "Composed start/end capture refuses occluded ownership probes. Source package must remain unchanged. Finish through request-close, require full worker/audio/renderer/window teardown witness and actual normal process exit; verify observed PID+birth owners retired."
+  ],
+  "preflight": {
+    "presets": [
+      "mixed"
+    ],
+    "durationQualification": false,
+    "method": "Run the unchanged v4full-scale two-action preflight against currentRelease mixed package after active2dStudio retires. Existing debug preflight is retained, not relabelled."
+  },
+  "limits": [
+    "This functional long run is a separate necessary Player scope, not a substitute for Studio project/resource/WebGL invalidations or original numerical qualification.",
+    "Existing controlled Player device destruction/rebuild evidence remains separate; no native physical GPU loss during60minutes is claimed.",
+    "Control frame outcome and window captures do not establish physical input latency or complete GPU composition timestamps.",
+    "No shorter duration, smaller fixture, forcedGC, dropped authoritative Tick or hidden rerun is accepted.",
+    "CurrentRelease build and semantic admission are separately bound. This full-duration functional run does not qualify complete frame/GPU/physical-input/peak-memory/trend performance."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "parent": {
+    "path": "D:\\game-creator\\docs\\testing\\R18-PLAYER-LONG-RUN-v4.json",
+    "sha256": "4dcf7597908af7ba4273fe411cc982d6c7b336841e219afd2e8de5a3beb5816c"
+  },
+  "startupObserver": {
+    "windowDiscoveryTimeoutMs": 10000,
+    "frameReadyTimeoutMs": 10000,
+    "framePollMs": 250,
+    "audioInventoryMaximumAttempts": 2
+  },
+  "readinessCorrection": {
+    "failure": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P91-01-player-long-run-action-preflight\\run-xFhnLm\\result.json",
+      "sha256": "67d8242790b9f571a21d3fdf9caf2844b8a07e82d60e1941cea89aac75366870"
+    },
+    "cause": "Control ATTACHED is published before the actual window and automatic default audio startup. It is not a window/render/device-ready signal.",
+    "changes": "Bound window discovery and first real presented-frame readiness; retain each frame attempt. Refresh audio inventory using authoritative replies, retaining an initial stale-revision rejection if observed. Read the ordinary automatically selected endpoint; never select another output.",
+    "preserves": "All full fixture/package bytes,3600seconds after actual render start,30second sampling,scheduled events,real window/capture constraints and final retirement assertions. No startup performance or warmup qualification inferred."
+  },
+  "visibleLaunchCorrection": {
+    "failure": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P91-01-player-long-run-action-preflight\\run-w5YsCs\\result.json",
+      "sha256": "e0a42a0d69afd89d54a285df41547487459208fbfc7113c3d30ddd167c73d057"
+    },
+    "observation": "Window discovery still failed with bounded waiting; clean Player close reported tick0. The actor requested windowsHide:true despite requiring an ordinary visible window.",
+    "change": "Launch the intended visible native Player with windowsHide:false. Keep ordinary arguments, package, full scale, deadlines and event assertions. Record owned visible-window discovery counts; reject ambiguous or absent windows.",
+    "productSourceChanged": false
+  },
+  "windowIdentityCorrection": {
+    "failure": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P91-01-player-long-run-action-preflight\\run-Tspk5Y\\result.json",
+      "sha256": "8a0587d62701f37028da533e2870e6713a7aafbe5c431747c121fc11f2bbb5de"
+    },
+    "observed": "The actual owned visible candidate count is2. Earlier absent-window/hidden-launch explanations were hypotheses; the concrete failure is ambiguous same-PID windows.",
+    "reuse": "scripts/engine/prepare-r17-upload-ready-window.py already resolves this exact Windows case using immutable package project.name.",
+    "change": "Record owned visible titles/classes; select exactly one title equal to game/player-package.json project.name, retaining PID+birth, geometry,DPI,occlusion checks. No guessed helper class or title substring."
+  },
+  "buildVariant": "r18-player-long-run-current-release/1",
+  "releaseBuild": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-current-release\\prepared-GDRGrJ\\build-binding.json",
+    "sha256": "a8729d7757c083b8da8674ab3f7affaa8c4a191b2ff60bc13d41665d4ec2e393"
+  },
+  "releaseSemanticAdmission": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-current-release-admission\\verified-4qxqxtbz\\record.json",
+    "sha256": "1482bc2cbefcb305837d3197ef3eacbb9bcd45dba5cbdfc63abd5c488aaa1135"
+  },
+  "reusedDriver": {
+    "path": "D:\\game-creator\\scripts\\engine\\check-r18-player-long-run.mjs",
+    "sha256": "561cdbfa77bfda9c260d3f25d533d9eee56ffad6fd948b401fa217d3e9eac62c"
+  },
+  "reusedWindowHelper": {
+    "path": "D:\\game-creator\\scripts\\engine\\r18-player-window-observation.py",
+    "sha256": "ab39fabc9aba43f436f1067dab9e61f33ae6cbd4cf66bfcb12dd3faf1f55b31c"
+  },
+  "variantReason": "Full Player durations have not started. Use currentRelease packages already verified at original full scale for those pending runs. Keep v4actor, all scheduled events,3600seconds,30second samples,actual1280x720window,normalclose/retirement unchanged. The sourceJourney field is the legacy driver adapter name for release-packages.json; it does not claim a new authoring journey."
+}

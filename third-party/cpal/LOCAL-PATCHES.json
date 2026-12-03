@@ -1,0 +1,11 @@
+{
+  "version": "cpal-local-patches/1",
+  "coreAudio": {
+    "path": "src/host/coreaudio/macos/mod.rs",
+    "additions": [
+      "    /// Physical identity within this CoreAudio session, independent of whether\n    /// this wrapper follows the default route. Keep derived Eq's routing semantics.\n    pub fn is_same_device(&self, other: &Self) -> bool {\n        self.audio_device_id == other.audio_device_id\n    }\n\n",
+      "\n#[cfg(test)]\nmod identity_tests {\n    use super::*;\n    #[test] fn physical_identity_ignores_default_route_wrapper_but_not_device_id() {\n        let enumerated=Device{audio_device_id:1,is_default:false};let default=Device{audio_device_id:1,is_default:true};let other=Device{audio_device_id:2,is_default:false};\n        assert!(enumerated.is_same_device(&default));assert!(!enumerated.is_same_device(&other));assert!(enumerated!=default);\n    }\n}\n"
+    ],
+    "reason": "Physical identity independent of default wrapper; additive assertion test; upstream bytes preserved after removing these exact additions."
+  }
+}

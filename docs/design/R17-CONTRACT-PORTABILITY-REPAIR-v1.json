@@ -1,0 +1,42 @@
+{
+  "identity": "r17-contract-portability-repair/1",
+  "status": "FROZEN_BEFORE_CURRENT_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P89-02-C1",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "scope": "Repair current shared-contract portability and the exact missing R16 discovery-schema evolution link. Preserve all original P65-02 case identities and assertions as a current regression gate; do not alter historical R10 acceptance, roadmap progress or public protocol versions.",
+  "preimplementationReview": "artifacts/engine-functional/r17-contract-portability-repair/preimplementation-h9i_hscs/review.json",
+  "baseline": {
+    "command": "node scripts/check-r10-architecture-contracts.ts",
+    "caseIds": ["P65-02-C1", "P65-02-C2", "P65-02-C3"],
+    "required": "Run the unchanged gate before implementation after the in-flight host/GUI measurement sequence. Retain actual current diagnostics and schema failure, together with the old22diagnostic report and source snapshots. The current diagnostic count is not assumed to equal the historical count.",
+    "status": "NOT_RUN"
+  },
+  "portability": [
+    "Shared contracts must continue compiling with only ES2022 and types:[] and must reject external/editor implementation imports. Do not add Node or DOM ambient libraries to the gate or declare a fictitious browser Buffer global to silence errors.",
+    "Replace Node-only Buffer byte counting inside shared contracts with a portable UTF-8 string-byte helper if the current baseline confirms those uses. Preserve raw-string versus serialized-JSON accounting, replacement of lone UTF-16 surrogates, all existing byte limits, error codes, exact-key checks and ownership/version validation. Avoid a new full-payload encode allocation for byte counting.",
+    "For shared contract decoding, preserve the existing fatal UTF-8 and leading-BOM behavior. A portable decoder must reject malformed continuations, truncation, overlong sequences, surrogate encodings and code points above U+10FFFF, and must handle empty data, embedded NUL, astral characters and nonzero-offset byte views. Do not change JSON parse/rejection behavior or native framing limits.",
+    "Native compile diagnostic byte accounting must retain its exact bounded COMPLETE/OMITTED behavior. Do not replace compact-JSON byte limits with UTF-16 string length or introduce unbounded intermediate encoding for a rejected payload.",
+    "Cancellation remains an actual AbortSignal supplied by the supported hosts. Any isolated structural declaration or portable interface must preserve used abort/retirement behavior and remain compatible with the real Node and DOM host types. No runtime polyfill, fabricated signal success, weakened delivery cancellation or added I/O authority. Choose the minimal compatible form only after inspecting current callers and baseline diagnostics."
+  ],
+  "schemaEvolution": {
+    "path": "schemas/game-sdk-description.schema.json",
+    "preserveSchemaBytes": true,
+    "authority": ["docs/design/R16-GAME-UI-AUDIO-CONTRACT.json", "docs/design/R16-DELIVERY-CONTRACT.json"],
+    "exactR15PredecessorSha256": "c7d729e9c5045b3f0f834856e29389d127a350ae8eac8ea87b50c28a93dbace8",
+    "reconstructedPredecessor": "artifacts/engine-functional/r17-contract-portability-repair/preimplementation-h9i_hscs/reconstructed-project9-schema.json",
+    "allowedDeltas": [
+      {"pointer": "/allOf/0/then/properties/manifestVersion/enum", "added": ["game-project/10"]},
+      {"pointer": "/properties/operations/items/properties/requiredCapability/enum", "added": ["native-scene-audio/2"]}
+    ],
+    "method": "Extend the exact evolution verifier/ledger with these two existing R16 additions. Verify both predecessor and current hashes, strip only the declared additions, require structural equality with the preserved R15 predecessor, then traverse the existing R15/R14 chain. Reject unrelated changes, duplicate or missing additions and forged hashes; do not overwrite baseline bytes or add a wildcard exception."
+  },
+  "verification": [
+    "Current unchanged P65-02 before/after results retain three original cases and all assertions; inspect failures and coverage instead of relying only on exit status.",
+    "Portable UTF-8 byte/decoder tests compare accepted bytes and malformed-input rejection against the installed host Buffer/TextEncoder/TextDecoder oracle in test code. Cover boundaries, surrogate handling, BOM behavior, offset views and full-size permitted frames. Execute portable code without Buffer/TextEncoder/TextDecoder globals to prove it does not silently retain a host dependency.",
+    "Run the existing affected control/GPU/renderer/decode and compile-diagnostic protocol regressions, plus relevant host/renderer type checks and the actual dependency guard. Keep original error codes, limits and assertions; add focused negative cases for the new exact schema-evolution link.",
+    "Do not repeat unchanged device, window or long performance matrices for declaration/ledger-only changes. If runtime codec/byte-count work changes a measured path, record the precise affected dependency scope and require the corresponding current behavior/cost evidence before reusing a performance claim. Historical observations remain historical.",
+    "Keep functional repair, declared byte/work bounds, diagnostic comparison and performance qualification separate. A passing contract gate does not establish full R17 closure, R16 dependencies, R18 qualification or audio-device acceptance."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

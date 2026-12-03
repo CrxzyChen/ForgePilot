@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-native-write-parity.ts --hierarchy",
+  "expectations": [
+    "Explicit native-project/5: human commands and actual MCP transaction produce equivalent parent/child state, visibility, enabled flags and subtree deletion; only generated component IDs normalize",
+    "Authored parent translation (10,20) plus child translation (4,2), rotation 30 degrees and scale 1.5 produces a world affine matrix with translation (14,22) in native rendering",
+    "Hidden and disabled parent subtrees produce no drawables; both parent and child of a trashed subtree are absent from source",
+    "A transaction that edits a name then introduces a hierarchy cycle rejects without persisting the earlier edit, on both preview and direct transactional execution paths",
+    "Retain v1 exact reviewed/applied hashes, unapproved writes, stale baseline, retry and undo restoration assertions"
+  ],
+  "scope": "Native /5 authoring and actual MCP transaction coverage; not model-driven AI journey, full capability coverage or performance qualification"
+}

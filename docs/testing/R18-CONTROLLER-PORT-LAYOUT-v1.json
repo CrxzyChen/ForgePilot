@@ -1,0 +1,17 @@
+{
+  "identity": "r18-controller-port-layout/1",
+  "originalCases": ["P91-01-C3", "P91-02-C1", "P92-01-C4"],
+  "baseline": "artifacts/engine-functional/r18-post-reuse-studio-phases/review-8_ofaqdq/record.json",
+  "problem": "A full32actor wire repeats about110270JSON code units of actor metadata per publication. Numeric values must remain complete. The ordinary private renderer port can reuse stable metadata without changing synchronous legacy subscription semantics.",
+  "selection": "Private runtime port only: first/new-layout publication remains the complete original delivery; later identical admitted actor layout and catalog in the same session/revision/generation use runtime-controller-layout-reuse/1 with an exact baseline port serial, unchanged original publication header, current tick and complete numeric ArrayBuffer. Reconstruct the original delivery before the unchanged original complete validation. Legacy IPC/API payloads remain unchanged.",
+  "ownership": "At most one immutable metadata layout per encoder/decoder, maximum256KiB conservative logical charge including strings and row allowance. No retained numeric buffers, old frames, resources or GL handles. Oversize metadata uses complete original delivery. Encoder only compresses wire metadata produced by the original complete packer; public/frozen caller lookalikes do not acquire that proof. Decoder commits a layout only after original subscription admission succeeds, using the admitted owned wire metadata.",
+  "invalidation": "Changed semantic actor order/IDs/labels/source pins/catalog, session/revision/generation, explicit refresh, port retirement or new owner require a complete baseline. Existing port serial ordering,256outstanding bound, exact ACK and fail-closed lifecycle remain. Malformed reuse/base references cannot synthesize a baseline. Numeric, quaternion, matrix, resource and identity validations still run for every expanded frame.",
+  "verification": [
+    "Freeze repeated full-frame metadata as a failing zero-repeat-label-transport baseline before product changes.",
+    "Actual MessageChannel transport of full captured32actor snapshots and exact original expanded wire/canonical field equality; no numeric lane omitted or quantized.",
+    "Exercise layout and identity changes, refresh/retirement, capacity bypass, unbranded callers, wrong base, malformed reuse and original late numeric failures.",
+    "Run unchanged original port owner and real sandboxed Electron lifecycle/refresh regressions; exercise installed compressed owner/renderer path in real Electron."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

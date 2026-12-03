@@ -1,0 +1,10 @@
+{
+  "identity": "n08-projection-source-reads/1",
+  "task": "N08-02",
+  "baseline": "artifacts/engine-product/N08/dynamic-native-trace-progress-ybe_pkpv/result.json",
+  "scope": "Eliminate unused component type enumeration on the existing admitted single-mesh dynamic path; retain the current private metadata object when all overwritten fields are Object.is-equal. No world observation, SDK, numerical validation, source invalidation, ordering or transport contract changes.",
+  "ownership": "Reuse only the existing per-object metadata map entry. Compare id,name,order,parentId(null),enabled,visible against the current objectPresentation result before reuse. No external metadata ownership inference, extra key cache or history. Absent/changed state follows existing allocation behavior. Recreate constructs a new projection.",
+  "admission": "Move componentTypes to the existing full-conversion branch after the existing dynamic branch has returned/continued. Every source addition/removal/type change and failed conversion retains original full validation; matrix conversion and animation binding admission remain unchanged.",
+  "evidence": ["immediate frozen-before versus current450Tick full state/render/audio/UI equivalence", "count componentTypes calls on the actual projection world and metadata map writes through source-only instrumentation", "name/order/signed-zero/enable/visibility and source mutation,invalid source,recovery,recreation checks", "targeted original render work regression and type/lint checks", "ordinary unchanged600warmup120input60Hzcapture"],
+  "qualification": "NOT_RUN until ordinary entry acceptance passes. Work reduction alone is not a frame/input/GPU/present performance pass."
+}

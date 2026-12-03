@@ -1,0 +1,9 @@
+{
+  "identity":"r15-owned-shadow-handoff/1","parent":"r15-render-animation/1","task":"P83-02",
+  "frozen":true,"statusAtFreeze":"NOT_IMPLEMENTED","remainingDecisions":[],
+  "baseline":"1YK9q3 three complete ordinary CPU P95 16.4/17.4/16.9ms, two over16.7; mainGPU separately passes. BtD5Ik current real renderer CPU profile attributes129822us to shadow draw getParameter over252 presented frames; diagnostic only.",
+  "selection":"Private ModelShadowPass owned-frame entry uses unchanged admission, casters, grouping, instancing and GPU depth draw without capturing/restoring arbitrary external GL state. The normal asynchronous controller caller with no external statistics callback owns both passes and explicitly establishes the existing next-main state. Original standalone/synchronous draw retains every capture/restoration and original errors.",
+  "handoff":"Shadow finishes or fails with default framebuffer, colour/depth writes true, LEQUAL, CCW/BACK, clearDepth1, depth/cull enabled, blend/scissor disabled, activeTexture0, null array buffer/texture. Normal caller rebinds its renderer VAO/program and viewport before any main consumer; main composite target later establishes its own framebuffer. No authoritative tick or public SDK/GL handle is changed. A failed frame follows existing cancellation, never published success.",
+  "acceptance":"Frozen original actual GPU depth pixels equal for affine, mirrored, pipeline splits, empty/rebuild, ordinary/instanced, and error/budget branches; original external state still restored. Owned entry queries no external shadow state except existing independently owned instance pool binding capture. Actual normal culling/reference, cadence/device/lifecycle and preserved/nonpreserved pending frames must remain current; full parent performance separate.",
+  "qualification":"NOT_RUN"
+}

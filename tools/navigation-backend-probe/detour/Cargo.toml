@@ -1,0 +1,23 @@
+[package]
+name = "r10-navigation-detour-probe"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+rerecast = { version = "=0.4.0", default-features = false, features = ["std", "libm"] }
+recastnavigation-rs = { path = "../../../third-party/recastnavigation-rs", default-features = false }
+glam = "=0.32.1"
+serde_json = "1"
+
+[features]
+polyanya = []
+landmass = []
+
+[profile.release]
+codegen-units = 1
+
+[lints.rust]
+unsafe_code = "forbid"

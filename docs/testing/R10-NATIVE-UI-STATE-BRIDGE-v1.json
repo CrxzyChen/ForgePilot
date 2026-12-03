@@ -1,0 +1,14 @@
+{
+  "version":"r10-native-ui-state-bridge/1",
+  "protocol":"native-worker-ui-state/1",
+  "assertions":[
+    "Initial or restored UI sends a complete bound-node baseline with source text limits",
+    "Epoch increases across replacement and clearing; serial/baseSerial order each delta",
+    "Session/execution mismatch, old epoch, replay, tick regression, duplicate/unknown nodes or oversized UTF-8 text reject before mutation",
+    "Idle ticks send no UI rows; pending consumer rows coalesce within source node capacity",
+    "Fresh restore replaces UI state and host close clears retained projection",
+    "Real Worker path uses the same native project state and produces no extra UI sends for 128 idle ticks"
+  ],
+  "qualification":"NOT_RUN",
+  "notCovered":["Studio window publication","Player rendering","physical input latency","performance qualification"]
+}

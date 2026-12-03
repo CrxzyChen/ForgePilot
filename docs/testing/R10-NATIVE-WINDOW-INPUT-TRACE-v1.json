@@ -1,0 +1,18 @@
+{
+  "acceptanceId": "P59-03",
+  "version": "native-window-input-trace/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Opt-in instrumentation of real window input reception, queue decisions, committed input sequences and present submission. A received event is not an injection timestamp; present submission is not proven screen visibility.",
+  "flags": ["--native-window-input-probe", "--native-window-input-hold"],
+  "limits": { "records": 16384, "holdTick": 120, "holdMs": 500 },
+  "expectations": [
+    "Probe requires native runtime and native-debug-controls, starts paused for window selection, and is incompatible with the synthetic scheduling probe",
+    "Default play has no probe allocation or trace serialization",
+    "All trace stages share one monotonic clock and contain bounded sequence numbers; exceeding the limit emits one trace-truncated record and cannot be counted as complete evidence",
+    "Optional hold executes once before tick 120 on the simulation worker, leaves the window thread available, and responds to existing cancellation; it injects no input",
+    "Physical key receipt, accepted/rejected input receipt, committed input audit sequences and actual successful present submission remain separate stages",
+    "Deterministic bounded-trace and cancellation tests pass; a real Windows key journey must separately establish physical-input coverage",
+    "This instrumentation does not by itself qualify normal 100ms input-to-visible latency, the complete frozen 500ms timing sequence, or any whole-engine performance budget"
+  ]
+}

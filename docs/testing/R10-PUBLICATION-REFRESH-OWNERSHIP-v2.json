@@ -1,0 +1,13 @@
+{
+  "version": "r10-publication-refresh-ownership/2",
+  "inherits": "R10-PUBLICATION-REFRESH-OWNERSHIP-v1.json",
+  "assertions": [
+    "A mismatch after a replacement but before refresh acknowledgement remains pending",
+    "Settling the outstanding request triggers one deferred recovery without requiring another publication",
+    "A valid publication cancels redundant deferred recovery",
+    "Rejection without new invalidation does not create an unbounded retry loop",
+    "Unsubscription cancels deferred recovery"
+  ],
+  "repetitions": 3,
+  "scope": "Deterministic subscription recovery liveness and bounded request ownership; not OS input or timing qualification"
+}

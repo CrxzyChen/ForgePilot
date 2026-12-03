@@ -1,0 +1,10 @@
+{
+  "identity":"r17-player-diagnostic-host-actor-correction/1",
+  "initialHarnessFailure":{"tool":"26fe85","cause":"Before implementation all cases rejected missing import, so observation output was never created. Initialized empty raw output before cases; no production changed."},
+  "baseline":"artifacts/engine-functional/R17/player-diagnostic-host/run-aHztjK/result.json",
+  "baselineScope":"Seven cases fail ERR_MODULE_NOT_FOUND before running fixtures. This establishes absent host adapter only, not an actual failed window execution.",
+  "firstImplementationRun":"artifacts/engine-functional/R17/player-diagnostic-host/run-4XACf0/result.json",
+  "failure":"Five controlled cases passed. Both window cases rejected before creating windows because the actor omitted mandatory --native-window-input-trace for --profile-frames. The host correctly refused a terminal report as a diagnostic handshake.",
+  "correction":"Add mandatory trace flag to actor launch. Add an eighth case for exact frame boundary, coalesced unsolicited reply, CLOSED/REJECTED and constructor budgets. Preserve original seven case identities and assertions; baseline/current actor sources differ by these explicit test corrections. Do not claim identical actor or 0/8 baseline.",
+  "qualification":"NOT_RUN","formalAdmission":false
+}

@@ -1,0 +1,20 @@
+{
+  "version": "r10-animation-hierarchy/1",
+  "scope": "P61-03 partial: frame-local skeleton world-matrix reuse in native skinned draw preparation",
+  "fixture": "scripts/r10/neutral-animation-glb.ts",
+  "materials": [1, 4, 8],
+  "actors": 2,
+  "ticks": [0, 30],
+  "assertions": {
+    "hierarchyEvaluationsPerFrame": 2,
+    "hierarchyReusesPerFrame": "2 * (materials - 1)",
+    "cachedVsUncachedPixels": "exact RGBA equality",
+    "independentPhases": "two distinct hierarchy results",
+    "invalidPoseOrHierarchy": "reject even after a valid peer populated the cache",
+    "pressure": "bounded admission; exact uncached fallback",
+    "lifetime": "new frame has no previous hierarchy entries"
+  },
+  "cacheBudget": {"entries": 4096, "bytes": 67108864},
+  "notCovered": ["native SDK animation admission", "state-machine/layer sampling reuse", "events", "sockets", "root motion", "GPU readback removal", "warm performance qualification", "Studio parity"],
+  "qualification": "NOT_RUN"
+}

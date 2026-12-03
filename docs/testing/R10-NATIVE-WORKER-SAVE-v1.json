@@ -1,0 +1,13 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Host composition supplies storage root and game ID at open; request payloads contain only a stable slot ID",
+    "Worker save/load share the session queue and return tick/hash receipts without forwarding full checkpoint graphs to the parent",
+    "Restored worker state and presentation match continued native execution; completed close and reopen and an independent Node host process can load the disk slot",
+    "Storage configuration participates in pool identity; absent configuration and different roots cannot load the slot, and mismatched game IDs reject loading it",
+    "Closing with save queued behind a slow Tick rejects outstanding requests and leaves the existing slot unchanged, with no live child or worker afterwards"
+  ],
+  "limits": "Queued pre-commit cancellation only; not cancellation of an already committed save or a scene transition protocol"
+}

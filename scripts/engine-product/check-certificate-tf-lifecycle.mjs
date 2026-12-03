@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {build} from 'esbuild';
+import electron from 'electron';
+import {runEngineGate} from '../engine/evidence.ts';
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/gpu-morph-production-')),files=[];
+const save=(name,value)=>{const path=join(out,name);writeFileSync(path,value);files.push(path);return path;};
+const source=resolve('scripts/engine-product/certificate-tf-lifecycle-probe.mjs'),bundle=join(out,'renderer.js');const built=await build({entryPoints:[source],outfile:bundle,bundle:true,platform:'browser',plugins:[{name:'candidate-certificate-tf',setup(api){api.onResolve({filter:/skin-output-certificate\.ts$/},()=>({path:resolve('scripts/engine-product/certificate-tf-candidate.ts')}));}}],metafile:true,logLevel:'silent'});files.push(bundle);
+const html=save('index.html','<script src="renderer.js"></script>'),result=join(out,'result.json');
+const main=save('main.cjs',`const{app,BrowserWindow}=require('electron'),fs=require('node:fs');app.setPath('userData',${JSON.stringify(join(out,'profile'))});app.whenReady().then(async()=>{let w;try{w=new BrowserWindow({show:false,webPreferences:{backgroundThrottling:false}});await w.loadFile(${JSON.stringify(html)});const r=await w.webContents.executeJavaScript('window.run().catch(e=>({status:"FAIL",error:String(e),stack:e.stack}))');fs.writeFileSync(${JSON.stringify(result)},JSON.stringify(r));w.close();app.exit(r.status==='PASS'?0:1)}catch(e){fs.writeFileSync(${JSON.stringify(result)},JSON.stringify({status:'FAIL',error:String(e)}));w?.close();app.exit(1)}});`);
+await runEngineGate('N08','engine-product-development/1','certificate-tf-lifecycle','ISOLATED_TF_CANDIDATE_NOT_CURRENT_PRODUCTION',[{id:'all-owned-construction-failures-null-fence-pending-close-loss-rebuild',run(){const run=spawnSync(electron,[main],{encoding:'utf8',windowsHide:true,timeout:60000});save('process.json',JSON.stringify({exit:run.status,error:run.error?.message,stdout:run.stdout,stderr:run.stderr}));files.push(result);assert(!run.error);const r=JSON.parse(readFileSync(result,'utf8'));assert.equal(r.status,'PASS',r.error+' '+r.stack);assert.equal(run.status,0);assert.equal(r.faults.length,r.allocationPattern.length+2);assert(r.allocationPattern.length>=9);assert.equal(r.cases.length,10);assert.equal(r.ownedAfterClose,0);assert.equal(r.allocated,r.deleted);return r;}}],[import.meta.filename,resolve('docs/development/contracts/N08-CERTIFICATE-TF.json'),...Object.keys(built.metafile.inputs)],()=>files);

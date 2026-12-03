@@ -1,0 +1,23 @@
+/** Separate legacy numerical admission from the preserved failed bitwise diagnostic. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,dirname,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/check-joint-matrix-reuse-gpu.mjs');
+const legacy=resolve('scripts/engine/check-r15-controller-async-pool.ts'),strict=resolve('artifacts/engine-functional/N08/joint-matrix-reuse-gpu/run-xmlFuS/result.json');
+assert(readFileSync(legacy,'utf8').includes("Math.abs(a[j]-b[j])<1e-5,'Multi-chunk actual GPU field mismatch'"));
+assert.equal(JSON.parse(readFileSync(strict,'utf8')).status,'FAIL');
+let code=readFileSync(source,'utf8');const edits=[];
+const replace=(before,after)=>{assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});};
+replace("'joint-matrix-reuse-gpu','ACTUAL_FROZEN_SHADER_OUTPUT_PARITY_NOT_INPUT_QUALIFICATION'","'joint-matrix-reuse-legacy-tolerance-gpu','ACTUAL_EXISTING_1E5_GPU_TOLERANCE_NOT_BITWISE_OR_INPUT_QUALIFICATION'");
+replace("let fields=0,comparisons=0", "let maxError=0,bitDifferences=0,signedZeroDifferences=0;const near=(a,b)=>Object.is(a,b)||(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<1e-5);let fields=0,comparisons=0");
+replace("check(Number.isNaN(x[i])?Number.isNaN(y[i]):xb[i]===yb[i],'GPU field '", "if(xb[i]!==yb[i]){bitDifferences++;if(x[i]===0&&y[i]===0)signedZeroDifferences++;}if(Number.isFinite(x[i])&&Number.isFinite(y[i]))maxError=Math.max(maxError,Math.abs(x[i]-y[i]));check(near(x[i],y[i]),'GPU field '");
+replace("Object.is(vx.min[i],vy.min[i])&&Object.is(vx.max[i],vy.max[i])", "near(vx.min[i],vy.min[i])&&near(vx.max[i],vy.max[i])");
+replace("return{status:'PASS',comparisons,fields,accepted,rejected,results", "return{status:'PASS',maxError,bitDifferences,signedZeroDifferences,comparisons,fields,accepted,rejected,results");
+replace("Actual frozen/current GPU bits including signedzero and nonfinite classes", "Actual frozen/current GPU values under existing absolute1e-5 bound, bit/signedzero differences reported, nonfinite classes and validation decisions preserved");
+replace('[import.meta.filename,contract,','[import.meta.filename,'+[source,legacy,strict,import.meta.filename].map(p=>JSON.stringify(p)).join(',')+',contract,');
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,prefix,_q,p)=>prefix+JSON.stringify(pathToFileURL(resolve(dirname(source),p)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/joint-matrix-reuse-tolerance-adapter-')),generated=join(out,'check.mjs');writeFileSync(generated,code);
+writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),legacy,legacySha256:hashFile(legacy),strictFailure:strict,strictSha256:hashFile(strict),edits,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

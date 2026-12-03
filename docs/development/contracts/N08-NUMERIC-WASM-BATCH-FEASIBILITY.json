@@ -1,0 +1,10 @@
+{
+  "identity": "n08-numeric-wasm-batch-feasibility/1",
+  "status": "FROZEN_BEFORE_BATCH_IMPLEMENTATION",
+  "parent": "docs/development/contracts/N08-NUMERIC-WASM-FEASIBILITY.json",
+  "basis": "artifacts/engine-functional/N08/numeric-wasm-feasibility/run-sqMGdL/result.json",
+  "reason": "Scalar WASM full finite/error/bounds equivalence356 comparisons passed; actual GPU readback+numeric median3.90->3.75ms. Reduce128 host calls to one bounded descriptor batch before deciding production adoption. Also compare statically bound JS/WASM loops to avoid polymorphic benchmark dispatch.",
+  "scope": "Same original validation and sequential segment failure order, one renderer thread, no data copy inside validation. Descriptor tuples start/end/morph/boundsPtr for atmost256segments, private metadata; exact partial bounds and first failing segment/error code. Host owns bounds and descriptor memory; no public protocol or trusted validation proof.",
+  "compiler": "Record installedrustc target wasm32-wasip1 flags. Strip debug symbols and use LTO; no fast-math, relaxed-simd, GPU precision changes, or installation.",
+  "validation": "All original lane poison/threshold/signedzero/partial bound and fullbyte checks remain. Paired readback timings use static ordinary JS calls and batch WASM, include metadata and bound setup/return. Keep earlier scalar evidence; no production/fullframe/input qualification."
+}

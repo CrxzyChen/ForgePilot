@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/prepare-receiver-native-scopes.mjs');let code=readFileSync(source,'utf8');const edits=[];
+const replace=(a,b,count=1)=>{assert.equal(code.split(a).length,count+1,a);code=code.replaceAll(a,b);edits.push({before:a,after:b,count});};
+replace('N08-RECEIVER-NATIVE-SCOPES.json','N08-RESOURCE-SERIALIZATION-SCOPES.json',2);
+replace("import {createReceiverScopes,instrumentReceiverScopes} from './receiver-native-scopes.mjs';","import {createReceiverScopes,instrumentResourceScopes as instrumentReceiverScopes} from './resource-native-scopes.mjs';");
+replace("'studio/workspace/native-runtime-publication.ts']","'studio/workspace/native-runtime-publication.ts','studio/electron/renderer/viewport-resource-targets.ts','studio/electron/renderer/viewport-content-source.ts']");
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/resource-native-scopes-build-')),generated=join(out,'prepare.mjs');writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),adapter:import.meta.filename,adapterSha256:hashFile(import.meta.filename),helper:resolve('scripts/engine-product/resource-native-scopes.mjs'),helperSha256:hashFile('scripts/engine-product/resource-native-scopes.mjs'),edits,generated,generatedSha256:hashFile(generated)},null,2));await import(pathToFileURL(generated).href);

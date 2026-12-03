@@ -1,0 +1,20 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-template/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Default empty-2d project creation, native SDK declarations and versioned authoring template",
+  "expectations": [
+    "MCP script.api returns the installed declaration for the selected backend, detects project tampering and retains native selection when its manifest is missing",
+    "Ordinary empty-2d creation emits native-project/3 and SDK v2 declarations; it contains no legacy scripts/runtime.json",
+    "An explicit legacy-v1 creation request preserves the legacy template; existing projects are not rewritten",
+    "Native-project/3 combines installed supported builtin component descriptors with the project's custom registry; duplicates and unsupported builtins reject",
+    "Default project passes Doctor, opens through Studio native controls, saves/reopens and builds a native Player package",
+    "A gameplay system authored with generated SDK declarations typechecks and moves an ordinary authored shape through native input",
+    "Native skill/AGENTS instructions identify supported methods, scopes, budgets and missing capabilities instead of advertising legacy APIs",
+    "Template overrides are declared, confined to known template files, and reflected in template lineage",
+    "Invalid or deleted native manifest on a native-template project does not silently select the legacy runtime"
+  ],
+  "commands": ["node scripts/check-r10-native-template.ts"],
+  "qualification": "NOT_RUN",
+  "remaining": "3D/mixed default migration, complete scene semantics/capabilities, AI end-to-end journeys and performance qualification"
+}

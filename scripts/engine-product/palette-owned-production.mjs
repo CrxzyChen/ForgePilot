@@ -1,0 +1,20 @@
+/** Ordinary production build/capture, bound to the exact promoted three files. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const mode=process.argv.splice(2,1)[0];assert(['build','capture'].includes(mode));
+const promotion=JSON.parse(readFileSync(JSON.parse(readFileSync('artifacts/engine-product/N08/palette-owned-promotion-pointer.json','utf8')).path,'utf8'));
+const accepted={...JSON.parse(readFileSync('artifacts/engine-product/N08/demand-matrix-reuse-source-check.json','utf8')).sources};
+accepted[resolve('studio/electron/renderer/skin-output-certificate.ts')]='6f5fb7291d133abdcfd69184f3404f14f02564b97e854eb898f057cdcad1cb60';
+for(const r of promotion.sources)accepted[r.path]=r.sha256;
+for(const[p,h]of Object.entries(accepted))assert.equal(hashFile(p),h,p);
+const source=resolve('scripts/engine-product/'+(mode==='build'?'prepare':'capture')+'-block128-promoted.mjs');
+let code=readFileSync(source,'utf8');const anchor="for(const row of JSON.parse(readFileSync(contract,'utf8')).sources)";assert.equal(code.split(anchor).length,2);
+code=code.replace(anchor,()=>'Object.assign(promoted,'+JSON.stringify(accepted)+');\n'+anchor);
+if(mode==='capture')code=code.replace("'block128-production','ORDINARY120_PRODUCTION_BLOCK128_FULL_UPPER_BOUND'","'palette-owned-production','ORDINARY120_PRODUCTION_OWNER_FINITE_PROOF_FULL_UPPER_BOUND'");
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/palette-owned-production-'+mode+'-adapter-')),generated=join(out,mode+'.mjs');
+writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),accepted,mode,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

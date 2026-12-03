@@ -1,0 +1,14 @@
+{
+  "version": "r10-physics-mailbox/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "expectations": [
+    "A source-declared mailbox /1 or /2 may coexist with a complete physical execution; plain JSON partial save remains rejected",
+    "Exact restore preserves mailbox version, sequence, pending requests and completed outcomes; absence or version mismatch with current source rejects",
+    "Host checkpoint export may project validated outcomes onto the owned snapshot without changing live requests or solver state",
+    "Unknown, duplicate, wrong-operation or already-completed projected outcomes reject transactionally",
+    "Opt-in load policy cancels only still-pending requests after full candidate admission, preserving completed outcomes and monotonic request sequence",
+    "Two dimensions and both mailbox versions consume save completion or cancellation once, preserve full physics continuation, and reject undeclared source capability",
+    "Real process checkpoint projection and load cancellation use the same core helpers; old live session remains intact on failure"
+  ],
+  "boundary": "Mailbox/core/process integration; Studio/Player orchestration, UI and performance qualification remain separate pending work."
+}

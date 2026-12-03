@@ -1,0 +1,13 @@
+{
+  "identity": "r18-ui-delivery-transport-probe/1",
+  "originalCases": ["P91-02-C1", "P92-01-C4"],
+  "basis": "artifacts/engine-functional/r18-post-port-studio-phases/prepared-Wp8pyx/renderer-review.json",
+  "missingAssertion": "Determine whether the UI delivery wait is specific to ordinary IPC/contextBridge transport or also affects direct MessagePort delivery under the same actual Workbench load.",
+  "candidate": "Reuse the exact previously recorded mixed Workbench bundles and native binaries. The subsequent IK source repair is not in these historical binaries; this experiment makes no current-native or end-to-end acceptance claim.",
+  "method": "At each ordinary non-reset UI publication send the same payload to two no-op probe consumers: ordinary IPC plus contextBridge callback and invoke acknowledgement, and a main-world MessagePort plus port acknowledgement. Alternate probe send order. Preserve the real UI publication, receiver, painting, acknowledgement and all five original recovery events.",
+  "bounds": {"pairedPublications": 512, "warmPairs": 32, "measuredPairs": 480, "continuousSeconds": 30, "perTickDiskWrites": 0},
+  "stopCondition": "One bounded mixed window. Require complete matching probe acknowledgements and original functional recovery/source preservation/normal exit. Compare each send order separately; if the transport difference is below 1ms median in both orders, do not replace the product transport as a solution to the approximately7ms delivery wait.",
+  "limits": ["Probe consumers do not paint; their acknowledgement never completes a product publication.", "Extra probe traffic changes load; results select an implementation direction, not actual frame performance or performance qualification.", "No device capture, long-run rerun, installation, active-client replacement or original acceptance promotion."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

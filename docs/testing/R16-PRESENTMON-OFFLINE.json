@@ -1,0 +1,9 @@
+{
+  "identity": "r16-presentmon-offline/1",
+  "baseline": "artifacts/engine-functional/r16-fresh-etl/run-y0cyg1uh/result.json",
+  "tool": "C:/Program Files/NVIDIA Corporation/FrameViewSDK/bin/PresentMon_x64.exe",
+  "toolSha256": "bd176e2b25ff1f8e23a931ae9d3d4a855eabe2bb275b335e24a9d914b03db151",
+  "procedure": "Use installed NVIDIA-bundled PresentMon with explicit-etl_file,process_id33048,output_file in a fresh artifact directory,no_top,qpc_time,verbose and dont_restart_as_admin. Preserve completeCSV including dropped/boundary/error rows. No simple mode or selecting best frames. Bound own child120seconds and preserve all outputs/command ledgers. Read actual output schema before interpreting fields.",
+  "constraints": "Offline existingETL only;no recording,sessionmanagement,installation,service start,OS change or elevation. Require exactETL/tool identity and actual ordinaryhostPASS. Nsight version query was terminated while its highestAvailable launch remained pending;no Nsight capture is authorized by this experiment.",
+  "limits": "This installed old fork may not support current event versions. No numerical result becomes acceptance from exit0. Present-to-render-complete latency and present-call duration do not establish isolatedmainpassGPUexecution. Preserve framecount597/600FAIL and validate processbirth/clock/frame association before any larger claim."
+}

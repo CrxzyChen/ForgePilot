@@ -1,0 +1,15 @@
+{
+  "identity": "r17-workspace-diagnostic-return/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_PRODUCT_EDITS",
+  "authority": "docs/testing/R17-CONSTRUCTION-WORK-ORDER-PROPOSAL.json",
+  "parentContract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "scope": "Independent P88-02 source diagnostic result admission for StudioLanguageService.diagnostics and the actual shared diagnostics.list command. No whole compiler, build/replay diagnostics, transport, RSS, latency or formal round qualification.",
+  "limitBytes": 1048576,
+  "measurement": "Count the exact UTF-8 bytes of JSON.stringify(the returned ProjectDiagnostic array), including every row field, numeric locations, array/object punctuation and JSON string escapes. Admit each actual row before adding it to the aggregate result, stopping at the first over-budget charge without assembling a second serialized aggregate array.",
+  "behavior": "Over-budget aggregate or selected single-file diagnostics throw structured WORKSPACE_DIAGNOSTIC_BUDGET_EXCEEDED with the selected/current source path and unchanged byte limit. Do not return partial diagnostics as a successful result, mark faulty source valid, truncate messages or discard rows to fit. A caller can select a smaller source path; an individually oversized source result remains rejected. Preserve exact existing parser codes, messages, severities, order and UTF-16 locations for admitted diagnostics.",
+  "baseline": "Freeze the current source/5 Game SDK 2 neutral 2D fixture and own source copies before actors. Two cases keep original identities and rejection assertions: eight files with 1000 repetitions of 'const = 1;' per file, and one selected file with 8000 repetitions. Run actual language-service and Studio command entries, recording returned JSON bytes/rows before edits. Both must reject above 1048576 bytes; before-change successes are retained as failures.",
+  "verification": "Real source cases must still reject through both entries after implementation, with zero original source writes. Compare admitted TS/TSX, invalid JSON, WGSL and Unicode/CRLF source diagnostics against the exact frozen pre-change parser through its real implementation. Preserve missing/outside-root paths and declaration-file behavior. Exact 1048576-byte and one-byte-over counter checks cover numeric fields, non-BMP UTF-8 and JSON escaping; these are counter-scope checks, not a fabricated compiler result.",
+  "limits": "This guards aggregate returned source diagnostics. Per-file compiler parsing/emission may already allocate its own diagnostics, and source enumeration/parser work is not qualified by this result bound. Other error details, build/replay/test reports and complete command envelopes still require their own admission and measurement.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

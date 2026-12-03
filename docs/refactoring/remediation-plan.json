@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-09-20",
+  "status": "superseded-by-r9",
+  "executionAuthority": "../rounds/ROUND-09-MAINTAINABILITY.md",
+  "progressAuthority": "../../lib/round09.ts",
+  "historicalWorkItemsOnly": true,
+  "scope": "maintenance-only",
+  "featureDevelopment": "paused-by-owner",
+  "resumeCondition": "R9 fixed 30 acceptance items complete, no open in-scope P0/P1, and explicit owner closure",
+  "canonicalDocument": "CODE-REMEDIATION-PLAN.md",
+  "executionOrder": [
+    "MD-00",
+    "MD-01",
+    "MD-02",
+    "MD-03",
+    "MD-04",
+    "MD-05",
+    "MD-06",
+    "MD-07",
+    "MD-08",
+    "MD-09",
+    "MD-10"
+  ],
+  "workItems": [
+    {
+      "id": "MD-00",
+      "title": "修订基线与可重复复现",
+      "status": "planned",
+      "dependsOn": [],
+      "gates": ["Gate A"],
+      "acceptanceReference": "CODE-REMEDIATION-PLAN.md"
+    },
+    {
+      "id": "MD-01",
+      "title": "通用历史冲突与资产任务单次准入",
+      "status": "planned",
+      "dependsOn": ["MD-00"],
+      "gates": ["Gate A"],
+      "acceptanceReference": "CODE-REMEDIATION-PLAN.md"
+    },
+    {
+      "id": "MD-02",
+      "title": "ChangeSet 定向失败恢复",
+      "status": "planned",
+      "dependsOn": ["MD-00"],
+      "gates": ["Gate A"],
+      "acceptanceReference": "CODE-REMEDIATION-PLAN.md"
+    },
+    {
+      "id": "MD-03",
+      "title": "锁内前置条件与提交状态恢复",
+      "status": "planned",
+      "dependsOn": ["MD-01", "MD-02"],
+      "gates": ["Gate A"],
+      "acceptanceReference": "CODE-REMEDIATION-PLAN.md"
+    },
+    {
+      "id": "MD-04",
+      "title": "生成一致性与基础检查",
+      "status": "planned",
+      "dependsOn": ["MD-00"],
+      "gates": ["Gate A"],
+      "acceptanceReference": "CODE-REMEDIATION-PLAN.md"
+    },
+    {
+      "id": "MD-05",
+      "title": "类型化领域命令注册",
+      "status": "planned",
+      "dependsOn": ["MD-03", "MD-04"],
+      "gates": ["Gate B"],
+      "acceptanceReference": "CODE-REMEDIATION-PLAN.md"
+    },
+    {
+      "id": "MD-06",
+      "title": "独立运行时与项目任务调度",
+      "status": "planned",
+      "dependsOn": ["MD-03", "MD-05"],
+      "gates": ["Gate B"],
+      "acceptanceReference": "CODE-REMEDIATION-PLAN.md"
+    },
+    {
+      "id": "MD-07",
+      "title": "UI 状态所有权与宿主入口拆分",
+      "status": "planned",
+      "dependsOn": ["MD-05", "MD-06"],
+      "gates": ["Gate B"],
+      "acceptanceReference": "CODE-REMEDIATION-PLAN.md"
+    },
+    {
+      "id": "MD-08",
+      "title": "跨入口权限与项目隔离",
+      "status": "planned",
+      "dependsOn": ["MD-03", "MD-05"],
+      "gates": ["Gate B"],
+      "acceptanceReference": "CODE-REMEDIATION-PLAN.md"
+    },
+    {
+      "id": "MD-09",
+      "title": "依赖环、宿主与供应商分层",
+      "status": "planned",
+      "dependsOn": ["MD-04", "MD-05", "MD-06"],
+      "gates": ["Gate B"],
+      "acceptanceReference": "CODE-REMEDIATION-PLAN.md"
+    },
+    {
+      "id": "MD-10",
+      "title": "规模、资源与干净回归验收",
+      "status": "planned",
+      "dependsOn": [
+        "MD-03",
+        "MD-04",
+        "MD-05",
+        "MD-06",
+        "MD-07",
+        "MD-08",
+        "MD-09"
+      ],
+      "gates": ["Gate C"],
+      "acceptanceReference": "CODE-REMEDIATION-PLAN.md"
+    }
+  ],
+  "confirmedDefects": ["I01", "I02", "I03", "I04", "A01"],
+  "scopeRestrictions": [
+    "No new business features",
+    "No publish/install/restart implied",
+    "No roadmap completion without evidence"
+  ],
+  "supplementalEvidence": {
+    "inventory": "../../artifacts/maintainability-review-2026-09-20/source-inventory.json",
+    "assetConcurrency": "../../artifacts/asset-concurrency-review-pSW8Ff/result.json",
+    "nativeSampling": "../../artifacts/p48-native-sampling-ZOdQmm/tracks.json"
+  }
+}

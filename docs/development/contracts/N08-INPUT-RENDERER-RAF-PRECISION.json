@@ -1,0 +1,12 @@
+{
+  "identity": "n08-renderer-blocks-raf-precision/1",
+  "status": "FROZEN_BEFORE_OBSERVER_REPAIR",
+  "failedGate": "artifacts/engine-functional/N08/input-renderer-blocks/run-FSpFaS/result.json",
+  "failure": "One suppliedRAF timestamp24043.2 differs from observer performance.now24043.19999998808 by0.0000000119209ms; strict ordering rejected complete120-input capture. Preserve raw values, failure and separate13-process retirement check.",
+  "repair": "Allow at most0.000001ms (one nanosecond) only for suppliedRAF timestamp versus observer-entry ordering. Preserve and count negative offsets within tolerance; never clamp or subtract them. Finite/nonnegative timestamps remain required. Reject1ms future controls. No tolerance change to actual input budget, original queue events, CPU-profile deltas or actual capture samples.",
+  "source": {
+    "path": "scripts/engine-product/input-renderer-blocks.mjs",
+    "sha256": "1deaacf345e98710b8af793365f336eaeceb935cc92d701e783c577f2458dc0b"
+  },
+  "qualification": "NOT_RUN"
+}

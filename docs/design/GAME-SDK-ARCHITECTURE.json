@@ -1,0 +1,105 @@
+{
+  "version": "game-sdk-architecture/1",
+  "authority": "docs/architecture/0028-single-game-sdk-and-engine-ownership.md",
+  "sdk": {
+    "name": "Game SDK",
+    "contract": "game-sdk/2",
+    "import": "@aigame/sdk",
+    "context": "GameContext",
+    "backend": "game-runtime",
+    "declaration": "sdk/game-sdk/game-sdk.d.ts",
+    "projectManifest": "scripts/runtime.json",
+    "descriptionSchema": "schemas/game-sdk-description.schema.json",
+    "creationSelector": "game-sdk",
+    "historicalCompatibility": false,
+    "automaticMigration": false,
+    "fallback": false
+  },
+  "ownership": [
+    {
+      "id": "source",
+      "owns": [
+        "persistent-authoring-IR",
+        "schemas",
+        "scripts",
+        "resource-source"
+      ]
+    },
+    {
+      "id": "admission",
+      "owns": [
+        "versions",
+        "paths",
+        "permissions",
+        "capability-selection",
+        "compilation",
+        "dependency-hashes",
+        "package-closure"
+      ]
+    },
+    {
+      "id": "world",
+      "owns": [
+        "resident-typed-state",
+        "indexes",
+        "ordered-ticks",
+        "determinism",
+        "engine-computation",
+        "budgets"
+      ]
+    },
+    {
+      "id": "guest",
+      "owns": [
+        "game-rules",
+        "goal-selection",
+        "scoped-writes",
+        "presentation-requests"
+      ],
+      "forbidden": [
+        "node",
+        "filesystem",
+        "network",
+        "threads",
+        "engine-handles"
+      ]
+    },
+    {
+      "id": "host",
+      "owns": [
+        "session-lifetime",
+        "bounded-input",
+        "cancellation",
+        "save-receipts",
+        "scene-dispatch",
+        "failed-session-isolation"
+      ]
+    },
+    {
+      "id": "presentation",
+      "owns": [
+        "versioned-resources",
+        "committed-state-projection",
+        "window",
+        "gpu",
+        "audio",
+        "focus-release"
+      ]
+    },
+    {
+      "id": "control",
+      "owns": [
+        "semantic-tools",
+        "preview",
+        "validation",
+        "authorized-transaction",
+        "audit",
+        "authoring-rollback",
+        "build-orchestration"
+      ]
+    }
+  ],
+  "performanceAuthority": "docs/architecture/0027-framework-owned-runtime-performance.md",
+  "qualification": "NOT_EVALUATED",
+  "retirementGate": "npm run check:sdk:single"
+}

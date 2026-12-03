@@ -1,0 +1,12 @@
+{
+  "identity": "r17-diagnostic-mcp-selection/1",
+  "status": "FROZEN_BEFORE_MCP_FAILURE_BASELINE_AND_MCP_PRODUCT_EDITS",
+  "authority": "docs/testing/R17-CONSTRUCTION-WORK-ORDER-PROPOSAL.json",
+  "parentContract": "docs/design/R17-DIAGNOSTIC-RETURN-CONTRACT-v1.json",
+  "problem": "Studio already accepts diagnostics.list with an optional path. The actual MCP tool advertises an empty schema and discards the path argument, so an AI caller cannot narrow an over-budget aggregate to an admitted single-file result.",
+  "behavior": "Expose an optional nonempty string path and forward it to the existing shared Studio diagnostics.list implementation. Omission keeps the original aggregate request and must still reject over 1 MiB. Admitted results retain exact diagnostic rows; errors retain the original structured code and current source path. No partial success, source writes, new approval or SDK/runtime claim.",
+  "baseline": "Own a source/5 Game SDK 2 neutral fixture with eight files containing 1000 frozen invalid declarations each. Run a real native MCP process before editing its schema/handler. Freeze source/compiler/binary/fixture identities. The unchanged selected-file case requires the advertised optional path and the same rows as Studio; current missing selection is FAIL.",
+  "verification": "Through the actual tools/list and tools/call JSON-RPC ports, verify schema/selection equality, unfiltered and oversized selected-file structured rejection, invalid path-type rejection, and subsequent admitted selection after an error. Close the actual child and preserve original project bytes. No full envelope, compiler work, child RSS or formal round qualification.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,16 @@
+{
+  "identity": "r16-failed-retirement-ownership/1",
+  "task": "P85-01-C4",
+  "authority": "Preserve failed-session handling where continuation cannot be guaranteed; retirement failure never establishes closed ownership.",
+  "failureHypothesis": "The controller clears its session reference before close and clears its retirement promise even after rejection. A later start can therefore lose the failed native owner and open a replacement without retirement acknowledgement.",
+  "requirements": [
+    "Retain each detached native host until its close promise succeeds.",
+    "Report failed retirement as failed state, never as a successful stopped receipt.",
+    "Every subsequent stop/start retries or awaits outstanding host ownership before opening another host.",
+    "Explicit restart can recover only after the retained owner acknowledges retirement.",
+    "Keep the existing concurrent-stop, supersession and sibling-drain assertions."
+  ],
+  "method": "Real paused native host with controlled rejecting close. Record later open attempts while the old host remains owned, then allow real close and test explicit restart recovery.",
+  "qualification": "NOT_RUN",
+  "limits": ["No RSS, GPU, physical DPI or device qualification is inferred.", "PCM cache proposal and frozen-contract decision remain separate."]
+}

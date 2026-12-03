@@ -1,0 +1,12 @@
+{
+  "identity": "r16-warm-pcm-journeys/1",
+  "status": "FROZEN_BEFORE_VERSIONED_SCENE_SOURCE_REFRESH",
+  "authority": "docs/testing/R16-PCM-WARM-CACHE-ADOPTION.json",
+  "failureBaseline": "artifacts/engine-functional/R16/mixed-workbench-scenes-dpi-1/run-1wQhwu/result.json",
+  "finding": "Current scene switch returned4 cumulative native decodes where the historical runner expected8. The approved project-owned PCM cache reuses the same four encoded clips across scene and session replacement. Existing original input27cases pass current source.",
+  "amendment": "Only native decode count for unchanged four-clip content is amended. Scene transition before/after counts must both equal4; final scene count4. Source journey at all original observation boundaries remains4 across UI source/image edits and same-project runtime restart. Add explicit final4 assertion. No audio content is edited in these fixtures; this is not a new content-invalidation test.",
+  "preservation": "Original runners,auditors and failed receipt remain byte-identical. Exact patch manifests generate separate versions. All original scenario IDs,32voices,source IDs,ordered old stops before new starts,192scene/224source start-stop pairs,device lifetime,native process identities,UI focus/stale token/held release,source hash failures,restoration and pixel assertions remain.",
+  "execution": "Only scene/source families need rerun,each ChromiumDPR1/1.5/2 on independent parents using the already byte-verified current app. Reuse successful input family from run-_8_3qbsy after current binding checks. Original historical-source closure audit failures stayFAIL; they are not waiver of current-journey checks.",
+  "scope": "Ordinary Studio functional journeys and decoded resource reuse only; actual Player144DPI,CPU/GPU/RSS/latency and full R16 qualification remain separate.",
+  "qualification": "NOT_RUN"
+}

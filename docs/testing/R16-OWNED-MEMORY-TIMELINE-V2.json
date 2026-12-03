@@ -1,0 +1,13 @@
+{
+  "identity": "r16-owned-memory-timeline/2",
+  "status": "FROZEN_BEFORE_NATIVE_SNAPSHOT_MEASUREMENT",
+  "parent": "docs/testing/R16-OWNED-MEMORY-TIMELINE.json",
+  "preserves": "100ms cadence, all coverage rejection rules, raw samples, no favorable retries, identity-bound explicit stop, original boundary collector and all original budgets.",
+  "change": "Read creation identity, parent, name, RSS, private commit and per-process high-water from the same NtQuerySystemInformation(SystemProcessInformation) buffer. Eliminate the Toolhelp/identity/per-handle join race; do not discard processes that happen to terminate before a later read. Known still-live PID/birth owners remain owned after their previously observed parent exits.",
+  "layout": "Windows x64,256-byte header with checked offsets:creation32,pid80,parent88,peakRSS136,RSS144,private200. Reject unsupported layout/query/identity. Validate actual RSS/private-commit byte units against GetProcessMemoryInfo on quiescent real owned fixtures before use. No schema guess or zero-valued fallback.",
+  "failureBaseline": "artifacts/engine-functional/r16-memory-timeline-workbench-control/run-l5zgtn5w/on/timeline/final.json",
+  "failure": "Three unavailable slots: child creation between identity and Toolhelp snapshots, and git/conhost exit before per-handle reads. Original v1 full coverage FAIL retained. Original Workbench behavior passed; no memory qualification.",
+  "limits": "One native query returns a bounded snapshot window, not a guaranteed instantaneous global state. Entirely-between-sample processes/spikes and unseen orphan ancestry remain unmeasured. Private committed bytes and working-set bytes remain distinct. Individual lifetime peaks are not summed. New method needs fresh controls; no old FAIL promotion.",
+  "qualification": "NOT_RUN",
+  "references": ["https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntquerysysteminformation?redirectedfrom=MSDN"]
+}

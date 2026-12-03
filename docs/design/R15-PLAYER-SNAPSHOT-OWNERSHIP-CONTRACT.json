@@ -1,0 +1,8 @@
+{
+ "identity":"r15-player-snapshot-ownership/1","parent":"r15-render-animation/1","task":"P83-02","frozen":true,"statusAtFreeze":"NOT_IMPLEMENTED","remainingDecisions":[],
+ "baseline":"Actual Release source720 stage receipt ynTfG2 (120warm600sample) snapshot mean6.723ms/P959.797ms. NativePlayer.snapshot clones presentation Values into owned vectors, then json! serializes those already-owned vectors/Values again into the payload. Original snapshots/tests, controller preparation and numeric budgets remain unchanged.",
+ "selection":"Transfer already-owned cameras/drawables/lights Values directly into Value::Array instead of passing them through generic serde serialization again. Clone resource Values exactly once for detached ownership. Construct identical snapshot header/payload map and preserve controller packet clone, all existing order/sort/follower projection/error handling. No changes to guest SDK, execution, controller validation, renderer, source versions or state.",
+ "ownership":"Each snapshot remains a fully detached owned JSON Value. No cache, mutable alias or live storage introduced. Existing source/session/revision/Tick semantics and downstream guards stay intact. Old implementation frozen as independent reconstruction oracle before modification.",
+ "acceptance":"Original snapshot oracle and assertions preserved. Complete payload/header exact Value and serialized bytes compared for selected and generic fixtures, follower projection and late failures; actual Release default image compared against frozen pre-change PNG. Worker stage diagnosis and original current source720 frame/work tests rerun with unchanged scale/budgets. Static code checks alone are not acceptance.",
+ "qualification":"NOT_RUN"
+}

@@ -1,0 +1,10 @@
+{
+  "identity": "r16-full-state-relay-native-memory/1",
+  "status": "FROZEN_BEFORE_LONG_DIAGNOSTIC",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-d4jReh/result.json",
+  "purpose": "Current RSS failure begins atcycle8 and peaks atcycle23, beyond short diagnostic coverage. Separate thirty-cycle native allocator/heap/DOM observation to distinguish long-term live growth from allocator capacity, pooling and GPU images; no leak or causal claim from RSS alone.",
+  "method": "Reuse exact failed current completed30cycle build, original full observer and all120distinctframes/32audio/close assertions. Preserve every cycle and same parent. After each original closed RSS sample request one detailed Chromium memory-infra dump with deterministic:false, collect Runtime.getHeapUsage and Memory.getDOMCounters, DPI, fonts, audio, process PID/birth/roles and RSS/private bytes. Thirty completed dumps required with complete trace stream below128MiB. No explicit GC, trimming, cache clear or process restart. Freeze exact probe transformation and source/artifact hashes.",
+  "timing": "Separate diagnostic900second execution ceiling permits30originalcycles and30dumps. It does not replace any product close, runtime timing, RSS or acceptance budget. Trace reading15000ms completion timeout remains original.",
+  "analysis": "Associate complete trace dump groups to independently observed ordered dumps and wall-clock agreement, preserving requested and exported IDs. Compare equal-DPR samples and allocator size/allocated/committed/pooled fields. Hierarchical/shared allocator entries overlap; do not add them into RSS or call pooled capacity a proven leak.",
+  "limits": "Tracing may affect allocation and timing. Diagnostic RSS cannot replace original84.1484375MiB peak/59.02734375MiB final30cycleFAIL. No30x3 qualification; formal32/48 unchanged."
+}

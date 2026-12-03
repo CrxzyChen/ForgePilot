@@ -1,0 +1,17 @@
+{
+  "type":"terrain:surface","label":"Versioned height surface /1",
+  "fields":[
+    {"name":"version","type":"string","default":"native-terrain/1","constraints":{"enum":["native-terrain/1"]}},
+    {"name":"revision","type":"number","default":0,"constraints":{"minimum":0,"maximum":9007199254740991}},
+    {"name":"width","type":"number","default":20,"constraints":{"minimum":1,"maximum":512}},
+    {"name":"depth","type":"number","default":20,"constraints":{"minimum":1,"maximum":512}},
+    {"name":"columns","type":"number","default":20,"constraints":{"minimum":2,"maximum":128}},
+    {"name":"rows","type":"number","default":20,"constraints":{"minimum":2,"maximum":128}},
+    {"name":"h00","type":"number","default":0,"constraints":{"minimum":-100,"maximum":100}},
+    {"name":"h10","type":"number","default":0,"constraints":{"minimum":-100,"maximum":100}},
+    {"name":"h01","type":"number","default":0,"constraints":{"minimum":-100,"maximum":100}},
+    {"name":"h11","type":"number","default":0,"constraints":{"minimum":-100,"maximum":100}},
+    {"name":"uvScale","type":"number","default":4,"constraints":{"minimum":0.1,"maximum":100}},
+    {"name":"depressions","type":"string","default":"[]"}
+  ]
+}

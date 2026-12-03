@@ -1,0 +1,7 @@
+{
+  "identity": "r16-controlled-etl-integrity/1",
+  "source": "artifacts/engine-functional/r16-studio-wpr-window/retry-0tbdq6o4/wpr-control/result.json",
+  "checks": ["exact-request-and-named-recorder-sequence", "complete-neutral-samples-with-host-failures-preserved", "installed-tracerpt-readability-and-loss-report"],
+  "procedure": "Read existing ETL only. Verify all request and immutable recorder artifact hashes,exact named status/start/stop/final-status command order,real start/stop host identities and recorded120warm/600measuredTicks. The wrapper stdout is append-only after primary receipt creation: disclose its one changed whole-file hash,verify the original prefix hash exactly,and require its sole appended JSON line to match the primary recorder's final status/path/failure. Bind the complete final log independently;do not claim its original whole-file hash is current. Any other artifact mutation fails. Preserve host FAIL and both errors explicitly. Use installed tracerpt with CSV output to NUL and retain summary/report/raw process output within original60second offline integrity deadline. Record actual event/buffer losses; any loss is a failed integrity check,not an excluded sample.",
+  "limits": "Zero live WPR commands or privilege changes. ETL readability/loss checks do not establish exact GPU/frame/context association,600completedframes,full main-pass timing,observer equivalence or formal R16 acceptance. An independently valid ETL does not change the failed ordinary host result."
+}

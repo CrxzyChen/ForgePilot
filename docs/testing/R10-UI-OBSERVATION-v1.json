@@ -1,0 +1,6 @@
+{
+  "revision": "r10-ui-observation/1",
+  "scope": "Bounded semantic node observations through retained session and native process, not renderer integration",
+  "cases": ["Read one changed node from 4096-node document without layout work", "At most 256 unique semantic IDs per observation", "Unknown/duplicate IDs reject atomically", "Observation preserves requested order and committed input state"],
+  "command": "python -X utf8 scripts/check-r10-ui-process.py"
+}

@@ -1,0 +1,16 @@
+{
+  "identity": "studio-metric-flow/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "task": "N08-01",
+  "baseline": "artifacts/engine-product/N08/metric-flex-before-fp8qkpnx/result.json",
+  "failure": "artifacts/engine-product/N08/studio-startup-memory-matrix-f4zl1l1q/result.json",
+  "allocationEvidence": "artifacts/engine-product/N08/glyph-raster-owner-progress-165d5fq4/result.json",
+  "priorRejection": "artifacts/engine-functional/N08/studio-metric-flex/run-gWQ4wb/result.json",
+  "correction": "Direct flex preserves pixels but changes the shared min-content column width at narrow sizes. Introduce one internal block-width container with min-width:min-content, height:100%, column flex and equal free-space growth; this explicitly preserves the original common child width and stretched card height. No fixed pixel heights or width thresholds.",
+  "selectedCss": ".runtime-summary-grid article{display:block}.runtime-summary-content{display:flex;flex-direction:column;gap:7px;min-width:min-content;height:100%}.runtime-summary-content>*{flex:1 1 auto}",
+  "wrapper": "One runtime-summary-content div per article, containing the original small and strong/code nodes without changing their text or accessibility semantics.",
+  "fastRejection": "Same 36 actual Electron full-window pixel and original semantic-node geometry comparisons at DPI1/1.5/2, widths900/430/260/120, placeholder/normal/long values. Original mode uses untouched markup and stylesheet; candidate mode uses the actual wrapper and selected CSS. Any failure rejects this candidate.",
+  "ordinary": "After neutral parity, actual ordinary candidate must preserve original workload, forty assertions, three lifetimes/360 frames/audio32/retirement/six static pairs. Full-window and original metric geometry comparisons at three DPI use a diagnostic grid/display:contents reference proven by the neutral gate. No runtime update suppression or compositor promotion. Measure actual layout allocation/work before numeric qualification.",
+  "preserve": "Outer auto-fit grid, fonts, spacing, padding, clipping, layout/paint containment and all metric content remain unchanged. Prior pixel/geometry/numeric failures remain failures; original budgets, 100ms sampling, no GC/purge/extra idle and owner hearing deferral remain.",
+  "qualification": "NOT_RUN"
+}

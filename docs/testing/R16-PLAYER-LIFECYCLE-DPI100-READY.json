@@ -1,0 +1,10 @@
+{
+  "identity": "r16-player-lifecycle-dpi100-ready/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/testing/R16-PLAYER-LIFECYCLE-DPI100-CURRENT.json",
+  "baseline": "artifacts/engine-functional/R16/player-lifecycle-dpi100-repetitions/run-RSBDNq/result.json",
+  "failure": "Designatedinitialset2/3PASS. Repetition2failedbeforecycles:reported96DPIclient1904x984instead1280x720;laterfirstpresent1280x720. Initialconstructiongeometryrace is a hypothesis,not solecauseproof. Repetitions1and3full30cyclesPASS retained andnotcombinedwithcandidate.",
+  "correction": "Newtestwrapper verifiesownedPIDandattached96DPImonitor,movesonlytheownedwindow,recordsfirstandchangedclientgeometry,andwaitsupto8secondsforGetDpiForWindow96andGetClientRect1280x720beforeexecutingoriginalbody. No requestedsizechange,globalfocusAPI,OSsettingschangeorremovedoriginalassertion. Originalfixedabsoluteplacement becomesnomoveaftermonitorplacement;allotherbodybytesunchanged.",
+  "repetitions": "Entirefresh3sequentialdesignatedparents,30cycleseach. No replacingfailedinitialrepetition2withaselectedpass. No otherbuilds/checks/windows duringmeasurement. Sameevery-boundary32MiB/2000ms budgets,120ticks/120distinctframes,960audiopairsperparent. Retainallfailures.",
+  "limits": "Fixed96DPI functional/lifecycle evidence only. DoesnotqualifywarmDPIrotation,StudioRSS,physicalinput,GPUexecution,distinctendpointorfullR16."
+}

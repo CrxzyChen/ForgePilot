@@ -1,0 +1,13 @@
+{
+  "identity": "n08-input-render-apply-stages/1",
+  "status": "FROZEN_BEFORE_BUILD",
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\presentation\\native-render-bridge.ts": "712988f1da5b69a7992103d3822f89ec5a759641a6767162ec9cff988ab0f649",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-input-worker-milestones.mjs": "dc11722b6e73955c3534749b087dca372984c1c82b121154b40214587ceb9dbf",
+    "D:\\game-creator\\scripts\\engine-product\\capture-input-worker-milestones.mjs": "95863d37e233f49bb2d0b47af3a2158d5e8adfe6765f04c0126db025d43e2c39"
+  },
+  "method": "Extend input-only worker diagnostic with six marks scoped to same main-thread render.apply for each120inputs. fields-expanded/layout-expanded/numbers-admitted/patch-applied/committed. Preserve all validation, errors and lifecycle; try/finally clears scope. No perTick marks, GPU queries or timer/presentation changes.",
+  "basis": "artifacts/engine-product/N08/input-capture-page-prepared-KKkKLL/capture-LL8EOW/input-worker-stages-analysis.json",
+  "expectation": "Measure before optimizing; original120pixel assertions,12RPCnegativecontrols and nested-stage controls. Failure budgets retained."
+}

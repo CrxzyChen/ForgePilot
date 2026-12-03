@@ -1,0 +1,10 @@
+{
+  "type": "ui:state",
+  "label": "Native UI state",
+  "fields": [
+    {"name":"schemaVersion","type":"string","default":"native-ui-state/1"},
+    {"name":"text","type":"string","default":""},
+    {"name":"visible","type":"boolean","default":true},
+    {"name":"enabled","type":"boolean","default":true}
+  ]
+}

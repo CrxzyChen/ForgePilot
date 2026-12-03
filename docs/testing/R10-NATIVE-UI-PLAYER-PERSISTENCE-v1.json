@@ -1,0 +1,17 @@
+{
+  "version": "r10-native-ui-player-persistence/1",
+  "scope": "Ordinary exported catalog/4 UI, fresh Player processes, disk restoration and GPU surfaces",
+  "rounds": 3,
+  "fixture": "fixtures/r10/native-ui-persistence/game.ts",
+  "assertions": [
+    "Each round uses identical package bytes with an isolated save directory and no original project path",
+    "Writer reaches Tick 6 after missing and saved receipts; persisted checkpoint is at Tick 2",
+    "Fresh reader at Tick 2 loads the slot and displays 已保存 · 中文状态 before any continuation callback",
+    "Another fresh reader continues to Tick 6 and displays 继续运行 · 第5帧 matching the writer",
+    "Read processes leave save bytes unchanged and have distinct process and session identities",
+    "Continuation consumes the saved completion and verifies restored component text",
+    "All nine runs capture a real wgpu surface; restored UI parses once and cold restoration alone needs no subsequent Tick to display saved text"
+  ],
+  "qualification": "NOT_RUN",
+  "notCovered": ["cross-scene dynamic UI restore", "corrupt UI saves", "physical input latency", "full lifecycle or performance qualification"]
+}

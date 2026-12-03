@@ -8,6 +8,7 @@ import electronPath from 'electron';
 
 const repository = resolve(process.cwd());
 const temporary = mkdtempSync(join(tmpdir(), 'ai-game-studio-p15-quality-'));
+let gateError: unknown;
 
 try {
   mkdirSync(join(temporary, 'projects'), { recursive: true });
@@ -30,6 +31,8 @@ try {
   const processDiagnostic = [result.stdout, result.stderr]
     .filter(Boolean)
     .join('\n');
+  if (result.status !== 0)
+    console.error(processDiagnostic || result.error?.message);
   assert.equal(result.status, 0, processDiagnostic || result.error?.message);
   const line = result.stdout
     .split(/\r?\n/u)
@@ -211,7 +214,10 @@ try {
   assert.equal(reviewFeedback.historyAfterReload, true);
   assert.equal(reviewFeedback.conflictPreservesDraft, true);
   assert.equal(reviewFeedback.legacySupplement, true);
-  assert.equal(reviewFeedback.noProjectSourceApplied, true);
+  assert.equal(reviewFeedback.noRejectedSourceApplied, true);
+  assert.equal(reviewFeedback.inverseReview.realIpcApprovalAndApply, true);
+  assert.equal(reviewFeedback.inverseReview.exactOwnedRestore, true);
+  assert.equal(reviewFeedback.inverseReview.unrelatedHumanPreserved, true);
   const planLine = result.stdout
     .split(/\r?\n/u)
     .find((line) => line.startsWith('[p32-plan-status-gate] '));
@@ -220,7 +226,25 @@ try {
     planLine.slice('[p32-plan-status-gate] '.length),
   );
   assert.equal(planStatus.ok, true);
-  assert.equal(planStatus.scenarios.length, 8);
+  assert.equal(planStatus.stopButton.actualRendererAndIpc, true);
+  assert.equal(planStatus.stopButton.doubleClickSingleFlight, true);
+  assert.equal(planStatus.stopButton.failureVisible, true);
+  assert.equal(planStatus.stopButton.retryAcknowledged, true);
+  assert.deepEqual(
+    planStatus.scenarios.map((scenario: { name: string }) => scenario.name),
+    [
+      'goal-authorized',
+      'completed-turn-waiting-review',
+      'idle-incomplete',
+      'paused-server-still-stopping-workers',
+      'running',
+      'paused',
+      'failed',
+      'approval',
+      'all-steps-completed',
+      'empty-idle',
+    ],
+  );
   assert.equal(planStatus.layout.length, 7);
   assert(
     planStatus.scenarios.every(
@@ -243,6 +267,14 @@ try {
       2,
     ),
   );
+} catch (error) {
+  gateError = error;
 } finally {
-  rmSync(temporary, { recursive: true, force: true });
+  try {
+    rmSync(temporary, { recursive: true, force: true });
+  } catch (error) {
+    console.error(`P15 temporary profile retained at ${temporary}`, error);
+    gateError ??= error;
+  }
 }
+if (gateError) throw gateError;

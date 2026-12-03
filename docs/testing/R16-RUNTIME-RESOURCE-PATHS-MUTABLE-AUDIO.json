@@ -1,0 +1,8 @@
+{
+  "identity": "r16-runtime-resource-paths-mutable-audio/1",
+  "status": "FROZEN_BEFORE_REGRESSION_BASELINE",
+  "parent": "docs/testing/R16-RUNTIME-RESOURCE-PATHS.json",
+  "case": "Keep a frozen resource list and the same mutable audioEvents array; change its nested clip.projectPath in place, then publish a new render snapshot. The original implementation refreshes the selected audio path. Preserve that behavior while retaining zero enumeration for unchanged immutable inputs.",
+  "target": "Resource identity may replace full snapshot invalidation only when both resources and audioEvents have the existing recursive immutable-data proof. Unproven inputs use the original snapshot dependency. Do not weaken any external schema validation or the pending-preview recovery case.",
+  "limits": "Retain the first candidate's failure and the repaired candidate's results independently. No RSS or formal acceptance is inferred from this component case."
+}

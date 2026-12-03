@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aigame.dev/schemas/rendering-features.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "tier",
+        "fallback",
+        "effects"
+      ],
+      "properties": {
+        "version": {
+          "const": "rendering-features/1"
+        },
+        "tier": {
+          "enum": [
+            "base",
+            "enhanced"
+          ]
+        },
+        "fallback": {
+          "enum": [
+            "reject",
+            "base"
+          ]
+        },
+        "effects": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "automaticExposure",
+            "spatialLighting"
+          ],
+          "properties": {
+            "automaticExposure": {
+              "enum": [
+                "off",
+                "optional",
+                "required"
+              ]
+            },
+            "spatialLighting": {
+              "enum": [
+                "off",
+                "optional",
+                "required"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "tier",
+        "fallback",
+        "effects"
+      ],
+      "properties": {
+        "version": {
+          "const": "rendering-mobile2d/1"
+        },
+        "tier": {
+          "const": "mobile2d"
+        },
+        "fallback": {
+          "const": "reject"
+        },
+        "effects": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "automaticExposure",
+            "spatialLighting"
+          ],
+          "properties": {
+            "automaticExposure": {
+              "const": "off"
+            },
+            "spatialLighting": {
+              "const": "off"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "tier",
+        "fallback",
+        "effects",
+        "postProcessing"
+      ],
+      "properties": {
+        "version": {
+          "const": "rendering-features/2"
+        },
+        "tier": {
+          "enum": [
+            "base",
+            "enhanced"
+          ]
+        },
+        "fallback": {
+          "enum": [
+            "reject",
+            "base"
+          ]
+        },
+        "effects": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "automaticExposure",
+            "spatialLighting"
+          ],
+          "properties": {
+            "automaticExposure": {
+              "enum": [
+                "off",
+                "optional",
+                "required"
+              ]
+            },
+            "spatialLighting": {
+              "enum": [
+                "off",
+                "optional",
+                "required"
+              ]
+            }
+          }
+        },
+        "postProcessing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reflections",
+            "bloom"
+          ],
+          "properties": {
+            "reflections": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode",
+                "steps",
+                "distanceMilli",
+                "thicknessMilli",
+                "strengthPermille"
+              ],
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "off",
+                    "optional",
+                    "required"
+                  ]
+                },
+                "steps": {
+                  "type": "integer",
+                  "minimum": 8,
+                  "maximum": 64
+                },
+                "distanceMilli": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 100000
+                },
+                "thicknessMilli": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "strengthPermille": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                }
+              }
+            },
+            "bloom": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode",
+                "radius",
+                "thresholdMilli",
+                "strengthPermille"
+              ],
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "off",
+                    "optional",
+                    "required"
+                  ]
+                },
+                "radius": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8
+                },
+                "thresholdMilli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 16000
+                },
+                "strengthPermille": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "tier",
+        "fallback",
+        "effects"
+      ],
+      "dependentSchemas": {
+        "environmentReflection": {
+          "properties": { "version": { "enum": ["rendering-mobile3d/5", "rendering-mobile3d/6"] } }
+        },
+        "animatedShadows": {
+          "properties": { "version": { "enum": ["rendering-mobile3d/5", "rendering-mobile3d/6"] } }
+        }
+      },
+      "properties": {
+        "version": {
+          "enum": ["rendering-mobile3d/1", "rendering-mobile3d/2", "rendering-mobile3d/3", "rendering-mobile3d/4", "rendering-mobile3d/5", "rendering-mobile3d/6"]
+        },
+        "tier": {
+          "const": "mobile3d"
+        },
+        "animatedShadows": { "type": "boolean", "const": true },
+        "environmentReflection": { "const": "mobile-environment/1" },
+        "fallback": {
+          "const": "reject"
+        },
+        "effects": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "automaticExposure",
+            "spatialLighting"
+          ],
+          "properties": {
+            "automaticExposure": {
+              "const": "off"
+            },
+            "spatialLighting": {
+              "const": "off"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

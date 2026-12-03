@@ -1,0 +1,18 @@
+{
+  "identity": "r16-empty-glyph-contexts/1",
+  "status": "FROZEN_BEFORE_ISOLATED_DIAGNOSTIC",
+  "source": "artifacts/engine-functional/r16-empty-glyph-contexts/original.ts",
+  "sha256": "96c2ea2b2813c0fdcb9a0c6ac2cd56e68cfeb7a3e815c18578712c48e0dd440f",
+  "candidate": "artifacts/engine-functional/r16-empty-glyph-contexts/candidate.ts",
+  "candidateSha256": "d15091b70b49c8e60c7d04fe2ceb3dfe8b444e51ef3d50d115d059bffc79ec40",
+  "product": "studio/electron/renderer/native-ui-glyph-cache-v2.ts",
+  "ownership": "At mostone private renderer-owned pair of empty Offscreen2D contexts;measure/raster canvases0x0 and resize-reset font/state before retention. Retired cache loses context reference;closed/idempotent methods and old glyph leases cannot affect new owner. No HTML canvas or ImageBitmap reuse;simultaneous active caches own distinct pairs. Constructorfailure returns only emptied pair.",
+  "hypothesis": "Repeated private context construction may contribute to native capacity growth; existing reports show stable active ownercounts but increased pooled/nativecapacity. This is unproven and contextcount reduction is not memorybenefit.",
+  "verification": [
+    "Preserve all8existing glyph metrics/bitmap cases and byte-exact threeDPI PNGs.",
+    "Thirtyreopens reduce newly constructed contexts from60 to<=2 whileoldowner.dispose/work/prepare andoldrun.release remain isolated.",
+    "Concurrent liveowners independent;constructorfault invalidmetrics releasesborrowedpair;allcapturedcanvases0x0/defaultfont andallimagesclosed afterretirement."
+  ],
+  "adoption": "Isolated candidate only. Correctness and contextcount alone cannot authorize product adoption or RSS qualification; require a distinct native/fullWorkbench benefit measurement afterward. No product change in this probe.",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,24 @@
+{
+  "identity": "n08-numeric-wasm-feasibility/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-numeric-kernel.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\numeric-wasm-before-905pw8hz\\skin-output-numeric-kernel.ts",
+      "sha256": "76c55e2d9c190e029e80213279a1835ab06191da511e5e3eee667c2658943ff7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\numeric-wasm-before-905pw8hz\\selected-skin-output-pool.ts",
+      "sha256": "1ffe07dfb8b4f48637e580a91a38fe3669085beb053a1eb6c37f69ce11c813f0"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/viewport-content-progress-vtwlb1h1/result.json",
+  "method": "Isolated actual Electron synchronous WASM full numeric kernel using installed rustc wasm32-wasip1, no imports/allocator/Worker/new installation. Read existing GPU buffer directly into WASM-memory Float32Array, preserve zeroing, complete finite/sentinel/unit/orthogonality validation and exact binary64 operation order, signed-zero/partial bounds/error order. Compare unchanged JS reference with per-lane NaN/Inf and threshold neighbours; alternating warmed 3MiB/128segment same-clock readback+validation pairs. Raw source authoritative, deterministic binary hash and compiler args recorded.",
+  "constraints": [
+    "Diagnostic only; no production integration or performance qualification from microbenchmark.",
+    "All numeric checks remain; no reduced GPU precision or validation-on-GPU change. No changes to normal composition, frame scheduling, queries/fences or input budget.",
+    "One bounded WASM instance, maximum16MiB payload plus192KiB reserved memory. One current readback view; no input copy inside timed validation. Preserve errors and all input bytes."
+  ],
+  "next": "If actual Electron full equivalence and useful total readback+numeric reduction pass, integrate an explicitly owned bounded scratch arena on ordinary selected async path with allocation/accounting/failure/retirement tests, then ordinary input and actual GPU/PNG comparison. Otherwise retain unchanged production."
+}

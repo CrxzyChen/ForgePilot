@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {spawn,spawnSync} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {cpSync,existsSync,mkdirSync,readFileSync,readdirSync,symlinkSync,writeFileSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {hashFile,runEngineGate} from './evidence.ts';
+import {reconstructLifecycleRecords} from './lifecycle-record-writes.ts';
+const path=process.argv[2]!,spec=JSON.parse(readFileSync(path,'utf8')),out=spec.out;
+assert.equal(spec.status,'FROZEN_BEFORE_BUILD_AND_ACTOR');
+const bindings=JSON.parse(readFileSync(join(out,'bindings.json'),'utf8'));for(const[p,h]of Object.entries(bindings))assert.equal(hashFile(p),h,p);
+assert(!existsSync(join(out,'execution-start.json')),'ONE_SHOT_ALREADY_STARTED');writeFileSync(join(out,'execution-start.json'),JSON.stringify({pid:process.pid,at:new Date().toISOString()}));
+let restored=readFileSync(spec.probe,'utf8');for(const e of [...spec.probeEdits].reverse()){assert.equal(restored.split(e.after).length,2);restored=restored.replace(e.after,()=>e.before);}assert.equal(restored,readFileSync(spec.originalProbe,'utf8').replaceAll('\r\n','\n'));
+cpSync(spec.sourceProject,join(out,'project'),{recursive:true});mkdirSync(spec.app,{recursive:true});for(const n of ['target','templates','schemas','third-party','assets'])symlinkSync(resolve(n),join(spec.app,n),'junction');
+const electron=createRequire(import.meta.url)('electron')as string;let built=false;
+const readMaps=(root:string)=>{const map=new Map<string,string>();for(const f of readdirSync(join(root,'main'))){if(!f.endsWith('.map'))continue;const m=JSON.parse(readFileSync(join(root,'main',f),'utf8'));for(let i=0;i<m.sources.length;i++){const key=resolve(root,'main',m.sources[i]).replaceAll('\\','/').toLowerCase();if(map.has(key))assert.equal(map.get(key),m.sourcesContent[i]);map.set(key,m.sourcesContent[i]);}}return map;};
+const artifacts=()=>[...readdirSync(out,{withFileTypes:true}).filter(f=>f.isFile()).map(f=>join(out,f.name)),...(existsSync(spec.buildRoot)?readdirSync(spec.buildRoot,{recursive:true,withFileTypes:true}).filter(f=>f.isFile()).map(f=>join(f.parentPath,f.name)):[])];
+const r=await runEngineGate('R16',spec.identity,'host-header-workbench','PRIVATE_SCALAR_HEADER_FUNCTIONAL_ONLY_NOT_RSS',[{id:'exact-one-main-module-private-candidate-full-build',run(){
+ const build=spawnSync(process.execPath,[spec.build],{env:{...process.env,AIGAME_STUDIO_BUILD_OUTPUT:spec.buildRoot},encoding:'utf8',windowsHide:true,timeout:300000,maxBuffer:8*1024*1024});writeFileSync(join(out,'build-process.json'),JSON.stringify({exit:build.status,error:build.error?.message,stdout:build.stdout,stderr:build.stderr},null,2));assert.equal(build.status,0,build.stderr);assert(!build.error);
+ const loads=JSON.parse(readFileSync(join(out,'loads.json'),'utf8'));assert(loads.length>0);assert(loads.every((s:string)=>s.split('?')[0].replaceAll('\\','/').toLowerCase()===spec.source.replaceAll('\\','/').toLowerCase()));
+ const before=readMaps(spec.baselineBuildRoot),after=readMaps(spec.buildRoot);assert.deepEqual([...before.keys()].sort(),[...after.keys()].sort());const differences=[...before.keys()].filter(k=>before.get(k)!==after.get(k));assert.deepEqual(differences,[spec.source.replaceAll('\\','/').toLowerCase()]);assert.equal(after.get(differences[0]!),readFileSync(spec.candidate,'utf8'));
+ writeFileSync(join(out,'build-admission.json'),JSON.stringify({status:'PASS',mappedMainSources:after.size,differences},null,2));built=true;return{mappedMainSources:after.size,differences};
+}},{id:'three-original-full-current-Workbench-cycles-with-private-header',async run(){
+ assert(built);const syntax=spawnSync(process.execPath,['--check',spec.probe],{encoding:'utf8',windowsHide:true});assert.equal(syntax.status,0,syntax.stderr);
+ const env={...process.env};delete env.ELECTRON_RUN_AS_NODE;for(const k of Object.keys(env))if(k.startsWith('AIGAME_STUDIO_')&&k.includes('GATE'))delete env[k];
+ const child=spawn(electron,[spec.probe],{env,windowsHide:true,stdio:['ignore','pipe','pipe']});let stdout='',stderr='',timedOut=false;child.stdout.on('data',b=>{stdout+=b;process.stdout.write(b);});child.stderr.on('data',b=>stderr=(stderr+b).slice(-200000));
+ const timer=setTimeout(()=>{timedOut=true;child.kill();},240000);const exit=await new Promise<number|null>((yes,no)=>{child.on('close',yes);child.on('error',no);}).finally(()=>clearTimeout(timer));writeFileSync(join(out,'process.json'),JSON.stringify({pid:child.pid,exit,timedOut,stdout,stderr},null,2));assert.equal(exit,0);assert(!timedOut);
+ const records=reconstructLifecycleRecords(out),raw=JSON.parse(readFileSync(join(out,'workbench-result.json'),'utf8'));assert.equal(raw.status,'PASS');assert.deepEqual(raw.errors,[]);assert.equal(records.cycles,3);assert.equal(records.observations,7);
+ return{cycles:3,frames:360,records,qualification:'NOT_RUN'};
+}}],[process.argv[1]!,path,join(out,'bindings.json'),...Object.keys(bindings),electron],artifacts);
+writeFileSync(join(out,'collection-receipt.json'),JSON.stringify({receipt:join(r.output,'result.json'),status:r.report.status},null,2));

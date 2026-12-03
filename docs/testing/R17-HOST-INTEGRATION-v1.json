@@ -1,0 +1,19 @@
+{
+  "identity": "r17-host-integration/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "originalCases": ["P89-01-C1", "P89-01-C4"],
+  "sourceJourney": "artifacts/engine-functional/R17/P88-02-completed-authoring-journey/run-rpbUnr/result.json",
+  "preparedDelivery": "artifacts/engine-functional/r17-mcp-output-native/prepared-TRlPUO/prepared.json",
+  "playerBuild": "artifacts/engine-functional/r16-player-gpu-error-scope-build/prepared-8iip8ij7/build-binding.json",
+  "presets": ["2d", "3d", "mixed"],
+  "seed": 1701,
+  "ticks": 24,
+  "inputRecipe": "Tick0 has no input, ticks1..23 commit one input:neutral value tick%5. Each completed source fixture preserves the original24 authored changes and installed Game SDK2 bytes.",
+  "paths": ["ordinary SDK compiler plus NativeProjectSession", "ordinary StudioCommandRegistry and its real native preview Worker", "ordinary private Rust/Electron MCP runtime controls", "ordinary build.windows portable Player from an empty working directory with the original owned source temporarily unavailable"],
+  "checks": "Compare every declared semantic component at committedTick24, not renderer handles. Assert source byte hashes unchanged, exact seed/tick/input recipe, no failed host, unchanged default recording disabled, stale Tick guards reject without advancement, and normal stop/close. Verify built-file hashes and no bundled Node/Electron/TS/JS. Record raw host replies, Player output and MCP transcript. Preserve any baseline failure; do not weaken comparisons.",
+  "binaryApplicability": "Bind exact current private Player executable and unchanged Release Rust inputs. Explicitly inventory any recorded input drift: cfg(test)-only animation_revision_test.rs is excluded by the verified unchanged main.rs declaration; game-sdk-description.ts is a current host descriptor and is not compiled into the Rust executable. Other drift rejects setup. World-host binary hash is bound to the ordinary prepared delivery; no fresh Rust unit qualification inferred.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "dimensions": {"functional": "NOT_RUN", "workloadCapacity": "NOT_RUN", "performance": "NOT_RUN", "diagnostic": "NOT_RUN"},
+  "limitations": ["Studio controller/Worker semantics do not establish Workbench renderer, GUI input, GPU pixels or physical audio.", "Component equality does not establish full solver, private script checkpoint or external-I/O rollback equality.", "P89-01-C2 approvals and C3 current template initialization remain separate; this probe cannot complete P89 or waive R16.", "No LLM, install, publication, user-client restart or latency/memory qualification."]
+}

@@ -1,0 +1,10 @@
+{
+  "identity": "r16-controlled-gpu-decoder/1",
+  "authority": "docs/design/R16-MEASUREMENT-CONTRACT.json;P86-02-C2",
+  "source": "Existing retry-0tbdq6o4 controlled ETL,exact integrity assembly run-di5c1ly2. Original hostFAIL and decoder-auditFAIL stay unchanged. No new capture or installation.",
+  "procedure": "Invoke unchanged decode-r16-gpu-etl.ps1 against the same ETL with its existing all-selected-task/whole-DXGI query,installed metadata and300second offline loop bound. Keep every selected XML event,no MaxEvents. Compare provider/task/opcode/version counts with the already completed full tracerpt summary. Validate raw payload cardinalities against actual installed templates. Join unambiguous device/context rundown mappings to the actual pre-capture owned-process PID/birth snapshot,while preserving unknown/conflicting owners. This is a snapshot link,not continuous process lifetime or owned frame proof.",
+  "cases": ["same-trace-retained-integrity-and-failures", "complete-selected-event-counts", "installed-payload-schema-and-context-maps", "owned-process-snapshot-and-metadata-links"],
+  "supervision": "Only this wrapper's Popen decoder may be stopped at360seconds or when the exact fresh fixed helper is ARMED and its PID/birth verifies live. Keep all partial XML/stdout/stderr and terminal status. Do not kill another process or begin a capture concurrently with offline decoding. Watcher interruption remains NOT_RUN until exercised;no passing watcher claim follows from a normal offline completion.",
+  "limits": "Reported merged header loss0 does not attest every provider/session. Snapshot PID links do not prove continuous birth/lifetime,role,per-frame ownership or GPU execution intervals. No queue wall proxy is a GPU timestamp. No600completedframes,8ms mainpass,physicalDPI/device/RSS or formal R16 acceptance. Failed host final assertions remain unexecuted.",
+  "reuse": "Existing installed decoder/query and full tracerpt summary reused unchanged. Keep original capability-trace contract/evidence separate. No runtime/profile/request changes."
+}

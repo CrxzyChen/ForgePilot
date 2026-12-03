@@ -1,0 +1,80 @@
+{
+  "identity": "n08-certificate-block64-integration/1",
+  "status": "FROZEN_BEFORE_PRODUCTION_TRIAL",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-block64-integration-before-1xkg53_e\\skin-output-certificate.ts",
+      "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-block64-integration-before-1xkg53_e\\selected-skin-output-pool.ts",
+      "sha256": "fd0abeac94563887cf22716d2b221170638bab039702d32c5d66d14db481e5d3"
+    }
+  ],
+  "candidate": "D:\\game-creator\\scripts\\engine-product\\certificate-block64-candidate.ts",
+  "candidateSha256": "6813ef6685273a24504635c538c50c4131eca2723a23474b4fd3dd0e849d86c4",
+  "scope": "Trialtheexactlocallyvalidated64vertexcertificate and updatepoolblock-count admission divisor256to64. KeepallCPU/GPUbudgets andoptionalproof/fullCPUfallback. Increasedstorage is245760GPUbytes and147456CPUbytes, included inclassconstants andpooladmission/accounting. No scheduler/GLcontext/UI changes.",
+  "local": {
+    "identity": "n08-certificate-block64-cost/1",
+    "decision": "ELIGIBLE_FOR_ORDINARY_TRIAL",
+    "reduction": 0.12227074268769378,
+    "original": {
+      "totalMs": {
+        "p50": 11.450000017881393,
+        "p95": 13.400000035762787,
+        "max": 13.600000023841858
+      },
+      "enqueueMs": {
+        "p50": 1.3499999940395355,
+        "p95": 2.100000023841858,
+        "max": 2.199999988079071
+      },
+      "readMs": {
+        "p50": 0.30000001192092896,
+        "p95": 0.5,
+        "max": 0.800000011920929
+      },
+      "gpuMs": {
+        "p50": 4.029439999999999,
+        "p95": 4.586496,
+        "max": 4.707328
+      }
+    },
+    "candidate": {
+      "totalMs": {
+        "p50": 10.050000011920929,
+        "p95": 11.699999988079071,
+        "max": 13.899999976158142
+      },
+      "enqueueMs": {
+        "p50": 0.8499999940395355,
+        "p95": 2,
+        "max": 2.5
+      },
+      "readMs": {
+        "p50": 0.20000004768371582,
+        "p95": 0.40000003576278687,
+        "max": 0.40000003576278687
+      },
+      "gpuMs": {
+        "p50": 3.423232,
+        "p95": 4.057088,
+        "max": 4.112384
+      }
+    },
+    "qualification": "NOT_RUN",
+    "raw": "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-morph-production-NQqhYq\\result.json",
+    "rawSha256": "20cf85f525ba8b396e9db3345c97a7033c6c1b1ea96f3e3127cfaf61d9ab4558"
+  },
+  "ordinaryGate": {
+    "control": "fresh120input exactcurrentbaselinekGXaw0",
+    "candidateRuns": 2,
+    "p95MaxMs": 100,
+    "p95AboveControlMaxMs": 5,
+    "mandatory": "Originalpool assertions, exactGame/ScenePNG/input/idle/device/retirement, types/lint and actualordinarysustained4200callbackwindow."
+  },
+  "restoration": "Ifordinarythresholdorcorrectnessfails,savecandidateandbyte-exactrestoretwosources; preserveeveryfailure. No test reruns forgreen.",
+  "qualification": "NOT_RUN"
+}

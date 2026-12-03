@@ -1,0 +1,70 @@
+{
+  "identity": "r16-p85-audio-scheduled-clock-admission-proposal/1",
+  "status": "OWNER_DECISION_PENDING",
+  "scope": "Approve a versioned scheduled-source clock inspection and the isolated Studio backend candidate for product implementation; full P85-02 acceptance remains dependent on all original functional cases and actual device requirements.",
+  "authority": {
+    "path": "AGENTS.md",
+    "instruction": "Keep original test identities and assertions",
+    "reason": "The original actual-source clock gate requires args[0]==0. The candidate intentionally uses actual future AudioContext deadlines. Keep the original gate and FAIL; a new measured method must be explicitly admitted instead of silently replacing the assertion or rewriting captured arguments."
+  },
+  "candidate": {
+    "method": "artifacts/engine-functional/r16-scheduled-audio-cohort/candidate-qkczvdli/candidate-method.json",
+    "output": "artifacts/engine-functional/r16-scheduled-audio-cohort/candidate-qkczvdli/audio-output-candidate.ts",
+    "outputSha256": "738b8f0602a0c354e8a572ab854f10c422a499549a864edde406bd61c6d5243e",
+    "backend": "artifacts/engine-functional/r16-scheduled-audio-cohort/candidate-qkczvdli/web-device-candidate.ts",
+    "backendSha256": "c088fb5ae955b1b4cd89132a5d33085ec46b1353e23130acc7ec84872ad1b371",
+    "behavior": "One internal marker per reconcile; common20ms future endpoint deadline. Manual five-argument device calls retain immediate playback. Late starts explicitly fail and existing output failure handling retires partial cursors. Replacement owns a fresh context deadline.",
+    "publicSdkOrGameIrChange": false,
+    "rootProductChanged": false
+  },
+  "measurementChange": {
+    "originalGate": "scripts/engine/studio_audio_control_clocks.py",
+    "originalGateSha256": "18a1dca6920d3e25d845da7e7e5583eab7f162fdb5bb671cd24f17200affe44f",
+    "newDiagnostic": "scripts/engine/check-r16-scheduled-audio-candidate.py",
+    "newAssertion": "Actual when is finite, strictly after recorded contextTime, no more than20ms later; exact commonwhen per observed source cohort and first-source lead20ms. Recorded when is never projected to0.",
+    "retained": "All original publication/session/generation/voice/sequence/phase/order/retirement assertions and original six corrupted-evidence identities; original zero-when gate and its actual failures remain historical evidence.",
+    "directAssociation": "Exact192ordered direct source records to actual calls, original independent publication Tick retained; detached comparison uses direct snapshot Tick and unchanged scheduled arguments. No public ECS/device pointer handle.",
+    "wholeCaseCriteriaOrExistingBudgetsChanged": false
+  },
+  "evidence": {
+    "sourceEquivalentBaselinePair": "artifacts/engine-functional/r16-audio-cohort-control/audit-oee32f3j/result.json",
+    "baseline": "FAIL; rich-off12PASS3FAIL, rich-on15PASS. Observer not necessary for failure; no exclusive historical cause established.",
+    "candidateDiagnostic": "artifacts/engine-functional/r16-scheduled-audio-cohort/candidate-qkczvdli/audit-c8wrqw_9/result.json",
+    "candidateDiagnosticStatus": "FAIL:8PASS3FAIL; original immediate-start gates2FAIL and rich-on input-single-await enclosure1FAIL retained.",
+    "offSignal": "artifacts/engine-functional/r16-studio-audio-signal-analysis/run-6cnh6a6g/result.json",
+    "onSignal": "artifacts/engine-functional/r16-studio-audio-signal-analysis/run-pp6cofme/result.json",
+    "originalSignals": "30PASS0FAIL; two original15case journeys,32voices/fourclips/700plusTicks, actual C-Media48kHz stereo.",
+    "offActionBound": "artifacts/engine-functional/r16-studio-audio-precommit-analysis/run-0slk0lci/result.json",
+    "onActionBound": "artifacts/engine-functional/r16-studio-audio-precommit-analysis/run-ckx684pc/result.json",
+    "originalActionBound": "22PASS0FAIL; original10fixed-action200ms deadline windows per group plus each integrity case. No exact transition/commit instant proof.",
+    "originalOutputRegressions": [
+      "artifacts/engine-functional/R16/audio2-output/run-Rqjsyb/result.json",
+      "artifacts/engine-functional/R16/audio2-output/run-fnr5W5/result.json"
+    ],
+    "originalOutputCount": "22PASS; original11assertions in each observer mode unchanged.",
+    "actualLegacyWebAudioRegression": "artifacts/engine-functional/R16/audio2-web-device/run-vep66T/result.json",
+    "legacyScope": "Original32voices/pause/two recoveries/current phase/retirement assertions pass on actual default device; five-argument wrapper exercises immediate manual path, not scheduled playback.",
+    "scheduledDeviceControls": "artifacts/engine-functional/r16-scheduled-audio-cohort/candidate-qkczvdli/device-controls.json",
+    "scheduledDeviceCount": "7PASS; synthetic context, actual candidate backend. Explicit gain/PCM/phase/common deadline,late cleanup,manual fallback and owner replacement.",
+    "outputFailureControls": "artifacts/engine-functional/r16-scheduled-audio-cohort/candidate-qkczvdli/output-failure-ZBAU4a/result.json",
+    "outputFailureCount": "2PASS; candidate real output/compiled fixture/WAV decode with synthetic context. Partial scheduled cursors retire on failure, no implicit resume,explicit fresh-owner recovery reuses four PCM; close cancels32scheduled sources beforedeadline.",
+    "virtualFullTypecheck": "artifacts/engine-functional/r16-scheduled-audio-cohort/candidate-qkczvdli/typecheck.json",
+    "receiverBoundTypecheckReplay": "artifacts/engine-functional/r16-scheduled-audio-cohort/candidate-qkczvdli/typecheck-receiver-v2.json",
+    "currentDriverLint": "Current receiver-bound typechecker and two candidate control scripts pass targeted lint. Original capture-bound typechecker has3unbound-method lint findings and remains frozen for exact replay; its full compiler check passes. V2 binds the compiler receivers and writes a separate full1914file PASS receipt.",
+    "typecheck": "PASS1914files0diagnostics, virtual two-module overlay, no root emission. Original adapter TS5074 failure retained separately.",
+    "instrumentationControls": "16PASS; two original8case rich off/on controls, no recorded errors/overflow. Instrumentation cost remains separate."
+  },
+  "remaining": {
+    "richOnInput": "ACK5.400000095ms, actual pending before/after but spans two different awaits and intervening source setup; single-await proof FAIL. Not physical/DOM keyboard or SDK-effect proof.",
+    "nativeOrdinaryQueueAndMixerWork": "NOT_MEASURED_BY_THIS_CANDIDATE",
+    "actualDistinctDeviceSwitch": "NOT_RUN; one physical endpoint",
+    "exclusiveHistoricalFailureCause": "NOT_ESTABLISHED",
+    "fullPerformanceQualification": "NOT_RUN"
+  },
+  "decisionEffects": {
+    "ifApproved": "Record exact owner decision and source-bound versioned admission, apply the two-module candidate, perform current applicable validation and source-currency refresh. Continue remaining C3/C4; do not claim P85-02 PASS from this decision.",
+    "ifNotApproved": "Preserve isolated candidate and all actual results; root product and original formal admission stay unchanged. Continue independent native work/device evidence.",
+    "formalProgressUntilWholeCasePasses": "33/48;R16accepted3/6;P85-02ACTIVE;fourAudioPlanCasesNOT_RUN",
+    "installationPublicationOrR17Admission": false
+  }
+}

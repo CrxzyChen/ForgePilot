@@ -1,0 +1,23 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "animation-gpu-residency/1",
+  "scope": "Animation binding 1.0–1.4 static GPU buffers, material bindings and textures; dynamic deformation outputs and readback remain per frame",
+  "key": "animation-static/1 plus validated published GLB SHA256 within one Renderer/device generation",
+  "ownership": "Immutable prototype binding cloned with shared wgpu handles; draw-local parts receive dynamic buffer and bounds replacements",
+  "budget": { "maximumPrototypeEntries": 128, "combinedStaticGpuPayloadBytes": 402653184 },
+  "accounting": "Deduplicate shared allocation identity across resident prototypes and live draw bindings. Includes original static vertex payload, material uniforms and texture mip chains; excludes dynamic outputs, driver overhead and render targets. Conservatively retains full original payload charge if only draw clones survive.",
+  "invalidation": "Changed published hash creates a fresh prototype after existing source verification. Evict unused prototypes after successful frames or under allocation pressure. Explicit release/device reconstruction clears cache.",
+  "pressure": "Evict unused prototypes then reject with structured resource budget error before static upload when all remaining resources are live",
+  "assertions": [
+    "Two actors/four materials share four uploads in each cold frame; eight warm frames add zero static uploads",
+    "Cached tick 0/30 output exactly matches uncached rendering at 1280x720",
+    "Per-instance dynamic buffers and bounds never mutate the cached static prototype",
+    "Textured prototype reuse avoids duplicate texture uploads and duplicate payload charges",
+    "Mixed static and animated allocations respect the combined budget",
+    "Invalid hash, changed resource and instance validation remain active",
+    "Release clears prototypes and static payload counters; a recreated device reuploads and reproduces pixels"
+  ],
+  "command": "python -X utf8 scripts/check-r10-animation-gpu-residency.py",
+  "pixelTolerance": 0,
+  "performanceQualification": "NOT_RUN"
+}

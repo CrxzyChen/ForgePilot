@@ -1,0 +1,16 @@
+{
+  "identity": "n08-instance-finite-loop-ordinary/1",
+  "status": "FROZEN_BEFORE_PRODUCTION_TRIAL",
+  "localContract": "docs/development/contracts/N08-INSTANCE-FINITE-LOOP.json",
+  "localProof": "artifacts/engine-product/N08/instance-finite-loop-check-xFOqwo/analysis.json",
+  "controlPrepared": "artifacts/engine-product/N08/input-capture-page-prepared-8MkMjF/prepared.json",
+  "candidate": "artifacts/engine-product/N08/instance-finite-loop-check-xFOqwo/candidate.ts",
+  "adoption": [
+    "RealGPU14branches and2allocation failures pass; original60nonfinite perimplementation plus own/subclass/signedzero controls pass.",
+    "Type/lint passes. Main visible renderer, fixed2D presenter,0/4ms scheduler andRAF-only publication source hashes unchanged.",
+    "Sequential ordinary control then two candidate120input runs; both candidate P95<=100ms and neither exceeds controlP95 by more than5ms. No retry to replace failing samples.",
+    "If ordinary criteria fail, preserve candidate/test evidence and restore exact original production bytes.",
+    "Do not claim ordinary improvement from local65percent reduction or qualify fullN08matrix."
+  ],
+  "qualification": "NOT_RUN"
+}

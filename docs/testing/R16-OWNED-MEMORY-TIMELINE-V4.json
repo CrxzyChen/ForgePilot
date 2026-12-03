@@ -1,0 +1,20 @@
+{
+  "identity": "r16-owned-memory-timeline/4",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "parent": "docs/testing/R16-OWNED-MEMORY-TIMELINE-V3.json",
+  "originalCases": ["P86-02-C2", "P90-02-C4", "P91-02-C3"],
+  "failureBaseline": "artifacts/engine-functional/r16-bounded-calibration-observer/prepared-Fi5u2e/result.json",
+  "observed": "First active arm completed; first idle arm has 24 skipped slots across 10 gaps. Every native read completed within 100ms. The old sampler performs JSONL write and flush synchronously before advancing its schedule. Raw timestamps do not separate filesystem waiting, summary work and scheduler suspension, so the unique cause of the real gaps remains unproven. Preserve this failed matrix and its four unexecuted arms.",
+  "change": "Move only JSONL filesystem writes and flushes to one bounded FIFO writer thread in the external observer. Keep serialization, native reads, slot selection and summary accounting on the sampler. The producer never waits for disk capacity: exceeding either bound fails observation. Include the in-flight write in both pending bounds. No dropping, overwriting, retrying or favorable replacement of samples.",
+  "writer": {
+    "maximumPendingRecords": 128,
+    "maximumPendingUtf8Bytes": 1048576,
+    "closeDeadlineSeconds": 5,
+    "capacityRationale": "At 10 regular records per second, the record ceiling stores at most 12.8 seconds of regular arrivals. The independent 1MiB byte ceiling limits variable process-tree rows. These are external logging backlog ceilings, not memory-trend tolerances or permission to omit samples.",
+    "completion": "A successful explicit stop requires every accepted record written and flushed in original order, zero pending records/bytes, closed file and terminated writer. Queue overflow, disk error, short write or close timeout fails coverage even when native samples passed. Record writer timing and byte/count maxima. An unsealed file is never advertised as an immutable hashed artifact."
+  },
+  "preserves": "Original100ms cadence, identical slot/late/overlong/identity/stop decisions, native v2 reader and v3 lifetime-peak availability, coherent current counters, raw JSONL bytes/order, zero missing-slot tolerance, original peak/resource budgets and no favorable retries. Finalization may wait for the writer after the final sample; sampling must not wait for disk. Historical results remain unchanged.",
+  "validation": "Reproduce original synchronous-flush blocking with the exact original publication statements. Verify candidate progress while a writer is blocked, exact byte ordering/drain, bounds including in-flight data, error/timeout rejection, and original coverage/peak/identity controls. Use the original short native allocation/retirement and wrong-birth scenarios with the new observer. No new39cycle matrix until these checks pass and the execution adapter is explicitly updated.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

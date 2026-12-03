@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {build} from 'esbuild';
+import electron from 'electron';
+import {runEngineGate} from '../engine/evidence.ts';
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/gpu-certificate-integrity-')),files=[];
+const save=(name,text)=>{const p=join(out,name);writeFileSync(p,text);files.push(p);return p;};
+const prototype=resolve('scripts/engine-product/gpu-morph-certificate-prototype.ts');
+const entry=save('renderer.mjs',`import {GpuMorphCertificatePrototype,applyMorphCertificate} from ${JSON.stringify(prototype.replaceAll('\\','/'))};
+const wait=async(c,id)=>{const deadline=performance.now()+5000;while(true){const r=c.poll(id);if(r.status==='ready')return r.value;if(performance.now()>deadline)throw Error('Deadline');await new Promise(r=>setTimeout(r,0));}};
+window.run=async()=>{const rows=[];for(const mode of ['silent-read','partial-read','silent-draw','partial-draw','silent-pack','partial-pack','partial-bound-read']){
+ const gl=document.createElement('canvas').getContext('webgl2'),q=new GpuMorphCertificatePrototype(gl),source=gl.createBuffer(),segments=[{start:0,count:1}];
+ const data=new Float32Array([1,2,3,1,1,0,0,1,0,1,0,1,1,0,0,0]),fresh=()=>[{min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]}];
+ const upload=()=>{gl.bindBuffer(gl.COPY_WRITE_BUFFER,source);gl.bufferData(gl.COPY_WRITE_BUFFER,data,gl.DYNAMIC_READ);gl.bindBuffer(gl.COPY_WRITE_BUFFER,null);};upload();
+ const old=await wait(q.submit(source,1,segments,'prime'),'prime');if(!applyMorphCertificate(old,segments,fresh()))throw Error('Prime not certified');
+ data[0]=9;data[7]=mode==='partial-bound-read'?1:0;upload();const read=gl.getBufferSubData.bind(gl),draw=gl.drawArrays.bind(gl),pack=gl.readPixels.bind(gl);
+ if(mode==='silent-read')gl.getBufferSubData=()=>{};
+ if(mode==='partial-bound-read')gl.getBufferSubData=(...args)=>{read(...args);args[2][0]=0;};
+ if(mode==='partial-read')gl.getBufferSubData=(target,offset,values)=>read(target,offset,values,0,values.length-1);
+ if(mode==='silent-draw')gl.drawArrays=()=>{};
+ if(mode==='partial-draw')gl.drawArrays=(...args)=>{gl.viewport(0,0,1,1);draw(...args);};
+ if(mode==='silent-pack')gl.readPixels=()=>{};
+ if(mode==='partial-pack')gl.readPixels=(x,y,w,h,format,type,offset)=>pack(x,y,1,h,format,type,offset);
+ let accepted=false,error;const target=fresh();try{accepted=applyMorphCertificate(await wait(q.submit(source,1,segments,'fault'),'fault'),segments,target);}catch(e){error=String(e);}
+ gl.getBufferSubData=read;gl.drawArrays=draw;gl.readPixels=pack;q.dispose();gl.deleteBuffer(source);
+ rows.push({mode,status:!accepted&&target[0].min.every(v=>v===Infinity)&&target[0].max.every(v=>v===-Infinity)?'PASS':'FAIL',accepted,error,boundsUnchanged:target[0].min.every(v=>v===Infinity)&&target[0].max.every(v=>v===-Infinity),glError:gl.getError()});
+ }return rows;};`);
+const bundle=join(out,'renderer.js'),built=await build({entryPoints:[entry],outfile:bundle,bundle:true,platform:'browser',metafile:true,logLevel:'silent'});files.push(bundle);
+const html=save('index.html','<script src="renderer.js"></script>'),result=join(out,'result.json');
+const main=save('main.cjs',`const{app,BrowserWindow}=require('electron'),fs=require('node:fs');app.setPath('userData',${JSON.stringify(join(out,'profile'))});app.whenReady().then(async()=>{let w;try{w=new BrowserWindow({show:false,webPreferences:{backgroundThrottling:false}});await w.loadFile(${JSON.stringify(html)});const r=await w.webContents.executeJavaScript('window.run().catch(e=>({error:String(e),stack:e.stack}))');fs.writeFileSync(${JSON.stringify(result)},JSON.stringify(r));w.close();app.exit(0)}catch(e){fs.writeFileSync(${JSON.stringify(result)},JSON.stringify({error:String(e)}));w?.close();app.exit(1)}});`);
+const run=spawnSync(electron,[main],{encoding:'utf8',windowsHide:true,timeout:30000});save('process.json',JSON.stringify({exit:run.status,error:run.error?.message,stdout:run.stdout,stderr:run.stderr}));files.push(result);
+await runEngineGate('N08','engine-product-development/1','gpu-certificate-integrity','ACTUAL_SILENT_PARTIAL_READ_OR_DRAW_CANNOT_REUSE_OLD_VALID_CERTIFICATE',['silent-read','partial-read','silent-draw','partial-draw','silent-pack','partial-pack','partial-bound-read'].map(mode=>({id:mode,run(){assert(!run.error);assert.equal(run.status,0);const rows=JSON.parse(readFileSync(result,'utf8'));assert(Array.isArray(rows),JSON.stringify(rows));const r=rows.find(row=>row.mode===mode);assert.equal(r.status,'PASS',JSON.stringify(r));assert.equal(r.glError,0);return r;}})),[import.meta.filename,resolve('docs/development/contracts/N08-GPU-MORPH-CERTIFICATE.json'),...Object.keys(built.metafile.inputs)],()=>files);

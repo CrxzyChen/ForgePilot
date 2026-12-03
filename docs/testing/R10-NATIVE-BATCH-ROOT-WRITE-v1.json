@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Resident multi-write root replacement staging",
+  "expectations": [
+    "A batch whose first write to each component replaces its root must not clone that old component value only to discard it",
+    "Preserve schema, enabled/type metadata, one version increment per changed component per batch, original Tick undo, expired view semantics and atomic rejection",
+    "Mixed root/subfield and duplicate-key writes retain source order; only subfield-first components need an initial clone",
+    "Earlier invalid pointer or unauthorized write still rejects even if a later root would replace it; schema failure and generation exhaustion leave all records and accounting unchanged",
+    "Test-only initial Record-clone counter: two root-first components zero clones versus two in baseline; subfield-first then root on one component one clone",
+    "Run resident component, native execution and session regressions; no timing or full qualification claim"
+  ],
+  "commands": [
+    "cargo test -p ai-game-script-host --lib native_components --offline",
+    "cargo test -p ai-game-script-host --lib native_execution --offline",
+    "cargo test -p ai-game-script-host --lib native_session --offline"
+  ],
+  "qualification": "NOT_RUN"
+}

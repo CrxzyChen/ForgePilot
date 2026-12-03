@@ -1,0 +1,11 @@
+{
+  "identity": "r17-source-worker-observation/2",
+  "status": "FROZEN_BEFORE_CORRECTED_ACTOR",
+  "parentContract": "docs/design/R17-CHANGESET-SOURCE-CONTRACT-v1.json",
+  "priorChecker": "scripts/engine/check-r17-source-worker-admission.ts",
+  "correction": "The original case proves that an oversized project.aigame.json is rejected without reading that file. It does not prove that all metadata admission precedes registry construction. Registry construction actually reads scripts/runtime.json through its separate 1 MiB SDK guard. Preserve the original PASS receipts and assertions, but do not adopt their overly broad scope label.",
+  "checker": "scripts/engine/check-r17-source-worker-admission-v2.ts",
+  "casesAndAssertions": "Keep oversized-project-manifest-rejected-before-constructor-read, the real worker entry, the original byte limit, expected structured rejection and zero reads of the oversized project manifest. Correct only the recorded claim and bind the observation contract.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

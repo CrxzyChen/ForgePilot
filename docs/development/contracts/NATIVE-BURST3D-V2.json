@@ -1,0 +1,32 @@
+{
+  "identity": "native-burst3d/2",
+  "status": "IMPLEMENTED_SCOPED",
+  "request": "Reusable muzzle fire and impact dust vertical slice",
+  "baseline": "Version 1 only samples static mesh motion, linear scale/fade and a point light; repeat replaces; no atlas, oriented sprite surface or additive blending. Prior evidence remains version-1 only.",
+  "ownership": {
+    "authoring": "Versioned render:burst3d IR preset and hash-pinned GLB/image resources. Exact descriptor migration required; no implicit v1 fallback.",
+    "instance": "Committed startTick/seed/origin remain authoritative trigger state. One emitter replaces on retrigger; separate emitters compose/overlap in this slice. General bounded trigger stream is a follow-up, not silently implied.",
+    "preparation": "Bounded analytic motion and three-key scale/opacity curves; start/end color interpolation, orientation and atlas selection in visual module. No world particles or new threads.",
+    "drawing": "Generic unlit sprite surface with per-instance UV rectangle in a dedicated pipeline module; same resource owner and transparent ordering. Existing mesh shader/vertex attribute limit unchanged.",
+    "lifecycle": "Host pause freezes committed effect age. Expiry stops drawing but preserves resource dependency; removal/session retirement releases ownership. Invalid dynamic values fail output. Stop means explicit idle in this slice."
+  },
+  "delivery": ["16 emitters / 256 particles and existing resource/light budgets", "Mesh, camera-facing billboard and Y-axis-constrained billboard", "Up to 8x8 atlas, 64 frames sampled over lifetime", "Alpha or source-alpha additive unlit sprite surface", "Scale and alpha curves at normalized ages 0, 0.5, 1; tint gradient and angular velocity", "Neutral GPU atlas/blend/orientation verification and ordinary Studio/Player lifecycle", "Muzzle flame and impact dust through ChangeSet-authored preview copy; preserve gameplay and audio"],
+  "followUp": ["Reliable bounded trigger stream and concurrent instances per emitter", "Reusable multi-emitter effect asset/catalog", "Instance batching and pool sizing from measured work", "Curve editor and real-time effect preview UI", "Soft intersection, GPU simulation and optional bloom"],
+  "validation": {
+    "status": "PASSED_SCOPED",
+    "unit": "5 burst cases including explicitly enabled actual-GPU residency case; 2 existing GPU mesh-instance regression cases; zero failures or ignores in these selected final runs",
+    "admission": "Compiler invalid count; independent Player rejects changed descriptor, fractional count, extra field, over-budget count, legacy v1 and invalid atlas range",
+    "ordinaryPaths": ["artifacts/native-burst3d-fSN7xD/result.json", "artifacts/native-burst3d-3JnPSr/result.json", "artifacts/burst3d-v2-20261026/preview-lifecycle.json"],
+    "gpuSurface": "artifacts/burst3d-surface-5e06IW/result.json",
+    "gpuResidency": "artifacts/native-burst3d-fSN7xD/resource-residency.json",
+    "game": ["artifacts/burst3d-v2-20261026/game-visible/result.json", "artifacts/burst3d-v2-20261026/game-visible/dust-pixels.json", "artifacts/burst3d-v2-20261026/continuous-result.json", "artifacts/burst3d-v2-20261026/ui-input.json"],
+    "performance": "artifacts/native-burst3d-fSN7xD/performance-summary.json",
+    "sourceBinding": "artifacts/burst3d-v2-20261026/acceptance.json",
+    "cost": {"fixture": "3 particles, 198 frames/ticks, 56 active samples", "activeRenderExecutionP95Ms": 1.7151, "maxHostCpuMs": 0.0263, "scope": "Small neutral short measurement after builds ended; not a before/after speedup or full-game performance qualification"},
+    "stable60Hz": "NOT_QUALIFIED",
+    "physicalInputToPhoton": "NOT_MEASURED",
+    "auditory": "DEFERRED_BY_OWNER",
+    "retainedFailures": ["Initial dust preset changed 15 ordinary-camera pixels above threshold; retained captures and failed check, enlarged authored preset, original threshold then passed with 297 changed pixels", "New test used deprecated Buffer.slice; changed to subarray, targeted lint passed; initial lint failure retained", "Restarted ordinary game preview retired audio/renderer/window/worker with host failure=null but commit ledger INVALID/STEP_FAILED at shutdown (Tick1189). Existing shutdown failure class remains open; scoped retirement checks do not establish an entirely successful delivery ledger."],
+    "gameScope": "Only the existing ChangeSet-managed preview copy was migrated. Six-shot held-input native replay preserves ammo and hit authority; visual seed derives from tick/serial without advancing gameplay RNG. Real native window verified Enter, two fire keys and game pause; bundled service verified host pause/resume/restart/stop. No installed client replacement, packaged release or Electron shell interaction claim."
+  }
+}

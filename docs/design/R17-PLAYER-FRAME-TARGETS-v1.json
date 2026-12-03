@@ -1,0 +1,24 @@
+{
+  "identity": "r17-player-frame-targets/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases": ["P88-02-C1", "P88-02-C3", "P88-02-C4"],
+  "selection": "Explicit native-player-control/7 retains control/6 operations and replaces read-renderer-resources data with native-player-renderer-resources/3. Old explicit versions retain their original data. Native support does not register Studio/MCP support.",
+  "scope": "On-demand post-submission metadata of three persistent renderer-owned textures: multisample color, multisample depth, shadow depth. Use actual Texture dimensions, format, mip count and sample count, not inferred viewport settings. Count shadow allocation even when the shadow pass is disabled. Logical texel payload is not physical VRAM, heap residency or device timing.",
+  "schema": {
+    "frameTargets": "Exactly three semantic roles with width, height, layers, mipLevels, samples, format, bytesPerTexel and payloadBytes. No GPU handles or addresses.",
+    "frameTargetPayloadBytes": "Checked sum of three payloadBytes.",
+    "observedResourceAndTargetPayloadBytes": "Existing ownedResourcePayloadBytes plus frameTargetPayloadBytes. Original static/dynamic resource equation and 384MiB resource admission budget unchanged.",
+    "limits": "Existing 256 resource records, 32 aliases, 524288 data bytes and 540672 control reply bytes retained. Fixed target metadata does not enable polling or history. Existing record completeness is not completeness of all GPU allocation.",
+    "excluded": ["surface swapchain and compositor allocations", "per-render offscreen/capture destination and staging buffers", "transient skinning scratch", "pipelines and driver allocations", "other UI glyph caches"]
+  },
+  "acceptance": [
+    "Original current binary rejects control/7; retain its two ordinary-window fixture failures before implementation.",
+    "Actual GPU metadata arithmetic for odd physical sizes, zero-size resize ignored, actual resize and shadow resize; disabled shadow allocation remains counted; no forced deallocation or device wait added to production.",
+    "Pure counter format, mip, overflow and descriptor validation rejects unsupported inputs. No fabricated zero for unknown formats.",
+    "Repeated observations leave resource work and captured pixels unchanged; resources/1 and resources/2 retain existing fields and exclusions.",
+    "Original control tests retained, new version ownership and inherited operations checked; two ordinary windows preserve existing controller/GPU/audio/close assertions and add resource/3 target arithmetic.",
+    "Source/binary/test/environment identities and failures retained; native-only evidence is not performance qualification or full GPU memory coverage."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

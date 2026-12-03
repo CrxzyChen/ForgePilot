@@ -1,0 +1,32 @@
+{
+  "identity": "r18-delivery-case-closure/1",
+  "kind": "ORIGINAL_CASE_REEVALUATION_NOT_NEW_WORKLOAD",
+  "caseIds": [
+    "P91-01-C1",
+    "P92-01-C2"
+  ],
+  "plan": {
+    "path": "docs/design/ENGINE-FUNCTIONAL-PLAN.json",
+    "sha256": "e0c5b07fae2c5dbe08a896b5996303077847919bf235e5fc299e107152cac8bd"
+  },
+  "references": {
+    "journeys": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\three-journeys-bm6i2xtx\\record.json",
+      "sha256": "094e1e7c9b5aa6b7f60dd3d53400b02bdef12f58cbeb86ef945d233164b2d342"
+    },
+    "windows": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-standalone-player-window\\verified-nekvggom\\record.json",
+      "sha256": "c105b7f48646f7a973b961fb9e47e8340e8928c67253c3445933046e09fb788e"
+    },
+    "mcp": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-mcp-authoring-recovery\\verified-cDW5Ob\\record.json",
+      "sha256": "b41ffd01942ca5e57fa29a6cd816705251bae7e440a33d1501e2229a3cbb559f"
+    }
+  },
+  "exclusions": [
+    "No whole-task or round promotion: original dependencies remain.",
+    "P91-01-C3 60-minute invalidation remains NOT_RUN; three journeys are complete.",
+    "Numerical memory/frame/input qualification and deferred physical devices remain separate original cases.",
+    "Historical failures remain in referenced original evidence; this is current bound execution reuse, not a new application run."
+  ]
+}

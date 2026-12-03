@@ -1,0 +1,26 @@
+{
+  "identity": "r17-resource-fingerprint-cost/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "scope": "Resource-cost attribution stage for actual compiler resource-file fingerprints: catalog-fingerprint, cold-revalidation and cache-revalidation. This is not audio/image/mesh decoding, GPU residency, backend Tick phases or ordinary Studio/MCP delivery.",
+  "entry": "Optional caller-owned NativeResourceCostObserver argument to prepareNativeProjectDefinition and prepareNativeSessionDefinition. It is not stored in the cached definition, its key, project revision, guest SDK, checkpoint or source files. Existing callers omit it.",
+  "rows": "Each actual fingerprint operation is associated with a project-relative resource path and all catalog resource IDs referencing that path, with each expected hash. Shared path aliases produce one charged operation; never duplicate elapsed time/bytes per alias. A reused definition still performs its original two-pass dependency validation and records both real resource reads. Non-resource dependencies are outside this report.",
+  "measurement": "Monotonic elapsed wall time around the existing fingerprint callback, including path/file validation, reads and hashing, excluding observation bookkeeping. Successful hashedBytes/contentHash are from the callback's actual result. Failed partial reads have hashedBytes=null/contentHash=null, never fabricated zero. operationSucceeded concerns only fingerprint execution, not content admission or whole project validity.",
+  "bounds": {
+    "recordsPerObservation": 256,
+    "returnedBytes": 524288,
+    "method": "Conservative escaped-metadata plus fixed row/envelope reservation before cloning or clock reads; once row/byte admission fails, stop subsequent observation work except dropped-count increments. Underlying fingerprint callbacks always execute, including after the observation is full."
+  },
+  "lifecycle": "One observer per preparation operation. Snapshot is detached. Reusing a cache entry uses only the observer supplied to the current get call; never retain the previous caller's collector in the cache validation closure. Disabled calls produce no resource records or diagnostic clocks.",
+  "acceptance": [
+    "Freeze three-preset actual baseline with supplied observer receiving zero fingerprint callbacks before wiring",
+    "Cold and warm observed preparation equals normal authority and stable cache identity",
+    "Warm source validation still reads hashes twice and records the current observer only",
+    "Same-path aliases share actual reads, not summed duplicate costs",
+    "Resource hash failure, missing file and subsequent recovery preserve original errors and validation",
+    "Record/byte saturation never skips underlying work; partial failed read size remains unknown",
+    "Snapshot mutation cannot corrupt retained records; no source writes by observation"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

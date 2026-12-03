@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P59-04",
+  "fixtureRevision": "shared-authoring-authorization/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Original P17 prerequisite source commands, isolated store and native default3D ChangeSets; not current Codex permission preset qualification or an installed recipe",
+  "commands": [
+    "node scripts/check-development-policy-store.ts",
+    "node scripts/check-goal-change-authorization.ts"
+  ],
+  "expectations": [
+    "Store defaults manual, isolates projects, survives restart, rejects stale/invalid revisions and writable storage placement, preserves revoke history and rejects a tampered durable record",
+    "Legacy audit grants keep their context, command/path allowlist, no-time-expiry and fail-closed revocation/restart rules; no live user permission configuration is changed",
+    "Production native3D fixture executes reviewed source transactions: no-grant and wrong-hash approval reject, unbound host-policy apply reject, valid apply succeeds, revoke rejects, manual approval remains independent",
+    "Project policy admits valid custom component schema, rejects invalid schema, persists identity through service restart, enforces live host authorization and rejects revoked or old re-granted approval revisions",
+    "Original complete prerequisite scripts execute unmodified. Capture logs and actual fixtures/audit records; source/binary/template identity before and after must remain equal",
+    "Both prerequisite reports and actual durable project-policy audit/manifest are independently inspected; no exit code alone substitutes for those receipts"
+  ],
+  "qualification": "NOT_RUN"
+}

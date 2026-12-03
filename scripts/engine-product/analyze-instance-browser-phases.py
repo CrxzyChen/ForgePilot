@@ -1,0 +1,128 @@
+"""Exclusive browser span attribution over complete, uniquely paired frame cycles."""
+import collections
+import copy
+import hashlib
+import importlib.util
+import json
+import pathlib
+import sys
+
+base_path = pathlib.Path('scripts/engine-product/analyze-browser-task-trace.py').resolve()
+spec = importlib.util.spec_from_file_location('intervals', base_path)
+base = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(base)
+union, clipped, length, read = base.union, base.clipped, base.length, base.read
+
+
+def analyze(instances, browser, trace):
+    offset = browser['markMapping']['offsetUs']
+    owner = browser['renderer']
+    events = [e for e in trace['traceEvents'] if e.get('pid') == owner['pid'] and e.get('tid') == owner['tid']]
+    lo = next(e['ts'] for e in events if e.get('name') == 'n08-task-start')
+    hi = next(e['ts'] for e in events if e.get('name') == 'n08-task-end')
+    assert abs((hi-lo)/1000-browser['windowMs']) < 1e-7
+    groups = dict(gc=[], script=[], layoutPaint=[], otherObserved=[])
+    functions = collections.defaultdict(list)
+    for event in events:
+        if event.get('ph') != 'X':
+            continue
+        a, b, name = event['ts'], event['ts']+event['dur'], event['name']
+        assert b >= a
+        group = ('gc' if name in {'MinorGC', 'MajorGC'} or name.startswith('V8.GC') else
+                 'script' if name in {'FunctionCall', 'RunMicrotasks', 'EvaluateScript', 'EvaluateModule'} else
+                 'layoutPaint' if name in {'UpdateLayoutTree', 'Layout', 'PrePaint', 'Paint', 'Layerize', 'UpdateLayerTree'} else 'otherObserved')
+        groups[group].append((a, b))
+        if name == 'FunctionCall':
+            data = event['args'].get('data', {})
+            key = (data.get('url', ''), data.get('lineNumber'), data.get('columnNumber'), data.get('functionName', ''))
+            functions[key].append((a, b))
+    groups = {k: union(v) for k, v in groups.items()}
+    frames = {f['id']: f for f in instances['frames']}
+    incoming = {p['next']: p for p in instances['between']}
+    eligible = {ident for ident, f in frames.items() if ident in incoming and
+                lo <= incoming[ident]['start']*1000+offset <= f['publishedAt']*1000+offset <= hi}
+    assert len(eligible) >= 20
+    cycles = [(incoming[i]['start']*1000+offset, frames[i]['publishedAt']*1000+offset) for i in eligible]
+    assert abs(length(union(cycles))-sum(b-a for a, b in cycles)) < 1e-5
+    selected = [v for v in instances['intervals'] if v['instance'] in eligible]
+    phase_ranges = collections.defaultdict(list)
+    for ident in eligible:
+        parts = sorted((v['start'], v['end']) for v in selected if v['instance'] == ident and v['end'] > v['start'])
+        assert parts, 'EMPTY_OR_REVERSED_CYCLE'
+        assert parts[0][0] == incoming[ident]['start'] and parts[-1][1] == frames[ident]['publishedAt']
+        assert all(abs(a[1]-b[0]) < 1e-7 for a, b in zip(parts, parts[1:]))
+    for part in selected:
+        a, b = part['start']*1000+offset, part['end']*1000+offset
+        assert lo <= a <= b <= hi
+        phase_ranges[part['kind']].append((a, b))
+    phases = {}
+    all_ranges = []
+    for kind, spans in phase_ranges.items():
+        ranges = union(spans)
+        assert abs(length(ranges)-sum(b-a for a, b in spans)) < 1e-5
+        covered, categories = [], {}
+        for name, source in groups.items():
+            intersection = union([v for a, b in ranges for v in clipped(source, a, b)])
+            combined = union(covered+intersection)
+            categories[name+'Ms'] = (length(combined)-length(covered))/1000
+            covered = combined
+        categories['uncoveredMs'] = (length(ranges)-length(covered))/1000
+        total = length(ranges)/1000
+        assert all(v >= -1e-7 for v in categories.values()) and abs(sum(categories.values())-total) < 1e-7
+        entries = []
+        for (url, line, column, name), source in functions.items():
+            wall = sum(length(clipped(source, a, b)) for a, b in ranges)/1000
+            if wall > 0:
+                entries.append(dict(url=url, line=line, column=column, name=name, intersectGapMs=wall))
+        phases[kind] = dict(intervals=len(spans), totalMs=total, exclusiveMs=categories,
+                           functions=sorted(entries, key=lambda v: v['intersectGapMs'], reverse=True)[:10])
+        all_ranges.extend(ranges)
+    assert abs(length(union(all_ranges))-sum(length(v) for v in phase_ranges.values())) < 1e-5
+    assert abs(length(union(all_ranges))-length(union(cycles))) < 1e-5
+    return dict(cycles=len(eligible), cycleTotalMs=length(union(cycles))/1000,
+                sealedWindowMs=(hi-lo)/1000, phasePriority=list(groups)+['uncovered'], phases=phases)
+
+
+folder = pathlib.Path(sys.argv[1]).resolve()
+instance_path = folder/'presentation-instances-analysis.json'
+browser_path = folder/'retained-browser-queue-analysis.json'
+trace_path = folder/'browser-task-trace.json'
+instances, browser, trace = read(instance_path), read(browser_path), read(trace_path)
+assert instances['status'] == 'ACTUAL_INSTANCE_AND_FENCE_PAIRS_MEASURED'
+assert browser['status'] == 'SEALED_CURRENT_SOURCE_GAP_PARTITION'
+assert len(instances['negativeControls']) == 10 and len(browser['negativeControls']) == 9
+assert instances['raw'] == browser['raw']
+hashes = {}
+for report in (instances, browser):
+    for name, expected in report['hashes'].items():
+        assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest() == expected
+        hashes[name] = expected
+result = analyze(instances, browser, trace)
+negative = []
+for name, mutate in [
+    ('duplicate-interval', lambda r: r['intervals'].extend(copy.deepcopy(r['intervals']))),
+    ('missing-phase', lambda r: r.__setitem__('intervals', [v for v in r['intervals'] if v['kind'] != 'activeStep'])),
+    ('reversed-interval', lambda r: [v.__setitem__('end', v['start']-1) for v in r['intervals']]),
+    ('wrong-publication-boundary', lambda r: [v.__setitem__('publishedAt', v['publishedAt']+1) for v in r['frames']]),
+]:
+    broken = copy.deepcopy(instances)
+    mutate(broken)
+    try:
+        analyze(broken, browser, trace)
+    except AssertionError:
+        negative.append(name)
+    else:
+        raise AssertionError(name)
+for path in (instance_path, browser_path, trace_path, base_path, pathlib.Path(__file__).resolve()):
+    hashes[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+record = dict(identity='n08-instance-browser-phases/1', status='SAME_INSTANCE_SEALED_BROWSER_PHASES',
+              qualification='NOT_RUN', raw=instances['raw'], **result, negativeControls=negative,
+              limitations=['Only cycles wholly inside the first20-input browser trace; never subtract this cohort from full120 distributions.',
+                           'Script spans include nested native/driver execution; they are not exclusive JavaScript CPU or deserialization measurements.',
+                           'Generic browser parent spans and uncovered intervals do not prove idle, OS scheduling, GPU execution or completion time.',
+                           'Function entry intersections can nest and are not additive self CPU costs.'], hashes=hashes)
+out = folder/'instance-browser-phases.json'
+with out.open('x', encoding='utf-8') as stream:
+    json.dump(record, stream, indent=2)
+print(json.dumps(dict(path=str(out), cycles=result['cycles'], cycleTotalMs=result['cycleTotalMs'],
+                      phases={k: {q: v[q] for q in ('totalMs', 'exclusiveMs')} for k, v in result['phases'].items()}, negativeControls=negative)))

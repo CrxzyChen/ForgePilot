@@ -1,0 +1,15 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"web-player/1",
+  "type":"object","additionalProperties":false,
+  "required":["version","game","rendering","width","height","inputBindings","program"],
+  "properties":{
+    "version":{"const":"web-player/1"},
+    "rendering":{"const":"canvas-rectangles/1"},
+    "game":{"type":"string","minLength":3,"maxLength":200},
+    "width":{"type":"integer","minimum":1,"maximum":2048},
+    "height":{"type":"integer","minimum":1,"maximum":2048},
+    "inputBindings":{"type":"object","maxProperties":32,"propertyNames":{"pattern":"^[A-Za-z0-9]{1,32}$"},"additionalProperties":{"type":"string","maxLength":256}},
+    "program":{"type":"object","description":"Unmodified output of the sole project compiler. Runtime repeats its original NativeProgram admission; Application rejects every capability outside the selected Web profile before VM creation."}
+  }
+}

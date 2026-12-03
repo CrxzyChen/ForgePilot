@@ -1,0 +1,20 @@
+{
+  "identity": "r18-player-commit-ledger/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": ["P90-02-C4", "P91-02-C1", "P92-01-C4"],
+  "parentContract": "docs/testing/R18-FRAME-TICK-ADMISSION-v2.json",
+  "selection": "Only --profile-frames selects the independent ledger. Ordinary worker entry points and AI_GAME_PLAYER_WORKER_PROFILE retain their existing selection and limits.",
+  "capacity": {"commits": 43200, "basis": "180second profile watchdog times maximum240Hz configured simulation rate. This is a collector bound, not a timing budget or a guarantee of completeness. Exceeding it marks TRUNCATED and counts omitted commits; never drops authoritative ticks."},
+  "ownership": "Optional shared ledger owned by the window and simulation worker; fixed-size numeric commit records under a short mutex. No ECS/VM handles, no full history copy per frame, no clocks or ledger allocation when unselected. Serialize once after worker close.",
+  "commitSemantics": "Record successful NativePlayer.step completion exactly once before presentation projection and reply delivery. simulationMs is elapsed wall duration of that step call, not CPU time and not snapshot/controller/render time. Initial tick/session/revision bind at worker initialization. Failures, nonconsecutive ticks or session/revision replacement invalidate qualification without changing runtime behavior.",
+  "frontierSemantics": "At begin_observation read the last ledger-recorded successful commit under the same mutex. This is an observation cut before render, not an end-of-present frontier. It may exceed displayed tick when a reply has not been consumed. Carry the cut in the same observation object used by CPU/GPU/present identity. Never infer a frontier from frame count or displayed tick.",
+  "report": "native-player-commit-ledger/1 with beforeTick, afterTick, session, revision, commits[{tick,simulationMs}], omitted, failure and explicit status. Worker closure must be confirmed separately. Collection may extend beyond the last presentation cut; qualification assembly must use the complete prefix through that cut and preserve/report excluded trailing commits.",
+  "validation": [
+    "Preserve a current real4200frame receipt with missing ledger/frontier as the failure baseline; do not rerun unchanged capacity capture.",
+    "Check exact capacity and overflow, zero/initial boundary, consecutive commit identities, failed execution, session replacement, repeated/coalesced display cuts and monotonic shared-thread reads.",
+    "Run original worker and frame identity checks and a private current Player window; retain actual raw commits, CPU/GPU/present associations, closure and source bindings.",
+    "No fullframe/physicalinput, observer-neutrality or memory qualification from collector checks alone."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

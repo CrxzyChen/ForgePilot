@@ -1,0 +1,42 @@
+{
+  "identity": "r17-changeset-admission/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_PRODUCT_EDITS",
+  "authority": "docs/testing/R17-CONSTRUCTION-WORK-ORDER-PROPOSAL.json",
+  "parentContract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "scope": "Independent P88-01 construction: admission of new ordinary AI ChangeSet proposals. This does not establish complete R17 budget enforcement or formal acceptance.",
+  "limits": {
+    "operationsPerChangeSet": 16,
+    "inputBytesPerSemanticOperation": 4194304,
+    "touchedFilesPerChangeSet": 16
+  },
+  "measurement": {
+    "operations": "Submitted semantic operations, including duplicate operations; never silently split or discard operations.",
+    "input": "UTF-8 bytes of the JSON representation of each operation.input, defaulting to {}. Count object keys, delimiters, escapes and multibyte characters. Reject before structured cloning and task transport. Use a bounded traversal, without constructing a complete serialized input solely to measure it. Cycles and non-JSON objects are unavailable inputs.",
+    "touchedFiles": "Distinct net changed source file paths in the isolated candidate, including creations and deletions. Check before constructing or returning the review diff. Original workspace bytes remain unchanged on rejection."
+  },
+  "entryPoints": [
+    "StudioCommandRegistry.prepareChangeSetProposal before structuredClone",
+    "startChangeSetPreview before shared task admission",
+    "parseChangeSetPreview at shared service ingress",
+    "StudioChangeSetService.prepareProposal before fingerprint and materialization"
+  ],
+  "failures": {
+    "operationCount": "CHANGESET_OPERATION_BUDGET_EXCEEDED",
+    "inputBytes": "CHANGESET_INPUT_BUDGET_EXCEEDED",
+    "touchedFiles": "CHANGESET_FILE_BUDGET_EXCEEDED",
+    "invalidInput": "CHANGESET_ARGUMENT_INVALID"
+  },
+  "recovery": "Rejection creates no persisted review, approval or source write. A later in-budget proposal remains available and still requires the existing review, approval, validation, audit and transaction paths. Existing approval checks are preserved.",
+  "rollback": "The existing single change.rollback operation restores the exact owned bytes of the addressed prior transaction. Its historical file count is not subjected to the new ordinary-proposal net-file limit, so older transactions with more than 16 files remain recoverable. This exception is not ordinary proposal acceptance or solver/external-I/O rollback.",
+  "baseline": "Immutable source/5 neutral 2D fixture in an owned copy, with 17 additional text files containing one unique replacement token. Execute the actual direct service and source-mode shared worker entries. The frozen assertions require rejection of 17 operations, input over 4 MiB and 17 net file changes; expected current failures must be recorded before implementation.",
+  "remainingBudgetEnforcement": {
+    "projectSourceBytes": "NOT_IMPLEMENTED_BY_THIS_CHANGE",
+    "projectSourceFiles": "NOT_IMPLEMENTED_BY_THIS_CHANGE",
+    "aggregateDiffPreviewBytes": "NOT_IMPLEMENTED_BY_THIS_CHANGE",
+    "returnedDiagnosticBytes": "NOT_IMPLEMENTED_BY_THIS_CHANGE",
+    "summaryAndDescriptionBytes": "NOT_IMPLEMENTED_BY_THIS_CHANGE",
+    "controlAndChildPeakMemoryQualification": "NOT_RUN"
+  },
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

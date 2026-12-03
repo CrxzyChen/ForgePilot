@@ -1,12 +1,13 @@
+import type { AudioCandidateInspection } from '../contracts/commands/asset-jobs.ts';
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { ProjectError } from '../project/project-types.ts';
+import { ProjectError } from '../contracts/project.ts';
 
 export function inspectAudioCandidateDetails(
   bytes: Buffer,
   mime: string,
   executable: string,
-) {
+): AudioCandidateInspection {
   if (!bytes.length || bytes.length > 25 * 1024 * 1024)
     throw new ProjectError(
       'ASSET_AUDIO_SIZE_INVALID',
@@ -35,9 +36,14 @@ export function inspectAudioCandidateDetails(
       'ASSET_AUDIO_DECODE_FAILED',
       '候选不能完整解码或超出检查预算；不会使用请求参数伪造音频信息。',
     );
+  return parseAudioCandidateInspection(result.stdout, mime);
+}
+
+/** Shared result validation for trusted synchronous and asynchronous native hosts. */
+export function parseAudioCandidateInspection(stdout: string, mime: string): AudioCandidateInspection {
   let decoded: Record<string, unknown>;
   try {
-    decoded = JSON.parse(result.stdout);
+    decoded = JSON.parse(stdout);
   } catch {
     throw new ProjectError(
       'ASSET_AUDIO_INSPECTION_INVALID',

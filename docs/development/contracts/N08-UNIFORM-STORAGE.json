@@ -1,0 +1,21 @@
+{
+  "identity": "n08-uniform-storage/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-main-draw-state.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\uniform-storage-before-qh8uiesb\\studio-main-draw-state.ts",
+      "sha256": "2fc8c8a20b4fddd06a20f859ca50fd258c1569e1c5f5bd88999bd977871edba0"
+    }
+  ],
+  "profile": "artifacts/engine-product/N08/input-capture-page-prepared-caIu4v/capture-3OWyWS/renderer-cpu-analysis.json",
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-caIu4v/capture-7pXS5y/input-latency-analysis.json",
+  "behavior": "Reduce transient private uniform-value allocations within each existing main pass: shared one-lane scalar scratch, read typed vector lanes directly, loop validation/exact comparisons, reuse owned cache row storage after successful submission. Never retain caller vectors. Preserve signed zero, finite/int/shape/capacity/GL-ledger admission, actual-error invalidation, pass lifetime and disabled forwarding. Holes are nonnumeric and must be rejected. No scheduler/canvas/API change.",
+  "checks": [
+    "Original16 actualGPU state/error/pixel/lifetime cases unchanged",
+    "Frozen implementation versus current exact submissions and owned vectors under mutable andtyped inputs",
+    "Failure/pressure/context tests plus sparse-array rejection",
+    "Actual ordinary600warmup120input pixels and full viewport equivalence; no observer-cost deduction"
+  ],
+  "qualification": "NOT_RUN"
+}

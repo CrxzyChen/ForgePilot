@@ -1,0 +1,16 @@
+{
+  "version": "r10-physics-process-save/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "protocol": "native-session/6 additive checkpoint_physics and restore_physics; native-physics-transfer/1 base64 AIGEXEC1",
+  "limits": { "encodedTransferBytes": 134217728, "existingSaveSlotBytes": 4194304 },
+  "expectations": [
+    "Checkpoint export requires the current session and revision and never runs on ordinary advance",
+    "Restore requires either an empty connection with no expected identity or the exact live session/revision; build and validate the complete candidate before install",
+    "A successful restore allocates a fresh session ID and resets request sequence without changing authoritative tick",
+    "Transfer rejects unsupported version, noncanonical base64 and excessive length before decoding; source validation remains mandatory",
+    "Use the existing PlayerSaveStore atomic temporary-write/fsync/rename mechanism and unchanged slot/game/path/integrity limits, never expose paths to guest code",
+    "Two and three dimensional neutral physical scenes save and resume in three independent new processes per dimension; continuation receipts and complete checkpoint bytes match uninterrupted reference",
+    "Stale identity, wrong source and corrupted checkpoint leave the current session untouched; rejected oversized slot write preserves the prior file",
+    "Keep mailbox/Player UI integration and performance qualification explicitly pending"
+  ]
+}

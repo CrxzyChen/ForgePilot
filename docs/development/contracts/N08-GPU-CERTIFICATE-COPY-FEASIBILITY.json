@@ -1,0 +1,41 @@
+{
+  "identity": "n08-gpu-certificate-copy-feasibility/1",
+  "status": "FROZEN_BEFORE_ISOLATED_IMPLEMENTATION",
+  "reason": "Current120-input trace shows controller-output fence observed-readyP95 31.6ms versus main-draw11.2ms. Pinned Chromium READ-shadow source and prior ordinary certificate-with-READ failure justify testing a different combination, not assuming shader execution is the cause.",
+  "scope": "Isolated archived integration only. Current production DYNAMIC_READ, no-flicker settings, two prechecks and original validators remain byte-identical. Compare current full-CPU+READ, withdrawn certificate+READ, certificate+COPY. Only the private contiguous arena allocation usage changes in COPY clone; certificate pack remains READ. No ordinary adoption based on this experiment.",
+  "differenceFromRejectedTrials": "Previous non-READ ordinary trial still synchronously read and validated3MiB each update; previous certificate trial retained that source arena READ usage. This experiment combines GPU proof with COPY source, removing ordinary whole-source CPU read only on certified results, preserving full original fallback for uncertainty and malformed-proof failure.",
+  "required": [
+    "Actual128 outputs384 vertices each four shared16bone inputs and nonzero morph",
+    "Complete CPU original field/bounds comparison for COPY",
+    "Same certificate all12allocation failures, malformed silent/partial read/draw/pack, valid uncertainty and invalid fallback, budget, pending-close/device reconstruction using archived production test",
+    "Actual byte accounting and zero resources",
+    "12 rotated triplets after4warmups, record whole transaction includingsubmit/fence/proof/fullfallback; microtiming never ordinary qualification",
+    "No timers/fences/checks removed; no threshold/budget/workload changes"
+  ],
+  "sources": [
+    {
+      "path": "studio/electron/renderer/selected-skin-output-pool.ts",
+      "sha256": "a127ffb808b290da4b878068e0a82e5472065771ddbbbb0f648956c72a2d41e1"
+    },
+    {
+      "path": "studio/electron/renderer/webgl-animation-skinner.ts",
+      "sha256": "53207f84a1105e6f4cb9e72f170fdad4d4f6e71e007050fde2a15d471edf3e27"
+    },
+    {
+      "path": "artifacts/engine-product/N08/gpu-morph-integration-before-3lhdx9k8/pool-certificate-candidate.ts",
+      "sha256": "5841173a15c2f2a4c401590ffeeb64805f2defb9336c12c051059257cf5a690a"
+    },
+    {
+      "path": "artifacts/engine-product/N08/gpu-morph-integration-before-3lhdx9k8/candidate-skin-output-certificate.ts",
+      "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+    },
+    {
+      "path": "artifacts/engine-product/N08/input-capture-page-prepared-5ybLz1/capture-c1prg8/input-causal-analysis.json",
+      "sha256": "788f912a248507f12ea05f0fd3fd15b43c7b8191c7aae40a7d299f0e73e16f63"
+    },
+    {
+      "path": "artifacts/engine-product/N08/chromium-readback-source-kt4_dfkr/sources.json",
+      "sha256": "8a33c67b9ab11aa88aa350009f85322b1e22d6fad244776367f80856c8bef51b"
+    }
+  ]
+}

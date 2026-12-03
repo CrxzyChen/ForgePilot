@@ -1,0 +1,14 @@
+{
+  "identity": "studio-diagnostic-panel-layer/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "task": "N08-01",
+  "baseline": "artifacts/engine-product/N08/studio-observer-async-workbench-5NiqmY/paint-path-analysis.json",
+  "invalidation": "artifacts/engine-functional/N08/studio-paint-invalidation/run-VkB9bc/result.json",
+  "selectedCss": ".player-diagnostic-panel{will-change:transform}",
+  "hypothesis": "The document layer paintCount increased during ordinary work while static diagnostic commands remain in its picture. Isolate the opaque panel as a unit, preserving internal disabled opacity groups and rounded paint. This may permit retained compositor contents without the per-button raster differences of the rejected experiment. Layer counters do not establish per-node repaint or OS memory causality.",
+  "acceptance": "Same eighteen neutral state/DPI pairs with verified physical PNG dimensions, exact pixels and geometry; original button states and CSS unchanged. Require disabled button paths absent from document picture. Record panel layer dimensions/count before adoption.",
+  "integration": "Only after neutral parity, verify actual full-window geometry/pixels and layer reuse in original three-lifetime ordinary workflow, preserving 360 frames/six pairs/forty assertions/audio32/retirement. Include single panel surface pixel capacity and enabled/disabled state changes. Qualification still needs original unmodified three numeric windows with first failure stop.",
+  "ownership": "CSS compositor surface belongs to the mounted diagnostic panel; at most one panel in Workbench. Browser invalidation follows content/style/DPI changes and releases on unmount. No application cache or persistent snapshot. Additional surface memory must be measured in ordinary layer evidence and whole-process numeric peak; existing budget unchanged.",
+  "bounds": "No product mutation for neutral experiment, no visual tolerance, hidden content, cadence reduction, GC/purge, numeric rerun or active client replacement.",
+  "qualification": "DIAGNOSTIC_ONLY"
+}

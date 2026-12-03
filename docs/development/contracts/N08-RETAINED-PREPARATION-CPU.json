@@ -1,0 +1,66 @@
+{
+  "identity": "n08-retained-preparation-cpu/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "createdAt": "2026-10-19T23:16:27.328570+00:00",
+  "qualification": "NOT_RUN",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-render-projection.ts",
+      "sha256": "5a7e02bf34b65519bb4120b1e526c23e11376c4453a7376a7b5e32f77e84da51"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-static-leaf-pool.ts",
+      "sha256": "3ca7064927fe38bfc3b57a76da676cf78c5a41fb4720c7bbc272ef2c85ea99ca"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-store.ts",
+      "sha256": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-cpu-phase-observer.ts",
+      "sha256": "039251181dbb059b6e91ec4bb1de420a36be082558a427df06e8274ba2c0dded"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-retained-preparation-cpu.mjs",
+      "sha256": "4bdac28c903dd0925e621747239e735cda6b7c7ec448b3b2770cedf34616f46c"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-retained-preparation-cpu.mjs",
+      "sha256": "2fd44aa917e581f3468d92a95e04485de6ca5bb5f25b2e0372d5c4bb2162db4d"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-2agRDp/capture-A4oh0a/retained-browser-queue-analysis.json",
+  "scope": "Current1198object32actor ordinary120input collector. Existing opt-in WebGlCpuPhaseObserver retains terminal128 completed frames, excludes paused generator yield waits. No browser/V8 profiler/GPU timestamp query. Subcosts may overlap; phase totals conserve active wall duration.",
+  "invariants": [
+    "No production source edits; fullvalidation and immutable ownership remain.",
+    "Native UI2,preserveDrawingBuffer true,desynchronized false,RAF-only publication and two0/4ms preparation tasks unchanged.",
+    "Original120input pixel/ledger/lifecycle/retirement assertions and budgets remain.",
+    "Current snapshot+presentationEpoch return shape preserved in observer source anchors."
+  ],
+  "checks": [
+    "Original120input pixel/ledger/retirement checks and budget retained",
+    "128completed rows; finite monotonic ticks/nonnegative phase and cost values",
+    "Perrow phase sum equals elapsedMs; separate retained picture reuse",
+    "Count work and rank measured current phases before any candidate optimization"
+  ]
+}

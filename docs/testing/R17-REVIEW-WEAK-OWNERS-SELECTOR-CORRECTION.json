@@ -1,0 +1,10 @@
+{
+  "identity": "r17-review-weak-owners-selector-correction/1",
+  "failure": "artifacts/engine-functional/r17-review-weak-owners/candidate-biwEKI/result.json",
+  "status": "DIAGNOSTIC_SELECTOR_CORRECTED_BEFORE_MEASUREMENT",
+  "finding": "Installed Monaco diffEditor/utils/editorGutter.js assigns className gutter monaco-editor. The broad .monaco-editor selector includes this non-editor gutter, invalidating the intended two-editor count. The actual original/modified code editors receive distinct extraEditorClassName values in diffEditorEditors.js.",
+  "correction": "Track only .monaco-editor.original-in-monaco-diff-editor and .monaco-editor.modified-in-monaco-diff-editor, require exactly one of each, and preserve the original two-editor/one-dialog/five-WeakRefs-per-cycle contract.",
+  "preservation": "The failed private process completed zero review cycles, created one pending proposal, granted no approval, mutated no authored source and exited normally. Preserve its result, initial counters, failed expression exception and copied actor sources. The returned error objectId belongs to the failed exception; it is not evidence of normal-call remote-object leakage. Do not promote this run or tune memory values.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

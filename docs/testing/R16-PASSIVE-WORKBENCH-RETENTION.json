@@ -1,0 +1,15 @@
+{
+  "identity": "r16-passive-workbench-retention/1",
+  "task": "P85-01-C4",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-goD5MI/result.json",
+  "reason": "Previous isolated audio reproduction contained a fixture-only base64 allocation path absent from real Studio IPC. Inspect current actual Workbench without substituting that reproduction.",
+  "method": "Reuse exact source-bound current product build, actual IPC resource loader, all30cycles/3600distinct composed frames/960audio pairs/liveDPI transitions and all original assertions. Add Runtime.getHeapUsage, Memory.getDOMCounters, main V8 heap/space statistics and weak audio-object observations at each original closed boundary. No profile retrieval, snapshots or forced GC.",
+  "interpretation": [
+    "Weak references and finalization counters establish wrapper creation/collection, not native backing allocation or retaining paths.",
+    "An alive weak reference without intervening natural collection does not prove a leak.",
+    "Separate used heap, allocated capacity, external storage and full process RSS; they are overlapping metrics, not an additive decomposition.",
+    "All instrumentation perturbs scheduling and allocation; diagnostic results cannot replace original RSS failure or qualify R16."
+  ],
+  "restrictions": "No product mutation, workload reduction, heap caps, trimming, baseline movement, user client restart, installation or publication. Full workload is run once for new observables, not another unchanged qualification attempt.",
+  "qualification": "NOT_RUN"
+}

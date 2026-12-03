@@ -1,0 +1,19 @@
+{
+  "identity": "r15-studio-palette-byte-key/1",
+  "parent": "r15-selected-studio-skin-output/1",
+  "task": "P82-01",
+  "frozen": true,
+  "remainingDecisions": [],
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "before": "artifacts/engine-functional/R15/studio-frame-after/run-bvRNzr/result.json",
+  "diagnostic": "artifacts/engine-functional/R15/studio-phase-diagnostic/run-aol9NI/result.json",
+  "scope": "Private selected output pool key representation only. Both original acquire and batch acquireAll use identical exact byte key after original size/finite/affine validation. No sampling, GPU, release, publication, budget or owner changes.",
+  "key": "Encode each actual palette byte as one UTF16 code unit0..255, in bounded16384-byte chunks. This is a collision-free injective representation including signed zero, current byteOffset and length; not a hash or approximate comparison. Same bytes yield same key; any changed byte yields a distinct key. Replaces decimal Uint32 list/string allocation, not validation.",
+  "ownership": "Retained immutable string belongs to current leased output row; no extra cache/history. Original256 row,64MiB immutable inputs,256MiB GPU and16MiB staging limits unchanged; maximum palette16384 bones=1MiB and chunks bounded. No public protocol/SDK changes.",
+  "cases": [
+    "Original pool12/batch20/model13 GPU assertions preserved, acquire/batch cross-entry exact sharing",
+    "Exact byte encoding/reference decimal-key equivalence, signedzero/offset/mutation/order and maximum1MiB input; original malformed/finite/affine negatives before hits",
+    "Actual ordinary two-host/cadence images and uninstrumented120warm600x3, frozen16.7ms and every historical failure retained"
+  ],
+  "acceptance": "Partial construction only; encoding size/counts are not frame budget or P82 qualification"
+}

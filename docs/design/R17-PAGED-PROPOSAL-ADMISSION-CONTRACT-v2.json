@@ -1,0 +1,26 @@
+{
+  "identity": "r17-paged-proposal-admission/2",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "authority": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "baseline": "artifacts/engine-functional/R17/P88-01-review-envelope-v2/run-4EmskD/result.json",
+  "version": "changeset-review/2",
+  "scope": "Enable complete aggregate file diffs through the existing paged text-review protocol. Ordinary MCP selects v2 because it implements full-review delivery/approval preconditions. Direct/shared domain hosts may explicitly select v2; absent selection remains the legacy256KiB aggregate contract. Studio UI default-path adoption requires its own complete-review evidence and is not implied by this MCP increment.",
+  "selection": "Host defaultReviewProtocol and internal proposal reviewProtocol accept only changeset-review/2 or absence. Unknown values reject before preview. MCP callers cannot select or downgrade this internal field. Proposal records persist the selected version; proposal and approval hashes bind it. Reading, rematerializing, approving or applying an old record never adopts the host's current default implicitly.",
+  "admission": "Only the legacy aggregate256KiB diff rejection is superseded for explicit v2. Keep every path/hash/text/null and the complete atomic operation/file set. No truncation, transaction splitting or automatic partial selection. Existing16-operation/16-file,4MiB-per-operation input,256KiB metadata, source/asset/selected-byte and traversal limits remain. Whole-review session byte/TTL/capacity limits remain separately explicit and may reject review; this is not a universal capacity promise.",
+  "review": "The256KiB limit remains a complete MCP page-envelope boundary. Large admitted proposals require all pages plus exact same-process delivery receipt before apply; missing/partial/wrong/stale proof cannot approve or mutate. Original native Codex authorization, audit, source conflicts and addressed inverse remain.",
+  "legacy": "Run original aggregate-diff rejection/boundary assertions unchanged on unversioned direct/shared service paths. Keep immutable historical MCP failure baselines. Old applied oversized transactions retain their existing addressed recovery behavior; no universal inverse-flag exemption is added.",
+  "scenarios": [
+    "two-medium-files-exceed-aggregate-preview: two140000-byte text creates",
+    "combined-before-and-after-exceed-preview: replace133120-byte text with133120-byte text",
+    "json-escaped-text-exceeds-preview:140000 tabs",
+    "sixteen-small-files-exceed-aggregate-preview:16 files of20480 bytes"
+  ],
+  "checks": [
+    "For all four scenarios, compare exact direct/shared v2 diffs, reconstruct actual MCP complete snapshot, reject missing proof, apply one transaction and restore exact source with an addressed inverse.",
+    "Unknown protocol rejected; host default survives worker transfer; explicit protocol and file hashes survive durable reopen. Changing the review version after approval invalidates approval hash.",
+    "V2 still rejects17 operations/files and oversized input; failed candidate leaves source unchanged. A conflicting file blocks the complete multi-file transaction, preserving all other files.",
+    "Original v1 aggregate-diff and encoding boundary tests retain their identities, assertions and results."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

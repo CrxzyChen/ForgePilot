@@ -1,0 +1,7 @@
+{
+  "revision": "r10-ui-bindings/1",
+  "catalog": "native-ui-catalog/2",
+  "semantics": "Each committed native button activation queues one declared number action with phase value and value 1 for the next unsent game Tick. Scripts consume inputEvents(), not held readInput(). Multiple activations retain order. Queue rejection is explicit and never retried automatically.",
+  "cases": ["Binding admission", "Repeated and distinct activations retain order once", "No repeat on empty Tick", "Source preview has no gameplay binding", "Queue capacity rejection", "Restart clears outstanding input and old token"],
+  "qualification": "NOT_RUN"
+}

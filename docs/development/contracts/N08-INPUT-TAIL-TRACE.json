@@ -1,0 +1,9 @@
+{
+  "identity": "n08-input-tail-trace/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-caIu4v/capture-7pXS5y/result.json",
+  "reason": "Prior first20 trace does not cover all120 samples contributing to tail latency. Resolve actual high-latency segments before changing production scheduling again.",
+  "behavior": "Use unchanged synchronized production build and original120 alternating ordinary inputs,600warmup,1280x720DPI1,100ms budget. Extend existing event capture from input19 to119, retaining original16384row capacity and overflow rejection. No extra scheduling, polling or GL commands; all observer overhead remains included.",
+  "analysis": "For each input use renderer clock to locate first applied-input store event9, committed viewport event10 and first successful newerTick draw event6. Report ordered stages and individual slow samples, not sums of unrelated quantiles or cross-process timestamps. Preserve original PNG/ledger/lifecycle/negative checks.",
+  "qualification": "DIAGNOSTIC_NOT_PERFORMANCE_ACCEPTANCE"
+}

@@ -1,0 +1,14 @@
+{
+  "version": "r15-controller-time/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Pure controller-relative time prerequisite for full pause/speed-aware fade and root consumption. Existing fixed-Tick locomotion tests remain a reference; neither helper installs a selected controller capability.",
+  "state": "Strict flat native-animation-controller-time/1 state: instanceId,tick,anchorTick,anchorPositionTick,positionTick,speedNumerator,speedDenominator,playing. Semantic actor identity; exact unsigned Tick<=9007199254740991; finite nonnegative positions within that bound. Current position must equal evaluation of the saved anchor/rational speed at saved Tick.",
+  "progress": "One normalized animation Tick per authoritative Tick at speed1, independent of clip source rate. Evaluate from an anchor rather than recurring fractional addition. Playing=false or numerator0 holds time. Forward speed numerator<=16000, denominator1..1000 and numerator<=16*denominator, matching existing clock limits.",
+  "controls": "Internal pause/resume/speed intents only, ordered at the previous committed callback Tick. Reset anchor to current position when applying each control. Clip play/seek change clip phase and event/root epochs, not this monotonic controller-relative time; their full runtime adaptation remains separate and unavailable until installed.",
+  "fade": "Weight=min(1,(currentPosition-startPosition)/duration), duration0..120 normalized animationTicks; fixture15. Pause holds fade progress, half speed takes twice as many authoritativeTicks. Definition and saved clock validate before evaluation; root-motion delta/solver consumption is not performed here.",
+  "batch": "Prepare exactly next authoritative Tick for at most32 unique actors, max256 controls across the entire Tick. Failure or overflow changes no supplied state. Source time precision loss that would report no progress at positive speed rejects rather than fabricating a paused result.",
+  "cost": "O(actors+controls), bounded32/256, scalar anchored arithmetic; no resource parsing, pose work, per-material decisions, wall-clock, random, full-world scan or I/O.",
+  "qualification": "Unignored tests require32 independent actor clocks, same-callback staged controls, pause/resume/half-speed fade, rational anchor equality to existing admitted Instance time, snapshot restore and malformed clock/precision/global-budget rejection. Selected compiler/SDK/Studio/Player and complete P82-02 remain unavailable."
+}

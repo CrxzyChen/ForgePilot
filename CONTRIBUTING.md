@@ -1,0 +1,28 @@
+# 参与 ForgePilot 开发
+
+从 `main` 建分支，每个 PR 说明改动影响的制作或运行步骤、验证命令和实际结果。引擎工作的当前交付和负责人选择见[工程清单](docs/development/ENGINE-CHECKLIST.md)。修改 Studio 外壳、SDK、持久化或模块边界时，请先查看相应的[项目规则](AGENTS.md)。
+
+## 第一次检出
+
+Windows 开发使用 [.nvmrc](.nvmrc) 指定的 Node.js、npm 和 [rust-toolchain.toml](rust-toolchain.toml) 指定的 Rust 工具链。构建原生 Player 或 Runtime 需要 Visual Studio 的 C++ 桌面开发工作负载及 Windows SDK。
+
+```powershell
+npm ci
+npm run check:collaboration
+npm run build:game-runtime
+npm run studio:desktop
+```
+
+首次启动 Studio 时可从内置 2D 模板建立工程，保存、关闭并重新打开，然后运行预览。运行完整的本机检查使用 `npm run check`。涉及架构边界的修改还应运行 `npm run check:engine:layers`。
+
+## PR 验证
+
+`npm run check:collaboration` 运行源码完整性、计划一致性、lint、TypeScript 及第三方许可检查。Windows CI 另运行模型和构建准备测试、编译 Electron 编辑器并检查原生时钟宿主。提交影响 Runtime、Player 或 SDK 的改动时，请附上相应原生及普通入口的验证结果。
+
+公开检出可运行 `npm run check:engine:planning:source` 核对计划、断言和[历史证据索引](docs/history/plan-evidence-index.json)。索引登记原件的相对路径、大小和 SHA-256。持有匹配修订的完整归档时，可在其原相对位置恢复文件，再运行 `npm run check:engine:planning`。源码检查和原始验收各有独立报告。
+
+部分历史说明的公开副本省略了个人账号和主机路径。复核历史文件摘要时使用对应修订的原件。修改既有夹具时请保留断言及原始字节要求。
+
+## 提交范围
+
+请提交修改的源码、协议、必要夹具和测试。为新的第三方代码、字体或素材一并提供来源、适用许可证及归属。发行包、签名材料、个人账号路径、机器日志和授权待确认的示例素材请留在本机。复现问题时优先提供可公开的最小工程或合成夹具。

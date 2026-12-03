@@ -1,0 +1,33 @@
+{
+  "identity": "r17-query-replay-tail/2",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "contract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "preparedDelivery": "artifacts/engine-functional/r17-mcp-output-native/prepared-dYJUZm/prepared.json",
+  "baseline": "artifacts/engine-functional/r17-build-replay-baseline-record/record-zt7_m6xw/record.json",
+  "oracle": "artifacts/engine-functional/R17/P88-02-native-source-replay/run-DmwCQh/result.json",
+  "entries": ["source-mcp", "packaged-mcp"],
+  "presets": ["2d", "3d", "mixed"],
+  "repetitions": [1, 2, 3],
+  "order": "repetition, then entry, then preset; sequential, never concurrent benchmark cells",
+  "warmOperations": 8,
+  "measuredOperations": 100,
+  "categories": ["runtime.sdk.describe", "component.types", "replay.run"],
+  "cycleOrder": "Exactly one complete SDK description, one complete component description and one independent 24-Tick replay per cycle, in this order. Per-category results never pooled.",
+  "hotP95TargetMs": 1000,
+  "observerRequestTimeoutMs": 90000,
+  "observerWireBytesPerProcess": 67108864,
+  "independence": "Each cell has a fresh Node observer process, fresh product MCP process, unique project clone and private compute directory. No reused native replay session; every replay completes and closes its native session. OS filesystem caches and the user's power mode are not changed.",
+  "cold": "Initial SDK request and launch-to-first-result recorded separately before the 8 fixed warm cycles. Actual compiler and native process startup of every replay remains inside its request. This does not measure cold build or OS-cold startup qualification.",
+  "recipe": {"version": "native-project-replay/1", "seed": 1701, "ticks": 24, "inputs": "tick 0..23: input:neutral/value=tick%5", "expected": "Preserved original independent replay oracle, all 24 hashes"},
+  "timing": "Monotonic request start before serialization/write to complete parsed reply; same measurement client as the passing 8+24 baseline. Raw transcript/samples and source validation persist outside request timing. Retain every sample, including errors and slow samples; no adaptive warmup, forced GC, sample deletion, replacement runs or best-of selection.",
+  "decision": "Report each 100-sample group with nearest-rank P50/P95/max and count above 1000ms. All three repetitions must independently meet the target. Functional failure or incomplete group cannot qualify. No statistical confidence-interval claim.",
+  "dimensions": {
+    "functional": "Complete replies, exact selected descriptors, source preservation and 24 expected Tick hashes per real replay",
+    "workCapacity": "Fresh replay session identities and original bounded definition reuse already checked; full project/child memory and work qualification still incomplete",
+    "performance": "This profile measures only the selected MCP query/replay tail groups; full R17 performance qualification also requires other categories, human entry, stage attribution, observer equivalence and memory",
+    "diagnostic": "Actual reference machine, Node/Electron versions, fixed delivery/source/binary hashes and all raw samples. No UI/device/installation claim"
+  },
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

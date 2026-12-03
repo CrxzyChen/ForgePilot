@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aigame.local/schemas/native-ui-catalog/6",
+  "title": "Native project-font UI catalog / 6",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "entry",
+    "documents",
+    "font"
+  ],
+  "properties": {
+    "version": {
+      "const": "native-ui-catalog/6"
+    },
+    "entry": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+    },
+    "font": {
+      "$ref": "https://aigame.local/schemas/text-font-set/1"
+    },
+    "documents": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "source",
+          "bindings",
+          "stateBindings"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 256,
+            "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 256,
+            "pattern": "\\.json$"
+          },
+          "bindings": {
+            "type": "array",
+            "maxItems": 4096
+          },
+          "stateBindings": {
+            "type": "array",
+            "maxItems": 4096
+          }
+        }
+      }
+    }
+  },
+  "$comment": "Uses document/2 grammar and existing action/state-binding validation. Compiler and native admission independently enforce source hash, budgets, bindings and project-font layout before publication."
+}

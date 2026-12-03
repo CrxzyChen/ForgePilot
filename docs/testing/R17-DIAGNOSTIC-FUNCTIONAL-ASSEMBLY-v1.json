@@ -1,0 +1,104 @@
+{
+  "identity": "r17-diagnostic-functional-assembly/1",
+  "status": "FROZEN_BEFORE_ASSEMBLY_EXECUTION",
+  "caseIds": [
+    "P88-02-C1",
+    "P88-02-C2",
+    "P88-02-C3",
+    "P88-02-C4"
+  ],
+  "references": {
+    "plan": {
+      "path": "D:\\game-creator\\docs\\design\\ENGINE-FUNCTIONAL-PLAN.json",
+      "sha256": "e0c5b07fae2c5dbe08a896b5996303077847919bf235e5fc299e107152cac8bd"
+    },
+    "originalContract": {
+      "path": "D:\\game-creator\\docs\\design\\R17-AUTHORING-CONTRACT-v1.json",
+      "sha256": "9c91998d015af97395ae8daa943aec8354118398cd1074e5e58328dd8eed0146"
+    },
+    "headlessAudit": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-original-case-refresh\\record-b02qlsla\\record.json",
+      "sha256": "9f4a41dd8eac4ebe90e1a1a2df7de1ebbc7ffa0304b6343fe8bace17d119f9ea"
+    },
+    "hostAudit": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-current-host-evidence\\record-ziop783p\\record.json",
+      "sha256": "66508faff9d2333f1272e106966bd11073fa582bda17f3d571834cadad608125"
+    },
+    "hosts": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\P89-01-host-integration\\run-g0l8g7\\result.json",
+      "sha256": "d24738bab921439366f53cb92b4cd16535d25826b89141530fd04744e10a341b"
+    },
+    "authoring": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-authoring-functional-assembly\\run-vfu27xf2\\result.json",
+      "sha256": "d1fddc16d3c91e917f1b35fe4e8bdad26108af7c29a6c664835bb208a9a0273b"
+    },
+    "costs": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\cost-commands\\run-nqbUee\\result.json",
+      "sha256": "eb7d777279eaf995cd6a9ec12006c81a7e41e5359534f399c7b40f620af604de"
+    },
+    "errors": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\build-resource-diagnostics\\run-K8bwGD\\result.json",
+      "sha256": "660e21b63c297a807843c77a851e0f8f799fc81230befb5c3ecba93f0a1035ce"
+    },
+    "budgets": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\diagnostic-budget-entries\\run-57AvPs\\result.json",
+      "sha256": "5053bc5f5e78cc4367f1c826e71935656af27e384cb5b02917962c78fc99afc8"
+    },
+    "budgetProfile": {
+      "path": "D:\\game-creator\\docs\\testing\\R17-DIAGNOSTIC-BUDGET-ENTRIES-v2.json",
+      "sha256": "db3db66cbfb095786ece09151385c4e5b8d8571e66298600a90774091fda7dea"
+    },
+    "replay": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\P88-02-native-source-replay\\run-kjLoPQ\\result.json",
+      "sha256": "2c5b86ad1416515219ec1edd51edf67f2efffc87a8b2a2fe834bdaf8afe6ffa0"
+    },
+    "logs": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\P88-02-native-input-log\\run-hkQyGL\\result.json",
+      "sha256": "5c219984556a82cced355f8cdce7dc7e79dd60320690a66c42fb3cb30d01ce70"
+    },
+    "cold": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-current-cold-build-functional\\reverified-ows6gxoq\\result.json",
+      "sha256": "2c643ba22a097272ae045894a1fe12601d707345cc6ca824904cefe96a537b18"
+    },
+    "buildPhases": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\game-build-phases\\run-67OpWL\\result.json",
+      "sha256": "f21c630bdd0d23afa3c497fcc4151d36ad9f0c3838b7426547ac64251dc20743"
+    },
+    "mcpBuildPhases": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\mcp-build-phases\\run-qKCW45\\result.json",
+      "sha256": "6e5e7ac055df0233f200a0b3ac846be13681eacff3ca37f7e68e7561803efb55"
+    },
+    "ticks": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\P88-01-control-tick-separation\\run-1r4sdx\\result.json",
+      "sha256": "7cd86fa9b2ba64653ed6d824ce340a4e6ebcd87763ae9b9ff239c57715e2a785"
+    },
+    "templates": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R17\\P89-01-template-integration\\run-mTaeXZ\\result.json",
+      "sha256": "1fbf312a0cc85dd205ec4a26a916ae14c1f5e8556898aac9abd72e91283e3909"
+    }
+  },
+  "gateCounts": {
+    "hosts": 3,
+    "costs": 9,
+    "errors": 9,
+    "budgets": 9,
+    "replay": 3,
+    "logs": 5,
+    "cold": 3,
+    "buildPhases": 4,
+    "mcpBuildPhases": 7,
+    "ticks": 2,
+    "templates": 3
+  },
+  "method": "Execute original four functional criteria using current raw cost/file/field/Tick diagnostics, actual unchanged original replay/log/error/budget actors, source-unavailable Player runs, observed/default state and build-payload equality, reopen/source preservation and separate fresh-process build versus live-Tick evidence. Verify actual input/artifact bytes, failures, skips and before/after source currency. No current percentile qualification inferred from historical cold-build matrix.",
+  "limits": [
+    "Original P88-02 functional criteria only; formal R16 dependency and all performance/capacity qualifications remain.",
+    "System callbacks and resource fingerprints are scoped elapsed-wall-time attribution; no fabricated CPU/GPU/full-frame costs.",
+    "Component/committed-Tick equality does not establish complete private script/solver or external-I/O rollback.",
+    "Three fresh-process cold builds establish entry/payload separation only. Concurrent functional collection does not qualify numerical latency, observer overhead or memory.",
+    "The historical7776-build timing matrix remains historical after recorded source drift; cold/read/replay tail and observer qualification are P89-02 obligations, not silently passed or moved toR18.",
+    "Physical display/audio/GPU/input obligations and owner deferrals remain."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

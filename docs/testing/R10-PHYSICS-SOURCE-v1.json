@@ -1,0 +1,25 @@
+{
+  "acceptanceId": "P61-01",
+  "fixtureRevision": "native-physics-source/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Shared compiled NativeProgram physics selection, process adapter and embedded Player; not authoring manifest, guest motion/query SDK or physical disk persistence completion",
+  "source": "Optional physics={version:native-physics/1,world:{dimension:2d|3d,gravity,capacity,bodies}}. Bodies use stable id, transform ComponentKey, fixed|dynamic|kinematic motion, position, velocity, tagged angle/quaternion orientation, tagged ball/box shape, density/restitution/friction/sensor/memberships/filter. Unknown fields and versions reject. Absence/null preserves nonphysical behavior.",
+  "limits": "Reuse ai-game-physics bounds: capacity 1..8192, body count <= capacity, fixed 60Hz, bounded f32 poses/materials/shapes. Sort body IDs before insertion; duplicate IDs or transform bindings reject. Initial poses must match protected enabled root transform components under existing physics Tick admission. Fixed bodies require zero velocity.",
+  "expectations": [
+    "For 2D and 3D, compiled source alone installs a resident solver and produces the same 120 tick component deltas as an independently constructed engine world",
+    "Body input order does not change execution revision or trajectories; changes to gravity, shape, velocity, capacity or binding affect revision or reject admission",
+    "Game callbacks cannot write protected transform components; steps, insertions and one cold checkpoint capture reflect real work, with no recurring reconstruction",
+    "Malformed version/unknown fields, duplicate bindings, missing ownership, invalid physics values and mismatched poses reject before an existing session is replaced",
+    "Open and scene replacement use the shared source selector in process and Player; embedded Player projection changes after the physical tick",
+    "Until full solver persistence admission exists, source-selected physics rejects checkpoint/save and restore explicitly with SDK_PHYSICS_SAVE_UNAVAILABLE, preserving an existing world/save slot; removing the selection cannot restore a physical diagnostic checkpoint as a plain world",
+    "Missing/null physics preserves ordinary compiled source revisions and checkpoint round trips"
+  ],
+  "commands": [
+    "cargo test --locked -p ai-game-script-host --lib physics_source",
+    "cargo test --locked -p ai-game-script-host --bin native-runtime physics_source",
+    "cargo test --locked -p ai-game-player --bin ai-game-player native_player_save_physics"
+  ],
+  "report": "artifacts/r10-physics-source-v1/run-*/result.json",
+  "qualification": "NOT_RUN",
+  "remaining": "Source compiler and public SDK selection, motion/query/character commands, complete physical save admission, ordinary authoring/AI journeys, real window and performance qualification"
+}

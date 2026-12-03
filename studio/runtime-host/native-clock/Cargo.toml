@@ -1,0 +1,13 @@
+[package]
+name = "studio-host-clock"
+description = "Private bounded wait adapter for Studio host scheduling"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde_json = "1.0"
+
+[lints]
+workspace = true

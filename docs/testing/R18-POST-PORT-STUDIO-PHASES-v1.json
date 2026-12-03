@@ -1,0 +1,28 @@
+{
+  "identity": "r18-post-port-studio-phase-diagnostic/1",
+  "kind": "BOUNDED_COST_DIAGNOSTIC_NOT_QUALIFICATION",
+  "originalCases": ["P91-02-C1", "P91-02-C3"],
+  "baseline": "artifacts/engine-functional/r18-post-reuse-studio-phases/prepared-W2zvLJ/renderer-review.json",
+  "baselineSha256": "45acadd6dd58a26650430f89b06db42e54ca5b6c92135990db0b5ebb7d6689fc",
+  "repairs": [
+    "artifacts/engine-functional/r18-renderer-controller-ownership/review-3odzexuj/record.json",
+    "artifacts/engine-functional/r18-pose-decoder-ownership/review-3iEaVd/record.json",
+    "artifacts/engine-functional/r18-material-admission-reuse/review-5j8ky0oa/record.json",
+    "artifacts/engine-functional/r18-primitive-group-reuse/review-wy2vlgk3/record.json",
+    "artifacts/engine-functional/r18-controller-port-layout/review-884flczf/record.json"
+  ],
+  "preset": "mixed",
+  "continuousSeconds": 30,
+  "maximumRetainedAdvances": 4096,
+  "method": "Reuse the prior phase observers, complete mixed fixture and five recovery events. Rebuild current main/native worker/renderer in a private copy after verifying every approved source transition. Keep the pinned Release runtime and explicit prior scope of other helpers. Record actual canvas geometry, current source identity, terminal exit and owner retirement.",
+  "purpose": "The last valid30second diagnostic predates the private-port metadata repair. Measure the current path once before choosing further product work; do not infer end-to-end performance from a local transport work count.",
+  "stopCondition": "One valid current-source diagnostic with all original functional assertions. If it fails, preserve and repair the failure; no favorable retry or unchanged18window/60minute repetition.",
+  "limits": [
+    "Diagnostic observers remain unqualified. No fullframe,GPU,physicalinput or memory qualification.",
+    "Record actual game canvas dimensions;1280x720 client geometry is not720p rendering.",
+    "Separate copied application only. No active-client replacement, publication, installation, privileged recording, GC or heap flags.",
+    "Same complete fixture, ordered authoritative ticks and UI acknowledgement; no budget or workload reduction."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

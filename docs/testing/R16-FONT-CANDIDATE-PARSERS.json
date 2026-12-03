@@ -1,0 +1,7 @@
+{
+  "identity": "r16-font-candidate-parsers/1",
+  "candidate": "artifacts/engine-functional/r16-font-replacement-candidate/run-p5qcrosr/result.json",
+  "procedure": "Use the existing byte-identical isolated Rust probe with exact installed Player ab_glyph0.2.32 and locked offline build. Inspect every1112064valid Unicode scalar. New support must be exactly old support plusU+FFFD;regular400 must be available and the replacement ID/outline real. Independently use the current Studio internal cmap/text resolver on the candidate bytes,verify real replacement diagnostics,and explicitly demonstrate the candidate face remains rejected by current frozen selection/admission.",
+  "cases": ["player-internal-parser-complete-scalar-coverage", "studio-internal-cmap-and-replacement-diagnostics", "candidate-remains-unadopted-and-current-face-rejects"],
+  "limits": "Internal parser/text-resolution proof only. Standalone Player parser is not ordinary Player window integration;Studio helper resolution is not public SDK/compiler/resource admission. No frozen font identity change,installation,publication or C2/DPI/performance acceptance. Owner policy choice still required."
+}

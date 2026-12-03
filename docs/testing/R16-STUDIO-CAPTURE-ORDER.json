@@ -1,0 +1,10 @@
+{
+  "identity": "r16-studio-capture-order/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs/testing/R16-STUDIO-COMPACT-HEAP-STATE.json",
+  "build": "artifacts/engine-functional/R16/studio-heap-state-repetition-1/run-Dm3Bme/result.json",
+  "diagnosticAudit": "artifacts/engine-functional/r16-studio-capture-evidence/run-pqymefl1/result.json",
+  "change": "Only swap the order of the three static capture pairs: Electron capturePage clip first, then CDP clip. Both PNGs/geometry still saved before exact bitmap assertion. No delay, pixel tolerance, full capture, success-selected retry or product change. Dynamic120 distinct frames, six cycles, live DPR transitions, compact subscriber, precision/OS boundaries and original first-warm32MiB/2000ms budgets unchanged.",
+  "interpretation": "A pass tests this bounded measurement ordering, not a product pixel fix or Chromium root cause. Memory results stand alone; prior incomplete compact control cannot be used as RSS comparator. Future full-state/compact comparison requires same order on both sides.",
+  "qualification": "NOT_RUN"
+}

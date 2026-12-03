@@ -1,0 +1,24 @@
+{
+  "identity": "n08-frustum-product-reuse/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "source": "D:\\game-creator\\studio\\electron\\renderer\\studio-presentation-numeric-cache.ts",
+  "sourceSha256": "0b4d2d510118f7c763518c2f73582aa54eb53d686b6ffde52578e3f9f89e820c",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\frustum-product-before-rq8cbfe6\\studio-presentation-numeric-cache.ts",
+  "census": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-w23kUM\\capture-81jdXW\\result.json",
+  "strategy": "Opt-in pure multiplication only. Transient per-frame exact projection/model token map; private copied product, bounded count and charged within existing 4MiB frustum total. Bounds/depth/outline/overflow oracle reruns on every original visibility miss. Default callback semantics unchanged. Clear on begin/finish/clear; no GL or scheduling changes.",
+  "localGate": {
+    "minimumMedianReduction": 0.1,
+    "workload": "Full visibility-cache begin/projection/model-admission/4-consumer visibleProjected/finish, changing actor bounds each frame, actual neutral fixture transforms; static warm hits retained.21alternating rounds after96warm frames in installed Electron. Exact baseline outputs/errors/lifecycle and generic mutating callback controls."
+  },
+  "ordinaryGate": {
+    "requiredBeforeRetention": "Original numeric/frustum controls, targeted types/lint, Game/Scene lifecycle/pixels, fresh original120-input control and two candidate captures; each candidate <=100ms and <=control+5ms; reject otherwise."
+  },
+  "invariants": [
+    "RAF-only",
+    "0/4ms max2",
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "all numerical admission and clip overflow errors preserved"
+  ]
+}

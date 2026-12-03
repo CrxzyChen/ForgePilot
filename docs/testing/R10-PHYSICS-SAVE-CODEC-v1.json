@@ -1,0 +1,15 @@
+{
+  "version": "r10-physics-save-codec/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Bounded external container and CBOR structural admission for complete solver checkpoint bytes; no authorization to restore arbitrary backend state",
+  "format": "AIGPHYS1 magic, dimension u8, little-endian payload length u32, 32-byte SHA256 of domain/dimension/payload, CBOR payload for pinned Rapier 0.36.0",
+  "limits": {"payloadBytes":33554432,"depth":64,"nodes":1048576,"containerEntries":262144},
+  "checks": [
+    "Engine-issued 2D/3D active-contact checkpoints encode and pass bounded container admission without changing authoritative physics state",
+    "Reader consumes at most fixed header plus declared bounded payload plus one sentinel; oversized declarations reject before payload allocation",
+    "Bad magic/dimension/length/digest/trailing/truncated bytes reject",
+    "Well-checksummed CBOR with excessive depth, collection lengths, malformed text, non-finite floats or unsupported tags rejects before backend deserialization",
+    "Valid container remains explicitly untrusted; it cannot be passed to World::restore or used to claim solver graph validation, host persistence or disk-save delivery"
+  ],
+  "qualification": "NOT_RUN; backend graph/semantic admission, execution bindings and source identity, host atomic save/load and cross-process solver continuation remain required"
+}

@@ -1,0 +1,31 @@
+{
+  "identity": "n08-private-patch-ownership/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\native-runtime-publication.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\private-patch-before-3b_p2_qh\\native-runtime-publication.ts",
+      "sha256": "25e44e984ae22e1ed439ddd480b1156b7d7da440b4e0125ad8f8396712c865ac"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-render-bridge.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\private-patch-before-3b_p2_qh\\native-render-bridge.ts",
+      "sha256": "896ec65317d383aaf5779379abc1075b6806155e7cd4048b8260b55e61ab3c97"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/browser-task-receiver-progress-h30a3gzq/result.json",
+  "change": "Install a private entry-ownership applier in native-runtime-publication using the unchanged private deep owner. During private delta construction consume/freeze/prove changed entries once; final payload ownership traverses composition arrays and hits proven children. Generic applyNativeRenderPatch and generic copying remain unchanged. Presentation receives an explicit pure ownership callback from control layer, never imports workspace.",
+  "invariants": [
+    "No public protocol/SDK additions, no numeric checks skipped, no changed controller admission or ordered subscription delivery.",
+    "Private proof registers only after successful freeze; original eager Object.values ordering/cycle/prototype checks retained. Failed candidate never changes committed baseline; valid child proofs may survive failed root, as before.",
+    "Private delta failures may be detected at earlier ownership phase; generic errors and copy/accessor behavior unchanged. No accepted malformed graph.",
+    "Normal no-flicker composition,READusage,2prechecks,load/quality/allbudgets unchanged."
+  ],
+  "validation": [
+    "Actual136Worker ticks/137snapshots differential with byte-frozen pretrial modules; count combined apply+own repeated Object.values/freeze for identical objects BEFORE production edit.",
+    "Separate uninstrumented paired apply+own CPU timing of actual wire publications, fresh baselines per implementation.",
+    "Current private graph/generic copy failures, private delta malformed/cycle/rollback recovery, original delta and realMessagePort lifecycle450ticks.",
+    "Types/targetedlint/architecture, ordinary120input candidate and adjacent exactcontrol; instrumented receiver phase candidate for cost attribution. Reject if no useful measured benefit."
+  ],
+  "qualification": "NOT_RUN; cost reduction alone is not100msinput/fullframe qualification"
+}

@@ -1,0 +1,13 @@
+{
+  "identity": "native-frame-profile-retirement/1",
+  "task": "N08-07-A3",
+  "status": "FROZEN_NOT_RUN",
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\frame-retirement-baseline-hjp4q0el\\baseline.json",
+  "scope": [
+    "Only successful automatic completion of an explicitly bounded native frame observation/profile. Ordinary unobserved game, user close/cancel, failed runs and premature end retain original cancellation semantics.",
+    "After the final actual presentation and event-loop exit, pause through the existing shared scheduling control. Drain already admitted Tick/control deliveries through existing identity/validation receivers before normal cancellation/join. No new Tick command, synthetic commit, dropped tail, ledger reset or rewritten failure.",
+    "Drain is outside the complete CPU frame window, emits its own elapsed time and before/after ticks, and never renders extra frames. Runtime clock is unchanged during measured operation; post-window pause is explicit retirement, not a pacing exemption.",
+    "Bound drain to1500ms; timeout, VM/delivery/persistence/audio errors stay fatal and still run resource retirement. Existing finite capacities and close join remain.",
+    "Verify held real in-flight worker completion, deadline/error rejection, default/user-close selection; then ordinary native and Studio4200-frame CPU/GPU/ledger joins, lifecycle and current default input coverage. Previous invalid frame ledgers remain archived."
+  ]
+}

@@ -1,0 +1,20 @@
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import ts from 'typescript';
+
+const roots = ['studio/workspace/changesets/proposal-admission.ts', 'studio/workspace/changesets/index.ts', 'studio/workspace/changesets/preview-task.ts', 'studio/workspace/studio-command-registry.ts', 'scripts/engine/check-r17-changeset-admission.ts', 'scripts/engine/check-r17-changeset-input-charge.ts', 'scripts/engine/check-r17-changeset-regressions.ts', 'scripts/engine/check-r17-legacy-changeset-recovery.ts', 'scripts/engine/check-r17-changeset-empty-files.ts'];
+const base = resolve('artifacts/engine-functional/r17-changeset-admission-verification'); mkdirSync(base, { recursive: true }); const out = mkdtempSync(join(base, 'run-'));
+const config = ts.readConfigFile('tsconfig.json', ts.sys.readFile), parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, process.cwd());
+const program = ts.createProgram(roots, { ...parsed.options, incremental: false, composite: false, noEmit: true });
+const diagnostics = ts.getPreEmitDiagnostics(program);
+writeFileSync(join(out, 'typecheck.txt'), ts.formatDiagnostics(diagnostics, { getCanonicalFileName: f => f, getCurrentDirectory: () => process.cwd(), getNewLine: () => '\n' }));
+const lint = spawnSync(process.execPath, [resolve('node_modules/oxlint/bin/oxlint'), ...roots], { encoding: 'utf8', windowsHide: true });
+writeFileSync(join(out, 'lint.txt'), `${lint.stdout ?? ''}${lint.stderr ?? ''}${lint.error ?? ''}`);
+const sha = p => createHash('sha256').update(readFileSync(p)).digest('hex');
+const files = [...new Set([process.argv[1], ...roots, 'tsconfig.json', 'package-lock.json', ...program.getSourceFiles().map(f => f.fileName).filter(f => !f.includes('node_modules'))])];
+const result = { identity: 'r17-changeset-admission-type-and-lint/1', status: diagnostics.length === 0 && lint.status === 0 ? 'PASS' : 'FAIL', roots, diagnostics: diagnostics.length, lintExitCode: lint.status, hashes: Object.fromEntries(files.map(p => [p, sha(p)])), artifactHashes: Object.fromEntries(['typecheck.txt', 'lint.txt'].map(p => [join(out, p), sha(join(out, p))])), qualification: 'NOT_RUN', formalAdmission: false };
+writeFileSync(join(out, 'result.json'), JSON.stringify(result, null, 2) + '\n');
+console.log(JSON.stringify({ result: join(out, 'result.json'), status: result.status, diagnostics: result.diagnostics, lintExitCode: lint.status }));
+if (result.status !== 'PASS') process.exitCode = 1;

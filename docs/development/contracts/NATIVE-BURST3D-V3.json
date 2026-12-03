@@ -1,0 +1,66 @@
+{
+  "identity": "native-burst3d/3",
+  "status": "IMPLEMENTED_SCOPED",
+  "scope": "Reusable directional flipbook bursts with layered muzzle fire vertical slice",
+  "baseline": "v2 uses hard atlas frame selection, world-Y axial or spherical billboards, unlit sprites and a single five-tick muzzle layer. Historical v2 evidence is not v3 acceptance.",
+  "ownership": {
+    "authoring": "Exact versioned descriptor, semantic objects and pinned editable atlas-card resources; layer composition is ordinary scene content.",
+    "authority": "One committed startTick per emitter; ammo/hits/audio unchanged. Same-emitter retrigger replaces. No particle entities, worker or event queue.",
+    "visual": "Bounded analytic age, delay, curves, direction-constrained basis and adjacent atlas samples from committed Tick.",
+    "gpu": "Sprite shader samples two clamped atlas cells, blends premultiplied contributions, and optionally evaluates ambient/directional/point illumination using existing scene bindings. Resource and instance caches retain ownership."
+  },
+  "changes": {
+    "delayTicks": "Integer 0..120, applied after startTick; delay+duration <=120; same delay applies to co-located point light.",
+    "frameBlend": "Explicit boolean; true interpolates floor/next of phase*(frames-1), never wraps; false keeps discrete phase*frames selection.",
+    "direction": "Nonzero finite local axis for facing=directional, world axis with worldSpace=true; geometry +Y follows axis, +X faces view around axis. Exact axial viewing uses deterministic orthogonal fallback. Directional facing rejects rotation/angularVelocity to preserve alignment.",
+    "lighting": "unlit or scene; scene is translucent approximate diffuse illumination without PBR, normals or shadow receiving. Ordinary bounded point lights illuminate gun and scene independently.",
+    "migration": "Exact /3 descriptor only, /1 and /2 reject. Explicit defaults: delayTicks=0, frameBlend=false, direction=(0,1,0), lighting=unlit. Mesh surfaces reject sprite-only options."
+  },
+  "cost": "16 emitters/256 particles unchanged; only sprite instances gain 32 bytes (48 bytes total) of atlas/lighting data; two texture samples for blended surfaces, existing four-point bound; no shader changes or extra buffers for ordinary meshes.",
+  "validation": [
+    "negative admission and deterministic direction/delay/last-frame tests",
+    "GPU interpolation, transparent-edge behavior and scene/point illumination",
+    "ordinary Studio source/native Player parity, pause/restart/stop, retained GPU resources",
+    "game-view staged captures, held fire, actual window and bounded performance sampling"
+  ],
+  "failureBaseline": [
+    "v2 restarted preview ledger STEP_FAILED at shutdown despite owners retiring; preserve and reassess",
+    "stable60Hz and physical input-to-photon qualification remain open"
+  ],
+  "evidence": [
+    "artifacts/burst3d-v3-20261027/acceptance.json"
+  ],
+  "game": {
+    "root": "D:\\game-creator\\artifacts\\tripo-game-view-20261026\\runtime-preview",
+    "layers": {
+      "core": {
+        "ticks": 2,
+        "surface": "additive",
+        "light": true
+      },
+      "flame": {
+        "ticks": 6,
+        "facing": "directional",
+        "frames": 8
+      },
+      "smoke": {
+        "delay": 2,
+        "ticks": 22,
+        "lighting": "scene",
+        "frames": 8
+      }
+    },
+    "emitters": 15,
+    "retrigger": "replaces same emitter including pending delay",
+    "originalUnchanged": true
+  },
+  "limitations": [
+    "Committed Tick sampling; frame blending is not a new wall-clock visual timeline",
+    "Scene lighting is approximate translucent diffuse, no volumetric scattering/shadow receiving/PBR",
+    "Attached local smoke follows gun transform; detached smoke can use existing explicit worldSpace/origin",
+    "Two barrels use shared authored atlas timing, no general multi-instance trigger stream",
+    "This round source Studio service/worker and native window, not packaged Electron shell UI",
+    "Historical shutdown failure remains unresolved; not reproduced in these two runs",
+    "Stable60Hz, physical input latency, auditory and device qualification remain open"
+  ]
+}

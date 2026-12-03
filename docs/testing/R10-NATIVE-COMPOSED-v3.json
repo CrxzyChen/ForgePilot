@@ -1,0 +1,35 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-composed/3",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Ordinary default template, authored typed components and two systems consumed by native session and Player",
+  "input": {
+    "seed": 7,
+    "ticks": 32,
+    "pressTick": 0,
+    "value": 2,
+    "releaseTick": 4
+  },
+  "expectations": [
+    "Native prefab instantiation at Tick 20 after new-process restore uses the same versioned catalog and matches uninterrupted and Player results",
+    "Ordinary prefab.create/instantiate produces a flat authored instance with engine-owned provenance and metadata components; its fields survive checkpoint/restore and Player without runtime source-prefab expansion",
+    "Producer writes tick plus held input; consumer reads the same value and moves the shape to it",
+    "Producer state equals 32; consumer receives 31 ordered next-Tick events with matching source/type/payload",
+    "Object spawned at Tick 0 is visible to the next system; destruction at Tick 15 is visible to the next system",
+    "Component views reject after writes; event callback context rejects in fixed update; denied writes do not change protected data",
+    "For each of three repetitions, 1-Tick batches, 8-Tick batches and restore-at-16 in a fresh process produce identical checkpoints and deltas",
+    "Player in a separate process produces the same checkpoint, one module compilation, 95 callbacks and final actor x=31",
+    "Injected throw at Tick 17 restores the complete prior checkpoint, including event/random/system state and component data",
+    "Generated SDK declaration typechecks the actual gameplay source"
+  ],
+  "commands": [
+    "cargo build --offline -p ai-game-script-host --bin native-runtime -p ai-game-player --bin ai-game-player",
+    "node scripts/check-r10-native-composed.ts"
+  ],
+  "report": "artifacts/r10-native-composed-v1/run-*/result.json",
+  "qualification": "NOT_RUN",
+  "limitations": "Correctness and callback compilation counters only; not full P59-02 acceptance or hardware/performance qualification",
+  "previousRevision": "R10-NATIVE-COMPOSED-v2.json",
+  "change": "Uses native-project/4 compiled prefab catalog and instantiatePrefab at ticks 0 and 20, destroys at ticks 15 and 30, including after process restore.",
+  "evidenceRecording": "Record implementation and binary hashes before execution and verify them afterward; bind authored fixture files and verify fault injections restore their bytes. Record each native process segment and Player PID. Preserve per-run PASS/FAIL reports without overwriting historical root reports. This recording correction does not change gameplay inputs, expected states or budgets."
+}

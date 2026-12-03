@@ -1,0 +1,19 @@
+{
+  "identity":"r17-mesh-upload-source/1",
+  "status":"FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "parent":"docs/design/R17-PLAYER-DIAGNOSTIC-COMMANDS-v11.json",
+  "operation":"player.diagnostics.mesh-source accepts exactly sessionId and target for the current session11 in RUNNING or CLOSED state. Shares the one-pending source-read slot with sprite/static verification; validate owner after asynchronous boundaries including file close. No native pipe call, automatic reads, retained file history or writes.",
+  "target":"native-player-mesh-upload-source-target/1 discriminates kind=component or resource. component carries exact source address, objectId, componentId and componentType=render:mesh3d|render:material. resource carries role=mesh|normal|metallicRoughness and exact path/contentSha256. No inferred field, private part index or unique shared-resource referrer.",
+  "admission":"Exact keys,8KiB request/result, semantic ids at most4096UTF8 bytes, lowercase SHA256 and canonical project-relative path at most4096UTF8 bytes. Reject traversal, absolute/drive/UNC, backslashes, controls/surrogates, Windows forbidden/reserved names, trailing dots/spaces, .git/.aigame segments. Component source format is determined by actual UTF8 JSON schema/membership, not filename. Mesh resource accepts OBJ/GLB; normal and metallicRoughness accept PNG/JPG/JPEG. Extension selects raw resource family, not decode validity.",
+  "read":"Check canonical root and each path segment before/after bounded async64KiB chunk read, regular file and descriptor/path dev+ino+size+mtimeNs+ctimeNs consistency, expected SHA256 over exact bytes, one-byte growth detection. Component limit4MiB and bounded retained bytes for strict UTF8/JSON; require matching scene schema/id, exactly one object and one component id, matching componentType and object data. Resource limit64MiB, stream hash only without decoding or full-file allocation. Input target cloned before awaiting; cancellation/mutation must not publish stale success.",
+  "receipt":"native-player-mesh-upload-source-verification/1 returns detached target, sessionId, contentSha256, bytes and assetKind=scene|mesh|image. Component scope CURRENT_RAW_SOURCE_AND_SEMANTIC_MEMBERSHIP_NOT_CAUSAL_PROOF; resource scope CURRENT_RESOURCE_BYTES_NOT_EVENT_AUTHENTICATION_OR_REFERRER_PROOF. Claims are not authenticated events, current rendered state, unique cause, GPU completion, catalog validity or future file stability.",
+  "acceptance":[
+    "Freeze actual human/source MCP missing-command rejection for both prior ordinary source variants, using real observed mesh/component and shared resource targets before production changes.",
+    "Exact parser and at least40 negative controls across both target kinds; detached input, UTF8/JSON/membership/duplicate id/type failures, stale bytes, absent/directory/inside/outside junctions, both exact file caps and one-byte-over, ownership cancellation and release after async close.",
+    "Human/source/private MCP verify all four observed targets (mesh component, material component, shared mesh and normal image), current closed history, changed source/resource rejection, stale/replaced/old-version refusal, normal witnessed close/restart and unchanged project bytes. Existing sprite/static contracts retain their tests and assertions.",
+    "Real owner race tests share source slot in both directions, reject replacement and disposal during I/O. tools/list exposes exact discriminated target schema; full types, targeted lint and actual TS/Cargo dependency guard.",
+    "Workbench display/open/navigation follows separately frozen UI and opened-byte contract; this host receipt alone cannot establish actual displayed bytes or editor navigation."
+  ],
+  "limits":{"requestBytes":8192,"resultBytes":8192,"componentBytes":4194304,"resourceBytes":67108864,"chunkBytes":65536,"pendingSourceReads":1},
+  "qualification":"NOT_RUN","formalAdmission":false
+}

@@ -1,0 +1,14 @@
+{
+  "version": "r10-native-animation-mixed/1",
+  "extends": "R10-NATIVE-ANIMATION-DEFAULT-v1.json",
+  "fixture": "Same two actors, 1/4/8 material parts, controls and 20 ticks; native-project/8 mixed scene adds independent 2D camera and magenta overlay",
+  "assertions": [
+    "Ordinary compiler and Player package compiler admit the same program",
+    "Direct/Worker restore and default Studio runtime retain both animation and overlay",
+    "Control ticks convert only N bound actor parts; unchanged clocks convert zero",
+    "Actual GPU Studio and Player images match at ticks 0, 3, 4, 20 and contain the overlay",
+    "Animated actor changes by tick 20 and paused actor region stays unchanged at ticks 3 and 4"
+  ],
+  "qualification": "NOT_RUN",
+  "scope": "Mixed composition correctness, not interactive window, advanced animation, scene-switch or performance qualification"
+}

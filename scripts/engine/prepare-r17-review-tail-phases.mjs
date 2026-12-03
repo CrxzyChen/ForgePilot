@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {appendFileSync,mkdirSync,mkdtempSync,writeFileSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {build} from 'vite';
+import {mikktspaceBundlePlugin} from '../mikktspace-bundle-plugin.mjs';
+import {hashFile,readJson} from './evidence.ts';
+import {walk} from '../r10/architecture-inventory.ts';
+const preparedPath=resolve(process.argv[2]),prepared=readJson(preparedPath),profile='docs/testing/R17-REVIEW-TAIL-PHASES-v1.json';
+for(const[p,h]of Object.entries({...prepared.sources,...prepared.copied,...prepared.hashes}))assert.equal(hashFile(p),h,p);
+const base=resolve('artifacts/engine-functional/r17-review-tail-phases');mkdirSync(base,{recursive:true});const out=mkdtempSync(join(base,'prepared-')),entry=join(out,'entry.ts');
+writeFileSync(entry,`export {WorkspaceCommandCostObserver} from ${JSON.stringify(resolve('studio/workspace/workspace-command-cost.ts').replaceAll('\\','/'))};\nexport {WorkspaceTaskCostObserver} from ${JSON.stringify(resolve('studio/workspace/workspace-task-cost.ts').replaceAll('\\','/'))};\nimport ${JSON.stringify(resolve('studio/electron/main.ts').replaceAll('\\','/'))};\n`);
+const extraExports=[['StudioChangeSetService','studio/workspace/changesets/index.ts'],['StudioCommandRegistry','studio/workspace/studio-command-registry.ts'],['WorkbenchChangeReview','studio/electron/workbench-change-review.ts']];
+appendFileSync(entry,extraExports.map(([name,path])=>`export {${name}} from ${JSON.stringify(resolve(path).replaceAll('\\','/'))};`).join('\n')+'\n');
+const target=join(prepared.applicationRoot,'dist/electron/review-tail-'+out.split(/[\\/]/u).at(-1));
+await build({configFile:false,plugins:[mikktspaceBundlePlugin()],build:{outDir:target,emptyOutDir:false,target:'node22',sourcemap:true,lib:{entry,formats:['es'],fileName:()=>'main.js'},rolldownOptions:{external:id=>id==='electron'||id==='typescript'||id.startsWith('node:')}}});
+for(const[p,h]of Object.entries({...prepared.sources,...prepared.copied,...prepared.hashes}))assert.equal(hashFile(p),h,p);
+const result={status:'PREPARED_DIAGNOSTIC_NOT_QUALIFIED',basePrepared:{path:preparedPath,sha256:hashFile(preparedPath)},profile:{path:resolve(profile),sha256:hashFile(profile)},applicationRoot:prepared.applicationRoot,runtimeExecutable:prepared.runtimeExecutable,mainEntry:join(target,'main.js'),bindings:{...prepared.sources,...prepared.copied,...prepared.hashes,...Object.fromEntries([entry,process.argv[1],profile,...walk(target)].map(p=>[p,hashFile(p)]))},sourceAndOriginalAppFilesUnchanged:true,installed:false,activeClientReplaced:false,qualification:'NOT_RUN',formalAdmission:false};
+writeFileSync(join(out,'prepared.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({prepared:join(out,'prepared.json'),mainEntry:result.mainEntry}));

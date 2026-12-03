@@ -1,0 +1,14 @@
+{
+  "version": "r10-physics-player-save/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "format": "native-player-save/4; full native-physics-transfer/1, sourceRevision, sceneId and nullable sceneKey; existing atomic 4 MiB slot store",
+  "expectations": [
+    "Embedded Player explicit and SDK saves include complete solver, component, script and mailbox state",
+    "Preserve source/catalog/scene identity checks and build both execution and presentation before replacing live Player",
+    "Reuse validated completion projection and load cancellation; retries return cached receipts and do not write twice",
+    "Two and three dimensional restoration reproduces native poses, presentation and future full checkpoints",
+    "Invalid source, corrupt solver, failed session and failed IO preserve current world and prior slot",
+    "Physical scene saves retain catalog scene keys; legacy nonphysical /1 through /3 remains supported",
+    "No release/installed Player or window performance claim follows from unit regression alone"
+  ]
+}

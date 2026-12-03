@@ -1,0 +1,10 @@
+{
+  "identity": "windows-heap-observer/1",
+  "status": "FROZEN_BEFORE_PREFLIGHT",
+  "task": "N08-01",
+  "reason": "Current pool candidate sparse heap collection FlQlFB resolves every Electron frame but does not account for the failed unprofiled GPU private growth. Ordinary malloc/win_heap grows approximately 5 MiB at each DPI. Check whether PID-specific Windows heap snapshots are available before designing another workload capture.",
+  "preflight": "Create one disposable Node helper, configure heap snapshots only for that exact live child PID, use a unique WPR instance with the built-in HeapSnapshot profile, request one snapshot and stop it. Retire the helper and disable its PID-specific snapshot setting in finally. No image-name/IFEO, periodic snapshots, existing client, installed application, reboot, elevation or publication changes.",
+  "bounds": "Each command has a 20-second timeout. WPR uses its default bounded in-memory recording, stopped immediately after one snapshot. Unique instance cleanup only; never cancel another recording. Preserve every command, exit code and failure. A trace-file existence result establishes collection only, not stack decoding or product acceptance.",
+  "failure": "If PID setup or trace start is denied, record UNAVAILABLE_PERMISSION without a retry or elevation request. Do not infer whole-plan blockage or product success from this preflight.",
+  "qualification": "DIAGNOSTIC_ONLY"
+}

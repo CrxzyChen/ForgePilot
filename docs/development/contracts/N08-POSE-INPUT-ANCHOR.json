@@ -1,0 +1,16 @@
+{
+  "identity": "native-pose-input-stationary-anchor/1",
+  "status": "FROZEN_NOT_RUN",
+  "supplements": "native-pose-input-companion/1",
+  "reason": "First actual composed captures retained32actors/128outputs and normal close but actor0 drifted574..629px under root motion; no fixed stable landmark distinguished both inputs across all captures. Calibration is not latency acceptance.",
+  "change": [
+    "Add actor:0 instance:t to existing render system writable fields and write its original position(-10.5,2,-4.5) every Tick through normal SDK before original simulation work. No runtime shortcut, disabled root-motion/physics computation, frozen clock/morph, geometry reduction, camera change or removed actors.",
+    "This is an additional semantic transform write to isolate the observed pose from unrelated locomotion drift. Root motion still executes after it; phase-dependent pose changes remain and calibration must demonstrate a usable distinction.",
+    "Original moving-actor captures and hashes remain evidence, not failures of the runtime. This companion is pose-input qualification, not interchangeable CPU/GPU workload acceptance."
+  ],
+  "sourceHashes": {
+    "D:\\game-creator\\docs\\development\\contracts\\N08-POSE-INPUT-COMPANION.json": "a06077af950fc6086335ff16142da3ac0861a0ee797d4afed2753d4fbb2f1516",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\native-pose-input-0YDqUG\\calibration-0da6srtu\\result.json": "14288193202b7ea0f5e83a23411cf967ecdd8c4274ccaebdd2cdbff5873ad707",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-native-pose-input.mjs": "fb13ea4eecca919731ea54747dc2ce1f6b82725893f7ae82a7c0c7036bfc052d"
+  }
+}

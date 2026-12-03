@@ -1,0 +1,14 @@
+{
+  "identity": "r18-draw-compositor-identity/2",
+  "status": "FROZEN_BEFORE_IDENTITY_JOIN_IMPLEMENTATION",
+  "parent": "docs/testing/R18-DRAW-COMPOSITOR-ASSOCIATION-v1.json",
+  "baseline": "artifacts/engine-functional/r18-draw-compositor-trace/verified-xnle_o_z/record.json",
+  "originalCases": ["P90-02-C4", "P91-02-C1", "P92-01-C4"],
+  "missingAssertion": "57of365current marked draws lack strict inner generate scope after integer-microsecond export. Existing records also contain last_begin_frame_id_during_first_draw. Investigate this explicit identity before requesting any new capture or relaxing timestamp containment.",
+  "join": "Keep v1output immutable. Anchor layerTreeId/sourceFrameNumber using the unique BeginMainThreadFrame in the already validated main lifecycle and the corresponding ActivateLayerTree under the same exact main_frame_id. For each MainFrame.Draw first-draw BeginFrame source+sequence, resolve reporter origin identity within rendererPID/layerTreeId to exactly one surface trace ID; require the matching DrawFrame sequence/layer and unique samePID/thread generate/submit events carrying that surface ID. Use actual aggregation membership to obtain displayID and matching presentation feedback; reporter origin surface is not display content. No nearest timestamp, ordinal substitution or tolerance extension. Missing/ambiguous/foreign identities remain incomplete or rejected.",
+  "sourceBasis": "Version152.0.7977.65 ProxyImpl::DrawInternal emits active_tree trace_id and CurrentBeginFrameArgs frame_id for first draw, while nested generate and submit emit CurrentBeginFrameArgs trace_id. CompositorFrameReporter emits original BeginFrame source,sequence and trace_id. Devtools layer/source-frame trace anchors must be inspected before acceptance.",
+  "verification": "Reuse exactly the original raw trace and draw/commit ledger; independently match the previous308chains, retain all57old gaps, and report new identity coverage without a performance claim. Negative cases cover duplicate/missing IDs, changed source/sequence/layer/PID/thread, missing actual aggregation, precision-losing numeric IDs and ordinary non-first redraws. Preserve every failed attempt. No new window or product change.",
+  "limits": "This is compositor scheduling/display-feedback association, not independent WebGL resource content, OS Present or physical visibility. Fullframe/GPU/input/observer qualification remains separate.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

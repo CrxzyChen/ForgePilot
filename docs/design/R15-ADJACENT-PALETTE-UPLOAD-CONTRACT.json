@@ -1,0 +1,12 @@
+{
+  "identity": "r15-adjacent-palette-upload/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "statusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "scope": "Within one already CPU-admitted owned Skinner batch, adjacent jobs with exact equal copied float32 palette bits and bone count borrow the preceding job's palette texture. Preserve every original per-job palette size/finite/affine, morph weight, kernel/context/output admission and full actual output validation. No persistent sharing, new GPU allocation, reordering, SDK/content change or cross-batch reuse.",
+  "ownership": "Borrow only a live texture from an already admitted kernel in the same synchronous dispatch. Exact bit comparison includes signed zero. The last copied CPU palette and Uint32 views exist only during dispatch; no token or GPU handle escapes. Different palette/bone count uploads its own kernel texture. All old GL state restoration, driver error handling, fence readiness, unpublished output and lifecycle behavior remain.",
+  "measurement": "Count actual attempted palette texImage2D calls and reused palette bindings separately. Preserve128 actual part deformation draws. Selected32actor/four-compatible-part batches should make32 uploads and96 reuses; distinct palette batches retain one upload per job. Latest default shortRLVPFp fullCPU P9519.8ms/completion16.5ms; not parent qualification.",
+  "acceptance": "Actual pre-implementation equal-palette four-kernel baseline. Original synchronous submission13 branches unchanged. Actual async pool32x4 four poses plus original3million and multi-chunk6million GPU field comparisons, cancellation/lateGPUfault/teardown and explicit32/96 work counts. Equal matrices, changed-bit/negative-zero, incompatible bone counts and standalone subsequent update must retain original results and GL state. Normal source7 owner/workers, reference/main/shadow/device/resize/pending frame checks remain; isolated120warm600frame x3 and all parent budgets unchanged."
+}

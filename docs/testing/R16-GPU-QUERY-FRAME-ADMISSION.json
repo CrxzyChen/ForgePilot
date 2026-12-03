@@ -1,0 +1,201 @@
+{
+  "identity": "r16-gpu-query-frame-admission/1",
+  "date": "2026-10-10",
+  "status": "FROZEN_BEFORE_FIRST_EXECUTION",
+  "chrome": "152.0.7977.65",
+  "perfetto": "9c7ce42050379be8c24a270f395e00c7347965cb",
+  "parentAudit": "artifacts/engine-functional/r16-canvas-gpu-device-trace/audit-meu29e72/result.json",
+  "sourceReview": "artifacts/engine-functional/r16-gpu-frame-context-source/review-rjcy7knf/sources.json",
+  "queryDecoder": "scripts/engine/check-r16-canvas-gpu-device-trace-evidence.py",
+  "trace": "artifacts/engine-functional/r16-canvas-gpu-device-trace/focused-m41n7m_r/gpu-device-trace.json",
+  "collectionObservation": "artifacts/engine-functional/r16-canvas-gpu-device-trace/focused-m41n7m_r/gpu-device-trace-result.json",
+  "deviceEvents": 808,
+  "serviceEvents": 875,
+  "categories": [
+    "disabled-by-default-gpu.device",
+    "disabled-by-default-gpu.service"
+  ],
+  "requiredStats": [
+    "track_event_parser_errors",
+    "track_event_tokenizer_errors",
+    "track_event_invalid_timestamp",
+    "track_event_dropped_packets_outside_of_range_of_interest",
+    "thread_descriptor_skipped_incremental_state_invalid",
+    "packet_skipped_seq_needs_incremental_state_invalid",
+    "track_descriptor_invalid_child_ordering",
+    "flow_invalid_id",
+    "slice_drop_overlapping_complete_event",
+    "traced_final_flush_failed",
+    "traced_flushes_failed",
+    "trace_sorter_negative_timestamp_dropped",
+    "interned_data_skipped_incremental_state_invalid"
+  ],
+  "sourceFacts": [
+    {
+      "id": "raster-context-label",
+      "source": "artifacts/engine-functional/r16-gpu-frame-context-source/review-rjcy7knf/context_provider_command_buffer.cc",
+      "firstLine": 336,
+      "lastLine": 341,
+      "requiredTokens": [
+        "ContextTypeToString",
+        "\"%s-%p\"",
+        "raster_impl.get()",
+        "TraceBeginCHROMIUM(\"gpu_toplevel\""
+      ],
+      "meaning": "The exported name is a context type plus private client implementation pointer, set on context initialization. It contains no presented-frame identity."
+    },
+    {
+      "id": "gles-context-label",
+      "source": "artifacts/engine-functional/r16-gpu-frame-context-source/review-rjcy7knf/context_provider_command_buffer.cc",
+      "firstLine": 423,
+      "lastLine": 428,
+      "requiredTokens": [
+        "ContextTypeToString",
+        "\"%s-%p\"",
+        "gles2_impl_.get()",
+        "TraceBeginCHROMIUM"
+      ],
+      "meaning": "The GLES marker is also established after context setup, not per presented frame."
+    },
+    {
+      "id": "gpu-decoder-segments",
+      "source": "artifacts/engine-functional/r16-canvas-gpu-timestamp-source/review-1q4qv1wo/gpu_tracer.cc",
+      "firstLine": 196,
+      "lastLine": 242,
+      "requiredTokens": [
+        "BeginDecoding",
+        "for all active markers",
+        "GPUTrace",
+        "EndDecoding",
+        "finished_traces_.push_back"
+      ],
+      "meaning": "A persistent marker generates a fresh query segment for each decoding interval. Context name alone is neither a query/frame bijection nor a complete final composition pass."
+    },
+    {
+      "id": "independent-device-service-identities",
+      "source": "artifacts/engine-functional/r16-canvas-gpu-timestamp-source/review-1q4qv1wo/gpu_tracer.cc",
+      "firstLine": 53,
+      "lastLine": 109,
+      "requiredTokens": [
+        "local_trace_device_id_",
+        "local_trace_service_id_",
+        "trace_service_id_stack_",
+        "end_time -= 1"
+      ],
+      "meaning": "Device and service traces use separate counters/tracks. Their ordinal position or local ID does not establish a shared query identity; positive device end values are reduced by1us for export."
+    },
+    {
+      "id": "parser-error-resolving-descriptor",
+      "source": "artifacts/engine-functional/r16-gpu-frame-context-source/review-rjcy7knf/track_event_parser.cc",
+      "firstLine": 323,
+      "lastLine": 329,
+      "requiredTokens": [
+        "ResolveDescriptorTrack",
+        "track_event_parser_errors",
+        "return;"
+      ],
+      "meaning": "A descriptor resolution error may be counted with no event attribution in the exported aggregate."
+    },
+    {
+      "id": "parser-error-event-import",
+      "source": "artifacts/engine-functional/r16-gpu-frame-context-source/review-rjcy7knf/track_event_parser.cc",
+      "firstLine": 477,
+      "lastLine": 483,
+      "requiredTokens": [
+        ".Import()",
+        "!status.ok()",
+        "track_event_parser_errors"
+      ],
+      "meaning": "An event import failure increments the same aggregate counter."
+    },
+    {
+      "id": "parser-error-arguments",
+      "source": "artifacts/engine-functional/r16-gpu-frame-context-source/review-rjcy7knf/track_event_event_importer.h",
+      "firstLine": 1392,
+      "lastLine": 1399,
+      "requiredTokens": [
+        "continue parsing the other args",
+        "track_event_parser_errors"
+      ],
+      "meaning": "The same aggregate may also refer only to argument parsing. One count is not proof that a GPU interval was lost, nor proof that all GPU events are intact."
+    },
+    {
+      "id": "parser-stat-severity",
+      "source": "artifacts/engine-functional/r16-gpu-frame-context-source/review-rjcy7knf/stats.h",
+      "firstLine": 330,
+      "lastLine": 337,
+      "requiredTokens": [
+        "track_event_parser_errors",
+        "kInfo",
+        "kAnalysis",
+        "track_event_tokenizer_errors"
+      ],
+      "meaning": "This pinned Perfetto version declares the statistic informational. It is an unresolved parsing observation, not a classified data-loss event."
+    },
+    {
+      "id": "viz-draw-start-host-clock",
+      "source": "artifacts/engine-functional/r16-canvas-gpu-timestamp-source/review-1q4qv1wo/skia_output_surface_impl_on_gpu.cc",
+      "firstLine": 603,
+      "lastLine": 606,
+      "requiredTokens": [
+        "SetDrawTimings",
+        "base::TimeTicks::Now()"
+      ],
+      "meaning": "The draw timing start here uses the GPU service thread host clock; it is not a hardware GPU timestamp query."
+    },
+    {
+      "id": "viz-draw-fields",
+      "source": "artifacts/engine-functional/r16-gpu-frame-context-source/review-rjcy7knf/skia_output_device.cc",
+      "firstLine": 154,
+      "lastLine": 158,
+      "requiredTokens": [
+        "viz_scheduled_draw_ = submitted",
+        "gpu_started_draw_ = started"
+      ],
+      "meaning": "The stored fields preserve these supplied host timing values."
+    },
+    {
+      "id": "viz-swap-host-clock",
+      "source": "artifacts/engine-functional/r16-gpu-frame-context-source/review-rjcy7knf/skia_output_device.cc",
+      "firstLine": 255,
+      "lastLine": 285,
+      "requiredTokens": [
+        "swap_start = base::TimeTicks::Now()",
+        "swap_end = base::TimeTicks::Now()"
+      ],
+      "meaning": "Swap start/end fields are host elapsed timings, not GPU pass device duration."
+    },
+    {
+      "id": "viz-presented-frame-flow",
+      "source": "artifacts/engine-functional/r16-canvas-gpu-timestamp-source/review-1q4qv1wo/skia_output_surface_impl_on_gpu.cc",
+      "firstLine": 2366,
+      "lastLine": 2378,
+      "requiredTokens": [
+        "frame->data.swap_trace_id",
+        "STEP_BUFFER_SWAP_POST_SUBMIT",
+        "set_display_trace_id"
+      ],
+      "meaning": "The final composition submission does emit a frame display identity, but the observed context query events contain no shared identity binding to it."
+    }
+  ],
+  "inputs": {
+    "scripts/engine/check-r16-gpu-query-frame-admission.py": "ee7130fdf3e0d40ef1b303cddad4284011287343299c2c47d63976f96a1e8eea",
+    "scripts/engine/check-r16-canvas-gpu-device-trace-evidence.py": "09b07bc551a8442531545ce6552c68ecfba64afef86faf01a7969bc0a2de6168",
+    "artifacts/engine-functional/r16-canvas-gpu-device-trace/focused-m41n7m_r/gpu-device-trace.json": "8a1dbd4cd5e0cf5771b6cf225c128715b1ea08ecaa0173a065ec823f53157c42",
+    "artifacts/engine-functional/r16-canvas-gpu-device-trace/focused-m41n7m_r/gpu-device-trace-result.json": "7f397d0714d5247e97c01402f28edf12f5f8ed57f897d0e4237f18c86fbf0f9b",
+    "artifacts/engine-functional/r16-canvas-gpu-device-trace/audit-meu29e72/result.json": "68d92b8e6f6274cb7e6a1a14e23eb08b156fe102a1cccc7dd3b45add933b741a",
+    "artifacts/engine-functional/r16-gpu-frame-context-source/review-rjcy7knf/sources.json": "fa00472eb0772defcbaf61a7bc33d438331b1f4789ac5aef528ceb810d30351c",
+    "docs/testing/ROUND-16-CRITERIA.md": "23fd1f2f6ef4b567baa4f2e8eecddc1f48116c442f87ed91a505c90eca4f0cf2",
+    "artifacts/engine-functional/r16-gpu-frame-context-source/review-rjcy7knf/context_provider_command_buffer.cc": "08a877e7a24763c07f9fb3393adf62ac8a70df143d4625d8487c9e06a36fedb8",
+    "artifacts/engine-functional/r16-canvas-gpu-timestamp-source/review-1q4qv1wo/gpu_tracer.cc": "c204af987e14034495c99c490ed3aaf990a0f99aa28ef7194588f231b20aa31d",
+    "artifacts/engine-functional/r16-gpu-frame-context-source/review-rjcy7knf/track_event_parser.cc": "08e8bc8a290c029e6d9b9a2bf6e1156571b1fa6ddf52aad96bf11ca519586023",
+    "artifacts/engine-functional/r16-gpu-frame-context-source/review-rjcy7knf/track_event_event_importer.h": "4acd961f85ccc65818e2be8d25da7fc51f4c4487e00da773de6e03c909391c57",
+    "artifacts/engine-functional/r16-gpu-frame-context-source/review-rjcy7knf/stats.h": "6c7072c5d63cc914089084c435d0eb04fe97aaf3fc3d6c85630d575aea3db902",
+    "artifacts/engine-functional/r16-canvas-gpu-timestamp-source/review-1q4qv1wo/skia_output_surface_impl_on_gpu.cc": "9c8eef472741d60657d34a121a24c7cabe32c5560474fc5e4272f4363b4509f0",
+    "artifacts/engine-functional/r16-gpu-frame-context-source/review-rjcy7knf/skia_output_device.cc": "a84a4e54a74b3d464df92ec29b4dded01f551c750111a11602496b463d741826"
+  },
+  "output": "artifacts/engine-functional/r16-canvas-gpu-device-trace",
+  "scope": "Read-only re-evaluation of the exact focused current ordinary Studio export and matching pinned upstream source. Preserve prior observed-query capability PASS and11 original corruptions; they do not check complete export semantics. CDP dataLossOccurred=false coexists with one informational Perfetto track_event_parser_errors count. The aggregate cannot attribute this to query loss or to arguments; both parser branches are retained. Strictly recompute808 device events/370 intervals/69 unknown-duration points/439 scopes and875 service events/438 scopes. The difference is not assigned a cause or repaired by ordinal/nearest-time matching. Context type/private-pointer labels are created at context initialization and segmented per decoder interval, with separate device/service tracks. Viz draw/swap host timings cannot replace GPU queries. Actual export completeness and main-pass/frame admission FAIL; original GPU budget NOT_RUN,qualifiedFrames0. Twelve detached missing/type/loss/parser controls plus one all-zero synthetic check only protect this boundary; none replaces measured data. No extra workloads, app/backend/system changes, privileged captures, publication, original case edits, formal progress or R17 approval.",
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

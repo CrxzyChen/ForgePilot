@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { deflateSync, inflateSync } from 'node:zlib';
@@ -265,6 +265,15 @@ try {
   assert.equal(report.framesPresented, 5);
   assert.equal(report.capturedGpuFrame, true);
   assert.equal(report.renderer, 'wgpu-surface');
+  assert.equal(report.staticMeshResources.textureWork.read_attempts, 1);
+  assert.equal(report.staticMeshResources.textureWork.decoded_images, 1);
+  assert.equal(report.staticMeshResources.textureWork.gpu_uploads, 1);
+  assert.equal(report.staticMeshResources.backgroundTextureReads.submitted, 1);
+  assert.equal(report.staticMeshResources.backgroundTextureReads.delivered, 1);
+  assert.equal(report.staticMeshResources.cpuResourcePool.worker_limit, 2);
+  assert.equal(report.staticMeshResources.cpuResourcePool.queue_capacity, 8);
+  assert.equal(report.staticMeshResources.cpuResourcePool.active, 0);
+  assert.equal(report.staticMeshResources.cpuResourcePool.queued, 0);
   const frame = readRgbaPng(output);
   console.log(
     JSON.stringify({
@@ -367,6 +376,13 @@ try {
     ),
   );
   passed = true;
+  if (process.env.AIGAME_PLAYER_WINDOW_ARTIFACTS) {
+    cpSync(temporary, resolve(process.env.AIGAME_PLAYER_WINDOW_ARTIFACTS), {
+      recursive: true,
+      errorOnExist: true,
+      force: false,
+    });
+  }
 } finally {
   assert.equal(dirname(resolve(temporary)), resolve(tmpdir()));
   if (passed) rmSync(temporary, { recursive: true, force: true });

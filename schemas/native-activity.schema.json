@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "native-activity.schema.json",
+  "$comment": "Compiler and Runtime bind focus, systems and cell IDs. Activity/2 and /3 require global Behavior/3 template systems. Activity/3 maps regional prefab instance IDs to their home cells.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "focus", "cells", "systems"],
+  "properties": {
+    "version": { "enum": ["native-activity/1", "native-activity/2", "native-activity/3"] },
+    "residents": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/id" }
+    },
+    "focus": { "$ref": "#/$defs/id" },
+    "cells": {
+      "type": "array", "minItems": 1, "maxItems": 256,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "min", "max"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "min": { "$ref": "#/$defs/point" },
+          "max": { "$ref": "#/$defs/point" }
+        }
+      }
+    },
+    "systems": {
+      "type": "object", "minProperties": 1, "maxProperties": 256,
+      "additionalProperties": {
+        "type": "array", "minItems": 1, "maxItems": 32, "uniqueItems": true,
+        "items": { "$ref": "#/$defs/id" }
+      }
+    }
+  },
+  "if": { "properties": { "version": { "const": "native-activity/3" } } },
+  "then": { "properties": { "residents": true }, "required": ["residents"] },
+  "else": { "properties": { "residents": false } },
+  "$defs": {
+    "id": { "type": "string", "maxLength": 256, "pattern": "^[A-Za-z0-9_./-]+:[A-Za-z0-9_:./-]+$" },
+    "point": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": { "type": "number", "minimum": -100000, "maximum": 100000 }
+    }
+  }
+}

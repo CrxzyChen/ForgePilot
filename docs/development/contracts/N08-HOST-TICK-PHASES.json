@@ -1,0 +1,8 @@
+{
+  "identity": "n08-host-tick-phases/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "before": "artifacts/engine-product/N08/studio-engine-profile-prepared-O20aOW/capture-1e8tq9/query-trace.json",
+  "finding": "Tick150 overload at main9138.15ms precedes first periodic query at10697.87ms; previous paused-tick1 snapshot ended6567.84ms. No query was in flight near this overload. Periodic refresh is not the trigger of this recorded failure.",
+  "method": "Extend isolated build scalar trace to scheduled advance callback, final committed publication emit, and scheduler complete acknowledgement. Main monotonic clock, exact original calls/arguments/order/errors unchanged, no payload retention or extra runtime requests. Bound at4096 scalar rows; dropped count stays explicit. Flush only at existing retirement. Keep query rows, original600warm/3600window and100ms overload protection. One actual ordinary current mixed attempt; no profiler during phase capture.",
+  "scope": "Inclusive main wall-time phases overlap: emit is within scheduled advance; scheduler acknowledgement follows it. Do not sum overlapping phases or infer GPU/simulation CPU from wall duration. Trace overhead is retained, not subtracted; successful diagnostic does not replace performance qualification."
+}

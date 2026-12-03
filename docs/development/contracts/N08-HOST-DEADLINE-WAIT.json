@@ -1,0 +1,26 @@
+{
+  "identity": "n08-host-deadline-wait/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": {
+    "window": "artifacts/engine-functional/N08/studio-window-commit-clock/run-e29gzL/result.json",
+    "dispatch": "artifacts/engine-functional/N08/schedule-dispatch-jitter/run-VrS7Gh/result.json",
+    "boundProgress": "artifacts/engine-product/N08/studio-window-clock-progress-lnn3ldya/result.json",
+    "observed": "Actual Studio commit gap P95 30.5294ms; unchanged native port with immediate completion, no game, gap P95 30.5935ms. These identify a path, not a unique OS primitive cause."
+  },
+  "sourceBasis": {
+    "toolchain": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+    "url": "https://raw.githubusercontent.com/rust-lang/rust/1.91.1/library/std/src/sys/thread/windows.rs",
+    "interpretation": "Windows std::thread::sleep attempts a high-resolution waitable timer, with standard Sleep fallback on error. Precision is not guaranteed; actual before/after native port and ordinary-window evidence is required."
+  },
+  "change": "Only the native game-runtime --host-schedule process adapter changes. On Windows, a pending deadline first checks the bounded command receiver; if empty, sleep for min(remaining deadline, one existing PERIOD_NS), then check the command receiver again. Queued control is consumed before recomputing admission. An empty post-wait receiver causes the unchanged pure core to re-evaluate actual monotonic time. In-flight/paused/failed/overloaded states block on commands without periodic timeout wakeups. Other platforms keep interruptible recv_timeout for deadlines.",
+  "bounds": "No spin, global timer resolution, priority/power settings, unsafe code, new dependency, new thread, new process or new public protocol. Existing input reader, capacity8 command channel and frame512 limit remain. Windows control dispatch may wait for the current requested sleep, capped at one16.666667ms period, plus uncontrolled OS scheduling delay; this is not a hard real-time guarantee. No 1ms polling or idle wake loop. Continuous deadline wake work remains one scheduled wait per turn; queued commands bypass sleeping.",
+  "preserved": "HostSchedule PERIOD_NS/MAX_DEBT_NS/YIELD_NS/MAX_CATCH_UP, ordered single-flight permits, failed sessions, explicit reset, discarded-permit frontier restoration, overload debt, adapter lifecycle and all existing protocol assertions remain unchanged. Wall clock stays outside authoritative headless simulation. Sleep does not establish performance acceptance.",
+  "validation": [
+    "Refresh required actual Rust regression before editing Rust behavior, retaining ignored device cases and original assertions.",
+    "Deterministic wait-boundary tests: queued command avoids sleep, command arriving during sleep wins over timeout, disconnected input retires without sleeping, empty wake returns for core re-evaluation, sleep capped at existing period.",
+    "Targeted game-runtime binary and pure host_schedule tests; original real native adapter and protocol checks with unchanged assertions, current build and source bindings.",
+    "Repeat same720 immediate-completion diagnostic and fixed600 intervals; report actual timing without lowering old budgets or treating permits as game ticks.",
+    "Rebuild current ordinary isolated Electron and required companion binaries, replay existing actual-window test and all12 negative controls; compare commit gaps and record any remaining renderer cadence issue separately."
+  ]
+}

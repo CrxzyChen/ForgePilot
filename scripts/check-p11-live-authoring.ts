@@ -2,11 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-import {
-  CodexProcessManager,
-  type CodexStudioState,
-} from '../studio/electron/codex-process-manager.ts';
-import { StudioChangeSetService } from '../studio/workspace/studio-change-set-service.ts';
+import { CodexProcessManager, type CodexStudioState } from '../studio/electron/codex-process-manager.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
 
 const repository = resolve(process.cwd());
@@ -89,7 +86,7 @@ This layout is deliberate: a victory replay fires right on Tick 0 to remove the 
   assert.match(sourceAfter, /"game:wave-spawner"/u);
   assert.match(sourceAfter, /"game:base"/u);
   assert.match(sourceAfter, /"game:terrain"/u);
-  assert.equal(changes.test(proposed.id).status, 'tested');
+  assert.equal((await changes.test(proposed.id)).status, 'tested');
   console.log(
     JSON.stringify({
       ok: true,

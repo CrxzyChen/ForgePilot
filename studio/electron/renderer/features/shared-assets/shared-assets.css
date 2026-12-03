@@ -1,0 +1,554 @@
+.shared-asset-dialog {
+  width: min(1060px, calc(100vw - 48px));
+  height: min(760px, calc(100vh - 48px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-size: 11px;
+  overflow: hidden;
+}
+.shared-asset-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.shared-asset-dialog::backdrop {
+  background: var(--bg);
+  opacity: 0.7;
+}
+.shared-asset-dialog > header,
+.shared-asset-toolbar,
+.shared-asset-dialog > footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--line);
+}
+.shared-asset-dialog > header {
+  justify-content: space-between;
+  background: var(--surface-2);
+}
+.shared-asset-dialog > header strong {
+  font-size: 12px;
+}
+.shared-asset-dialog > header small {
+  display: block;
+  margin-top: 4px;
+}
+.shared-asset-dialog small,
+.shared-asset-dialog p,
+.shared-asset-dialog dt {
+  color: var(--muted);
+}
+.shared-asset-dialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 4px 8px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.shared-asset-dialog button:hover:not(:disabled) {
+  background: var(--surface-3);
+}
+.shared-asset-dialog button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.shared-asset-dialog button:focus-visible,
+.shared-asset-dialog input:focus-visible,
+.shared-asset-dialog select:focus-visible,
+.shared-asset-dialog textarea:focus-visible,
+.shared-asset-dialog summary:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+.shared-asset-dialog button[aria-pressed='true'],
+.shared-asset-dialog button.is-selected {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.shared-asset-dialog svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+.shared-asset-toolbar > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.shared-asset-body {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+}
+.shared-asset-body > aside {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 12px;
+  border-right: 1px solid var(--line);
+}
+.shared-asset-body > main {
+  min-width: 0;
+  overflow: auto;
+  padding: 14px;
+}
+.shared-asset-dialog input,
+.shared-asset-dialog select,
+.shared-asset-dialog textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+}
+.shared-asset-dialog select {
+  appearance: none;
+  color-scheme: dark;
+}
+.shared-asset-scopes {
+  display: flex;
+  gap: 5px;
+}
+.shared-asset-scopes button {
+  flex: 1;
+  padding-inline: 4px;
+  font-size: 10px;
+}
+.shared-asset-dialog .shared-asset-list {
+  --asset-row-height: 57px;
+  overflow-anchor: none;
+  max-height: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  overflow: auto;
+  min-height: 80px;
+}
+.shared-asset-dialog .shared-asset-list[data-origin='true'] { --asset-row-height: 74px; }
+.shared-asset-list::before, .shared-asset-list::after {
+  content: '';
+  display: block;
+}
+.shared-asset-list::before { height: var(--asset-before); }
+.shared-asset-list::after { height: var(--asset-after); }
+.shared-asset-list > li { height: var(--asset-row-height); }
+.shared-asset-list > li > button {
+  box-sizing: border-box;
+  height: calc(var(--asset-row-height) - 5px);
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  margin-bottom: 5px;
+  padding: 9px;
+  border-color: transparent;
+}
+.shared-asset-list strong,
+.shared-asset-list small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shared-asset-list small {
+  font-size: 10px;
+  margin-top: 4px;
+}
+.shared-asset-list button > span {
+  min-width: 0;
+}
+.shared-asset-list .shared-asset-origin {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shared-asset-catalog-errors {
+  min-width: 0;
+  max-height: 100px;
+  overflow: auto;
+}
+.shared-asset-catalog-errors summary {
+  color: var(--warning);
+  cursor: pointer;
+}
+.shared-asset-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.shared-asset-heading > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.shared-asset-heading select {
+  width: 140px;
+}
+.shared-asset-dialog h3 {
+  margin: 0 0 7px;
+  font-size: 12px;
+}
+.shared-asset-model canvas,
+.shared-asset-image,
+.shared-asset-placeholder {
+  width: 100%;
+  height: 260px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  box-sizing: border-box;
+}
+.shared-asset-image {
+  object-fit: contain;
+}
+.shared-asset-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.shared-asset-detail dl {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 6px;
+}
+.shared-asset-detail dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.shared-asset-dialog details {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.shared-asset-dialog summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.shared-asset-dialog main ul {
+  padding-left: 16px;
+  max-height: 150px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.shared-asset-dialog pre {
+  max-height: 180px;
+  overflow: auto;
+  font-size: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.shared-asset-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.shared-asset-empty {
+  padding: 50px 20px;
+  text-align: center;
+}
+.shared-asset-empty > svg {
+  width: 28px;
+  height: 28px;
+  color: var(--faint);
+  margin-bottom: 16px;
+}
+.shared-asset-publish label {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0;
+  color: var(--muted);
+}
+.shared-asset-publish textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+.shared-asset-review {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.shared-asset-review li {
+  padding-block: 3px;
+}
+.shared-asset-review li small {
+  margin-left: 8px;
+}
+.shared-asset-review > button {
+  margin-right: 6px;
+}
+.shared-material-swatch {
+  display: block;
+  width: 80px;
+  height: 80px;
+  border: 1px solid var(--line-strong);
+  margin-bottom: 8px;
+  border-radius: 50%;
+}
+.shared-material-preview small {
+  display: block;
+  margin-block: 8px;
+}
+.shared-audio-preview {
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+}
+.shared-audio-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.shared-audio-heading strong {
+  overflow-wrap: anywhere;
+}
+.shared-audio-heading span,
+.shared-audio-format,
+.shared-audio-time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.shared-audio-preview .shared-asset-actions {
+  align-items: center;
+}
+.shared-audio-preview > output,
+.shared-audio-preview > small {
+  display: block;
+  margin-top: 8px;
+}
+.shared-asset-dialog .shared-audio-error {
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+.shared-asset-dialog > footer {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  min-height: 35px;
+  box-sizing: border-box;
+}
+.shared-asset-dialog > footer p {
+  margin: 0;
+  max-height: 100px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--danger);
+}
+@media (max-width: 1000px) {
+  .shared-asset-body {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+  .shared-asset-model canvas,
+  .shared-asset-image,
+  .shared-asset-placeholder {
+    height: 210px;
+  }
+}
+.library-manager .shared-asset-toolbar > select {
+  flex: 1;
+  min-width: 160px;
+  width: auto;
+}
+.library-manager .shared-asset-toolbar > button {
+  flex-shrink: 0;
+}
+.library-manager > header strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.library-manager .library-danger {
+  color: var(--danger);
+}
+.library-manager .library-material-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.library-manager .library-material-fields input[type='color'] {
+  min-height: 30px;
+}
+.library-manager .shared-asset-publish > p {
+  overflow-wrap: anywhere;
+}
+.library-manager .shared-asset-detail dl {
+  font-size: 11px;
+}
+.library-manager .shared-asset-review {
+  margin-top: 0;
+}
+.environment-fields fieldset,
+.environment-application fieldset {
+  border: 1px solid var(--line);
+  padding: 10px;
+  margin: 10px 0;
+  min-width: 0;
+}
+.environment-parameters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+.environment-parameters label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.environment-application {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.environment-fields input[type='checkbox'],
+.environment-application input[type='checkbox'] {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.shared-asset-publish .environment-fields label:has(> input[type='checkbox']),
+.shared-asset-publish.environment-application
+  label:has(> input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.environment-samples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.environment-samples figure {
+  margin: 0;
+  min-width: 0;
+}
+.environment-samples img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+}
+.environment-samples figcaption {
+  color: var(--muted);
+  font-size: 11px;
+}
+.shared-animation-preview > label {
+  display: grid;
+  gap: 5px;
+  margin-block: 8px;
+  color: var(--muted);
+}
+.shared-animation-preview > output,
+.shared-animation-preview > small {
+  display: block;
+  margin-block: 8px;
+  color: var(--muted);
+}
+.shared-animation-samples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.shared-animation-samples figure {
+  margin: 0;
+  min-width: 0;
+}
+.shared-animation-samples img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+}
+.shared-animation-samples figcaption {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.shared-version-change {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+  overflow-wrap: anywhere;
+}
+.shared-version-change fieldset {
+  border: 1px solid var(--line);
+  padding: 10px;
+  margin: 10px 0;
+  min-width: 0;
+}
+.shared-version-change .shared-version-instance {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px;
+  margin: 4px 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+.shared-version-instance:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.shared-version-instance:hover:has(input:not(:disabled)) {
+  background: var(--surface-3);
+}
+.shared-version-instance input[type='checkbox'] {
+  width: auto;
+  min-height: 0;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+.shared-version-instance strong,
+.shared-version-instance small,
+.shared-version-hashes {
+  display: block;
+}
+.shared-version-status {
+  display: block;
+  margin-block: 8px;
+  color: var(--muted);
+}
+.shared-version-instance strong {
+  color: var(--text);
+}
+.shared-version-instance small {
+  margin-top: 4px;
+}
+.shared-version-change fieldset:disabled {
+  opacity: 0.6;
+}
+.shared-version-change .shared-version-error,
+.shared-version-change .shared-version-error p {
+  color: var(--danger);
+}
+.shared-version-change .shared-version-notice {
+  color: var(--warning);
+}
+.shared-version-change dl {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 6px;
+}
+.shared-version-change dd {
+  margin: 0;
+}

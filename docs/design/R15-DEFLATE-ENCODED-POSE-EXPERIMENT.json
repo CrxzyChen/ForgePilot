@@ -1,0 +1,9 @@
+{
+  "identity": "r15-deflate-encoded-pose-experiment/1",
+  "parent": "r15-native-encoded-pose-forwarding-experiment/1",
+  "frozen": true,
+  "basis": "DeLZ6H current lazy encoded consumer plus forwarding is1.4849–1.5709ms versus current JSON owning plus forwarding2.0365–2.1434ms, but encoded transport grows from261735 to409412bytes. Native producer and queue/pipe costs remain NOT_RUN. Before any integration, measure whether bounded lossless numeric compression removes that transfer expansion.",
+  "experiment": "Actual full32actor parent epochs, all F64 bits retained. Diagnostic format uses fixed declared raw byte length, canonical base64 deflate-raw payload and unchanged complete semantic descriptor. Node compression level1 producer cost is measured separately and is not Rust/native CPU. Consumer validates exact fields, raw/compressed bounds, canonical base64, full stream consumption, decompressed size and every original encoded number/semantic constraint; bounded maxOutputLength prevents decompression expansion beyond963072bytes. Preserve all signed zero bits. Compare full fields and forwarding against originals, then alternate three120warm600measured Node consumer runs per object/packed/compressed route.",
+  "negativeCases": "Unknown/extra fields, invalid/oversized raw length, invalid base64 or stream, truncated/trailing compressed data, output-limit expansion and malformed late actor. No partial pose or prior packet mutation.",
+  "qualification": "OFFLINE_ONLY_NOT_DELIVERED. Installed Rust/SDK/host/Player/protocol unchanged. Native encoding/real pipe/CPU/input/RSS NOT_RUN; successful experiment does not approve or claim default capability."
+}

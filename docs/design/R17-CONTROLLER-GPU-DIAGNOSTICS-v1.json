@@ -1,0 +1,19 @@
+{
+  "identity": "r17-controller-gpu-diagnostics/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases": ["P88-02-C1", "P88-02-C3", "P88-02-C4"],
+  "selection": "Explicit native-player-control/6 retains control/5 operations and schemas, and adds read-controller-gpu. Older versions reject the new operation. Native support alone does not register Studio, MCP or guest capabilities.",
+  "scope": "The next actual ordinary resident controller submission's morph/skin and validate/pack compute passes, across its actual updated actors and parts. This is submission attribution, not the currently displayed frame or complete GPU frame timing. Do not force a refresh, change cadence, wait on window dispatch, or relabel a reused output as new computation.",
+  "ownership": "One existing two-second request slot, no default collection or history. A held/no-change submission leaves the request pending until actual work or expiry; no controller rejects explicitly. Allocate four timestamp queries and two32-byte buffers only when an active request accompanies actual changed work. Asynchronous mapping, cancellation, device loss, teardown and delayed old callbacks cannot retain or replace a newer request. Observe failure without altering authoritative state or publishing an invalid GPU candidate.",
+  "data": "native-player-controller-gpu/1 returns exact source session/revision/scene/Tick, device generation/backend, controller/base and part semantic resource references/hashes, actual updated instance IDs, actual part-deformation count and two named pass records with decimal-string rawStart/rawEnd, timestampPeriodNs and durationMs. Integer subtraction precedes float conversion. At most32 actors and4 parts; no public pointer, array index or buffer identity. Pass costs aggregate their listed inputs, not apportioned actor costs. Source Tick is submission input Tick, not display or publication Tick.",
+  "bounds": "Retain4096-byte input,540672-byte outer reply and2-second native deadline. Controller data <=16384 bytes; excess metadata rejects observation without changing the normal submission. Timestamp-unavailable, callback/map failure, source replacement and closed renderer remain explicit errors. Uploads, other animation paths, queue waits, rendering/presentation/compositor and physical scanout are excluded.",
+  "validation": [
+    "Preserve the prior executable and sources; the same ordinary two-window actor must first fail the new explicit control/6 selection.",
+    "Real timestamp-query tests cover actual two-stage dispatch, integer duration arithmetic, absent consumer, held work, expiry, late callback and device loss; retain all original assertions.",
+    "Ordinary controller window returns two requested compute observations with source and resource hashes checked against the fixture; ordinary non-controller window explicitly refuses. Existing renderer/main-shadow/decode/audio operations and witnessed close remain checked.",
+    "Verify actual unchanged controller output/cadence work with observation off/on; observation must not force work or affect source/authoritative state. Native protocol, dependency guard and targeted current-source checks must pass."
+  ],
+  "hostDelivery": "NOT_IMPLEMENTED_IN_NATIVE_PHASE",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

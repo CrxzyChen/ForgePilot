@@ -1,0 +1,10 @@
+{
+  "identity": "r16-workspace-git-scope/1",
+  "status": "FROZEN_BEFORE_PRODUCT_FIX",
+  "parent": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+  "problem": "Ordinary Workbench opened on a subdirectory runs unscoped git status. Porcelain paths are repository-relative regardless of status.relativePaths, so sibling files enter the retained map while project-local lookups miss. R16 neutral fixtures under ignored artifacts can consequently read unrelated parent-repository status. Contribution to input latency/RSS is unmeasured.",
+  "contract": "Refresh queries only the selected workspace subtree with an explicit literal pathspec. Discover current repository prefix on each refresh and strip it from machine-readable NUL porcelain destinations. Do not cache repository ownership across refresh because a new nested repository can be initialized. No path outside the selected subtree enters the map. Preserve root-repository behavior, tracked/deleted/untracked/rename and unusual legal filename handling, no-Git empty fallback, shared in-flight refresh promise and disposal cancellation. No shell-built commands or Git writes in production.",
+  "baseline": "Actual isolated Git repository with1200unrelated sibling files and a nested Chinese/space path project. Retain all fixture files. Query output and argv are observed in-process without changing replies. Baseline must preserve wrong-scope/wrong-relative-path evidence before implementation.",
+  "cases": ["repository-root statuses and NUL rename parser", "nested workspace relative identities and no sibling status payload", "local Git display settings cannot change protocol", "new nested repository detected on next refresh", "unavailable repository fallback", "shared pending promise and disposal cancellation"],
+  "limits": "This is Git query correctness and bounded scope, not measured UI latency/RSS improvement. Existing nine-run Studio input failures and six30cycle memory failures stay preserved; fresh relevant measurements are required before any promotion. No Git installation, release or user repository mutation."
+}

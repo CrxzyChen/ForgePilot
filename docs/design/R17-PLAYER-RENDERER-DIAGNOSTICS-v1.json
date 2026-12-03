@@ -1,0 +1,17 @@
+{
+  "identity": "r17-player-renderer-diagnostics/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "scope": "Versioned native-player-control/2 adds explicit read-renderer-resources. Keep control/1 selection, envelopes and operations unchanged. Native full-window entry first; ordinary Studio/MCP delivery must follow and is not inferred from native evidence.",
+  "ownership": "One pipe request at a time. Dispatch a bounded one-shot request to the actual window owner; sample only after successful normal renderer submission using that frame's actual draw items, actual renderer caches and source snapshot Tick. No snapshot cache or per-frame resource walk when no request is pending. Pipe waits and reply serialization stay outside window dispatch. Timeout cancels the observation; stale queued requests cannot produce a later successful reply.",
+  "data": "Observed Tick/frame/device generation and source snapshot identity; content hash/project-path attribution for admitted mesh and texture sources; unique static allocation payload and separate retained dynamic output groups; original renderer upload/read/cache-hit counters. Shared allocations count once. Unknown or generated source attribution remains explicit, never invented. Resource payload bytes exclude targets, driver overhead and physical VRAM. Upload counts are work counters, not GPU execution durations or upload timestamps.",
+  "bounds": "At most 256 allocation records, 32 source aliases per record, 8192 draw-item references inspected and 524288 serialized data bytes; overflow/truncation is visible and does not suppress aggregate payload totals. Source paths max1024 UTF-8 bytes and lowercase SHA256 only. One outstanding observation, 2 second response deadline; cancelled/closed/unavailable/rejected outcomes are explicit. No gameplay writes, Tick control, unbounded queues or additional GPU readback.",
+  "acceptance": [
+    "Freeze original executable rejection of control/2 with the same two neutral projects before implementation.",
+    "Actual window presentations then two on-demand snapshots, matching owner/source revision and monotonic frame, nonzero real GPU payload, content addresses checked against fixture bytes where available, aggregate and unique allocation accounting, normal witness plus actual exit0.",
+    "Preserve original control/1 and decoder behavior; reject stale owner/version/unknown fields; unit checks for cancellation, deadline, shared allocation accounting and bounded/truncated reporting. Validate source and executable identities and real dependency guard."
+  ],
+  "limitations": "Native request delivery is one implementation step toward ordinary human/MCP/GUI diagnostics. Per-resource GPU timing, upload Tick/field attribution, complete three-preset authoring journey, physical input/DPI, observer overhead and memory/performance qualification remain unaccepted. Second physical audio endpoint stays deferred. No installation or publication.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

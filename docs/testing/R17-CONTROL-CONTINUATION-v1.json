@@ -1,0 +1,15 @@
+{
+  "identity": "r17-control-continuation/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "originalActor": "scripts/check-r10-native-studio-control.ts",
+  "originalFailure": "artifacts/engine-functional/r17-compile-state-diagnostics/verification/original-control-before.json",
+  "currentTestContract": "schemas/native-project-test.schema.json",
+  "currentExecutionActor": "scripts/check-r10-native-test-execution.mjs",
+  "currentPreservationContract": "docs/design/R17-DEFERRED-COMMAND-RUNNERS-v1.json",
+  "scope": "Execute the unchanged original native Studio control assertions past the known historical test.run-unavailable conflict, without editing the original actor, replacing its assertion, restoring unavailable behavior or reporting the old suite PASS.",
+  "adaptation": "Wrap exactly the historical assertion in a narrow AssertionError catch that requires the original expected NATIVE_STUDIO_COMMAND_UNSUPPORTED and actual TEST_SUITE_EMPTY codes, then retain it as an executed historical FAIL. All other assertions remain byte-identical and fatal. Give outputs a separate directory and explicit scoped status. Preserve source transformation and exact hashes. If any other assertion fails, the current continuation fails.",
+  "coverage": "Original opening cancellation, source control/input/ordered Ticks, invalid input/stale guards, restart/queue limit, continuous pause/resume, concurrent starts, bad manifest rejection, active native cancellation, actual source MCP input/retirement and script file/system diagnosis. The original game-project/2 fixture remains a supported selected content contract, not a claim about all three R17 presets or GUI delivery.",
+  "timeoutMs": 45000,
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

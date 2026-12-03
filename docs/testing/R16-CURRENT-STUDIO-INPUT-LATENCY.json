@@ -1,0 +1,16 @@
+{
+  "identity": "r16-current-studio-input-latency/1",
+  "status": "FROZEN_BEFORE_CURRENT_MEASUREMENT",
+  "parent": "docs/testing/R16-STUDIO-INPUT-LATENCY.json",
+  "measurementParent": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+  "fixtureUpdate": {
+    "before": "artifacts\\engine-functional\\r16-current-studio-input-latency\\driver-before-clock-fixture.ts",
+    "sha256": "2cb0a680875a4dba4d03607463759cb3d1b80acfb5edf748acaa6cd57e173b0b",
+    "after": "scripts\\engine\\check-r16-studio-input-latency.ts",
+    "change": "Only copy and bind current debug studio-host-clock.exe beside Release runtime in the disposable ordinary installation. RuntimeControlService resolves this binary beside game-runtime.exe. No assertion,probe,metric,scale,observer,timeout or workload changes."
+  },
+  "sourcePlayer": "artifacts/engine-functional/R16/player-input-latency/run-eRylwR/result.json",
+  "runtimeBuild": "artifacts/engine-functional/R16/release-runtime-build/run-PSXkqB/result.json",
+  "matrix": "Original one fresh completeWorkbench build plus9independent parents at actualChromiumDPR1/1.5/2,3repetitions each,120warmTicks,32voices and20acceptedpointer/Enter/Space inputs. Original100msP95 budget; every sample retained. No builds/checks overlap samples.",
+  "scope": "Current semanticinput/composedpixels only. Physicalkeyboard-to-photon is explicitlyoutside frozenR16metric. CurrentRSS116.921875MiBfailure,actual144DPIPlayergap andallother frozenrequirements remain. No product source change,OSscale,install,publish oruserclientrestart."
+}

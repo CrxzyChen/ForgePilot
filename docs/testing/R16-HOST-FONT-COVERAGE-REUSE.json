@@ -1,0 +1,10 @@
+{
+  "identity": "r16-host-font-coverage-reuse/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "parent": "docs/architecture/0027-framework-owned-runtime-performance.md",
+  "hypothesis": "loadNativeUiFontV2 allocates full17834600bytefontplusEOF byte and reparsescmap at everysuccessful same-pathhostadmission,evenaftervalidcoveragealreadyexists. RepeatedNativeUiSessionSource admission invokes thispath. Reuseonlyimmutablecoverage afterfreshfull-bytehashverification toremove recurring fullfont allocations. Allocation reduction doesnotprovecauseorRSSbenefit.",
+  "cache": "One module-owned successful canonicalpath/constantpinnedhash coverageentry. Noencodedfontretained. Newadmission wrapper eachcall remainsWeakSetauthenticated. Warmread stat andeverybyteplusEOF using<=65536exclusive scratch;rejectsize/hash/readerrors;no fallbackonerror. Cold/differentpath retainsoriginalfullread/parse andexactscratchretirement;successfuldifferentpathreplacesentry.",
+  "baseline": "30samepathadmissions with Buffer.alloc backing-size instrumentation;expect1fullfont allocation and29bounded scratchallocations. BaselineexpectedFAIL30fullallocations. Bindoriginalsource andalltests. Read everyUnicode scalar against independentlyparsedcoldcoverage,retain distinctauthenticatedwrappers andfrozenresults.",
+  "negatives": "Warm same-size mutationrestoringmtime,shrink,growth,missingpath,directory/unrecognizedwrapper reject;exactrestoration succeeds aftereachfailure. Alternatevalidpath evicts singleentry andreturntofirstpathcoldreads;failedotherpathdoesnotpoisonresident. Originalscratch-retirement/resource/fontprofile assertions preserved.",
+  "limits": "No metadata-only identitycheck,validationbypass,OSsettings,installationorpublication. No numericalRSSclaimuntilcurrentordinaryStudio sixcycle diagnosticandapplicableoriginal30cyclequalification. Previous138.04296875MiBRSSFAIL stays."
+}

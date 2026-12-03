@@ -1,0 +1,185 @@
+{
+  "version": "r10-framework-migration/1",
+  "identity": "r10-architecture/1",
+  "testMapping": "docs/design/R10-TEST-RECONCILIATION.json",
+  "testIdentityPolicy": "All mapped entries are source identities, not mandatory functional passes. Existing defects/gaps are deferred; affected supported behavior remains mandatory. Preserve originId when a file or assertion representation changes.",
+  "baseline": {
+    "inventory": "artifacts/r10-architecture/inventory/run-9WZGcN/ownership.json",
+    "testIndex": "artifacts/r10-architecture/inventory/run-9WZGcN/test-identities.json"
+  },
+  "rollback": {
+    "sourceSnapshot": {
+      "path": "artifacts/r10-architecture/baseline-2026-09-30/source-before-framework-migration.zip",
+      "sha256": "30fa30c4cb5c2018c7cb42995d151ee998bc98d5c5e495d810deea599acd958d",
+      "files": 4092
+    },
+    "restores": "Authoring/source/build configuration only; derive runtime and caches again.",
+    "doesNotRestore": [
+      "live-world",
+      "solver-session",
+      "external-I/O",
+      "user-approval-state"
+    ],
+    "failurePolicy": "Isolate failed sessions; source restore is not continuation guarantee."
+  },
+  "batches": [
+    {
+      "id": "P65-01",
+      "workKind": "sdk-source-relocation",
+      "sourceScope": [
+        "sdk/game-sdk/",
+        "templates/sdk/",
+        "studio/project/"
+      ],
+      "checks": [
+        "node scripts/check-r10-architecture-sdk-install.ts"
+      ],
+      "checkAvailability": "AVAILABLE",
+      "rollback": "Restore only this batch source files from baseline ZIP and subsequent reviewed source snapshots; rebuild derived binaries/caches. No solver, running VM or external I/O rollback claim."
+    },
+    {
+      "id": "P65-02",
+      "workKind": "contract-relocation",
+      "sourceScope": [
+        "schemas/",
+        "studio/contracts/"
+      ],
+      "checks": [
+        "node scripts/check-r10-architecture-contracts.ts"
+      ],
+      "checkAvailability": "AVAILABLE",
+      "rollback": "Restore only this batch source files from baseline ZIP and subsequent reviewed source snapshots; rebuild derived binaries/caches. No solver, running VM or external I/O rollback claim."
+    },
+    {
+      "id": "P65-03",
+      "workKind": "compiler-module-relocation",
+      "sourceScope": [
+        "studio/compiler/"
+      ],
+      "checks": [
+        "node scripts/check-r10-architecture-compiler.ts"
+      ],
+      "checkAvailability": "AVAILABLE",
+      "rollback": "Restore only this batch source files from baseline ZIP and subsequent reviewed source snapshots; rebuild derived binaries/caches. No solver, running VM or external I/O rollback claim."
+    },
+    {
+      "id": "P66-01",
+      "workKind": "host-module-relocation",
+      "sourceScope": [
+        "studio/runtime-host/"
+      ],
+      "checks": [
+        "node scripts/check-r10-architecture-host.ts"
+      ],
+      "checkAvailability": "AVAILABLE",
+      "rollback": "Restore only this batch source files from baseline ZIP and subsequent reviewed source snapshots; rebuild derived binaries/caches. No solver, running VM or external I/O rollback claim."
+    },
+    {
+      "id": "P66-02",
+      "workKind": "presentation-module-relocation",
+      "sourceScope": [
+        "studio/presentation/"
+      ],
+      "checks": [
+        "node scripts/check-r10-architecture-presentation.ts"
+      ],
+      "checkAvailability": "AVAILABLE",
+      "rollback": "Restore only this batch source files from baseline ZIP and subsequent reviewed source snapshots; rebuild derived binaries/caches. No solver, running VM or external I/O rollback claim."
+    },
+    {
+      "id": "P66-03",
+      "workKind": "control-wiring",
+      "sourceScope": [
+        "studio/commands/",
+        "studio/server/",
+        "studio/workspace/",
+        "studio/capabilities/"
+      ],
+      "checks": [
+        "node scripts/check-r10-architecture-control.ts"
+      ],
+      "checkAvailability": "AVAILABLE",
+      "rollback": "Restore only this batch source files from baseline ZIP and subsequent reviewed source snapshots; rebuild derived binaries/caches. No solver, running VM or external I/O rollback claim."
+    },
+    {
+      "id": "P67-01",
+      "workKind": "world-module-extraction",
+      "sourceScope": [
+        "crates/engine-core/",
+        "crates/engine-world/"
+      ],
+      "checks": [
+        "node scripts/check-r10-architecture-world.ts"
+      ],
+      "checkAvailability": "AVAILABLE",
+      "rollback": "Restore only this batch source files from baseline ZIP and subsequent reviewed source snapshots; rebuild derived binaries/caches. No solver, running VM or external I/O rollback claim."
+    },
+    {
+      "id": "P67-02",
+      "workKind": "guest-module-extraction",
+      "sourceScope": [
+        "crates/engine-script-quickjs/"
+      ],
+      "checks": [
+        "node scripts/check-r10-architecture-guest.ts"
+      ],
+      "checkAvailability": "AVAILABLE",
+      "rollback": "Restore only this batch source files from baseline ZIP and subsequent reviewed source snapshots; rebuild derived binaries/caches. No solver, running VM or external I/O rollback claim."
+    },
+    {
+      "id": "P67-03",
+      "workKind": "runtime-composition",
+      "sourceScope": [
+        "crates/engine-runtime/",
+        "crates/player/"
+      ],
+      "checks": [
+        "node scripts/check-r10-architecture-composition.ts"
+      ],
+      "checkAvailability": "AVAILABLE",
+      "rollback": "Restore only this batch source files from baseline ZIP and subsequent reviewed source snapshots; rebuild derived binaries/caches. No solver, running VM or external I/O rollback claim."
+    },
+    {
+      "id": "P68-01",
+      "workKind": "architecture-guard",
+      "sourceScope": [
+        "scripts/",
+        "docs/design/R10-ARCHITECTURE-PLAN.json"
+      ],
+      "checks": [
+        "node scripts/check-r10-architecture-guard.ts"
+      ],
+      "checkAvailability": "AVAILABLE",
+      "rollback": "Restore only this batch source files from baseline ZIP and subsequent reviewed source snapshots; rebuild derived binaries/caches. No solver, running VM or external I/O rollback claim."
+    },
+    {
+      "id": "P68-02",
+      "workKind": "test-and-instruction-organization",
+      "sourceScope": [
+        "tests/",
+        "fixtures/engine/",
+        "scripts/",
+        "AGENTS.md"
+      ],
+      "checks": [
+        "node scripts/check-r10-architecture-workflow.ts"
+      ],
+      "checkAvailability": "AVAILABLE",
+      "rollback": "Restore only this batch source files from baseline ZIP and subsequent reviewed source snapshots; rebuild derived binaries/caches. No solver, running VM or external I/O rollback claim."
+    },
+    {
+      "id": "P68-03",
+      "workKind": "framework-acceptance",
+      "sourceScope": [
+        "docs/testing/ROUND-10-ARCHITECTURE-ACCEPTANCE.md",
+        "artifacts/"
+      ],
+      "checks": [
+        "node scripts/check-r10-architecture-final.ts"
+      ],
+      "checkAvailability": "AVAILABLE",
+      "rollback": "Restore only this batch source files from baseline ZIP and subsequent reviewed source snapshots; rebuild derived binaries/caches. No solver, running VM or external I/O rollback claim."
+    }
+  ],
+  "sourceAuthority": "Original source and current SDK contract; target paths remain planning until individually implemented."
+}

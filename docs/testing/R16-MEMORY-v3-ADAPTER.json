@@ -1,0 +1,30 @@
+{
+  "identity": "r16-memory-v3-adapter/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "policy": "docs/design/ENGINE-MEMORY-ACCEPTANCE-v3.json",
+  "originalCase": "P86-02-C2",
+  "inputIdentity": "r16-memory-v3-input/1",
+  "methodIdentity": "r16-memory-v3-method/1",
+  "runIdentity": "r16-memory-v3-run/1",
+  "scope": "Execute the adopted numeric envelope and original observed resource/work checks from three new raw runs. This is a scoped adapter, not whole memory qualification.",
+  "inputs": {
+    "manifest": "identity, memoryAcceptancePolicy reference, frozen method reference, exactly three run references",
+    "method": "identity, memoryAcceptancePolicy reference, adapterContract reference, frozenAtUnixNs, context (source/binary/hardware/runtime/fixture/observer/capacity SHA256 references), originalMethod reference",
+    "run": "identity, role=qualification, repetition=1/2/3, contextSha256, startedAtUnixNs, endedAtUnixNs, cycles reference and mandatory lifecycle reference"
+  },
+  "rules": [
+    "Owner adoption precedes method freeze; freeze precedes every run. Reject pre-adoption measurements, unknown versions, repeated parents, missing repetitions and unbound/changed context files.",
+    "Recompute the original39-cycle resource/work assertions. A tiny retired resource still fails regardless of numeric headroom. Preserve failed resource assertions alongside numeric results.",
+    "Recompute continuous native timeline coverage, writer sealing, coherent sums and sampled peaks using the existing v4 lifecycle validator. Review each missing helper series with the existing narrow SCM retirement proof. No independent theoretical platform retention calibration is required by v3.",
+    "Recompute all six original DPI/metric series and apply the exact active policy profile; no caller-supplied budgets or precomputed PASS inputs.",
+    "Return FAIL_SCOPED_MEMORY_CHECKS for observed failures, INCOMPLETE_EVIDENCE for absent/invalid evidence, or PASS_SCOPED_MEMORY_CHECKS for the implemented dimensions only. Full qualification remains NOT_RUN.",
+    "Attach only to P86-02-C2. Never overwrite original case/task status, failures, skips or source evidence. Binding and chronology demonstrate consistency, not independent attestation of source closure or observer overhead."
+  ],
+  "remainingWholeProfileObligations": [
+    "Validated complete current source/binary/runtime/fixture/hardware and observer-equivalence admission",
+    "All named queue/cache/pending callback/native backing capacity and retirement dimensions beyond the original cycle receipt",
+    "Other host-specific memory dimensions, original case requirements and dependency admission"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

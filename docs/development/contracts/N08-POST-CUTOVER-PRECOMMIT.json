@@ -1,0 +1,25 @@
+{
+  "identity": "n08-post-cutover-precommit/1",
+  "status": "FROZEN_BEFORE_ANALYSIS_EXECUTION",
+  "createdAt": "2026-10-20T01:33:02.485016+00:00",
+  "scope": "Exploratory existingsealedcohort; exactfirst20 andfull120 identitymatched, separate native andrenderer clocks. No performance qualification.",
+  "invariants": [
+    "Keep renderer input\u2192ack and ack\u2192commit disjoint; explicit ack-after-commit overlapifany",
+    "Nativecompletion interval paired by ackTick/commitTick, never subtracted fromrenderer clocks",
+    "Originalidentities/counts/clockorigin/order/simulationbounds plus6negativecontrols"
+  ],
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\analyze-post-cutover-precommit.py",
+      "sha256": "9fdeb1f13d69fb3cb9771661e5cc1a17b99468d067f79c64eeee229597327884"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-7OekJ4\\capture-sirYXG\\result.json",
+      "sha256": "2eff3e65528fe2f57dc4b81cbc5cb1ab7de2cc966d7dc3be4bbbd2517134c0b4"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-7OekJ4\\capture-sirYXG\\ledger.json",
+      "sha256": "a3d7281c1969669ceb1bafdad3e1111db41a50f5670fede257351ad908ddb01b"
+    }
+  ]
+}

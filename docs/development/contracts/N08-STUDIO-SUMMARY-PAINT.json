@@ -1,0 +1,12 @@
+{
+  "identity": "studio-summary-paint/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "task": "N08-01",
+  "baseline": "artifacts/engine-functional/N08/studio-paint-invalidation/run-VbNnKI/result.json",
+  "raw": "artifacts/engine-product/N08/paint-trace-28tdh3kg",
+  "hypothesis": "Tick text invalidation repaints its rounded summary ARTICLE despite existing containment on the card. Giving the grid's direct STRONG and CODE content their own layout/paint containment may preserve static card paint while retaining live text updates.",
+  "selectedCss": ".runtime-summary-grid article > strong,.runtime-summary-grid article > code{contain:layout paint}",
+  "experiment": "Repeat the identical three-lifetime six-trace diagnostic with only the selected CSS. At each existing paused boundary compare full-window pixels and exact summary geometry with containment on and off, restoring it afterward. Preserve all original assertions and pixels. No changing typeface, text, radius, scale, cadence or memory budgets.",
+  "acceptance": "Six lossless traces; original functional checks; three full-window pixel comparisons and geometry equal; repeated summary ARTICLE paints eliminated while content Paint events remain. If not met, do not adopt the change. Then integrate into ordinary CSS, validate actual candidate and unchanged memory qualification separately.",
+  "qualification": "DIAGNOSTIC_ONLY"
+}

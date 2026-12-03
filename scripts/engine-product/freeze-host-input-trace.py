@@ -1,0 +1,10 @@
+import hashlib,json,datetime
+from pathlib import Path
+root=Path.cwd()
+files=['studio/runtime-host/native-session-host.ts','studio/workspace/runtime-control-service.ts','studio/workspace/runtime-session-worker.ts','studio/electron/renderer/webgl3d-renderer.ts','studio/electron/renderer/EngineViewport.tsx','studio/electron/renderer/viewport-frame-source.ts','studio/electron/renderer/Workbench.tsx']
+files += ['scripts/engine-product/'+name for name in ['diagnostic-host-input-trace.ts','host-input-trace-transform.mjs','prepare-host-input-trace.mjs','capture-host-input-trace.mjs','prepare-pending-input-production.mjs','capture-pending-input-production.mjs']]
+spec=dict(identity='n08-host-input-trace/1',createdAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),scope='Diagnostic ordinary production build; all120 original pixel cases and retirement assertions; main process only',sources=[dict(path=str(root/p),sha256=hashlib.sha256((root/p).read_bytes()).hexdigest()) for p in files],clock='electron-main-performance; no subtraction with renderer/native clocks',capacity=16384,enabled='after warmup until120 inputs finish',phases=['accept to queueReturn','accept to exact sequence advanceBegin','sendBegin to sendEnd synchronous serialization/post','sendEnd to replyEnter includes worker/native/transport/main event queue, not exclusively native execution','decodeBegin to decodeEnd','decodeEnd to adoptEnd','adoptEnd to advanceReturn','advanceReturn to applied','applied to commitEmitBegin','commitEmitBegin to commitEmitEnd'],gc='perf_hooks GC startTime/duration; overlap is not exclusive CPU attribution',invariants=['NativeUI2','preserveDrawingBuffer:true','desynchronized:false','RAF-only publication','no removal of validation','original120 PNG and100ms P95 budget retained'],qualification='NOT_RUN',optimization='Only after measured evidence; no product change in this diagnostic')
+target=root/'docs/development/contracts/N08-HOST-INPUT-TRACE.json'
+assert not target.exists()
+target.write_text(json.dumps(spec,ensure_ascii=False,indent=2),encoding='utf-8')
+print(target)

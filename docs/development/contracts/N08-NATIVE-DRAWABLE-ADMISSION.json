@@ -1,0 +1,9 @@
+{
+  "identity": "native-drawable-admission-observation/1",
+  "task": "N08-06",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "baseline": "artifacts/engine-product/N08/native-critical-path-observer-a20a8b8f/analysis.json",
+  "rejectedCandidate": "artifacts/engine-product/N08/native-mesh-cache-comparison-8r29a5_i/rejection.json",
+  "method": "Extend passive observer only: separate catalog selection, committed controller-frame admission, primitive conversion, drawable conversion and controller-binding admission. Accumulate static and animated mesh conversion wall time in four scalar counters per callback, with no per-draw JSON allocation. These counters are contained within drawable conversion and must not be added twice.",
+  "invariants": "Original ordinary source restored after the unproven static-cache candidate. Preserve every admission and conversion operation; reverse byte equality for generated main and copied controller module. Retain original4200/600/3600 coverage, GPU/CPU assertions and all deferred callbacks. Not ordinary performance qualification."
+}

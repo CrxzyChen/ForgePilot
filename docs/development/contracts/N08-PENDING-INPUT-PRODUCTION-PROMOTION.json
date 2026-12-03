@@ -1,0 +1,63 @@
+{
+  "identity": "n08-pending-input-production-promotion/1",
+  "status": "FROZEN_BEFORE_PROMOTION",
+  "createdAt": "2026-10-20T01:21:42.954092+00:00",
+  "prepromotion": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-prepromotion.json",
+  "prepromotionSha256": "7dded58ada5b45600a46d77884b649714a7be9789cad769424f8b24b083e6148",
+  "before": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-cutover-before-2rxvbxks\\webgl3d-renderer.ts",
+      "sha256": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-cutover-before-2rxvbxks\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-cutover-before-2rxvbxks\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\Workbench.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-cutover-before-2rxvbxks\\Workbench.tsx",
+      "sha256": "51799a9f35c6fa922c79dc33a23d17201b79922517a380f81a2bdad08625311a"
+    }
+  ],
+  "after": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-final-candidate-x1kg8zwm\\candidate\\webgl3d-renderer.ts",
+      "sha256": "643cdf17f055e71eb2615f7474bf8c5b10124b24525ddc0c33e2777e9d3022e0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-final-candidate-x1kg8zwm\\candidate\\EngineViewport.tsx",
+      "sha256": "924cab24935117c5b5ca08a948f13231fcd0e8207dc5b592636672d8e7447c99"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-final-candidate-x1kg8zwm\\candidate\\viewport-frame-source.ts",
+      "sha256": "8ecb2518cc17ad6ac36dc4c7a7a274bbcf945a3470a151dc15342c5b8514b21e"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\Workbench.tsx",
+      "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-final-candidate-x1kg8zwm\\candidate\\Workbench.tsx",
+      "sha256": "08bf309d2405b3a5f4d1ac4e8c932d042df358332018721efa99f2d0b3455278"
+    }
+  ],
+  "scope": "4ordinaryproductfiles; inputrevision and once-only unpublished cutover, currentprogram unbind before disposal, OBJtargets reapply onworkspacechange",
+  "retention": "Production ordinary120 P95<=87.4018ms (control92.4018-5ms), original100ms bound, allpixel/identity/lifecycleassertions; rollbackonly4files toexactbeforesnapshot iffailed",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-pending-input-production.mjs",
+      "sha256": "30757164741fbcac447275d1ff09737b2942143d7483eadf39ea9ac0fc892b24"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-pending-input-production.mjs",
+      "sha256": "159bbca8976dd4a6cce717053c4237fa5ff89b970ca5d7709713fe5fe311b019"
+    }
+  ]
+}

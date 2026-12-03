@@ -1,0 +1,63 @@
+{
+  "identity": "n08-runtime-owner-worker/1",
+  "createdAt": "2026-10-20T17:42:26.396490+00:00",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "previous": "D:\\game-creator\\artifacts\\engine-product\\N08\\session-main-wait-final-verification.json",
+  "previousSha256": "705d69131bde15e128d8987f0e92a834c8fd4176a8d664f7af1fcf60ab7d840e",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\studio-command-registry.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\runtime-owner-before-ojzid8kt\\studio\\workspace\\studio-command-registry.ts",
+      "sha256": "c86ba0e98a33fabbed6342b8ecff2a591e3d151461f1f01ec3a64cf68f915688"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\runtime-owner-before-ojzid8kt\\studio\\workspace\\runtime-control-service.ts",
+      "sha256": "de51314317b8ccebfec575740dca34dfe020a81fc6db2de6a48b5b6366437d41"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\electron\\main.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\runtime-owner-before-ojzid8kt\\studio\\electron\\main.ts",
+      "sha256": "9020ef102104709c30b667a1abe93ea74a0a9100b70193c92386956838aa2110"
+    },
+    {
+      "source": "D:\\game-creator\\scripts\\build-electron.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\runtime-owner-before-ojzid8kt\\scripts\\build-electron.mjs",
+      "sha256": "880bc646497edbfea822cc59569a1ca4a6bb2f4d117c6495123ec011cecc7205"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\session-host-service.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\runtime-owner-before-ojzid8kt\\studio\\workspace\\session-host-service.ts",
+      "sha256": "3a71640a9238d80cfa148a1bd3b514ed8a2c527366afdf0514dafec3ce8c3cb8"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\native-runtime-publication.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\runtime-owner-before-ojzid8kt\\studio\\workspace\\native-runtime-publication.ts",
+      "sha256": "24f880a2d07e8e8ef3dcf9d0d1ed19af92a3d21c62f5d5d14d651c40a5fbe333"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\electron\\runtime-publication-charge.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\runtime-owner-before-ojzid8kt\\studio\\electron\\runtime-publication-charge.ts",
+      "sha256": "a45ab9540b43d6def7595f518c2de24695a05d66ba4529225fb6d39036f53e5c"
+    }
+  ],
+  "protocol": "studio-runtime-owner/1",
+  "scope": "Ordinary Electron installs one runtime control Worker that reuses NativeStudioRuntime and the existing session Worker/native scheduler. No game SDK or world storage migration. Main owns editor/commands and receives bounded presentation. Standalone synchronous registry consumers explicitly retain local control; desktop input/lifecycle commands use asynchronous owner admission.",
+  "invariants": [
+    "Input target assigned only by owning runtime at actual admission; expected session/generation rechecked there; never guess from main cached projection",
+    "Preserve release barrier, input audit/recording, pause/step/restart, save/load, scene generations and native100ms debt protection",
+    "Reuse compact existing runtime publication transport; validate receiver; preserve immutable held snapshots and reliable audio/UI events",
+    "Publication credit bounded to64messages/64MiB, each4MiB; saturation/timeout closes failed session with explicit unconfirmed delivery, never silent coalescing",
+    "Commands bounded16 in flight; response errors structured; input does not join slow simulation",
+    "UI2 delivery awaits real downstream acknowledgment and abort propagates; no fake delivery acknowledgment",
+    "Stop drains native controls and ledger. Workspace disposal stops runtime and shuts down idle workers before exit. Unexpected Worker exit rejects pending commands and fails projection; verify native process retirement",
+    "No changes to preserveDrawingBuffer=true/desynchronized=false/RAF presentation fences"
+  ],
+  "validation": [
+    "Controlled main180ms stall: ordered native commits continue, pending input applied once, no main perTick credit required",
+    "Pause/step/resume/restart/stop, stale expected input, held snapshots and ledger completeness",
+    "Saturation and abrupt owner exit fail closed and retire owned native children",
+    "Ordinary full4200draw/120input on candidate, retain failures and no false60Hz qualification"
+  ],
+  "qualification": "NOT_RUN"
+}

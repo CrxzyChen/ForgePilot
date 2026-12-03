@@ -1,0 +1,44 @@
+{
+  "identity": "r18-authoring-failure-baseline/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "originalCases": [
+    "P91-01-C2",
+    "P91-01-C4",
+    "P92-01-C2",
+    "P92-01-C3"
+  ],
+  "sourceJourney": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\run-hcrdXs\\observations.json",
+    "sha256": "e08d656f59843d3ba72035789256086f1e74a837624dea0bebdffaf8cf4fd37e"
+  },
+  "scale": {
+    "staticObjects": 1024,
+    "actors": 32,
+    "partsPerActor": 4
+  },
+  "modes": [
+    "working-cancel",
+    "stale-source",
+    "closed-owner"
+  ],
+  "operation": {
+    "command": "scene.component.update",
+    "input": {
+      "scene": "scenes/main.game.json",
+      "objectId": "fixture:audio",
+      "componentId": "fixture:audio-bus",
+      "data": {
+        "volume": 0.5
+      }
+    }
+  },
+  "scope": "Current ordinary Studio source services and real approval worker on clones of complete approved R18 projects. Not an Electron UI or MCP traversal claim. No product or case thresholds changed.",
+  "assertions": [
+    "Unapproved apply rejected without source/record mutation, matching audit entry.",
+    "Cancel while real approval worker reports building; await actual worker retirement, pending proposal remains unapproved and source unchanged.",
+    "After real approval preparation completes, inject semantic human edit or close owner; approval rejected, source at boundary preserved, no success approval audit.",
+    "Fresh normal review/approval/apply/undo after each failure restores exact boundary source; closed owner recovers in a new project owner."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -10,11 +10,18 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import ts from 'typescript';
 
+import {
+  RUNTIME_PROTOCOL_VERSION,
+  type RuntimeRenderSnapshot,
+} from '../studio/contracts/runtime-session-protocol.ts';
+import { viewportCamera } from '../studio/electron/renderer/viewport-camera.ts';
 import { ProjectManager } from '../studio/project/project-manager.ts';
-import { StudioChangeSetService } from '../studio/workspace/studio-change-set-service.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
-import type { SceneDocument } from '../studio/workspace/scene-authoring-service.ts';
+import type { SceneDocument } from '../studio/contracts/scene-documents.ts';
+import { sourceModuleKind } from './r10/architecture-source-imports.ts';
 
 const repository = resolve(process.cwd());
 const temporary = mkdtempSync(join(tmpdir(), 'ai-game-studio-p17-'));
@@ -33,6 +40,7 @@ try {
     directoryName: 'authoring-gate',
     name: 'P17 Authoring Gate',
     preset: 'empty-2d',
+    runtimeSdk: 'game-sdk',
     initializeGit: false,
   });
   const registry = new StudioCommandRegistry({
@@ -528,7 +536,7 @@ try {
     kernelCliPath,
     registry: reopened,
   });
-  const proposal = changeSets.propose({
+  const proposal = await changeSets.propose({
     summary: 'AI adds review object',
     operations: [
       {
@@ -570,6 +578,7 @@ try {
   const mcp = spawnSync(
     process.execPath,
     [
+      join(repository, 'scripts', 'test-support', 'mcp-stdio-proxy.mjs'),
       join(repository, 'studio', 'server', 'engine-mcp-server.ts'),
       '--project',
       project.root,
@@ -638,10 +647,58 @@ try {
   assert.doesNotMatch(workbench, /window\.prompt/u);
   assert.match(workbench, /studio-text-dialog/u);
   assert.match(workbench, /requestText\('添加对象'/u);
-  assert.match(webGl3dRenderer, /function perspective/u);
+  const cameraSource = readFileSync(
+    join(repository, 'studio', 'electron', 'renderer', 'viewport-camera.ts'),
+    'utf8',
+  );
+  assert.match(cameraSource, /function perspective/u);
+  assert(
+    ts.preProcessFile(webGl3dRenderer).importedFiles.some(
+      ({ fileName }) => fileName === './viewport-camera.ts',
+    ),
+  );
+  assert.match(webGl3dRenderer, /\bviewportCamera\s*\(/u);
+  assert.match(webGl3dRenderer, /\bgl\.uniformMatrix4fv\(\s*[\w$]+\.viewProjection\s*,/u);
   assert.match(webGl3dRenderer, /gl\.enable\(gl\.DEPTH_TEST\)/u);
+  const cameraSnapshot: RuntimeRenderSnapshot = {
+    protocolVersion: RUNTIME_PROTOCOL_VERSION,
+    kind: 'render.snapshot',
+    sessionId: 'session:p17',
+    generation: 1,
+    sequence: 1,
+    tick: 0,
+    payload: {
+      activeSceneId: 'scene:p17',
+      cameras: [
+        {
+          id: 'camera:p17',
+          space: '3d',
+          primary: true,
+          verticalFovRadians: Math.PI / 2,
+          transform3d: {
+            position: [0, 0, 0],
+            rotation: [0, 0, 0, 1],
+            scale: [1, 1, 1],
+          },
+        },
+      ],
+      drawables: [],
+      lights: [],
+      resources: [],
+    },
+  };
+  const square = viewportCamera(cameraSnapshot, 400, 400).viewProjection;
+  const wide = viewportCamera(cameraSnapshot, 800, 400).viewProjection;
+  const clipWAtZ = (z: number) => square[11]! * z + square[15]!;
+  assert.equal(clipWAtZ(-2), 2);
+  assert.equal(clipWAtZ(-4), 4);
+  assert.equal(square[0], 1);
+  assert.equal(wide[0], 0.5);
+  assert.equal(wide[5], square[5]);
+  const studioRoot = join(repository, 'studio');
+  const productionTestImports: string[] = [];
   const production = [
-    join(repository, 'studio'),
+    studioRoot,
     join(repository, 'templates', 'base'),
     join(repository, 'templates', 'empty'),
     join(repository, 'templates', '2d'),
@@ -655,15 +712,34 @@ try {
             ? walk(join(path, entry.name))
             : [join(path, entry.name)],
         );
-      return walk(rootPath);
+      const files = walk(rootPath);
+      if (rootPath !== studioRoot) return files;
+      const sources = files.filter((path) => sourceModuleKind(path) === 'production');
+      for (const path of sources) {
+        if (!/\.(?:ts|tsx|js|mjs)$/u.test(path)) continue;
+        const { importedFiles } = ts.preProcessFile(readFileSync(path, 'utf8'), true, true);
+        for (const { fileName } of importedFiles) {
+          const modulePath = fileName.replace(/[?#].*$/u, '');
+          if (
+            modulePath.endsWith('.test') ||
+            sourceModuleKind(modulePath) === 'colocated-test'
+          )
+            productionTestImports.push(`${path} -> ${fileName}`);
+        }
+      }
+      return sources;
     })
     .filter(
       (path) =>
         /\.(?:ts|tsx|json|md)$/u.test(path) &&
         !path.endsWith(join('electron', 'renderer', 'App.tsx')),
     );
+  assert.deepEqual(productionTestImports, []);
   const contamination = production.flatMap((path) => {
-    const source = readFileSync(path, 'utf8');
+    // Exclude only the generic task ping/pong wire literal; game names remain forbidden.
+    const source = readFileSync(path, 'utf8')
+      .replace("value !== 'pong'", 'value !== HEARTBEAT_REPLY')
+      .replace("value: 'pong'", 'value: HEARTBEAT_REPLY');
     return /\b(?:tank|bullet|brick|pong|collectible)\b/iu.test(source)
       ? [path]
       : [];
@@ -682,6 +758,8 @@ try {
         undoRedoAndPersistence: true,
         aiChangeSetBoundary: proposal.status,
         mcpParity: true,
+        webGlPerspectiveAndDepth: true,
+        productionTestImports: productionTestImports.length,
         productionExampleContamination: contamination.length,
         result: 'passed',
       },

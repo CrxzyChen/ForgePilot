@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Windows reference-run AC power and aggregate unattributed CPU observation; not per-Tick CPU timing or performance qualification by itself",
+  "sources": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getsystemtimes",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-system_power_status"
+  ],
+  "rules": [
+    "Reject unsupported processor counts above 64, missing counters, changed process identity, counter regressions and nonpositive system elapsed ticks",
+    "System busy ticks = kernel + user - idle; kernel already includes idle",
+    "Unattributed CPU = max(0, system busy delta - tracked host/native/sampler CPU deltas) / system total delta * 100; raw counters and any negative residual remain reported",
+    "Only ACLineStatus=1 establishes AC power; 0 or unknown 255 is not accepted",
+    "Frozen reference maximum unattributed CPU is 10%; injected excess, unknown power, missing PID and counter reset must never return a passing status",
+    "Read-only observer must not change power plan, priorities, affinity or other processes"
+  ],
+  "command": "node scripts/check-r10-performance-environment.ts",
+  "qualification": "NOT_RUN"
+}

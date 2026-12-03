@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import ts from 'typescript';
+import { installedTypeScript } from '../../studio/compiler/installed-typescript.ts';
+const base=resolve('artifacts/engine-functional/r17-cold-control-verification');mkdirSync(base,{recursive:true});const out=mkdtempSync(join(base,'run-'));
+const preparations=['artifacts/engine-functional/r17-lazy-schema-validation/prepared-am0ROQ/preparation.json','artifacts/engine-functional/r17-typescript-loader/prepared-CXEI1s/preparation.json'];
+const roots=[...new Set([...preparations.flatMap(p=>JSON.parse(readFileSync(p,'utf8')).changes.map(c=>c.path)),'studio/commands/domains/animation-queries.ts','studio/resource-validation/deferred-schema-validator.ts','studio/compiler/installed-typescript.ts'])];
+assert.equal(installedTypeScript,ts);assert.equal(installedTypeScript.version,ts.version);
+const config=ts.readConfigFile('tsconfig.json',ts.sys.readFile),parsed=ts.parseJsonConfigFileContent(config.config,ts.sys,process.cwd());const program=ts.createProgram(roots,{...parsed.options,incremental:false,composite:false,noEmit:true});const diagnostics=ts.getPreEmitDiagnostics(program);
+writeFileSync(join(out,'typecheck.txt'),ts.formatDiagnostics(diagnostics,{getCanonicalFileName:f=>f,getCurrentDirectory:()=>process.cwd(),getNewLine:()=> '\n'}));
+const lint=spawnSync(process.execPath,[resolve('node_modules/oxlint/bin/oxlint'),...roots],{encoding:'utf8',windowsHide:true});writeFileSync(join(out,'lint.txt'),`${lint.stdout??''}${lint.stderr??''}${lint.error??''}`);
+const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');const files=[...new Set([process.argv[1],...preparations,...roots,'tsconfig.json','package-lock.json',...program.getSourceFiles().map(f=>f.fileName).filter(f=>!f.includes('node_modules'))])];
+const result={identity:'r17-cold-control-type-lint-and-ts-identity/1',status:diagnostics.length===0&&lint.status===0?'PASS':'FAIL',roots,diagnostics:diagnostics.length,lintExitCode:lint.status,installedTypeScriptIdentity:'EXACT_SAME_MODULE_OBJECT',installedTypeScriptVersion:ts.version,hashes:Object.fromEntries(files.map(p=>[p,sha(p)])),artifacts:{'typecheck.txt':sha(join(out,'typecheck.txt')),'lint.txt':sha(join(out,'lint.txt'))},qualification:'NOT_RUN',formalAdmission:false};const path=join(out,'result.json');writeFileSync(path,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({result:path,status:result.status,roots:roots.length,diagnostics:diagnostics.length,lintExitCode:lint.status}));if(result.status!=='PASS')process.exitCode=1;

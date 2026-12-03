@@ -1,0 +1,21 @@
+{
+  "identity": "r15-studio-primitive-instancing/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-01",
+  "frozen": true,
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "before": "artifacts/engine-functional/R15/studio-frame-after/run-ditD9D/result.json",
+  "observed": "Full512static32x4 basic2 Studio handler P95 20.3/20.5/20.2ms all exceed unchanged16.7ms; short opt-in diagnostic retains main-draw and shadow preparation costs. No improvement inferred from source inspection.",
+  "selection": "Ordinary selected1.9 Studio presentation; internal opaque primitive/cached OBJ main-pass submission only. Original GLB/skin, blend, shadow and other selected/legacy routes remain. No SDK/content/protocol changes. Shadow batching is not claimed by main batching.",
+  "grouping": "Only consecutive visible ordered opaque primitive/OBJ rows with exact same validated geometry version, texture version, material uniforms and front-face/culling policy may batch. Tint and world matrix remain per semantic instance. Do not reorder across GLB, blend or differing pipeline state; zero or nonfinite transforms follow existing admission/skip behavior. All per-object conservative culling, selected interaction regions and semantic visibility counts remain.",
+  "values": "Original vertex lighting/math uses per-instance Float32 model matrix and color, identical conversion to original uniforms. Matrices include full affine/shear/mirrors. Buffer handles and GPU indices remain private. One-row groups may use original path.",
+  "ownership": "Private WebGL context pool, bounded64 buffers and16MiB CPU+GPU payload accounting; included in existing selected256MiB viewport budget. Keyed by current consecutive group semantic first ID and exact geometry/material/pipeline key, with detached current IDs/matrix/color values verified each frame. No authoritative state or borrowed writable arrays. Same rows produce zero repeated uploads; changed rows update only their80byte matrix/color record; shape/order/capacity changes explicitly replace storage. Failed validation/allocation does not publish fabricated success. Frame retention releases absent groups; scene/session/generation/context/dispose release all buffers; reconstruction uploads once.",
+  "measurements": "Actual allocations, uploaded bytes and physical instanced calls separate from original logical visibility submissions. Preserve original counters, assertions and failures. Uninstrumented fixed workload120warm600x3 remains16.7ms; parent controller3/fulljourney/RSS/input/totalGPU qualification not established by this partial optimization.",
+  "validation": [
+    "Original current512/32x4 two-host pixels and1/2/4 independent playback execute unchanged; full affine/mirror/material/geometry split and picking remain",
+    "Neutral actual GPU fixture validates instanced versus original matrices/colors and depth, unchanged uploads0, one-record updates, order/size/group/version changes,64-buffer and byte pressure, context/lifecycle release and rebuild",
+    "Actual original default viewport600-frame measurements retain budgets and all failures; no reduced topology, input ticks, source journey or diagnostics-only fast route"
+  ],
+  "acceptance": "Partial P82 construction, no task/round acceptance from draw-call reduction or short fixture"
+}

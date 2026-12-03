@@ -1,0 +1,13 @@
+{
+  "identity": "r15-presentation-scope-reuse/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "statusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "baseline": "Current normal short run 09diKB:120 warm/132 measured actual presented frames, complete submission/poll/completion CPU P95 19.2ms. Diagnostic CDP 3Sgrib attributes 163975us to presentation admission across252 frames; no parent qualification.",
+  "selection": "Reuse only the unchanged original private presentation-scope string. Compare every scalar which the original scope serializes, ordered model/animation key/status/data identities, and freshly serialized navigation on every invocation. Tick/sequence still enter candidate identity separately. Resource/source admission, original original-scope serializer and all GPU validation remain unchanged.",
+  "ownership": "One cache per canvas; copied primitive values and one private string only, no snapshot/resource/GL object references. Maximum8192 scalar lanes and4MiB estimated retained payload. Oversized/unsupported values fall back to original serialization without retention. Changed raw f64 including signed zero invalidates; false misses allowed, false hits forbidden. Close/non-controller/cancellation clears. Original source comparisons still execute every callback.",
+  "acceptance": "Independent original scope string and cancellation-identity comparison for current fixture, every serialized field/order/status/data identity, navigation mutation, below-f32 numeric changes, signed zero, tick/sequence distinction, caller mutation, capacity, clear and unsupported-value fallbacks. Current normal async old composed-frame retention, current cadence/cull/lifecycle and actual GPU checks remain required.",
+  "qualification": "NOT_RUN"
+}

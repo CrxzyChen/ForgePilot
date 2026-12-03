@@ -1,0 +1,15 @@
+{
+  "identity": "r17-diff-context-lifetime/1",
+  "status": "FROZEN_BEFORE_CURRENT_BASELINE_AND_IMPLEMENTATION",
+  "parent": "docs/testing/R17-DIFF-MODEL-LIFETIME-v1.json",
+  "cycles": 20,
+  "requirements": [
+    "Run actual React SourceEditor/DiffEditor in private Electron with current explicit model ownership and existing registry cleanup. Preserve all original mount/replacement, model disposal, source save, four-side navigation and surviving-editor checks.",
+    "Record scalar context IDs for each diff parent and its original/modified editor scopes from the actual installed context service. Assert all three exist while mounted. After replacement/unmount inspect actual global context-map membership; do not infer release from DOM removal or a disposed flag.",
+    "Freeze a current baseline. Candidate must return global context count/IDs to the initial state after every close; all retired parent/child IDs must be absent while surviving live editor IDs remain present.",
+    "Keep parent context alive until child editor disposal finishes, using a narrow installed-version ownership boundary. Do not clear the global context map, dispose unrelated editors, mutate node_modules, force GC or change budgets.",
+    "Bind actual source/dependency/actor bytes and inspect compiled component source maps. This targeted lifecycle test is not formal memory qualification. Once it passes, return to the full current mixed apply/undo long-session pilot and replay using the original business assertions."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,20 @@
+{
+  "identity": "r16-audio-capacity-peaks/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": ["P86-02-C2", "P91-02-C3"],
+  "gap": "Existing audio residency snapshots cover query instants and retirement, not transient decode reservation or queued device-operation maxima. Zero closed counters cannot establish run peaks.",
+  "scope": "NativeStudioAudioOutputV2 lifetime maxima of owned PCM resident/reserved/combined charge, cache entries, active voice cursors, one resource lane, and active/queued device operations. Explicit detached capacity getter, no retained histories, no cache traversal or new work in the settled-loop hot path.",
+  "accounting": "Measure admitted reservations before decode, including failed/canceled work. Charge a successful decode once: move its reservation to resident synchronously, without an await or callback between the two writes. Track combined charge at reservation and resident transitions, not the sum of independently measured peaks. Preserve maxima after invalidation, device replacement, stop and disposal. New output owner starts at zero; queries cannot reset or mutate internal maxima.",
+  "limits": {"pcmBytes": 268435456, "queuedDeviceOperations": 4, "activeDeviceOperations": 1, "resourceLanes": 1},
+  "failureSemantics": "Retain all original budget rejection, ordered queue, no late publication and failed device-retirement behavior. Rejected queue entries do not count as admitted operations. Failed/canceled decoding still counts its admitted reservation. A queue or PCM peak is not a physical-memory measurement.",
+  "cases": [
+    "successful-deduplicated-pcm-voices-and-retained-peaks",
+    "held-decode-failure-and-cancellation-reservations",
+    "saturated-device-queue-peaks-survive-retirement",
+    "independent-owners-and-read-only-observation"
+  ],
+  "verification": "Run the new executable assertions against the unchanged product first and retain failures; then implement and rerun. Retain original audio residency, pending retirement and output/device checks. Require peak values derived from independent fixture metadata and controlled actual operation transitions, not from queried current counters alone.",
+  "remaining": ["Current ordinary mixed Workbench peak collection", "Encoded IO/decoder temporary buffers and device-internal copies", "UI/GPU/native capacities", "Whole-process RSS/private peaks and independently justified bounded trend", "Observer equivalence and reference-machine repetitions"],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

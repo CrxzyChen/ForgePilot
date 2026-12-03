@@ -1,0 +1,20 @@
+{
+  "identity": "r17-package-frame-read/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "sourceFixture": "artifacts/engine-functional/R17/P88-02-mcp-package-media/run-GvAdcR/result.json",
+  "contract": "One build.read_verification reply reads the immutable hash-bound archived receipt once and its PNG once, then derives metadata and Base64 from those verified bytes. Standalone receipt/image readers each validate once. No persistent cache; every new request revalidates receipt and image and rejects changed files. Keep existing1MiB receipt/32MiB PNG budgets and all path, identity, hash and tamper errors. build.verify_package shares the same final delivery reader; native package capture/verification remains separately counted.",
+  "workload": "Actual private Rust/Electron MCP on neutral2d copy with existing explicitly synthetic32MiB archived PNG fixture. Normal read; change same-length image then reject; restore and read again; corrupt receipt then reject; enlarge image by1 then reject. Observe actual fs.readFileSync calls via forwarding preload, with original method and return values unchanged. A separate uninstrumented actor validates wire capacity.",
+  "cases": [
+    "repeated-request-integrity-and-single-read"
+  ],
+  "scope": "FILE_READ_WORK_NOT_RSS_OR_PACKAGE_EXECUTION",
+  "limitations": [
+    "Synthetic archived receipt does not prove package execution",
+    "Instrumentation counts returned file bytes, not OS disk I/O or RSS",
+    "Per-request snapshot is verified content at read time, not a global filesystem transaction",
+    "File-size race during read remains separate",
+    "No persistent cache, installation or publication"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

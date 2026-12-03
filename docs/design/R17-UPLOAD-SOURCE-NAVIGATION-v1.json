@@ -1,0 +1,22 @@
+{
+  "identity":"r17-upload-source-navigation/1",
+  "status":"FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "parent":"docs/design/R17-PLAYER-DIAGNOSTIC-COMMANDS-v9.json",
+  "scope":"Complete the session9 Workbench upload observation and source navigation. Read-only verification never grants authoring or proves a dependency caused an upload.",
+  "operation":"player.diagnostics.source accepts exactly sessionId and target. Session must be the current host-owned session9, RUNNING or CLOSED; a new session/project invalidates the old owner. This command does not call the native pipe or retain upload history. A supplied target is a claim to verify, not proof that an event was emitted.",
+  "target":{"format":"native-player-upload-source-target/1","source":"exact available native-scene-source-address/1","objectId":"semantic authored object ID","componentId":"semantic authored component instance ID","field":"one of size/layer/tint/pivot/atlasRegion/texture, or null for component selection"},
+  "verification":"Resolve a canonical project-relative scene path; reject special local paths, symlinks/junctions and outside-root paths. Read only one regular file with bounded allocation and descriptor identity/stability checks; hash its raw bytes, require exact sourceSha256, strict UTF8 and JSON scene identity, unique object/component membership, render:sprite2d component type and requested own data field. Async I/O; at most one source verification per host. Recheck session/project ownership after awaits. No global file walk, implicit refresh, writes or native Tick work.",
+  "limits":{"requestBytes":8192,"sourceBytes":4194304,"resultBytes":8192,"pendingSourceReads":1,"hostCommandBytes":1048576,"completeMcpWireBytes":3153920},
+  "receipt":"native-player-upload-source-verification/1 returns the same target and verified raw source hash, session identity and explicit verification scope. It does not freeze the file. The Workbench must compare the actual readText hash with the expected hash before installing/activating a scene, select exact object/component/field, and recheck mounted project/operation ownership. Do not discard dirty document state. If content changes between verification and opening, reject rather than open a different revision.",
+  "ui":"Start new diagnostic windows with session9. Manual upload button only when available; latest-only records use existing busy and stale-reply guards. Show CPU call counts/bytes, committed source Tick/session/revision, device generation/attempt and outcome, capped/missing counts, derived fields versus known dependencies, unresolved contributors and excluded categories. Dependency buttons verify then navigate to the actual scene and Inspector field. Missing provenance disables navigation; closed samples are labeled historical. No automatic read/poll/retry. Preserve existing diagnostic controls and Studio tokens.",
+  "acceptance":[
+    "Freeze actual new-source-command rejection through human and source MCP for two indexed sprite fixtures; preserve failures before wiring. Freeze missing manual upload action in real controlled Electron before UI edits.",
+    "Bounded raw-byte source verifier positive and malformed/stale/duplicate membership/path escape/symlink/UTF8/size controls, exact4MiB and one byte over, async owner replacement, same-session source-read busy and cancellation/closed-project handling. Errors retain explicit codes, no stale success.",
+    "Real human/source/private application MCP source verification uses observed targets, rejects changed source and stale owner, remains read-only. Existing upload commands and versions retain their own scope and limits.",
+    "Real controlled Electron panel covers version gating, manual-only reads, zero events, cap/unattributed/source-unavailable, failed/deferred outcome, stale read/navigation replies and project switch, failed verification, closed history, keyboard focus,260px width and150% scale.",
+    "Actual full Workbench two projects: start/read real Player uploads, verify/select actual source scene/object/component/field, altered source rejects opening, normal close and owned project-close retirement/reopen. Inspect screenshots and actual focus/geometry. Do not call controlled fixtures real native upload journeys.",
+    "Targeted types/lint, Studio UI contract and actual TS/Cargo guard; bind source/native/private build revisions. No original-case promotion, observer/memory/GPU/performance qualification or installation."
+  ],
+  "qualification":"NOT_RUN",
+  "formalAdmission":false
+}

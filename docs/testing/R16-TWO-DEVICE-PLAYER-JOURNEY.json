@@ -1,0 +1,38 @@
+{
+  "identity": "r16-two-device-player-journey/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "scope": "Ordinary current Release Player, existing native-audio-device/1 stdio port, frozen Game SDK journey and two independent real WASAPI endpoint recordings. Preparation and an unavailable-device rejection are not C3 acceptance.",
+  "sources": {
+    "player": "artifacts/engine-functional/R16/release-player-build/run-tLtCKl/result.json",
+    "package": "artifacts/engine-functional/R16/public-audio-journey-source/run-Jb50Gr/result.json",
+    "observer": "artifacts/engine-functional/r16-two-endpoint-packet-observer/prepared-z1fqdp0l/result.json",
+    "originalCapture": "artifacts/engine-functional/r16-native-audio-work/prepared-v2-qpkt6fa0/capture.py",
+    "originalControls": "scripts/engine/player_audio_control_clocks.py",
+    "originalSignal": "scripts/engine/analyze-r16-player-audio-journey.py",
+    "signalPrimitives": "scripts/engine/audio2_signal_measurement.py"
+  },
+  "workload": {"minimumCommittedTicks": 700, "voices": 32, "clips": 4, "originalStarts": 96, "additionalSwitchStarts": 64, "totalStartsAndStops": 160},
+  "fixture": "Exactly two available unique render endpoints, one actual default and one actual other. This is a measurement fixture, not an engine capacity limit. Preflight runs the new observer inventory-only before opening either observer stream or launching Player. Native semantic IDs are selected from native inventory by isDefault and exact two-member cardinality; no label, index, alias, OS-default change or fallback. Observer identities are hashed concrete WASAPI GetId identities. Default-role correspondence is conditional on unchanged actual inventories and default flags throughout the recording.",
+  "journey": {
+    "switches": [{"afterObservedTick":90,"target":"other"},{"afterObservedTick":210,"target":"default"}],
+    "deviceGenerations": [1,2,3],
+    "originalAdmissions": [1,481,511,541,661],
+    "originalSignalStages": [60,120,180,240,300,360,420,480,510,540,600,660],
+    "prelaunchAndPostcloseSeconds": 0.55,
+    "observerPreludeSeconds": 0.25,
+    "attempt": "One physical attempt per prepared method, locked only after a valid two-endpoint preflight. No retry on a failed switch or failed acoustic check; retain raw failure. Inventory-only and missing-device exits do not consume a physical attempt."
+  },
+  "assertionMapping": {
+    "retained": "Original 32 semantic voices/four clips, five SDK admission clocks per voice, ordered starts/stops, exact source-frame formula, authoritative session/execution continuity, bounded nontruncated trace, complete owner batches, raw WASAPI flags/device position/sample sequence/finite PCM/no clipping, original twelve gain/stereo stages and original signal thresholds. Original reports and helpers remain unchanged.",
+    "deviceChanges": "Replace the single-endpoint generation equality assertion only for this distinct-device fixture with explicit ready A-to-B-to-A replies, monotonic generations 1/2/3, unchanged native inventory/hostSession, and two output-stop/restart pairs per voice. The original three voice-action source pairs remain, yielding five pairs per voice and 160 starts/160 stops.",
+    "signalClocks": "Original twelve SDK windows retain the original UTC-to-QPC clock bridges, 1ms bracket/spread bounds and commit-plus-200ms window rule; an ambiguous clock remains FAIL. New switch-only windows use parent QPC after successful actual device replies, directly against packet QPC. Every window remains a fixed quarter second, never amplitude-selected, and must end before the next actual SDK action or switch request. B obtains its own all-unity reference immediately after the tick90 switch, before the tick121 action; A keeps the original tick61 reference. Each endpoint uses its own sample rate and reference; no cross-endpoint volume normalization. The former single-endpoint original signal report is not relabeled or rewritten.",
+    "inactiveEndpoint": "In every stable stage and each switch window, all four tones on the inactive endpoint must remain within the original zero-gain tolerance relative to that endpoint's actual reference. Two half-second prelaunch and postclose windows also use the original quiet-baseline bound. No claim about all audible dropout deadlines or callback CPU.",
+    "ownership": "Only the collector's own Player PID, process birth time, exact HWND and observed title containing the frozen project name may receive WM_CLOSE. No focus, user input injection, active client restart or administrator window manipulation."
+  },
+  "limits": {"sampleSecondsPerEndpoint":30,"packetsPerEndpoint":8192,"observerCommands":128,"nativeControlFrameBytes":4096,"cursorRecords":4096,"sourcePhaseFrames":48000},
+  "unmeasured": ["Physical A-to-B-to-A until real second output exists.","Callback CPU, full P86 numerical qualification, exact acoustic phase and every transition deadline.","Public whole-project Studio delivery; this collector is the ordinary native Player only.","Additional cache/work counters: current existing ordinary work evidence remains a separate scope."],
+  "criteriaBudgetsSdkOrProductChanged": false,
+  "installationPublicationOrR17Admission": false,
+  "qualification": "NOT_RUN",
+  "formalProgress": "33/48;R16accepted3/6;P85-02ACTIVE;fourAudioPlanCasesNOT_RUN"
+}

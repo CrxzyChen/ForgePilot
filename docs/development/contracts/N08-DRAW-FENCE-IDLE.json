@@ -1,0 +1,25 @@
+{
+  "identity": "n08-draw-fence-idle-completion/1",
+  "status": "FROZEN_BEFORE_FIX",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\draw-fence-idle-before-2z1_s2li\\controller-gpu-candidate.ts",
+      "sha256": "f81477e2cad047a603201ce6e9a43ca26518b47320f27cc4006a2ca28b428480"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\draw-fence-idle-before-2z1_s2li\\webgl3d-renderer.ts",
+      "sha256": "c347c5c1d7be49e1f2f4cb6930b4a805842bb2f703dd4e9ab82e35bfec89ef04"
+    }
+  ],
+  "problem": "A submitted frame completion fence may remain unpolled during idle viewport. Existing strict animation transaction5000ms deadline would reject a fully signalled main draw on resumption.",
+  "behavior": "Keep default animation transaction submission deadline unchanged. Explicit internal pending-only timeout policy for already-submitted main frame cleanup: poll nonblocking, accept signalled fence after idle, reject still-pending fence older5000ms. Identity, clock monotonicity, GL errors, timeout0, single cleanup and failure propagation unchanged. No new RAF/timer.",
+  "checks": [
+    "Default ready-after5000ms still rejected",
+    "Main-frame signalled-afteridle accepted and disposed once",
+    "Main-frame stillpending-after5000ms fails once",
+    "Real GPU long-idle resume, PNG, context/dispose",
+    "Ordinary current-source120inputs"
+  ]
+}

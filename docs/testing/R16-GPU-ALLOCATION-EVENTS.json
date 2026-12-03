@@ -1,0 +1,12 @@
+{
+  "identity": "r16-gpu-allocation-events/1",
+  "status": "FROZEN_BEFORE_OFFLINE_DECODE",
+  "qualification": "NOT_RUN",
+  "inventory": "artifacts/engine-functional/r16-gpu-allocation-inventory/run-dd7drddh/result.json",
+  "trace": "artifacts/engine-functional/r16-studio-wpr-window/export-retry-r5oqehkr/wpr-control/studio.etl",
+  "tasks": [21, 22, 167, 219, 223],
+  "procedure": "Decode every actual AdapterAllocation,DeviceAllocation,ProcessAllocationDetails,processusage andprocesscommitment event in the existing ETL. Use raw QPC and preserve original payload/typed property bytes plus per-identity TDH schema. Omit only repeated per-record metadataBase64, retained in schemas.json. Match exact event identity counts to the verified all-GPU inventory. Original reader unchanged; artifact-local exact specialization only.",
+  "bounds": "120seconds and256MiB output. No new recording,elevation,installation or product changes. Inspect only local diagnostics; no raw OS handles enter an engine protocol.",
+  "limits": "Historical short steady trace,not current30cycleRSS. All Start,Stop and DCStart records stay separate. Rundown is an observation,not allocation creation. Reused addresses/handles require separate lifetimes; ambiguity,orphans andunmatched records must be retained. Allocation size,usage,commitment and RSS are distinct and not additive. Process PID ownership doesnot alone establish continuous birth or a driver retaining owner.",
+  "cases": ["bound-inventory-trace-and-exact-specialization","complete-bounded-offline-decode","exact-independent-event-cardinality","raw-schema-and-scalar-byte-integrity"]
+}

@@ -1,0 +1,20 @@
+{
+  "identity": "n08-private-child-proof/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\native-runtime-publication.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\private-child-proof-before-6qey8vdm\\native-runtime-publication.ts",
+      "sha256": "24f880a2d07e8e8ef3dcf9d0d1ed19af92a3d21c62f5d5d14d651c40a5fbe333"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/input-capture-page-prepared-D6ITEQ/capture-EXOvqA/cache-task-cpu-analysis.json",
+  "change": "Private owner checks existing privateRenderData proof before recursively dispatching an object child. Proven child is exactly the existing immediate return; newly seen children retain original consume guard,prototype/cycle/freeze/proof. No new proof or storage. Object.values eager capture and generic copier unchanged.",
+  "hypothesis": "Avoid repeated recursive calls on already admitted immutable children. New children pay one extra WeakSet check; actual ordered delta receiver timing must improve at least10percent before any ordinary-window trial.",
+  "checks": [
+    "Original5private-owner parity/lifecycle/negative cases on current136tick neutral source",
+    "Original paired timing21rounds first3warm; candidate median at least10percent below frozencontrol else exactrestore",
+    "Only after microcriterion: ordinary candidate-control-repeat both100msbudget and3ms improvement plus Game/Scene regression before adoption"
+  ],
+  "qualification": "NOT_RUN"
+}

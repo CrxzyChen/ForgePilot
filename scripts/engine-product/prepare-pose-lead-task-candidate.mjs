@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/prepare-pose-lead-candidate.mjs');let code=readFileSync(source,'utf8');
+const changes=[];const patch=(a,b)=>{assert.equal(code.split(a).length,2,a);code=code.replace(a,()=>b);changes.push([a,b]);};
+patch('N08-POSE-LEAD.json','N08-POSE-LEAD-TASK.json');patch('N08/pose-lead-candidate-','N08/pose-lead-task-candidate-');patch("identity:'n08-pose-lead-candidate/1'","identity:'n08-pose-lead-task-candidate/1'");
+const warmBefore="  if(previous.input.presentationEpoch===input.presentationEpoch&&\n      previous.input.snapshot.payload===input.snapshot.payload&&previous.input.snapshot.tick===input.snapshot.tick)return'idle';\n  const scope=presentationScope(input);\n  if(previous.scope!==scope||!samePresentationSources(previous.input,input))return'idle';";
+const warmAfter="  const scope=presentationScope(input);\n  if(previous.scope!==scope||!samePresentationSources(previous.input,input))return'idle';\n  startPreparedControllerModels(gl);\n  if(previous.input.presentationEpoch===input.presentationEpoch&&\n      previous.input.snapshot.payload===input.snapshot.payload&&previous.input.snapshot.tick===input.snapshot.tick)return'idle';";
+const line="  const previous=completedPictures.get(input.canvas),gl=ownedContexts.get(input.canvas);";
+const original=line+"\n  if(!pending&&!completePreviousDraw";
+const fallback=line+"\n  if(!pending&&previous&&gl&&previous.scope===scope&&previous.input.presentationOwner===input.presentationOwner&&samePresentationSources(previous.input,input))startPreparedControllerModels(gl);\n  if(!pending&&!completePreviousDraw";
+const more=[['\n      startPreparedControllerModels(drawnGl);',''],[warmBefore,warmAfter],[original,fallback]];
+patch(" const candidate=join(out,row.path.split",` if(row.path.endsWith('webgl3d-renderer.ts'))for(const[a,b]of ${JSON.stringify(more)})patch(a,b);\n const candidate=join(out,row.path.split`);
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/pose-lead-task-candidate-adapter-')),generated=join(out,'prepare.mjs');writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sha256:hashFile(source),changes,generated,generatedSha256:hashFile(generated)},null,2));await import(pathToFileURL(generated).href);

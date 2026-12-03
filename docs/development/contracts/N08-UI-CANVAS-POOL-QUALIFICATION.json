@@ -1,0 +1,15 @@
+{
+  "identity": "ui-canvas-pool-qualification/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-IDH3pg/candidate.json",
+  "integration": "artifacts/engine-product/N08/ui-canvas-pool-integration-on0mmv7e/result.json",
+  "priorFailure": "artifacts/engine-product/N08/studio-startup-memory-matrix-oqonewji/result.json",
+  "sourceCorrection": "docs/development/contracts/N08-UI-CANVAS-POOL.json",
+  "reason": "Document-local bounded zero-sized canvas shells now reuse default 2D contexts across NativeUiSurfaceV2 lifetimes. Nine neutral lifetimes create 144 baseline versus 16 candidate canvases with 27 exact image/text pixels and DOM comparisons. Actual three-lifetime ordinary entry keeps the same 44 contexts and retires all pixel dimensions after Stop. These functional/work counts do not establish process memory qualification.",
+  "limits": "Original three-window first-failure-stop: nine warmup plus thirty measured lifetimes, 120 distinct changing captures per lifetime, original forty assertions, audio32, actual DPI transitions, 100ms host overload and complete 100ms native-root sampling. Peak 1228.8 MiB and growth 30.72 MiB unchanged.",
+  "observer": "Unchanged bounded asynchronous observer. No diagnostic canvas/context instrumentation, controlled delay, provider tracing, GC, purge, added idle/warmup or favorable unchanged retry. Product pool remains at its frozen 64 idle zero-sized shells; no observer pooling change.",
+  "actualCoverage": "Original ordinary scene is 20 text rows and 24 semantic nodes; separate original surface tests cover 200 nodes. No load changes.",
+  "reuse": "Only NativeUiSurfaceV2 changes among common product sources plus one new renderer pool module. 356 compiled files unchanged; control evidence remains limited to unchanged native executable/runtime/fixture scope.",
+  "preservedFailure": "Previous oqonewji full matrix PASS/FAIL with third window NOT_RUN; visual substitutions rejected; current pool functional and ordinary checks independently pass. Owner hearing deferred.",
+  "qualification": "NOT_RUN"
+}

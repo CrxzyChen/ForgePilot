@@ -1,0 +1,6 @@
+{
+  "revision": "r10-ui-dom-input/1",
+  "scope": "Electron sendInputEvent to renderer adapter and native UI process; not physical OS input or latency qualification",
+  "cases": ["Pointer press/release activates visible button", "Outside press/release reaches game callback exactly once each", "Tab and Enter activate focused control without duplicate repeat activation", "Blur cancels held activation", "Dispose removes listeners and releases game-held input"],
+  "maxPending": 64
+}

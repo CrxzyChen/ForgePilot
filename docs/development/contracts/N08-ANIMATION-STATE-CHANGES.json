@@ -1,0 +1,30 @@
+{
+  "identity": "n08-animation-state-changes/1",
+  "status": "FROZEN_BEFORE_TRIAL",
+  "qualification": "NOT_RUN",
+  "source": "D:\\game-creator\\studio\\presentation\\native-render-projection.ts",
+  "sourceSha256": "5a7e02bf34b65519bb4120b1e526c23e11376c4453a7376a7b5e32f77e84da51",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\animation-state-change-candidate-fu1sx4qb\\original.ts",
+  "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\animation-state-change-candidate-fu1sx4qb\\candidate.ts",
+  "candidateSha256": "1f807bd1d346651e085b9f7f1a692e998e66c4a4b9b46aa7fa04d70b53c0a91c",
+  "helper": "D:\\game-creator\\artifacts\\engine-product\\N08\\animation-state-change-candidate-fu1sx4qb\\animation-state-pool.ts",
+  "helperSha256": "25cb6469b7e498dca3b3e7394a566950c67a6ff5ec91dbf36e4c6c1a4adf1f46",
+  "contract": "D:\\game-creator\\docs\\development\\contracts\\N08-ANIMATION-STATE-CHANGES.json",
+  "baseline": "artifacts/engine-product/N08/retained-browser-preparation-progress-lycgnjov/result.json",
+  "scope": "Full conversion plus fully admitted animation-binding value changes. Existing sameNativeAnimation comparison remains authoritative. Intern only when retainedAnimation differs from previous private binding; transform-only path does no new tree walk.",
+  "ownership": "One projection pool,128entries/262144logicalchargedbytes FIFO; max16nodes/64fields/depth3, strings<=256 and aggregate2048, key<=4096. Fully frozen plain tree only, accessor/symbol/hidden/hole/alias/cycle/customprototype/nonfinite fallback; key order,undefined and signedzero preserved. No external handles/controller buffers.",
+  "retention": {
+    "localMedianReductionAtLeast": 0.1,
+    "localP95NoRegression": true,
+    "ordinary120InputP95AtMostMs": 100,
+    "ordinaryCandidateAndRepeatAtMostControlPlusMs": 5,
+    "required": "Original projection/value/lifecycle/pixel tests and strict type/lint checks before ordinary adoption. Preserve all failed experiments."
+  },
+  "invariants": [
+    "No production installation before localgate",
+    "No original validation, quality, inputorTick omission",
+    "FixedNativeUI2,preserveDrawingBuffer true,desynchronized false,RAF-only,max2preparation0/4 unchanged"
+  ],
+  "priorRejected": "D:\\game-creator\\artifacts\\engine-product\\N08\\animation-state-pool-candidate-h4a_kojn\\candidate.json",
+  "reason": "Cold-only candidate starts128rows/32stateidentities but clip transition atTick121 loses sharing128identities/32values. Actual720tick census unchanged78084nodes; local7.29percentgain below10percent rejected. New candidate restores sharing at explicit binding invalidation, not everyTick."
+}

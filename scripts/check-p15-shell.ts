@@ -13,12 +13,12 @@ import { join, resolve } from 'node:path';
 import electronPath from 'electron';
 
 import { ProjectManager } from '../studio/project/project-manager.ts';
-import type { ProjectSummary } from '../studio/project/project-types.ts';
+import type { ProjectSummary } from '../studio/contracts/project.ts';
 import { StudioSettingsService } from '../studio/settings/studio-settings-service.ts';
 import { CredentialVaultService } from '../studio/settings/credential-vault-service.ts';
 import { migrateLegacyProviderConnections } from '../studio/settings/legacy-provider-connection-migration.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
-import type { SceneDocument } from '../studio/workspace/scene-authoring-service.ts';
+import type { SceneDocument } from '../studio/contracts/scene-documents.ts';
 
 const repository = resolve(process.cwd());
 const temporary = mkdtempSync(join(tmpdir(), 'ai-game-studio-p15-'));
@@ -41,6 +41,7 @@ try {
       directoryName: preset,
       name: `P15 ${preset}`,
       preset,
+      runtimeSdk: 'game-sdk',
     });
     created.push(project);
     assert.equal(project.manifest.entry.scene, 'scenes/main.game.json');

@@ -1,0 +1,13 @@
+{
+  "revision": "r10-studio-audio-metadata/1",
+  "acceptanceId": "P62-01",
+  "fixture": "Existing native voice and shared PCM; source metadata changes with unchanged content hash",
+  "expected": [
+    "Changed sample rate or frame count inconsistent with decoded PCM stops an existing cursor before reuse",
+    "Metadata mismatch is reported once for unchanged row state across 128 idle ticks",
+    "Correcting the source metadata resumes using cached PCM without another load or decode",
+    "One invalid clip alias does not poison another valid voice sharing the same content"
+  ],
+  "command": "node scripts/check-r10-studio-audio-output.ts",
+  "device": "Injected; no hardware or performance qualification"
+}

@@ -1,0 +1,90 @@
+{
+  "identity": "n08-input-critical-host/1",
+  "status": "FROZEN_BEFORE_BUILD_CAPTURE",
+  "createdAt": "2026-10-20T08:11:58.430491+00:00",
+  "productionChanged": false,
+  "qualification": "NOT_RUN",
+  "basis": "Current postwarmup 7 complete inputs: invocation to applied mean25.242857ms is largest measured renderer phase. Correlate same-input host and worker timings before choosing optimization.",
+  "method": "Original120 input/actualpixels plus unchanged64RAF browser observation. Host720rows and RPC120rows, bounded arrays, flushed outside timed work. Six host stages and main/worker/native-request timestamps from existing source transformer. Preserve raw method failures, no favorable retry.",
+  "analysis": "Correlate audit/sequence/tick and RPC id. Only subtract times within their owning clock; nested same-request durations may yield an explicitly named transport/queue remainder, never absolute clock alignment. Native request includes serialization/pipe/nativeexecution/response parsing, not pure simulation. Analyze host all120 and exact renderer complete-input subset separately; do not subtract medians or measurements from different captures.",
+  "validation": "Original120 pixels5controls and publication8controls, criticalpath11controls, browser9controls, host10 and worker12controls. Expected65+25 unique isolated edits,196 total including repeated host bundle compilation; no production change; measured PID/birth census fully retires. Require3complete inputs or report insufficient data.",
+  "expectedMethodCounts": {
+    "skin-output-certificate.ts": 11,
+    "webgl3d-renderer.ts": 12,
+    "viewport-presentation-scheduler.ts": 8,
+    "selected-skin-output-pool.ts": 7,
+    "native-ui-surface-v2.ts": 5,
+    "viewport-draw-observation.ts": 4,
+    "native-ui-view-v2.ts": 4,
+    "controller-gpu-candidate.ts": 4,
+    "webgl-controller-model-resource.ts": 3,
+    "selected-skin-model-resource.ts": 3,
+    "main.ts": 1,
+    "main.tsx": 1,
+    "workbench-runtime-store.ts": 1,
+    "EngineViewport.tsx": 1,
+    "runtime-control-service.ts": 42,
+    "native-session-host.ts": 42,
+    "runtime-session-worker.ts": 5,
+    "native-project-session.ts": 42
+  },
+  "hostSources": [
+    "studio/workspace/runtime-control-service.ts",
+    "studio/runtime-host/native-session-host.ts",
+    "studio/workspace/runtime-session-worker.ts",
+    "studio/runtime-host/native-project-session.ts"
+  ],
+  "invariants": [
+    "preserveDrawingBuffer true",
+    "desynchronized false",
+    "RAF-only mainbarrier and0/4msmax2tasks",
+    "no production change",
+    "no installation/publication"
+  ],
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts": "cfc12c8f1b9d6d612b07f8d6fe6f24ba4acaf30ca925b9436c8afff41c6550e0",
+    "D:\\game-creator\\studio\\runtime-host\\native-session-host.ts": "6e0741d37077ba3e42f78102851b21e7e0caae728abd0af22ab067639b854d1a",
+    "D:\\game-creator\\studio\\workspace\\runtime-session-worker.ts": "7245804c1706e561412e91a83df45ed504cc0cad32104a84b65c2f12008732da",
+    "D:\\game-creator\\studio\\runtime-host\\native-project-session.ts": "50df7389a749d66fb9b65bcece5bc7a7664cf6187883a6ccf4b007e11043e5b5",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-input-critical-window.mjs": "5f557e4fea95d3f712f3e8cc8b7ee60d849a61bc88b76aaab948a8abf03a8873",
+    "D:\\game-creator\\scripts\\engine-product\\capture-input-critical-window.mjs": "0fb66322b1b94d87205599842c9d846658a34a3bee825ce930cfc13c5c7551ff",
+    "D:\\game-creator\\scripts\\engine-product\\input-worker-stage-hooks.mjs": "88fad41df07f7d83006398bc61ff1a958e0ba30f9d7ffc10a575fce02e67281c",
+    "D:\\game-creator\\scripts\\engine-product\\input-host-stages.mjs": "a05fafaa96f204de9a60766bcd93e9415f3e054009454407827aecee7b4b7db8",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-input-critical-host.mjs": "8c7aae9b421a8e96790c67a3ad443de5d24bcc4f91e12f6021e126e6e801522e",
+    "D:\\game-creator\\scripts\\engine-product\\capture-input-critical-host.mjs": "8085e4fb83bd3303a636c663f9c09b4f2e03a045c9e14e153b987c9a93b47ff1",
+    "D:\\game-creator\\scripts\\engine-product\\analyze_input_worker_support.py": "97e9996a67ada4bd98cf789899ba27342c7ba908aaef59af6fed1dc4b433a8d5",
+    "D:\\game-creator\\scripts\\engine-product\\analyze-input-worker-stages.py": "5f99fa4b5b9ccc4fb7dc9861452d22f3afc0d807b2d63618a701226708a81fcd",
+    "D:\\game-creator\\scripts\\engine-product\\analyze-input-host-milestones.py": "265e9e0ff7e066cc333dbc8511bfd086d3f1eefc70af7e01ee0af6a998710f77",
+    "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx": "924cab24935117c5b5ca08a948f13231fcd0e8207dc5b592636672d8e7447c99",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-dV6GnM\\capture-E1502C\\input-critical-path-analysis.json": "6bad3d242c61a6cce44a5b94671daf20578700c94f1c1281fd4c368c880d7aff"
+  },
+  "uniqueMethodCounts": {
+    "skin-output-certificate.ts": 11,
+    "webgl3d-renderer.ts": 12,
+    "viewport-presentation-scheduler.ts": 8,
+    "selected-skin-output-pool.ts": 7,
+    "native-ui-surface-v2.ts": 5,
+    "viewport-draw-observation.ts": 4,
+    "native-ui-view-v2.ts": 4,
+    "controller-gpu-candidate.ts": 4,
+    "webgl-controller-model-resource.ts": 3,
+    "selected-skin-model-resource.ts": 3,
+    "main.ts": 1,
+    "main.tsx": 1,
+    "workbench-runtime-store.ts": 1,
+    "EngineViewport.tsx": 1,
+    "runtime-control-service.ts": 7,
+    "native-session-host.ts": 7,
+    "runtime-session-worker.ts": 5,
+    "native-project-session.ts": 6
+  },
+  "preCaptureCorrection": {
+    "at": "2026-10-20T08:13:06.017717+00:00",
+    "failure": "artifacts/engine-product/N08/input-critical-host-preflight-before-h41u6f2q/failure.json",
+    "reason": "Original ordinary build compiles host sources into multiple bundles. Require exact total counts and unique edit counts; no probe/source/build change, no timed capture yet."
+  },
+  "postCaptureMaintenance": {
+    "evidence": "artifacts/engine-product/N08/input-critical-host-builder-before-y1r93q79/failure.json",
+    "change": "Save/import preflight transformer module instead of Function constructor; identical hook and production transforms. Existing capture binds archived pre-maintenance source/contract; no capture replay."
+  }
+}

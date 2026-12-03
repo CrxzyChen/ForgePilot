@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';import{readFileSync}from'node:fs';import{runEngineGate,hashFile}from'./evidence.ts';
+const measured='artifacts/engine-functional/R15/controller-runtime-process/run-YWQ3NA/result.json',profile='artifacts/engine-functional/R15/controller-process-cost-attribution/run-2UKAG7/result.json';
+await runEngineGate('R15','r15-render-animation/1','admitted-retarget-before','BASELINE',[{id:'full-normal-process-cpu-failure-and-actual-pose-port-attribution',run(){
+ const m=JSON.parse(readFileSync(measured,'utf8')),p=JSON.parse(readFileSync(profile,'utf8'));assert.equal(m.status,'FAIL');assert.equal(m.failures.length,1);assert.deepEqual(m.changedInputs,[]);assert.equal(p.status,'PASS');assert.deepEqual(p.skips,[]);assert.deepEqual(p.changedInputs,[]);
+ for(const f of ['crates/animation/src/animation_retarget.rs','crates/animation/src/controller_constraints.rs','crates/animation/src/controller_pose.rs','target/release/game-runtime.exe']){assert.equal(hashFile(f),m.hashes[f]);assert.equal(hashFile(f),p.hashes[f]);}
+ const pose=p.cases[0].details.phases.find((r:any)=>r.mode==='pose');assert.equal(pose.requests,600);assert(pose.cpuMsPerRequest>7);assert.equal(pose.receivedBytesPerRequest,317712);
+ const s=readFileSync('crates/animation/src/animation_retarget.rs','utf8');assert(s.includes('let source_rest = world_matrices(source, &BTreeMap::new())'));assert(!s.includes('AdmittedRetarget'));
+ return {measured,profile,phases:p.cases[0].details.phases,qualification:'NOT_RUN'};
+}}],['scripts/engine/check-r15-admitted-retarget-baseline.ts','docs/design/R15-ADMITTED-RETARGET-CONTRACT.json','crates/animation/src/animation_retarget.rs','crates/animation/src/controller_constraints.rs','crates/animation/src/controller_pose.rs',measured,profile,'target/release/game-runtime.exe']);

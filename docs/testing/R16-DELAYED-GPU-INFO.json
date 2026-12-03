@@ -1,0 +1,17 @@
+{
+  "identity": "r16-delayed-gpu-info/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "sourceGate": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-MQFY4w/result.json",
+  "sourceManifest": "D:\\game-creator\\artifacts\\engine-functional\\r16-delayed-gpu-info\\sources-watmys0_\\manifest.json",
+  "historicalProcess": {
+    "pid": 30224,
+    "birth": "134358973135699919",
+    "rootBirth": "134358971929310358",
+    "offsetSeconds": 120.6389561,
+    "role": "UNCONFIRMED_NO_COMMAND_LINE"
+  },
+  "hypothesis": "Version-matched Chromium schedules DirectX/DirectML capability collection after120seconds using a separate information-collection GPU process,then terminates it. Expected distinguishing command switches:type=gpu-process,disable-gpu-sandbox,use-gl=disabled. Timing is not identity proof.",
+  "procedure": "Launch one isolated unchanged current Studio build with actualfixture idle,default feature switches/no caps/no immediateGPUInfo request. External runner reads only its child PID/birth subtree using existingvalidated commandline reader:initial,then roughly50msplusreader-runtime intervals from112to136seconds;save every actualduration/error/gap. Producttestprocessesclose normally after140seconds. Correlate newownedPIDbirth,commandline and observed disappearance; do not classify historicalPID30224 asproved from a laterprocess. No gameplay/performance qualification or memoryexclusion.",
+  "qualification": "NOT_RUN",
+  "productChange": false
+}

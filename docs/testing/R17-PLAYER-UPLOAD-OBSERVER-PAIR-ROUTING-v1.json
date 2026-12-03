@@ -1,0 +1,10 @@
+{
+  "identity": "r17-player-upload-observer-pair-routing/1",
+  "status": "FROZEN_AFTER_ADMISSION_FAILURE_BEFORE_MEASURED_ACTORS",
+  "parent": "R17-PLAYER-UPLOAD-OBSERVER-PAIR-v1.json",
+  "failure": "artifacts/engine-functional/r17-player-upload-observer-pair/matrix-1fnbykyl/result.json",
+  "observation": "Original actor exited1 with PLAYER_CONTROL_SELECTION before ATTACHED. Control14 requires explicit --observe-player-resource-decode native-player-live-decode/1 even when only requesting upload diagnostics. No timing samples were produced; keep original actor and failure.",
+  "correction": "Add the required resource-decode selection identically to both modes. Off means upload-read consumers off, not an uninstrumented Player: resource decode counters, ordinary window trace and CPU/GPU frame profiling are common enabled observers. Preserve all original workload,100ms schedule,8warm/100measured slots, three fixed orders, budgets and rejection assertions. No production changes or new performance tolerance.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

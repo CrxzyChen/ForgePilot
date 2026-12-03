@@ -1,0 +1,21 @@
+{
+  "identity": "n08-certificate-packed-raster/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "source": {
+    "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts",
+    "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4",
+    "snapshot": "artifacts/engine-product/N08/certificate-mrt-before-o2kq80lu/skin-output-certificate.ts"
+  },
+  "previousExperiments": {
+    "mrt": "artifacts/engine-product/N08/gpu-morph-production-OHfcKb/result.json",
+    "tf": "artifacts/engine-product/N08/gpu-morph-production-ba9zZO/result.json"
+  },
+  "behavior": "Isolated candidate only: change2x1024 output texture to32x64 and place16min/max pixel pairs per row. Map fragment position to the original block index; guard padded blocks. Keep the unchanged integer validator, interleaved lower/upper CPU format, one framebuffer attachment, one readPixels, source COPY staging, output READ usage, all GL state guards and transaction fences. Same GPU/CPU payload and fallback. Known foreign-TF READ failure remains an explicit baseline, not a claimed repaired capability.",
+  "required": [
+    "350CPU/reference/candidate comparisons and existing10lifecycle/fault cases",
+    "partialpack/read, silentdraw and malformed late status reject before publication",
+    "same actual128parts49152vertices alternating30pairs",
+    "ordinary120input and normal Game/Scene lifecycle if adopted"
+  ],
+  "qualification": "NOT_RUN"
+}

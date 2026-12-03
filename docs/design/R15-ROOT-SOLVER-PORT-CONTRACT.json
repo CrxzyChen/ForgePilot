@@ -1,0 +1,12 @@
+{
+  "version": "r15-root-solver-port/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Trusted runtime-internal staging port from prepared animation root deltas to the existing resident3Dcharacter solver. No SDK entry, NativeProgram root source, automatic controller consumption, complete root state save or selected host installation is granted.",
+  "input": "At most32 unique semantic body IDs already in admitted solver bindings, one exact next solver Tick. Finite horizontal translation, y0 and eachaxis<=10, matching existing character bounds. Fixed/dynamic/sensor or unknown bodies reject through existing character admission. Input is trusted engine data, never guest bone/solver handles.",
+  "cost": "Root-only pose method samples a cold extracted one-bone translation channel, not full16bone pose/socket/skin work. Body admission and command staging are bounded; no world snapshot, direct transform write, resource reread, JSONtext or extra solver step.",
+  "atomic": "Preflight every actor, duplicate/conflicting ordinary character/motion/removal commands, exact next Tick,32actor and shared256physics-command budget before appending any root command. A second root command for the same body rejects. Existing ordered physics phase consumes each staged command once; failed guest discards it without stepping solver. A later source adapter must invoke this after successful guest/controller preparation.",
+  "solver": "Existing CharacterSettings defaults offset.01/slope45/snap.15 and admitted body shape/groups are authoritative. Collision correction and grounded/sliding diagnostics come from the resident solver; never substitute authored root translation for the collision result. Component rollback does not establish solver rollback after physics began.",
+  "qualification": "Unignored actual NativeExecution tests:32 root-channel deltas over180Tick, one obstructed actor and31free actors, actual once-per-Tick commands/steps and collision diagnostics, duplicate/ordinary-writer conflict before motion, late invalid actor atomic rejection, guest failure with solver Tick unchanged. Numerical/shared internal port only; full source/controller/root-state checkpoint and two-host/performance acceptance remain NOT_RUN."
+}

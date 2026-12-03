@@ -1,0 +1,18 @@
+{
+  "acceptanceId": "P60-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Explicit native-project/6 loader, process session, shared compiled program and SDK discovery; default preset remains /3",
+  "fixtures": [
+    "Generated project with three shapes and hierarchy: strict TypeScript SDK compile, script spatial queries before/after writes, normal NativeProjectSession advance",
+    "Checkpoint v5 restores into another native process with identical subsequent receipts/state; /5 source refuses spatial checkpoint without replacing live state",
+    "Development Player payload preserves the spatial mode; shared NativeProgram recognizes the explicit mode and opens spatial world",
+    "SDK discovery selects querySpatialSnapshot only for /6; previous manifest descriptions remain valid; unknown manifests and spatial modes reject"
+  ],
+  "commands": [
+    "cargo build -p ai-game-script-host --bin native-runtime --offline",
+    "cargo test -p ai-game-script-host --lib --offline",
+    "node scripts/check-r10-native-spatial-project.ts",
+    "node scripts/check-r10-native-sdk-description.ts"
+  ]
+}

@@ -8,11 +8,8 @@ import electronPath from 'electron';
 
 import { CodexProcessManager } from '../studio/electron/codex-process-manager.ts';
 import { ProjectManager } from '../studio/project/project-manager.ts';
-import { ProjectError } from '../studio/project/project-types.ts';
-import {
-  PINNED_CODEX_VERSION,
-  resolveBundledCodexSidecar,
-} from '../studio/server/codex-sidecar-resolver.ts';
+import { ProjectError } from '../studio/contracts/project.ts';
+import { PINNED_CODEX_VERSION, resolveBundledCodexSidecar } from '../studio/server/codex-sidecar-resolver.ts';
 
 const repository = resolve(process.cwd());
 const temporary = mkdtempSync(join(tmpdir(), 'ai-game-kernel-p8-'));
@@ -50,11 +47,11 @@ try {
           'debug',
           'ai-game-player.exe',
         ),
-        AIGAME_STUDIO_SCRIPT_HOST: join(
+        AIGAME_STUDIO_WORLD_RUNTIME: join(
           repository,
           'target',
           'debug',
-          'project-script-host.exe',
+          'game-runtime.exe',
         ),
       },
     },
@@ -107,7 +104,11 @@ try {
   );
   manager.closeProject();
   const reopened = secondManager.openProject(project.root);
-  assert.equal(reopened.manifest.id, 'local:studio-foundation');
+  assert.equal(reopened.manifest.id, project.manifest.id);
+  assert.equal(
+    JSON.parse(readFileSync(join(reopened.root, reopened.manifest.entry.scene), 'utf8')).id,
+    'studio-foundation:scene/main',
+  );
   secondManager.closeProject();
 
   const launch = resolveBundledCodexSidecar({

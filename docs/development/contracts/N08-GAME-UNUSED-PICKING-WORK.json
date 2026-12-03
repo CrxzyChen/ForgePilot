@@ -1,0 +1,24 @@
+{
+  "identity": "n08-game-unused-picking-work/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "studio/electron/renderer/EngineViewport.tsx",
+      "snapshot": "D:/game-creator/artifacts/engine-product/N08/game-picking-before-e7io38n1/studio/electron/renderer/EngineViewport.tsx",
+      "sha256": "33e3113020b04b462ef083a56504c45a8dcd1e8b6e51de6cb251a5fd357654ed"
+    },
+    {
+      "path": "studio/electron/renderer/webgl3d-renderer.ts",
+      "snapshot": "D:/game-creator/artifacts/engine-product/N08/game-picking-before-e7io38n1/studio/electron/renderer/webgl3d-renderer.ts",
+      "sha256": "8dd07f5d1e49892e903374719166e8929d5a61a08949ad56058fbca830befde4"
+    }
+  ],
+  "behavior": "Ordinary game viewport hasno3Dobjectpicking: WebGlHitRegion hasnoinputAction andgameclick fallback ispointer:Mouse0. Request no3Dscreenpickingregions inmodegame; scenemode anddirectrendererdefault retainoriginalregions/bounds. Preserveallworld visibility, matrices,GPU outputvalidation,draw submissions and2D/UIactionregions. Filter3Dobjects beforeCanvas2Doverlay sort because theyareskippedbeforeeverydraw2d already. Pending/heldpicture ownership includes effectivepickingdemand, preventing scene reuse ofgameemptyregions.",
+  "verification": [
+    "ActualGPUfullPNGparity andalloriginal128partvalidation; scenehitregions andGameUI/rawpointerrouting retained",
+    "Original600warmup120input100msfullcompositedpixel measurement withunchanged1198objects32actors4parts",
+    "Originalviewportlifecycle/scope tests andTypeScript/targetedlint"
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,11 @@
+{
+  "identity": "r16-gpu-allocation-inventory/1",
+  "status": "FROZEN_BEFORE_OFFLINE_REPLAY",
+  "qualification": "NOT_RUN",
+  "baseline": "artifacts/engine-functional/r16-fresh-etl/run-y0cyg1uh/result.json",
+  "trace": "artifacts/engine-functional/r16-studio-wpr-window/export-retry-r5oqehkr/wpr-control/studio.etl",
+  "procedure": "Read the existing ETL through an artifact-local specialization of the existing native reader. Count every DXGI and DxgKrnl event, without the original timing task filter. Retain first raw event and TDH metadata for each provider/eventID/version/opcode/task identity. Do not decode every payload or infer absent allocation events from the previous filtered export. Compare all provider/task/opcode/version counts against the independent tracerpt summary and preserve original total/buffer assertions.",
+  "bounds": "At most2048unique schema identities,existing1MiBmetadata/65535bytepayload limits,120seconds per replay. No recording,elevation,installation,process injection,system changes or original reader changes. Existing sampled workload is historical and only15seconds,not30lifecycle qualification.",
+  "decision": "Use emitted task/event/property names only to locate candidate allocation/residency streams for a subsequent exact payload/lifetime review. Names/counts are not retaining owners,leaked bytes or mainpassGPU durations. Unknown and structured fields remain explicit. A first schema example does not establish all per-event payloads are equal or lossless.",
+  "cases": ["bound-existing-trace-and-summary","exact-reader-specialization-and-complete-replay","all-provider-independent-cardinality","named-schema-and-candidate-property-inventory"]
+}

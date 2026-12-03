@@ -1,0 +1,14 @@
+{
+  "version": "r10-native-exported-save/1",
+  "scope": "P60-03 ordinary project export and independent package SDK save/load",
+  "fixture": "Entry and /7 3D target, OBJ resource, two systems, seeded random, next-Tick events, held input and spawned semantic object",
+  "requirements": [
+    "ProjectManager creates project; StudioGameBuildService exports compiled /4 package and hash-bound target resource",
+    "Independent writer and reader consume the exported package with project source unavailable and Node absent from PATH",
+    "Writer dispatches SDK scene and SDK save at target Tick 3; fresh reader dispatches SDK load from entry directly to target Tick 3",
+    "Old trailing save is cancelled without creating a slot; target saved outcome is consumed exactly once by both continuations",
+    "Full saved checkpoint at Tick 6 and each continuation presentation match",
+    "Restored mesh references resolve solely inside exported assets, captured GPU images are pixel-identical and geometry is visible"
+  ],
+  "notCovered": ["real window/OS input", "Studio save interoperability", "power loss", "performance qualification", "complete AI authoring transaction journey"]
+}

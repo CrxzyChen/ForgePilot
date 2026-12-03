@@ -1,0 +1,33 @@
+{
+  "identity": "r16-pcm-retirement-control/1",
+  "task": "P85-01-C4",
+  "product": "studio/electron/renderer/native-audio-web-device-v2.ts",
+  "productSha256": "98612c591f8581418ceeb8a41dbf0742cd135eb7b0c1a86e71edc7254b837d12",
+  "arms": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate"
+  ],
+  "cycles": 30,
+  "clipsPerCycle": 4,
+  "nativeRate": 48000,
+  "hypothesis": "After last use of exclusively owned native PCM, explicitly transfer channel ArrayBuffers to zero length instead of waiting for GC. Decoder allocation and exact pre-retirement PCM remain unchanged.",
+  "requirements": [
+    "720 real native decodes across six fresh sequential parents",
+    "Every decoded channel exact SHA256 equality across all arms and cycles",
+    "Every candidate PCM channel is detached only after full exact content hashing; baseline is unchanged. All output PCM was locally owned and has no external consumer.",
+    "Sample-rate replacement, concurrent decodes and invalid-byte recovery preserve results",
+    "No forcedGC, memory caps, trims, changed warm point, or baseline subtraction from formal qualification"
+  ],
+  "signal": {
+    "allThreePairsLower": true,
+    "minimumMedianPeakRendererReductionMiB": 8,
+    "maximumCandidateToBaselinePeakRatio": 0.8
+  },
+  "decision": "Pursue product integration only if allthreepaired renderer peaks lower and median reduction>=8MiB and>=20%; then require explicitownership plus playing/cancel/error regressions. No longWorkbench test if signal absent.",
+  "scope": "Isolated PCM retirement algorithm only, not playback or adopted product. Same120 OfflineAudioContexts per arm; only post-use channel-buffer retirement differs.",
+  "ownership": "This isolated probe owns each decoded AudioBuffer exclusively and never plays it. A signal permits investigating output-owner integration; it does not authorize detaching borrowed/shared or actively playing PCM."
+}

@@ -1,0 +1,15 @@
+{
+  "version": "r10-native-ui-window-recovery/1",
+  "scope": "Player window controller with real worker and disk persistence; no GPU or OS window",
+  "assertions": [
+    "A committed UI text update is saved through the persistence mailbox",
+    "A later script writes UI then throws: the window controller preserves committed text and paint",
+    "Explicit recovery with corrupt slot bytes leaves session, UI text, paint and failure state unchanged",
+    "Restoring valid slot bytes replaces the UI with saved state and clears old focus, held key and modifiers",
+    "The next ordered tick updates the restored UI, without replaying the failed input",
+    "Closing the controller completes and the owned worker is released"
+  ],
+  "command": "node scripts/check-r10-native-ui-player-state.ts",
+  "qualification": "NOT_RUN",
+  "notCovered": ["physical F9 input", "GPU window capture", "close while recovery is in flight", "CPU and memory performance qualification"]
+}

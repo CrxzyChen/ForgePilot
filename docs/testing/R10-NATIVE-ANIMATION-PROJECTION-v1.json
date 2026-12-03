@@ -1,0 +1,7 @@
+{
+  "version": "r10-native-animation-projection/1",
+  "selection": "native-scene-animation/2 with source and skins paths; project /7 or /8",
+  "semantics": "Static render bindings compile to source-owned components; Studio and Player derive binding 1.8 from committed clocks; reverse clock dependency index invalidates only bound mesh objects; unchanged playback advances via snapshot tick",
+  "assertions": ["ordinary compiler to native SDK to Studio/Player binding parity", "two actors and 1/4/8 materials", "pause/seek/play affects only controlled actor", "no per-Tick component writes or mesh conversion for unchanged clocks", "restore preserves binding and clock state", "GPU output changes with Tick and control"],
+  "qualification": "NOT_RUN"
+}

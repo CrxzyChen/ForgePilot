@@ -1,0 +1,31 @@
+{
+  "type": "render:environment",
+  "label": "Environment lighting /1",
+  "fields": [
+    {
+      "name": "version",
+      "type": "string",
+      "default": "native-environment/1",
+      "constraints": { "enum": ["native-environment/1"] }
+    },
+    { "name": "image", "type": "string", "default": "" },
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": 1,
+      "constraints": { "minimum": 0, "maximum": 8, "gpuFinite": true }
+    },
+    {
+      "name": "rotationDegrees",
+      "type": "number",
+      "default": 0,
+      "constraints": { "minimum": -360, "maximum": 360, "gpuFinite": true }
+    },
+    {
+      "name": "tint",
+      "type": "vec3",
+      "default": { "x": 1, "y": 1, "z": 1 },
+      "constraints": { "minimum": 0, "maximum": 1, "gpuFinite": true }
+    }
+  ]
+}

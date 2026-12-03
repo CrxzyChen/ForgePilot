@@ -1,0 +1,9 @@
+{
+  "identity": "n08-adjacent-transform-cost/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "candidate": "artifacts/engine-product/N08/adjacent-transform-candidate-rzjh9_rp/candidate.json",
+  "candidateRecordSha256": "776af044a62dfdd763fc06d7f7c5662644fdf1a37f8ac952aa281cf479be3b2c",
+  "method": "Build isolated original/candidate module graphs. Each actualNativeProjectSession runs624ticks; retain baseline600plus24subsequent immutable payloads/identities. Verify25completecanonicalpayloads normalizingonlysession. Localhandoff replays each captured sequence with fresh encoder/layout/fieldencoder/transferdecoder, baseline initializationuntimed,24updates measured. Fourwarmcycles=96updates,21alternatingpairedrounds. Wholeinterval includes renderdiff,controllerpacking,layout/fieldencoding,structuredClone with numericArrayBuffertransfer/detachment,receivercompleteadmission/apply/commit. Excludesnativeadvancement,OSWorkerqueue,GUI and renderer.",
+  "statistics": "Each round contributes meanmilliseconds perupdate (24 updates). Median andP95 over21roundmeans, not ordinary per-frameP95. Retainrawpairs; nooutlierremoval,noGCforcing. Candidateeligibleonly median>=10percent improvement androundmeanP95<=control.",
+  "validation": "Actualdecodedpayloadexact to actualselectedframe atlastframeeachround; canonical25frame hashes acrossarms; allbuffersdetached and sessionclose. Originalprojection error/invalidation cases remainseparate requirement. No production change or ordinary qualification yet."
+}

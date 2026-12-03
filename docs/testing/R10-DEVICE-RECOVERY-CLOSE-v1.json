@@ -1,0 +1,13 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "device-recovery-close/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Window close explicitly closes its recovery controller before native shutdown; closing is idempotent and no subsequent recovery can begin or be delivered",
+    "While both shared resource workers are held, enqueue a recovery of an explicitly destroyed real GPU device; closing immediately removes that queued job without waiting for workers or another submission",
+    "Repeated close counts one cancellation, zero delivery, and no new worker; the shared executor returns to zero active and queued after held workers release",
+    "Active GPU creation is cooperatively non-interruptible, but a closed receiver cannot publish its late result; full OS window-close timing remains a separate gate"
+  ],
+  "command": "cargo test -p ai-game-player --bin ai-game-player device_recovery_close --offline -- --include-ignored --nocapture --test-threads=1"
+}

@@ -1,0 +1,33 @@
+{
+  "identity": "n08-adjacent-animation-key/1",
+  "status": "FROZEN_BEFORE_CANDIDATE",
+  "createdAt": "2026-10-20T07:23:45.635606+00:00",
+  "productionChanged": false,
+  "qualification": "NOT_RUN",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-content-source.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\adjacent-animation-key-before-z5_cago2\\viewport-content-source.ts",
+      "sha256": "23a93a2b0cdb14a56989580e82f398b8ddf1173d72f89b03dfa3ad0832d554a8"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-resource-targets.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\adjacent-animation-key-before-z5_cago2\\viewport-resource-targets.ts",
+      "sha256": "bd318d38dc5759f68e08dc527114abfaaea4ab5b751c2155a61aea7d803e0704"
+    }
+  ],
+  "basis": "Current neutral1153drawables contain128native1.9animationinstances and2001bytecatalog. Original keyformatter regeneratesvalues/prefix/suffix JSON even oncatalog-key cache hit. Complete fusedselection trial only1.7094percent improvement and remainsrejected. Newmechanism reusesonlyimmediatelyprevious equivalenteligibleanimation key,not target values.",
+  "behavior": "Private drawable andprivate animation binding only; native1.8/1.9,plain effective string/null scalar keyfields,nomachine/morph/constraints/animationLOD/boneLOD. Compare every effectiveoriginalkeyfield andschema,using samecallcatalog. Equaleligibleadjacentkey reusespreviousstring but ALWAYS animations.set(key,currenttarget),preservinglastinstancebinding/extra fields andfirstinsertionorder. Noneligible originalformatter andclearonepreviousrecord. No acrossframehistory,novalidationchange,generic/accessor pathunchanged.",
+  "validation": "Original68target+3access,108image+6access and60complete differential/120recovery checks; additionalnativekeyfield/schema/null/modifier/machine/error/lastbinding cases. Separate untimed instrumentedbundles countformatter calls; actualtiming bundles have nocounters. RealElectron21alternatingrounds,240completecalls each across24freshframes after96warm. Require>=10percent completecallmedian reduction; samearraynewenvelope no>5percent regression. Rejectwithoutordinaryretryiflocalfails. Ifeligible original21contentinvalidation,GameScene lifecycle/pixels/device/idle,types/lint andordinarycontrol/twocandidates<=100ms andcontrol+5ms beforeadoption.",
+  "invariants": [
+    "same noflicker canvas flags",
+    "RAF-only/mainbarrier/0and4msmax2tasks",
+    "no state/context/GLvalidation changes",
+    "noinstallation/publication"
+  ],
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\electron\\renderer\\animation-resource-loader.ts": "ba4f6d24ce41be2d58680a4dcbd2c1cfce990d345b59ad9d0e3887e83f2dcc35",
+    "D:\\game-creator\\scripts\\engine-product\\check-combined-selection.mjs": "c50d4f2d567ff1613bbc82c4f93b7efb45a109bff70b47b14553d6d80f8fdb3c",
+    "D:\\game-creator\\artifacts\\engine-functional\\N08\\combined-selection\\run-64ixOq\\result.json": "048f747c7957089ae483e74e9ca1e12a3c665641f7575001e3d21e5d70b4c70c"
+  }
+}

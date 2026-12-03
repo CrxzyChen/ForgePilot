@@ -1,0 +1,12 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Absent persistence declaration leaves compiled open command unchanged; null, unknown version and non-string declarations reject",
+    "Explicit native-persistence-mailbox/1 is propagated through project loading, native open/restore and Player package preparation",
+    "Same source checkpoint restores its mailbox exactly; removing declaration rejects restoration without replacing live state",
+    "Player payload prepared from project source runs in two real windows, saving then loading and reaching identical semantic presentation"
+  ],
+  "limitations": "Studio automatic I/O dispatch, installed declarations and discovery, complete P60-03 state/fault matrix and performance qualification remain pending"
+}

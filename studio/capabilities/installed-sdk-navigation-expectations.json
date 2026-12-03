@@ -1,0 +1,41 @@
+{
+  "version": "n12-navigation-sdk-expectations/1",
+  "contract": "N12-08",
+  "operations": [
+    {
+      "name": "ctx.navigate2d",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-navigation/2",
+      "requiredPhysicsDimension": "2d"
+    },
+    {
+      "name": "ctx.cancelNavigation2d",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-navigation/2",
+      "requiredPhysicsDimension": "2d"
+    },
+    {
+      "name": "ctx.readNavigation2d",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-navigation/2",
+      "requiredPhysicsDimension": "2d"
+    },
+    {
+      "name": "ctx.updateNavigationObstacles2d",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-navigation/2",
+      "requiredPhysicsDimension": "2d"
+    },
+    {
+      "name": "ctx.readNavigationMap2d",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-navigation/2",
+      "requiredPhysicsDimension": "2d"
+    },
+    {
+      "name": "ctx.readNavigationAvoidance",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-navigation/2"
+    }
+  ]
+}

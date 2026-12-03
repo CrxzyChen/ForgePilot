@@ -1,0 +1,15 @@
+{
+  "identity": "r15-studio-live-window-measurement/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "statusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "baseline": "Existing controller-qualified-studio-frames generates 721 actual Runtime snapshots, closes Runtime, then streams precomputed DTOs through EngineViewport. Its original assertions remain valid for that isolated scope, but live concurrent Runtime/Studio publication/renderer CPU and process-group RSS are NOT_RUN. No numeric live failure is fabricated.",
+  "construction": "Launch only a fixture-owned Electron application with its own userData, normal StudioCommandRegistry/worldRuntimePath, default ModelImportPreviewRequests workers and normal production EngineViewport. Start continuous runtime via executeNativeLive runtime.start; transmit onRuntimePublication over ordinary Electron IPC and consume with production subscribeRuntimePublications/applyRuntimePublication. No stored frame replay, no alternate simulator, no altered scheduler or skipped Tick validation. Pause/stop through normal commands. User Studio remains untouched.",
+  "workload": "Unchanged parent source7/document2/SDK2/project9 exact 512 static + 32 controller actors, 32joint/15followers and parent controller journey; 1280x720 seed1501. At least720 committed sourceTicks and 120warm +600 consecutive actual presentations per run, three isolated runs for qualification. Publication coalescing is observed, never inferred as every Tick rendered.",
+  "measurement": "Bounded4096 actual frame records and bounded4096 publication records; overflow or missing clocks/identities is TRUNCATED/NOT_RUN. CPU mode has no GPU timer queries; sum all actual controller redraw callbacks into completed presentation, retain startup and interrupted costs separately. Renderer submit callback is not browser compositor/scanout. OS reads bind fixture-owned main/renderer/GPU/utility PIDs from app.getAppMetrics plus launched native Runtime PID, each with validated birth identity. Read-only OS sampler costs are explicit; CPU deltas use source/frame ranges bracketing the sampler. CPU8 belongs to Runtime alone; whole process group is diagnostic. RSS1536/warm16 use whole owned group. Driver allocation is separate from payload256 and physical GPU residency.",
+  "acceptance": "Original isolated fixture/test identities/assertions retained. Real committed source advances during actual production rendering, actual normal publication identity/order/count retained. Actual default resource ports/cold resources and owned-release assertions retained. Report every budget failure without lowering frozen parent limits. New helper itself establishes live fixture measurement, not all R15 acceptance.",
+  "pending": ["compositor input-to-pixel", "cold actual composed pixel", "same live host repeated open-close growth", "whole-parent independent reference", "physical GPU residency"],
+  "qualification": "NOT_RUN"
+}

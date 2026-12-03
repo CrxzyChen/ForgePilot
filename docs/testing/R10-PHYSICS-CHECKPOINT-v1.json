@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P61-01",
+  "version": "r10-physics-checkpoint/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Opaque engine-owned in-memory physics checkpoints; no public decoder for arbitrary backend bytes",
+  "expectations": [
+    "Capture includes complete backend solver state, stable ID mapping, capacity and Tick; diagnostics counters are not authority",
+    "Capture is an explicit cold operation with a 32 MiB encoded budget; ordinary steps do not serialize physics",
+    "A checkpoint can create an independent world and does not mutate the source world",
+    "2D and 3D worlds captured during active contact continue identically for 180 Ticks, including after a scheduled impulse",
+    "Wrong dimension or corrupted internally held bytes are rejected without affecting live worlds",
+    "The checkpoint exposes size and clone only, never backend handles or a public deserialize method; persistence codec admission remains separate work"
+  ],
+  "command": "cargo test --locked -p ai-game-physics",
+  "qualification": "NOT_RUN"
+}

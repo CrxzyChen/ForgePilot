@@ -21,7 +21,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { DiffReviewPreferences } from '../../workspace/workspace-types.ts';
 
+import sdkTypes from '../../../sdk/game-sdk/game-sdk.d.ts?raw';
+
 import './monaco-environment.ts';
+import { createOwnedDiffEditor } from './monaco-diff-owner.ts';
+import { useProjectSourceModels } from './project-source-models.tsx';
 
 export type EditorDiagnostic = {
   path: string;
@@ -41,69 +45,15 @@ type Props = {
   disabled?: boolean;
   onChange: (source: string) => void;
   onSave: () => void;
-  onDelete: () => void;
+  onDelete?: () => void;
   onDiagnostics: (diagnostics: EditorDiagnostic[]) => void;
   navigation?: { line: number; column: number; nonce: number };
+  externalEditsUndoable?: boolean;
+  editHistory?: { command: 'undo' | 'redo'; nonce: number };
+  onBreakpoint?: (line:number)=>void;
+  breakpointLines?: number[];
+  pausedLine?: number;
 };
-
-const sdkTypes = `
-declare module '@aigame/sdk' {
-  export type ObjectId = string;
-  export type ComponentType = string;
-  export type RuntimeComponent = { id: string; type: ComponentType; enabled?: boolean; data: Record<string, unknown> };
-  export type RuntimeObject = { id: ObjectId; name?: string; enabled?: boolean; visible?: boolean; locked?: boolean; parentId?: ObjectId | null; order?: number; components: RuntimeComponent[] };
-  export type ProjectEvent<T = Readonly<Record<string, unknown>>> = Readonly<{
-    type: string;
-    payload: T;
-  }>;
-  export type AuthoritativeContext = {
-    readonly tick: number;
-    readonly deltaSeconds: number;
-    readonly objectId: ObjectId | null;
-    get<T>(component: ComponentType): Readonly<T> | undefined;
-    get<T>(object: ObjectId, component: ComponentType): Readonly<T> | undefined;
-    set<T>(component: ComponentType, value: T): void;
-    set<T>(object: ObjectId, component: ComponentType, value: T): void;
-    query(components: readonly ComponentType[]): readonly ObjectId[];
-    emit<T>(event: string, payload: Readonly<T>): void;
-    spawn(object: RuntimeObject): ObjectId;
-    destroy(object?: ObjectId): void;
-    setEnabled(object: ObjectId, enabled: boolean): void;
-    setVisible(object: ObjectId, visible: boolean): void;
-    loadScene(scene: string): void;
-    randomU32(): number;
-  };
-  export type FrameContext = Readonly<{
-    readonly tick: number;
-    readonly alpha: number;
-    readonly deltaSeconds: number;
-    readonly objectId: ObjectId | null;
-    get<T>(component: ComponentType): Readonly<T> | undefined;
-    get<T>(object: ObjectId, component: ComponentType): Readonly<T> | undefined;
-    query(components: readonly ComponentType[]): readonly ObjectId[];
-  }>;
-  export interface Behavior {
-    onStart?(context: AuthoritativeContext): void;
-    onEnable?(context: AuthoritativeContext): void;
-    onFixedUpdate?(context: AuthoritativeContext): void;
-    onFrame?(context: FrameContext): void;
-    onInput?(action: string, value: number, context: AuthoritativeContext): void;
-    onCommand?(command: ProjectEvent, context: AuthoritativeContext): void;
-    onEvent?(event: ProjectEvent, context: AuthoritativeContext): void;
-    onCollisionEnter?(otherObject: ObjectId, context: AuthoritativeContext): void;
-    onCollisionExit?(otherObject: ObjectId, context: AuthoritativeContext): void;
-    onDisable?(context: AuthoritativeContext): void;
-    onDestroy?(context: AuthoritativeContext): void;
-  }
-  export interface System {
-    onFixedUpdate?(context: AuthoritativeContext & { objects: readonly ObjectId[] }): void;
-    onCommand?(command: ProjectEvent, context: AuthoritativeContext & { objects: readonly ObjectId[] }): void;
-    onEvent?(event: ProjectEvent, context: AuthoritativeContext & { objects: readonly ObjectId[] }): void;
-  }
-  export function defineBehavior<T extends Behavior>(behavior: T): T;
-  export function defineSystem<T extends System>(system: T): T;
-}
-`;
 
 let configured = false;
 
@@ -197,6 +147,10 @@ function severity(value: monaco.MarkerSeverity): EditorDiagnostic['severity'] {
 }
 
 export function SourceEditor(props: Props) {
+  return <FileSourceEditor key={props.path} {...props} />;
+}
+
+function FileSourceEditor(props: Props) {
   const {
     path,
     source,
@@ -208,10 +162,14 @@ export function SourceEditor(props: Props) {
   const host = useRef<HTMLDivElement | null>(null);
   const editor = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
   const model = useRef<monaco.editor.ITextModel | null>(null);
+  const consumedHistory = useRef(props.editHistory);
   const initialSource = useRef(source);
+  const projectModels = useProjectSourceModels();
   const onChange = useRef(handleChange);
   const onSave = useRef(handleSave);
   const onDiagnostics = useRef(handleDiagnostics);
+  const onBreakpoint=useRef(props.onBreakpoint);
+  useEffect(()=>{onBreakpoint.current=props.onBreakpoint;},[props.onBreakpoint]);
   const [position, setPosition] = useState('Ln 1, Col 1');
   const [diagnosticCount, setDiagnosticCount] = useState(0);
 
@@ -224,14 +182,14 @@ export function SourceEditor(props: Props) {
   useEffect(() => {
     configureLanguages();
     if (!host.current) return;
-    const uri = monaco.Uri.from({ scheme: 'aigame', path: `/${path}` });
+    const uri = monaco.Uri.from({ scheme: 'aigame', authority: projectModels?.authority, path: `/${path}` });
     const textModel =
       monaco.editor.getModel(uri) ??
       monaco.editor.createModel(initialSource.current, languageFor(path), uri);
+    projectModels?.models.add(textModel);
     model.current = textModel;
-    if (textModel.getValue() !== initialSource.current)
-      textModel.setValue(initialSource.current);
     const instance = monaco.editor.create(host.current, {
+      glyphMargin: path.endsWith('.ts'),
       model: textModel,
       theme: 'aigame-studio-dark',
       ariaLabel: `源码编辑器 ${path}`,
@@ -256,9 +214,16 @@ export function SourceEditor(props: Props) {
         `Ln ${event.position.lineNumber}, Col ${event.position.column}`,
       ),
     );
-    instance.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, () =>
-      (() => onSave.current())(),
-    );
+    // addCommand leaves a global dynamic binding behind. Actions are scoped to
+    // this editor and expose the registration lifetime to its owner.
+    const saveAction = instance.addAction({
+      id: 'studio.source.save',
+      label: '保存文件',
+      keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS],
+      run: () => onSave.current(),
+    });
+    const breakpointAction=instance.addAction({id:'studio.source.breakpoint',label:'切换源码断点',keybindings:[monaco.KeyCode.F9],run:()=>{const line=instance.getPosition()?.lineNumber;if(line)onBreakpoint.current?.(line);}});
+    const breakpointMouse=instance.onMouseDown(e=>{if(e.target.type===monaco.editor.MouseTargetType.GUTTER_GLYPH_MARGIN&&e.target.position)onBreakpoint.current?.(e.target.position.lineNumber);});
     const markers = monaco.editor.onDidChangeMarkers((resources) => {
       if (!resources.some((resource) => resource.toString() === uri.toString()))
         return;
@@ -282,18 +247,40 @@ export function SourceEditor(props: Props) {
       change.dispose();
       cursor.dispose();
       markers.dispose();
+      saveAction.dispose();
+      breakpointAction.dispose();breakpointMouse.dispose();
       instance.dispose();
       editor.current = null;
+      model.current = null;
+      projectModels?.releaseIfClosed(textModel);
     };
-  }, [path]);
+  }, [path, projectModels]);
+
+  useEffect(()=>{
+    const decorations=editor.current?.createDecorationsCollection([
+      ...(props.dirty?[]:props.breakpointLines??[]).map(line=>({range:new monaco.Range(line,1,line,1),options:{glyphMarginClassName:'source-breakpoint-glyph',glyphMarginHoverMessage:{value:'已绑定保存源码的断点'}}})),
+      ...(!props.dirty&&props.pausedLine?[{range:new monaco.Range(props.pausedLine,1,props.pausedLine,1),options:{isWholeLine:true,className:'source-debug-paused-line'}}]:[]),
+    ]);
+    return()=>decorations?.clear();
+  },[path,props.breakpointLines,props.pausedLine,props.dirty]);
 
   useEffect(() => {
     if (model.current && model.current.getValue() !== source) {
-      model.current.setValue(source);
+      if (props.externalEditsUndoable) {
+        model.current.pushStackElement();
+        model.current.pushEditOperations([], [{range:model.current.getFullModelRange(),text:source}],()=>null);
+        model.current.pushStackElement();
+      } else model.current.setValue(source);
       editor.current?.layout();
       editor.current?.render(true);
     }
-  }, [source]);
+  }, [source, props.externalEditsUndoable]);
+
+  useEffect(() => {
+    if (props.editHistory && props.editHistory !== consumedHistory.current)
+      editor.current?.trigger('native-ui-authoring',props.editHistory.command,undefined);
+    consumedHistory.current = props.editHistory;
+  }, [props.editHistory]);
 
   useEffect(() => {
     if (!navigation || !editor.current) return;
@@ -329,13 +316,15 @@ export function SourceEditor(props: Props) {
         >
           <Sparkles /> 格式化
         </button>
-        <button
-          aria-label={`删除 ${path}`}
-          title={`删除 ${path}`}
-          onClick={() => props.onDelete()}
-        >
-          <Trash2 />
-        </button>
+        {props.onDelete && (
+          <button
+            aria-label={`删除 ${path}`}
+            title={`删除 ${path}`}
+            onClick={() => props.onDelete?.()}
+          >
+            <Trash2 />
+          </button>
+        )}
       </div>
       <div ref={host} className="monaco-host" />
       <footer>
@@ -376,7 +365,10 @@ export function DiffEditor(props: {
   actions?: DiffReviewAction[];
   onOpenFile?: () => void;
   onPreferencesChange: (preferences: DiffReviewPreferences) => void;
+  onReady?: () => void;
 }) {
+  const reviewReady = useRef(props.onReady);
+  useEffect(() => { reviewReady.current = props.onReady; }, [props.onReady]);
   const root = useRef<HTMLDivElement | null>(null);
   const host = useRef<HTMLDivElement | null>(null);
   const editor = useRef<monaco.editor.IStandaloneDiffEditor | null>(null);
@@ -449,7 +441,7 @@ export function DiffEditor(props: {
       language,
       monaco.Uri.parse(`aigame-diff-modified:///${nonce}/${props.path}`),
     );
-    const instance = monaco.editor.createDiffEditor(host.current, {
+    const owner = createOwnedDiffEditor(host.current, {
       theme: 'aigame-studio-dark',
       automaticLayout: true,
       readOnly: true,
@@ -486,17 +478,30 @@ export function DiffEditor(props: {
         horizontalScrollbarSize: 10,
       },
     });
+    const instance = owner.editor;
     editor.current = instance;
-    instance.setModel({ original, modified });
-    for (const codeEditor of [
+    const viewModel = instance.createViewModel({ original, modified });
+    instance.setModel(viewModel);
+    let readyFrame = requestAnimationFrame(() => {
+      readyFrame = requestAnimationFrame(() => reviewReady.current?.());
+    });
+    const navigationActions = [
       instance.getOriginalEditor(),
       instance.getModifiedEditor(),
-    ]) {
-      codeEditor.addCommand(monaco.KeyCode.F7, () => goToHunk(1));
-      codeEditor.addCommand(monaco.KeyMod.Shift | monaco.KeyCode.F7, () =>
-        goToHunk(-1),
-      );
-    }
+    ].flatMap((codeEditor) => [
+      codeEditor.addAction({
+        id: 'studio.diff.next-hunk',
+        label: '下一处变更',
+        keybindings: [monaco.KeyCode.F7],
+        run: () => goToHunk(1),
+      }),
+      codeEditor.addAction({
+        id: 'studio.diff.previous-hunk',
+        label: '上一处变更',
+        keybindings: [monaco.KeyMod.Shift | monaco.KeyCode.F7],
+        run: () => goToHunk(-1),
+      }),
+    ]);
     originalDecorations.current = instance
       .getOriginalEditor()
       .createDecorationsCollection();
@@ -573,6 +578,7 @@ export function DiffEditor(props: {
       );
     updateStats();
     return () => {
+      cancelAnimationFrame(readyFrame);
       diffUpdate.dispose();
       originalCursor.dispose();
       modifiedCursor.dispose();
@@ -581,7 +587,10 @@ export function DiffEditor(props: {
       originalDecorations.current = null;
       modifiedDecorations.current = null;
       lineChanges.current = [];
-      instance.dispose();
+      for (const action of navigationActions) action.dispose();
+      instance.setModel(null);
+      viewModel.dispose();
+      owner.dispose();
       original.dispose();
       modified.dispose();
       editor.current = null;

@@ -1,0 +1,289 @@
+{
+  "type": "render:burst3d",
+  "label": "Burst effect 3D",
+  "fields": [
+    {
+      "name": "version",
+      "type": "string",
+      "default": "native-burst3d/4",
+      "constraints": {
+        "enum": [
+          "native-burst3d/4",
+          "native-burst3d/5",
+          "native-burst3d/6"
+        ]
+      }
+    },
+    {
+      "name": "startTick",
+      "type": "number",
+      "default": -1,
+      "constraints": {
+        "minimum": -1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "name": "durationTicks",
+      "type": "number",
+      "default": 6,
+      "constraints": {
+        "minimum": 1,
+        "maximum": 3600
+      }
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "default": 1,
+      "constraints": {
+        "minimum": 1,
+        "maximum": 16
+      }
+    },
+    {
+      "name": "seed",
+      "type": "number",
+      "default": 0,
+      "constraints": {
+        "minimum": 0,
+        "maximum": 4294967295
+      }
+    },
+    {
+      "name": "velocity",
+      "type": "vec3",
+      "default": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "constraints": {
+        "minimum": -100,
+        "maximum": 100,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "spread",
+      "type": "number",
+      "default": 0,
+      "constraints": {
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    {
+      "name": "gravity",
+      "type": "vec3",
+      "default": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "constraints": {
+        "minimum": -100,
+        "maximum": 100,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "worldSpace",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "origin",
+      "type": "vec3",
+      "default": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "constraints": {
+        "minimum": -1000000,
+        "maximum": 1000000,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "surface",
+      "type": "string",
+      "default": "mesh",
+      "constraints": {
+        "enum": [
+          "mesh",
+          "alpha",
+          "additive"
+        ]
+      }
+    },
+    {
+      "name": "facing",
+      "type": "string",
+      "default": "mesh",
+      "constraints": {
+        "enum": [
+          "mesh",
+          "billboard",
+          "axial",
+          "directional"
+        ]
+      }
+    },
+    {
+      "name": "atlasColumns",
+      "type": "number",
+      "default": 1,
+      "constraints": {
+        "minimum": 1,
+        "maximum": 8
+      }
+    },
+    {
+      "name": "atlasRows",
+      "type": "number",
+      "default": 1,
+      "constraints": {
+        "minimum": 1,
+        "maximum": 8
+      }
+    },
+    {
+      "name": "atlasFrames",
+      "type": "number",
+      "default": 1,
+      "constraints": {
+        "minimum": 1,
+        "maximum": 64
+      }
+    },
+    {
+      "name": "scaleCurve",
+      "type": "vec3",
+      "default": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "constraints": {
+        "minimum": 0.01,
+        "maximum": 16,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "alphaCurve",
+      "type": "vec3",
+      "default": {
+        "x": 1,
+        "y": 0.5,
+        "z": 0
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "colorStart",
+      "type": "vec3",
+      "default": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "colorEnd",
+      "type": "vec3",
+      "default": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "rotation",
+      "type": "number",
+      "default": 0,
+      "constraints": {
+        "minimum": -6.283186,
+        "maximum": 6.283186
+      }
+    },
+    {
+      "name": "angularVelocity",
+      "type": "number",
+      "default": 0,
+      "constraints": {
+        "minimum": -20,
+        "maximum": 20
+      }
+    },
+    {
+      "name": "delayTicks",
+      "type": "number",
+      "default": 0,
+      "constraints": {
+        "minimum": 0,
+        "maximum": 120
+      }
+    },
+    {
+      "name": "frameBlend",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "direction",
+      "type": "vec3",
+      "default": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "constraints": {
+        "minimum": -1,
+        "maximum": 1,
+        "gpuFinite": true
+      }
+    },
+    {
+      "name": "lighting",
+      "type": "string",
+      "default": "unlit",
+      "constraints": {
+        "enum": [
+          "unlit",
+          "scene"
+        ]
+      }
+    },
+    {
+      "name": "detachOnTrigger",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "maxBursts",
+      "type": "number",
+      "default": 1,
+      "constraints": {
+        "minimum": 1,
+        "maximum": 64
+      }
+    }
+  ]
+}

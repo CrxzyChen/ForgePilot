@@ -1,0 +1,17 @@
+{
+  "identity": "n08-late-input-persistence-branch-coverage/1",
+  "status": "FROZEN_BEFORE_TEST_ADAPTATION",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\scripts\\engine-product\\check-session-schedule-persistence-lifecycle.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-persistence-before-wql4o61t\\check-session-schedule-persistence-lifecycle.mjs",
+      "sha256": "cf50849e85ba30ffbc7b72b72a54fada1779204135d666e64f5a428b3cf8f079"
+    }
+  ],
+  "evidence": {
+    "D:\\game-creator\\artifacts\\engine-functional\\N08\\session-schedule-persistence-lifecycle\\run-N0SVIh\\result.json": "268237e25c66287c245e320193661796bfd55641555e5a797a619fdbb2e5e0b9"
+  },
+  "failure": "Original5/6 pass; light persistence fixture always flushes in new idle window, so old assertion requiring at least one next-RPC-before-drain branch no longer gets that stimulus.",
+  "change": "Preserve original assertion and all six scenarios. Inject one25ms in-process stall after a committed deferred publication, before advancing loop resumes, to explicitly exercise overdue branch within100ms debt bound. Also count and assert committed flushes during future sampling waits. Production sources unchanged.",
+  "validation": "Original six scenarios plus both idle-before-next-dispatch and overdue-dispatch-before-drain branches observed; failure baseline retained."
+}

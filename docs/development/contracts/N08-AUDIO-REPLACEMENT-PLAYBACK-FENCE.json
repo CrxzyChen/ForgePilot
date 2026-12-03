@@ -1,0 +1,20 @@
+{
+  "identity": "n08-audio-replacement-playback-fence/1",
+  "date": "2026-10-23",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "parent": "docs/development/contracts/N08-DIRECT-AUDIO-OWNER.json",
+  "baseline": "artifacts/engine-product/N08/host-services-verification-kpnxmm4f/after/build-binding.json",
+  "ordinaryEvidence": "artifacts/engine-product/N08/host-services-verification-kpnxmm4f/tick-preparation-review.json",
+  "finding": "Inspection found that lifecycle release can resume the simulation policy before the audio consumer has drained old-generation Ticks ahead of a replacement. The old consumed clock must remain paused until the replacement itself is consumed. Existing ordinary passes do not cover a deliberately blocked audio owner at this boundary.",
+  "invariants": [
+    "Playback is paused whenever producer and consumer world generations differ, independently of the desired simulation pause state.",
+    "Lifecycle release permits ordered replacement consumption, never early reactivation of the old world's voices.",
+    "The new world's desired playback state applies only after its reset is admitted and its cursor is consumed.",
+    "No additional thread, queue, ACK, SDK change or next-Tick wait is introduced. Existing terminal failure and cancellation accounting remain."
+  ],
+  "verification": {
+    "blockedOwnerOldTickThenReleasedReplacement": "NOT_RUN",
+    "ordinaryPlayerStudio": "PRE_FENCE_CANDIDATE_MEASURED_ONLY",
+    "stable60Hz": "NOT_QUALIFIED"
+  }
+}

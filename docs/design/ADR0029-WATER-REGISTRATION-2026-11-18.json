@@ -1,0 +1,95 @@
+{
+  "identity": "adr0029-water-registration/1",
+  "date": "2026-11-18",
+  "scope": "Exact registration of existing explicit water/3; no production schema, SDK or runtime change. No peripheral, performance or device qualification.",
+  "precedingRegistration": {
+    "path": "artifacts/reviews/2026-11-18-fixes/registrations/before/docs/design/ADR0029-CURRENT-EVOLUTION.json",
+    "sha256": "7b726bf5a2258acea46a43fcce8c4008f23dc255cee5979cb352a1c0602c555d"
+  },
+  "schemas": [
+    {
+      "path": "schemas/material-source.schema.json",
+      "previousSha256": "34fae7f3cd597a8d3afde3f08f349b1ca9c5119eece10f4c6a6d19c6fdd05354",
+      "currentSha256": "cc626a764fb7753bd4301efc85e08a75c71b72b5ed7211cabf7ec3c881ce5358",
+      "previousSnapshot": "artifacts/reviews/2026-11-18-fixes/registrations/last-registered/material-source.schema.json",
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/properties/water/properties/version/enum",
+          "before": [
+            1,
+            2
+          ],
+          "value": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/properties/water/allOf/0/if/properties/version",
+          "before": {
+            "const": 2
+          },
+          "value": {
+            "enum": [
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "path": "schemas/model-recipe.schema.json",
+      "previousSha256": "d66daad82314023a0445b4631c882f9dd4fdf0d4b7a1cf4e97b17d8f858a21ca",
+      "currentSha256": "f44ed6925c6d191c751920122781d1b2979b714a95c3177a69053db8d5199885",
+      "previousSnapshot": "artifacts/reviews/2026-11-18-fixes/registrations/last-registered/model-recipe.schema.json",
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/properties/materials/items/properties/water/properties/version/enum",
+          "before": [
+            1,
+            2
+          ],
+          "value": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/properties/materials/items/properties/water/allOf/0/if/properties/version",
+          "before": {
+            "const": 2
+          },
+          "value": {
+            "enum": [
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "ownership": {
+    "path": "studio/asset-library/water-model-preview.ts",
+    "previousSnapshot": "artifacts/reviews/2026-11-18-fixes/registrations/before/docs/design/R10-ARCHITECTURE-OWNERSHIP.json",
+    "previousSha256": "1582be54bf2cfe5a9197b2ab1fd40489137ad5de574d3b24bc94d526869c382e",
+    "domain": "control",
+    "state": "Cold observation of immutable verified release bytes; no authoritative World or runtime state"
+  },
+  "rendering": {
+    "path": "crates/servers/rendering/src/waterline.rs",
+    "previousSnapshot": "artifacts/reviews/2026-11-18-fixes/registrations/before/docs/development/contracts/N11-RENDERING-PUBLIC-API.json",
+    "previousSha256": "7aea6fc19704ee67588ac0c8dd3effbca2886e359002a9a612335ed5f58bc1fd",
+    "owner": "Rendering",
+    "visibility": "Private module; crate-private Sections and Obstacle",
+    "state": "Versioned mesh-derived 12-plane sections reused for per-frame rigid instances; not World state"
+  },
+  "preservation": "All pre-existing schema delta records, ownership rules and Rendering declarations remain unchanged; new entries are appended or inserted without replacing old assertions."
+}

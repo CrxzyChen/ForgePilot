@@ -1,0 +1,24 @@
+{
+  "identity": "r15-material-image-delivery/1",
+  "parent": "docs/design/R15-MATERIAL-SOURCE-CONTRACT.json",
+  "frozen": true,
+  "remainingDecisions": [],
+  "initialState": "SELECTED_NORMAL_AND_MR_UNAVAILABLE",
+  "selection": "Existing game-project/9/render1/material ten fields; existing optional semantic image references in materialBinding; no new SDK operations or fallback",
+  "geometry": "Admitted UV GLB with finite authored or validated generated tangent frames. Selected normal/MR and mask require GLB. Non-UV cube/OBJ combinations reject; this does not claim new geometry formats.",
+  "channels": "Base-color image sRGB decode; normal RGB and metallic-roughness G/B linear RGBA8, never sRGB-decoded. Source normal override scale1. MR green multiplies source roughness, blue multiplies source metallic. Empty slots preserve imported channels and imported normal scale. Retain asset occlusion, emission and Toon direction. Preserve mirrored TBN handedness and source alpha cutoff in main/depth.",
+  "sampling": "Source overrides use linear min/mag, clamp-to-edge and one mip. Resource identity includes hash, path, actual color space and device generation; a shared image used as base-color and data requires two counted GPU interpretations. Identical normal/MR data image may share one texture binding.",
+  "bounds": "Existing admitted image catalog64, actual cold decode max4096, bounded runtime read lanes and checked resident GPU payload. Include data textures and per-material16-byte settings allocations. Validate candidate identities before publication; last references release data/bindings; dispose releases owned generation. Static unchanged frames have zero texture reads/decodes/uploads or material group allocations. Scalar change updates existing instance bytes only.",
+  "wire": "Detached optional image references remain strict and hash-pinned. Explicit null, unknown fields, wrong kind/path/hash, undeclared source IDs and stale artifact hashes reject. Compiler, independent Player, Studio renderer and ordinary EngineViewport establish their own validation; no renderer handles enter protocols.",
+  "scenario": [
+    "Immutable fresh source compiler before evidence for normal and MR separately; valid empty-slot control",
+    "Fresh analytical UV plane, authored tangent, split-alpha base-color, constant tilted normal and G/B MR maps",
+    "SDK slot writes/clear, save/new-process reconstruction and independent Player admission/state",
+    "Two-host720p pixels and actual EngineViewport normal/MR/mask/Toon/PBR behavior with existing thresholds",
+    "Channel independence, linear data sampling, same-image two color spaces, imported fallback, mirrored tangent and shared mask main/shadow",
+    "Unchanged zero uploads/reads/group creation; local scalar/slot updates, release/reordering/revision/generation and bounded residency",
+    "Full512static32actors120warm600frames3runs remains required"
+  ],
+  "qualification": "NOT_RUN",
+  "ownerAccepted": false
+}

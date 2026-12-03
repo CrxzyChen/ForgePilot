@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P60-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "NativeExecution checkpoint v5 rebuild of explicit 2D spatial world; not public SDK or default manifest activation",
+  "semantics": [
+    "Checkpoint version 5 requires object metadata and the spatial2d/1 execution revision; versions 3 and 4 retain their existing semantics",
+    "Checkpoints contain authoritative components and object metadata, never tree nodes or spatial counters",
+    "Restore checks execution identity then reconstructs bounds/index before restoring tick and opening the VM",
+    "Host queries return bounded detached results from committed state; script callbacks do not receive new APIs in this revision"
+  ],
+  "fixtures": [
+    "Real QuickJS parent movement across nonzero-tick checkpoint and fresh VM restore: query equality, continued receipt/checkpoint equality and cold index counters",
+    "Downgraded spatial checkpoint, upgraded nonspatial checkpoint, changed code and missing metadata are rejected",
+    "Tampered out-of-range spatial source fails restore without replacing live execution",
+    "Script commit failure rolls back component, transform and spatial state together"
+  ],
+  "command": "cargo test -p ai-game-script-host --lib --offline"
+}

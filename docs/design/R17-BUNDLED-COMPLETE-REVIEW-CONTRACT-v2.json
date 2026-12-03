@@ -1,0 +1,17 @@
+{
+  "identity": "r17-bundled-complete-review/2",
+  "status": "FROZEN_BEFORE_CURRENT_BUNDLED_CHECK",
+  "authority": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "scope": "Verify the actual .js MCP, compute-service, preview worker and workspace-lock worker branches built with the ordinary Studio Vite Node settings. Use a private build root, fixed sibling bin layout and ESM package metadata. No installation, release packaging or active-client replacement is authorized or performed.",
+  "nativeInputs": "Reuse hash-bound private current native Player inspection; copy kernel, world runtime and compute guard from the existing source-test binaries with exact hashes. This is a control-path and decode review check, not current whole-engine/runtime qualification.",
+  "cases": [
+    "The four frozen aggregate admission scenarios retain their exact direct/shared/source assertions. Bundled MCP must match complete diffs, require delivery proof, reconstruct every bounded page, atomically apply and restore source through an addressed inverse.",
+    "The three frozen PNG/PCM WAV/static GLB scenarios retain exact input bytes, native validity and all original review/apply/inverse assertions. Bundled compute discovery must start the normal private .js host automatically; no source service is injected for this mode.",
+    "Current source runs of both unchanged assertion sets must pass for comparison. Actual response transcripts and exact binary/source/build bindings are retained; a missing entry, source fallback or unsupported capability cannot count as parity."
+  ],
+  "baseline": "Current implementation may already satisfy this delivery path. Record its actual first result; do not manufacture a failure or call build success an acceptance result. Preserve any failures and repair the specific cause before rerunning.",
+  "limits": "Keep original256KiB complete wire envelopes and all existing selected/input/diff/review-store/native-inspection limits. Timing from these functional runs is not performance qualification.",
+  "remaining": "Workbench full-text/binary review, broader capacity profiles and formal R16/R17/R18 performance and device acceptance remain separate.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

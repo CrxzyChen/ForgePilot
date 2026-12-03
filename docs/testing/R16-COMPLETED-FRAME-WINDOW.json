@@ -1,0 +1,8 @@
+{
+  "identity": "r16-completed-frame-window/1",
+  "baseline": "artifacts/engine-functional/r16-studio-frame-pipeline/run-5qn7rmg5/result.json",
+  "baselineFinding": "Successful original host executed600Ticks/631callbacks but only597complete presented pipelines fall inside measured markers;31no-update records and2start-crossing records are retained. The600complete-frame requirement fails.",
+  "change": "A separately prepared ordinary control changes only sample('measured',600,600) to sample('measured',720,720). This increases observation duration,not the600complete-frame acceptance threshold. Retain the120warm stage,all workload/content/lifetime assertions,trace categories,default runtime settings and export logic. No manual padding,nearest-time frame association,synthetic frames,selecting fastest600or excluding slowframes.",
+  "checks": ["immutable-baseline-and-single-probe-delta", "ordinary-control-original-assertions", "exact-compositor-frame-identities", "at-least600-complete-presented-frames"],
+  "limits": "Initial run is explicitly R16_WPR_CAPTURE=0;no new privileged recording or launch. Control does not resolve actualWPRframe/GPUexecution,measurement equivalence,physicalDPI/repetitions,RSS/font/devices. No R16 formal promotion. Preserve baseline597/600FAIL regardless of candidate result."
+}

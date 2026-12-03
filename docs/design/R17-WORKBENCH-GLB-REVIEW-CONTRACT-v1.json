@@ -1,0 +1,23 @@
+{
+  "identity": "r17-workbench-glb-review/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "authority": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "extends": "docs/design/R17-WORKBENCH-RESOURCE-REVIEW-CONTRACT-v2.json",
+  "scope": "Complete visual review of exact before/after static GLB proposal bytes, including geometry, transforms, supported materials and embedded textures. Existing metadata review is a prerequisite, never proof of shape presentation. Global UI v2 proposal admission remains separately required.",
+  "entry": "The existing GLB resource side exposes an explicit load-model action. Before a successful frame it says shape review is not yet complete. Once loaded, orbit, zoom and reset affect only disposable preview state. Absent sides stay absent. Failure and GPU context loss remain visible and cannot produce a ready result.",
+  "authorityAndOwnership": "A trusted local port accepts only proposal id/hash/path and an owner-managed request id. Re-read and verify exact stored proposal snapshots; never substitute the current project artifact or accept renderer-supplied geometry, executable, source path or inspection evidence. Each asynchronous stage rechecks identity before returning. No approval or source writes.",
+  "execution": "Reuse the existing static glTF parser, imported geometry builder, texture loader and ModelPreviewRenderer. Separate pure embedded-image extraction/geometry preparation in owned workers from directly host-owned cancellable native image decoding. Do not place native children under a worker that can be terminated independently. Native inspection metadata used by a later pure stage must match exact image bytes/hash/MIME. Preserve the existing ordinary importer default and original assertions.",
+  "bounds": "Retain the 32MiB selected-side limit, two owned preview slots and existing static glTF geometry/image/decode limits. Reject unsupported or external dependencies explicitly. Do not silently simplify materials, omit textures or declare success from metadata. Any additional resource budget must be justified and recorded separately before enforcement.",
+  "renderer": "Show exact before/after geometry with supported PBR/base-color, alpha and embedded maps preserved by the existing imported-model renderer. Fit a stable initial camera, allow orbit/zoom/reset and resize with current Studio tokens. Unimplemented glTF features remain rejected under the existing importer contract. A source hash or native count alone cannot set visual review ready.",
+  "lifetime": "Close/switch/owner disposal aborts workers and native decoders, closes pending image resources, disposes GPU buffers/textures/contexts and cancels animation frames/listeners. Stale completions cannot update another side or tab. No recurring draw loop when nothing changes.",
+  "acceptanceCases": [
+    "Actual ordinary Electron shows a non-background frame for exact hash-bound before/after model geometry; distinct transforms and materials produce distinct, inspected views. Include imported geometry and embedded texture evidence, not just the generated box.",
+    "Orbit, zoom, reset, narrow layout and 150-percent scale operate through real controls; absence, restore and explicit failure remain visible. Check displayed hash against proposal evidence.",
+    "Reject corrupted geometry/images, missing external dependencies, unsupported material/geometry modes and stale proposal changes. Preserve original static import/native inspection assertions.",
+    "Cancel during extraction, native image decode, geometry preparation and texture loading; verify process/worker/GPU cleanup and no source/approval mutation.",
+    "Run original text/image/audio resource cases unchanged. Their metadata-only GLB initial case must remain valid before the explicit shape action; record new shape cases separately. Full workload/capacity and performance qualification remain separate."
+  ],
+  "failureBaselineScope": "The first real Electron baseline demands the new load-model action and an actual ready canvas for the existing exact GLB proposal. Its absence establishes the missing entry point only; it does not substitute for the later textured-model and full lifecycle cases.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

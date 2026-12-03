@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aigame.dev/schemas/native-reflection-probes-resource.schema.json",
+  "title": "Native reflection probe resource /1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "bakerVersion",
+    "source",
+    "resolution",
+    "mipCount",
+    "layout",
+    "probes"
+  ],
+  "properties": {
+    "version": {
+      "const": "native-reflection-probes-resource/1"
+    },
+    "bakerVersion": {
+      "const": "reflection-capture-gpu/1"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contributors",
+        "lightingHash",
+        "dependencies"
+      ],
+      "properties": {
+        "contributors": {
+          "type": "array",
+          "maxItems": 1024,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "signature"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "signature": {
+                "$ref": "#/$defs/hash"
+              }
+            }
+          }
+        },
+        "lightingHash": {
+          "$ref": "#/$defs/hash"
+        },
+        "dependencies": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/dependency"
+          }
+        }
+      }
+    },
+    "resolution": {
+      "const": 64
+    },
+    "mipCount": {
+      "const": 7
+    },
+    "layout": {
+      "const": "mip-face-row-rgba16"
+    },
+    "probes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "capturePosition",
+          "boxMin",
+          "boxMax",
+          "blendDistance",
+          "intensity",
+          "rgba16"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "capturePosition": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "minimum": -100000,
+              "maximum": 100000
+            }
+          },
+          "boxMin": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "minimum": -100000,
+              "maximum": 100000
+            }
+          },
+          "boxMax": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "minimum": -100000,
+              "maximum": 100000
+            }
+          },
+          "blendDistance": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100000
+          },
+          "intensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "rgba16": {
+            "type": "array",
+            "minItems": 131064,
+            "maxItems": 131064,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "sourceHash",
+        "projectPath"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "mesh",
+            "image",
+            "light-probes"
+          ]
+        },
+        "sourceHash": {
+          "$ref": "#/$defs/hash"
+        },
+        "derivedHash": {
+          "$ref": "#/$defs/hash"
+        },
+        "variant": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "projectPath": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        }
+      }
+    }
+  }
+}

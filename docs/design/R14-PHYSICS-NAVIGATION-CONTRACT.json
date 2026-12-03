@@ -1,0 +1,246 @@
+{
+  "version": "r14-physics-navigation-contract/1",
+  "identity": "r14-physics-navigation/1",
+  "task": "P78-01",
+  "date": "2026-10-01",
+  "frozen": true,
+  "qualification": "NOT_RUN",
+  "remainingDecisions": [],
+  "sdk": {
+    "name": "Game SDK",
+    "version": "game-sdk/2",
+    "import": "@aigame/sdk",
+    "backend": "game-runtime",
+    "library": "ai-game-runtime",
+    "declaration": "sdk/game-sdk/game-sdk.d.ts",
+    "declarationSha256": "17d907c7d7949722f50347d632addec722b5878f88f8c4d8cc2933e427a0dfe1",
+    "selectedManifests": ["game-project/6", "game-project/7", "game-project/8"],
+    "physicsSelection": "native-scene-physics/1",
+    "navigationSelection": "native-scene-navigation/1",
+    "operations": [
+      "ctx.queryPhysicsSnapshot",
+      "ctx.commandPhysics",
+      "ctx.moveCharacter",
+      "ctx.readCharacterMovement",
+      "ctx.destroyPhysicsObject",
+      "ctx.instantiatePhysicsPrefab",
+      "ctx.navigate",
+      "ctx.cancelNavigation",
+      "ctx.readNavigation",
+      "ctx.readNavigationMesh",
+      "ctx.updateNavigationObstacles"
+    ],
+    "newPublicOperations": [],
+    "authority": "Semantic object, body, agent and resource IDs only. No Rapier/Recast handles, path-array indices or live world storage. Optional selected backends remain unavailable without admission."
+  },
+  "matrix": [
+    {
+      "id": "resident-2d-3d-physics-and-queries",
+      "sources": [
+        "crates/physics/src/lib.rs",
+        "crates/physics/src/queries.rs",
+        "studio/compiler/native-scene-physics.ts",
+        "crates/engine-runtime/src/native_execution/physics_query.rs",
+        "crates/engine-runtime/src/native_execution/physics_tick.rs",
+        "crates/player/src/native_player.rs"
+      ],
+      "current": {
+        "engine": "RAPIER_BACKENDS_EXIST_UNQUALIFIED_AT_256",
+        "compiler": "ONE_SELECTED_DIMENSION_ROOT_COLLIDERS",
+        "guest": "BOUNDED_SNAPSHOT_QUERY_AND_DEFERRED_MOTION",
+        "studio": "NATIVE_SESSION_PATH_EXISTS_NOT_QUALIFIED",
+        "player": "ORDINARY_WORKER_PATH_EXISTS_NOT_QUALIFIED"
+      },
+      "target": {
+        "engine": "RESIDENT_SOLVER_AND_QUERY_ACCELERATOR_256_BODIES",
+        "compiler": "VALIDATED_SHAPES_LAYERS_MOTION_AND_CAPACITY",
+        "guest": "ATOMIC_SHARED_BUDGET_STABLE_SNAPSHOT_IDS",
+        "studio": "ACTUAL_SDK_AND_SESSION_LIFECYCLE",
+        "player": "ACTUAL_EXPORTED_PACKAGE_AND_LIFECYCLE"
+      },
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "character-and-contact-lifecycle",
+      "sources": [
+        "crates/physics/src/events.rs",
+        "crates/engine-runtime/src/native_execution/physics_character.rs",
+        "crates/engine-runtime/src/native_execution/physics_tick.rs",
+        "scripts/r10/physics-character-project.ts"
+      ],
+      "current": {
+        "engine": "UPRIGHT_3D_CAPSULE_CHARACTER_AND_START_END_EVENTS",
+        "compiler": "CENTERED_ZERO_VELOCITY_KINEMATIC_CAPSULE",
+        "guest": "MOVE_AND_NEXT_COMMITTED_RESULT_STAY_NOT_IMPLEMENTED",
+        "studio": "SMALL_FIXTURE_EXISTS_NOT_32_CHARACTER_QUALIFICATION",
+        "player": "SMALL_FIXTURE_EXISTS_NOT_32_CHARACTER_QUALIFICATION"
+      },
+      "target": {
+        "engine": "32_CHARACTERS_GROUND_SLIDE_SLOPE_AND_ORDERED_CONTACT_LIFECYCLE",
+        "compiler": "SOURCE_VALIDATION_AND_EXPLICIT_RESTITUTION_ADMISSION",
+        "guest": "EXISTING_START_END_AND_DISTINCT_STAY_TOPIC",
+        "studio": "PAUSE_FOCUS_BIRTH_DEATH_AND_COMPLETE_SAVE_BOUNDARIES",
+        "player": "MATCHED_CHARACTER_EVENTS_AND_SOLVER_CONTINUITY"
+      },
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "bounded-navigation-follow-and-obstacles",
+      "sources": [
+        "crates/navigation/src/lib.rs",
+        "crates/navigation/src/query.rs",
+        "crates/navigation/src/obstacles.rs",
+        "studio/compiler/native-navigation.ts",
+        "crates/engine-runtime/src/native_execution/navigation_tick.rs",
+        "crates/engine-runtime/src/native_execution/navigation_binding.rs"
+      ],
+      "current": {
+        "engine": "SLICED_RECAST_SEARCH_PREPARED_RASTER_AND_DERIVED_OBSTACLES",
+        "compiler": "3D_SOURCE_AND_BOUND_KINEMATIC_AGENT_ADMISSION",
+        "guest": "SEMANTIC_DESTINATION_CANCEL_SCALAR_PROGRESS_OBSTACLES",
+        "studio": "SMALL_FIXTURE_EXISTS_NOT_64_AGENT_QUALIFICATION",
+        "player": "SMALL_FIXTURE_EXISTS_NOT_64_AGENT_QUALIFICATION"
+      },
+      "target": {
+        "engine": "64_AGENT_ARRIVAL_AND_16_CHANGED_OBSTACLES_WITH_BOUNDED_WORK",
+        "compiler": "FINITE_GEOMETRY_CURRENT_SOURCE_AND_WRITER_AUTHORITY",
+        "guest": "NO_STALE_RESULTS_OR_UNBOUNDED_QUEUE",
+        "studio": "REAL_FOLLOW_AND_WORLD_REPLACEMENT_INVALIDATION",
+        "player": "REAL_FOLLOW_AND_SELECTED_FULL_SAVE_CONTINUITY"
+      },
+      "qualification": "NOT_RUN"
+    }
+  ],
+  "cost": {
+    "query": "Callback-scoped committed solver, accelerated spatial traversal plus O(H) detached returned hits, H<=256. Worst-case traversal may visit B bodies; measure query requests/hits and solver checkpoint captures, never claim unconditional O(log B). Membership/mask/sensor/exclude filters applied by selected solver.",
+    "commands": "O(C log(B+C)) admission and O(C) touched IDs; combined motion/character/birth/death <=256 per Tick. Bounds and transform ownership checked before commit. No full solver checkpoint for ordinary queries or command admission.",
+    "characters": "32 sequential controller sweeps per fixture Tick. One movement/body/Tick, no concurrent motion, upright non-sensor zero-velocity 3D capsules. Later movements see earlier committed characters. Results visible at next committed Tick and cleared without movement.",
+    "contacts": "Existing core:physics-contact carries stable a/b and started/sensor/removed after solver success, delivered by ordinary ordered event dispatch. Existing start/end payload is retained. Target core:physics-contact-stay is a distinct topic for continued pairs; not currently implemented. No fabricated stay success.",
+    "navigation": "<=128 admitted intents/Tick; 64 scheduling units/Tick, <=4096 search iterations/task, <=128 internal path points, <=128 agents. Each sliced unit updates at most one search iteration. Read scalar state without copying internal paths. Ready path is distinct from following Arrived.",
+    "obstacles": "<=16 edits/Tick and <=16 catalog entries. Read-only admission; after guest success one bounded derived mesh rebuild and affected-agent replanning from real solver anchors. Grid cells/spans <=16384 for updates. Prepared source raster is retained. Identical catalog performs zero rebuild. Changes do not create/move/remove physical colliders.",
+    "invalidation": "Destination replacement/cancel/source or obstacle revision/world exit invalidate old tokens. Same source reused; no per-Tick source compilation/rasterization. Engine owns resources; host closes worker/world; detached public DTOs have no solver ownership.",
+    "rollback": "Guest errors roll back component/intent staging before solver work. Solver or post-publication failure quarantines session. Complete selected AIGEXEC1/2 save includes solver/navigation; component rollback does not undo solver or external I/O. No cross-host save-format interchange or VM heap restoration."
+  },
+  "fixture": {
+    "id": "neutral-motion-v1",
+    "bodies2d": 256,
+    "bodies3d": 256,
+    "characters": 32,
+    "navigationAgents": 64,
+    "obstacleChanges": 16,
+    "ticks": 600,
+    "seed": 1401,
+    "worlds": ["independent-rapier2d", "rapier3d-with-navigation"],
+    "warmupTicks": 120,
+    "repetitions": 3,
+    "batches": [1, 4, 8],
+    "navigationGrid": [40, 40],
+    "navigationConfig": {
+      "radius": 0.4,
+      "height": 1.8,
+      "cell_size": 0.4,
+      "cell_height": 0.1,
+      "climb": 0.2,
+      "slope_degrees": 45
+    },
+    "characterShape": {
+      "size": [0.5, 1.5, 0.5],
+      "positionY": 0.76,
+      "anchorOffset": [0, -0.66, 0],
+      "motion": "kinematic-zero-velocity",
+      "offset": 0.01,
+      "maxSlopeAngleDegrees": 45,
+      "snapToGround": 0.15
+    },
+    "navigationSpeed": 2,
+    "arrivalDistance": 0.15,
+    "characterTranslation": [0.005, -0.1, 0],
+    "obstacleSchedule": {
+      "upsertTick": 0,
+      "identicalUpsertTick": 30,
+      "removeTick": 90,
+      "restoreTick": 120,
+      "countPerBatch": 16
+    },
+    "scenarios": [
+      "256-body-2d-and-3d-cold-hot",
+      "32-character-ground-wall-jump-20-degree-climb-60-degree-blocked",
+      "2d-restitution-bounce-trigger-start-stay-end",
+      "ray-ball-box-layer-sensor-exclude-query",
+      "64-reachable-agents-and-16-physical-obstacles",
+      "cross-obstacle-route-no-penetration",
+      "unreachable-outside-cancel-new-destination-stale-revision",
+      "invalid-geometry-permission-command-and-search-limits",
+      "pause-focus-birth-death-world-exit-and-complete-save"
+    ],
+    "bounds": "3D floor [-20,20] x [-20,20], two upward-wound triangles per 1m grid cell, 1681 vertices/3200 triangles. Main 64 agents on 8x8 lattice start(-16+3*column,0.1,-16+3*row), target x+1.5. Manual 32 characters are separate bodies. 16 fixed physical obstacle boxes at x=10,z=-15+2*index, size(.5,2,.5); matching explicit navigation obstacle edits. Cross-obstacle variant supplies targets across those actual walls. Remaining physical bodies remain in the fixture; no count reduction for variants.",
+    "measurement": "120 warm +600 measured committed Ticks, 3 repetitions each selected world, actual Release path. Single/batched and counters-off comparisons retain all authoritative state. Sample cold ready, per-Tick elapsed, process CPU/RSS, work counters, queues and close. Save only after timed region. Player and Studio actual path comparisons; physical window/input device qualification is separate and remains NOT_RUN."
+  },
+  "budgets": {
+    "status": "FROZEN_TARGET_NOT_RUN",
+    "referenceMachineId": "bfe49c926b66fc9441406ab53832193d6d964d4a12040cf79b18c4ccbf579508",
+    "tickElapsedP95Ms": 8,
+    "tickElapsedP99Ms": 16.7,
+    "meanProcessCpuMsPerTick": 8,
+    "coldReadyMaxMs": 5000,
+    "obstacleCommitP95Ms": 1000,
+    "saveRestoreP95Ms": 1000,
+    "inputServiceP95Ms": 100,
+    "closeMaxMs": 2000,
+    "runtimePeakRssMiB": 512,
+    "playerPeakRssMiB": 1024,
+    "warmRssGrowthMiB": 16,
+    "postCycleRssGrowthMiB": 32,
+    "work": {
+      "physicsCommandsPerTick": 256,
+      "physicsQueryMaxHits": 256,
+      "contactEventsPerTick": 4096,
+      "navigationIntentsPerTick": 128,
+      "navigationSchedulingUnitsPerTick": 64,
+      "searchIterationsPerTask": 4096,
+      "pathPointsPerTask": 128,
+      "obstacleEditsPerTick": 16,
+      "obstacleCatalogEntries": 16,
+      "obstacleGridCellsAndSpans": 16384,
+      "ordinarySolverCheckpointCaptures": 0,
+      "ordinaryFullWorldSnapshots": 0,
+      "sameSourceRasterizationsAfterCold": 0,
+      "identicalObstacleRebuilds": 0,
+      "moduleCompilationsPerNewVm": 1,
+      "hotModuleRecompilations": 0,
+      "hostQueuedOperations": 16,
+      "worldsAfterClose": 0
+    },
+    "counterScope": "Successfully committed search/build/solver work; failed attempt cost is not established by successful-work counters and must be reported separately. No whole-frame/FPS, GPU, physical input/photon or audio-device qualification."
+  },
+  "gapsBeforeBaseline": [
+    {
+      "id": "R14-G01",
+      "status": "NOT_IMPLEMENTED",
+      "target": "Distinct stable continued-contact stay topic; preserve existing start/end identity and payload."
+    },
+    {
+      "id": "R14-G02",
+      "status": "NOT_ADMITTED",
+      "target": "Ordinary scene-authored restitution for 2D bounce. Current compiler hardcodes restitution 0. Introduce native-scene-physics/2 before admitting new restitution content; existing /1 remains baseline-only, never inferred as new support."
+    },
+    {
+      "id": "R14-G03",
+      "status": "NOT_RUN",
+      "target": "Exact 256/256 body,32 character,64 agent,16 obstacle current Release workload and both delivery hosts."
+    }
+  ],
+  "excludes": [
+    "2D character/navigation",
+    "simultaneous 2D+3D solvers in one world",
+    "automatic steps",
+    "crowd avoidance or simultaneous character solving",
+    "arbitrary parented/sheared physical bodies",
+    "guest solver handles or path arrays",
+    "VM heap/external I/O/GPU rollback",
+    "cross-host save-format interchange",
+    "legacy SDK compatibility",
+    "claiming pre-existing ignored tests passed",
+    "R18 whole-frame and long-run qualification"
+  ]
+}

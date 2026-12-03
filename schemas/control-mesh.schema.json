@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forgepilot.dev/schemas/control-mesh.schema.json",
+  "title": "ForgePilot control mesh 1.0.0",
+  "description": "Stable authoring topology. Runtime validation additionally enforces reference integrity, unique IDs/endpoints, connected vertex fans and consistently oriented manifold edges. Surface intersections require separate geometric checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "vertices", "edges", "faces"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "vertices": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 50000,
+      "items": { "$ref": "#/$defs/vertex" }
+    },
+    "edges": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 100000,
+      "items": { "$ref": "#/$defs/edge" }
+    },
+    "faces": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50000,
+      "items": { "$ref": "#/$defs/face" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 160,
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+    },
+    "vertex": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "position"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number", "minimum": -1000000, "maximum": 1000000 }
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "vertices"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "vertices": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" }
+        }
+      }
+    },
+    "face": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "vertices", "edges"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "vertices": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" }
+        }
+      }
+    }
+  }
+}

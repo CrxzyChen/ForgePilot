@@ -1,0 +1,11 @@
+{
+  "version": "r15-pose-observation/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Host-only structured pose observation of admitted internal clock5/6. Uses the committed pose port; no new guest SDK operation or selected full-controller support.",
+  "request": "native-session/6 command op observe_animation_poses with strict request {version:native-animation-pose-observation/1,session,revision,expected_tick,actors}. Actors are the core AnimationPoseRequest records of the frozen committed pose port; at most32 unique semantic actors, pinned pose resource hash and finite nonsingular actor affine matrix. Identity and committedTick are exact. Unsupported version, stale identity/Tick, closed/failed/cancelled session, unavailable source and invalid late actor reject.",
+  "response": "{version:native-animation-pose-observation/1,session,revision,tick,actors:owned AnimationPoseSnapshot[]}. No live storage/solver/renderer handles. The entire batch returns only on success. Restored worlds use their new session identity. Resource hash changes require new cold admission; this does not migrate old save closures.",
+  "ordering": "Read-only observation does not consume an advance sequence, alter an advance retry receipt, queue SDK intents, dispatch events, consume roots, step physics, mutate checkpoint authority or enumerate the full world. The standard bounded wire envelope still applies. Hosts can use the semantic result once per actor and feed their own disposable GPU/socket adapters; consumer installation/qualification is separate.",
+  "qualification": "Actual NativeSession and process transport tests compare semantic response with the trusted port, run ordered advance/retry around repeated observation, test version/identity/Tick/late-actor/closed/unavailable negatives and ensure subsequent valid requests retain the session. Headless transport is not Studio/Player window, parent material-sharing or performance acceptance."
+}

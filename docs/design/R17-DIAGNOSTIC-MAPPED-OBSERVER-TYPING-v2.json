@@ -1,0 +1,12 @@
+{
+  "identity": "r17-diagnostic-mapped-observer-typing/2",
+  "status": "FROZEN_BEFORE_OBSERVER_TYPING_CORRECTION",
+  "parentContract": "docs/design/R17-DIAGNOSTIC-MAPPED-WORK-v1.json",
+  "checker": "scripts/engine/check-r17-diagnostic-mapped-work.ts",
+  "preservedBaseline": "artifacts/engine-functional/R17/P88-02-diagnostic-mapped-work/run-7Wec6c/result.json",
+  "preservedVerificationFailure": "artifacts/engine-functional/r17-diagnostic-return-verification/run-1IGOiw/result.json",
+  "correction": "TypeScript Parameters<typeof split> selects the Symbol.split overload and excludes the actual newline separator. Capture the same native split function from its own property descriptor and type the forwarding arguments as unknown[], retaining all native arguments/this through Reflect.apply. This corrects observer typing and unbound-method lint only. Preserve the same marker, source, native split, case identity, rejection assertion and work-count bounds; no product change or performance claim.",
+  "oldSource": "The baseline sourceSnapshots retain the exact executed checker bytes; the verification failure keeps both actual diagnostics and lint output. The active checker may be corrected after those immutable snapshots are verified.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,17 @@
+{
+  "version": "r10-installed-write-parity/1",
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Production authoring, ChangeSet and runtime paths in a relocated installation with real stdio MCP. Not yet an installed capability.test.run recipe, model-driven AI journey or release qualification.",
+  "cases": ["hierarchy", "3d"],
+  "expectations": [
+    "Preserve existing source write-parity behavioral assertions; change only installation paths, imports and outer-owned source inventory",
+    "Run copied Electron from an installation outside the repository, System32-only PATH and empty NODE_PATH",
+    "Include production changeset-preview, workspace-lock and native-session worker entries in their installation-relative locations",
+    "Human edits and actual MCP proposals yield normalized identical scene documents, approval preserves reviewed bytes, and committed native presentation matches frozen transforms",
+    "Wrong proposal hash, unapproved apply, stale base and duplicate apply are rejected without source mutation; undo restores the original source fingerprint",
+    "Hierarchy cycle proposals fail atomically; hidden, disabled and trashed descendants obey the existing expected presentation semantics",
+    "Both cases complete; all outer source and deployed input hashes match before and after, and failures remain explicit"
+  ]
+}

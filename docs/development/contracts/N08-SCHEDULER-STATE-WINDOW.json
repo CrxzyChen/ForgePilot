@@ -1,0 +1,19 @@
+{
+  "identity": "n08-scheduler-state-window/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "createdAt": "2026-10-20T10:33:38.333083+00:00",
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\capture-scheduler-state-window.mjs": "2640b245cdf2d56b94c9370768111d01ac0371796ffd174b595d2ad3ea6b46a5",
+    "D:\\game-creator\\scripts\\engine-product\\scheduler-state-browser-trace.mjs": "f9661f16c313f10a8b986a015351cf63a3c6682af4506e6b7fadc8c8faada14f",
+    "D:\\game-creator\\scripts\\engine-product\\check-studio-engine-profile.mjs": "6503180f3dd2811dd14f97295fa41e389891de27d69c078e2ddc3c7b8b71e2d7",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-0ewUVG\\prepared.json": "b82c007a3136650705cf6f524e23366593c41b1df90886be3c9e66afa74c6dda",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\viz-frame-final-verification.json": "993d3fe9d072a701c6b4604cce12e30ad3aa0280e249d260fa750d4c68955767",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\scheduler-state-method-4e2ync_e\\method.json": "4ca48b5abbbbabed730c7c030e2ec4142f4f81836a45d930c3956de81b667b0f"
+  },
+  "hypothesis": "Differentiate IMMEDIATE due to undrawn active tree from impl-latency priority, absent pending main commit/tree, throttling or aborted frame. Read actual Chromium state at exact scheduled frame boundary; do not infer from missed-deadline boolean alone.",
+  "method": "Reuse current typed-clock ordinary mixed build and identical GPU observer. Original600warm/3600measured/4200callback lifecycle,32GPUframes/128queries,32MiB cap,explicit time marks and2us bound. Add only disabled-by-default-cc.debug.scheduler; no production or scheduling flags changed.",
+  "analysis": "Associate SchedulerStateMachine snapshot by renderer owner and containing ProcessScheduledActions/BeginImplFrame span and frame numbers/timestamps. Preserve missing or contradictory conditions; do not nearest-match unrelated states. Use exact integer parsing. Compare branch conditions against pinned Chromium152 source. No input/speedup qualification.",
+  "invariants": "RAF-only publication, main fence, preserveDrawingBuffer=true,desynchronized=false,0/4ms max2prep,fullvalidation,fixedTick and full load unchanged.",
+  "qualification": "NOT_RUN",
+  "methodRecord": "D:\\game-creator\\artifacts\\engine-product\\N08\\scheduler-state-method-4e2ync_e\\method.json"
+}

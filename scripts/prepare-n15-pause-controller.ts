@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,cpSync,mkdirSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {createControllerProjectFixture} from './engine/controller-project-fixture.ts';
+import {controllerSha} from './engine/controller-project-resource-fixture.ts';
+import {prepareNativeProjectDefinition} from '../studio/compiler/native-project-loader.ts';
+import {preparePauseTone,pauseCompositionSource} from './n15-pause-composition-source.mjs';
+const out=resolve('artifacts/engine-product/N15/02-pause-composition/controller-source-'+(process.argv[2]??'01'));mkdirSync(out,{recursive:true});
+const f=createControllerProjectFixture(out),root=f.root,read=(p:string)=>JSON.parse(readFileSync(join(root,p),'utf8'));
+const put=(p:string,v:unknown)=>{mkdirSync(dirname(join(root,p)),{recursive:true});writeFileSync(join(root,p),typeof v==='string'?v:JSON.stringify(v,null,2)+'\n')};
+const m=read('scripts/runtime.json'),scene=read(m.scene),doc=read(m.animation.controllers),clocks=read(m.animation.source),skins=read(m.animation.skins);
+const ids=new Set(clocks.bindings.slice(0,2).map((b:any)=>b.id)),removed=new Set(clocks.bindings.slice(2).map((b:any)=>b.key.object));
+for(let i=0;i<scene.objects.length;i++)for(const o of scene.objects)if(removed.has(o.parentId))removed.add(o.id);
+scene.objects=scene.objects.filter((o:any)=>!removed.has(o.id));
+const kept=new Set(scene.objects.map((o:any)=>o.id));m.systems[0].writable=m.systems[0].writable.filter((k:any)=>kept.has(k.object));
+clocks.bindings=clocks.bindings.filter((b:any)=>ids.has(b.id));doc.runtimeSource.bindings=doc.runtimeSource.bindings.filter((b:any)=>ids.has(b.id));
+for(const k of ['controllers','roots','actions','events','deformations'])doc.runtimeSource[k].bindings=doc.runtimeSource[k].bindings.filter((b:any)=>ids.has(b.instance));
+skins.bindings=skins.bindings.filter((b:any)=>kept.has(b.object));assert.equal(skins.bindings.length,8);
+const docText=JSON.stringify(doc,null,2)+'\n';m.animation.controllerHash=controllerSha(docText);m.version='game-project/10';m.ui={version:'native-ui-catalog/6',source:'ui/catalog.json'};
+put(m.animation.controllers,docText);put(m.animation.source,clocks);put(m.animation.skins,skins);put(m.scene,scene);put('scripts/runtime.json',m);
+const fontRoot=resolve('artifacts/engine-product/N15/01-authoring-capacity/electron-FpQbbg/project');cpSync(join(fontRoot,'fonts'),join(root,'fonts'),{recursive:true});
+const ui=JSON.parse(readFileSync(join(fontRoot,'ui/main.json'),'utf8')),uc=JSON.parse(readFileSync(join(fontRoot,'ui/catalog.json'),'utf8'));ui.nodes=ui.nodes.filter((n:any)=>['panel','caption'].includes(n.id));ui.nodes.find((n:any)=>n.id==='caption').text='Controller / root / action / event / deformation';uc.documents=uc.documents.slice(0,1);uc.documents[0].bindings=[];uc.documents[0].stateBindings=[];put('ui/main.json',ui);put('ui/catalog.json',uc);
+put('scripts/render-animation.ts',`import {defineSystem,type SemanticId} from '@aigame/sdk';
+const bindings=${JSON.stringify(clocks.bindings)};
+export const update=defineSystem({onFixedUpdate(ctx){const t=ctx.getGamePause!().gameplayTick;
+ for(const b of bindings){if(t===1)ctx.writeField(b.key.object as SemanticId,'instance:parameters','/p_speed',1);if(t===10)ctx.controlAnimation!({instance:b.id as SemanticId,control:{op:'play',clip:'clip:attack',looping:true}});ctx.writeField(b.key.object as SemanticId,'instance:deformation','/morphA',Math.sin(t/30)*.5);}
+ const old=ctx.getState() as any;ctx.setState({tick:t,events:old?.events??0});
+},onEvent(e,ctx){if(e.sourceSystem==='engine:animation'){const p=e.payload as any;if(p.simulationTick!==ctx.getGamePause!().gameplayTick)throw Error('marker crossed domain');const s=ctx.getState() as any;ctx.setState({...s,events:(s?.events??0)+1});}}});\n`);
+// Preserve the source's existing export identity.
+m.systems[0].export='update';put('scripts/runtime.json',m);
+preparePauseTone(root);for(const [p,v]of Object.entries(pauseCompositionSource(root)))put(p,v);
+const definition=prepareNativeProjectDefinition(root);assert.equal(definition.command.animation!.bindings.length,3);assert.equal(definition.command.game_pause!.version,'native-game-pause/2');assert(definition.controllerResources);
+writeFileSync(join(out,'result.json'),JSON.stringify({status:'PASS_SOURCE_ADMISSION',root,actors:2,parts:8,animation:definition.command.animation!.version,poseSourceHash:definition.controllerResources.poseSourceHash,scope:'Fresh two-actor workload uses existing authored controller resources, full deformation and ordinary UI/audio. Original 32-actor fixtures/assertions unchanged; no performance qualification.'},null,2));console.log(JSON.stringify({root,status:'PASS_SOURCE_ADMISSION'}));

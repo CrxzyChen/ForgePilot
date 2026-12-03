@@ -1,0 +1,36 @@
+{
+  "identity": "studio-metric-flow-gpu-heap/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "task": "N08-01",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-7SX3ES/candidate.json",
+  "failure": "artifacts/engine-product/N08/studio-startup-memory-matrix-oqonewji/result.json",
+  "owners": "artifacts/engine-product/N08/studio-owner-failure-_haoyh3o/result.json",
+  "baseProtocol": "docs/development/contracts/N08-GPU-NATIVE-HEAP-SPARSE.json",
+  "options": {
+    "mode": "gpu",
+    "samplingRate": 262144,
+    "stackMode": "native-with-thread-names"
+  },
+  "boundaries": [
+    6,
+    7,
+    8,
+    18,
+    19,
+    20,
+    36,
+    37,
+    38
+  ],
+  "question": "After rectangular metric clips, CPU glyph scratch and metric inner flow corrections, identify current growing native GPU allocation stacks. Old SkPath/ServicePaintCache attribution is not assumed to cover the corrected candidate. Current DPI2 GPU slope is 24.98046875 MiB with renderer 9.140625 MiB; OS role data does not identify a leak.",
+  "preflight": "Reuse unchanged installed Electron 44.1.1 sparse GPU preflight run-Zw29ns only after verifying every source/artifact hash, exact GPU options, nine nonempty sealed heap tables and preserved provider-failure case.",
+  "collection": "One exact second failed ordinary actor: 39 lifetimes, 4680 captures, audio32, DPI transitions, forty assertions, original deadlines and teardown. Add existing fixed profiler and nine post-close dumps only. No GC, purge, added idle/warmup, numeric retry or product change.",
+  "analysis": "Reuse matching local symbols and disjoint weighted allocation rows. Preserve decreases, unresolved external modules and sampling uncertainty. Profile data is not exact private memory and cannot qualify N08-01.",
+  "bounds": "Nine 32 MiB maximum traces, 1 MiB IO chunks, 15-second command/seal timeout, original 1200-second workload watchdog. Prior diagnostic and numeric failures preserved.",
+  "rejectedProposal": "Keeping spare HTML canvases attached would mutate live DOM dimensions during preparation or failure cleanup, conflicting with original full DOM atomicity and capacity assertions. No such product change was made.",
+  "qualification": "DIAGNOSTIC_ONLY",
+  "limitations": [
+    "Current layout change is functionally verified but current complete memory matrix failed.",
+    "Listening deferred; no installation/publication/active client replacement."
+  ]
+}

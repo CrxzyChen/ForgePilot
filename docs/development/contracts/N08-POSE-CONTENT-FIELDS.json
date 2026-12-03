@@ -1,0 +1,19 @@
+{
+  "identity": "n08-pose-content-fields/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parent": "docs\\development\\contracts\\N08-POSE-CONTENT-VERSION.json",
+  "parentSha256": "b7e0dd407da1909c72d93262a232660b44e22855c13eb169ec6e59f84dcc355e",
+  "observation": "Actual existing neutral mixed project,600warmup then120headlessWorker ticks, ordinary controller layout MessageChannel encode/decode and private runtime admission. Compare changed immutable drawable top-level keys by identity and complete JSON value. Diagnostic only, never add whole-world comparisons to production.",
+  "bounds": {
+    "ticks": 720,
+    "observed": 120,
+    "fieldNames": 128,
+    "samples": 16
+  },
+  "checks": [
+    "Full private decoded state/render/controller equality at every observed tick",
+    "Actual port close and session transport residency zero",
+    "All changed drawable IDs ordered, report reference-only vs value changes separately, explicit key additions/removals"
+  ],
+  "qualification": "NOT_RUN; field census is not browser timing or a UI optimization"
+}

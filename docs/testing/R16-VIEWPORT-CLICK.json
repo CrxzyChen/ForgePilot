@@ -1,0 +1,10 @@
+{
+  "identity": "r16-viewport-click/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "source": "artifacts/engine-functional/r16-viewport-click/original-viewport.tsx",
+  "sha256": "504206ce0f0c5cc71e793de4653844f5098be8b96fea7b9bf949428cc736e2d0",
+  "work": "Actual EngineViewport,600 changing Tick snapshots and replacement input receivers: zero overlay canvas native onclick assignments after mount. Original expected FAIL.",
+  "behavior": "Latest committed callback and current hit regions; game pointer action, scene pick/additive/empty pick, focus, scene/game mode changes, image replacement/visibility/retry/project/unmount. No CSS or hit-test changes. Original input journeys remain required for native UI ownership.",
+  "ownership": "Per mounted viewport stable click callback reads mode/ui ownership/input receiver from layout-effect committed ref. It must not expose speculative render props. No new listener or global cache.",
+  "limits": "Work-count evidence is not RSS. Preserve133.83984375MiB original30cycle FAIL. No unchanged30x3rerun; fullStudio diagnostic after candidate behavior passes."
+}

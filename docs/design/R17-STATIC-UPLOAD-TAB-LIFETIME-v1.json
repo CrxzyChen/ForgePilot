@@ -1,0 +1,13 @@
+{
+  "identity": "r17-static-upload-tab-lifetime/1",
+  "status": "FROZEN_AFTER_ACTUAL_FAILURE_BEFORE_IMPLEMENTATION",
+  "parent": "docs/design/R17-STATIC-MESH-WORKBENCH-v1.json",
+  "failureBaseline": "artifacts/engine-functional/R17/static-mesh-workbench/run-hqLkB1/result.json",
+  "failure": "Both actual OBJ and GLB Workbench journeys opened the first verified raw resource, then lost all local static upload records when returning to the runtime tab. The next category's real row was absent. Native event groups were correct; this is view lifetime, not missing native uploads.",
+  "ownership": "One latest static-upload snapshot per Workbench project instance, held by a ref with projectRoot and diagnostic sessionId. It may survive tab unmount/remount, never persisted to disk or global storage. A newly mounted panel starts with no visible snapshot until its existing one-shot host status query confirms the same project/session and session10 RUNNING or CLOSED. Project teardown retires the cache. A replaced/idle/incompatible session clears it. Snapshot retention does not keep a native Player alive.",
+  "invalidation": "Explicit new read clears the previous snapshot before awaiting. Unavailable read does not restore old success. Start clears prior history. Delayed read/status/source completions keep existing lifetime/operation/owner guards; an unmounted panel cannot publish into the retained cache. Navigation still performs current source and exact-byte verification every time, never reuses an old verification receipt.",
+  "acceptance": ["Retain original19+15+34 panel assertions.", "Controlled actual Electron mount/unmount confirms same-owner restoration only after status; no native read polling; replacement/project/idle/version rejection; closed-history retention; stale late completion discarded.", "Replay both original full Workbench failures with original per-category/bytes/source/stale/readonly/session/normal-close/project-retirement assertions unchanged; only probe lint corrections allowed.", "Current types, targeted lint and UI/dependency checks as applicable; preserve pre-edit application snapshots and failed native journeys."],
+  "capacity": "One existing bounded snapshot (maximum256 events/524288 protocol bytes), shared by reference with mounted panel. Not a claim about retained JS heap or process peak; numeric qualification remains NOT_RUN.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

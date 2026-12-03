@@ -1,0 +1,11 @@
+{
+  "version": "r10-electron-runtime-publication/1",
+  "assertions": [
+    "Production preload transfers versioned publications over real Electron IPC/contextBridge",
+    "Renderer subscription reconstructs the recorded three 512-object/128-input native registry sequences",
+    "Input-only messages contain no payload and retain renderer-local payload identity",
+    "Dropped update followed by reuse requests a complete base and recovers",
+    "Unsubscribed callbacks receive no later updates"
+  ],
+  "scope": "Real isolated Electron IPC and production preload/subscriber with recorded native registry stream; not complete Workbench/native process live interaction or OS latency qualification"
+}

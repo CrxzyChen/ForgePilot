@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": 1,
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Versioned native checkpoints restored into a fresh VM",
+  "command": "cargo test --offline -p ai-game-script-host --lib",
+  "expectations": [
+    "Checkpoint includes objects, components, committed Tick, RNG, system state and pending events",
+    "Execution identity binds semantic version, sandbox, schema revision, code/source/module identity, ordered systems and write capabilities",
+    "Module registration order does not alter identity; schedule order does",
+    "Restore validates all state before returning a fresh session; failure never mutates an existing session",
+    "Unknown version/revision, invalid schema, orphan components, unknown system/event source and excess events reject",
+    "JSON roundtrip and resumed execution yield identical receipts and checkpoints to uninterrupted execution"
+  ],
+  "report": "artifacts/r10-native-checkpoint-v1/result.json",
+  "qualification": "NOT_RUN"
+}

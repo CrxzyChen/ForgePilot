@@ -1,0 +1,40 @@
+{
+  "identity": "n08-pose-lead/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-21T01:39:56.910473+00:00",
+  "basis": "artifacts/engine-product/N08/shadow-overlap-final-verification.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\engine-math\\selected-animation-cadence.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pose-lead-before-f92a9ea7\\selected-animation-cadence.ts",
+      "sha256": "561b54219a44eb40ce4152896786389c97ea4b0e5db43f9cf94046ad22e7fad5"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-controller-model-resource.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pose-lead-before-f92a9ea7\\webgl-controller-model-resource.ts",
+      "sha256": "b6991cc172c7caf499f8e58f2ae3a69ac9258a8b70d999b14805f5e9c8f93ada"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pose-lead-before-f92a9ea7\\selected-skin-output-pool.ts",
+      "sha256": "44aa4507985f8d42dd5d1b70fb276d16105b7bd5f20d4df598f65bbfa3e6a541"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pose-lead-before-f92a9ea7\\webgl3d-renderer.ts",
+      "sha256": "7bba0126570b53158cba861e4b60d152c46ba458f1835fd53d06b48df0de9528"
+    }
+  ],
+  "mechanism": "One future animation candidate only. When all admitted visible actors are warm, playing, cadence>1 and exactly one presented frame before their original pose-age deadline, reserve an opaque cadence-owned preparation token. Compute current frame using existing fully validated leases. Submit the future candidate only AFTER that current frame main completion fence. At the next frame accept its sampledTick/sourceFrame only if actor set, revision, distance cadence, monotone clock and age<cadence still match; wait and validate whole output before consuming it. No prediction/extrapolation, no unvalidated lease or extra poll/task; near/full-rate and incompatible sets use original path.",
+  "quality": "Pose age is measured from the presented-frame index at which its authoritative snapshot was sampled, not from later publication. Maximum age remains cadence-1. First/revision/distance changes still immediate. Prepared samples may be one frame older than the consumption snapshot; this is explicitly recorded, never reported as current sampledTick. Refresh frequency cannot decrease. Any inability to maintain quality falls back to original synchronous candidate wait, not extra old frames.",
+  "lifetime": "One pending generator per WebGL context; one opaque token owned by its cadence instance. Existing GPU pool256 outputs/256MiB GPU/64MiB CPU/16MiB staging limits remain charged, including concurrently retained leases. Empty held-frame acquisition during an in-flight candidate must check full resident+pending GPU allowance without modifying/cancelling that candidate. Scope/resource/viewport-owner/input-revision changes, error, abort, stop and device loss cancel and retire the future candidate; no second pending GPU batch.",
+  "checks": [
+    "Original3cadence cases unchanged plus prepared-token ownership, no-delay/max-age, clock/revision/distance/new/deleted/paused actor invalidation, abort/clear and mixed cadence tests",
+    "Targeted actual pool held-frame acquisition while candidate pending, budget rejection, cancel, no early readback; existing actual lifecycle tests preserved",
+    "Current real Game/Scene stationary pixels, picking, resize/device,5200ms idle and retirement original2cases; explicit future pending cancellation/lifetime where fixture exercises it",
+    "Full1198object ordinary A/B4200draw600warm3600measure; per-actor sampledTick/sourceFrame age, actual one GPU batch, submission-after-main-fence, consumption after validation and all original12negative/11process retirement checks",
+    "Adopt only callback gain>=5percent and no fresh-picture regression, then full120input ABBA bothB P95<=100ms and<=meanA+5ms; no favorable resampling"
+  ],
+  "qualification": "NOT_RUN",
+  "ordinaryAdopted": false
+}

@@ -1,0 +1,29 @@
+{
+  "identity": "r16-pcm-private-validation-control/1",
+  "task": "P85-01-C4",
+  "reason": "Earlier PCM-copy comparison used per-load atob/Uint8Array.from fixture allocation. Subsequent controlled evidence isolated roughly54MiB of fixture-only growth, absent from realStudioIPC. Test a validation-preserving candidate with native base64 byte reconstruction in BOTH arms.",
+  "arms": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate"
+  ],
+  "cycles": 30,
+  "candidate": "Cache-owned validation scans its private native backing without returning channels to a caller. Every finite-sample, shape, cancellation, hash and metadata check remains; generic PCM follows original output validation. Public immutable wrappers still return channel copies. This differs from the earlier skip-validation candidate.",
+  "requirements": [
+    "Same actual32voice WebAudio start/stop cycles and closed devices",
+    "120resource loads/cache requests and4native decodes per arm",
+    "Exact PCM hashes across all arms",
+    "46080000 JS Float32 copied bytes in baseline;zero in candidate",
+    "All process observations retained; no profiler, GC, cap, trimming or baseline movement"
+  ],
+  "signal": {
+    "allThreePairsLower": true,
+    "minimumMedianPeakRendererReductionMiB": 8,
+    "maximumCandidateToBaselinePeakRatio": 0.8
+  },
+  "decision": "Only a passing signal permits product semantic verification. Product remains unchanged during this experiment. Full Workbench retry requires a justified verified product change.",
+  "qualification": "NOT_RUN"
+}

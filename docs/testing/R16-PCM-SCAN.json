@@ -1,0 +1,10 @@
+{
+  "identity": "r16-pcm-scan/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "source": "artifacts/engine-functional/r16-pcm-scan/original-output.ts",
+  "sha256": "a1680b3a1dc3af6787ead3771aa3447d67ade8dbbec7026a67f28782e894806f",
+  "hypothesis": "The per-sample finite check inside resumable async #pump boxes float values. Move exactly the inner synchronous chunk scan to a non-async helper; retain every sample, errors, 65536-sample yield/cancellation boundaries and ownership.",
+  "probe": "Actual Chromium owner with the four fixed validated fixture waves decoded to native AudioBuffers before sampling; six fresh owners, 32 voices/four validations each. Device cursors injected: no endpoint/RSS claim. Separate baseline/candidate parents, HeapProfiler sampling 4096 including collected objects. Measure #pump and helper self allocations; require candidate <=25% of original in paired evidence before adoption. No forced GC.",
+  "semantics": "Actual output/loop tests plus NaN/positive and negative infinity at first, middle, chunk boundary and last samples; finite +/-0 and extrema; stale/cancelled decode must never start; full original regression checks remain required.",
+  "longGate": "Work reduction never satisfies RSS. Preserve original 132.21875 MiB thirty-cycle failure and frozen 32 MiB budget. New product only permits a fresh six-cycle diagnostic first."
+}

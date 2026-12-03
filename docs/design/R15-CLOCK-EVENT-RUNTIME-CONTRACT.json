@@ -1,0 +1,15 @@
+{
+  "version": "r15-clock-events-runtime/1",
+  "parent": "r15-controller-events/1",
+  "task": "P82-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "runtimeSelection": {
+    "version": "native-animation-clocks/3",
+    "scope": "Internal NativeProgram admission only; native-scene-animation/3 stays unavailable until complete controller/pose and compiler/two-host delivery exist.",
+    "fields": "Existing catalog/bindings and optional source-owned skins; required events:{definition:<strict native-animation-events/1>,bindings:[{instance,key:{object,component}}]}. Event binding set equals the clock instance set, max32; cursor keys are unique and distinct from clock/skin keys.",
+    "definitionIdentity": "SHA256 of the canonical serde_json object serialization of events.definition, verified cold by the runtime. Every event clip must match admitted clock catalog duration for every bound actor; unknown clips reject.",
+    "cursorStorage": "Engine-owned animation:event-cursor components containing the strict Cursor fields. Initial cursor matches the clock at committed Tick0; restored cursor matches the last committed source position and Tick. Same-callback controls stage only; play/seek increments epoch on successful commit. Components and next-Tick mailbox are committed together. No guest write access to cursor state.",
+    "restoreAuthority": "Only source-selected NativeProgram event admission may authorize engine:animation core:animation-marker in a restored mailbox. Validate strict occurrence fields, instance/clip/marker identity, epoch/cycle/time and known current source. Plain execution checkpoints reject this source; never globally grant engine event authority. Complete physics save must preserve the same checks before later root-motion integration."
+  },
+  "qualification": "Internal event admission, transactions and source-checked mailbox/checkpoint only; selected compiler and both presentation hosts remain unavailable. Parent P82-02 requirements and budgets remain unchanged."
+}

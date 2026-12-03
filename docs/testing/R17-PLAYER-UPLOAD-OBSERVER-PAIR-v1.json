@@ -1,0 +1,26 @@
+{
+  "identity": "r17-player-upload-observer-pair/1",
+  "status": "FROZEN_BEFORE_ACTORS",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "originalCase": "P88-02-C4",
+  "fixture": "artifacts/engine-functional/r17-animation-static-upload/fixture-CqILoE/fixture.json",
+  "binary": "target/debug/ai-game-player.exe",
+  "preset": "ordinary SDK10 full animation:512static/32actors/128skins, unchanged source and package",
+  "orders": [["off","uploads"],["uploads","off"],["off","uploads"]],
+  "warmSlots": 8,
+  "measuredSlots": 100,
+  "intervalMs": 100,
+  "operations": ["read-renderer-uploads","read-static-uploads","read-mesh-uploads","read-controller-uploads","read-frame-uploads"],
+  "method": [
+    "Use current ordinary control14 window, common native-window-input-trace and profile-frames3600 in both modes. No product edits, forced uploads, GC, simulation stepping, synthetic inputs, runtime replacement or altered workload. Capture hardware/power/tool/source/package/binary identity before actors.",
+    "Three separate processes per mode, sequential cells in frozen order. Begin fixed108 wall-clock slots at attachment; first8 are warm, next100 measured. Off makes no upload request; uploads cycles the five operations exactly once per slot with at most one pending. Late slots execute and record lateness, never drop or reschedule to improve results.100ms is requested pacing, not a hard real-time guarantee.",
+    "Each slot records external monotonic timestamps, actual request latency and reply bytes/events when selected, and GetProcessTimes Player CPU deltas using one owned process handle and unchanged creation identity. Record observer process CPU separately. Native simulation/render/driver threads are combined Player CPU, not pure upload CPU or child-tree memory.",
+    "Drain bounded raw stdout/stderr identically in both modes. Retain complete CPU frame and GPU timing reports emitted by the common profiler, discarded/deferred rows and close witness. Report unavailable GPU timing explicitly. Do not add CPU/GPU percentiles or infer physical end-to-end latency.",
+    "Report each repetition/mode separately: all100slot CPU/elapsed/lateness samples, measured request categories20each, nearest-rank summaries, total CPU per measured elapsed and observed Tick advances, then within-pair differences. No invented numerical overhead tolerance or qualification PASS. Fixed debug binary and common profiling observer mean this measures incremental manual upload-read overhead on a profiled window, not uninstrumented release performance.",
+    "All replies must retain original256event/512KiB limits and valid category-specific formats. Off must emit no unsolicited upload replies. Normal request-close witness, exit0, no forced cleanup, unchanged input hashes and completed108slots are functional collection requirements. A failure remains a failure; do not replace it with a favorable repeat.",
+    "This first measured full-animation scenario does not replace remaining2d/mixed/controller/texture-heavy profiles, human/MCP/GUI observation costs, memory trends, state parity or full R17/R18 qualification. Parent actual GPU parity and current delivery evidence remain separately scoped."
+  ],
+  "limits": {"wireBytesPerStream":134217728,"lineBytes":8388608,"cellSeconds":90,"nativeReplyBytes":540672},
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

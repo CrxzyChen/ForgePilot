@@ -1,0 +1,8 @@
+{
+  "identity": "r15-studio-prewarm-capture-hold/1",
+  "parent": "r15-studio-controller-prewarm/1",
+  "frozen": true,
+  "remainingDecisions": [],
+  "evidence": "NLJbiA/OFt82n preserve failures of the new whole-frame overlap probe. OFt82n actually presents0,121,135 with no render/probe error; the readback requested after a subsequent RAF finds135 instead of121. A cached/no-GPU-work latest candidate needs no new fence, so fence-only capture holds cannot guarantee old-image availability. The original actual asynchronous component case passes unchanged.",
+  "clarification": "Only the opt-in overlap image probe may defer future RAF callbacks while its actual capturePage request is outstanding. Start capture immediately after the completed actual draw. Preserve each original callback exactly once, real RAF timestamps and cancel identity through an owned scheduling map, with bounded2048 total deferrals. Browser compositor and actual capturePage remain real; no synthetic pixels or skipped original assertions. The private product presentation barrier and default qualification are unchanged. Release the hold when capture completes or fails. These controlled observation holds are never used for timing, default input/cold, FPS or CPU qualification. Compare both original image hashes unchanged and retain failed reference-Tick checks."
+}

@@ -1,0 +1,13 @@
+{
+  "version": "r10-physics-program-restore/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "expectations": [
+    "NativeProgram opens the current source and validates source input declarations before restoring an opaque physics checkpoint",
+    "2D/3D ordinary SDK prefab birth, motion, destruction and ID reuse continue identically after restore at each committed phase",
+    "Runtime-born bodies remain namespace-controllable without explicit writable keys; initial bodies do not gain that authority",
+    "Generic writes to restored engine-owned transforms remain denied",
+    "Deleted initial body/component bindings are not resurrected by source compilation",
+    "Changed prefab catalog or script source cannot restore an old execution snapshot; original execution is unaffected"
+  ],
+  "boundary": "In-memory, same-process source recreation only. External bytes, disk atomicity and new-process delivery remain unqualified."
+}

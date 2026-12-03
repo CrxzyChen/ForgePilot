@@ -1,0 +1,9 @@
+{
+  "version": "r10-animation-skin-admission/1",
+  "sourceVersion": "native-animation-skins/1",
+  "semantics": "Immutable mesh-object to shared clock binding; validated animation source hash, skin identity, mesh resource identity and complete clip catalog agreement",
+  "limits": {"bindings":4096,"distinctSources":16,"bytesPerSource":4194304,"totalSourceBytes":67108864},
+  "assertions": ["multiple mesh objects share one clock key", "distinct actors retain distinct clocks", "resource source identity and clip catalog disagreement rejected", "duplicate/missing bindings rejected", "animation sources parsed once per distinct path in a compilation"],
+  "exclusions": ["ordinary loader activation", "presentation projection", "GPU images", "P61-03 qualification"],
+  "qualification": "NOT_RUN"
+}

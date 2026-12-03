@@ -1,0 +1,20 @@
+{
+  "identity": "r17-current-candidate-functional/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "originalCases": ["P89-01-C1", "P89-01-C3", "P89-01-C4", "P89-02-C1"],
+  "reason": "Original four-host and resource/source-revision evidence predates shared host changes and the current IK native candidate. Current R18 window checks do not execute the original R17 MCP, stale-recording and failed-owner assertions.",
+  "nativeBuild": "artifacts/engine-functional/r18-current-release/prepared-QgucB9/build-binding.json",
+  "integration": "artifacts/engine-functional/r18-ik-candidate-windows/verified-a9_341nj/record.json",
+  "actors": ["scripts/engine/check-r17-host-integration.ts", "scripts/engine/check-r17-runtime-revision-integration.mjs"],
+  "method": [
+    "Build current ordinary MCP server and required workers with the existing production Vite configuration. Reuse bound auxiliary binaries; use the same verified current Release Runtime/Player pair. No installation or active-client replacement.",
+    "Preserve original fixtures, case identities, input recipes, counts, selected component comparisons, rejection codes, source restoration and ordinary shutdown assertions.",
+    "Four-host actor retains three presets, SDK/Studio worker/MCP/portable Player paths,24Ticks and23inputs per path, every fixture component, stale guards and invalid MCP observations. Source-unavailable execution applies only to owned artifact fixtures.",
+    "Revision actor retains three presets by two hosts, paused-owner preservation on recording preflight failure, failed-owner retirement on ordinary restart failure, source/resource invalidation, old log rejection, fresh-session recovery and exact source/log restoration.",
+    "Derive private actors only to select the prepared delivery and isolate compute ownership. Bind source imports, original actors and exact substitutions. Revalidate original raw assertions after execution."
+  ],
+  "stopCondition": "Both affected original groups pass with no failures, skips or input drift, and original raw semantics independently verify. Then use these receipts in the whole-round applicability reconciliation; they alone do not complete P89-02-C1.",
+  "limits": ["Auxiliary native tools retain recorded development binaries.", "No GUI, physical audio, solver rollback, full memory or numerical performance qualification.", "No unchanged long-duration matrices or completed report-case reruns."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

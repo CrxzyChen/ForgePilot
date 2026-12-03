@@ -1,0 +1,18 @@
+{
+  "identity": "r15-shape-source/1",
+  "parent": "r15-render-animation/1",
+  "frozen": true,
+  "selection": {"manifest":"game-project/9","render":"native-scene-render/1","registry":"native-registry/4","sdk":"Game SDK 2","player":"native-player/11"},
+  "baseline": "artifacts/engine-functional/R15/shape-admission-before/run-mCgUiZ/result.json",
+  "componentSource": "schemas/native-shape2d-component.json",
+  "fields": {
+    "shape": {"type":"string","default":"rectangle","constraints":{"enum":["rectangle"]}},
+    "size": {"type":"vec2","default":{"x":1,"y":1},"constraints":{"minimum":0.001,"maximum":100000,"gpuFinite":true}},
+    "color": {"type":"color","default":"#49cddd"},
+    "layer": {"type":"number","default":0,"constraints":{"minimum":-1000000,"maximum":1000000,"gpuFinite":true}}
+  },
+  "boundary": "Exactly four fields; only rectangle is implemented. Circle, capsule, polygon, missing/extra fields, non-finite/out-of-range sizes/layers and malformed RGBA colors reject. No fabricated geometry, migration, SDK operation or public DTO change.",
+  "ownership": "Compiler validates every selected source shape and installs the exact engine-owned descriptor. Resident world compiles its bounded enum/range constraints once and validates ordinary SDK writes before publication. Both detached projections check committed values; independent Player rejects weakened descriptors, including an expanded enum.",
+  "acceptance": "Fresh mixed and pure2D rectangle source; source negatives; actual caught/terminal SDK rejection, unchanged component state and restore continuation; forged independent Player schema rejection; existing shape pixel and lifecycle gate. These are partial P82 evidence, not full512/32 or600-frame qualification.",
+  "performance": "No resource reads, decode or schema compilation during a shape write. Value validation is bounded by four fields. Player primitive instance caching remains a separate P82-C4 requirement."
+}

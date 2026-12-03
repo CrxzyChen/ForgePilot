@@ -1,0 +1,21 @@
+{
+  "identity": "n08-effects-selection/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT_AND_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\WorkbenchRuntimeEffects.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\effects-selection-before-wciuunge\\WorkbenchRuntimeEffects.tsx",
+      "sha256": "404a581f00d2fd9d5fc02f37e57d145aca5e3da0bb8ac27044993c9b5e786d96"
+    }
+  ],
+  "basis": "native-partition-progress-mktjnouh: React callback enclosure25.183/28.934ms during cachewaits; current WorkbenchRuntimeEffects subscribes entire runtime although nativeAudio independently consumes reliable store events. Measure actual React render counts before changing product.",
+  "change": "Select only resource paths, legacy audio events/status, observation path and preview retry revision. Normalize absent/empty audio event lists without retaining a mutable empty list. Reuse only proven immutable resource/event projections; mutable populated records keep publication invalidation. Preserve original snapshot/projection-driven retry triggers while previews are missing. Do not drop native audio or reliable store notifications.",
+  "ownership": "Per mounted component source. Retain only current runtime comparison reference, selected paths/events/status and bounded scalar revision, no growing map or obsolete whole render snapshot in selected value. Source replaced when store or assetPreviews changes; unsubscription removes listener.",
+  "validation": [
+    "Measure frozen/current actual Electron React component renders for600stable resource publications and600newempty event publications; preserve original7resource/previews/mutable-audio/retry cases.",
+    "Add selector lifecycle/status/observation/subscribe/unsubscribe and pending-preview retry tests. Original real native audio rapid commits continue independent of React coalescing.",
+    "Target types/lint; actual ordinary fullWorkbench120input candidate/control/candidate using unchanged workload and no diagnostics. Adopt latency optimization only if both candidate P95 beat adjacentcontrol byatleast3ms and no correctness regressions. Otherwise preserve evidence and restore exact original source."
+  ],
+  "invariants": "No viewport, scheduler, WebGL flags, visual publication, GPU validation, semantics or budgets change. Fixed UI presenter/RAF-only no-flicker path unchanged. No install/publish.",
+  "qualification": "NOT_RUN"
+}

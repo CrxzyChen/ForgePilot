@@ -1,0 +1,16 @@
+{
+  "identity": "r18-held-presentation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-functional/r18-repeat-draw-work/prepared-OZn8Xw/review.json",
+  "scope": "Ordinary Studio may retain an already completed preserved WebGL framebuffer for an identical committed payload and Tick within the same viewport effect/invalidation epoch, only when the existing cadence policy requires zero actor refresh. Advance the same logical presentation-frame cadence and counters as an ordinary held frame; never advance or skip an authoritative Tick.",
+  "ownership": "One retained completed-picture descriptor per owned canvas. Its opaque epoch belongs to the viewport draw effect and changes on effect replacement and every resource/geometry/font/context invalidation. No new GPU storage. Context loss, cancellation, disposal, error and starting a new full transaction invalidate the descriptor. Non-preserved contexts and callers without the epoch retain the existing complete drawing path.",
+  "requirements": [
+    "All1/2/4cadence decisions, work counters, pending actors, paused settling and abort/reset behavior match the original policy; a due refresh cannot be held",
+    "Full current committed payload identity, Tick, session/generation, canvas geometry, preserved live context and viewport epoch are required; no reuse across a new content/resource/viewport epoch",
+    "Preserve ordinary CPU/GPU observers, with explicit reused-pixel draw records and zero geometry submissions for retained frames; no fake fullframe/GPU performance acceptance",
+    "Real ordinary EngineViewport current32actor/672drawable original-full-path comparison: byte-identical images, identical actor cadence state, fewer actual GL submissions, resize/device recovery and complete release",
+    "Existing cadence regression and relevant async presentation/lifecycle cases remain applicable; test targeted sources and ordinary720p integration after implementation"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

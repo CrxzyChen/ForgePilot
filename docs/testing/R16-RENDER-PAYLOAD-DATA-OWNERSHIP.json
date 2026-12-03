@@ -1,0 +1,17 @@
+{
+  "identity": "r16-render-payload-data-ownership/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "source": "D:\\game-creator\\studio\\workspace\\native-runtime-publication.ts",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\r16-render-payload-data-ownership\\baseline-twdh661h\\native-runtime-publication.ts",
+  "sha256": "44bb441a2e424f39d659f57e7981d08eff4fe5fab160766423da644ec36e3509",
+  "finding": "Object.freeze does not make accessor results or hidden references immutable. Current payload owner returns frozen input identity even when an enumerable accessor exposes changing external state. Baseline must show already published output drifting and getter reused without detachment. This is an ownership bug,not a proven RSS cause.",
+  "requirements": [
+    "Capture accessor value once per copy as a detached frozen data property; first output stable after caller backing value changes; later copy observes current value.",
+    "Nested frozen accessors,non-enumerable and symbol references must not be branded/shareable; preserve enumerable-string DTO copy semantics and sparse-array shape.",
+    "Keep eager ordered getter capture semantics and cleanup after exceptions.",
+    "Preserve mutable caller ownership,deep immutable output,plain deep-frozen identity reuse,and constant-time repeated owner path; descriptor proof only for potentially shareable frozen inputs.",
+    "Run existing transport/regression cases plus actual native-controller wire full/delta/reuse/reset to confirm ordinary data behavior. Do not change original tests,performance budgets or claim memory qualification."
+  ],
+  "currentMemoryEvidence": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-a4xhvI/result.json",
+  "qualification": "NOT_RUN"
+}

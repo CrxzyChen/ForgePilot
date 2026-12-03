@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Native scene catalog v1",
+  "type": "object",
+  "required": ["version", "scenes"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": "native-scene-catalog/1" },
+    "scenes": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 256,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256,
+        "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["manifest"],
+        "additionalProperties": false,
+        "properties": {
+          "manifest": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Project-relative native manifest; workspace containment and canonical target are validated by the host."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P61-01",
+  "version": "r10-physics-events/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Engine adapter collision events; guest SDK consumption remains separate",
+  "expectations": [
+    "Successful fixed step returns stable semantic body IDs, started/stopped, sensor and removed flags; backend handles never escape",
+    "Event pairs normalize IDs lexically; per-step ordering sorts by pair then stopped before started, sensor and removed flags",
+    "2D and 3D sensor crossing and ground contact produce matching deterministic traces after checkpoint restoration",
+    "Removed collider identities survive until the next step, including ID reuse and checkpoint capture before that step",
+    "At most 4096 events per step and 8192 pending retired collider identities; exhaustion reports an error, never successful truncation",
+    "An event collection failure quarantines the mutated backend: reads, mutations, checkpoints and further steps reject until owner replaces the world",
+    "Ordinary steps process backend callbacks and retired identities without rebuilding a whole-world ID map"
+  ],
+  "qualification": "NOT_RUN"
+}

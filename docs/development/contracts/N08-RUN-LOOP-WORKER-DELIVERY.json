@@ -1,0 +1,53 @@
+{
+  "identity": "n08-run-loop-worker-delivery/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-20T19:35:36.716236+00:00",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-project-session.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-worker-before-tl5f60bd\\studio\\runtime-host\\native-project-session.ts",
+      "sha256": "5314d18ed64d10ee75df457dc62409b3065932e7451cbb541aab98f12f8e0813"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-session-host.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-worker-before-tl5f60bd\\studio\\runtime-host\\native-session-host.ts",
+      "sha256": "28c1c318845de46e2ec7b1d9e708ebbeb8847604b5488398f0d7dd438ea1b28e"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\spawn-native-worker-pipes.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-worker-before-tl5f60bd\\studio\\runtime-host\\spawn-native-worker-pipes.ts",
+      "sha256": "e2cca9fd3fdf7f9d33bdd8c0725ee138b403aa98cf2873e43852891dbac4e92a"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-session-worker.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-worker-before-tl5f60bd\\studio\\workspace\\runtime-session-worker.ts",
+      "sha256": "6454b43db8bb9fcd44e160cb57a6741fb1336801ea7981599573367ba57907dd"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-worker-before-tl5f60bd\\studio\\workspace\\runtime-control-service.ts",
+      "sha256": "0f4ab7041be833c9d6db3d6a3c9168d1427f97c2ddd313dda058883d3546f899"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-owner-worker.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-worker-before-tl5f60bd\\studio\\workspace\\runtime-owner-worker.ts",
+      "sha256": "e7dd821f3a05eefe6123f8fb2d6c1328a64ff3847b78f43036e185226d0c5225"
+    },
+    {
+      "source": "D:\\game-creator\\docs\\development\\ENGINE-PLAN.json",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\run-loop-worker-before-tl5f60bd\\docs\\development\\ENGINE-PLAN.json",
+      "sha256": "3764c0f774d4276bc68bc878b261112aa28885ae155614a3f33b7f472efbce4b"
+    }
+  ],
+  "scope": "Explicit existing Session Worker and parent-host integration, followed by ordinary controller adoption only after lifecycle and performance verification.",
+  "invariants": [
+    "Native --run-loop selection is trusted host composition and part of worker pool identity; parent always owns the actual process handle, including Windows private pipes. Default adopted ordinary entry remains unchanged until complete integration is verified.",
+    "Worker consumes the existing NativeProjectSession stream and pushes each admitted commit with the existing render/audio/UI encoders. No per-Tick parent request or native continuation permit. One ordered consumer; all commit serials including failed/no-commit receipts remain accounted.",
+    "Worker-to-parent publications are bounded to64 outstanding/64MiB,4MiB per message,5s credit deadline. Reuse existing conservative transport charge; return cumulative credit only after parent decoders and synchronous execution consumer succeed. Overflow/lost credit retires with unknown delivery, never drops and continues.",
+    "Input and pause controls bypass a waiting stream consumer. Native actual-Tick input acceptance is retained. Parent normal commands16, verified releases256 and one retirement slot remain separately bounded.",
+    "Pause drains all preceding commits through existing admission and publication. Close rejects new work, joins the pending stream read, flushes the publication boundary and retires the actual process before compiler reuse. Restore/world replacement require drained input/cold boundaries.",
+    "Retain full world/pose/identity validation, known failed-guest handling, complete commit ledger and real UI/audio order. Presentation consumer failure cannot be reported as successful delivery.",
+    "No renderer configuration changes or production binary replacement; no new window/60Hz/input acceptance until ordinary-path checks actually run."
+  ],
+  "qualification": "NOT_RUN"
+}

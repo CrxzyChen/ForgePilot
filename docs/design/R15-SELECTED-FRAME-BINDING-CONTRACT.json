@@ -1,0 +1,28 @@
+{
+  "identity": "r15-selected-frame-binding/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-01",
+  "frozen": true,
+  "remainingDecisions": [],
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "before": {
+    "releaseMeasurement": "artifacts/engine-functional/R15/selected-release-frames/run-7GtxqC/result.json",
+    "stageDiagnostic": "artifacts/engine-functional/R15/selected-draw-profile/run-01Wfrc/result.json",
+    "frameHandlerP95Ms": [32.3262, 33.0346, 32.6027],
+    "gpuMainPassP95Ms": [0.18432, 0.18432, 0.186368],
+    "stageScope": "Existing gpu-encode mark includes CPU bind_mesh, conservative bounds and actual compute encoding; no claim of GPU timestamp or solver attribution.",
+    "bindingCounters": "NOT_INSTRUMENTED_BEFORE; do not infer measured binding count from drawable count"
+  },
+  "selection": "Private Player frame cache for already verified derived1.9 Source/Model rows only. SDK2/animation2/render1/content contracts remain unchanged; controller3 remains unavailable.",
+  "reuse": "One completed-frame preparation may reuse immutable BoundMesh for the same strongly retained verified Source and Model row identities, exact skin/semantic mesh/part index and entire effective pose map including f64 bits. No caller-provided hashes or arbitrary mutable StaticPart/weights are cache keys. All current binding/clock validation remains before this cache. Different source/model generations, skin, mesh, part or any pose component must miss; new frame cannot inherit entries.",
+  "ownership": "FramePoseCache owns cache and strong verified resource references. Values are Arc immutable BoundMesh; original static corner weights/tangents remain checked through bind_mesh on each actual miss. No public handles. Returned Arc retains its value after cache release but no global cache survives the frame.",
+  "budget": {"entries": 256, "retainedBytes": 67108864, "pressure": "Normal original binding computation without retaining a cache entry; correctness and validation remain, actual miss work is counted. No fabricated hit or success."},
+  "work": "Count actual successful prepared bindings, reused bindings and max retained allocation bytes separately from pose/controller decisions, GPU skin encode and static upload. Cache capacity includes key/bone strings, Vec capacities and value/entry accounting; source/model parsed heaps remain accounted in their owners.",
+  "validation": [
+    "Actual original full512/32x4 source; exact output bytes/palette against uncached bind_poses, compatible same-frame reuse and different poses/resources/skin/mesh/part misses",
+    "Unknown skin/mesh/part and malformed pose reject; pressure fallback keeps exact values, frame close releases values",
+    "Original whole Rust identities/assertions and separately executed real GPU cadence/physical integrity pressure cases retained",
+    "Full ordinary Studio/Player short-window parity and current Release120warm600framesx3 measurement; preserve original frame16.7 and mainGPU8ms budgets and every prior failure"
+  ],
+  "acceptance": "Partial engine cost construction only. No parent P82, controller3, complete journey, Studio600-frame, RSS/input or R18 acceptance from this contract. Numeric equality never merges authoritative actor identities or clocks."
+}

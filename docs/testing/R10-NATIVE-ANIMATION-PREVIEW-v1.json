@@ -1,0 +1,13 @@
+{
+  "version": "r10-native-animation-preview/1",
+  "fixture": "Ordinary native animation two-actor 1/4/8 material fixtures with empty legacy asset registration",
+  "assertions": [
+    "Binding 1.8 prepares viewport skin buffers using the selected native GLB catalog and versioned animation source",
+    "Actual preview worker and parent receipt verification agree with direct preparation",
+    "Source and artifact revision mismatch, unknown skin/resource and semantic vertex mismatch reject",
+    "Manifest/catalog/source/GLB receipts protect against changes before parent delivery",
+    "Legacy binding versions continue using editable-model provenance validation"
+  ],
+  "scope": "Viewport resource preparation and worker receipt chain; real Electron rendering and whole-frame performance require separate verification",
+  "qualification": "NOT_RUN"
+}

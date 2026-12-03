@@ -1,0 +1,16 @@
+{
+  "identity": "r18-pose-label-admission/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Reuse completed semantic-label validation only for privately interned immutable label arrays in the existing number admission path. Numeric data, actor identity, Tick, resource pins and public input copying/transfer admission remain per packet.",
+  "ownership": "Weak proofs indexed by existing private immutable label arrays. No new strong label retention or caller registration. Layout proof requires the exact bones/nodes/poses tuple; morph semantic proof requires the exact morph array. Existing 64-entry interning bounds remain unchanged.",
+  "baseline": "Compare the frozen original decoder with current source using the six hash-bound full 32-actor captures. Count actual semantic matcher invocations in private test builds; no production counter or hot-path timing hook.",
+  "requirements": [
+    "Warm unchanged bone/node/morph label validation performs zero semantic matcher calls; every numeric lane and all original matrix/quaternion/weight constraints remain admitted",
+    "Both copying and transferred admission materialize exactly the original canonical values including signed zero; outputs stay detached from mutable callers",
+    "Cold/changed labels, label order, tuple membership changes, invalid labels, duplicate/missing IDs, changed resources and late numeric corruption preserve original failure codes",
+    "Proofs never authorize raw mutable arrays, cross-resource pins, identities or numeric values; failed inputs cannot poison later valid admission",
+    "Retain original controller-wire and transport checks; verify actual current native pose packets and ordinary integration before claiming affected delivery scope"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

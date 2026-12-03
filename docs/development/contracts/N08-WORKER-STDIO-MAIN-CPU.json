@@ -1,0 +1,8 @@
+{
+  "identity": "n08-worker-stdio-main-cpu/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "baseline": "artifacts/engine-product/N08/worker-stdio-progress-pugshkqg/result.json",
+  "question": "After direct Windows Worker streams, the main NativeHostScheduler callback still awaits NativeStudioRuntime advance bookkeeping and synchronous publication before complete acknowledgement. Identify current main sample owners before changing control/admission ordering.",
+  "method": "Reuse current source-bound isolated ordinary build and failed collector. Sample only main V8 at1000us up to15seconds; poll existing renderer runtimeStatus scalar at100ms and end at first paused status. Preserve polling overhead and actual capture duration. Record complete commit ledger, all actual overloads,13PID birth retirements and raw deltas. No changed product scheduler, inputs, publications or budgets.",
+  "interpretation": "Source-mapped exclusive sample weights include program/idle/GC; not exact CPU or unique waiting cause. Stop-after-pause may include up to one polling interval plus inspector overhead. Negative raw deltas reject time weighting and remain preserved. Diagnostic completion is not ordinary4200-window/full-frame performance acceptance."
+}

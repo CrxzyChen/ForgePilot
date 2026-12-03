@@ -1,0 +1,24 @@
+{
+  "version": "n08-simulation-owner-schedule/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/host-services-verification-9ee5u1mm/after/build-binding.json",
+  "authorization": "2026-10-22 owner: merge scheduling and simulation, verify, then independently schedule presentation, background pose preparation and audio control",
+  "stages": [
+    {"id":"owner", "scope":"Move HostSchedule loop onto the existing native-simulation owner. Direct synchronous calls and owned return values replace per-Tick command/reply channels. External explicit stepping retains its request API; ordinary scheduled mode has one authoritative owner."},
+    {"id":"presentation", "scope":"Bounded ordered background preparation of detached versioned captures; window never waits synchronously for pose work. Display pacing is independent of fixed simulation time and driven by platform presentation opportunities."},
+    {"id":"audio", "scope":"Validated committed audio and clock/control go to an independent consumer before visual preparation. Keep session/order checks, pause/restore/stop barriers and failure retirement."},
+    {"id":"qualification", "scope":"Ordinary Player and Studio pose/material input, frame/commit cadence, lifecycle, fixed-image parity and existing N08-03 60 minute stability acceptance. Short-window passes do not complete long-run qualification."}
+  ],
+  "invariants": [
+    "IR, ECS, isolated runtime and deterministic explicit headless stepping unchanged; no world or VM moves across threads",
+    "HostSchedule fixed period, debt limit, pause/step/resume, reliable input ordering and restore barriers unchanged",
+    "External cancellation interrupts busy guest execution directly, without waiting for the scheduler loop",
+    "8 MiB output and 32 MiB reliable queue limits, reserved terminal slot, age bound, no dropped releases or reliable events",
+    "Async save IO stays separate; captured Tick, completion admission, replacement and failed-session recovery retain original assertions",
+    "No lock held across guest execution, presentation preparation, IO, join or external callback",
+    "Preparation/identity failure fails the session and retires all owners; no partial visual result or continued audio from a failed session",
+    "Each stage has independent source-bound results before the next stage; preserve all original failures and ignores"
+  ],
+  "baselineMeasurements": {"workerMeanMs":5.772864,"workerP95Ms":6.3812,"playerCpuP95Ms":8.0071,"studioCpuP95Ms":8.0639,"poseInputP95RangeMs":[60.3587,66.9161],"poseInputObservedMaxMs":115.1718,"longRun60Minutes":"NOT_RUN"},
+  "requiredOwnerTests": ["same thread identity at schedule admission, guest execution and completion", "cancel while guest is blocked", "pause/step/restore and input ordering", "output backpressure and malformed output failure", "async save overlap and close", "ordinary input/frame/lifecycle comparison"]
+}

@@ -1,0 +1,14 @@
+{
+  "revision": "r10-ui-interaction-kernel/1",
+  "acceptanceId": "P62-02",
+  "scope": "Internal deterministic focus and hit routing only; native SDK, host input and rendering not integrated",
+  "cases": [
+    "Tab and reverse Tab wrap through enabled visible controls in declared order",
+    "Pointer chooses last painted eligible control inside clipped bounds",
+    "Activation requires release over the pressed control; repeated down produces no duplicate activation",
+    "Window blur and control removal cancel capture; disabled focused control loses focus",
+    "Duplicate or empty semantic IDs, invalid bounds and more than 4096 controls reject atomically"
+  ],
+  "budget": { "maxControls": 4096, "maxIdBytes": 256 },
+  "command": "cargo test --locked --offline -p ai-game-ui"
+}

@@ -6,13 +6,13 @@ owner's uncommitted work while preparing the 0.4.0 acceptance candidate.
 ## Reproducible source preparation
 
 `npm run prepare:release:source` creates a uniquely named directory under
-`artifacts/r5-release-source-*`. It copies only Git-tracked and nonignored source
+`artifacts/release-source-*` (older runs used `r5-release-source-*`). It copies only Git-tracked and nonignored source
 files, including current changes and tracked deletions. Ignored build output,
 credentials and local project state are not copied. Linked or escaping source
 paths fail closed. This is an exact working-source snapshot, not an assertion
 that the owner's original Git branch is clean.
 
-The script makes a local snapshot commit on `codex/r5-release-snapshot` inside
+The script makes a local snapshot commit on `codex/release-snapshot` inside
 that isolated repository, then creates a second clean checkout of the commit.
 Neither repository has a remote configured. It never commits, stages, switches
 branches, resets, removes or overwrites anything in the original checkout.

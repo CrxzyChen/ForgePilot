@@ -1,0 +1,132 @@
+.scene-editor-3d {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.scene-editor-3d .scene-toolbar {
+  min-height: 34px;
+  flex-wrap: wrap;
+  padding-block: 4px;
+}
+.scene-editor-3d .scene-toolbar :is(button, small) {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.scene-editor-3d .scene-toolbar button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+.scene-editor-3d .scene-toolbar button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.scene-render-preview {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+.scene-render-preview-image {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+.scene-native-selection {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+.scene-native-selection path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.scene-render-preview-image:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+.scene-render-preview-image > img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  user-select: none;
+}
+.scene-render-preview-status {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  color: var(--muted);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+}
+.scene-render-preview-status > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.scene-render-preview-status > button {
+  flex-shrink: 0;
+  appearance: none;
+  padding: 4px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+.scene-render-preview-status > button:hover {
+  background: var(--surface-3);
+}
+.scene-render-preview-status > button:active {
+  background: var(--accent-soft);
+}
+.scene-render-preview-status > button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+.scene-render-preview-status > button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.scene-render-preview[data-status='error'] .scene-render-preview-status {
+  color: var(--danger);
+}
+
+.scene-native-axis {
+  --axis-color: var(--accent);
+  color: var(--axis-color);
+}
+.scene-native-axis.axis-x {
+  --axis-color: var(--danger);
+}
+.scene-native-axis.axis-y {
+  --axis-color: var(--green);
+}
+.scene-native-axis.axis-z {
+  --axis-color: var(--accent);
+}
+.scene-native-axis path {
+  stroke: var(--axis-color);
+  stroke-width: 2px;
+}
+.scene-native-axis circle {
+  fill: var(--axis-color);
+  stroke: var(--bg);
+  stroke-width: 1px;
+}
+.scene-native-axis text {
+  fill: var(--axis-color);
+  font-size: 12px;
+  font-weight: 600;
+}

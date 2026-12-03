@@ -1,0 +1,33 @@
+{
+  "version": "n08-independent-audio-control/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "Audio device/output owners already exist, but ordinary audio packet/clock admission waits for visual preparation in PlayerApp.apply_native_frame.",
+  "scope": "Independent ordered audio control lane in the existing charged commit queue; window drains audio before visual readiness, then existing independent device owner consumes admitted state. Window retains bounded state admission and lifecycle control; no claim that all audio control work moved to another thread.",
+  "ownership": [
+    "Split the audio Value by move at committed enqueue, before presentation preparation takes the frame",
+    "Audio lane has a separate contiguous commit identity cursor, no skip/coalesce of authoritative packets",
+    "Each slot retains its original full charge until visual retirement; extra identity/header memory is reserved in frame_bytes",
+    "No per-Tick command or acknowledgement added to simulation; both consumers use the existing queue and wake",
+    "Stop audio traversal at persistence/refresh/error barriers; replacement resets cursor only after validated lifecycle admission"
+  ],
+  "failure": [
+    "Check commit identity, audio session/execution/tick and frame session before detached audio admission",
+    "Preparation failure cancels session and rejects subsequent audio; window closes device on terminal failure",
+    "Cancel/close stop audio and retire remaining charged slots without restart",
+    "Existing audio version/resource validation, clock ordering, device deadlines and receipts remain"
+  ],
+  "clock": [
+    "Audio clock uses admitted audio-lane Tick, never the delayed visual Tick",
+    "Pause/cancel use existing scheduler/control state; restore applies new session reset before later Tick audio"
+  ],
+  "required": [
+    "Blocked preparation permits audio progress without visual poll, preserving exact queue charge",
+    "Persistence barrier prevents later audio overtaking restore",
+    "Malformed identity/audio header rejected before output mutation",
+    "No duplicate audio when prepared frame retires",
+    "Ordinary Player/Studio input, frame and lifecycle checks; audio device tests and ordinary audio lifecycle scenario"
+  ],
+  "deferred": [
+    "Actual listening remains owner deferred; no claim of physical audio/input/photon latency"
+  ]
+}

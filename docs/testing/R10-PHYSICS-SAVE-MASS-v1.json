@@ -1,0 +1,20 @@
+{
+  "version": "r10-physics-save-mass/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "backend": "rapier/0.36.0",
+  "scope": "Cold derived mass and collider world-pose consistency before solver cache admission",
+  "policy": {
+    "source": "Already validated primitive shape, density or explicit mass, parent pose, body pose and motion type",
+    "comparison": "Exact serialized derived mass properties; no tolerance, repair, normalization or state replacement",
+    "pendingInsertion": "Also allow engine insertion mass state with max_extent not yet recomputed only when COLLIDERS change is pending",
+    "work": "One temporary single-body/collider assembly per saved body, maximum 8192; no simulation step, full-world rebuild or hot-path changes"
+  },
+  "checks": [
+    "2D/3D cold insertion, active contacts, configured mass/offset, post-step and slot reuse checkpoints pass",
+    "Shape or explicit mass changes without matching derived mass reject",
+    "Resealed local inverse mass, center of mass, inertia, world mass, locking flags and extra mass corruption reject",
+    "Collider world pose must equal saved body pose composed with relative collider pose",
+    "Stored mass data is never deserialized into a solver; primitive builders derive expected values independently"
+  ],
+  "qualification": "NOT_RUN; full solver graph/cache admission, host authorization and external restore remain required"
+}

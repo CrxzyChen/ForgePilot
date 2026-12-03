@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": 1,
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Native structural safe points and Tick rollback",
+  "command": "cargo test --offline -p ai-game-script-host native_",
+  "limits": { "queuedOperationsPerCallback": 256, "spawnComponents": 256, "objects": 65536, "components": 65536 },
+  "authority": "Host-declared object namespace grants structural and component writes only inside that namespace; absent grant denies structure",
+  "expectations": [
+    "Spawn/destroy/add/remove are invisible before callback end and visible to the next system",
+    "Query results use stable semantic IDs in deterministic order and are independent snapshots",
+    "Invalid schema, foreign namespace, duplicate identity and conflicting operations reject atomically",
+    "Later system failure restores original objects/components including empty-object membership",
+    "Removed/recreated components cannot revive an old view",
+    "Only affected records enter undo; unchanged objects are not copied"
+  ],
+  "report": "artifacts/r10-native-structure-v1/result.json",
+  "qualification": "NOT_RUN"
+}

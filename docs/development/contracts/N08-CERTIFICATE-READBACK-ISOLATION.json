@@ -1,0 +1,14 @@
+{
+  "identity": "n08-certificate-readback-isolation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593",
+    "D:\\game-creator\\scripts\\engine-product\\check-certificate-owned-batch.mjs": "82ace16740286e544121747b9d7531d6042f3c591d53bf91561c0821843b8397",
+    "D:\\game-creator\\scripts\\engine-product\\certificate-owned-batch-probe.mjs": "a8d84b440faaead4a1d4aa91cd278162f77023ae8c65da7612683549f5e6f73e"
+  },
+  "basis": "N08-FOREIGN-FEEDBACK-STAGES: original default/empty-feedback/settled-buffer/unbind-before-read pass; foreign indexed/skin-only/certificate-only/large/default-indexed fail with later confirmed context loss. Draw-only certificate feedback isolation already failed.",
+  "change": "Isolated candidate: certificate owns one empty transform feedback object. Only readback checks foreign active state, temporarily binds the private empty object, then restores original feedback object, generic feedback buffer and copy-read binding on every success/error. Preserve pending cancellation and all output checks. Constructor/disposal tracks added object. Ordinary publication/scheduler unchanged. Compare this fixed baseline and fixed+combined owned-batch optimization locally, never old failing source as a passing baseline.",
+  "retention": "Require all original9local controls plus active-read noninterruption and default indexed-feedback restoration, original production allocation-fault/lifetime/context-loss/rebuild controls. Then ordinary control/two candidates120inputs each<=100ms and <=control+5ms for correctness fix, plus real image/window gate. Combined optimization still requires frozen10percent local complete-transaction benefit and5ms ordinary benefit; no relaxed threshold."
+}

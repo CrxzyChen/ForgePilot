@@ -1,0 +1,31 @@
+{
+  "identity": "n08-frame-matrix-row/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/frame-validation-progress-o1mrcecx/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-frame-matrix-cache.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\frame-matrix-row-before-f11mht7k\\studio-frame-matrix-cache.ts",
+      "sha256": "54dfa4c73f047bf1091a2d06304cc709039f658079a8e79493ce2032f0096e1e"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-presentation-numeric-cache.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\frame-matrix-row-before-f11mht7k\\studio-presentation-numeric-cache.ts",
+      "sha256": "205b0c9c3fe5b5f9433847516583e9e8038db1325a975aa3e10fc2fb29f0c4a0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\frame-matrix-row-before-f11mht7k\\webgl3d-renderer.ts",
+      "sha256": "4213fb4a2c07c9dd6000e2439404905f3eabed99fbd0368a154456fc430e65b7"
+    }
+  ],
+  "change": "Keep frame-owned Map and per-input resolver identity. Look up a previously proven private borrow row before repeating private runtime WeakSet ownership admission. Generic rows cannot hit this branch. On misses retain the existing private-input proof, resolver, shape validation and private-matrix proof/copy fallback. Use a discriminated borrow row without unused kind and empty values array. Generic rows retain exact kind/value copy semantics.",
+  "ownership": "Frame lifetime only, same input identity and same resolver reference. A cached borrow row exists only after original private-input admission; ownership is immutable and not revoked during a frame. No reuse of generic rows, no DTO changes, no new persistent cache. Output copies, overflow, mutable generic/get/getInto and failure behavior unchanged. Retain4096rows/4MiB and conservative320byte borrow-row charge unchanged.",
+  "measurement": "Use actual1152mixed drawables, multiple frames/eight consumers with exact output and reports, Map.set observations of allocated empty arrays, private ownership WeakSet.has calls, 40alternating isolatedCPU pairs. Do not infer end-to-end latency from reduced work. Ordinary120input uses normal composition and existing budgets.",
+  "validation": [
+    "Original frame-matrix/private-borrow/numeric tests unchanged.",
+    "Differential resolver replacement, interleaved generic+borrow, input aliases, scratch mutation, signedzero, disabled, failed preparation/shape, capacity and bytes, private copied/unproven outputs.",
+    "Wholewindow PNG/main/shadow/pointer/Scene/idle/device/retirement, targeted types/lint.",
+    "Fresh ordinary120input andstage/GPU evidence, retain realfailures."
+  ]
+}

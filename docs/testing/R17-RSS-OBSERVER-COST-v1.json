@@ -1,0 +1,31 @@
+{
+  "identity": "r17-rss-observer-cost/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "originalCases": ["P87-02-C3", "P88-02-C4", "P89-01-C4", "P89-02-C2"],
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "preparedDelivery": "artifacts/engine-functional/r17-mcp-output-native/prepared-irKaof/prepared.json",
+  "oracle": "artifacts/engine-functional/R17/P88-02-native-source-replay/run-DmwCQh/result.json",
+  "actor": "scripts/engine/measure-r17-sample-persistence-cost.mjs",
+  "actorProfile": "docs/testing/R17-SAMPLE-PERSISTENCE-COST-v1.json",
+  "wrapper": "scripts/engine/r17-rss-observer-actor.mjs",
+  "driver": "scripts/engine/r17-rss-observer-cell.py",
+  "reader": "scripts/engine/owned-process-native-snapshot-v2.py",
+  "entries": ["source-mcp", "packaged-mcp"],
+  "presets": ["2d", "3d", "mixed"],
+  "repetitions": [1, 2, 3],
+  "rssModes": ["on", "off"],
+  "order": "Sequential repetition/entry/preset; alternate on/off order by (repetition+entryIndex+presetIndex)%2. Every cell uses a fresh Python observer, Node wrapper/actor, ordinary MCP chain, project clone and compute directory.",
+  "workload": "Reuse the unchanged sample-persistence actor in sync capture mode in both branches: one cold SDK query then 8 warm+100 measured SDK/component/24-Tick replay cycles. 325 complete replies, 108 independent replays and original cumulative sample persistence per cell. Original actor/client/statistics/semantic checks are unchanged.",
+  "limits": {"intervalMs": 100, "maximumSecondsPerCell": 240, "retirementDeadlineMs": 15000, "controlProcessPeakRssBytes": 1073741824},
+  "requirements": [
+    "The common wrapper binds direct MCP launches using actual spawn argv/PID/time window, and records normal exits. The Python parent binds its owned wrapper by PID+Win32 creation time. Both branches take one baseline snapshot before run; only on takes periodic snapshots during the actor workload. Both can inspect retirement after actor completion, which is outside request timing.",
+    "Use the unchanged native reader's single SystemProcessInformation window, birth-bound ancestry and optional lifetime-peak validity. Keep missing, late, overlong and skipped slots. Preserve raw current RSS/private commit and CPU per process; sum only counters from the same sample. Never sum separate lifetime peaks or describe RSS sums as exclusive physical memory.",
+    "For source the direct Node MCP process is the control. For packaged the direct Rust launcher is recorded separately; identify its birth-valid direct Electron child as the MCP control. Never apply the 1GiB control bound only to the Rust launcher or reinterpret it as a tree budget. Record child/tree peaks separately without inventing budgets.",
+    "Require all product owners actually observed in the on branch to retire naturally within 15s after actor completion, while the wrapper stays alive. Off provides no workload memory coverage or proof of unsampled child retirement. Discrete 100ms sampling can miss short-lived processes/spikes; report that limitation and optional lifetime peaks separately.",
+    "Record Python observer CPU/time and native read duration, unchanged actor's full request/return/flush timings and semantic equality. Retain per-category/per-repetition descriptive on/off comparisons; do not infer causal overhead, statistical confidence or negligible-cost tolerance. No forced GC, adaptive warmup, favorable retries or modified product/old observer behavior.",
+    "This adds current ordinary query/replay chain memory and observer-disturbance evidence. It does not qualify bounded retention, GUI/build/media workloads, all allocations, R16 dependency or full R17/R18 acceptance. Previous direct-Node bundled baseline remains historical with its actual entry scope."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

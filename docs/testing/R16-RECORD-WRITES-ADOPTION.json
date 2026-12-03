@@ -1,0 +1,22 @@
+{
+  "identity": "r16-record-writes-adoption/1",
+  "status": "FROZEN_BEFORE_ADOPTION",
+  "date": "2026-10-08",
+  "source": {
+    "path": "scripts/engine/check-r16-ui-audio-workbench-lifecycle.ts",
+    "snapshot": "artifacts/engine-functional/r16-record-writes-adoption/original-lifecycle.ts",
+    "sha256": "a5c287fc554baff222a9b1c764365947d929050b18930f9add8b11a0738f11a5"
+  },
+  "priorDiagnostic": "docs/testing/R16-LIFECYCLE-RECORD-WRITES.json",
+  "priorScope": "Original replay6Electron parents established byte-identical full30cycle/61observation records and94.0755%lower sampled serializer allocation. Prior old-build live diagnostic stillFAIL161.1015625MiB. Neither constitutes current acceptance or product memory repair.",
+  "change": "Adopt only two per-record writes in original lifecycle probe. Shared ownedProcessObserverSource stays byte unchanged; specialize exactly one write in its returned fragment. Retain complete arrays,attempts,all original assertions,120distinctframes,32voices,30cycles,DPR/window geometry,fulllegacycallback,firstwarm32MiB andclose2000ms. Reconstruct canonical aggregates in runner after measured childterminal. Do not drop measured child processes.",
+  "failure": "Register raw row files before reconstruction. Reject noncanonical names,duplicate/gapped identities,inconsistent labels andmalformed records. Preserve valid partial prefixes on interrupted runs; original30cycle assertions stillfail. Reconstruction failure must never discard raw failure evidence.",
+  "verification": [
+    "Exact original generated probe reversed from only two write changes",
+    "Replay latest original30cycle/61observation records;aggregate bytes identical",
+    "Retry,interruption,andcorrupt/missing/duplicate row negatives",
+    "Targeted lint andTypeScript",
+    "One current original30cycle workload;no repeat2/3 if32MiBfails"
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,25 @@
+{
+  "acceptanceId": "P60-01",
+  "fixtureRevision": "native-spatial3d-project/3",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Explicit /7 3D transform and spatial bounds project, native process and embedded program; no 3D presentation qualification",
+  "fixtures": [
+    "Generated native project, three-level 3D hierarchy plus static object, four local bounds; typed script queries before and after parent mutation retain last committed Tick snapshot",
+    "Three separate process continuations from checkpoint 7 exactly match source Tick receipts and checkpoint state",
+    "Discovery exposes data-and-spatial-3d only for /7; /6 rejects 3D builtins, unsupported manifest rejects; explicit /6 restore of /7 checkpoint rejects without replacing live state",
+    "Invalid ordered bounds and uint32 layers reject native open; compiled and development Player program preserve bounds3d-snapshot/1; embedded NativeProgram opens checkpoint 7 world.",
+    "Query-volume-only scene exposes a valid empty presentation; no implicit geometry generated from spatial bounds. Resources, physics, default template upgrade and performance qualification remain out of scope."
+  ],
+  "comparison": "Exact state/receipt equality across processes; expected axis-aligned point-to-box distances exact for integer fixture coordinates",
+  "platform": "Windows x64, repository Cargo.lock/package-lock.json, debug native-runtime and current Node",
+  "commands": [
+    "cargo build -p ai-game-script-host --bin native-runtime --offline",
+    "cargo test -p ai-game-script-host --lib --offline",
+    "node scripts/check-r10-native-spatial3d-project.ts",
+    "node scripts/check-r10-native-spatial-project.ts",
+    "node scripts/check-r10-native-sdk-description.ts"
+  ],
+  "report": "artifacts/r10-native-spatial3d-project-v3/run-*/result.json",
+  "supersedes": "v2 preserved the old 2D-only packaging gate. Native primitive 3D consumer now exists; empty query-volume scenes can prepare a /7 program and expose an empty valid render payload. Full render and performance acceptance remain separate."
+}

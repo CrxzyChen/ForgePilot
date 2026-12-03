@@ -1,0 +1,25 @@
+{
+  "identity": "r16-memory-trend-calibration/1",
+  "status": "PROTOCOL_FROZEN_BEFORE_COLLECTION",
+  "parent": "docs/testing/R16-MEMORY-ACCEPTANCE-AMENDMENT.json",
+  "scope": "Reference-machine repeatability calibration. Three sequential pairs of independent ordinary Workbench parents, active then idle. Calibration is separate from later qualification; no old failure is relabelled.",
+  "pairs": 3,
+  "warmupCycles": 9,
+  "measuredCycles": 30,
+  "framesPerCycle": 120,
+  "active": "Reuse the original versioned 9+30 lifecycle and all its per-cycle work/resource/close assertions. Add timing and capture-geometry metadata only. Preserve immediate post-close observations. No restart within a parent, forced GC, new idle delay, adaptive warmup or result-dependent repetition.",
+  "idle": "A new parent uses the exact same Studio build, copied fixture, Chromium DPI sequence, logical content dimensions, capture rectangles and raw capture-attempt count. It never starts the game. Replay every active capture-start offset and the before-close/closed boundary offsets as fixed minimum deadlines. Duplicate shell pixels are expected; this is not a game workload or a substitute for active allocation.",
+  "scheduling": {
+    "maximumStartLatenessMs": 250,
+    "rationale": "An instrument-validity bound for OS timer/capture scheduling, not an added memory allowance. Keep all measured lateness. Invalid control timing cannot calibrate memory.",
+    "scheduleIdentity": "Each active arm fixes its entire replay schedule before launching its idle arm. The schedule contains timing/geometry only, with no memory-dependent choices. Retain every scheduled pair and failure; no replacement runs for favorable values."
+  },
+  "observation": "Existing native coherent 100 ms process-tree observer and existing immediate OS boundary observations. Bind PID plus birth, source/build/fixture/observer hashes, Electron/V8 versions and before/after OS/CPU/GPU/driver/power inventories. Record RSS, private commitment, heap used and heap capacity separately. No subtraction of idle RSS is evidence of resource retirement.",
+  "analysis": "After all three valid pairs, retain every post-warmup same-DPI sample, per-owner cohort and original Theil-Sen slope/first-three-to-last-three median change. Idle controls estimate shell/observer variability; active baselines reveal workload-dependent capacity and repeatability. A persistently growing active baseline is not automatically an acceptable growth allowance. Any proposed zero-centred noise tolerance and engineering rationale must be frozen in a separate calibration result before separate qualification runs.",
+  "qualification": "NOT_RUN",
+  "limits": "This collection does not itself establish a numerical growth tolerance, absence of leaks, physical OS 150% support, cold-start/continuous peaks, GPU timing, another physical audio endpoint or round acceptance. Missing hardware data and invalid observations fail availability instead of being silently excluded.",
+  "inputs": {
+    "delivery": "artifacts/engine-functional/R16/public-audio2-delivery/run-UmUw7k/result.json",
+    "build": "artifacts/engine-functional/R16/memory-timeline-lifecycle-repetition-1/run-ymVeMZ/result.json"
+  }
+}

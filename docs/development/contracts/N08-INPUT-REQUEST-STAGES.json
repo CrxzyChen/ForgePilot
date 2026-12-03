@@ -1,0 +1,28 @@
+{
+  "identity": "n08-input-request-stages/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "method": "Isolated ordinary build only; original host/renderer stages plus actual request, native wait/parse/admission/projection/pose, presentation/pack and host accept intervals. Main8192reply/worker32phase bounds; no scheduler, poll, shader or protocol validation change. Independent clocks, never subtract absolute cross-clock timestamps.",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\runtime-host\\native-session-host.ts",
+      "sha256": "6e0741d37077ba3e42f78102851b21e7e0caae728abd0af22ab067639b854d1a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\runtime-session-worker.ts",
+      "sha256": "7245804c1706e561412e91a83df45ed504cc0cad32104a84b65c2f12008732da"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\runtime-host\\native-project-session.ts",
+      "sha256": "50df7389a749d66fb9b65bcece5bc7a7664cf6187883a6ccf4b007e11043e5b5"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\runtime-host\\adapters\\native-runtime-client.ts",
+      "sha256": "0a50eb2873bbf3e6d40f42c7335642d3d07eb2f3e4f6074aad52f07f01686a83"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\input-request-stages.mjs",
+      "sha256": "b245c7d6ddbe11105febeeeef69420870532bc8b657b2ef1115a928578aa65a6"
+    }
+  ],
+  "qualification": "NOT_RUN"
+}

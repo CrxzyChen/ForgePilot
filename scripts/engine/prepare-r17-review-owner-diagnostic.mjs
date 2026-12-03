@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {cpSync,mkdirSync,mkdtempSync,writeFileSync} from 'node:fs';
+import {join,relative,resolve} from 'node:path';
+import {build} from 'vite';
+import react from '@vitejs/plugin-react';
+import {mikktspaceBundlePlugin} from '../mikktspace-bundle-plugin.mjs';
+import {hashFile,readJson} from './evidence.ts';
+import {walk} from '../r10/architecture-inventory.ts';
+const priorPath=resolve(process.argv[2]),prior=readJson(priorPath);
+for(const[p,h]of Object.entries(prior.bindings))assert.equal(hashFile(p),h,p);
+const base=resolve('artifacts/engine-functional/r17-review-owner-diagnostic');mkdirSync(base,{recursive:true});const out=mkdtempSync(join(base,'prepared-')),app=join(out,'app');
+cpSync(prior.applicationRoot,app,{recursive:true});
+const observer=resolve('scripts/engine/r17-diff-owner-observer.ts'),main=resolve('studio/electron/renderer/main.tsx').replaceAll('\\','/');let injected=0;
+await build({configFile:false,root:resolve('studio/electron/renderer'),base:'./',plugins:[mikktspaceBundlePlugin(),{name:'private-diff-owner-observer',enforce:'pre',transform(code,id){if(id.replaceAll('\\','/')===main){injected++;return 'import '+JSON.stringify(observer.replaceAll('\\','/'))+';\n'+code;}return null;}},react()],worker:{plugins:()=>[mikktspaceBundlePlugin()]},build:{outDir:join(app,'dist/electron/renderer'),emptyOutDir:true,target:'chrome142',sourcemap:true}});
+assert.equal(injected,1);cpSync(join(prior.applicationRoot,'dist/electron/renderer/brand'),join(app,'dist/electron/renderer/brand'),{recursive:true});
+const bindings={...prior.bindings,...Object.fromEntries([process.argv[1],observer,...walk(app)].map(p=>[p,hashFile(p)]))};for(const[p,h]of Object.entries(bindings))assert.equal(hashFile(p),h,p);
+const result={...prior,applicationRoot:app,mainEntry:join(app,relative(prior.applicationRoot,prior.mainEntry)),bindings,parentPrepared:{path:priorPath,sha256:hashFile(priorPath)},privateRendererObserver:{path:observer,sha256:hashFile(observer),injected},qualification:'NOT_RUN',formalAdmission:false};
+writeFileSync(join(out,'prepared.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({prepared:join(out,'prepared.json')}));

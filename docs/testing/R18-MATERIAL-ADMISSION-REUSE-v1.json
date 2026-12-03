@@ -1,0 +1,16 @@
+{
+  "identity": "r18-material-admission-reuse/1",
+  "originalCases": ["P91-01-C3", "P91-02-C1", "P92-01-C4"],
+  "baseline": "artifacts/engine-functional/r18-current-studio-phases/prepared-Jgz5gK/renderer-review.json",
+  "problem": "The draw transaction fully validates every native material on every draw, even when the same private MessagePort-owned frozen object is unchanged. This is repeated structural work in the measured renderer hot path.",
+  "selection": "Mark only the existing private receiver's consumed immutable graph with a read-only same-realm proof. A renderer-local WeakSet records materials only after the unchanged complete material validator succeeds. Repeated reads of the same proven immutable material reuse that structural result. Ordinary caller objects, frozen callers, mutable copies and new identities always validate fully.",
+  "ownership": "Weak membership only: no retained DTO, history, resource, GL handle or enumerable cache. Keys disappear with their existing graph owners. Structural validation is independent of session/device; a new material identity always misses. Resource loading, hash/version checks, asset compatibility, draw ordering and device recovery remain unchanged.",
+  "verification": [
+    "Freeze the existing repeat validation work as a failing zero-repeat-work baseline before implementation.",
+    "Use actual MessageChannel delivery and full captured snapshots. First admission validates every material; repeated identical private objects incur zero full structural validation. New objects and invalid late fields cannot hit.",
+    "Compare ordinary/frozen/getter/proxy caller behavior and all material rejection families against the original validator, preserving errors and public isolation.",
+    "Verify installed renderer use and current Electron pixels/context/lifecycle with the original renderer path as oracle. No full-frame performance claim follows."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,22 @@
+{
+  "identity": "r17-fixed-history-review-lifecycle/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "repairAudit": "artifacts/engine-functional/r17-editor-command-lifetime/audit-nwk8ek27/audit.json",
+  "prepared": {
+    "baseline": "artifacts/engine-functional/r17-workbench-long-session-phases/prepared-xuGIOe/prepared.json",
+    "candidate": "artifacts/engine-functional/r17-workbench-long-session-phases/prepared-jdOv31/prepared.json"
+  },
+  "order": ["baseline", "candidate"],
+  "preset": "mixed",
+  "cycles": 256,
+  "snapshotEveryCycles": 32,
+  "contentSize": [1440, 920],
+  "limits": {"singleReplyBytes": 134217728, "compressedRepliesBytes": 8589934592, "actionSeconds": 90, "cellSeconds": 1800, "metadataJournalBytes": 268435456, "phaseJournalBytes": 67108864},
+  "workflow": "Create one ordinary pending proposal for neutral audio volume through the actual bundled Workbench. For256cycles use its visible complete-review button, confirm complete metadata, read the one actual source file, confirm that content, then cancel with the ordinary review dialog button before approval. Keep the same proposal/source and one history record throughout. End with ordinary project.close and window.close; require normal process exit. Never apply, approve or mutate authored source.",
+  "observation": "Reuse original renderer timing/geometry/animation checks for metadata/confirmation/file actions and bounded ordinary main IPC metadata. Record cancelled-dialog closure plus button restoration, source hashes and unchanged pending durable record. Snapshot DOM/editor/style-rule counts every32cycles after closing. No CPU sampling, forced GC, process restart, history pruning or quota adjustment within a cell.",
+  "sourceAdmission": "Reuse hash-verified private pre/post bundles from the editor lifetime repair. All current source bindings must match except the one explicitly audited SourceEditor.tsx difference for baseline. Verify each renderer source map contains the exact selected pre/post source. Retain both immutable prepared manifests and their actual-source interpretation.",
+  "review": "Compare first32 and last32 action distributions within each cell and between the declared pre/post implementations. This fixed-order single pair isolates repeated review lifetime at fixed history but does not qualify P95, observer overhead, physical input/compositor cost, memory retention or the original mixed long-session workload. Stop first failure; preserve it without automatic retry.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

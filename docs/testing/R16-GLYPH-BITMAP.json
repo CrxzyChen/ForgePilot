@@ -1,0 +1,10 @@
+{
+  "identity": "r16-glyph-bitmap/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "source": "artifacts/engine-functional/r16-glyph-bitmap/original-glyph-cache.ts",
+  "sha256": "36494f6e5ae4212992271d64280020d46b791b6eb39ed16dccfe79fb3f9ab707",
+  "work": "For one owner preparing 3072 distinct mapped glyph IDs, at most two native OffscreenCanvas 2D contexts; warmed same-text rendering creates no new contexts or images. Baseline retains one context per glyph. Count native calls, do not infer from source.",
+  "ownership": "Candidate remains isolated until pixel and lifetime gates pass. One private measurement canvas and one private exact-size raster scratch per owner. transferToImageBitmap creates an independent cached source. No global pools and no stale-source reuse. Eviction and disposal close bitmaps; scratch is reset to zero dimensions in finally after each raster operation and on disposal. Existing 2048-entry/32MiB bounds, keys, leases, metrics, invalidation and errors remain.",
+  "validation": "Use exact frozen original class and pinned font in actual installed Electron. Original 18 metrics/pixel comparisons at DPR1/1.5/2, 600 repeated and 600 changing metric checks and 512-pair FIFO checks retained. Additional native context/image counts, pressure eviction, held lease, 2048 pinned capacity refusal, disposal idempotence, concurrent owners and stale-source zero dimensions after new owner. Inject native raster and transfer failures; releases and future recovery must remain valid.",
+  "limits": "Context reduction is not total allocation reduction or RSS qualification. Original long lifecycle134.859375MiB FAIL remains authoritative. No OS scale changes, forced GC, cache clearing, trims, caps, installation or publication."
+}

@@ -1,0 +1,60 @@
+{
+  "identity": "r18-workbench-journey-baseline/1",
+  "status": "FROZEN_BEFORE_GUI_ACTORS",
+  "fixture": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\prepared-05ldo8vu\\fixture.json",
+  "fixtureSha256": "edefacb133d2756a3dc003b6c0db38c31408d83f076cd70961bc45d557c31fe5",
+  "preparedDelivery": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-ordinary-approval-isolation\\desktop-c0uv3zyo\\prepared.json",
+    "sha256": "bf29a5119388d6f214a50960cac2da296e81efba12d4c632ec7bd880783d66b4"
+  },
+  "reuseActor": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\prepared-05ldo8vu\\check-r17-workbench-authoring-journey.mjs",
+    "sha256": "33c8dee8b1a2dad45625457bc4ea8b31eddbb7a3d1791331ae5c9904bc78c190"
+  },
+  "originalCriteria": [
+    "P91-01-C1",
+    "P91-01-C4",
+    "P92-01-C1",
+    "P92-01-C2",
+    "P92-01-C3",
+    "P92-01-C4"
+  ],
+  "scope": "First full-size actualWorkbench construction journey per2D/3D/mixed.8normal proposals each,complete review and human approval,exact source oracle,close/reopen,ordinary previewrun/pause/stop,GUI developmentbuild,portable144Ticksemanticparity. Notfulloriginalcriteria,3repeatsperpreset,60minutes,physicalinput or numericqualification.",
+  "scale": {
+    "id": "neutral-engine-profile-v1",
+    "presets": [
+      "2d",
+      "3d",
+      "mixed"
+    ],
+    "gameplayObjects": 1024,
+    "animatedActors": 32,
+    "materialsPerActor": 4,
+    "warmupFrames": 600,
+    "sampleFrames": 3600,
+    "repetitions": 3,
+    "longRunMinutes": 60,
+    "resolution": [
+      1280,
+      720
+    ],
+    "simulationHz": 60,
+    "seed": 1801
+  },
+  "changesPerJourney": 8,
+  "journeysPerPreset": 1,
+  "seed": 1801,
+  "replayTicks": 144,
+  "componentQueryPageSize": 256,
+  "observerTimeouts": {
+    "startupMs": 120000,
+    "uiStateMs": 60000,
+    "cdpMs": 20000,
+    "portableProcessMs": 60000
+  },
+  "buildDeadlineMs": 60000,
+  "stopCondition": "Onecompletejourneyperpreset andnormalprivateapplicationexit. Preserveeachfailure;neverrebuildunchangedapporinstall.",
+  "noProductClientReplacement": true,
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

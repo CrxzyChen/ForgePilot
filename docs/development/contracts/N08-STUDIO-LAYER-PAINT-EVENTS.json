@@ -1,0 +1,11 @@
+{
+  "identity": "studio-paint-invalidation/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "task": "N08-01",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-7SX3ES/candidate.json",
+  "question": "Do actual document-layer paint invalidations repeatedly overlap the static diagnostic panel during ordinary changing game frames? Paused command inventories alone cannot establish this.",
+  "collection": "Preserve the original three lifetimes, 360 distinct composed frames, six static pixel pairs, forty assertions, audio32 and teardown. Observe LayerTree.layerPainted and layerTreeDidChange; retain bounded raw rectangles, layer identity and cycle/frame labels. Read panel and viewport geometry only at the six existing initial/live-transition DPI boundaries. Do not inject CSS or change the workload.",
+  "bounds": "At most 12000 paint events and 12000 layer-tree changes, with overflow causing failure. Capture only content-layer metadata, not DOM or images per event. Original 240-second watchdog and asynchronous ordered writes remain. CDP commands have a 15-second deadline. Disable LayerTree at completion.",
+  "interpretation": "Rectangles indicate layer invalidation, not individual DOM repaint, repeated SkPath allocation or exact Windows private-byte growth. Retain unmatched layer identities and coordinate assumptions. No memory qualification or performance timing claim.",
+  "qualification": "DIAGNOSTIC_ONLY"
+}

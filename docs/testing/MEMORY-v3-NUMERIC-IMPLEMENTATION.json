@@ -1,0 +1,79 @@
+{
+  "identity": "memory-v3-numeric-implementation/1",
+  "status": "IMPLEMENTED_PROPOSAL_NUMERIC_SUBCHECK_NOT_ACTIVE",
+  "proposal": {
+    "path": "D:\\game-creator\\docs\\design\\ENGINE-MEMORY-ACCEPTANCE-v3-PROPOSAL.json",
+    "sha256": "a8c0219ac8280fb543bb39335705ee2240dfa48f30948ddaed15ef942054fc59"
+  },
+  "implementation": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine\\memory_profile_v3.py",
+      "sha256": "10aeaae116a7780cfe1c28cf2952cc18349335c42bd45df24f596bbaeb6fc2c9"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine\\check-memory-profile-v3.py",
+      "sha256": "de9d26d4a523674d9adade280734540778078aef5f4be0e1a6f88108ea52d5a8"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine\\review-memory-v3-proposal.py",
+      "sha256": "d72f93725402a34c1c90885b6d4eee1e2b0a8544a763dd678330ec19f1eba139"
+    }
+  ],
+  "commands": [
+    "python -X utf8 scripts/engine/check-memory-profile-v3.py",
+    "python -X utf8 scripts/engine/review-memory-v3-proposal.py"
+  ],
+  "controls": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\memory-v3-proposal\\controls-ikdihulv\\result.json",
+    "sha256": "4fc9bf389669c1064f9edb51cd33a3939c8f099415de889a3ec71bd0c8675e9b"
+  },
+  "controlCounts": {
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0
+  },
+  "referenceTrial": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\memory-v3-proposal\\trial-w7s2t995\\result.json",
+    "sha256": "6360045f245523d87cbb1799b49966a00cf136508b603037d61910af79667b5d"
+  },
+  "independentFormulaControls": 8,
+  "implemented": [
+    "R16 raw-series recomputation for all six DPI/metric groups; fixed9+30 schedule retained",
+    "Private-commit aggregate and positive-owner drift guards, RSS alerts, peak and reserve failures",
+    "Exact persistent PID/birth cohorts; existing hash-bound finite-helper proof comparison; all helper bytes remain in aggregate/peak",
+    "Numeric-only reference attachment for P86-02-C2 preserving original status, failures and skips",
+    "Per-process ranked growth indices, immutable input hashes and independent formula comparison"
+  ],
+  "notImplemented": [
+    "Active policy adoption and qualification manifest chronology/context admission",
+    "Whole memory profile lifecycle/capacity/source/runtime/hardware/repetition acceptance composition",
+    "R17 control-process adapter and R18 fixed-minute raw-sample stratum evaluator/adapters",
+    "Automatic method-case closure or formal task admission"
+  ],
+  "findings": {
+    "referenceArms": 3,
+    "failedProposedDriftArms": 3,
+    "maximumGrowthRiskMiB": [
+      42.765625,
+      78.53732638888889,
+      83.28125
+    ],
+    "privateDriftBudgetMiB": 30.72,
+    "leakCause": "NOT_ESTABLISHED",
+    "newWorkloadRuns": 0
+  },
+  "nextExecutableWork": "Implement the proposed sixty-minute fixed-stratum evaluator against frozen schedules and original raw samples, rejecting missing bins, phase mixing and replacement owners. Then wire scoped adapters. Existing numeric R16 failures remain repair inputs, not grounds for a new generic audit or an unproven dispose/GC fix.",
+  "productRepairConstraint": "Read existing retention/allocation evidence for the named PID/birth before selecting source changes. Process-level private-commit growth alone does not establish a code retention cause. No new general profiling or unchanged long matrix.",
+  "previousTurnClassification": "PROGRESS: executable proposal and reference feasibility changed the next action; current turn implements numerical decisions and negative controls.",
+  "protectedAuthorities": {
+    "lib/roadmap.ts": "328db984ecd387281d00a7bc67c1ac61ab249c22df2dbbc2f111f1be552aad9e",
+    "docs/design/ENGINE-FUNCTIONAL-PLAN.json": "e0c5b07fae2c5dbe08a896b5996303077847919bf235e5fc299e107152cac8bd",
+    "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json": "17235509eff96614c912684c8725bfc89ac75b45ba06132bd52a8b8ae0fe4669",
+    "docs/design/R18-COMBINED-CONTRACT-v1.json": "5cf2f0169c7d638567a7271fca6cd7370e6aaf5e31e4720a9b5516354b79238e",
+    "docs/testing/R16-MEMORY-ACCEPTANCE-AMENDMENT.json": "36808b6572cf7e908f9880e329fa0ce9cbd4cff53028d4b78e333b5c4f662b65"
+  },
+  "formalProgress": "33/48",
+  "policyActivated": false,
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

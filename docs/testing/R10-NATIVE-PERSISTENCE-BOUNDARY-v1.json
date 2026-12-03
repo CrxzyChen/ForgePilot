@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "request": "Explicit persistence_boundary: yield/1, only on a world with native-persistence-mailbox/1",
+  "expectations": [
+    "Default requests retain complete-batch behavior and omit persistence_yield",
+    "After a committed Tick publishes pending requests, return native-persistence-yield/1 with bounded pending requests and exact remaining_frames, including zero at the batch end",
+    "An incomplete set of outcomes cannot start a blocked batch; zero Ticks commit and all frames and supplied outcomes remain caller-owned",
+    "All pending outcomes allow continuation with ordered retained input frames; outcomes apply only to the first committed Tick",
+    "Identical retry reuses the original receipt; changing boundary selection conflicts",
+    "Failed Tick rolls back new requests and never yields uncommitted I/O; timing contains only actually attempted Ticks",
+    "Unsupported boundary versions and use without declared persistence reject without advancing"
+  ],
+  "remaining": "Studio consumer integration and automatic I/O dispatch, retained input cancellation on world replacement, durable outcomes and full P60-03 qualification"
+}

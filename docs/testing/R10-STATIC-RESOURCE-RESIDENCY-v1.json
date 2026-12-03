@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "static-resource-residency/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Actual Player static mesh read/hash/decode/upload/cache path; native manifest resource selection and async lifecycle remain pending",
+  "expectations": [
+    "A supplied lowercase SHA256 must match the exact bounded file bytes before OBJ/GLB decode; invalid hashes and mismatches reject, no GPU entry is published",
+    "A versioned mesh must keep its hash identity through snapshot parsing and loading; hash-qualified cache keys include decode format",
+    "After one cold render of two instances sharing one versioned mesh, eight unchanged real GPU renders add zero mesh reads, decodes or uploads",
+    "Changing one mesh content version reloads only that version; dropping references releases unused GPU entries; renderer derived-resource reset requires reloading before reuse",
+    "Snapshots without an asset hash retain explicit legacy behavior and do not count as content-verified resources",
+    "Failed resource replacement never aliases old content under a new claimed hash"
+  ],
+  "commands": ["cargo test -p ai-game-player --bin ai-game-player static_resource --offline -- --include-ignored --nocapture"],
+  "qualification": "NOT_RUN",
+  "report": "AIGAME_STATIC_RESOURCE_ARTIFACTS/result.json"
+}

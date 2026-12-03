@@ -1,0 +1,43 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "fixture": {
+    "objects": 512,
+    "active": 256,
+    "readsPerActivePerTick": 8,
+    "ticks": 32,
+    "writeModes": [
+      "scalar-root",
+      "batch-root"
+    ],
+    "batchSizes": [
+      1,
+      8
+    ],
+    "consumers": [
+      "none",
+      "complete",
+      "presentation"
+    ],
+    "repetitions": 3,
+    "batchRootRequestEntries": 32,
+    "restoredTick": 32,
+    "continuedTicks": 8
+  },
+  "expectations": [
+    "Run 36 fresh native processes through NativeProjectSession and ordinary SDK; scalar mode performs 256 root writeField calls and batch mode eight writeBatch calls of 32 roots per Tick",
+    "At Tick 0 the single 256-root request exceeds the existing 64KiB conservative conversion budget, must reject SDK_VALUE_LIMIT and leave every component unchanged before the bounded requests execute",
+    "Each mode has identical complete checkpoints across repeats, batch sizes and observer modes; across source variants compare every checkpoint field except execution_revision, which must be distinct and retained",
+    "Active updates=32, static updates=0, other values unchanged; selected observation agrees with complete checkpoint",
+    "Compilation count remains one and committed system calls/module instantiations equal Tick count",
+    "Presentation excludes custom component deltas; full/off consumers receive 256 changed components per Tick",
+    "All sessions close, observer residency clears; preserve hashes before/after and all failures",
+    "For all 36 runs, retain checkpoint at Tick 32, continue to Tick 40 uninterrupted, close writer, open a new session and restore Tick 32, then continue eight Ticks using the same 1/8 batch size",
+    "The resumed native PID differs from the closed writer; complete checkpoint at Tick 40 must exactly match uninterrupted execution, and observer residency clears after both sessions close"
+  ],
+  "command": "node scripts/check-r10-native-batch-root-consumers.ts --restore",
+  "qualification": "NOT_RUN",
+  "scope": "SDK batch state and new-process continuation equivalence; not CPU, disk save, Player or full lifecycle qualification",
+  "previousRevision": "R10-NATIVE-BATCH-ROOT-CONSUMERS-v2.json",
+  "change": "Extend v2 with fresh-process checkpoint restoration and continuation for every scalar/batch and observation combination; unchanged workload and safety budgets."
+}

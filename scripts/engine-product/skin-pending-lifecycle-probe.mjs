@@ -1,0 +1,34 @@
+import {SelectedSkinOutputPool} from '../../studio/electron/renderer/selected-skin-output-pool.ts';
+const check=(v,m)=>{if(!v)throw Error(m);};
+const reject=fn=>{let error;try{fn();}catch(e){error=String(e);}check(error,'Expected rejection');return error;};
+const finish=async(c,id)=>{const end=performance.now()+5000;for(;;){const r=c.poll(id);if(r.status==='ready')return r.value;check(performance.now()<end,'Deadline');await new Promise(r=>setTimeout(r,0));}};
+window.run=async()=>{
+ const canvas=document.createElement('canvas'),gl=canvas.getContext('webgl2',{desynchronized:false,preserveDrawingBuffer:true});check(gl,'WebGL2');
+ const owned=new Set(),payload=new Map(),pattern=[],cases=[],accounting=[];let allocated=0,deleted=0,attempt=0,faultAt=0,record=false;
+ for(const type of ['Buffer','Texture','Program','Shader','VertexArray','TransformFeedback','Sync','Framebuffer']){
+  const name=type==='Sync'?'fenceSync':'create'+type,make=gl[name].bind(gl),remove=gl['delete'+type].bind(gl);
+  gl[name]=(...a)=>{attempt++;if(record)pattern.push(type);if(attempt===faultAt)return null;const v=make(...a);if(v){owned.add(v);allocated++;}return v;};
+  gl['delete'+type]=v=>{if(v){check(owned.delete(v),'Double delete '+type);payload.delete(v);deleted++;}return remove(v);};
+ }
+ const bufferData=gl.bufferData.bind(gl),texStorage=gl.texStorage2D.bind(gl),texImage=gl.texImage2D.bind(gl);
+ const binding=new Map([[gl.ARRAY_BUFFER,gl.ARRAY_BUFFER_BINDING],[gl.COPY_WRITE_BUFFER,gl.COPY_WRITE_BUFFER_BINDING],[gl.COPY_READ_BUFFER,gl.COPY_READ_BUFFER_BINDING],[gl.PIXEL_PACK_BUFFER,gl.PIXEL_PACK_BUFFER_BINDING]]);
+ gl.bufferData=(target,data,...rest)=>{check(binding.has(target),'Untracked buffer target');payload.set(gl.getParameter(binding.get(target)),typeof data==='number'?data:data.byteLength);return bufferData(target,data,...rest);};
+ gl.texStorage2D=(target,levels,format,w,h)=>{check(levels===1&&(format===gl.RGBA32UI||format===gl.RGBA32F),'Untracked texture storage');payload.set(gl.getParameter(gl.TEXTURE_BINDING_2D),w*h*16);return texStorage(target,levels,format,w,h);};
+ gl.texImage2D=(...a)=>{check(a.length===9&&a[2]===gl.RGBA32F,'Untracked texture image');payload.set(gl.getParameter(gl.TEXTURE_BINDING_2D),a[3]*a[4]*16);return texImage(...a);};
+ const validateBounds=leases=>{for(const lease of leases){const before=gl.getParameter(gl.COPY_READ_BUFFER_BINDING),values=new Float32Array(lease.byteLength/4);try{gl.bindBuffer(gl.COPY_READ_BUFFER,lease.buffer);gl.getBufferSubData(gl.COPY_READ_BUFFER,lease.byteOffset,values);}finally{gl.bindBuffer(gl.COPY_READ_BUFFER,before);}const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];for(let i=0;i<values.length;i+=16)for(let a=0;a<3;a++){min[a]=Math.min(min[a],values[i+a]);max[a]=Math.max(max[a],values[i+a]);}check(min.every((v,a)=>Object.is(v,lease.bounds.min[a]))&&max.every((v,a)=>Object.is(v,lease.bounds.max[a])),'Actual full-position bounds mismatch');}};
+ const actual=()=>Array.from(payload.values()).reduce((a,b)=>a+b,0);
+ const account=(pool,label)=>{const report=pool.report();check(actual()===report.residentGpuPayloadBytes,label+' GPU '+actual()+' != '+report.residentGpuPayloadBytes);check(report.residentInputCpuPayloadBytes+report.pendingCpuBytes<=64*1024*1024,label+' CPU budget');accounting.push({label,actualGpuBytes:actual(),report});return report;};
+ const vertices=new Uint8Array(384*128),view=new DataView(vertices.buffer);for(let i=0;i<384;i++)for(const[s,v]of[[0,i%3*.1],[1,i%7*.01],[3,1],[6,1],[8,1],[11,1],[14,1],[20,1]])view.setFloat32(i*128+s*4,v,true);
+ const deltas=new Float32Array(384*24);for(let i=0;i<384;i++){deltas[i*24+1]=.025;deltas[i*24+12]=.05;}
+ const morph={deltas,profileHash:'a'.repeat(64),baseHash:'b'.repeat(64),targetIds:['morph:a','morph:b'],defaultWeights:[0,0],partTransform:null,inverseTransform:null},owners=Array.from({length:4},()=>({}));
+ const requests=frame=>Array.from({length:128},(_,i)=>{const actor=Math.floor(i/4),p=new Float32Array(256);for(let b=0;b<16;b++){for(const s of[0,5,10,15])p[b*16+s]=1;p[b*16+12]=actor+frame*.01;}return{owner:owners[i%4],vertices,boneCount:16,palette:new Uint8Array(p.buffer),morph:{input:morph,weights:[.25,.5]}};});
+ const pool=new SelectedSkinOutputPool(gl);let c=pool.beginAsyncInstancedBatch(requests(0),'first'),live=await finish(c,'first');account(pool,'first');validateBounds(live);
+ const mixed=requests(1);mixed[0]=requests(0)[0];c=pool.beginAsyncInstancedBatch(mixed,'mixed');live.forEach(l=>l.release());account(pool,'last-external-lease-pending');live=await finish(c,'mixed');check(live.every(l=>gl.isBuffer(l.influenceBuffer)&&gl.isBuffer(l.buffer)),'Pending cached row/input lost');account(pool,'mixed-ready');validateBounds(live);cases.push('mixed-cached-row-new-row-last-external-lease-retained');
+ c=pool.beginAsyncInstancedBatch(requests(2),'cancel');live.forEach(l=>l.release());c.cancel();account(pool,'cancel-last-lease');check(!actual()&&!owned.size,'Cancel last lease leak');pool.dispose();cases.push('cancel-after-last-lease-zero-resources');
+ for(const mode of ['stale','close']){const p=new SelectedSkinOutputPool(gl),old=await finish(p.beginAsyncInstancedBatch(requests(3),'old'),'old');const pending=p.beginAsyncInstancedBatch(requests(4),mode);old.forEach(l=>l.release());if(mode==='stale')reject(()=>pending.poll('wrong'));else p.dispose();p.dispose();check(!actual()&&!owned.size,mode+' cleanup');cases.push(mode+'-after-last-lease-zero-resources');}
+ const lossPool=new SelectedSkinOutputPool(gl),ext=gl.getExtension('WEBGL_lose_context');check(ext,'Loss extension');let lost=false,restored=false;canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;});canvas.addEventListener('webglcontextrestored',()=>{restored=true;});
+ c=lossPool.beginAsyncInstancedBatch(requests(10),'loss');ext.loseContext();check(reject(()=>c.poll('loss')).includes('DEVICE_LOST'),'Device failure');lossPool.dispose();check(!owned.size&&!actual(),'Pending device leak');
+ let until=performance.now()+5000;while(!lost&&performance.now()<until)await new Promise(r=>setTimeout(r,10));check(lost,'Loss event');ext.restoreContext();until=performance.now()+5000;while(!restored&&performance.now()<until)await new Promise(r=>setTimeout(r,10));check(restored,'Restore event');
+ const rebuilt=new SelectedSkinOutputPool(gl);const ready=await finish(rebuilt.beginAsyncInstancedBatch(requests(11),'rebuilt'),'rebuilt');check(ready.length===128&&rebuilt.report().batchValidatedOutputs===128,'Restored output');account(rebuilt,'rebuilt-ready');ready.forEach(l=>l.release());rebuilt.dispose();check(!owned.size&&!actual()&&allocated===deleted,'Final resources');cases.push('pending-device-loss-and-actual-rebuild');
+ return{status:'PASS',cases,accounting,allocated,deleted,ownedAfterClose:owned.size,qualification:'NOT_RUN'};
+};

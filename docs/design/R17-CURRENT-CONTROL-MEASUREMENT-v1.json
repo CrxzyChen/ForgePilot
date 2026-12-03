@@ -1,0 +1,13 @@
+{
+  "identity": "r17-current-control-measurement/1",
+  "status": "FROZEN_BEFORE_CURRENT_SOURCE_ACTOR",
+  "authority": "docs/testing/R17-CONSTRUCTION-WORK-ORDER-PROPOSAL.json",
+  "parentContract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "purpose": "Measure actual current authoring after ordinary admission changes. Preserve old source/bundled epochs and all prior failures. This measurement does not claim causality for one individual budget change.",
+  "actor": "Execute unchanged scripts/engine/check-r17-authoring-source-parity-v2.ts against unchanged source/5 fixture with an owned compute-service directory. Keep all original identities, semantic inputs, actual human/MCP commands, approval/audit assertions, 8 warm and 24 measured operations per path/preset, three cycles and seed1701.",
+  "bindings": "Before importing the actor, bind its current source, compute host closure, fixture/contract and external installed TypeScript module/package, esbuild module/package and Node executable bytes. Verify these after the actor as well as original report inputs/artifacts. Do not modify the original checker or substitute a bundled delivery.",
+  "measurement": "Use every original measured sample, nearest-rank P95=sorted[ceil(0.95*n)-1], n=24 for each of 2d/3d/mixed times human/ai. Compare against original 1000ms threshold. Retain raw performance.now, CPU and parent process.memoryUsage samples. Parent peak and measured first-to-last RSS delta are reported; child/control delivery peak and full memory lifetime qualification remain NOT_RUN.",
+  "outcome": "Functional parity PASS remains scoped. Every original P95 exceedance is FAIL and cannot become qualification PASS through a functional exit code. No warmup extension, favorable sample selection, forced GC, budget alteration or active client replacement.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

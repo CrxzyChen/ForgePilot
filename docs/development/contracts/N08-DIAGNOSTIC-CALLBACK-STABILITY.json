@@ -1,0 +1,23 @@
+{
+  "identity": "n08-diagnostic-callback-stability/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\Workbench.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\diagnostic-callback-before-a3bih8ss\\Workbench.tsx",
+      "sha256": "51799a9f35c6fa922c79dc33a23d17201b79922517a380f81a2bdad08625311a"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/native-execution-progress-ie8gyz6b/result.json",
+  "change": "Move the two diagnostic source-opening callback declarations outside WorkbenchRuntimeView tick child callback, beside the existing resource opener. Same bodies, latest outer Workbench render captures, per-project guard and error behavior. No comparator, timer, presentation or UI layout changes.",
+  "validation": "Actual extracted Workbench game branch with production React RuntimeView and real PlayerDiagnosticPanel:600storepresentations; measure panelbodyrenders baseline vs candidate, retain tickupdates and resourceopen/missing/stalecallback semantics; outerworkspace replacement refreshes callbacks. Targeted tsc/lint. Ordinary full120input candidate/control/repeat with existing100ms budget; retain only if both candidate P95 improve at least5ms vs adjacent frozen control. Otherwise exact restore.",
+  "invariants": [
+    "fixed visible UI presenter",
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "RAF-only visible publication",
+    "max2prep tasks0/4ms",
+    "all numeric/GPU/ownership checks"
+  ],
+  "qualification": "NOT_RUN"
+}

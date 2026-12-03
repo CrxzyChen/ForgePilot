@@ -1,0 +1,41 @@
+{
+  "identity": "r15-traversal-scratch-reuse/1",
+  "parent": "r15-render-animation/1",
+  "status": "FROZEN_BEFORE_CONSTRUCTION",
+  "source": "studio/workspace/native-runtime-publication.ts",
+  "baseline": "artifacts/engine-functional/r15-traversal-scratch-before/v1/native-runtime-publication.ts",
+  "baselineSha256": "aeaf05dc2e4a00af54fbda47f93be807734b1724e4242601e3ce38cd49e63d81",
+  "failure": "artifacts/engine-functional/R15/studio-same-host-cycles/run-0krkpr/result.json",
+  "failureSha256": "b00769bbd27bebe9101489044cf5ffeb69858099ff8692610135a40c8f739355",
+  "growthMiB": [
+    18.5625,
+    27,
+    27.6171875,
+    1.80859375,
+    1.04296875,
+    21.6484375,
+    39.796875,
+    16.921875,
+    15.9921875
+  ],
+  "budgetMiB": 32,
+  "diagnostic": "artifacts/engine-functional/r15-studio-main-allocation-churn/run-hBFv8F/result.json",
+  "diagnosticScope": "Sampled temporary allocations in copy remain approximately400MB per reopen. Statistical allocations are not residency or qualification.",
+  "scope": "Private bounded scratch value arrays per active recursive/reentrant depth. Reflect own keys and descriptor checks, all eager parent value reads, recursion, freeze decisions, output copies and error order remain unchanged.",
+  "capacity": {
+    "maximumDepthSlots": 64,
+    "maximumArraySlots": 4096,
+    "maximumRetainedSlots": 16384
+  },
+  "ownership": "Each live recursive call exclusively owns its depth slot. Slots are cleared to undefined on every completion and exception; no input/output object remains retained by scratch after the outer call. Returned DTOs never alias scratch. Per-encoder lifetime; dropping encoder drops scratch. Over-capacity calls use temporary arrays without rejecting previously accepted input.",
+  "invalidation": "No caching of caller keys, descriptors, values or validation. Scratch capacity is reusable storage only. Array length may exceed captured count; all work and reads use captured count, never stale capacity.",
+  "acceptance": [
+    "Original16 adversarial enumeration examples and fresh600Tick complete-value/work comparison",
+    "Both original immutable transport/traversal checks with unchanged assertions",
+    "Exact prior-source comparison for recursive getter reentry, exceptions, deep/wide overflow and repeated changing shapes",
+    "Deterministic scratch allocation and post-call cleared-slot observations, no RSS inference",
+    "Targeted lint/typecheck and actual dependency guard",
+    "Original unchanged nine-cycle32MiB qualification, then affected full current evidence and closing budgets"
+  ],
+  "qualification": "NOT_RUN"
+}

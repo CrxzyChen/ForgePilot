@@ -1,0 +1,32 @@
+{
+  "acceptanceId": "P61-01",
+  "revision": "r10-physics-motion-project/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-physics-project.ts",
+  "fixture": {
+    "dimensions": ["2d", "3d"],
+    "initialX": 0.1,
+    "initialVelocity": 0,
+    "gravity": 0,
+    "linearDamping": 0,
+    "mass": 2,
+    "ticks": 120,
+    "simulationHz": 60,
+    "batches": [1, 8],
+    "cases": [
+      { "mode": "idle", "expectedFinalX": 0.1 },
+      { "mode": "velocity", "valueX": 1, "expectedFinalX": 2.1 },
+      { "mode": "impulse", "valueX": 2, "expectedFinalX": 2.1 }
+    ],
+    "positionTolerance": 0.00002
+  },
+  "requirements": [
+    "Author ordinary manifest /6 and /7 projects through scene components and public SDK declarations; initial body velocity is explicitly zero in every case.",
+    "The idle control must remain still. The motion cases issue exactly one nonzero command at Tick 0; no direct transform mutation or repeated per-Tick velocity replacement.",
+    "Each case runs in fresh native processes with batch sizes 1 and 8, plus an independently compiled development Player package with no Node in PATH.",
+    "All bound transform records match exactly across the two host batches and Player; numeric trajectories must meet the frozen absolute positions.",
+    "Retain authored source, compiled payload, runtime observations, process identities, logs and hashes. Restore the parent fixture's authored scene/script after the added cases, even on failure.",
+    "This is headless motion delivery evidence, not a window, physical save, character controller or performance qualification."
+  ]
+}

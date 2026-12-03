@@ -1,0 +1,26 @@
+{
+  "identity": "n08-input-cpu-phases/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "5aab5e2815816512abe208bbf7cde1422920a97986b2c24d9273e6978ea9e3cb"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-cpu-phase-observer.ts",
+      "sha256": "039251181dbb059b6e91ec4bb1de420a36be082558a427df06e8274ba2c0dded"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-51LVe4/capture-2ZLPl4/result.json",
+  "behavior": "Enable existing128-row CPU phase ring after600Tick warmup in ordinary120-input capture. Read ring only after measured inputs. No production change, additional scheduling or GPU polls. Keep full input observation cost; CPU timings exclude async waits by existing pause/resume. Terminal ring is a hotspot sample, not all120 input attribution, GPU duration or performance qualification.",
+  "checks": [
+    "Normal composition remains desynchronized:false",
+    "All120 alternating inputs and original retirement checks",
+    "Finite nonnegative phase and subcost values; phase sum equals total",
+    "Preserve source hashes and explicit budget result"
+  ]
+}

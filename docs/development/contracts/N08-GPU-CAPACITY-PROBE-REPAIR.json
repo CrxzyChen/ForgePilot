@@ -1,0 +1,16 @@
+{
+  "identity": "current-gpu-capacity-probe/1",
+  "status": "FROZEN_NOT_RUN",
+  "reason": "Full Player package check exposed stale auxiliary probe API: finish now returns structuredValue with deadline,submitted requires devicegeneration,current capacity is4200 and samples carry observation identity rather than frame. Main normal renderer is not changed by this repair.",
+  "baseline": "artifacts\\engine-product\\N08\\native-host-observation-baseline-o778wftr\\probe-baseline",
+  "changes": [
+    "Version probe result to player-gpu-query-capacity/2. Preserve existing valid1/2048/2049/2400/3600 and partial3600/2049 cases; add valid3601/4200. Reject0/4201 according to existing4200 production bound, preserve old3601-negative source as a superseded assertion rather than claim it passed.",
+    "Pass explicit500ms diagnostic deadline and devicegeneration1, set sequence observations, check all query sample identities/finite durations/raw timestamps/no scope errors.",
+    "Offscreen capacity probe never calls presented(). Expect INCOMPLETE with unpresented submissions,not MEASURED or visible-frame success. Preserve saturated writes closure and verify omitted extra submission count.",
+    "Capture original compiler failure and keep existing actual ordinary4200window qualification separate."
+  ],
+  "sourceHashes": {
+    "D:\\game-creator\\crates\\player\\src\\bin\\window-gpu-profile-probe.rs": "8efca8d27b0f7284f28257ccf95d8d2733b382b7afbda0652994c01cc11d24a0",
+    "D:\\game-creator\\crates\\player\\src\\window_gpu_profile.rs": "65251817cf5fefbcf1e0e6995748ae010cc373030a118d9b6b0628ceaa919f59"
+  }
+}

@@ -14,10 +14,7 @@ import { join, resolve } from 'node:path';
 
 import { ProjectManager } from '../studio/project/project-manager.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
-import type {
-  ProjectDiagnostic,
-  ProjectSearchMatch,
-} from '../studio/workspace/studio-language-service.ts';
+import type { ProjectDiagnostic, ProjectSearchMatch } from '../studio/workspace/studio-language-service.ts';
 import type { ProjectReferenceIndex } from '../studio/workspace/studio-language-service.ts';
 
 const repository = resolve(process.cwd());
@@ -36,6 +33,7 @@ try {
     directoryName: 'editor-gate',
     name: 'P16 Editor Gate',
     preset: 'empty-2d',
+    runtimeSdk: 'game-sdk',
   });
   const git = (...args: string[]) => {
     const result = spawnSync('git', args, {
@@ -192,7 +190,7 @@ try {
   );
 
   const pongRegistry = new StudioCommandRegistry({
-    projectRoot: join(repository, 'examples', 'pong-2d'),
+    projectRoot: join(repository, 'fixtures', 'authoring', 'pong-2d'),
     kernelCliPath: join(repository, 'target', 'debug', 'kernelctl.exe'),
   });
   const referenceIndex = pongRegistry.execute('project.references', {

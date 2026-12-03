@@ -1,0 +1,11 @@
+{
+  "identity": "r16-live-text-style-cost/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "priorContract": "docs/testing/R16-LIVE-TEXT-STYLE.json",
+  "priorPixelEvidence": "artifacts/engine-functional/R16/live-text-style-experiment/run-EQnfcI/result.json",
+  "hypothesis": "Complete the unresolved allocation/cost decision for the existing isolated per-surface live CSSStyleDeclaration candidate. No new product change or RSS-cause assumption.",
+  "matrix": "Three sequential baseline/candidate pairs, alternating order, six independent Electron parents. Each parent runs DPR1/1.5/2 in order. Per DPR120 warm changing text paints precede6000 measured changing text paints through the actual receiver and surface, using the real pinned font. No per-paint pixel readback during allocation sampling; original1824 exact-pixel/invalidation assertions run separately before measurements in every parent.",
+  "measurement": "HeapProfiler.startSampling interval4096 with includeObjectsCollectedByMajorGC and includeObjectsCollectedByMinorGC true; raw profile tree and sample list retained. No forcedGC,heap caps or allocator trim. Total tree selfSize is estimated cumulative V8 allocation,not native resident bytes. Instrumented elapsed time is diagnostic,not CPU qualification. Compare paired totals and medians; no unchanged long lifecycle test.",
+  "decision": "Do not adopt on native style call count alone. A candidate below10percent median total estimated allocation reduction is not material for this hypothesis. Any adoption also requires no material elapsed regression and current original pixel/ownership checks; positive isolated results are not RSS or fullR16 acceptance.",
+  "qualification": "NOT_RUN"
+}

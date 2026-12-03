@@ -1,0 +1,3 @@
+import {renderingFixture} from '../rendering-features/fixture.mjs';
+export const postRequest=enabled=>({version:'rendering-features/2',tier:'enhanced',fallback:'reject',effects:{automaticExposure:'optional',spatialLighting:'optional'},postProcessing:{reflections:{mode:enabled?'required':'off',steps:32,distanceMilli:8000,thicknessMilli:300,strengthPermille:600},bloom:{mode:enabled?'required':'off',radius:5,thresholdMilli:700,strengthPermille:500}}});
+export function advancedFixture(parent,variant){const f=renderingFixture(parent,'enhanced');f.manifest.renderingFeatures=postRequest(variant==='on');f.manifest.capabilities.features.push({id:'server:advanced-imaging',contract:1,fallback:'reject'});f.put('scripts/runtime.json',f.manifest);return f;}

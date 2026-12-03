@@ -1,0 +1,25 @@
+{
+  "acceptanceId":"P59-02",
+  "fixtureRevision":"native-object-graph/1",
+  "status":"FROZEN_EXPECTATIONS",
+  "scope":"Native object hierarchy, local/inherited enabled-visible state and touched-node transactions; SDK/transport/transform adapters follow",
+  "semantics":{
+    "parent":"Stable object ID or null; reparent preserves local component data, no implicit world-transform preservation",
+    "enabled":"Local enabled AND every ancestor enabled",
+    "visible":"Local visible AND every ancestor visible AND effective enabled; hidden objects may remain enabled",
+    "destroy":"Remove entire descendant subtree in stable ID order; caller must authorize all affected objects before commit",
+    "rollback":"Restore local state, effective state, versions, membership and parent-child indexes",
+    "limits":{"objects":65536,"nameCharacters":120,"orderMax":9007199254740991}
+  },
+  "expectations":[
+    "Three-level hierarchy and unrelated static branch load regardless of source ordering",
+    "Missing parent, self-parent, cycle, duplicate ID and invalid metadata reject before mutation",
+    "Hide/disable/reparent propagation agrees with a full reference evaluation",
+    "Unchanged metadata performs zero propagation and retains zero undo nodes; untouched branches have zero recomputations",
+    "Destroy/recreate and multiple edits in a Tick retain the original node once for exact rollback",
+    "Deep valid chains use iterative traversal without stack recursion",
+    "Incremental commit returns only changed node records; failure leaves state and indexes unchanged"
+  ],
+  "command":"cargo test --offline -p ai-game-script-host --lib native_object_graph",
+  "qualification":"NOT_RUN"
+}

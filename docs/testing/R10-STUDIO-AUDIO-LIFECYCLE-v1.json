@@ -1,0 +1,22 @@
+{
+  "revision": "r10-studio-audio-lifecycle/1",
+  "acceptanceId": "P60-02",
+  "relatedAcceptance": "P62-01",
+  "extendsSignal": "docs/testing/R10-STUDIO-AUDIO-SIGNAL-v1.json",
+  "repetitions": 3,
+  "cycles": 100,
+  "perCycle": {
+    "runningVoices": 1,
+    "residentBytes": 4000,
+    "additionalLoads": 1,
+    "additionalDecodes": 1,
+    "additionalStarts": 1,
+    "afterStopVoices": 0,
+    "afterStopResidentBytes": 0,
+    "afterStopReservedBytes": 0
+  },
+  "finalContextState": "closed",
+  "operationTimeoutMs": 10000,
+  "command": "python -X utf8 scripts/check-r10-studio-audio-signal.py --lifecycle",
+  "scope": "Real Web Audio consumer repeated load/start/stop and device close; no RSS, hardware loopback, full Studio ownership or performance qualification"
+}

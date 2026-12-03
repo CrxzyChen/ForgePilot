@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "repetitions": 3,
+  "fixture": "512 drawable neutral project in isolated current production Studio, same fixture as Workbench release v1",
+  "expectations": [
+    "Open Game through production toolbar; Chromium Right keyDown on real canvas reaches Workbench binding and production runtimeInput IPC",
+    "Fill 256 automation inputs; moving DOM focus to pause button emits release, queues framework control and displays NATIVE_INPUT_QUEUE_LIMIT with Problems panel selected",
+    "Three steps produce [2,2,2], accepted=applied=258, rejected=1, deferred=queued=1, pending=0",
+    "Refocus and late keyUp creates no input; fresh keyDown/keyUp recovers movement to x=3, accepted=applied=260, rejected remains 1",
+    "Three independent sessions pass; listed source, binary and fixture hashes remain stable"
+  ],
+  "command": "python -X utf8 scripts/check-r10-workbench-release.py --canvas",
+  "scope": "Production canvas callback, Workbench error handling, preload IPC and native release correctness. Chromium input injection and DOM focus, not physical OS input or timing qualification",
+  "qualification": "NOT_RUN"
+}

@@ -34,6 +34,23 @@ try {
     assert.equal(launch.prefixArguments.length, 0);
     assert.match(launch.command, /[\\/]codex\.exe$/iu);
   }
+  const version = spawnSync(
+    launch.command,
+    [...launch.prefixArguments, '--version'],
+    {
+      cwd: process.cwd(),
+      encoding: 'utf8',
+      env: launch.env,
+      windowsHide: true,
+      timeout: 30_000,
+    },
+  );
+  assert.equal(version.status, 0, version.stderr || version.error?.message);
+  assert.equal(
+    version.stdout.trim(),
+    `codex-cli ${launch.version}`,
+    'The bundled executable must match the pinned package and protocol version',
+  );
   const result = spawnSync(
     launch.command,
     [

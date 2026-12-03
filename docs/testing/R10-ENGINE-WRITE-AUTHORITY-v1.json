@@ -1,0 +1,17 @@
+{
+  "version": "r10-engine-write-authority/1",
+  "acceptanceId": "P61-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Source-installed native component ownership; public manifest and physics scheduling not yet enabled",
+  "expectations": [
+    "A cold host can assign existing component keys to the engine; assignment is immutable for the world lifetime and binds the schema/execution revision",
+    "Guest field/root/batch writes and enable changes reject even with explicit writable keys or namespace ownership; reads remain allowed",
+    "Guest removal, destroy/recreate and ancestor destroy cannot bypass ownership; reparent/enable changes affecting protected descendants reject",
+    "Unrelated components and cosmetic object metadata keep their original authority behavior",
+    "Host engine scopes grant only a subset of installed engine-owned keys; no such entrypoint is exposed to QuickJS",
+    "Engine writes retain schema, size, atomic batch, view expiry and Tick rollback checks",
+    "Ownership lookup is indexed by semantic keys, with no per-Tick full-world copy or mutable guest handle",
+    "Worlds with no installed ownership policy preserve existing behavior; restoring without the source policy cannot match the policy-bound revision"
+  ],
+  "qualification": "NOT_RUN"
+}

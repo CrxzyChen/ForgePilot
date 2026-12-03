@@ -1,0 +1,15 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-component-enabled/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "Component enabled defaults true; false survives typed checkpoint and exact replay",
+    "readComponentEnabled/setComponentEnabled use component write authority and valid callback scope; booleans only",
+    "Enabled writes are immediately visible; changed flags invalidate views and participate in whole Tick rollback; repeated values make no journal entry",
+    "Delta carries enabled state for touched components; absent enabled delta means legacy all-enabled records; malformed projection batches publish nothing",
+    "Disabled rectangular shapes and cameras do not render; disabled Transform2D supplies identity local transform; reenabling recomputes affected subtree",
+    "Object flags and component flags are independent; global systems and explicit data reads continue for disabled components",
+    "No-op and unrelated static components produce no enabled work; full snapshots only on explicit export or restore"
+  ],
+  "qualification": "NOT_RUN"
+}

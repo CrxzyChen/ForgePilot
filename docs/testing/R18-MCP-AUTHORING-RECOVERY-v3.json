@@ -1,0 +1,66 @@
+{
+  "identity": "r18-mcp-authoring-recovery/3",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "sourceJourney": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\run-hcrdXs\\observations.json",
+    "sha256": "e08d656f59843d3ba72035789256086f1e74a837624dea0bebdffaf8cf4fd37e"
+  },
+  "preparedDelivery": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-ordinary-approval-isolation\\delivery-MgEicY\\prepared.json",
+    "sha256": "fbd36815602b96bb7b0201066b0c8d8c3a905b77909507815f2a866c3ed1cd68"
+  },
+  "observerAdapter": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-host-parity\\prepared-o88ahhjz\\envelope-client.mjs",
+    "sha256": "645c6ff80c960f499ba92fc5a7cb8fee61c0264808bd41ded6d5ffd4dbf750a1"
+  },
+  "originalCases": [
+    "P91-01-C2",
+    "P91-01-C4",
+    "P92-01-C2",
+    "P92-01-C3"
+  ],
+  "modes": [
+    "addressed-inverse-conflict"
+  ],
+  "operation": {
+    "command": "scene.component.update",
+    "input": {
+      "scene": "scenes/main.game.json",
+      "objectId": "fixture:audio",
+      "componentId": "fixture:audio-bus",
+      "data": {
+        "volume": 0.5
+      }
+    }
+  },
+  "scope": "Full unchanged R18 projects through production Rust/Electron MCP launcher. Explicit complete review pages and one-use session receipts; ordinary source-service human edits cause conflicts. Source-owned inverse only.",
+  "observerTranscriptBytes": 67108864,
+  "productBudgets": "All original per-tool, review and wire budgets unchanged. Observer total bound reused; two independent scenario clients per preset.",
+  "assertions": [
+    "Missing, foreign and cancelled review receipts reject without source/approval mutation; persisted apply-validation audit matches exact codes.",
+    "After full review, human source edit causes CHANGESET_BASE_CHANGED; source preserved and audit retained.",
+    "Fresh fully reviewed proposal applies after rejected operation; no stale approval succeeds.",
+    "Reviewed addressed inverse restores exact owned scene bytes while unrelated local rule persists.",
+    "Human edit after apply rejects inverse with CHANGESET_ROLLBACK_CONFLICT; original change and source stay intact. Human undo then fresh reviewed inverse restores initial scene.",
+    "Every main/foreign MCP launcher closes normally. Complete source hashes, review hashes, transaction and audit records bound."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "priorProfile": {
+    "path": "D:\\game-creator\\docs\\testing\\R18-MCP-AUTHORING-RECOVERY-v2.json",
+    "sha256": "3b6462c6b135bd0e686231c0a13553a32f7f98db59e0be288baad955f45adbc5"
+  },
+  "preservedFailure": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P92-01-mcp-authoring-recovery\\run-EuGTTV\\result.json",
+    "sha256": "d145a7937f89f14312844d47d753f5287d5ab3e65038d946c6ca49ee215e2480"
+  },
+  "correction": "Run three affected inverse/conflict cells with current private bundles and exact new persisted rollback-proposal-validation audit assertion. Preserve prior six-cell functional run; unchanged review isolation behavior is reused only with explicit one-function source applicability review.",
+  "priorFunctionalRun": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P92-01-mcp-authoring-recovery\\run-zfZVdA\\result.json",
+    "sha256": "4576aaa9c860c287b7d0b1bd5cac9d30c257eef5a481ff4ad6f6d8a938c35cee"
+  },
+  "auditContract": {
+    "path": "D:\\game-creator\\docs\\design\\R18-ROLLBACK-PROPOSAL-AUDIT-v1.json",
+    "sha256": "680c4d5c11c0f5ed761d3d9e573cd52191b683fa7726b495d4bb778e2539bf48"
+  }
+}

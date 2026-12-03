@@ -1,0 +1,17 @@
+{
+  "identity": "native-pose-input-camera-follow/1",
+  "status": "FROZEN_NOT_RUN",
+  "supersedes": "native-pose-input-stationary-anchor/1",
+  "reason": "Physical actor transform is engine-owned; direct SDK write is correctly rejected as SDK_ENGINE_WRITE_DENIED. Preserve failure and runtime permission. Do not weaken ownership for tests.",
+  "change": [
+    "Remove the denied actor-transform write and its writable declaration. Add only render:camera instance:t writable. Read actor:0 committed transform and write the existing camera position plus actor displacement from initial(-10.5,2,-4.5). Keep original camera rotation/scale/projection.",
+    "All32actors root motion,physics,animation,morph,geometry and original systems remain. Camera follow is additive ordinary SDK work and stabilizes screen-relative actor position. It does not immobilize the physics body or freeze clocks.",
+    "Keep ordinary mixed baseline unchanged for full-frame qualification. This pose companion has an explicitly different following camera and is used only for input/visible-geometry causality. Calibration and held-input negative controls are still mandatory before measuring120transitions."
+  ],
+  "sourceHashes": {
+    "D:\\game-creator\\docs\\development\\contracts\\N08-POSE-INPUT-ANCHOR.json": "8de5d527447fb48c7ed112ff7d41351ceaed00f436b913f5b1561c40f3b4287e",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\native-pose-input-m2gAF0\\calibration-yz3arvor\\result.json": "01328708319b4ea75396541ed9fcf8d22ddf7fec7761be54cc80fd3469be546c",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\native-pose-input-m2gAF0\\calibration-yz3arvor\\stderr.txt": "a5dcf7b829326b482c3511ee9c0b842a3794fe3f2547fa095efc20975f9e3e48",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-native-pose-input.mjs": "7362f84b6c300e0eb750a02b2d2b232f6772417bc8242c754310124eae29f446"
+  }
+}

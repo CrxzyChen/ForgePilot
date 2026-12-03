@@ -1,0 +1,17 @@
+{
+  "identity": "r17-history-snapshot-shared-observation/1",
+  "status": "FROZEN_BEFORE_OBSERVER_CORRECTION",
+  "parent": {
+    "path": "D:\\game-creator\\docs\\testing\\R17-HISTORY-SNAPSHOT-WORK-v1.json",
+    "sha256": "64093fd7c14fafa26eb0f925e9f76cddc9872b857f8f3f3afeae8768b3e39b07"
+  },
+  "failure": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-history-snapshot-work\\shared-query-observer-failure.json",
+    "sha256": "4f8e0ae7b9ad8f79e55a0726702e8e1cf09196d4efaa4e8efae83ae6f4db2aa2"
+  },
+  "decision": "Preserve actual in-flight query sharing. Add private same-module registry prototype observation, without altering application callbacks/results or forcing extra work. Observe owner identity, all actual snapshot calls and query lifetimes, correlated with the real IPC call using private AsyncLocalStorage. Record bounded metadata only; no snapshot bodies, heap profiler or GC.",
+  "workGate": "Each desktop history.undo must invoke exactly1querySnapshot on the real owner; exactly1actual snapshot for that owner must start after undo lock release and settle within that query. Its context may belong to the history command or an earlier overlapping explicit query. A phase count0requires observed different query context; phase count1must match the observed actual projection. Preserve all originalphase assertions and the one-projection work target.",
+  "coverage": "Repeat original0and864 GUI56actions each with the private registry export/probe. Keep all source/history/receipt checks and zero full-list reads; bind observers/builds. Standaloneactualregistry8undo/redo count checks andH06concurrentquery regression remain unchanged.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

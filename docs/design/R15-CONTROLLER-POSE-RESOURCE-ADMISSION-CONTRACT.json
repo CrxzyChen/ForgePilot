@@ -1,0 +1,10 @@
+{
+  "version": "r15-controller-pose-resource-admission/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-02",
+  "status": "FROZEN_BEFORE_RUNTIME_RESOURCE_FIX",
+  "source": "The existing native-controller-pose/1 encoded resource budget remains256KiB,16bones,up to128nodes,threeclips and up to32tracks perclip. Root source admission and RootDriver must use a bounded resource serializer. An engine cold resource is not an ordinary SDK component value.",
+  "ordinaryValues": "Keep the existing ordinary SDK64KiB conservative charge,4096nodes and32depth policies unchanged. Controller/event/action scalar state and guest writes retain their existing limits. Do not expand the world or VM value allowance to admit resources.",
+  "baseline": "Freeze a fresh actual game-project/9,render1,controller3/source7 project with512static drawables,32actors,128skin bindings,16bones,threeclips each32tracks and1536corners/fourGLB resources. Confirm actual Runtime rejects SDK_VALUE_LIMIT although the encoded root pose resource is below256KiB. Bind its exact source and binary; do not rerun this failure baseline after implementation.",
+  "qualification": "Admit that same fresh topology through actual Runtime after using bounded cold pose resource serialization. Preserve the whole original Rust test identities/assertions and all explicit112ignored cases. Oversized pose resources, malformed tracks/state/pins reject before stepping; ordinary oversized SDK writes remain rejected. Then qualify the32actor600Tick journey and complete save separately. This fix does not grant Studio/Player rendering or parent frame budget acceptance."
+}

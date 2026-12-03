@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,dirname,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/check-gpu-raster-lifetime.mjs');let code=readFileSync(source,'utf8');const edits=[];
+const replace=(before,after)=>{assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});};
+replace("'gpu-raster-lifetime','ACTUAL_ALLOCATION_FAILURE_PENDING_CLOSE_AND_DEVICE_LOSS_PROTOTYPE_ONLY'","'gpu-morph-lifetime','MORPH_CERTIFICATE_ALLOCATION_FAILURE_PENDING_CLOSE_AND_DEVICE_LOSS_PROTOTYPE_ONLY'");
+replace("'artifacts/engine-product/N08/gpu-raster-lifetime-'","'artifacts/engine-product/N08/gpu-morph-lifetime-'");
+replace("metafile:true,logLevel:'silent'});",`metafile:true,logLevel:'silent',plugins:[{name:'morph-certificate',setup(b){b.onLoad({filter:/gpu-raster-lifetime-probe\\.mjs$/},args=>{let text=readFileSync(args.path,'utf8');const from="import {GpuOutputSummaryPrototype} from './gpu-output-raster-summary-prototype.ts';";assert.equal(text.split(from).length,2);text=text.replace(from,"import {GpuMorphCertificatePrototype as GpuOutputSummaryPrototype} from './gpu-morph-certificate-prototype.ts';");const old="pixels[23]=1;";assert.equal(text.split(old).length,2);text=text.replace(old,old+"for(const at of[0,16]){pixels[at+4]=1;pixels[at+9]=1;pixels[at+11]=1;pixels[at+12]=1;}");return{contents:text,loader:'js',resolveDir:${JSON.stringify(resolve('scripts/engine-product'))}};});}}]});`);
+replace('[import.meta.filename,resolve(',`[import.meta.filename,${JSON.stringify(import.meta.filename)},${JSON.stringify(source)},${JSON.stringify(resolve('docs/development/contracts/N08-GPU-MORPH-CERTIFICATE.json'))},resolve(`);
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,prefix,_q,p)=>prefix+JSON.stringify(pathToFileURL(resolve(dirname(source),p)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/gpu-morph-lifetime-adapter-')),generated=join(out,'check.mjs');writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),edits,generated,generatedSha256:hashFile(generated)},null,2));await import(pathToFileURL(generated).href);

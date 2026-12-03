@@ -1,0 +1,25 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-render-work/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "command": "node scripts/check-r10-native-render-work.ts",
+  "fixture": {
+    "drawables": 512,
+    "cameras": 1,
+    "resources": 512,
+    "movingObjects": 1,
+    "updates": 32
+  },
+  "expectations": [
+    "Initial projection sorts object order and immutable resource catalog once",
+    "32 transform-only updates each convert one object, sort neither object order nor resources, and preserve static entry, camera array and resource array identity",
+    "Encoder skips identical arrays without entry visits; equal-order drawable updates visit 512 entries once and emit exactly one changed drawable with no order list",
+    "Structural insertion and removal rebuild ordering, match a fresh projection, and preserve old immutable snapshots",
+    "Modeled object order changes rebuild ordering; an order change followed by a render error cannot poison the cached ordering used after recovery",
+    "Unsupported render component hides the frame; correction recovers exact payload without stale ordering",
+    "Real direct and Worker native sessions retain equivalent payloads through input advance and checkpoint restore"
+  ],
+  "evidence": "artifacts/r10-native-render-work-v1/run-*/result.json",
+  "scope": "Presentation work counts and correctness, no GPU/OS input or lifecycle memory qualification",
+  "qualification": "NOT_RUN"
+}

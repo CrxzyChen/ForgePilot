@@ -1,0 +1,24 @@
+{
+  "identity": "n08-pose-dependency-input-abba/1",
+  "status": "FROZEN_BEFORE_SAMPLING",
+  "createdAt": "2026-10-21T02:12:03.879694+00:00",
+  "order": [
+    "A1",
+    "B1",
+    "B2",
+    "A2"
+  ],
+  "control": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-bVtlc5\\prepared.json",
+  "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-pFsZ4F\\prepared.json",
+  "samplesPerWindow": 120,
+  "gate": "Each B P95<=100ms and<=mean(A1,A2 P95)+5ms. Stop on collection failure or B absolute failure; no favorable resampling. Keep all original input/publication/pixel/ledger/audio/PID assertions. Require actual changed-input pose consumption, max1 candidate and0 afterstop.",
+  "scope": "1198objects/32actors; bounded observers in both builds. Workbench-to-capturePage1pixelPNGdecode upper bound, not physical latency. No heavy work during timing.",
+  "hashes": {
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-bVtlc5\\prepared.json": "5d714a7a05f8f186b62ebcb68c1a39e15588f0a170cd7c6f7540bad9edced0c9",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-pFsZ4F\\prepared.json": "800295ec2cd18c93bec5ee5d414060e8db9393db183ddcdd88c8c7ffc48b2c36",
+    "D:\\game-creator\\scripts\\engine-product\\capture-pose-dependency-input.mjs": "724e04cf3977016e6eee16667ddf642cb32292bcb9b96d2f8c202c9efb1959e3",
+    "D:\\game-creator\\docs\\development\\contracts\\N08-POSE-DEPENDENCY.json": "6b47d6c39fee4f8dfea280191fab3165639b5954989af7d71aea239c1b79b82c",
+    "D:\\game-creator\\docs\\development\\contracts\\N08-POSE-DEPENDENCY-INPUT-BUILD-METHOD.json": "77c9480f9099592d087648c22fb91b2b9ef5f5260a7ca15b3fffd93db76e7447"
+  },
+  "qualification": "NOT_RUN"
+}

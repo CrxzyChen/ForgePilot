@@ -1,0 +1,26 @@
+{
+  "identity": "r17-history-parse-reuse/1",
+  "status": "FROZEN_BEFORE_REPAIR",
+  "sourceBefore": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-history-parse-reuse\\prepared-wscu27fo\\history-before.ts",
+    "sha256": "261982dfaf7d6a88a38fbffab8ebee04c003f03e4135e7f1762628cb0774f1f9"
+  },
+  "target": "D:\\game-creator\\studio\\workspace\\history\\index.ts",
+  "diagnostic": "artifacts/engine-functional/r17-control-memory-diagnostic/run-okmak8a6/analysis.json",
+  "work": "Repeated reloads of byte-identical canonical history perform zero full-file string reads/JSON parses after the initial load. Every reload still checks all file bytes with one owned64KiB reusable buffer. A changed file may require a streamed hash plus full parse read.",
+  "invalidation": "Digest belongs to one WorkspaceHistory. Invalidate before append/moveCursor and before exposing entryAt/activeEntry references. Deletion,read failure,malformed/invalid schema reset cached identity. Hash the actual parsed bytes on a miss to avoid read-between-check races. No mtime-only reuse or additional history-content copy.",
+  "cases": [
+    "original independent oracle",
+    "unchanged repeated reload work",
+    "same-size same-mtime external edit",
+    "delete,recreate,invalid JSON/schema",
+    "entryAt/activeEntry alias mutation reset on reload",
+    "append input alias mutation reset on reload",
+    "cursor changes and failed saves",
+    "memory-only history unchanged",
+    "separate owners",
+    "hash/read race cannot poison cache"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

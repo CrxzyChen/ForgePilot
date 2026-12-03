@@ -1,0 +1,32 @@
+{
+  "version": "r10-ui-player-list/1",
+  "fixture": "tests/fixtures/r10-ui-source/list.ui.json",
+  "runner": "python -X utf8 scripts/check-r10-ui-player-window.py --list --size WIDTHxHEIGHT",
+  "physicalSizes": [
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "dpi": "Use actual OS DPI; record it, do not change user display settings or claim other DPI values.",
+  "sequence": [
+    "Pause simulation",
+    "100 Tab traversals, activate first and last row with Enter",
+    "Click last row",
+    "Wheel to first row and click it",
+    "Wheel back to last row",
+    "Resume and capture 120 frames"
+  ],
+  "assertions": [
+    "first action contributes 1, last action contributes 100: actor x=202",
+    "4 accepted/applied game events; zero rejected",
+    "210 UI accepted and consumed events, 4 bound activations",
+    "one document parse; final actual viewport matches selected client size / DPI",
+    "final screenshot shows rows 096-100 without out-of-panel text"
+  ],
+  "qualification": "NOT_RUN"
+}

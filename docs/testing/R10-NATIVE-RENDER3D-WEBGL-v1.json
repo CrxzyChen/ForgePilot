@@ -1,0 +1,10 @@
+{
+  "acceptanceId": "P61-04",
+  "fixtureRevision": "native-render3d-webgl/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "input": "Snapshot and GPU capture from check-r10-native-render3d.ts, three colored cubes with hierarchy and affine transforms",
+  "expectations": "Actual Electron drawWebGl3D: three hit regions, no GL errors, >400 foreground pixels; compare to Player at matching capture dimensions, mask IoU >=0.98 using summed RGB distance from background >24. Shading equality is not claimed.",
+  "commands": ["node scripts/check-r10-native-render3d-webgl.ts <native-render3d-artifact-directory>"],
+  "report": "artifacts/r10-native-render3d-webgl-v1/run-*/result.json",
+  "qualification": "NOT_RUN"
+}

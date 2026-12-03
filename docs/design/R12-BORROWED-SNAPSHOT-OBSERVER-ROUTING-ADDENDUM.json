@@ -1,0 +1,25 @@
+{
+  "identity": "r12-borrowed-snapshot-observer-routing/1",
+  "frozen": true,
+  "repair": "docs/design/R12-BORROWED-SNAPSHOT-FIELDS-CONTRACT.json",
+  "original": {
+    "scripts/engine/check-r15-player-same-process-cycles.ts": "5550f0537baf7041dfe73abea1ef0dd880c0cb3fbc4070c9dc8f85f06971bd9e",
+    "scripts/engine/check-r15-software-shadow-masks.ts": "a8668d8d8a79ca866504f628ea8b2c08149eee82a49175006bac50f7d15157fd"
+  },
+  "snapshots": "artifacts/engine-functional/r12-borrowed-snapshot-observer-routing-before/v1",
+  "jobs": [
+    {
+      "script": "scripts/engine/check-r15-player-same-process-cycles.ts",
+      "old": "r15-player-cycle-observer/v4",
+      "next": "r15-player-cycle-observer/v5"
+    },
+    {
+      "script": "scripts/engine/check-r15-software-shadow-masks.ts",
+      "old": "r15-shadow-mask-observers/v5",
+      "next": "r15-shadow-mask-observers/v6"
+    }
+  ],
+  "reason": "Player main changed by source-proven borrowed field access. Generate new diagnostic sources from current main using unchanged preparers; preserve previous versions and receipts.",
+  "unchanged": "All original cases, assertions, neutral fixture sizes, repeats, input/cycle/shadow operations, thresholds and source reverse checks. Only generated artifact routing and provenance input additions change.",
+  "qualification": "NOT_RUN_REQUIRES_CURRENT_BUILD_AND_FULL_ORIGINAL_CASES"
+}

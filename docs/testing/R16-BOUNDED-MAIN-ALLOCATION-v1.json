@@ -1,0 +1,12 @@
+{
+  "identity": "r16-bounded-main-allocation/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "sourceGate": "artifacts/engine-functional/R16/bounded-observer-workbench/run-ZMyjY3/result.json",
+  "question": "After completed observer histories have been removed, current39 records still show main heap capacity growth (same-DPI median +7.88/+24.13/+25.38 MiB) without matching live-heap growth in all groups. Identify current main allocation callsites and natural GC/space evolution before choosing another implementation change. Historical pre-bounded profiles do not establish current attribution.",
+  "method": "Reuse the exact source-bound current application, bound original fixture files and bounded39 probe. Fixed18-cycle diagnostic with all original40 assertion calls and per-cycle120 distinct composed captures,32 voices, DPI transitions and retirement. Reuse existing main residency instrumentation: interval65536/stack32, collected major/minor objects included, cumulative profiles after cycles5/11/17, natural GC bounded8192, heap spaces after original close boundaries. Capture referenced script sources only after final sampling, maximum512 scripts/64MiB. Stream original records and reconstruct only after child termination.",
+  "limits": "Diagnostic profiler and profile writes perturb allocation and scheduling. Cumulative sampled bytes are not retained objects, residency or proof of a leak. No forced GC, heap snapshot, budget change, adaptive extension, cold/warm baseline shift, product edit, installation/publication or active-client restart. This does not qualify memory, GPU or any whole formal case. Second physical endpoint remains deferred.",
+  "cycles": 18,
+  "childDeadlineMs": 480000,
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,19 @@
+{
+  "identity": "n08-instance-row-reuse/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": {
+    "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-primitive-instance-pool.ts",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\instance-row-reuse-before-j41y19z3\\studio-primitive-instance-pool.ts",
+    "sha256": "1bfc8d038f81a11eb332f96b81a3698c200fa870bbcd7f38816408b944ed7595"
+  },
+  "basis": "artifacts/engine-product/N08/ready-task-presentation-progress-jakjl63e/result.json",
+  "change": "Keep all existing input IDs/numeric/budget admission. Compare privately copied rows once before touching GL. If shape/order and all20-lane records are identical, mark live and return existing buffer without binding/query/upload/copy. If same shape but changed records, use existing bufferSubData ranges and copy only those ranges into the alreadyowned CPU array; retain owned ID array. Shape changes retain full original upload/copy. No matrix/visibility cache or scheduling changes.",
+  "bounds": "Same64rows,16MiBcombined budget and GPUallowance. Changed-offset list exists only for dirty same-shape rows and has at mostids.length numbers, replacing the larger whole float/ID copies; no persistent history. Preserve exact signedzero comparisons, finite checks before anyGPUwrite, failure deletion/accounting, foreignbinding and lifecycle.",
+  "required": [
+    "Frozen original vs candidate actual GPU bytes and reports for cold/unchanged/single-row/all-row/reorder/count changes and caller mutation",
+    "Null/storage/upload failures, invalid late numeric/ID/duplicate/budget inputs, inactive retirement/clear/dispose and foreignbinding",
+    "Count actual pool GL calls and source-bound CPU allocations without claiming timing from mocks",
+    "Actual Game/Scene PNG/input/device lifecycle and ordinary120input before claiming adoption; retain all failures and100msbudget"
+  ],
+  "qualification": "NOT_RUN"
+}

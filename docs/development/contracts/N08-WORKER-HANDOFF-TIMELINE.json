@@ -1,0 +1,55 @@
+{
+  "identity": "n08-worker-handoff-timeline/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "createdAt": "2026-10-21T00:20:00.091427+00:00",
+  "basis": "artifacts/engine-product/N08/worker-ordinary-final-verification.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-client.ts",
+      "sha256": "6ceee7f33c949d33c47263e0c28400f06008373c1643b97c787cb5a13d7489d8"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-server.ts",
+      "sha256": "0fe0792cc17f6d587b8804f3cac56c28e4857335ef3703c2315f3f3fc0f1b70d"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-presenter.ts",
+      "sha256": "29295cb15c8b34fa5893b0d57a8bcaeb899ce8d8202090822b2043ff718be367"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-picture-consumer.ts",
+      "sha256": "afc7dc02a4c3374fdab8764213d1c11698f357d493052a57a0b10258eebb7053"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    }
+  ],
+  "candidate": "artifacts/engine-product/N08/worker-ordinary-candidate-jh2MOB/manifest.json",
+  "scope": "Diagnostic-only full ordinary rejected candidate. No new benefit trial and no adoption. Record bounded events for picture serials600..901; analyze601..900. Same1198object/native-run-loop/4200callback collector retains lifecycle checks.",
+  "trace": {
+    "clock": "performance.timeOrigin+performance.now in each realm; order validates cross-realm comparisons",
+    "capacityPerRealm": 16384,
+    "columns": [
+      "event",
+      "epochMilliseconds",
+      "pictureSerial",
+      "submission",
+      "tick",
+      "info"
+    ],
+    "bytesPerRealm": 786432,
+    "transport": "Export after capture/retirement only; no per-event IPC or GPU extra waits"
+  },
+  "invariants": [
+    "No scheduler changes, tasks, RAF replacement, extra input, GPU polls or protocol admission relaxation.",
+    "Trace overflow/identity discontinuity/missing event or negative cross-realm transport beyond0.5ms invalidates analysis.",
+    "Whole preparation duration is CPU work plus existing GPU waits; do not report it as pure GPU/driver time.",
+    "Prior A/B41.2147percent regression remains authoritative rejection regardless of traced-window rate."
+  ],
+  "qualification": "DIAGNOSTIC_ONLY"
+}

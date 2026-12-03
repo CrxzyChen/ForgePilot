@@ -1,0 +1,10 @@
+{
+  "identity": "r16-legacy-callback-relay-diagnostic/1",
+  "status": "FROZEN_BEFORE_ALLOCATION_COMPARISON",
+  "baseline": "Actual current production preload onRuntimeState decoder/subscription and contextBridge callback, plus identical scalar diagnostic completion API in both arms.",
+  "candidate": "Test-only preload specialization keeps original IPC subscription, full decoder, refresh and full RuntimeSessionSummary values. Relay complete decoded states over a native MessageChannel to the same original main-world callback, installed with contextBridge.executeInMainWorld. No product changes. The installed Electron44.1.1 identity probe confirmed callback roundtrip preserves reference identity; this must also pass in the full comparison.",
+  "workload": "Existing hash-bound historical real Workbench128-packet capture, with32audio voices and replace/reuse. Current original decoder in preload and Node oracle. Three independent baseline and three relay parents inAB/BA/AB order. Each warm128complete values must deep-equal oracle; then30batches3840full callbacks. Same maximum128outstanding messages and batch confirmation. Cancellation after measurement must suppress128additional publications.",
+  "sampling": "32768byte/32frame cumulative renderer sampling includes naturally collected major/minor objects. No forced GC. Full source and generated specialization binding, raw samples, PID+birth, actual packet coverage and cancellation counts retained.",
+  "limits": "No RSS or ordinary Workbench qualification and no API adoption. This experiment does not yet cover cancel-before-handoff, listener exceptions, timeout, authorization, bounded production backlog or binary controller delta. Future adoption requires a separate frozen contract and failure baseline preserving all legacy API values and ownership semantics. Historical capture source binding is not asserted current; captured packet artifact hash is verified, current decoder/preload sources are separately bound.",
+  "reference": "https://www.electronjs.org/docs/latest/api/context-bridge"
+}

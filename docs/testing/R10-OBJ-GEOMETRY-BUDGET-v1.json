@@ -1,0 +1,15 @@
+{
+  "acceptanceId": "P60-02",
+  "fixtureRevision": "obj-geometry-budget/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "limits": {"sourceBytes":8388608,"recordsPerKind":262144,"expandedVertices":1048575,"viewportCombinedStaticGpuBytes":402653184},
+  "commands": ["node scripts/check-r10-obj-geometry.ts", "cargo test -p ai-game-player --bin ai-game-player obj_geometry_budgets --offline", "node scripts/check-r10-native-render3d-webgl.ts <OBJ-run>"],
+  "expectations": [
+    "Both parsers reject oversized source, excess records and expanded vertices before unbounded output growth; exact vertex boundary succeeds",
+    "Invalid and non-finite positions fail; valid negative position indices resolve correctly",
+    "OBJ GPU allocation charges retained geometry together with existing GLB and texture budget, including cache-hit frames",
+    "Existing real OBJ WebGL/Player geometry comparison remains above the frozen 0.98 IoU threshold"
+  ],
+  "qualification":"NOT_RUN",
+  "limitations":"Per-resource geometry admission and viewport static GPU estimates; no Player aggregate GPU budget, total process memory, device-loss or complete lifecycle qualification"
+}

@@ -1,0 +1,28 @@
+{
+  "version": "r10-native-navigation-obstacles/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Atomic bounded box-obstacle batches on cached static compact heightfield; engine-owned destination-preserving replanning from actual agent anchors",
+  "basis": ["R10-NATIVE-NAVIGATION-CORE-v1.json", "R10-NATIVE-NAVIGATION-FOLLOW-v1.json"],
+  "limits": {"obstacles": 16, "changesPerBatch": 16, "dynamicGridCells": 16384, "dynamicSpans": 16384, "areaMarkSpanUpperBound": 262144, "replannedAgents": 128},
+  "semantics": [
+    "Versioned semantic obstacle IDs with finite ordered axis-aligned bounds; unsupported size, duplicate operations, unknown removals and stale revision reject before mutation",
+    "Obstacles use cached pre-erosion static compact heightfield; no source rerasterization for obstacle-only changes",
+    "Boxes mark vertical agent-overlap spans before radius erosion; dynamic update cost includes a bounded compact clone and derived mesh rebuild, not just changed cells",
+    "Identical obstacle content performs no mesh rebuild, version change or path replan",
+    "All pending/searching/ready/failed destinations replan from supplied current physical anchors; cancelled requests stay inactive",
+    "Successful replacement invalidates every old mesh token and returns new tokens in semantic agent order; destination versions stay unchanged",
+    "Missing, extra, duplicate or invalid active-agent anchors reject atomically; failed mesh generation preserves old navigation state",
+    "Source geometry replacement preserves current obstacles or rejects atomically if incompatible",
+    "This core update is synchronous and must be integrated off input dispatch; it is not yet host responsiveness or performance qualification"
+  ],
+  "checks": [
+    "Open 12x10 map: add box x=[5,7],z=[2,7],y=[0,2], replan and arrive around real matching physical wall within follow-v1 limits",
+    "Remove box restores direct path; no-op upsert preserves token, path and all work counters",
+    "Box spanning x=[5,7],z=[0,10] yields Unreachable; removal restores reachability without source rerasterization",
+    "Three fresh worlds produce identical obstacle revision, path, physical trace and counters",
+    "Cancel stays inactive across update; continuous target replacement preserves only current target",
+    "Invalid/missing anchors, stale updates, unsupported budget and invalid boxes leave prior path and counters unchanged",
+    "Full-map obstruction generation failure preserves prior path and obstacle catalog"
+  ],
+  "qualification": "NOT_RUN; no tile-local update claim, ordinary SDK/host scheduling/save/AI and representative performance remain required"
+}

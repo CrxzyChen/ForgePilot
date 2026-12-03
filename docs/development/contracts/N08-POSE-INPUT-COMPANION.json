@@ -1,0 +1,17 @@
+{
+  "identity": "native-pose-input-companion/1",
+  "status": "FROZEN_NOT_RUN",
+  "task": "N08-07-A3",
+  "scope": [
+    "Derive the existing neutral mixed1198-object/1153-drawable scene with32actors and128controlleroutputs. Keep cameras,geometry,resource files,clocks,morphs,events,physics,navigation,UI,audio and all original script work.",
+    "Add a numeric semantic render:pose action bound to KeyD. Each Tick writes only actor:0 instance:deformation targetX to -0.75 or+0.75 through the existing writable SDK field. Highlight the four existing actor:0 parts with constant magenta material; the input never writes material or object transform.",
+    "Visual calibration first: actual posted input on ordinary Player, bounded retained screenshots, actual sourceTicks>=720, confirm distinguishable geometry through the unchanged full IK/retarget/skinning/render chain. Calibration is NOT a latency PASS.",
+    "Freeze visible landmark selection after inspecting actual two-state screenshots; require hold/no-input negative controls and120alternatingposted transitions per latency run with3repetitions. P95<=100ms. Preserve normal32actors/128outputs and0retainedoutputs afterclose assertions where available.",
+    "Use native and actual Studio ordinary entry, with process birth/handle and occlusion ownership checks; retain failures. Report material input and pose input separately. No physical keyboard/photon claim or lowering frame workloads to pass."
+  ],
+  "sourceHashes": {
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-yFn6AX\\prepared.json": "0689231c8883b042fd485d33ddc69d3e3e75b730a18efc93b6576bded2aa7912",
+    "D:\\game-creator\\target\\release\\ai-game-player.exe": "e467998e6c4840fe6f2a772224ea44291689fcb6bb1e37d9bdade60c395b20d1",
+    "D:\\game-creator\\scripts\\engine\\check-controller-input-pixel-window.py": "6778e24311c40f02ddbb772c614a7e393fe188f6126be6edf2eb76b4091ca4e1"
+  }
+}

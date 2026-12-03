@@ -1,0 +1,65 @@
+{
+  "identity": "r15-material-projection/1",
+  "parent": "docs/design/R15-MATERIAL-SOURCE-CONTRACT.json",
+  "frozen": true,
+  "remainingDecisions": [],
+  "typeAlias": "RuntimeDrawableProjection",
+  "property": "materialBinding",
+  "optional": true,
+  "propertyType": "import('./native-material-binding.ts').NativeMaterialBinding",
+  "schemaPointer": "/$defs/Drawable/properties/materialBinding",
+  "schemaProperty": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "mode",
+      "alpha",
+      "cutoff",
+      "metallic",
+      "roughness",
+      "doubleSided"
+    ],
+    "properties": {
+      "mode": {
+        "enum": [
+          "pbr",
+          "toon"
+        ]
+      },
+      "alpha": {
+        "enum": [
+          "opaque",
+          "mask"
+        ]
+      },
+      "cutoff": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "metallic": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "roughness": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "doubleSided": {
+        "type": "boolean"
+      },
+      "normalTexture": {
+        "$ref": "#/$defs/AssetReference"
+      },
+      "metallicRoughnessTexture": {
+        "$ref": "#/$defs/AssetReference"
+      }
+    }
+  },
+  "beforeTyped": "7410b4a8dc7a8977825924d860e73c405cabdd4743c516ebeefd5f59bf5e2a27",
+  "beforeSchema": "7efa9a7b4620c94f619ca5c9feec09b37709f2273c6994f454271e6ee5d5ea30",
+  "scope": "Only optional detached semantic material property. No SDK operations, device handles, changed existing layout or fabricated support. Consumer admission remains independent.",
+  "qualification": "NOT_RUN"
+}

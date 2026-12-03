@@ -1,0 +1,14 @@
+{
+  "version": "r10-capability-scenario-cleanup/1",
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "cases": ["pre-aborted", "template-failure", "mcp-start-failure", "mcp-restart-failure", "mcp-close-failure", "first-request-cancel", "reopened-request-cancel", "third-process-request-cancel"],
+  "expectations": [
+    "Every case rejects with its injected failure or original cancellation reason; no successful result is emitted",
+    "Every created actual MCP client closes exactly once and its process no longer exists when the scenario settles",
+    "ProjectManager closes once after initialization begins; pre-aborted invocation creates no manager or child",
+    "Every observed disposed registry is disposed once; cancellation and finally do not double-dispose the same registry"
+  ],
+  "limits": "Source lifecycle fault injection with real MCP children; not installed owner crash recovery, transaction interruption atomicity or performance qualification. Close failure is injected after the actual child has closed."
+}

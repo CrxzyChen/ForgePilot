@@ -1,0 +1,137 @@
+{
+  "identity": "r16-closing-work-counter-assembly/1",
+  "date": "2026-10-10",
+  "status": "FROZEN_BEFORE_FIRST_EXECUTION",
+  "parentClosing": "artifacts/engine-functional/R16/P86-02/run-bu0j6lpg/result.json",
+  "measurement": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+  "criteria": "docs/testing/ROUND-16-CRITERIA.md",
+  "criteriaSha256": "23fd1f2f6ef4b567baa4f2e8eecddc1f48116c442f87ed91a505c90eca4f0cf2",
+  "currentFunctionalReadmission": {
+    "path": "artifacts/engine-functional/R16/P86-01/run-v4-dbfj7vm5/result.json",
+    "sha256": "d3a2ce46ef0f6ea3d8fce455acb89bad8025d5a8c4640284bf3f7db6801ddd95"
+  },
+  "receipts": {
+    "studioUi": {
+      "path": "artifacts/engine-functional/r16-p85-ui-resource-cycles/audit-w9_dderp/result.json",
+      "sha256": "d4d04f1db620033bd3405f6b3da8dc3895cba7c214f47c9324279cda4751b02f",
+      "status": "PASS",
+      "caseIds": [
+        "original-control-workload-counter-and-source-scope",
+        "counter-assessor-rejection-controls",
+        "observer-original-return-error-promise-and-bounded-recording",
+        "current-nine-warm-thirty-measured-original-workload-and-resources"
+      ]
+    },
+    "nativeUi": {
+      "path": "artifacts/engine-functional/r16-native-ui-resource-frames/audit-ja6ukhn0/result.json",
+      "sha256": "4f1385fd7b57760135b6c465f4b5223e9e80f0b18ab678dd21bbf4777f747402",
+      "status": "PASS",
+      "caseIds": [
+        "original-three-cycle-reference-and-isolated-native-measurement-control",
+        "native-resource-assessor-rejection-controls",
+        "current-native-thirty-cycle-original-workload-and-all-present-resource-coverage"
+      ]
+    },
+    "nativeAudio": {
+      "path": "D:/game-creator/artifacts/engine-functional/r16-native-audio-work/prepared-v2-qpkt6fa0/pair-v2-0gekdvek/audit-v2-43zreip9/result.json",
+      "sha256": "5fd148d2a5d82e36f9f60adb286c17b8bc47d55842bb1037d0d12065b3820ff2",
+      "status": "PASS",
+      "caseIds": [
+        "off-original-nine-clock-cases",
+        "off-original-fifteen-sound-cases",
+        "disabled-work-records-and-summary-absent",
+        "on-original-nine-clock-cases",
+        "on-original-fifteen-sound-cases",
+        "actual-ordinary-work-and-retired-mixer-sources",
+        "exact-bounded-work-wire",
+        "actual-native-port-terminal-owner-and-pcm",
+        "nine-corrupted-full-work-evidence-rejections",
+        "same-ordinary-executable-and-endpoint-only-new-flag-differs"
+      ]
+    },
+    "studioAudio": {
+      "path": "D:/game-creator/artifacts/engine-functional/r16-scheduled-audio-cohort/product-adopted-1shhxl5r/source-readmission-hix3ac2p/result.json",
+      "sha256": "c6fa0ae6e505c2e2efc51865502c2bbd0a2ccdc83c60fb0dd559974220f01578",
+      "status": "PASS",
+      "caseIds": [
+        "off-current-scheduled-clocks-and-actual-pending-input-ack",
+        "on-current-scheduled-direct-clocks-and-source-work",
+        "unaffected-original-ui-and-current-audio-hook-applicability",
+        "current-default-output-and-real-dependency-guard",
+        "original-six-and-five-scheduled-corruption-controls"
+      ]
+    },
+    "runtime": {
+      "path": "artifacts/engine-functional/R16/runtime-process/run-N1rgXB/result.json",
+      "sha256": "80502f28e5920376f2bf3e686f654e935daf3797e9557967747ec802c364920d",
+      "status": "PASS",
+      "caseIds": [
+        "batch-1-repetition-0-observed-false",
+        "batch-1-repetition-0-observed-true",
+        "batch-1-repetition-1-observed-false",
+        "batch-1-repetition-1-observed-true",
+        "batch-1-repetition-2-observed-false",
+        "batch-1-repetition-2-observed-true",
+        "batch-4-repetition-0-observed-false",
+        "batch-4-repetition-0-observed-true",
+        "batch-4-repetition-1-observed-false",
+        "batch-4-repetition-1-observed-true",
+        "batch-4-repetition-2-observed-false",
+        "batch-4-repetition-2-observed-true",
+        "batch-8-repetition-0-observed-false",
+        "batch-8-repetition-0-observed-true",
+        "batch-8-repetition-1-observed-false",
+        "batch-8-repetition-1-observed-true",
+        "batch-8-repetition-2-observed-false",
+        "batch-8-repetition-2-observed-true"
+      ]
+    }
+  },
+  "sourceProjections": [
+    {
+      "source": "D:\\game-creator\\studio\\electron\\renderer\\native-audio-output-v2.ts",
+      "originalHash": "3aecfec6027ba7aec5da835b8d51d292209fde92495990a008efc77e08229c98",
+      "currentHash": "e5a1016e927a723f2daf52f6eb9cef44f09b49b759c8b1fa8d5bb20b6128a269",
+      "originalSnapshot": "D:\\game-creator\\artifacts\\engine-functional\\r16-scheduled-audio-cohort\\product-adopted-1shhxl5r\\before-0.ts",
+      "scope": "Only adopted audio scheduling modules. Fresh scheduled devices/output and current P86 functional proof bind the syntax-equivalent candidate. Unchanged UI resource/layout/glyph/image owner counts remain applicable; old whole window timings or RSS are not admitted."
+    },
+    {
+      "source": "D:\\game-creator\\studio\\electron\\renderer\\native-audio-web-device-v2.ts",
+      "originalHash": "d0edad8217be416691132f21518092ca3a8aa19e90e3d3d9d2f0255bfb822ead",
+      "currentHash": "4bab988a36ec2560a50cae42f61a9627ba95a06f7a412da90c2d75ff6d317b7d",
+      "originalSnapshot": "D:\\game-creator\\artifacts\\engine-functional\\r16-scheduled-audio-cohort\\product-adopted-1shhxl5r\\before-1.ts",
+      "scope": "Only adopted audio scheduling modules. Fresh scheduled devices/output and current P86 functional proof bind the syntax-equivalent candidate. Unchanged UI resource/layout/glyph/image owner counts remain applicable; old whole window timings or RSS are not admitted."
+    },
+    {
+      "source": "studio/electron/preload.ts",
+      "originalHash": "9d3cd79b6b1fa22827b160f9b14bd0b1dc762dba5f34b1f4f9085bd0a6a01bce",
+      "currentHash": "f0d407db1fd3377a62462b21b285414dc38a9149291d351b2ad60d741a8fb23e",
+      "originalSnapshot": "artifacts/engine-functional/R16/ui-subscription-failure-ownership/run-AGO1f6/inputs/23",
+      "scope": "Exact failed-watch listener cleanup with five fresh actual whole-preload Electron controls. Successful publication/ACK path preserved; old complete window timing/memory is not readmitted."
+    }
+  ],
+  "administrativeInputsOutsideCounterScope": [
+    "docs/design/ENGINE-FUNCTIONAL-PLAN.json",
+    "lib/roadmap.ts"
+  ],
+  "studioRaw": "D:\\game-creator\\artifacts\\engine-functional\\r16-p85-ui-resource-workbench\\run-3A4KwS",
+  "nativeRaw": "artifacts/engine-functional/r16-native-ui-resource-frames/full-g42940lr/measured",
+  "assessmentSources": [
+    "scripts/engine/check-r16-ui-resource-cycles.py",
+    "scripts/engine/run-r16-p85-ui-resource-cycles.py",
+    "scripts/engine/check-r16-native-ui-resource-frames.py",
+    "scripts/engine/run-r16-native-ui-resource-frames.py"
+  ],
+  "fpMapping": {
+    "FP-01": "18 ordinary runtime session raw ledgers: one module compilation, no hot new full-world snapshots.",
+    "FP-02": "Frozen original work/budget vector and real guest/runtime operations. This does not establish every SDK operation cost.",
+    "FP-03": "30052 Studio applications and12251 native live frames: current source-scoped leaf/layout/owner counters. List-scroll scope remains separate.",
+    "FP-05": "Current Studio/native glyph/image/PCM counts and retirement; unchanged static-image GPU upload and full device-switch evidence remain separately unqualified.",
+    "FP-06": "Existing current P86 off/on actual pending-I/O input evidence; this counter assembly adds no new timing qualification.",
+    "FP-07": "Current P86 six-window off/on functional parity; this counter assembly adds no complete numerical neutrality.",
+    "FP-08": "Current ordinary SDK/Workbench/Release Player functional proof; source-equivalent native resource observer is explicitly separate from unmodified default executable."
+  },
+  "scope": "Read-only reaggregation of the exact previously captured owner/cost scopes. Preserve every original work metric, unknown row and bound. Do not claim full C2/FP/host/window/device/memory qualification, infer a zero from missing observations, alter raw artifacts or rerun windows.",
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

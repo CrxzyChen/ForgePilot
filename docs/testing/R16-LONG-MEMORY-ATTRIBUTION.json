@@ -1,0 +1,11 @@
+{
+  "identity": "r16-long-memory-attribution/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "qualification": "NOT_RUN",
+  "parent": "docs/testing/R16-UI-AUDIO-CYCLE-MEASUREMENT.json",
+  "reason": "Current ordinary 30-cycle run-KpXnEn exceeds the original RSS budget after the six-cycle candidate passed. Main memory remains below its first closed sample while renderer and GPU grow. Coarse performance.memory cannot establish whether these are live allocations or reserved capacity.",
+  "hypothesis": "Late renderer growth is predominantly allocator capacity rather than increasing live JS, backing stores or DOM ownership. Falsify this explanation if precise live/backing/DOM observations or detailed allocator used sizes grow with the late RSS step. GPU transfer capacity is a separate observed candidate; shared aliases must not be added together.",
+  "protocol": "Reuse the complete hash-verified current 30-cycle Workbench build and fixture. Keep all original 30 workloads and assertions, original first-warm baseline and all fixed OS observations. Add precise Runtime.getHeapUsage and Memory.getDOMCounters after each original closed observation; take nondeterministic detailed Chromium memory dumps after closed cycles 1,10,20,30. Dump OS observations are additional diagnostic boundaries, never replacements. Preserve all raw data and compare V8 used versus capacity, backing storage, DOM and named native allocator sizes at each stage.",
+  "constraints": "No product flags, forced GC, heap snapshots, cache clears, baseline inflation, process exclusions or new workload variants. Tracing can perturb timing and memory; this run provides attribution only and cannot qualify RSS or R16. Do not rerun unchanged repetitions after a failed parent. A capacity diagnosis alone does not authorize a startup-policy change without throughput/input/larger-workload qualification.",
+  "decision": "Use complete untraced run-KpXnEn for the original acceptance verdict. If attribution is inconclusive, record that explicitly and avoid claiming a leak, nursery cause or fix. Formal progress remains unchanged."
+}

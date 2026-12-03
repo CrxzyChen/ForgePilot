@@ -1,0 +1,12 @@
+{
+  "type": "render:stream-cell",
+  "label": "Static World Resource Cell",
+  "fields": [
+    {"name":"version","type":"string","default":"native-static-stream-cell/1","constraints":{"enum":["native-static-stream-cell/1"]}},
+    {"name":"cell","type":"string","default":"cell:default"},
+    {"name":"min","type":"vec3","default":{"x":-250,"y":-10,"z":-250}},
+    {"name":"max","type":"vec3","default":{"x":250,"y":100,"z":250}},
+    {"name":"loadDistance","type":"number","default":180,"constraints":{"minimum":1,"maximum":100000,"gpuFinite":true}},
+    {"name":"unloadDistance","type":"number","default":280,"constraints":{"minimum":1,"maximum":100000,"gpuFinite":true}}
+  ]
+}

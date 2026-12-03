@@ -1,0 +1,30 @@
+{
+  "identity": "n08-certificate-integer-raster-transfer/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": {
+    "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-square-before-uv_x90w7\\skin-output-certificate.ts",
+    "sha256": "6f5fb7291d133abdcfd69184f3404f14f02564b97e854eb898f057cdcad1cb60"
+  },
+  "basis": "artifacts/engine-functional/N08/certificate-gpu-stages/run-6AG6ew/result.json",
+  "mechanism": "Replace COPY staging buffer + PIXEL_UNPACK texture upload with integer vertex-attribute raster transfer: four instanced points per source vertex emit original4uvec4bit groups into exact existingRGBA32UI texels. Existing certificate shader, block128layout, finalpack/readback,fence and fullCPU fallback unchanged. Source texture cleared toNaN before every transfer so dropped/partial transfer cannot certify oldvaliddata. Release VAO source references aftertransfer, preserve externalstate and reject activeTF. No floating numeric reinterpretation of payload.",
+  "memory": {
+    "gpuDelta": -4194304,
+    "cpuDelta": 16,
+    "additionalObjects": [
+      "transferprogram",
+      "transferframebuffer"
+    ],
+    "removedObjects": [
+      "stagingbuffer"
+    ]
+  },
+  "checks": [
+    "Alloriginal360numericclassification/fullbounds/sourcebits/sixfaults and foreignstate cases.",
+    "Dropped/partial/stale integer transfer must not certify; fullCPUfallback only throughoriginalpipeline.",
+    "Exactallocation accounting, all constructorfailure and cancel/device/rebuild/lifecycle checks before adoption.",
+    "30 alternating full128part49152vertex pairs after4warmups,median>=10percentandP95nonregression beforeordinaryintegration; nofavorable reruns."
+  ],
+  "qualification": "NOT_RUN",
+  "ordinaryAdopted": false
+}

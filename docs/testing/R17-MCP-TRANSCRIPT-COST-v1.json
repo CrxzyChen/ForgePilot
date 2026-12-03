@@ -1,0 +1,28 @@
+{
+  "identity": "r17-mcp-transcript-cost/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "originalCases": ["P87-02-C3", "P88-02-C4", "P89-01-C4"],
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "preparedDelivery": "artifacts/engine-functional/r17-mcp-output-native/prepared-irKaof/prepared.json",
+  "originalClient": "scripts/engine/r17-measurement-mcp-client.mjs",
+  "entries": ["source-mcp", "packaged-mcp"],
+  "presets": ["2d", "3d", "mixed"],
+  "repetitions": [1, 2, 3],
+  "captureModes": ["sync", "deferred"],
+  "order": "repetition/entry/preset; alternate capture order by (repetition + entryIndex + presetIndex) modulo 2, yielding nine AB and nine BA pairs. Every cell has fresh observer/MCP processes and an exact fixture clone.",
+  "warmCycles": 8,
+  "measuredCycles": 100,
+  "categories": ["runtime.sdk.describe", "component.types"],
+  "observerRequestTimeoutMs": 90000,
+  "observerWireBytesPerProcess": 16777216,
+  "requirements": [
+    "The sync branch loads the unmodified original measurement client. The deferred control transforms only transcript persistence in that observer module: store bounded lines instead of appendFileSync and persist at close. Production MCP/launcher modules, input, parse, reply timer, pending request resolution and cleanup are unchanged.",
+    "Record exact original/transformed observer source hash. Verify deferred transcript remains empty before close, sync transcript has replies, and final complete transcript bytes equal the observed byte total. All replies are preserved in both modes and exact transcripts match per preset across entry/mode/repetition.",
+    "One separately labelled cold SDK query, then 8 warm and 100 measured cycles of SDK description and component types. SDK stays partial/NOT_EVALUATED/NOT_BOUND and all selected component types are discoverable. No source writes or capability promotion.",
+    "For every response record original parse-completion time, external call-return time, both durations and post-parse-to-return interval. This exposes persistence excluded from the original parse timestamp rather than silently changing that endpoint. Retain all slow samples and failures.",
+    "Per-cell/category nearest-rank P50/P95/max for both intervals; separate cold/warm/measured results. Compare within fixed entry/preset/repetition. No pooled percentiles, best-of selection, forced GC, adaptive warmup or invented equivalence tolerance.",
+    "This isolates transcript persistence for the actual query payloads. Does not cover per-request cumulative sample-file rewriting, replay/build workloads, RSS sampling, GUI or total observer disturbance. Deferred buffer is test-only, bounded by the original 16MiB wire cap; no production adoption or performance qualification."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

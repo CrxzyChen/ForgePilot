@@ -1,0 +1,37 @@
+{
+  "identity": "r16-native-ordinary-audio-work-observation/2",
+  "status": "FROZEN_BEFORE_OBSERVER_IMPLEMENTATION",
+  "implementation": "NOT_IMPLEMENTED",
+  "qualification": "NOT_RUN",
+  "failureBaseline": "artifacts/engine-functional/r16-native-audio-work/prepared-tknn7fxw/pair-cffnaru2/partial-audit-9f3u3602/result.json",
+  "previousMethod": "docs/testing/R16-NATIVE-ORDINARY-AUDIO-WORK-OBSERVATION.json",
+  "previousMethodOutcome": "Actual v1 pair FAIL. Off clock alignment ambiguous: offset spread1024500ns exceeds original1000000ns;13 original sound cases NOT_RUN. On15signal/9clock PASS;700 actual work records,30695424 successful source contributions. Native port terminal observation missing because normal close finished and discarded the host before the post-event-loop observer. All previous receipts remain unchanged.",
+  "scope": "Correct only isolated native owner retirement observation and failure-report admission. Original ordinary workload, source meter, budgets, queue limits, original checks and root product remain unchanged.",
+  "sources": {
+    "originalPlayerBuild": "artifacts/engine-functional/R16/release-player-build/run-tLtCKl/result.json",
+    "originalPackage": "artifacts/engine-functional/R16/public-audio-journey-source/run-Jb50Gr/result.json",
+    "originalPacketObserver": "artifacts/engine-functional/R16/wasapi-packet-observer/run-eWdzQ0/result.json",
+    "originalCaptureHelper": "scripts/engine/capture-r16-player-audio-journey.py",
+    "originalSignalChecker": "scripts/engine/analyze-r16-player-audio-journey.py",
+    "originalClockChecker": "scripts/engine/check-r16-player-audio-control-clocks.py"
+  },
+  "method": {
+    "inherited": "All v1 scopes, bounds, cost limits, source transformations, dependencies, meter consistency, original assertions and unmeasured limitations apply.",
+    "terminalCorrection": "Remove the unreachable post-event-loop work read. Add one enabled-only observation immediately after original audio.finish()? inside close_native_window, before original self.native_audio.take(). No extra finish, wait, close, retry, device request or source action. A failed finish produces no successful terminal work record and preserves its original error.",
+    "pair": "One off/on pair of the new corrected isolated Release executable,700Tick/fourclip/32voice unchanged. New binary and terminal boundary justify this versioned pair; do not rerun either arm for green. V1 off alignment failure remains unexplained and cannot be erased by a later pass.",
+    "failureAdmissionCorrection": "Run both original signal and clock analyzers for each captured arm even if signal analysis stops at invalid clocks. Record original partial case count and unexecuted cases; never treat fewer cases or analyzer exit failure as PASS.",
+    "validation": "Original2 batch assertions, original Audio2 host lifecycle assertions, new5 bounded-meter controls and1 actual mixer iterator control; full source/dependency/binary binding. Audit observed700ticks plus one exact post-finish record, original15signal/9clock per arm, and corrupted-work controls only against a valid observed baseline.",
+    "bounds": {"records": 8192, "serializedBytes": 2097152, "sampleFlushQuantum": 1024}
+  },
+  "unmeasured": [
+    "Native input ACK wholly enclosed by actual pending audio I/O.",
+    "Callback CPU, final device frames, exact acoustic phase and every audible dropout.",
+    "Actual distinct A-to-B-to-A devices; one physical endpoint.",
+    "Full P86 CPU/GPU/RSS qualification and full instrumentation neutrality."
+  ],
+  "criteriaBudgetsWorkloadsOrSdkChanged": false,
+  "rootProductChanged": false,
+  "studioScheduledCandidateApproval": "Independent; owner decision remains pending. Do not adopt through this method.",
+  "installationPublicationOrR17Admission": false,
+  "formalProgress": "33/48;R16accepted3/6;P85-02ACTIVE;fourAudioPlanCasesNOT_RUN"
+}

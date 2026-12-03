@@ -1,0 +1,54 @@
+{
+  "identity": "n08-live-controller-borrow/1",
+  "frozenAt": "2026-10-20T15:57:19.652905+00:00",
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\live-controller-before-a330y5cy",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\native_execution\\animation_clock\\controllers.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\live-controller-before-a330y5cy\\controllers.rs",
+      "sha256": "21b513066d28d1d8687ee379d429294b5e75b56d64d08cfa8974a7705fc72e19"
+    },
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\native_execution\\animation_clock\\actions.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\live-controller-before-a330y5cy\\actions.rs",
+      "sha256": "1e0869a18d95c284bdaecfbe8f0ba82100176fb80e297fa17761fa640fefdbc0"
+    },
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\native_execution\\animation_clock\\deformations.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\live-controller-before-a330y5cy\\deformations.rs",
+      "sha256": "86f48351b9858ee729873b8bb500b4da09476ca8cfb381068113e01559c53443"
+    }
+  ],
+  "sources": {
+    "D:\\game-creator\\crates\\engine-runtime\\src\\native_execution\\animation_clock\\controllers.rs": "21b513066d28d1d8687ee379d429294b5e75b56d64d08cfa8974a7705fc72e19",
+    "D:\\game-creator\\crates\\engine-runtime\\src\\native_execution\\animation_clock\\actions.rs": "1e0869a18d95c284bdaecfbe8f0ba82100176fb80e297fa17761fa640fefdbc0",
+    "D:\\game-creator\\crates\\engine-runtime\\src\\native_execution\\animation_clock\\deformations.rs": "86f48351b9858ee729873b8bb500b4da09476ca8cfb381068113e01559c53443",
+    "D:\\game-creator\\crates\\engine-world\\src\\native_components.rs": "2dd197b26bdf7a8bae7e08a6eb8eb4dd6082064a88860fd9bd8c8c660211b229",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\native-thread-cost-final-verification.json": "ac26e235d9516fdd1dcfda214d98593634ce5c26b4a4a3d24882c68af16c6839",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\native-thread-cost-progress-zumc05xz\\result.json": "794fb627afa63fda0a068531136600a24a9daf4aea3a62786d69d65081d44f86",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-gRN920\\prepared.json": "4b1d41ba3bf9d5f596fba0f020e7aa7c6a285c6a68c8895a65cd2fa819288e74"
+  },
+  "change": [
+    "Reuse admitted parameter field names (at most8 per source); no cached component values.",
+    "Use current world read_ref through the existing view validation for immediate controller, action and deformation reads.",
+    "Decode controller parameters directly from the already shape-validated scalar state instead of constructing a temporary JSON object."
+  ],
+  "invariants": [
+    "Same public SDK owned values and read/write visibility; no handles exposed.",
+    "Current Tick writes remain visible; do not replace current reads with committed snapshot inspection.",
+    "Same field/numeric/program validation and error precedence.",
+    "Session restart/replacement owns fresh admitted parameter layout.",
+    "No Tick dropping, no100ms budget change, renderer and scheduler configuration unchanged."
+  ],
+  "validation": [
+    "Existing native animation/controller/action/deformation and session assertions remain unchanged.",
+    "New boundary test: direct and old parameter decoding agree on valid, missing, extra, wrong type, out-of-range, transition and alias cases.",
+    "Full current1198/32actor paired1200Tick, all presentation/UI/audio and physical saves equal.",
+    "At least one full ordinary4200 draw candidate window and120input pixel samples; retain every failure, no stable60Hz claim from one window."
+  ],
+  "retention": [
+    "Proven transient component/parameter-object allocation removal under unchanged values/validation.",
+    "Paired mean native receipt regression must be at most5%; ordinary full-window and input P95<=100ms must pass."
+  ],
+  "qualification": "NOT_RUN"
+}

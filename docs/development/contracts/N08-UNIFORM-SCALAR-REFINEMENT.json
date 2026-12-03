@@ -1,0 +1,10 @@
+{
+  "identity": "n08-uniform-scalar-refinement/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": "studio\\electron\\renderer\\studio-main-draw-state.ts",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\uniform-scalar-before-ivof7h37\\studio-main-draw-state.ts",
+  "sha256": "92b53fd5c003c74ee454f09f516afeeaf91e5972716addea1acf9328d9c2c406",
+  "reason": "A shared one-lane scratch can be overwritten if a GL hook reenters the same state owner; pass scalar primitives directly instead. This also removes scratch storage and restores original cache capacity accounting. Keep all validation and vector ownership checks.",
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-PQXOI4/capture-cOokVt/result.json",
+  "qualification": "NOT_RUN"
+}

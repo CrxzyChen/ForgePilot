@@ -1,0 +1,10 @@
+{
+  "identity": "r16-gpu-capture-trace-control/1",
+  "task": "P85-01-C4",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-wBBkEx/result.json",
+  "baselineTrace": "artifacts/engine-functional/R16/gpu-resource-trace/run-0PlNka/result.json",
+  "hypothesis": "The first120frame trace contains246Surface begins244ends. Determine whether repeated CDP captureScreenshot creates compositor Surface lifetimes, by replacing only per-frame capture with Electron capturePage for one separate diagnostic lifetime.",
+  "method": "Same current build,trace categories,original120distinct-frame assertions,32voices and DPI transition. Change only per-frame image capture expression; keep the separate static Electron/CDP capture pair and exact pixel comparison unchanged. Verify actual trace phase pairs by process,local ID and time; IDs may be reused after end. Compare completed surface creation count, remaining open IDs and Skia counters. Do not add asynchronous waits,GC or alter product code.",
+  "limits": "One run per arm is causal diagnostic support for interface-triggered surface churn, not RSS improvement or memory qualification. NativeImage ownership/caches may have other costs; historical capturePage memory failures remain valid and it must not be adopted on this basis. Surface lifecycle identity is not texture/driver heap retaining ownership. Original84.30859375MiBFAIL and32MiB budget remain.",
+  "qualification": "NOT_RUN"
+}

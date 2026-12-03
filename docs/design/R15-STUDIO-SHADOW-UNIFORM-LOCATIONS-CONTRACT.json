@@ -1,0 +1,20 @@
+{
+  "identity": "r15-studio-shadow-uniform-locations/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-01",
+  "frozen": true,
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "before": "artifacts/engine-functional/R15/studio-frame-after/run-ZpV0Ee/result.json",
+  "diagnostic": "artifacts/engine-functional/R15/studio-draw-state-after/run-ZZd7mR/result.json",
+  "observed": "Three ordinary processingP95 17.9/18.6/17.9ms fail16.7. Shadow draw queries modelMatrix/alpha/cutoff for every physical caster; linked private program is immutable until pass disposal. Main-state metadata removed50ms query regression but has not established speed improvement versus original18ms.",
+  "change": "Resolve the same six actual uniform locations once after successful shadow program link in its constructor. Use only that pass's program-owned locations for existing writes. Null required location rejects and tears down constructor. No new API, shader/draw order/numeric validation/culling/upload/state restoration changes. Dispose rejects future draws; reconstruction gets fresh actual program/locations. No cross-program, context or generation transfer.",
+  "bounds": "Exactly six private locations, no GPU allocation or resource history beyond the already-owned pass. Count actual queries; no requested location lookup is described as a GPU update.",
+  "cases": [
+    "Original actual shadow depth/affine/mirror/reference/cutoff and state restoration assertions preserved",
+    "Actual constructor six queries, repeat draw zero queries, required location failure releases shaders/program/texture/framebuffer/VAO",
+    "Original default/selected/invalid/budget/context/generation/removal/teardown assertions preserved",
+    "Same full512/32x4 two-host pixels/cadence and original120warm600x3 retain16.7 and every failure"
+  ],
+  "acceptance": "Partial preparation, parent acceptance unchanged"
+}

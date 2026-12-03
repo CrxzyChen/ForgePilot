@@ -1,0 +1,14 @@
+{
+  "revision": "r10-ui-layout-kernel/1",
+  "acceptanceId": "P62-02",
+  "scope": "Deterministic engine geometry primitives; no SDK, renderer, text, OS DPI or UI completion claim",
+  "cases": [
+    "Stretch anchors with fixed margins at logical 1280x720 and 1920x1080",
+    "Physical point to logical point conversion at scale 1 and 1.5; right/bottom edges excluded",
+    "Ancestor clipping intersects child rectangle; disjoint and zero-size rectangles never hit",
+    "100 fixed-height rows, scroll start/end/overshoot and partially visible row boundaries",
+    "NaN, infinity, reversed anchors, negative dimensions and invalid row count are rejected"
+  ],
+  "budget": { "maxRows": 100000, "geometryAbsoluteMax": 1000000000 },
+  "command": "cargo test --locked --offline -p ai-game-ui"
+}

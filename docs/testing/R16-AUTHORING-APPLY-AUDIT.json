@@ -1,0 +1,14 @@
+{
+  "identity": "r16-authoring-apply-audit/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "parentCase": "P86-01-C2",
+  "scope": "Existing ordinary mixed Project10 UI200/audio32 source,semantic component commands,human registry and real stdio MCP ChangeSet transport. No renderer,physical endpoint or native Codex approval UI claim.",
+  "requirements": [
+    "Human and MCP versions of the same existing-ID component edits produce byte-identical scene IR. Proposal and rejected apply leave scene bytes unchanged. Successful apply and reviewed inverse retain exact proposal/approval/transaction audit identity.",
+    "Known ChangeSet application without approval,with wrong proposal hash,after an intervening human source edit,or after a project-policy grant expires rejects with its existing exact error code. No approval or IR mutation is introduced by the rejection.",
+    "Each tested application validation rejection appends one structured changeset.apply-validation event,status rejected,semantic changeId,canonical proposalHash,and exact bounded errorCode. No source contents,arbitrary submitted text,credentials or unbounded exception details enter this event. Existing successful-apply/transaction-failure audit remains unchanged.",
+    "Do not audit successful applications as rejections or double-log one preflight rejection when the authorized transport delegates to the service. The new audit covers loaded known proposals and validation before a transaction; missing/invalid proposal identifiers and native desktop permission decisions remain outside this narrowly declared coverage.",
+    "Preserve original test identities/assertions. Capture pre-edit failures using immutable snapshots,then run the same assertions after any implementation. Run relevant original ChangeSet isolation/parity checks,TypeScript and targeted lint because shared transaction authorization behavior is affected. Never infer full R16 acceptance from this supplement."
+  ],
+  "qualification": "NOT_RUN"
+}

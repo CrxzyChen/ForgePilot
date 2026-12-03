@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "previousRevision": "R10-EVIDENCE-EXECUTION-v1.json",
+  "scope": "Host-observed local execution with explicit input identity and per-invocation report binding",
+  "expectations": [
+    "Preserve v1 executable/input fingerprints, zero-exit requirement, bounded output/timeout and fresh host-selected report path",
+    "Host generates an unpredictable execution ID and passes CAPABILITY_EVIDENCE_EXECUTION_ID to the direct child; accepted JSON reports must have an own executionId string exactly equal to that ID",
+    "Copied historical PASS reports, absent IDs and wrong IDs are rejected even when all input fingerprints match and child exits zero",
+    "Two successful executions have distinct IDs and each report acknowledges its own ID",
+    "Real SDK discovery producer records executionId only when invoked by this host and still leaves performance qualification NOT_RUN",
+    "No project/MCP executable selection is exposed; execution ID is correlation, not a signature, proof that arbitrary producer code is honest, complete dependency coverage, descendant isolation or installed-product qualification"
+  ],
+  "command": "node scripts/check-r10-evidence-execution.ts",
+  "qualification": "NOT_RUN"
+}

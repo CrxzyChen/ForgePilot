@@ -18,6 +18,7 @@ export const completionWaitLabels: Record<string, string> = {
   runtime: '等待运行时检查',
   test: '等待测试',
   build: '等待构建',
+  observation: '等待模型观察',
   clarification: '等待补充方向',
 };
 
@@ -52,6 +53,7 @@ export function copilotPlanPresentation(state: PlanState | null | undefined) {
         ? 'Codex 正在生成并同步执行计划…'
         : '尚无执行计划。',
   });
+  if (run?.status === 'stopping') return result('paused', '正在停止');
   if (steps.length && completed === steps.length)
     return result('completed', '步骤已完成');
   if (
@@ -62,7 +64,6 @@ export function copilotPlanPresentation(state: PlanState | null | undefined) {
     return result('paused', '已停止');
   if (goal?.status === 'usageLimited') return result('limited', '用量受限');
   if (goal?.status === 'budgetLimited') return result('limited', '预算用尽');
-  if (run?.status === 'stopping') return result('paused', '正在停止');
   if (
     state?.status === 'error' ||
     turn?.status === 'failed' ||

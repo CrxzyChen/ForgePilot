@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Host-observed local producer execution with explicit input fingerprints",
+  "expectations": [
+    "Host selects executable, entrypoint, arguments and required inputs; no project or MCP execution endpoint is added",
+    "A fresh report path is provided to each direct child and zero exit is required",
+    "Executable and explicit inputs have identical canonical paths and SHA256 before and after execution; entrypoint must be covered",
+    "PASS reports with a nonzero exit, timeout, missing report, changed input or omitted input cannot produce EXECUTED receipts",
+    "A real SDK discovery producer executes under this wrapper and binds its explicit input set without upgrading performance qualification",
+    "This is local execution observation, not cryptographic attestation, a complete dependency closure, continuous filesystem immutability, descendant process containment or installed Player identity"
+  ]
+}

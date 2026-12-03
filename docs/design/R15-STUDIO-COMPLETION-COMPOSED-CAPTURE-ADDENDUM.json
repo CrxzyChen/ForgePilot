@@ -1,0 +1,8 @@
+{
+  "identity": "r15-studio-completion-composed-capture/1",
+  "parent": "r15-studio-controller-completion-poll/1",
+  "frozen": true,
+  "remainingDecisions": [],
+  "observed": "Fa6nmA retains two original failures. SgWCdl cold timer readiness exposed the original React resource-status element for one forced poll; cold startup must use unchanged ordinary RAF until an actual prior renderTick exists. Overlap121 hash c3d21... exactly equals old frame0: capturePage was invoked synchronously after a timer submitted121 and before browser composition, while all ordinary presentation callbacks were correctly held. No reference hash or original assertion is changed.",
+  "clarification": "Completion timer admission additionally requires an actual prior presented canvas Tick; cold startup remains ordinary RAF. For overlap captures observing a timer publication, wait one passive original RAF without calling any draw or releasing the fixture's presentation-callback hold. Check the actual presented Tick before and after passive composition and capture, then compare the same exact frozen whole-image hash. Ordinary default input-to-composed-pixel measurements retain their actual screenshot timing and no excluded cost. This is compositor visibility synchronization for a diagnostic screenshot, not a timing qualification or image acceptance waiver."
+}

@@ -1,0 +1,22 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-studio-host/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Studio uses the production bounded host; selected trace is asynchronous and presentation reuses semantic entries",
+  "expectations": [
+    "Studio start/input/pause/step/advance/resume/restart/stop and MCP use the native host without legacy fallback",
+    "Synchronous UI summaries describe the last committed Tick; input dispatch does not await native work",
+    "Selected trace uses executeAsync and rejects a superseded session; no full observation mirror in the owner",
+    "Unchanged render payload sends no patch; single moving drawable sends one changed entry and preserves stationary owner entry identity",
+    "Ordering and removals are explicit; invalid presentation clears the frame; recovery and restore reproduce authoritative projection",
+    "Bundled host resolves a sibling native-session-worker/worker.js and closes both worker and native child"
+  ],
+  "commands": [
+    "node scripts/check-r10-native-studio-control.ts",
+    "node scripts/check-r10-native-render-bridge.ts",
+    "node scripts/check-r10-native-template.ts",
+    "node scripts/check-r10-native-session-host.ts"
+  ],
+  "qualification": "NOT_RUN",
+  "remaining": "Formal memory v4 and affected timing qualification; this does not certify P59-03 slow input or P63 delivery"
+}

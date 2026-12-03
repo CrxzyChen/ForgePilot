@@ -1,0 +1,21 @@
+{
+  "acceptanceId": "P60-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Explicit resident 3D query volumes, transaction/SDK snapshot/checkpoint integration; public project selection and render-derived mesh bounds pending",
+  "semantics": [
+    "spatial:bounds3d is one local query AABB per object: finite min/max vec3 with min<=max and absolute coordinates<=1e9; layers is a u32 mask",
+    "Enabled bounds component transforms by full inherited 3D affine matrix; transformed world AABB must remain finite and within 1e9",
+    "Bounds are explicit query volumes, not physics bodies or automatically inferred resource/mesh bounds; duplicate bounds components reject",
+    "Parent movement, local bounds/layer/enable changes, object flags and destruction invalidate only affected entries",
+    "3D uses existing querySpatialSnapshot committed-Tick semantics and engine core ordering/filtering; work counters remain host-only",
+    "Internal checkpoint v7 binds native-spatial3d/1 and transform3d/1; restore rebuilds indexes and resumes query state deterministically"
+  ],
+  "fixtures": [
+    "Three-level affine hierarchy plus static branch; independent eight-corner bounds oracle and full rebuild; distance tolerance 1e-10",
+    "Layer filtering, shape enable, bounds resize, subtree destruction and no-op Tick; parent movement changes three transform/spatial entries",
+    "Invalid bounds, layer, duplicate bounds and world overflow fail before publication; rollback preserves transforms/index/source",
+    "Real QuickJS query snapshots across writes, checkpoint/new VM restoration and continued state equality"
+  ],
+  "command": "cargo test -p ai-game-script-host --lib --offline"
+}

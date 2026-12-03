@@ -1,0 +1,13 @@
+{
+  "identity": "n08-publication-input-analysis/1",
+  "status": "FROZEN_BEFORE_ANALYSIS",
+  "createdAt": "2026-10-20T00:54:36.779479+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\analyze-publication-input-phases.py",
+      "sha256": "56ab38edb749c499b4a5d232538344b2e1d70b95ff22ec1c19c31ea1544c1423"
+    }
+  ],
+  "scope": "First20 renderer input entry to first matching GLpublication on same sealed trace. Unique ack/commit/targetframe instance. Disjoint inputToCommit,commitToTargetStart,actual target preparation phases,andpublication marker tail. Exclusive GC/nativeGL/deserialization/serialization/script/layout/other/uncovered under recorded priority. Preserve original analyser controls and add7 input-cohort corruption controls.",
+  "qualification": "NOT_RUN"
+}

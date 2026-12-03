@@ -1,0 +1,207 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aigame.local/schemas/native-project-test.schema.json",
+  "title": "Native single-world project test v1",
+  "description": "Tick bounds relative to ticks, unique assertion IDs, forbidden prototype path segments and per-Tick input limits are checked by parseNativeProjectTest. This is an isolated project test, not an engine acceptance recipe.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "seed", "ticks", "assertions"],
+  "properties": {
+    "version": {
+      "const": "native-project-test/1"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "ticks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600
+    },
+    "scene": {
+      "type": "string",
+      "minLength": 1
+    },
+    "documentation": {
+      "type": "string"
+    },
+    "assertions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "tick", "target", "operator"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*:[a-zA-Z0-9][a-zA-Z0-9_./-]*$"
+          },
+          "tick": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3600
+          },
+          "target": {
+            "type": "object",
+            "required": ["objectId"],
+            "additionalProperties": false,
+            "properties": {
+              "objectId": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*:[a-zA-Z0-9][a-zA-Z0-9_./-]*$"
+              },
+              "componentId": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*:[a-zA-Z0-9][a-zA-Z0-9_./-]*$"
+              },
+              "field": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*(\\.[a-zA-Z_][a-zA-Z0-9_-]*)*$"
+              }
+            }
+          },
+          "operator": {
+            "enum": [
+              "equals",
+              "notEquals",
+              "lessThan",
+              "greaterThan",
+              "exists",
+              "absent"
+            ]
+          },
+          "expected": {},
+          "compareTick": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3600
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "operator": {
+                  "enum": ["exists", "absent"]
+                }
+              }
+            },
+            "then": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": ["expected"]
+                  },
+                  {
+                    "required": ["compareTick"]
+                  }
+                ]
+              }
+            },
+            "else": {
+              "oneOf": [
+                {
+                  "required": ["expected"],
+                  "not": {
+                    "required": ["compareTick"]
+                  }
+                },
+                {
+                  "required": ["compareTick"],
+                  "not": {
+                    "required": ["expected"]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "operator": {
+                  "enum": ["lessThan", "greaterThan"]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "expected": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "target": {
+                  "not": {
+                    "required": ["componentId"]
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "operator": {
+                  "enum": ["exists", "absent"]
+                },
+                "target": {
+                  "not": {
+                    "required": ["field"]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tick", "action", "phase", "value"],
+        "properties": {
+          "tick": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3599
+          },
+          "action": {
+            "type": "string",
+            "maxLength": 256,
+            "pattern": "^[a-zA-Z0-9_./-]+:[a-zA-Z0-9_:./-]+$"
+          },
+          "phase": {
+            "enum": ["pressed", "released", "value"]
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

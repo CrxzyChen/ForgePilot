@@ -1,0 +1,60 @@
+.native-ui-document-preview {
+  flex: 0 0 auto;
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+}
+.native-ui-document-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.native-ui-document-toolbar button {
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 4px 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.native-ui-document-toolbar button:hover:not(:disabled) {
+  background: var(--surface-3);
+}
+.native-ui-document-toolbar button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+.native-ui-document-toolbar button[aria-expanded='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.native-ui-document-toolbar button:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+.native-ui-document-toolbar output {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.native-ui-document-error {
+  margin: 4px 8px;
+  color: var(--danger);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.native-ui-document-surface {
+  width: 100%;
+  height: 360px;
+}
+.editor-with-conflict:has(> .native-ui-document-preview):has(> .external-conflict-banner) {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+.editor-with-conflict:has(> .native-ui-document-preview):has(> .external-conflict-banner) > .source-editor {
+  grid-row: 3;
+}

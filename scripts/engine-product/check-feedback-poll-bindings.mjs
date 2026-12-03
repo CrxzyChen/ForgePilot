@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,dirname,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/check-feedback-device-baseline.mjs');let code=readFileSync(source,'utf8');const edits=[];
+const replace=(before,after)=>{assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});};
+replace("['none','bound','held-unbound','detached','linked-program','initialized']","['poll-null','poll-empty','poll-copy','poll-all']");
+replace("'artifacts/engine-product/N08/feedback-device-baseline-'","'artifacts/engine-product/N08/feedback-poll-bindings-'");
+replace("'feedback-device-baseline','NO_ENGINE_OR_SUMMARY_CODE_INACTIVE_FOREIGN_TF_FENCE_DEVICE_BASELINE'","'feedback-poll-bindings','EMPTY_OBJECT_AND_FOREIGN_COPY_PIXEL_BINDINGS_DURING_ISOLATED_POLL'");
+replace('const setupError=gl.getError();',"const empty=gl.createTransformFeedback();if(mode==='poll-copy'||mode==='poll-all'){gl.bindBuffer(gl.COPY_READ_BUFFER,dummy);gl.bindBuffer(gl.COPY_WRITE_BUFFER,dummy);}if(mode==='poll-all'){gl.bindBuffer(gl.ARRAY_BUFFER,dummy);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,dummy);gl.bindBuffer(gl.PIXEL_UNPACK_BUFFER,dummy);}const setupError=gl.getError();");
+replace('const status=gl.clientWaitSync(sync,0,0);',"gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,mode==='poll-empty'?empty:null);gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER,null);const status=gl.clientWaitSync(sync,0,0);gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,feedback);gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER,dummy);");
+replace('gl.deleteSync(sync);','gl.deleteSync(sync);gl.deleteTransformFeedback(empty);');
+replace('[import.meta.filename,resolve(',`[import.meta.filename,${JSON.stringify(import.meta.filename)},${JSON.stringify(source)},resolve(`);
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,prefix,_q,p)=>prefix+JSON.stringify(pathToFileURL(resolve(dirname(source),p)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/feedback-poll-adapter-')),generated=join(out,'check.mjs');writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),edits,generated,generatedSha256:hashFile(generated)},null,2));await import(pathToFileURL(generated).href);

@@ -1,0 +1,13 @@
+{
+  "identity": "r16-concurrent-retirement/1",
+  "task": "P85-01-C4",
+  "hypothesis": "A second stop or start can lose the first stop's detached session owner while its close is still pending, permitting overlapping old and new sessions.",
+  "requirements": [
+    "Every stop waits for all retirement already in progress on this controller.",
+    "A new start does not call NativeSessionHost.open until prior retirement completes.",
+    "Concurrent starts still use generation supersession; only the latest may open.",
+    "One failed retirement does not acknowledge completion before other captured owners finish."
+  ],
+  "method": "Real native sessions with a controlled promise before the selected host close; inspect completion and host-open calls before releasing it. No measurement delay or workload change in the RSS gate.",
+  "limitations": ["A lifecycle regression is not evidence that the 30-cycle RSS budget passes.", "No device, GPU, DPI or full-round qualification is established."]
+}

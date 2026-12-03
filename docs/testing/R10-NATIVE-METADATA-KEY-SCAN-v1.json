@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-metadata-key-scan/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Count own enumerable fields without allocating Object.keys arrays or per-call predicate closures; reject surplus fields as soon as the fixed schema size is exceeded",
+    "Match existing exact-shape validation: own enumerable count plus required own fields; inherited enumerable fields do not count",
+    "Preserve missing/extra/prototype/scalar rejection and single-read getter behavior, atomic updates and independent observation",
+    "Same instrumented 512/256 workload, five warmup and thirty measured full lifecycle cycles; allocation sampling is not formal memory qualification"
+  ],
+  "commands": [
+    "node scripts/check-r10-native-metadata-copy.ts",
+    "node scripts/check-r10-native-object-initialization.ts",
+    "node scripts/check-r10-native-projection.ts"
+  ]
+}

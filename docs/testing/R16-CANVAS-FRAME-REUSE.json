@@ -1,0 +1,11 @@
+{
+  "identity": "r16-canvas-frame-reuse/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_PRODUCT_EDIT",
+  "problem": "Every new Tick currently clears/repaints a Game Canvas fallback frame even when its immutable content is unchanged. Prior renderer/GPU RSS growth does not itself prove this is its cause.",
+  "target": "Reuse only a successfully painted, deeply immutable, image-free Game Canvas fallback frame. WebGL2D/3D, image-backed frames, mutable payloads and Scene editor keep existing drawing. Reused pixels and hit regions remain valid for the latest Tick; no skipped authoritative simulation or UI publication. Keep one disposable last-frame identity, not an image copy or unbounded cache.",
+  "invalidation": "Content/camera/scene payload identity, project, session/generation, source/error/resource revisions, mode/options/navigation, actual canvas size/DPR, visibility, explicit image/resource/resize/context/font notifications, errors and unmount. Font loading completion/error invalidates text raster. Mutable input never qualifies. Failed paint cannot seed a reusable frame.",
+  "fixture": "Actual React EngineViewport in isolated Electron DPR1.5:600 unchanged immutable snapshots must keep exact red pixels and latest renderTick with zero additional background fillRect calls after settled initial paint. Count background paint commands and addressed pixels, not actual GPU allocations. Exercise immutable color/content changes, real geometry resize, generation/session, visibility, mutable same-identity updates, Scene redraws, font/context invalidation signals, resource error/recovery and real PNG image-backed per-Tick redraw. Save composed screenshot; baseline and candidate run identical probe.",
+  "integration": "Fresh ordinary Workbench six-cycle diagnostic with original720 completed captures, same selected first-warm32MiB/close2000ms thresholds and no forced GC/cache clear. Retain all failures and full30/three-repeat requirements. Existing image callback test remains applicable and must pass without changing its assertions.",
+  "limits": "Raster command reuse is not RSS/CPU/GPU improvement proof, an animated-image optimization, actual context-loss qualification or full R16 acceptance.",
+  "qualification": "NOT_RUN"
+}

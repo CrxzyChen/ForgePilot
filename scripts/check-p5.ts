@@ -2,11 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
 
-import {
-  demoOperations,
-  initialStudioState,
-  studioReducer,
-} from '../lib/studio-model.ts';
+import { demoOperations, initialStudioState, studioReducer } from '../lib/studio-model.ts';
 import { createStudioBridge } from '../examples/tank-legacy-regression/studio-server/http-control-server.ts';
 
 let state = studioReducer(initialStudioState, {

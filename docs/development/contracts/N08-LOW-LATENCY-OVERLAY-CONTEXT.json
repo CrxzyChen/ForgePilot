@@ -1,0 +1,20 @@
+{
+  "identity": "n08-low-latency-overlay-context/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "studio/electron/renderer/EngineViewport.tsx",
+      "snapshot": "D:/game-creator/artifacts/engine-product/N08/overlay-context-before-bcgwiigi/studio/electron/renderer/EngineViewport.tsx",
+      "sha256": "33e3113020b04b462ef083a56504c45a8dcd1e8b6e51de6cb251a5fd357654ed"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-d5nOP6/capture-HsXH6u/result.json",
+  "behavior": "Request desynchronized Canvas2D overlay only in ordinary game3D viewport, matching the alreadyselected lowlatency WebGL2 canvas. Keep all HUD/world2D content, dimensions, DPR, alpha, events and whole drawnSnapshot ordering. Inspect actual both context attributes; existing contexts retain installed settings. No candidatecancellation change and no budget/workload reduction.",
+  "verification": [
+    "Same600warmup120input100ms completecompositedpixel upperbound",
+    "ActualcombinedUI/canvas output, inputgeometry andcontextresize/recovery retainfunctionalbehavior"
+  ],
+  "sourceReference": "https://developer.chrome.com/blog/desynchronized",
+  "qualification": "NOT_RUN"
+}

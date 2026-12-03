@@ -1,0 +1,6 @@
+{
+  "revision": "r10-ui-electron-bridge/1",
+  "scope": "Isolated Electron window using production preload, command bridge, renderer port/view, document preview component and registry/native processes; not full Workbench",
+  "cases": ["Three logical viewport sizes including 960x640", "Real Electron injected pointer activates semantic button across IPC", "No workspace snapshot during UI operations", "Dispose removes nodes and input listeners; repeated close is idempotent", "Document preview opens via its control, shows semantic activation and removes UI when source becomes dirty"],
+  "qualification": "NOT_RUN"
+}

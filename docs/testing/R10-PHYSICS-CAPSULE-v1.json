@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P61-01",
+  "revision": "native-physics-capsule/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-physics-source.ts",
+  "requirements": [
+    "Admit 3D resident capsule colliders with local Y axis, half_height meaning half the straight segment and radius; both finite in [0.001,1000]. Reject 2D capsules explicitly in this revision.",
+    "Ordinary /7 collider3d shape=capsule uses total outer size: scaled X/Z diameter must match exactly; radius=X/2, half_height=Y/2-radius must be at least 0.001. Existing positive-scale and extent bounds apply. Reject unsupported flattened or elliptical capsules.",
+    "Source compilation, native admission, solver geometry, layer queries and checkpoints agree on the shape. Public guest overlap query shapes remain ball/box until separately admitted.",
+    "For a capsule at origin with half_height=0.75 and radius=0.25, a downward ray from y=3 hits at distance 2, and a +X ray from x=-2 hits at distance 1.75, tolerance 0.00001.",
+    "After a 90-degree Z rotation, the +X ray hits at distance 1, tolerance 0.00001. Checkpoint restoration preserves ray results and subsequent solver steps.",
+    "Invalid radii, half-height, unsupported dimension and mixed valid/invalid batches reject without changing the world.",
+    "This is collider/source support required by the capsule character controller, not character SDK, character-component delivery or performance qualification."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-direct-read/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Remove temporary view construction from ordinary field and batch reads without changing SDK semantics",
+  "expectations": [
+    "Direct reads resolve one component record and do not allocate a ComponentView or clone its stable IDs",
+    "Returned script objects remain independent copies and never expose mutable storage",
+    "Missing component, missing field, oversized pointer and expired callback reject with existing error codes and precedence",
+    "Explicit readView retains version and callback lifetime validation; writes invalidate acquired views",
+    "Scalar and batch reads retain write-after-read visibility, getter reentrancy and rollback behavior",
+    "Measure the same 512-object/256-active/8-reads diagnostic before and after with release builds; keep all samples and do not claim frozen hardware qualification"
+  ],
+  "commands": [
+    "cargo test --offline -p ai-game-script-host --lib native_components",
+    "cargo test --offline -p ai-game-script-host --lib native_execution",
+    "cargo build --offline --release -p ai-game-script-host --bin native-runtime",
+    "node scripts/measure-r10-native-runtime.ts"
+  ],
+  "qualification": "NOT_RUN"
+}

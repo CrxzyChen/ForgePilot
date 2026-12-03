@@ -1,0 +1,15 @@
+{
+  "version": "r10-native-ui-selection/1",
+  "scope": "Versioned component transport prerequisite; not a guest UI capability",
+  "selection": "presentation-components/4",
+  "assertions": [
+    "Includes exact ui:state plus prior render, transform, animation and audio types",
+    "Versions 1 through 3 continue excluding ui:state",
+    "A committed change reaches selected projection; a failed tick changes neither authority nor projection",
+    "128 idle ticks publish zero component records",
+    "A checkpoint retains non-presentation data and restores the same authority under each selection",
+    "Type removal publishes a tombstone; ui:private and unrelated custom types are excluded"
+  ],
+  "notCovered": ["engine-owned UI state schema", "source bindings", "Studio UI publication", "Player UI rendering", "performance qualification"],
+  "qualification": "NOT_RUN"
+}

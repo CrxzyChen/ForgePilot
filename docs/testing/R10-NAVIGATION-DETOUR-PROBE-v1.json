@@ -1,0 +1,17 @@
+{
+  "version": "r10-navigation-detour-probe/1",
+  "status": "FROZEN_BEFORE_PROBE",
+  "baseGeometry": "R10-NAVIGATION-BACKEND-PROBE-v1.json",
+  "candidate": "recastnavigation-rs=0.1.0; Rerecast=0.4.0 source mesh conversion",
+  "limits": {"nodes": 128, "iterationsPerStep": 2, "maximumSteps": 128, "pathCapacity": 128},
+  "assertions": [
+    "Windows release executable compiles and queries Rerecast generated open/hole/barrier/ramp geometry",
+    "Sliced queries reach the same complete polygon corridor and straight path as blocking queries; partial corridor is not reachable",
+    "Hole case requires multiple bounded steps and respects the frozen obstacle/height/endpoint checks",
+    "A one-node pool does not report a complete route to the target; preserve observed status and partial route rather than declaring success",
+    "Restarting an unfinished query for a different destination returns only the new destination",
+    "Three fresh processes produce identical paths and query state evidence, excluding elapsed timings"
+  ],
+  "requiredObservations": ["Success-detail flag preservation", "Node exhaustion versus unreachable distinction", "Filter and mesh lifetimes", "No public backend handles"],
+  "qualification": "NOT_RUN; backend feasibility only"
+}

@@ -1,0 +1,24 @@
+{
+  "identity": "n08-preparation-poll-cadence/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\preparation-poll-cadence-before-_z1z2ec4\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/numeric-visit-epoch-progress-2p8jzr23/result.json",
+  "observations": [
+    "artifacts/engine-product/N08/input-capture-page-prepared-6WZWcf/capture-7P2LfC/input-fence-cadence.json",
+    "artifacts/engine-product/N08/input-capture-page-prepared-6WZWcf/capture-F4cjFA/input-fence-cadence.json"
+  ],
+  "change": "Experiment: allow at most3preparation callbacks per RAF interval, delays0/4/4ms, instead of2at0/4ms. One RAF and one task handle maximum; content installs and repeated requests cannot replenish allowance. Only RAF draws/publishes. No new polling loop, GPU candidate, main draw, authority Tick, foreground or context policy change.",
+  "contractDelta": "Explicitly replaces only the two-callback allowance for this experiment. Preserve historical two-callback source/assertions; run them against the frozen original and derive exact three-callback assertions for candidate. Keep all lifecycle/failure/coalescing checks.",
+  "checks": [
+    "Frozen original scheduler/early/owner checks and changed budget candidate checks",
+    "Real Electron PNG/picking/idle/device/cancellation/owned resource retirement",
+    "Ordinary120input and all120trace; include all added preparation callback time. Timing gaps only suggest earlier polling might help; no assumption of unobserved GPU readiness."
+  ],
+  "decision": "UNDECIDED until actual ordinary evidence. Existing100ms/60Hz/frame budgets unchanged; no scope reduction or qualification from timer tests."
+}

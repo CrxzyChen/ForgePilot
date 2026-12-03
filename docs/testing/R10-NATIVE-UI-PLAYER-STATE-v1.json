@@ -1,0 +1,17 @@
+{
+  "version": "r10-native-ui-player-state/1",
+  "scope": "Player committed UI projection and retained window state consumer",
+  "assertions": [
+    "100 nodes in two documents sharing one state convert that state once",
+    "128 idle commits publish no UI rows and perform no UI state conversion",
+    "Repeated changes coalesce to at most one pending row per declared node",
+    "Effective object and component flags gate controls; component removal clears text and disables nodes",
+    "Startup and restoration use the committed world, not source initial values",
+    "Failed guest Tick publishes no UI change and keeps the last committed state",
+    "Missing or duplicate startup rows are rejected",
+    "Window validates declared target and UTF-8 reservation before one atomic document patch",
+    "Idle or equal state does not invalidate retained paint"
+  ],
+  "qualification": "NOT_RUN",
+  "notCovered": ["ordinary Player export", "physical input latency", "GPU image acceptance", "performance qualification"]
+}

@@ -1,0 +1,13 @@
+{
+  "identity": "studio-summary-layer/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "task": "N08-01",
+  "baseline": "artifacts/engine-functional/N08/studio-paint-invalidation/run-VbNnKI/result.json",
+  "rejectedContainment": "artifacts/engine-functional/N08/studio-summary-paint/run-i4giig/result.json",
+  "selectedCss": ".runtime-summary-grid article:first-child > strong{transform:translateZ(0)}",
+  "hypothesis": "A dedicated compositor layer for the single live Tick value can isolate its changing pixels from the static rounded card; layout/paint containment alone did not do so. Scope is one visible text box, not the whole card or viewport.",
+  "work": "Same three-lifetime six-window trace diagnostic, original 360 captures/audio32/retirement/forty assertions. No change to text cadence, scale, font, geometry, memory thresholds or engine work.",
+  "observerCorrection": "Previous full-window PNGs were 394259/394263 bytes, exceeding the existing 64 KiB main request bound when passed to bitmap conversion. The actual retained failure is OBSERVER_MAIN_REQUEST_ORDER after the failed transport request; do not claim workload success. Compare saved PNG files offline, without increasing any request bound. Preserve original small game-row comparisons.",
+  "acceptance": "All original checks and six traces; summary card repeated paints eliminated and content paints retained; exact geometry and full-window RGBA parity at each paused DPI. A failed pixel or trace criterion rejects adoption. Any added compositor memory remains part of subsequent ordinary numeric qualification.",
+  "qualification": "DIAGNOSTIC_ONLY"
+}

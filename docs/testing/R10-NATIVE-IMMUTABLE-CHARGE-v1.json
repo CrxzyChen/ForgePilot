@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Reuse validated capacity charges for immutable source-derived component values; correctness/work evidence only",
+  "fixture": { "components": 512, "repeatedPasses": 8 },
+  "assertions": [
+    "First pass validates every value; repeated passes over the same deeply frozen plain data roots perform zero value-node visits and return equal charges",
+    "Mutable roots or descendants, accessors, hidden references, symbols and noncanonical arrays are not cached",
+    "Public getter/key-enumeration behavior remains unchanged; transferred mutable values are validated on every call",
+    "Invalid numbers, depth, node count and value byte budgets still reject even when frozen; aggregate world budget remains enforced by the caller",
+    "New source identities miss the cache; no strong references to source graphs are retained by the cache",
+    "Ordinary consumer state, native queries, restore and invalid-input regressions remain unchanged"
+  ],
+  "command": "node scripts/check-r10-native-immutable-charge.ts",
+  "qualification": "NOT_RUN"
+}

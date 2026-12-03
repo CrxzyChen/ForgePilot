@@ -1,0 +1,17 @@
+{
+  "version": "r10-animation-playback/1",
+  "scope": "P61-03 partial: plain skinned machine/layer draw admission and pose sampling once per exact actor state per frame",
+  "fixture": "R10 neutral 16-bone grid, 1/4/8 materials, two distinct actor states",
+  "modes": ["machine transition", "layer override blend"],
+  "ticks": [8, 16],
+  "assertions": [
+    "two unique admitted pose preparations per frame independent of material count",
+    "cached/uncached RGBA pixels exactly equal",
+    "two independently phased actors remain visible",
+    "invalid actor state and changed source/definition/hash reject after cache population",
+    "cache pressure falls back without semantic changes"
+  ],
+  "bounds": {"entries": 4096, "bytes": 67108864},
+  "exclusions": ["root motion", "constraints", "morph", "bone LOD", "node animation", "native SDK animation admission", "events", "warm timings", "nonblocking GPU readback"],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,25 @@
+{
+  "identity": "n08-world-commit-phases/1",
+  "status": "FROZEN_BEFORE_BUILD_AND_MEASUREMENT",
+  "createdAt": "2026-10-20T08:25:31.235174+00:00",
+  "productionChanged": false,
+  "qualification": "NOT_RUN",
+  "basis": "Previous exact source-bound host permit and native-roundtrip probes already attribute fixed tick eligibility and small parsing/transport. Repeating those is not justified. Native detailed profile leaves animation1.706ms and worldcommit0.908ms as framework work to split.",
+  "method": "Clone verified original native phase workspace. Add16 world-commit and16 animation-step diagnostic rows for ticks601..616; reduce existing tick/controller detailed window to16. Existing compound64 window unchanged. All source hashes verified. Run original world unit tests and native_session tests, then666tick complete ordinary-source state parity with original release using neutral mixed fixture. Diagnostic only, no full browser trace or unrelated ordinary latency rerun.",
+  "analysis": "Separate world transforms2d,transforms3d,spatial2d,spatial3d,objectcommit,journal,publish-derived,componentprojection. Separate animation controller preparation,actions,eventprep,write_batch,end_system. Same native clock per nested scope; subphases only wall durations, not pureCPU. No extrapolated input speedup.",
+  "acceptance": "Original tests retain assertions/errors/ignores; full666tick component/pose/physics/audio/UI/save parity; exact16pairs601..616; selected subphase sums bounded by enclosing native worldcommit/animation plus instrumentation overhead. Choose candidate only if a dominant avoidable operation is measured. No budget relaxation or production adoption from microprobe.",
+  "invariants": [
+    "Fixed60Hz authority unchanged",
+    "Production renderer and prevent-flicker flags unchanged",
+    "No installation or publication"
+  ],
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\build-world-commit-phases.py": "b8b427ff286a33d22255a992b451f23351242cf51771f2608381cb415c677ab6",
+    "D:\\game-creator\\crates\\engine-world\\src\\native_components.rs": "2dd197b26bdf7a8bae7e08a6eb8eb4dd6082064a88860fd9bd8c8c660211b229",
+    "D:\\game-creator\\crates\\engine-world\\src\\native_components\\transform_cache.rs": "ca630b0caf40f0979e21d84a97e1b5cdacf01148f2951829be41bf42f2d68fe7",
+    "D:\\game-creator\\crates\\engine-runtime\\src\\native_execution\\animation_clock.rs": "ca039f3ce0ed0c3e8a398ae2fe165d2bea78d38b38f5eda1e3a7387bf91a61af",
+    "D:\\game-creator\\crates\\engine-runtime\\src\\native_execution\\animation_clock\\controllers.rs": "21b513066d28d1d8687ee379d429294b5e75b56d64d08cfa8974a7705fc72e19",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\native-tick-phases-build-hlqqqcqw\\result.json": "60b4a7e5b245e9283aabd0f35eb8b6bc457b008543a656b577a70130806e672b",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\input-critical-final-verification.json": "eb65866c9482c354f289b933355d352e25706705bff8c92a3553b910b6e0d4bd"
+  }
+}

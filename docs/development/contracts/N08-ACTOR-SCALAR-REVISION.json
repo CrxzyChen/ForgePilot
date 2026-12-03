@@ -1,0 +1,34 @@
+{
+  "identity": "n08-actor-scalar-revision/1",
+  "status": "FROZEN_BEFORE_LOCAL_TRIAL",
+  "createdAt": "2026-10-20T00:07:14.537183+00:00",
+  "qualification": "NOT_RUN",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\selected-animation-actors.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\actor-scalar-revision-candidate-8fscvki7\\selected-animation-actors.ts",
+      "sha256": "c68bb10d9c19eb4ae1d9b79e6d680cce23ea8ae25ad5aa4aff7e27063a1a1cae"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-animation-control-cache.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\actor-scalar-revision-candidate-8fscvki7\\studio-animation-control-cache.ts",
+      "sha256": "5c3e0714bad2092b747b7288149e642880e483c056d1d54d7a47862f4a353d43"
+    }
+  ],
+  "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\actor-scalar-revision-candidate-8fscvki7\\candidate.ts",
+  "candidateSha256": "e8ce43615c0112bd0a2dc987e927dc21b230d01829b5ebdf6225471ccbb01e34",
+  "basis": "artifacts/engine-product/N08/browser-message-deserialization-progress-zsy0wuv5/result.json",
+  "resourceBasis": "artifacts/engine-product/N08/instance-resource-demand-progress-rl81ljwi/result.json",
+  "change": "Replace only final actor revision generic canonical serializer with ordinary JSON.stringify when complete internally constructed array tree contains only primitive strings and no inherited toJSON. Non-string fields/hook cases preserve original canonical. No additional cache/identity/retention; original admission,partchecks,sort,distances,tick and control canonical unchanged.",
+  "priorRejected": "Actor revision identity cache reduced localCPU65percent but ordinaryinput regressed; this is a distinct no-cache serializer specialization. Do not infer input benefit from local timing.",
+  "localGate": "Original4actorcontrol cases unchanged;137actualNative/private snapshots. Add scalar unicode/escape/non-string/prototype toJSON differential cases. Completeactor preparation40alternating pairs200calls each >=10percent median reduction before production trial.",
+  "ordinaryGate": "If local benefit established, original GameScene/lifecycle, targetedtypes/lint and normal120input control then2candidate trials;bothcandidateP95<=100ms and<=control+5ms. Otherwise reject with exactsource unchanged/restored. Fullframe andperformance qualification remains NOT_RUN.",
+  "invariants": [
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "RAF-only publication",
+    "fixed NativeUI2 presenter",
+    "0/4ms max2preparation tasks",
+    "all budgets/fulladmission/wholeframe content unchanged"
+  ]
+}

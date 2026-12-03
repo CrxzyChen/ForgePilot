@@ -1,0 +1,2085 @@
+{
+  "identity": "r17-authoring-contract/1",
+  "round": "r17-studio-ai-delivery/1",
+  "status": "FROZEN_BEFORE_CONTRACT_AND_BASELINE_ACTORS",
+  "constructionAuthority": {
+    "identity": "r17-owner-independent-construction-approval/1",
+    "status": "AUTHORIZED_BY_DIRECT_USER_REPLY",
+    "recordedAtUtc": "2026-10-11 03:45:05 UTC",
+    "userReply": "批准独立施工先行",
+    "receipt": "artifacts/engine-functional/r17-independent-construction-approval/approved-ejn4ki4e/approval.json",
+    "receiptSha256": "cc6f3d361451cc1742b2d3e5a4980c45c6fe494068954648825bec240662d28b",
+    "proposalBeforeSha256": "3b2ad842e1df37f0d33b1cc95518f9fc9adaee3ff21c777fe21a87d6d1e36eb7",
+    "formalAcceptanceDependenciesPreserved": true
+  },
+  "formalRoundDependency": [
+    "R16"
+  ],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN",
+  "selectedSdk": {
+    "name": "Game SDK",
+    "version": "game-sdk/2",
+    "backend": "game-runtime",
+    "import": "@aigame/sdk",
+    "manifest": "scripts/runtime.json",
+    "template": "core:game-sdk"
+  },
+  "installedSdkSha256": "d63bfd63dab62207d9c39ceedcc98c047ba3b24d23dfe11a462876e9de3d3c9a",
+  "supportedContentVersions": [
+    "game-project/2",
+    "game-project/3",
+    "game-project/4",
+    "game-project/5",
+    "game-project/6",
+    "game-project/7",
+    "game-project/8",
+    "game-project/9",
+    "game-project/10"
+  ],
+  "fixtureContentVersion": "game-project/10",
+  "actualTemplateContentVersions": {
+    "2d": "game-project/6",
+    "3d": "game-project/7",
+    "mixed": "game-project/8"
+  },
+  "fixture": {
+    "id": "neutral-authoring-journey-v1",
+    "presets": [
+      "2d",
+      "3d",
+      "mixed"
+    ],
+    "changesPerPreset": 8,
+    "journeyCycles": 3,
+    "seed": 1701
+  },
+  "features": [
+    {
+      "id": "scene-prefab-components",
+      "commands": [
+        "scene.object.create",
+        "scene.object.update",
+        "prefab.create",
+        "prefab.instantiate",
+        "scene.component.update"
+      ],
+      "schemas": [
+        "schemas/scene.schema.json",
+        "schemas/prefab.schema.json"
+      ],
+      "delivery": {
+        "internal": {
+          "state": "SOURCE_IR_CONTROL_PLANE",
+          "owner": "studio/workspace/scene-authoring-service.ts"
+        },
+        "compiler": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/compiler/native-project-loader.ts"
+        },
+        "guest": {
+          "state": "SOURCE_WRITES_UNAVAILABLE_BY_DESIGN",
+          "owner": "sdk/game-sdk/game-sdk.d.ts",
+          "access": "Only selected callback-scoped GameContext operations; no authoring, filesystem or native handles."
+        },
+        "Studio": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/workspace/studio-command-registry.ts"
+        },
+        "Player": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/compiler/native-player-package.ts",
+          "access": "Compiled runtime DTOs and admission; no live World storage or source authoring."
+        }
+      },
+      "implementationAdmission": "NOT_RUN_REQUIRES_BASELINE"
+    },
+    {
+      "id": "physics-navigation-authoring",
+      "commands": [
+        "scene.component.update",
+        "project.file.write"
+      ],
+      "schemas": [
+        "schemas/native-scene-physics-v2.schema.json",
+        "schemas/native-navigation-source.schema.json"
+      ],
+      "limitation": "Navigation requires explicitly selected 3D physics. A 2D physics project must reject navigation selection; no 2D navigation or fallback is registered.",
+      "delivery": {
+        "internal": {
+          "state": "SOURCE_IR_CONTROL_PLANE",
+          "owner": "studio/workspace/scene-authoring-service.ts"
+        },
+        "compiler": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/compiler/native-project-loader.ts"
+        },
+        "guest": {
+          "state": "SOURCE_WRITES_UNAVAILABLE_BY_DESIGN",
+          "owner": "sdk/game-sdk/game-sdk.d.ts",
+          "access": "Only selected callback-scoped GameContext operations; no authoring, filesystem or native handles."
+        },
+        "Studio": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/workspace/studio-command-registry.ts"
+        },
+        "Player": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/compiler/native-player-package.ts",
+          "access": "Compiled runtime DTOs and admission; no live World storage or source authoring."
+        }
+      },
+      "implementationAdmission": "NOT_RUN_REQUIRES_BASELINE"
+    },
+    {
+      "id": "material-animation-authoring",
+      "commands": [
+        "scene.component.update",
+        "scene.animation.control",
+        "project.file.write"
+      ],
+      "schemas": [
+        "schemas/material-source.schema.json",
+        "schemas/animation-source.schema.json",
+        "schemas/native-animation-clock-source.schema.json",
+        "schemas/native-animation-clock-component.json"
+      ],
+      "limitation": "The common fixture selects native-scene-animation/1 clocks in all presets; speed uses integer numerator/denominator. This does not establish 2D skeletal rendering or scene mesh animation bindings. Rendering selection, animation catalog version and resources are explicit; absent bindings stay unavailable. Editor registration does not establish host delivery.",
+      "delivery": {
+        "internal": {
+          "state": "SOURCE_IR_CONTROL_PLANE",
+          "owner": "studio/workspace/scene-authoring-service.ts"
+        },
+        "compiler": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/compiler/native-project-loader.ts"
+        },
+        "guest": {
+          "state": "SOURCE_WRITES_UNAVAILABLE_BY_DESIGN",
+          "owner": "sdk/game-sdk/game-sdk.d.ts",
+          "access": "Only selected callback-scoped GameContext operations; no authoring, filesystem or native handles."
+        },
+        "Studio": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/workspace/studio-command-registry.ts"
+        },
+        "Player": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/compiler/native-player-package.ts",
+          "access": "Compiled runtime DTOs and admission; no live World storage or source authoring."
+        }
+      },
+      "implementationAdmission": "NOT_RUN_REQUIRES_BASELINE"
+    },
+    {
+      "id": "ui-audio-authoring",
+      "commands": [
+        "scene.component.update",
+        "project.file.write"
+      ],
+      "schemas": [
+        "schemas/native-audio-source-v2.schema.json",
+        "schemas/native-audio-bus-component.json",
+        "schemas/native-ui-state-component.json"
+      ],
+      "limitation": "Source/simulation state and actual presentation/device playback are separate. R16 second-output deferral and performance gaps remain unqualified.",
+      "delivery": {
+        "internal": {
+          "state": "SOURCE_IR_CONTROL_PLANE",
+          "owner": "studio/workspace/scene-authoring-service.ts"
+        },
+        "compiler": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/compiler/native-project-loader.ts"
+        },
+        "guest": {
+          "state": "SOURCE_WRITES_UNAVAILABLE_BY_DESIGN",
+          "owner": "sdk/game-sdk/game-sdk.d.ts",
+          "access": "Only selected callback-scoped GameContext operations; no authoring, filesystem or native handles."
+        },
+        "Studio": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/workspace/studio-command-registry.ts"
+        },
+        "Player": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/compiler/native-player-package.ts",
+          "access": "Compiled runtime DTOs and admission; no live World storage or source authoring."
+        }
+      },
+      "implementationAdmission": "NOT_RUN_REQUIRES_BASELINE"
+    },
+    {
+      "id": "permission-transaction-audit-recovery",
+      "commands": [
+        "change.propose",
+        "change.apply",
+        "change.propose_rollback",
+        "change.read"
+      ],
+      "owners": [
+        "studio/workspace/changesets/index.ts",
+        "studio/workspace/transactions/index.ts",
+        "studio/settings/development-policy-service.ts"
+      ],
+      "limitation": "Authority comes from trusted host/user admission; project files and tool arguments do not mint grants. Source-owned file inverse does not restore solver, device or external I/O.",
+      "delivery": {
+        "internal": {
+          "state": "SOURCE_IR_CONTROL_PLANE",
+          "owner": "studio/workspace/scene-authoring-service.ts"
+        },
+        "compiler": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/compiler/native-project-loader.ts"
+        },
+        "guest": {
+          "state": "SOURCE_WRITES_UNAVAILABLE_BY_DESIGN",
+          "owner": "sdk/game-sdk/game-sdk.d.ts",
+          "access": "Only selected callback-scoped GameContext operations; no authoring, filesystem or native handles."
+        },
+        "Studio": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/workspace/studio-command-registry.ts"
+        },
+        "Player": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/compiler/native-player-package.ts",
+          "access": "Compiled runtime DTOs and admission; no live World storage or source authoring."
+        }
+      },
+      "implementationAdmission": "NOT_RUN_REQUIRES_BASELINE"
+    },
+    {
+      "id": "diagnostics-replay-independent-build",
+      "commands": [
+        "diagnostics.list",
+        "runtime.read_trace",
+        "runtime.run_replay",
+        "runtime.export_input_log",
+        "build.windows",
+        "build.read_report"
+      ],
+      "owners": [
+        "studio/workspace/runtime-control-service.ts",
+        "studio/workspace/runtime-observation-service.ts",
+        "studio/workspace/studio-game-build-service.ts"
+      ],
+      "limitation": "Current source/SDK/project/tool/artifact revision binding and bounded raw evidence are required. A headless replay is not a window/device or performance qualification.",
+      "delivery": {
+        "internal": {
+          "state": "SOURCE_IR_CONTROL_PLANE",
+          "owner": "studio/workspace/scene-authoring-service.ts"
+        },
+        "compiler": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/compiler/native-project-loader.ts"
+        },
+        "guest": {
+          "state": "SOURCE_WRITES_UNAVAILABLE_BY_DESIGN",
+          "owner": "sdk/game-sdk/game-sdk.d.ts",
+          "access": "Only selected callback-scoped GameContext operations; no authoring, filesystem or native handles."
+        },
+        "Studio": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/workspace/studio-command-registry.ts"
+        },
+        "Player": {
+          "state": "REQUIRES_CURRENT_BASELINE",
+          "owner": "studio/compiler/native-player-package.ts",
+          "access": "Compiled runtime DTOs and admission; no live World storage or source authoring."
+        }
+      },
+      "implementationAdmission": "NOT_RUN_REQUIRES_BASELINE"
+    }
+  ],
+  "changes": [
+    {
+      "slot": 1,
+      "domain": "scene-prefab",
+      "commands": [
+        "prefab.create"
+      ],
+      "parameters": {
+        "scene": "scenes/main.game.json",
+        "objectId": "fixture:root",
+        "name": "Neutral",
+        "pathPattern": "prefabs/neutral-cycle-{cycle}.prefab.json"
+      }
+    },
+    {
+      "slot": 2,
+      "domain": "component-transform",
+      "commands": [
+        "scene.component.update"
+      ],
+      "parameters": {
+        "objectId": "fixture:root",
+        "componentId": "fixture:transform",
+        "field": "position",
+        "scalarByCycle": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "slot": 3,
+      "domain": "physics",
+      "commands": [
+        "scene.component.update"
+      ],
+      "parameters": {
+        "objectId": "fixture:body",
+        "componentId": "fixture:rigidbody",
+        "field": "velocity",
+        "scalarByCycle": [
+          0.25,
+          0.5,
+          0.75
+        ]
+      }
+    },
+    {
+      "slot": 4,
+      "domain": "navigation-or-explicit-2d-alternative",
+      "commands": [
+        "project.file.write",
+        "scene.component.update"
+      ],
+      "parameters": {
+        "3dAndMixed": "assets/navigation/neutral.nav.json: bounded agent speed 1,2,3",
+        "2d": "Navigation selection rejected and audited; positive shape-size change 10,12,14 under selected 2D contract."
+      }
+    },
+    {
+      "slot": 5,
+      "domain": "material-or-2d-paint",
+      "commands": [
+        "scene.component.update"
+      ],
+      "parameters": {
+        "3dAndMixed": "fixture:material color",
+        "2d": "fixture:shape color",
+        "colorByCycle": [
+          "#336699",
+          "#4d80b3",
+          "#6699cc"
+        ]
+      }
+    },
+    {
+      "slot": 6,
+      "domain": "animation-clock",
+      "commands": [
+        "scene.component.update"
+      ],
+      "parameters": {
+        "objectId": "fixture:animation",
+        "componentId": "fixture:clock",
+        "numeratorByCycle": [
+          3,
+          4,
+          5
+        ],
+        "denominator": 4,
+        "selection": "native-scene-animation/1",
+        "scope": "Committed deterministic clock state; no skeletal-rendering claim."
+      }
+    },
+    {
+      "slot": 7,
+      "domain": "ui",
+      "commands": [
+        "scene.component.update"
+      ],
+      "parameters": {
+        "objectId": "fixture:ui",
+        "componentId": "fixture:ui-state",
+        "field": "text",
+        "textByCycle": [
+          "Neutral 1",
+          "Neutral 2",
+          "Neutral 3"
+        ]
+      }
+    },
+    {
+      "slot": 8,
+      "domain": "audio",
+      "commands": [
+        "scene.component.update"
+      ],
+      "parameters": {
+        "objectId": "fixture:audio",
+        "componentId": "fixture:audio-bus",
+        "field": "volume",
+        "volumeByCycle": [
+          0.75,
+          0.5,
+          0.25
+        ]
+      }
+    }
+  ],
+  "costs": [
+    {
+      "operations": [
+        "component.types",
+        "runtime.sdk.describe"
+      ],
+      "complexity": "Selection/descriptor work and bounded detached return. Cold manifest/schema checks explicit, not per-Tick.",
+      "overBudgetOutcome": "Bounded description/schema admission rejects; qualification threshold exceedance is FAIL, not silently truncated success.",
+      "lifetime": "Return bound to exact source/selection revision, not a performance certificate.",
+      "invalidation": "Project switch or selected manifest/source change.",
+      "sizeBytes": 1048576
+    },
+    {
+      "operations": [
+        "scene.*",
+        "prefab.*",
+        "project.file.write"
+      ],
+      "complexity": "Affected source size and indexed/reference validation; scene mutations may traverse the authored scene. Full maintenance is explicit control-plane work.",
+      "overBudgetOutcome": "Existing source budget/reference/schema errors reject before commit; missing caps remain NOT_IMPLEMENTED in baseline.",
+      "lifetime": "Committed source files; runtime state remains derived until explicit recompile/restart.",
+      "invalidation": "Content hash, source revision and project root, not mtime alone.",
+      "sizeBytes": 4194304
+    },
+    {
+      "operations": [
+        "change.propose",
+        "change.apply",
+        "change.propose_rollback"
+      ],
+      "complexity": "Explicit workspace fingerprint O(files+bytes), affected file copies and candidate validation. No recurring world/solver work.",
+      "overBudgetOutcome": "No approved commit when preflight or budget fails; audit actual code. Qualification threshold exceedance is FAIL.",
+      "lifetime": "Exact proposalHash/baseFingerprint/host authority; stale revision or expired grants reject.",
+      "invalidation": "Any protected source, selected operation, reviewed hash or host-grant revision change.",
+      "sizeBytes": 262144,
+      "errors": [
+        "CHANGESET_BASE_CHANGED",
+        "CHANGESET_PROPOSAL_CHANGED",
+        "CHANGESET_APPROVAL_REQUIRED",
+        "CHANGESET_POLICY_EXPIRED",
+        "CHANGESET_APPROVAL_HASH_MISMATCH"
+      ]
+    },
+    {
+      "operations": [
+        "runtime.read_trace",
+        "runtime.run_replay",
+        "runtime.export_input_log"
+      ],
+      "complexity": "Requested bounded history/input count and selected returned fields. No consumer means no full-history generation.",
+      "overBudgetOutcome": "Existing bounded trace/session/replay admission reports actual error; unsupported evidence stays unavailable.",
+      "lifetime": "Exact execution revision/session/generation/tick; input seed and order remain authoritative.",
+      "invalidation": "Execution revision or session changes; reject mismatched replay/save contracts.",
+      "sizeBytes": 1048576
+    },
+    {
+      "operations": [
+        "build.windows",
+        "build.read_report"
+      ],
+      "complexity": "Explicit cold project compilation and immutable asset copy; separate from hot preview and Tick scheduling.",
+      "overBudgetOutcome": "Deadline/compiler/resource failure yields unsuccessful addressed build report; no runnable publication claim.",
+      "lifetime": "Artifact/source/compiler/SDK hashes and offline dependency closure.",
+      "invalidation": "Any bound source/tool/resource change; missing evidence remains unavailable.",
+      "sizeBytes": 262144
+    }
+  ],
+  "sdkOperations": [
+    {
+      "name": "ctx.readAudio",
+      "minManifest": 6,
+      "requiredCapability": "native-scene-audio/1",
+      "cost": "Bounded scalar copy and ordered voice/component/clip lookup; at most 128 voices and 1024 clips. No decode, resource transfer or device access.",
+      "visibility": "Callback-scoped committed voice evaluated at fixed Tick, including fractional sample phase. Pending controls are invisible until commit. This is simulation state, not proof of audible output."
+    },
+    {
+      "name": "ctx.controlAudio",
+      "minManifest": 6,
+      "requiredCapability": "native-scene-audio/1",
+      "cost": "Bounded control conversion and ordered voice/permission/pending-state lookup. At most 256 accepted controls per Tick. Commit touches changed voices only; idle Ticks do not rewrite clocks.",
+      "visibility": "Requires bound voice component in system writable; namespace authority alone is insufficient. Play, pause, resume, stop, seek, volume and bus compose in order and commit after successful callbacks; guest failure discards controls. Device playback and resource residency require separate host support."
+    },
+    {
+      "name": "ctx.readAnimation",
+      "minManifest": 5,
+      "requiredCapability": "native-scene-animation/1",
+      "cost": "Ordered instance/component/catalog/clip lookups and a bounded detached clock result; no pose, skin or mesh traversal. At most 4096 instances, 256 animation catalogs and 256 clips per catalog. Scalar clock conversion is bounded; latency qualification remains pending.",
+      "visibility": "Callback-scoped committed clock at the current Tick. Queued controls remain invisible until successful guest completion. Unknown instances reject. Explicit animation/1, /2 and /3 select this operation: /2 admits static skins; pinned /3 in project /9 admits full controllers. Selection does not certify source, installed host delivery or performance."
+    },
+    {
+      "name": "ctx.controlAnimation",
+      "minManifest": 5,
+      "requiredCapability": "native-scene-animation/1",
+      "cost": "Bounded request conversion, ordered instance/permission/pending-state/catalog lookups and scalar clock validation. At most 256 commands per Tick across systems. Commit touches only controlled clocks; no per-material pose sampling or recurring full-world write.",
+      "visibility": "Callback-scoped play/pause/resume/seek/speed under explicit animation/1, /2 or /3. Requires bound clock component write permission; namespace alone is insufficient. Controls compose in order and commit after successful guest callbacks; failure discards them. Under /3, source-owned locomotion uses declared writable parameters; play selects the declared upper-body action, seek reanchors without marker replay, and the engine owns blending, markers, physical root intent and socket matrices. No guest pose/renderer handles. Resource selection and host/performance qualification remain separate."
+    },
+    {
+      "name": "ctx.updateNavigationObstacles",
+      "minManifest": 7,
+      "requiredPhysicsDimension": "3d",
+      "requiredCapability": "native-scene-navigation/1",
+      "cost": "Admission copies and validates a bounded catalog: at most 16 stored obstacles and 16 changes across all systems per Tick. Guest success triggers one changed-content mesh rebuild from cached base <=16384 cells/spans, then requeues at most 128 agents; no source rerasterization. No-op content avoids rebuild. Performance qualification remains pending.",
+      "visibility": "Callback-scoped, requires current system ID explicitly listed in source obstacle_writers. Expected committed mesh revision, unique semantic change IDs, finite in-bounds boxes. Guest failure discards intents; committed reads remain unchanged during callbacks. Destination/cancel then removed-body cancellation precede obstacle commit; active paths restart from actual physical anchors with unchanged destination version. Does not create physical colliders. Engine failure quarantines; no full solver rollback or disk save."
+    },
+    {
+      "name": "ctx.readNavigationMesh",
+      "minManifest": 7,
+      "requiredPhysicsDimension": "3d",
+      "requiredCapability": "native-scene-navigation/1",
+      "cost": "O(O) detached committed obstacle catalog copy, O <=16; no geometry or path copy.",
+      "visibility": "Callback-scoped read of mesh revision and semantic obstacle bounds. Queued edits are invisible until guest success and engine commit. Read permission does not grant obstacle writes."
+    },
+    {
+      "name": "ctx.navigate",
+      "minManifest": 7,
+      "requiredPhysicsDimension": "3d",
+      "requiredCapability": "native-scene-navigation/1",
+      "cost": "O(log A + log B + log Q) admission; one intent per agent per Tick, Q <= 128. Engine shares 64 query scheduling units per Tick and existing 256 physical intents; follow uses resident paths.",
+      "visibility": "Explicit navigation source and selected 3D physics; callback-scoped. Destination/cancel require bound-transform permission. Intents apply only after all guest callbacks succeed; readNavigation returns the prior completed engine state or null before a request. Character motion conflicts reject; removed bodies cancel. Obstacle edits require explicit source obstacle_writers; Navigation persistence requires the host complete AIGEXEC2 solver-save path; component-only checkpoints are insufficient. Selection does not certify performance or installed Player delivery."
+    },
+    {
+      "name": "ctx.cancelNavigation",
+      "minManifest": 7,
+      "requiredPhysicsDimension": "3d",
+      "requiredCapability": "native-scene-navigation/1",
+      "cost": "O(log A + log B + log Q) admission; one intent per agent per Tick, Q <= 128. Engine shares 64 query scheduling units per Tick and existing 256 physical intents; follow uses resident paths.",
+      "visibility": "Explicit navigation source and selected 3D physics; callback-scoped. Destination/cancel require bound-transform permission. Intents apply only after all guest callbacks succeed; readNavigation returns the prior completed engine state or null before a request. Character motion conflicts reject; removed bodies cancel. Obstacle edits require explicit source obstacle_writers; Navigation persistence requires the host complete AIGEXEC2 solver-save path; component-only checkpoints are insufficient. Selection does not certify performance or installed Player delivery."
+    },
+    {
+      "name": "ctx.readNavigation",
+      "minManifest": 7,
+      "requiredPhysicsDimension": "3d",
+      "requiredCapability": "native-scene-navigation/1",
+      "cost": "O(log A) lookup and bounded scalar result copy; no path array copy, A <= 128.",
+      "visibility": "Explicit navigation source and selected 3D physics; callback-scoped. Destination/cancel require bound-transform permission. Intents apply only after all guest callbacks succeed; readNavigation returns the prior completed engine state or null before a request. Character motion conflicts reject; removed bodies cancel. Obstacle edits require explicit source obstacle_writers; Navigation persistence requires the host complete AIGEXEC2 solver-save path; component-only checkpoints are insufficient. Selection does not certify performance or installed Player delivery."
+    },
+    {
+      "name": "ctx.instantiatePhysicsPrefab",
+      "minManifest": 6,
+      "requiredCapability": "native-physics-prefabs/1",
+      "cost": "Clones and validates only the selected prefab (up to 256 objects/bodies), updates affected indices and reserves capacity; births share the 256 physics-intent budget. No hot solver checkpoint or full-world copy.",
+      "visibility": "Explicit immutable catalog, namespace authority, semantic instance mapping and bounded translation. Components appear at callback exit; solver insertion follows guest success. Newborn motion/deletion wait until next Tick; motion uses writable transform keys or namespace authority over bodies born through this catalog; static bodies retain their original permission rule. Pending removal gives no capacity credit. Guest failure rolls back components and discards births; solver failure quarantines. Physical persistence requires a host complete solver-save contract; component observations are not solver saves."
+    },
+    {
+      "name": "ctx.destroyPhysicsObject",
+      "minManifest": 6,
+      "requiredCapability": "native-scene-physics/1",
+      "cost": "Bounded subtree traversal and indexed body lookup; at most 256 objects and shared 256 physics commands per Tick, one per removed body. Changed component/ownership journals and O(log B) binding updates; no full-world copy.",
+      "visibility": "Root object must own a physical body and the callback namespace must authorize all descendants. Whole subtree components disappear at callback exit; committed solver queries remain until the engine phase. Motion/character conflicts reject. Guest failure restores components and discards removals; solver failure quarantines. Physical birth and saves are separate capabilities."
+    },
+    {
+      "name": "ctx.moveCharacter",
+      "minManifest": 7,
+      "requiredPhysicsDimension": "3d",
+      "requiredCapability": "native-scene-physics/1",
+      "cost": "O(log B + log Q) admission with no collision query; shared Q <= 256 physics commands per Tick. Engine-phase resident capsule sweep cost depends on encountered geometry; bounded contact IDs, no solver copy.",
+      "visibility": "3D upright centered non-sensor kinematic capsule with zero velocity. Bound-transform write permission required; catalog-born bodies also accept their object namespace authority. One move per body/Tick, cannot mix with velocity/impulse on that body. Ordinary motion applies first, then characters in queued order, then solver step. Later characters see prior commits. Guest failure discards intents; solver failure quarantines. No autostep. Physical persistence requires a host complete solver-save contract."
+    },
+    {
+      "name": "ctx.readCharacterMovement",
+      "minManifest": 7,
+      "requiredPhysicsDimension": "3d",
+      "requiredCapability": "native-scene-physics/1",
+      "cost": "O(log B + log Q + H); Q <= 256 retained character results, H <= 256 semantic contact IDs. Detached values, no JSON text round trip.",
+      "visibility": "3D physics only, callback-scoped. Last completed Tick correction, grounded, slidingDownSlope and collisions with snapshotTick. Null for a known body not moved in that Tick; unknown IDs reject. Current callback intents are invisible until next Tick."
+    },
+    {
+      "name": "ctx.commandPhysics",
+      "minManifest": 6,
+      "requiredCapability": "native-scene-physics/1",
+      "cost": "O(C log(B+C)) native admission and O(C log B) bound-transform permission lookup; C new commands, at most 256 queued across one Tick. No solver snapshot or JSON text round trip; apply revalidates the total queue once.",
+      "visibility": "Callback-scoped velocity/impulse batch; requires each bound transform in system writable keys; catalog-born bodies also accept their object namespace authority. Atomically queued in callback order, applied after all guest callbacks succeed and before physics. Query snapshot remains unchanged during callbacks. Guest failure discards the queue; solver-phase failure quarantines the session. Generic physical transform writes remain denied."
+    },
+    {
+      "name": "ctx.queryPhysicsSnapshot",
+      "minManifest": 6,
+      "requiredCapability": "native-scene-physics/1",
+      "cost": "Resident solver BVH; worst O(B) candidates, O(H log H) ordering and O(H log B) semantic binding lookup; H <= 256. Bounded independent results, no cloned solver/world or JSON text round trip.",
+      "visibility": "Read-only last committed solver Tick for every callback. Strict dimension and ray/axis-aligned overlap requests; semantic body and transform IDs, layer/sensor/exclusion filters. Callable expires at callback exit; hit overflow rejects, never truncates. Host query counters do not imply performance qualification."
+    },
+    {
+      "name": "ctx.requestScene",
+      "minManifest": 2,
+      "requiredCapability": "native-persistence-mailbox/2",
+      "cost": "O(Q), Q <= 16 shared mailbox entries; journals on first mutation. Host validates and constructs the target world only after Tick commit.",
+      "visibility": "Stable ID from scripts/scenes.json. Studio/Worker and standalone Player window workers with a compiled native-player/4 catalog dispatch committed requests; failure returns on a later Tick, success replaces the world and cancels remaining old inputs/requests. Player /2 and /3 bundles without a catalog return unsupported. No filesystem access in script."
+    },
+    {
+      "name": "ctx.requestSave",
+      "minManifest": 2,
+      "requiredCapability": "native-persistence-mailbox/1",
+      "cost": "O(Q) bounded mailbox work, Q <= 16 pending plus unconsumed records; first changed write journals the mailbox. Disk I/O is host-owned outside Tick.",
+      "visibility": "Generated request ID in this world; publishes only after successful Tick. Player and the Studio default controller dispatch automatically for explicitly selected persistence. Saved outcome is input to a later Tick. Save formats are not yet interchangeable across hosts."
+    },
+    {
+      "name": "ctx.requestLoad",
+      "minManifest": 2,
+      "requiredCapability": "native-persistence-mailbox/1",
+      "cost": "O(Q) bounded mailbox work, Q <= 16; restore validation and full world construction run on the host only for an explicit load.",
+      "visibility": "Successful host load replaces the requesting world and returns a host receipt; remaining old requests and inputs are cancelled. Player /4 bundles write scene-aware save /3 and can restore a declared target directly from entry using the compiled catalog; incompatible package revisions reject without migration. Missing/failed results enter the next Tick. Studio updates generation and resamples mapped physical scalar inputs while preserving pause."
+    },
+    {
+      "name": "ctx.takePersistenceResult",
+      "minManifest": 2,
+      "requiredCapability": "native-persistence-mailbox/1",
+      "cost": "O(Q), Q <= 16; independent result copy and bounded journal on consumption.",
+      "visibility": "Own system completed request only; null when absent or pending. Consumes once; failed Tick rolls consumption back. IDs are world-local, not durable idempotency keys."
+    },
+    {
+      "name": "ctx.querySpatialSnapshot",
+      "minManifest": 6,
+      "cost": "Engine-owned broad-phase tree; worst-case O(N) node visits and O(log limit) bounded result heap; up to 256 independent hits, no whole-world copy or JSON text round trip.",
+      "visibility": "Last committed Tick snapshot for all callbacks; current Tick writes and destruction appear after commit. Snapshot IDs may no longer have current components. Manifest /8 requires space=2d|3d and echoes space; /6 and /7 reject that extra field. Dimensions use independent transforms on one object graph. Work counters remain host-only."
+    },
+    {
+      "name": "ctx.tick",
+      "minManifest": 2,
+      "cost": "O(1) property access.",
+      "visibility": "Tick number captured for this callback; not wall-clock time."
+    },
+    {
+      "name": "ctx.readField",
+      "minManifest": 2,
+      "cost": "O(log component count + pointer traversal + returned value size).",
+      "visibility": "Independent value; sees earlier component writes in this callback."
+    },
+    {
+      "name": "ctx.readView",
+      "minManifest": 2,
+      "cost": "O(log component count); creates a scoped view, not a component copy.",
+      "visibility": "View expires on component modification or callback exit."
+    },
+    {
+      "name": "view.read",
+      "minManifest": 2,
+      "cost": "O(log component count + pointer traversal + returned value size), including scope/version validation.",
+      "visibility": "Independent value; expired views reject with SDK_VIEW_EXPIRED."
+    },
+    {
+      "name": "ctx.writeField",
+      "minManifest": 2,
+      "cost": "Input conversion, component/index lookup, value charging and whole candidate Schema validation. Empty pointer replaces the whole value without copying the old component; a non-empty pointer copies the affected component and traverses the pointer. First successful mutation retains the original record for Tick undo; repeated replacements do not copy that undo record. Cost scales with input/candidate size and index operations, not just field size.",
+      "visibility": "Immediate component visibility; write authority required; failed Tick rolls back."
+    },
+    {
+      "name": "ctx.readBatch",
+      "minManifest": 2,
+      "cost": "O(request count * log component count + total pointer traversal + returned value size).",
+      "visibility": "Ordered independent values, including repeated requests; at most 256 requests and 1MiB result charge."
+    },
+    {
+      "name": "ctx.writeBatch",
+      "minManifest": 2,
+      "cost": "Bounded input conversion plus indexed grouping and candidate validation. For each affected component, an initial empty-pointer replacement avoids copying its old value; an initial field write copies it once. Later writes update that staged candidate in order. Final charging and Schema validation traverse each affected candidate. At most 256 requests AND 65536 request-charge bytes; these are independent limits, so 256 entries are not always admissible. Original records are retained for Tick undo.",
+      "visibility": "Atomic batch; ordered writes, last duplicate wins. Caller getter side effects are outside batch rollback."
+    },
+    {
+      "name": "ctx.readComponentEnabled",
+      "minManifest": 2,
+      "cost": "O(log component count).",
+      "visibility": "Local component flag; disabled data remains readable."
+    },
+    {
+      "name": "ctx.setComponentEnabled",
+      "minManifest": 2,
+      "cost": "O(log component count); first changed write also copies component undo data.",
+      "visibility": "Immediate visibility and view invalidation; unchanged value is a no-op; Tick rollback applies."
+    },
+    {
+      "name": "ctx.queryObjects",
+      "minManifest": 2,
+      "cost": "O(object count + returned ID bytes).",
+      "visibility": "Independent sorted membership snapshot; disabled objects remain included."
+    },
+    {
+      "name": "ctx.queryComponents",
+      "minManifest": 2,
+      "cost": "O(log type count + log matching component count + page size + returned ID bytes); visits at most limit + 1 candidates.",
+      "visibility": "Sorted independent keys, including disabled components; exclusive ordering cursor, not a pinned snapshot."
+    },
+    {
+      "name": "ctx.readObject",
+      "minManifest": 5,
+      "cost": "O(log object count + bounded metadata copy).",
+      "visibility": "Reads metadata committed before this callback; queued object writes are not yet visible."
+    },
+    {
+      "name": "ctx.writeObjectState",
+      "minManifest": 5,
+      "cost": "Subtree authority checks and ancestor cycle checks plus index/derived graph updates; scales with subtree size and ancestor depth.",
+      "visibility": "Full local-state replacement at callback exit; every descendant needs namespace authority; Tick rollback applies."
+    },
+    {
+      "name": "ctx.instantiatePrefab",
+      "minManifest": 4,
+      "cost": "Copies selected prefab data and validates queued structure/index work; no runtime file read or source JSON reparse.",
+      "visibility": "Requires a selected prefab catalog. Atomic group at callback exit; independent ID map; each object consumes a structural operation."
+    },
+    {
+      "name": "ctx.spawnTyped",
+      "minManifest": 2,
+      "cost": "Input validation and queued structure work; callback commit updates affected object/component/type indices. Cost scales with affected data and index operations.",
+      "visibility": "Namespace-authorized structure becomes visible at callback exit; failed Tick rolls back."
+    },
+    {
+      "name": "ctx.addTypedComponent",
+      "minManifest": 2,
+      "cost": "Input validation and queued structure work; callback commit updates affected object/component/type indices. Cost scales with affected data and index operations.",
+      "visibility": "Namespace-authorized structure becomes visible at callback exit; failed Tick rolls back."
+    },
+    {
+      "name": "ctx.removeComponent",
+      "minManifest": 2,
+      "cost": "Input validation and queued structure work; callback commit updates affected object/component/type indices. Cost scales with affected data and index operations.",
+      "visibility": "Removal commits at callback exit; component authority required; failed Tick rolls back."
+    },
+    {
+      "name": "ctx.destroy",
+      "minManifest": 2,
+      "cost": "Scales with destroyed subtree and removed component data/index work; /5 expands descendants and checks their authority.",
+      "visibility": "Destruction commits at callback exit; each destroyed object consumes structural budget."
+    },
+    {
+      "name": "ctx.readInput",
+      "minManifest": 2,
+      "cost": "O(log held-action count + bounded input value copy).",
+      "visibility": "Held input survives empty frames; null if never received."
+    },
+    {
+      "name": "ctx.inputEvents",
+      "minManifest": 2,
+      "cost": "O(current input-event count + returned data size).",
+      "visibility": "Independent ordered events for the current Tick, including press and release."
+    },
+    {
+      "name": "ctx.getState",
+      "minManifest": 2,
+      "cost": "O(log system count + state copy size).",
+      "visibility": "Independent state value owned by this system; null before initialization."
+    },
+    {
+      "name": "ctx.setState",
+      "minManifest": 2,
+      "cost": "State conversion/validation plus indexed update and first-write undo copy.",
+      "visibility": "Immediate system-state visibility; failed Tick rolls back."
+    },
+    {
+      "name": "ctx.randomU32",
+      "minManifest": 2,
+      "cost": "O(1) scoped deterministic PRNG update.",
+      "visibility": "Shared seeded Tick state; failed Tick restores PRNG state."
+    },
+    {
+      "name": "ctx.emit",
+      "minManifest": 2,
+      "cost": "O(payload and semantic ID size), including conversion and bounded queue accounting.",
+      "visibility": "Ordered delivery next Tick; failed Tick rolls back queued events."
+    },
+    {
+      "name": "defineSystem",
+      "minManifest": 2,
+      "cost": "O(1) module helper; program-load descriptor validation is separate.",
+      "visibility": "Declares synchronous onFixedUpdate/onEvent callbacks; persistent state belongs in ctx state APIs."
+    },
+    {
+      "name": "defineBehavior",
+      "minManifest": 2,
+      "cost": "O(1) alias of defineSystem; program-load descriptor validation is separate.",
+      "visibility": "Declares synchronous callbacks; callback return must be undefined."
+    }
+  ],
+  "sdkLimits": {
+    "maxObjects": 65536,
+    "maxComponents": 65536,
+    "maxWorldChargeBytes": 67108864,
+    "maxValueChargeBytes": 65536,
+    "maxValueNodes": 4096,
+    "maxValueDepth": 32,
+    "maxFieldPointerBytes": 4096,
+    "maxBatchRequestChargeBytes": 65536,
+    "maxBatchRequests": 256,
+    "maxBatchReadChargeBytes": 1048576,
+    "maxStructuralOperationsPerCallback": 256,
+    "maxEventsPerTick": 256,
+    "maxEventChargeBytesPerTick": 1048576,
+    "maxInputActions": 256,
+    "maxInputEventsPerTick": 256,
+    "maxQueryPage": 256,
+    "maxPhysicsQueryHits": 256,
+    "maxAnimationInstances": 4096,
+    "maxAnimationCatalogs": 256,
+    "maxAnimationClipsPerCatalog": 256,
+    "maxAnimationCommandsPerTick": 256
+  },
+  "budget": {
+    "status": "FROZEN_BEFORE_R17_BASELINE_NOT_CURRENT_ENFORCEMENT",
+    "scope": "New neutral R17 control-plane fixture. These qualification thresholds are not runtime performance promises and do not alter earlier round budgets.",
+    "projectSourceBytes": 33554432,
+    "projectSourceFiles": 4096,
+    "operationsPerChangeSet": 16,
+    "touchedFilesPerChangeSet": 16,
+    "inputBytesPerSemanticOperation": 4194304,
+    "diffPreviewBytes": 262144,
+    "returnedDiagnosticBytes": 1048576,
+    "queuedAuthoringOperations": 16,
+    "simultaneousWriteTransactionsPerProject": 1,
+    "warmSemanticOperationP95Ms": 1000,
+    "coldProposalDeadlineMs": 60000,
+    "cancelToQuiescenceMs": 2000,
+    "coldProjectBuildDeadlineMs": 60000,
+    "controlProcessPeakRssBytes": 1073741824,
+    "postWarmControlRssGrowthBytes": 67108864,
+    "fullHistoryRowsWithoutConsumer": 0,
+    "repeatedSourceScanPerAuthoritativeTick": 0,
+    "unauthorizedOrRejectedSourceWrites": 0,
+    "rollbackOwnedFileByteDifferences": 0,
+    "fixedWarmOperations": 8,
+    "measuredOperationsPerPreset": 24,
+    "independentJourneyCycles": 3,
+    "sampler": "Raw performance.now()/process.cpuUsage()/process.memoryUsage() and actual owner/process counters. Freeze fixture bytes before actors. No forced GC, delayed samples, observer-only path or favorable replay.",
+    "referenceHardware": "Record actual CPU/OS/runtime versions for each control run. Full window/GPU/device qualification remains R16/R17 integration/R18 pending; it is not inferred from this host-only budget."
+  },
+  "caseParameters": [
+    {
+      "id": "P87-01-C1",
+      "scenario": "能力合同、交付矩阵及字段可见性/生命周期定义",
+      "expected": "每项feature映射到引擎内部、编译准入、guest、Studio和Player；支持/不支持明确，未实现不可注册",
+      "status": "NOT_RUN",
+      "task": "P87-01",
+      "kind": "contract",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P87-01-C2",
+      "scenario": "SDK成本、预算、权限及失败范围合同",
+      "expected": "每个高频操作写明复杂度、返回值大小/有效期、失效/回收、超预算错误及恢复边界",
+      "status": "NOT_RUN",
+      "task": "P87-01",
+      "kind": "contract",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P87-01-C3",
+      "scenario": "Schema/模板/描述与无效选择反例",
+      "expected": "合法样例准入；未知版本/后端/权限配置拒绝；模板资源引用完整",
+      "status": "NOT_RUN",
+      "task": "P87-01",
+      "kind": "contract",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P87-01-C4",
+      "scenario": "精确子集与剩余决策冻结",
+      "expected": "形成可执行case参数；未确定值阻止相关实现项启动，不把规划文档当能力验收",
+      "status": "NOT_RUN",
+      "task": "P87-01",
+      "kind": "contract",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P87-02-C1",
+      "scenario": "固定中立夹具、输入和随机种子",
+      "expected": "生成版本化fixture/hash，规模保持本轮fixture参数；不使用特定游戏名字或数据分支",
+      "status": "NOT_RUN",
+      "task": "P87-02",
+      "kind": "baseline",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P87-02-C2",
+      "scenario": "现有实现和缺口失败基线",
+      "expected": "逐case记录PASS/FAIL/NOT_IMPLEMENTED/NOT_RUN及失败位置；基线记录验收不要求待实现功能或性能先通过",
+      "status": "NOT_RUN",
+      "task": "P87-02",
+      "kind": "baseline",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P87-02-C3",
+      "scenario": "工作量计数、原始采样与等价参照",
+      "expected": "计数器启停不改状态；原始结果绑定修订；单步/批次或全量参照明确",
+      "status": "NOT_RUN",
+      "task": "P87-02",
+      "kind": "baseline",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P87-02-C4",
+      "scenario": "预算与采样方法冻结",
+      "expected": "实现前固定CPU/内存/队列/工作量阈值和适用参考硬件；后续变更另版本，失败后不得静默改小规模",
+      "status": "NOT_RUN",
+      "task": "P87-02",
+      "kind": "baseline",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P88-01-C1",
+      "scenario": "三个预设分别执行8项跨域创作命令，人工/AI同语义输入",
+      "expected": "规范化产物与权限结果一致；各域已验能力可发现",
+      "status": "NOT_RUN",
+      "task": "P88-01",
+      "kind": "implementation",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P88-01-C2",
+      "scenario": "未授权写、过期修订、非法引用、不支持后端和取消",
+      "expected": "拒绝不落盘；审批/审计完整；无GUI专属隐含通道",
+      "status": "NOT_RUN",
+      "task": "P88-01",
+      "kind": "implementation",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P88-01-C3",
+      "scenario": "失败事务恢复、外部文件冲突、项目切换与重新初始化",
+      "expected": "恢复源文件真实范围；本地规则保留；模板引用资源全部安装",
+      "status": "NOT_RUN",
+      "task": "P88-01",
+      "kind": "implementation",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P88-01-C4",
+      "scenario": "编辑期间预览与工具执行分离，记录控制面/运行成本",
+      "expected": "文件扫描/AI调用不进入每Tick关键路径；当前能力报告绑定修订",
+      "status": "NOT_RUN",
+      "task": "P88-01",
+      "kind": "implementation",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P88-02-C1",
+      "scenario": "按系统/资源归因，定位文件/字段/Tick；三个预设完整旅程",
+      "expected": "诊断有地址；无头重放一致；独立产物无需Studio/Node/AI服务",
+      "status": "NOT_RUN",
+      "task": "P88-02",
+      "kind": "implementation",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P88-02-C2",
+      "scenario": "脚本异常、资源失败、预算超限、构建失败及缺必测证据",
+      "expected": "真实原因可定位；缺证据不显示通过或可用",
+      "status": "NOT_RUN",
+      "task": "P88-02",
+      "kind": "implementation",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P88-02-C3",
+      "scenario": "观察启停、日志上限、重放、保存重开与离线产物验证",
+      "expected": "观察不改权威状态；原始样本可读；产物无源目录依赖",
+      "status": "NOT_RUN",
+      "task": "P88-02",
+      "kind": "implementation",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P88-02-C4",
+      "scenario": "关闭观察与开启有界观察对照；冷构建和热预览分开",
+      "expected": "无消费者时完整历史生成0；默认路径与测试路径一致",
+      "status": "NOT_RUN",
+      "task": "P88-02",
+      "kind": "implementation",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P89-01-C1",
+      "scenario": "SDK、编译准入与两端宿主纵向接线",
+      "expected": "同一fixture经普通SDK、Studio预览和独立Player获得匹配结果；可选能力选择与不支持后端明确",
+      "status": "NOT_RUN",
+      "task": "P89-01",
+      "kind": "integration",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P89-01-C2",
+      "scenario": "人工与AI命令、审批、非法写入和过期结果",
+      "expected": "同语义产物一致；未授权/冲突/过期请求拒绝并审计，不绕过校验事务",
+      "status": "NOT_RUN",
+      "task": "P89-01",
+      "kind": "integration",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P89-01-C3",
+      "scenario": "模板初始化、资源引用、重开与失效",
+      "expected": "新项目安装当前合同与知识资源；既有本地规则保持；该域资源/任务恢复边界明确",
+      "status": "NOT_RUN",
+      "task": "P89-01",
+      "kind": "integration",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P89-01-C4",
+      "scenario": "默认入口与测量入口同路径",
+      "expected": "普通模板/人工/MCP/Player共享已验证策略；提供窗口/设备证据时不以headless代替",
+      "status": "NOT_RUN",
+      "task": "P89-01",
+      "kind": "integration",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P89-02-C1",
+      "scenario": "逐项功能、负例和生命周期整轮验收",
+      "expected": "本轮前5项全部适用case已通过；0失败、0必测忽略；仅声明范围可完成",
+      "status": "NOT_RUN",
+      "task": "P89-02",
+      "kind": "acceptance",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P89-02-C2",
+      "scenario": "工作量和冻结性能预算验收",
+      "expected": "按本轮夹具冷热/变更测量；相关FP规则有计数和预算；未测/超预算不得资格PASS",
+      "status": "NOT_RUN",
+      "task": "P89-02",
+      "kind": "acceptance",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P89-02-C3",
+      "scenario": "原始证据、测试身份、失败与忽略核对",
+      "expected": "保留断言/case身份；明确适用性与排除理由；报告绑定当前源/二进制/工具/项目修订",
+      "status": "NOT_RUN",
+      "task": "P89-02",
+      "kind": "acceptance",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P89-02-C4",
+      "scenario": "两端交付矩阵、文档与看板结项",
+      "expected": "能力按内部/准入/guest/Studio/Player分别计；证据先通过再更新lib/roadmap.ts；负责人确认单列",
+      "status": "NOT_RUN",
+      "task": "P89-02",
+      "kind": "acceptance",
+      "fixture": "neutral-authoring-journey-v1",
+      "presets": [
+        "2d",
+        "3d",
+        "mixed"
+      ],
+      "changesPerPreset": 8,
+      "journeyCycles": 3,
+      "seed": 1701,
+      "contractPointers": [
+        "/features",
+        "/changes",
+        "/costs",
+        "/budget",
+        "/permissions",
+        "/failuresAndRecovery"
+      ],
+      "result": "NOT_RUN"
+    }
+  ],
+  "permissions": {
+    "modes": [
+      "read-only",
+      "manual",
+      "project-auto"
+    ],
+    "store": "Host-owned user data outside project writes",
+    "directHuman": "Actual owner action through registry and source transaction",
+    "AI": "Proposal then exact reviewed hash under trusted Codex tool admission or current host grant",
+    "forbidden": [
+      "project-minted grant",
+      "unknown permission mode",
+      "expired grant revision",
+      "unauthorized file write",
+      "GUI-only validation bypass"
+    ]
+  },
+  "failuresAndRecovery": {
+    "sourceRollback": "Exact inverse of only owned source files; intervening edits conflict and unrelated files survive.",
+    "solverRollback": "NOT_ESTABLISHED_BY_SOURCE_ROLLBACK",
+    "externalIoRollback": "NOT_SUPPORTED",
+    "runtimeFailure": "Failed/quarantined sessions do not continue if authoritative continuation cannot be guaranteed.",
+    "missingEvidence": "NOT_RUN or unavailable, never fabricated success",
+    "sourceSwitch": "Cancel outstanding control work, expire revision/token results, preserve local project rules."
+  },
+  "unresolved": [
+    {
+      "id": "r16-device-and-performance",
+      "state": "UNQUALIFIED",
+      "blocks": [
+        "R17 formal acceptance",
+        "scenarios depending on unresolved R16 device/performance behavior"
+      ],
+      "independentConstructionBlocked": false
+    }
+  ],
+  "assertions": {
+    "preserveOriginalCaseIdentities": true,
+    "oldFailuresOrSkipsAccepted": false,
+    "staticMappingExecuted": false,
+    "headlessWindowDeviceSubstitution": false
+  },
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine\\prepare-r17-authoring-contract.ts": "092c0571fe01bd15a5b0529d491db21891dc6a87d48039b0d11f125e1e41752f",
+    "D:\\game-creator\\sdk\\game-sdk\\game-sdk.d.ts": "d63bfd63dab62207d9c39ceedcc98c047ba3b24d23dfe11a462876e9de3d3c9a",
+    "D:\\game-creator\\templates\\2d\\AGENTS.fragment.md": "8c623f9cf7f6d1390e991d0c89839ea582ac547dac13259bb71088eb0a60f756",
+    "D:\\game-creator\\templates\\2d\\template.json": "3636573f4ebd68a6c604a68207dab6354653aee38e97ef47e4a1fc7be9afbb67",
+    "D:\\game-creator\\templates\\3d\\AGENTS.fragment.md": "7f92ca628c6100006a3201a487fffb1a0831cf1c8bcc48d706830bf6ede8e207",
+    "D:\\game-creator\\templates\\3d\\files\\.agents\\skills\\author-static-model\\SKILL.md": "3946ad60f18036fca372ecb6fb35b7389ff304ab61bda4e0afed491278984508",
+    "D:\\game-creator\\templates\\3d\\files\\.agents\\skills\\author-static-model\\references\\geometry.md": "33889d2de6cd87069ff5a59ba5eba34146d8a42b5b016e2d23a73b5427638045",
+    "D:\\game-creator\\templates\\3d\\files\\.agents\\skills\\author-static-model\\references\\materials.md": "ce2eeddca6afad03fd65e76292ec57b4e7cac3e3792cb21f624c28c9c521a53f",
+    "D:\\game-creator\\templates\\3d\\files\\.agents\\skills\\author-static-model\\references\\observation.md": "726410fd9f078590b6a7d2dc4a3455ec8a9045f53b47ebcb0ca34574699492a7",
+    "D:\\game-creator\\templates\\3d\\files\\.agents\\skills\\author-static-model\\references\\resources.md": "4ea2b560c97ec1bc2032a3c045967d7c0ece85dd1241485a1bba6000bba02bff",
+    "D:\\game-creator\\templates\\3d\\files\\.agents\\skills\\edit-imported-model\\SKILL.md": "3a1d119d6105a302017c26846b09e57878c696929977b145c8fb1295bc8362ec",
+    "D:\\game-creator\\templates\\3d\\files\\.agents\\skills\\edit-imported-model\\references\\editing.md": "9bfde84d686fd959d1d922141d74753eac2996298a93a3cf83f81474dea45f63",
+    "D:\\game-creator\\templates\\3d\\files\\.agents\\skills\\edit-imported-model\\references\\resources.md": "8e6f1a2414464de44805d72e0f2fa204eccbfc7da25d6ea3bb1a13b040c97f27",
+    "D:\\game-creator\\templates\\3d\\files\\.agents\\skills\\model-art-direction\\SKILL.md": "69ad733805e1afe2c267cda31b2c063f16283a44bfbb2a14858012e18eb52f5f",
+    "D:\\game-creator\\templates\\3d\\files\\.agents\\skills\\model-art-direction\\references\\STYLE_GUIDE.md": "1b52e0e71416fcae5e30c6b9f6636a4c7a45422ecf9ac12d7cb86d4d43f7fea8",
+    "D:\\game-creator\\templates\\3d\\files\\.agents\\skills\\refine-static-assets\\SKILL.md": "71a774175a0158f232666e672982c618e23cf29e242f74212e35b171b234473a",
+    "D:\\game-creator\\templates\\3d\\template.json": "4dbac643de6344956e8f7257ec4d25f80f8f215a576c59117b3c2b9997fa092c",
+    "D:\\game-creator\\templates\\base\\AGENTS.fragment.md": "034da0c29b8b3cb2faf99c953a65619a274fa1ba985c6cc719d36f44084569e0",
+    "D:\\game-creator\\templates\\base\\files\\.agents\\skills\\author-2d-scene\\SKILL.md": "402a7db328256ae4c2ceebcc2147c8f86aeba4dbff89bc333e1160feb32f0654",
+    "D:\\game-creator\\templates\\base\\files\\.agents\\skills\\author-3d-scene\\SKILL.md": "4e1c13afccf523bd8a34e4dbb96b1109b1e95acebcfa5717bfd21cef7b5f3276",
+    "D:\\game-creator\\templates\\base\\files\\.agents\\skills\\author-gameplay-feature\\SKILL.md": "da0edef53b0f69c1dbc946553b67b17c6525692afa0ac8db5432ced48791c81a",
+    "D:\\game-creator\\templates\\base\\files\\.agents\\skills\\author-prefab-resource\\SKILL.md": "defd83fa8fe1a51533170ab95b4df442b266919c998625a1b3b362d55ef53978",
+    "D:\\game-creator\\templates\\base\\files\\.agents\\skills\\author-scene\\SKILL.md": "989a1de50b0107a71335150c2ea78bb69cd7bc194c3f5f64c59484e5b59dd469",
+    "D:\\game-creator\\templates\\base\\files\\.agents\\skills\\author-scene\\references\\native-motion-contracts.md": "f63a8181b10a828e5252f6cc9893663cee547eb80ff4d656b2b9ae05d4c2ae95",
+    "D:\\game-creator\\templates\\base\\files\\.agents\\skills\\author-scene\\references\\native-scene-contracts.md": "c1b900295df441dfa367a064ef8670d50fdbba6e4099f679179a49c325ddd675",
+    "D:\\game-creator\\templates\\base\\files\\.agents\\skills\\author-ui\\SKILL.md": "cc05e7b64e1dd8ae9e3c4e3faa32edb2b4ee2bbae236e2b716e8b6ae919758f7",
+    "D:\\game-creator\\templates\\base\\files\\.agents\\skills\\build-and-test-game\\SKILL.md": "00d668be5c783f3ef6e923111bdcf5a3a97b1050f570533f6f35a7ad9a935fb1",
+    "D:\\game-creator\\templates\\base\\files\\.agents\\skills\\build-and-test-game\\references\\engine-workflows.md": "dcda6684f23ad7307237d59f4056109bc2667d43c12dd02241fc04afcbe0281c",
+    "D:\\game-creator\\templates\\base\\files\\.agents\\skills\\prepare-standalone-release\\SKILL.md": "0018ea2a9fb395df2220a98785a6278cf49a69d4a31e22872ffab3dc84e6455d",
+    "D:\\game-creator\\templates\\base\\files\\.agents\\skills\\repair-game-failure\\SKILL.md": "4668226e892a1ea1fdfc8de1ce6a6f909c0ca6f4994fad1d88d805074ef03cbf",
+    "D:\\game-creator\\templates\\base\\files\\.ai\\budgets.json": "093072b254e11cd4eae95c3e84c3e6ae1e72295def19637e424247d888710332",
+    "D:\\game-creator\\templates\\base\\files\\.ai\\permissions.json": "2c8b4585430fbe2628305f9a36290df74188dd1582feeaf5e3e7254a67de5bd3",
+    "D:\\game-creator\\templates\\base\\files\\.ai\\providers.json": "2db30eb72ed0c9925d31cc767d29cf77eff68ac24754ee782931b37c78fccc07",
+    "D:\\game-creator\\templates\\base\\files\\.ai\\tool-routing.json": "a65883fbd6ee4de24baef192ea87fcc5c2f984cff1b7b14652b8311c18482793",
+    "D:\\game-creator\\templates\\base\\files\\.codex\\config.toml": "a01b5693ebfc9c1adb6b1c8e0a6e01b3c01ed9d4cc222863849131c381a0e3d7",
+    "D:\\game-creator\\templates\\base\\files\\.gitignore": "2dfd266729b7a643aa0b1241b856bfb59160008f674aba31a8173d13d6bba73d",
+    "D:\\game-creator\\templates\\base\\files\\assets\\asset-manifest.json": "b309ba43f6ea657aece9126758eac567fbd0800edb01a71ed4666ce0f984d6b3",
+    "D:\\game-creator\\templates\\base\\files\\capabilities\\components.json": "ee891fcbd3397ad351843ade962481b00e578312f40670a0c3d0552d1c4f8631",
+    "D:\\game-creator\\templates\\base\\files\\docs\\IDE_GAP_LEDGER.md": "59b075ef4814ad467c968d6d9db74d0ac7f42e6b97bc81903cb57fe21842fb92",
+    "D:\\game-creator\\templates\\base\\files\\input\\actions.json": "311b771d86d9a8436aa8dea60b6262078788f8599655349dedff9bb988417872",
+    "D:\\game-creator\\templates\\base\\template.json": "6894b9278f585306d33b6d687700e4c3914de0b8b59693879100caec0a4d9599",
+    "D:\\game-creator\\templates\\empty\\AGENTS.fragment.md": "ebb79d85b7e7fe1ed5332bba7039d69168b00f1ca982b94affaa1d473a2ab297",
+    "D:\\game-creator\\templates\\empty\\files\\audio\\buses.json": "f8c491c120729e609fbb3c60ca92ebcc340a729ab2b481e308b4ea566f3bd693",
+    "D:\\game-creator\\templates\\empty\\files\\scenes\\main.game.json": "13c2f7620b636e4a78ddcf49b870dde01d226960ace9123748668b017c53a821",
+    "D:\\game-creator\\templates\\empty\\files\\settings\\project.json": "03810c33d650bbdd302d5e7bf358e59bb68450e999799d39d688d9043f906a96",
+    "D:\\game-creator\\templates\\empty\\template.json": "849ea59f841020e6a20c54adee235409561568deb9172cbff1a4e60cf2853887",
+    "D:\\game-creator\\templates\\pixel-art\\AGENTS.fragment.md": "860efa17a6cfcd499957ed503856d9e2c72e9a0dc9ff901ed77ec20e61ffe2e9",
+    "D:\\game-creator\\templates\\pixel-art\\files\\.agents\\skills\\game-art-direction\\SKILL.md": "f9a755912350fd8f1278852ba0a501c6fc8fb44009656670a1613d1dce74cb23",
+    "D:\\game-creator\\templates\\pixel-art\\files\\.agents\\skills\\game-art-direction\\references\\STYLE_GUIDE.md": "fe4316f75d9692b3074a2e13211e7a41d60a6c502f75a9bcd37569b63cb3fec2",
+    "D:\\game-creator\\templates\\pixel-art\\template.json": "da3db6bc97d7430b70800967ab63188a238e3d2d556c22c4fc282fe54f0e15e2",
+    "D:\\game-creator\\templates\\runtime-2d\\AGENTS.fragment.md": "b3fb25b2e95822fda23487acccf2e89413417765617b237e039c61c880c67d81",
+    "D:\\game-creator\\templates\\runtime-2d\\files\\scripts\\runtime.json": "afa8388865ced5d55700d0a6811e978b69efac967cbe0b5a6c5768a71fdb7650",
+    "D:\\game-creator\\templates\\runtime-2d\\template.json": "05547a26f7bf122fb12e1b7961c5a86a91f8c30b4bc75ad7a8242c4d1bdb9b94",
+    "D:\\game-creator\\templates\\runtime-3d\\AGENTS.fragment.md": "e2bbc0132ac6afdd8ee20e1cbb60b2f8d98b9ec2f07db7fc1092acc520861ad2",
+    "D:\\game-creator\\templates\\runtime-3d\\files\\scripts\\runtime.json": "d5a35286ca2b9bd27959168ff606e4edaf6b81bab416ac47b05ad197d44021cc",
+    "D:\\game-creator\\templates\\runtime-3d\\template.json": "2c8dc7fb1493bfe18a9fb5acb08af046fd14b896576d11bfe5d71f13b24ed9af",
+    "D:\\game-creator\\templates\\runtime-mixed\\AGENTS.fragment.md": "ffd70aeced4ac30e2222bd711468f813638b34c46501bdf4befa093d08d14dfc",
+    "D:\\game-creator\\templates\\runtime-mixed\\files\\scripts\\runtime.json": "984923f89aa3950cd3dfaeabfe0dd9ee41ac474c1d3ae1140458fb83856dd5cf",
+    "D:\\game-creator\\templates\\runtime-mixed\\template.json": "4e27fc281a752e14ef302a452053ed537cc8630cff4a30ed40ee36ffbbb12318",
+    "D:\\game-creator\\templates\\sdk\\AGENTS.fragment.md": "bcd218878f3920959435e4214d27c9f15cb756752c56d5898ae50520a0bc1765",
+    "D:\\game-creator\\templates\\sdk\\files\\.agents\\skills\\author-gameplay-feature\\SKILL.md": "487c757ea75f7fdb2aeb7c05ba8aadd4bd6e29d875f42286140a265731167e81",
+    "D:\\game-creator\\templates\\sdk\\files\\.agents\\skills\\author-gameplay-feature\\references\\audio.md": "8d508ec10201cecba79beec5b4e3cf6bc4108dc09d6da5f33f7c8c0555e2f9e8",
+    "D:\\game-creator\\templates\\sdk\\files\\.agents\\skills\\author-gameplay-feature\\references\\audio2.md": "ec06e6107a11c35b3d4239f884a61c2651d1123c05a214d999e3e0b2060512b9",
+    "D:\\game-creator\\templates\\sdk\\files\\.agents\\skills\\author-gameplay-feature\\references\\navigation.md": "83f443e1da468bb66d6be224c8513b7a0b80b1acb0e239425a631f7f5827ffd5",
+    "D:\\game-creator\\templates\\sdk\\files\\.agents\\skills\\author-gameplay-feature\\references\\persistence-and-scenes.md": "009ff6b53fce9961de9e5064c1d3cd4fb23542b403a19cb464f9187bb12a7fae",
+    "D:\\game-creator\\templates\\sdk\\files\\.agents\\skills\\author-gameplay-feature\\references\\physics.md": "e9c4fb2124b05a978793bec6c63f136ba58f7e8308bda94e0271f3ccb8347627",
+    "D:\\game-creator\\templates\\sdk\\files\\.agents\\skills\\author-gameplay-feature\\references\\render-animation.md": "ca9b80b71c12868a467ea8847c58e0ab14fd5626f965b395f2fba6207fcac1df",
+    "D:\\game-creator\\templates\\sdk\\files\\.agents\\skills\\author-gameplay-feature\\references\\ui.md": "47a032252242cabba521708cc41b905ebd8002c03978bb5813c4661e1a58ef89",
+    "D:\\game-creator\\templates\\sdk\\files\\.agents\\skills\\author-gameplay-feature\\references\\ui2.md": "9be03780e5d691bb0a6e2049ec3a01997d5a02caebb3689968e234ffff224700",
+    "D:\\game-creator\\templates\\sdk\\files\\.agents\\skills\\build-and-test-game\\SKILL.md": "24767f66ebe8b5ab538de82b5a6fdc1d76ef0a349673cd143e5bac33c0ab7949",
+    "D:\\game-creator\\templates\\sdk\\files\\.agents\\skills\\build-and-test-game\\references\\persistence-and-scenes.md": "a04190ae45737245abf6860a5babe5e020446dcfcab4dd1771fe833ab3df60fc",
+    "D:\\game-creator\\templates\\sdk\\files\\.agents\\skills\\build-and-test-game\\references\\physics.md": "2d266b9dc24957d862534b5528101359ab8f0d21922699f76d6b1fd696b77987",
+    "D:\\game-creator\\templates\\sdk\\files\\.agents\\skills\\build-and-test-game\\references\\project-tests.md": "2485ee5f6b5c2a756abafef87b9bfc0e0f84a82d74c4f725ee93c81b0049d0dd",
+    "D:\\game-creator\\templates\\sdk\\files\\.agents\\skills\\build-and-test-game\\references\\standalone-delivery.md": "ca1927afa225cf830eff98d1c9b061e6ab8c69063c2f9ececf318eb151e9b1fe",
+    "D:\\game-creator\\templates\\sdk\\files\\.agents\\skills\\build-and-test-game\\references\\window-input.md": "9e29ceddc1e1f986806afe91a4643f31bb5264563fce2cc5537fb939ec71e9c8",
+    "D:\\game-creator\\templates\\sdk\\files\\input\\actions.json": "9b4452a53050ddf825cb53aa1cb77f582a0a3f6655248a40fd4fd001f46d2175",
+    "D:\\game-creator\\templates\\sdk\\template.json": "d708a8062b507d56b91a20499261960789e4a85b756eef347b5a8cb1e969e12d",
+    "D:\\game-creator\\templates\\windows\\AGENTS.fragment.md": "2223cc21bb1a7303e9538ca835c5aa3859b98224fab50d60ef08206a9dc14f31",
+    "D:\\game-creator\\templates\\windows\\files\\build\\windows.development.json": "8728b9bffb7d5c9a49914b6b44e2578cbd280074b53ea971fe3db2dcaa59c107",
+    "D:\\game-creator\\templates\\windows\\files\\build\\windows.release.json": "246907158cf844a00c7af07ab88f46a1396a307c7bbe163d3f89e1a2aaefdaca",
+    "D:\\game-creator\\templates\\windows\\template.json": "53280188e4ba7c03c8cab6923a937ae094fec1df584c86e11bbef3fe11822b59",
+    "artifacts/engine-functional/r17-independent-construction-approval/approved-ejn4ki4e/approval.json": "cc6f3d361451cc1742b2d3e5a4980c45c6fe494068954648825bec240662d28b",
+    "docs/architecture/0027-framework-owned-runtime-performance.md": "7c219652a37d75b44b37d9923beb77a457c3c3196e29d9a6984faf3f8a9dbb60",
+    "docs/architecture/0028-single-game-sdk-and-engine-ownership.md": "ade418b99e2d47fe2184b5e1254ca4a4cf72370816f9a619c949e1e60726c61f",
+    "docs/design/ENGINE-FUNCTIONAL-PLAN.json": "09f68f00c237d8ed7bc4f7856bef595103ac42f901a24d0bffb2569f1028953a",
+    "docs/rounds/ROUND-17-STUDIO-AI-DELIVERY.md": "169ba1d30fbce5010509295d91398c7bb499b86b17917f554b9bf7fcb254f8cc",
+    "docs/testing/R17-CONSTRUCTION-WORK-ORDER-PROPOSAL.json": "1e6db95bc17c58269226d8e19e14488d536df5f2fb19e9d9f2270a53507f00ca",
+    "docs/testing/ROUND-17-CRITERIA.md": "59eaa584fa3e544926e4ef204f4fae3d9de81d889b52ed1a2c2d328d7c3e15ce",
+    "package.json": "715a09a81097b8bb8f4986d5c0b5ea4aca42e73004db2837426eaa19e2ca46b6",
+    "schemas/animation-blend-tree.schema.json": "1a01cdfe0604e49acb18d92450f07178670aafcaa5d016f44a73c3adf4cc49bb",
+    "schemas/animation-constraints.schema.json": "7cfb16dec0a814f8eec5599bd7642aa3877d5be81d9edcea4fa6e3871254dbcb",
+    "schemas/animation-event-binding.schema.json": "65bce241ba37ea995b8a2d06a2b81761049a045de2cfb8fd9e22b45de7f9dde7",
+    "schemas/animation-event-payload.schema.json": "94e0d5b3d844385d88ef8cf493f5dcbcdc882f374f63f2e09f5990c58b64a974",
+    "schemas/animation-events.schema.json": "b3975a8a166ac0902c92457474bd67777a6f3f84f7a9f7997d11bb3cb6a00cda",
+    "schemas/animation-instance.schema.json": "c886ceb8f70e2b07fec89bfed86f124bcb37808decc48c662dce1b29145601cd",
+    "schemas/animation-layer-stack.schema.json": "6ed9a4e930e35f859d61fcd316f195cc8a8f909967c7553011fcb9ee04ea9246",
+    "schemas/animation-machine-state.schema.json": "bf676dbde9b6f8d066761d3210e3ba51676b5133bf495587b0b2a9f9a293e7c8",
+    "schemas/animation-machine.schema.json": "7ba08c8d1306b62b5b3856ac61f980b8ff7f0fa1a0a11ed7e508814acf9bc6ab",
+    "schemas/animation-morph.schema.json": "5512d4127393796fffc8b8db986196483df5e0915d6a9a02bb07bcbefc99512a",
+    "schemas/animation-retarget.schema.json": "e980f30eda68127dc0ce8518e0a694904c425240603d306c208633c20d636a5c",
+    "schemas/animation-root-motion-binding.schema.json": "1c8b7d03e8b3e9766327b8115b6244920d072363e5536c2ef8dbded2faeefeec",
+    "schemas/animation-sockets.schema.json": "776b151c289fcd3fdd3342239d43e3a1b05e580b9d2043535466bd92a28f681a",
+    "schemas/animation-source-v1.1.schema.json": "0b681bc4c4cecfc26dcb6500c7c60cd500f8014424a861d41b433401543d6442",
+    "schemas/animation-source-v1.2.schema.json": "175e456dc7e76a54b89367a6321b1433e0950d0b6f83ebb827746a9a6d55005a",
+    "schemas/animation-source-v1.3.schema.json": "3e76024e28df31fce2b427956923372494390d71d8aa191bdc86d07a46b4cf16",
+    "schemas/animation-source.schema.json": "d57c4f61ba38b3116d3347e4209d6103223a9881740fec2e6a3a9c53d5e59214",
+    "schemas/capability-2d.schema.json": "d9d5bfe991a94b9088b6b54b2aab1b785daea8f1ab3e414838cc4f034ed30bfb",
+    "schemas/capability-3d.schema.json": "7827badbe2b2c7e42b434169d6108785b93ab40afbb83b96406375992c2f5cc1",
+    "schemas/capability-contract-v2.schema.json": "2da645652f42c087f33ef1f035973ebc9cd8d744dfa045de2dddd6c745938acf",
+    "schemas/capability-contract.schema.json": "b057cef05157268211efcbc53302bd900355cd7b17f326b47eaf155b5cb96076",
+    "schemas/capability-descriptor.schema.json": "8217ae469a50997a7bc84698fa14586be234f14a915c95d99f41e46a9f1c6d53",
+    "schemas/capability-ui.schema.json": "8e4232bd0b28157048d9c22d4b3cd05d6a64566098fd55c0d2440c0ded6f7d5e",
+    "schemas/component-runtime-support.schema.json": "d024a248fd2ffd2a1cc10a0ff76fe7c8427eabbdf525afa1968d68941026329c",
+    "schemas/core-capability.schema.json": "98550e09e7fae49ea5a1c4a7ba558d0d97a74ff5f4f5b494a733cd934d91ae3b",
+    "schemas/game-sdk-description.schema.json": "8d5e3a6e17c706617b78668b666ef1073fee149a5de5bc248a749cb0ce3ebd9b",
+    "schemas/material-source.schema.json": "ce76e52adb5ece6eca50a2d7b8315f6da4f58b49e04316b6d8fe63b86729231c",
+    "schemas/model-recipe.schema.json": "ef9982b66253084e6b1b05e3c33123c0003309556785af009d5c985abd6ed6e0",
+    "schemas/native-animation-clock-component.json": "6d20a1ff22ca5d0f2d0f69d1470d12fbc0132b5dfbdc2bf2bedb8a6eb4bcd6ee",
+    "schemas/native-animation-clock-source.schema.json": "3c6c92ce769dccbd47988fb20e4a6423a22c655043a323a9e7b5214335cc7bfa",
+    "schemas/native-animation-controller-components.json": "6b647024d679a32e57ccd82745f8a529e4ed6e484aed082c1fe3ccf18fdd0496",
+    "schemas/native-audio-bus-component.json": "4d83394aea0d4ba2abf0decf1ec43c8ae75a8cab5e82f4fe6a2e4f33d49a4898",
+    "schemas/native-audio-emitter-component.json": "eebe2b3e832cb76c92297ce5dcaac324cc7d83fa673469f583fa8b3be351bf7f",
+    "schemas/native-audio-listener-component.json": "4412855eda73c9aab05f56645752fb6d152098edc61b337f3311138a1f9a9d8a",
+    "schemas/native-audio-source-v2.schema.json": "5fc51ecd03ad56b92440a42a7a849f31fd5b3ff7e28d0a9c87893a214f14d368",
+    "schemas/native-audio-source.schema.json": "dc3758afad3bd5a0aeff31d38bdca1c0db856e4583534a3643dea564f72693e3",
+    "schemas/native-audio-voice-component.json": "9c7511aa6dfcf26d89259cf15ff589d4741ef247273d44860ba1f25e4c34729f",
+    "schemas/native-camera3d-component.json": "a966bdd4c8b08a97228c5c0ef1bb6005dc8fd3a57c42c7bf457d8cf4ed589332",
+    "schemas/native-directional-light-component.json": "03bc46998fa874a12d062949de1bb016c26bca875c7fc71bfb44d3045ec86042",
+    "schemas/native-material-component.json": "a7004f011205faadfcf4baed5f15672b4093d2c4c3e17c469e46733208b26df7",
+    "schemas/native-navigation-source.schema.json": "60115aecc3e5d3d0ed8bec5c15444805839f8c7c61cfec237582cb038e42ecbb",
+    "schemas/native-point-light-component.json": "a24d5cda768f83e90ee4d7e4171e22d7623020b5748f9613e72d3b97a835f208",
+    "schemas/native-scene-physics-v2.schema.json": "e9db74c2c3fc21e4ec9f3a4e8dfd7e9ebc96d811bb8b9297a7080c522a64ab67",
+    "schemas/native-shape2d-component.json": "9d600a51fe62b174b3b00a8ce935425c611e6a409ab9140ce2fe189c2e8d8ad9",
+    "schemas/native-sprite2d-component.json": "c30c1fdc5df23ce85ace7b78869c61f8e95ded245d655007aa2a6acfae967893",
+    "schemas/native-ui-state-component.json": "6860af5767e60a274d12ba2be63dc87680bc8504619c811763e48cf6061dd731",
+    "schemas/prefab.schema.json": "2349ab6800158bd53e6bc706b0f5c6e0e6509a66b88d60f0a9e5db48c9c723cb",
+    "schemas/scene.schema.json": "941b602bde0a4703cd988d434ed1bebe39a8c4fa99482c10fdd94d2a1498cc3a",
+    "scripts/engine/check-r17-authoring-contract.ts": "76f92c9512d9426f0bc3b11b07acd30694984d24838e6b5e5d2b7edf76d5d7e2",
+    "scripts/engine/evidence.ts": "245931e9e2a7abc91676fd12bbd2c9254fc211ea6e8c0f4edf48d93ae37f52a9",
+    "sdk/game-sdk/description.ts": "8f4a927c5dd82ac820f7ad427391ec31e8a3347714fac0797c3dde9c9e661793",
+    "sdk/game-sdk/game-sdk.d.ts": "d63bfd63dab62207d9c39ceedcc98c047ba3b24d23dfe11a462876e9de3d3c9a",
+    "studio/animation/animation-auto-weights.ts": "b81b86826772cf0810f7aee4cbb5d23bb5ea4b94ff2270fb08ddb63cf4030b63",
+    "studio/animation/animation-background-commands.ts": "d0ccf45dfe31363be968ca20ba0837f98e57b86f2e4088a25cebb673c37f5f58",
+    "studio/animation/animation-batch.ts": "38730419865bb952838564557ab836d5315950437a103d1a75e7cbed55c0f935",
+    "studio/animation/animation-blend-tree-command.ts": "5101fba803be1d48562f8482fd35dc7d1a31c3a3dc0f839b3670385893b30188",
+    "studio/animation/animation-blend-tree-parser.ts": "817fc23e1a7bf3accc8f8b5518306b854b599325f556e71b8b0cce9bb70521af",
+    "studio/animation/animation-blend-tree.ts": "8738b971bd9d4477a40d5165533ae4e664b6449a3b4ddc5c8eb7aad967b780e1",
+    "studio/animation/animation-bone-lod-authoring.ts": "41aadbbbed01118215e2e2714ee307150033f49329923c86f7969c195f4e630f",
+    "studio/animation/animation-bone-lod-command.ts": "b4d3d9de3b6d97bf07931ec7b569c221ec07babfbf7fa6a47bf2fa1bed7e22ef",
+    "studio/animation/animation-bone-lod-resource.ts": "c73b517430e8c5e56699f5e926fff6ee76502657c10418e5b936c83c21d39093",
+    "studio/animation/animation-bone-lod.ts": "3a02e481676d3b4138a3240c781aaf89c2f52bd3bbecd24f9fa877e849dca476",
+    "studio/animation/animation-clip-trim.ts": "a3b86c456591888e89abf3c2cbd46df3a9de9eecd4428e60aa20ba3a53e0e7ac",
+    "studio/animation/animation-compression-bound.ts": "0c351ef3e66a71413f16d9e1ca6b43a464a96aaa60ce10400b2cfdee3c96a148",
+    "studio/animation/animation-compression.ts": "689ec0bf65a6cf9e76454d56f45e7b0f5b6065c70e826acde0ed4a791c72c4e9",
+    "studio/animation/animation-constraint-binding-schema.ts": "9f0583b47d738d464afb89b75ee07bc9c2182147d07563105f3c127ec36750d0",
+    "studio/animation/animation-constraint-binding.ts": "e815e4d293ef7c3ed15d5d2175c50338533721036b19e542b8b80feafccccc6f",
+    "studio/animation/animation-constraint-resources.ts": "047a07feffc8ad54dfd5c426ea1f93ade13997465a06a533d11e6358a707c235",
+    "studio/animation/animation-constraints-authoring.ts": "56e4dea352efc90bf7a77755bab2888fa129338dee2b166ec247d541fe591d04",
+    "studio/animation/animation-constraints-command.ts": "016c8b08113c7c445e6b4a7e63342a9f6d4d905db7897dcea8ce4fd7d1e7eb5d",
+    "studio/animation/animation-constraints-parser.ts": "56f7e3c7fb00477a36641126eefa40da0709eb2de807cdd01d867feb4ecfc4f5",
+    "studio/animation/animation-constraints.ts": "8fb65e5ca3a5fd5dd67c81efabc84d35d322148a647a1b9249808086d3046826",
+    "studio/animation/animation-control-mesh.ts": "111ceacf57d1e1bb4a2805b11e4b0ff6d3c91b3897deb5dc1686469733fbaf40",
+    "studio/animation/animation-crossfade.ts": "f9b05868180c10cad8577fe8f9ba193868d6dcffa77acc4fd97b7b5127606499",
+    "studio/animation/animation-event-binding.ts": "c58c4589a1bdcb8057d02a737fb11f9aaa9f8e97749b2bfbc1ab13e6982db9f4",
+    "studio/animation/animation-event-runtime-resources.ts": "82bfea0a39f2877bc34fa3b587594aa592aed874fcb5c8e70b001470b494c1a2",
+    "studio/animation/animation-events-authoring.ts": "67b2df750c35443214cff760a1c8e7182b2ab7e0ee4777ed589d3a8881b52870",
+    "studio/animation/animation-events-command.ts": "d1f54699ee53c6ce915e1fd02b9a41082eb6782b8f78527cef1f0ede9ab5173a",
+    "studio/animation/animation-events-parser.ts": "d86c93e0775aa861d018a93cc51064bf510f197f173c2d6a4c360c5828cd77cc",
+    "studio/animation/animation-events.ts": "6dc38986206220c9e8f8f96c53bd63781165c28713dddc21b40df1f9c0d9409b",
+    "studio/animation/animation-glb-gpu.ts": "54f91e5d4c936b68165ce476f01ddf4b96305e11021f281e4dfef43ec114d59f",
+    "studio/animation/animation-glb-import.ts": "a3a773f8c5077ec268a27f2cf362f8b0faaca1c0a27de123b36a1cf1a070cfca",
+    "studio/animation/animation-glb-parts.ts": "46d5bc1f0357ed09c6e577496bb595a82a362888707d33a4de47401d7bb197da",
+    "studio/animation/animation-glb-plan.ts": "36028dfe8a86812b669d0d6aac500ec478b1ef9819838ec092daca797f14ce07",
+    "studio/animation/animation-gltf-accessor.ts": "c1f48f09148252cd1797354b88a815fa616868d162059d1a6ea2d3478818f4d2",
+    "studio/animation/animation-gltf-bindings.ts": "187b4c575c8eebc2777bbbc16787a3e6b2a84381cca101d495ef3a814de937b9",
+    "studio/animation/animation-gltf-clips.ts": "dff5ecc835296d082dc2313baa91b8703c5791640ead62ebe5ce5b139fe453d5",
+    "studio/animation/animation-gltf-hierarchy.ts": "81cdb925b43d6aeb5505688fce2cba7ef8f47af07360af00721a56ff01d6c690",
+    "studio/animation/animation-gltf-morph.ts": "79d2ca57ce10ce821c30e6278b979ca9f46c7889cde3791b0b3246264acb9f5f",
+    "studio/animation/animation-gltf-weights.ts": "59d39ba3ebb2a2a2acfdca84eab855bed8a584e6bd30dfbafce04096cae81589",
+    "studio/animation/animation-gpu-packet.ts": "5e12a84bed9686079ac06ca7bd0dd001c969630612109bbf77e4d0407c5d010d",
+    "studio/animation/animation-ik-pose.ts": "8257ee53c4be456253dfd2f3d81662832cfe798572637731461779de5bf089da",
+    "studio/animation/animation-image-plan.ts": "a71005305da72c33de57df53d141a3b893a4a51ba90e7d93cc765bc4c7a125b8",
+    "studio/animation/animation-import-identity.ts": "f6ce248810965e99dbdbd2944419d6c4ec2410555b41c6414010dac6adfe1dc9",
+    "studio/animation/animation-import-query.ts": "05c474fcc89ff05f73eeb6719a7b58a82bbdcca12ec4808d920d6ed73fa9dcc8",
+    "studio/animation/animation-import-schema.ts": "76bd970c51caf502a1c182f5db7b0dc32503af9b0f1217f0855f760f1972ad18",
+    "studio/animation/animation-import-service.ts": "1795f3b02af12b604740ee4f078046c6d1f3d40340fee2f0ffaf24c1cff8943d",
+    "studio/animation/animation-import-snapshot.ts": "907e45c2cc25e36a464c05c5195d0e7c549070659e17c8205486177727c7de5c",
+    "studio/animation/animation-instance-sampling.ts": "30ec9c63561a8cce5e5d8e8e7e57fe7ef892292efd7d9ec30ab466c3dda16889",
+    "studio/animation/animation-instance.ts": "96d37065f18fd8a7da38451d5f023a37ee7409d84156139422913b1f240cb301",
+    "studio/animation/animation-key-edit.ts": "d288a04fc8954ff36f6d1853749d64387f171787d36f105ef997f7081f42b156",
+    "studio/animation/animation-layer-edit.ts": "ddb82b64af4a986d006d75b44971756278edde6c263881ce88a19897ca5dc5d4",
+    "studio/animation/animation-layer-instance-sampling.ts": "ba8747171401583f5182de1f8eb21509cd557486300d21af769d3c0dac13a071",
+    "studio/animation/animation-layer-instance.ts": "267bccf2682a9590377071df6e65d5ff6c35fb3050068e8c8beda25d856bcf45",
+    "studio/animation/animation-layer-root-motion.ts": "3a9f7c962f562beebfcfaf7baf7895e57c680f3df8c84c9b423b79a857f89990",
+    "studio/animation/animation-layer-stack-authoring.ts": "360525ea2afda3531b3c00ce317c605a9f920d8cd5ec6aa43b332939a227d3d3",
+    "studio/animation/animation-layer-stack-command.ts": "cc3ec426e43853a3ab543fe59d22f5940f4291851bf50d8793ffe11db81aa50d",
+    "studio/animation/animation-layer-stack-parser.ts": "762a4f10a4eace90eebcfcb1bf512d528fcc36639e47dc1ce943025920739b56",
+    "studio/animation/animation-layer-stack.ts": "75ed79c282eafc426dc3988387691e98540f43c1fb64d2f7e3653637f3b55fa4",
+    "studio/animation/animation-lod-authoring.ts": "f14e0370506a388f54f017764d97e3c4f63a1983f42f00f57a0fab67ec511cf9",
+    "studio/animation/animation-lod-resource.ts": "9ee9015defce12ed21a798c2045d90cb3dd7d776208ac5ec1c7d9c4261ed12b7",
+    "studio/animation/animation-lod.ts": "588b6dc2922fd0f29d9d23f5e350fdb8962c26b976c69e3cd12351f0d98b256e",
+    "studio/animation/animation-machine-authoring.ts": "3e7ae2a61c36dfd98c2b040bb000f3459ada025ad30cd4b0a323f6c25f14936e",
+    "studio/animation/animation-machine-command.ts": "63ea608488455b252dd4865e6a1d54320b83d58d328a1d5672e8ce916e74f7a7",
+    "studio/animation/animation-machine-edit.ts": "90dca0d187a063e51618440d46e9608f515b604244e16be41eb8d1831663d31c",
+    "studio/animation/animation-machine-parser.ts": "bc2d63f66811f51f831414747fc7b385011dd757dc5fe6c408057e94df0c4d5c",
+    "studio/animation/animation-machine-state-parser.ts": "474bb71572bbfbba4d02cc5eae8e3d6ac0ba8c49f4080efe7f968679c920882d",
+    "studio/animation/animation-machine-step.js": "370dd4f10b7271cda979f8d7fb93c476b59553b79245870fcb6a862a8b60012e",
+    "studio/animation/animation-mesh-link.ts": "337b846e0ecbd4d96851338d4de29079a9cd4652a5fbd0aaec124d3082fee033",
+    "studio/animation/animation-mirror-pairs.ts": "248a650ba5ea255547e56ea2f381476a6c2324f13b11eed6473d84515e75d89e",
+    "studio/animation/animation-model-gpu.ts": "e9566372c056900db75585e4096b73b48aa6698d787b7f26d41bcd19a50ac7ba",
+    "studio/animation/animation-model-merge.ts": "027365c171ecc655d8e2d86e701366437f62c53dba04ef205a094701b906be8d",
+    "studio/animation/animation-model-plan.ts": "08f5f29ae4ab2a678094a503216645ea2748cc510871bcc46521af4444a54dc5",
+    "studio/animation/animation-morph-command.ts": "3c027688087761799ff52cc55315e3691bdd9b013d2a82efac6b5a00bedcc75f",
+    "studio/animation/animation-morph-layers.ts": "ffd6f7cf418312d0f4a65b2131879cc158c1ad85452f6af1c4aece4e269e783e",
+    "studio/animation/animation-morph-migration.ts": "95fb7a338cd8363f54ec1bb5a38fced07add67dc7fef18d1436547c8ace1951b",
+    "studio/animation/animation-morph-parser.ts": "c01d106a396576c64fe731b163023c6096b04ed4a81a5900e648713fc39b5844",
+    "studio/animation/animation-morph-references.ts": "15412dbdd6d23a5d5019e3111614daebff754eb3f4c5ea1cf4e11903b8f06e46",
+    "studio/animation/animation-morph-reimport.ts": "f57fc0b69c37e6f624bd530ea30e11a6906bd4aa396ef8f4c228ee9ef678b8e4",
+    "studio/animation/animation-morph-resource.ts": "28afd94372a1ee2b1fe709d0dd252c100e92d4ba036f4cb17bf51361c42e3028",
+    "studio/animation/animation-morph-retarget-command.ts": "d431e7d5e8fc19a219b4cc33a0358dde95b0f5a35fb90ad1a404542fd3e400a0",
+    "studio/animation/animation-morph-retarget-parser.ts": "0590f46a51353098c737d02e6a5b30f8723d70b966c325b64aa50b97f47a6ef8",
+    "studio/animation/animation-morph-retarget-resource.ts": "30a82da1f99c5f67906af632950d469f3afe9fff689b9d86020805568485a83e",
+    "studio/animation/animation-morph-retarget.ts": "b2aafbc4fce6b4c23961a29e7889718f8f809d60401e3330a6060decccbabc97",
+    "studio/animation/animation-morph.ts": "c93e49f312ce4a606bbbba05265fa124ffec5cdd75d87bb283132ddd725701d1",
+    "studio/animation/animation-node-layer-project-runtime.ts": "6f7bef610059b1c61ef775364ebdd46471c47099f7410c5ae08c39879b88c260",
+    "studio/animation/animation-node-layers.ts": "eb41ad2e77bafd4b8d31f86616bc0855e81d7ea20e7b80ad4f911f08e58655e0",
+    "studio/animation/animation-node-machine-project-runtime.ts": "0285b54a51fade9551c32bd50a8f536988de7d9ef0e101dafe29b1247be42724",
+    "studio/animation/animation-node-machine.ts": "59b7aeb23deee60721070c13ec35f1ef249c361154b549d467d106cbdf42842d",
+    "studio/animation/animation-node-mesh-sampling.ts": "99d44df8569b6bd86fac03966e9ccb944c964a3fc255144752552c7f6fbf1e18",
+    "studio/animation/animation-pose-copy.ts": "2e3fb578b24b80b6a13e64620fff0259eb130d84230fd6361a2966de89deefbf",
+    "studio/animation/animation-pose-layers.ts": "4c9f68c6831fafb708ecc0e36f2681df9be7abf41aa2e09c2772aef3b9d5e0fa",
+    "studio/animation/animation-project-dependencies.ts": "ddb68ff02dbb4692578557d7ebdae1445248fae775223e0b78d8f1f1c1ec05e7",
+    "studio/animation/animation-project-runtime.ts": "957016a497d3c6685a83a63dc2b3effad6e52154e56f349059c52616e2d31115",
+    "studio/animation/animation-query-client.ts": "de80a1a385f28c39a6169e9a04d2fbc39a253c7cd8e5bf1971f36b00f7f84569",
+    "studio/animation/animation-query-schemas.ts": "5a1f3608c877e1d01ab36a8bd203b9b351fc12ad02f00e5b2f31e0dc8362f74e",
+    "studio/animation/animation-reference-scan.ts": "861282cc21b19eb36214047107b15a533625cf04e105a530239e88e770252302",
+    "studio/animation/animation-resource-plan.ts": "092bd261fc13659dfba01fdf9c8602a1ff60b57318b1fca4e06a850f138bc74e",
+    "studio/animation/animation-retarget-authoring.ts": "fa26c8dcce079890e4f79e055e4f92c144424b4ab3ff693135f689790c52ced0",
+    "studio/animation/animation-retarget-binding-sampling.ts": "440ff0371a0cfc8f63a68128832a824630e3ca842157019c71852533f0ab760c",
+    "studio/animation/animation-retarget-binding-schema.ts": "2030ccf23e8ef9298d14406997e9d930229d1cec29363dfb50b169920808fd42",
+    "studio/animation/animation-retarget-binding.ts": "5dd005c76867321010074755c3842fae9081123e028913e647a5080a20073b35",
+    "studio/animation/animation-retarget-command.ts": "8fc327cd219bb8869e1406e130a5f39fc2344879d07223517d2ff66378d23ad3",
+    "studio/animation/animation-retarget-parser.ts": "1f19c020f131383e59fd835baf02e6cdebc41c2d930a348c4de2f8a5ad4118e6",
+    "studio/animation/animation-retarget-profile.ts": "8f8e45a1803b8e03e68aa95603dd875cac8e1cada1a83fab44af0a80ccc5f945",
+    "studio/animation/animation-retarget-resources.ts": "bbcb0c066524f3659054d533b1d83d607f8a96bd1086c8b7b8f091bf44d0c583",
+    "studio/animation/animation-retarget-root-motion.ts": "26e9a982eb68486441c0b44f98bbe86ce3dff666a7068138dc7c7c26723695bf",
+    "studio/animation/animation-retarget.ts": "c659ceebb002e8157dd14341638b342ae95fb4753198e3a1f7e0cec0828a89ca",
+    "studio/animation/animation-root-motion-collision.js": "a4cac7d76da090887d730526b2849171590a0b3c1959657a0c88f1d1c6f48c2e",
+    "studio/animation/animation-root-motion-command.ts": "bb2f0afd7776807bad5caddb82bfc9358d932e124a1ec4e88e120c3789f6e453",
+    "studio/animation/animation-root-motion-rebase-transform.ts": "05c2d94198757238fc51d630862d441ac1d0ceb3a9c4102c6f3d894fa6624f25",
+    "studio/animation/animation-root-motion-resources.ts": "a645854b5ab1c71f7c5378cb3bccc1d6afb3e276342beaa7cf5c07500cc582fa",
+    "studio/animation/animation-root-motion-sweep.js": "9c6e2ff9ea7da3aa08ad872c3261151cb6afb1e93c31cdabe4ba7784a535d98c",
+    "studio/animation/animation-root-motion.ts": "9829abd25519b6129fc69264837da73b3428444c1dff394d6c5ce83dd526c610",
+    "studio/animation/animation-runtime.ts": "16af20471f54086533baf175dcddf532e997f6842d71acdf0acdea5bdda7a68a",
+    "studio/animation/animation-sampler.ts": "e85f21ecea24e884a1730e65a6d77f7e90ea8a4deb4da5c333de456d037c1e76",
+    "studio/animation/animation-scene-morph-resource.ts": "620f92d7d0ffac91d34e7745b770e09d24679452266745fff6d2339164f30d25",
+    "studio/animation/animation-scene-schemas.ts": "36f78b330771cce84c7e4b81ea3662240d9466f03910b5157c3f3226416bd11d",
+    "studio/animation/animation-script-resources.ts": "0b583c4593dff477c3c44b56f9df25d37fe4640f09a0c15d75091c761deaff54",
+    "studio/animation/animation-semantic-merge.ts": "97757a93293939a90afa652edb66c9c1c9d59c5506f82b5cbe1eca58dc727b2c",
+    "studio/animation/animation-skeleton-edit.ts": "daeb1ac0e5008afa769492567bd9865570c335f6f900d86a3d40afb58cdd7d96",
+    "studio/animation/animation-skinning.ts": "4d89236aff2ac26a7320d9cbeba013022d4e972bd9cc09142bad425d9b742b50",
+    "studio/animation/animation-socket-authoring-binding.ts": "ed67d902cfabaffeeb0d2df9bbe6b91d54e65851d14118671cd5ce750704287d",
+    "studio/animation/animation-socket-authoring.ts": "47e62395e33c81e0ab11b9481aac2dbf3d6143ef0eec54b360fc69d0205744ee",
+    "studio/animation/animation-socket-binding-schema.ts": "8c50b8bd8bacc9fa7ed9a7325b8aae90ff570233b16102fb9ec01f5e4bf1c714",
+    "studio/animation/animation-socket-binding.ts": "871c00cee3e806e145c9f2e7b774874f8cd86dd9e21c0b27c2d9864f00730a8a",
+    "studio/animation/animation-socket-command.ts": "04dd8a2f63af70c40800ce78fbbe086c02dc08ad593c25d64c43d7a8f343c345",
+    "studio/animation/animation-socket-follow.ts": "e6b5cd86f04cf6915064a393eac9aa1f586d44501f0161d0eaef0fe3df629394",
+    "studio/animation/animation-socket-parser.ts": "be9aa6df6d92e922d77a091749f7efc27a3acc9df4e400e3d9aface2899e6a11",
+    "studio/animation/animation-socket-runtime.ts": "3152cfca27a83033f9f72f3e621aa133a9521cda420ca0c99d921713e0026554",
+    "studio/animation/animation-socket-snapshot.ts": "f3a963221a4151e66257530ee2f4eeea6ddf6520fdf72fe7587c2def52232826",
+    "studio/animation/animation-sockets.ts": "40f43276f02b5aceaa4a711a0b815ccf9198ea502ec087522c93c815ee56950c",
+    "studio/animation/animation-source-merge.ts": "c8a7ab16050db053fde198dfb1e432890cc7c245eb0e8dcb2a9f742b3e8290f5",
+    "studio/animation/animation-source-path.ts": "a4277f036773deae492ff6a2b505143d1dac06d330822f155032dbd462674d1c",
+    "studio/animation/animation-state-machine.ts": "440e9199ed5b6383fa7ca61c71a0f1252fe3941b00178d873f998fd65149ad58",
+    "studio/animation/animation-task-input.ts": "33cdfc60e1dfeb41db1f585b25efcf1a1803504be2ab5265a5c4cb671fcb317a",
+    "studio/animation/animation-text-resource-budget.ts": "1e73f0c35e6f02471db97ef4bc2fc1a0be4eeffdade7283ca21b10952b5f0ed7",
+    "studio/animation/animation-two-bone-ik.ts": "93f6ccb85c66fdf95c1c3a63859700c6793a12cd548b920db6d65923a3452481",
+    "studio/animation/animation-vertex-mapping.ts": "4b43eee1a045ce6422513d4984cbad8b544b9ca76771aaa8302fc0083ec80306",
+    "studio/animation/animation-weight-brush.ts": "5d58e243d8343c3ad8c348020f3f7c7468db57b049bb14527ea5ffb35567152a",
+    "studio/animation/animation-weight-edit.ts": "134c3eb33975f263ddddcf54c3d8e7c6f8ae1e41df2c44db8488324e1335ea0d",
+    "studio/animation/animation-weight-normalization.ts": "66698c107dfec68c2e9e39d89ba42f417d524597e048cc3ceaa90451c2184d7f",
+    "studio/capabilities/authoring-test-scratch.ts": "c067af57a494bac3b1469ea3adf97e53d4cd3da3cc23d267a755f16ca7df220e",
+    "studio/capabilities/capability-admission.ts": "f1f81556edefc151301ec9f563f3da003488b00fca570a55e1e10075ae174e54",
+    "studio/capabilities/capability-registry.ts": "38d3773e152d38d4feace9e3ff1ca9386282883f554026d6e9c9b3f7fcf565a6",
+    "studio/capabilities/capability-runtime-catalog.ts": "84f72c8543d26621cbb59ae430910ab633613b999b62352dabab23cde5ba4c9b",
+    "studio/capabilities/capability-schema-validator.ts": "4350e832c8a86d655637ac17c8f883979c576486ce6c7283bae3a730a6c4dbdd",
+    "studio/capabilities/game-sdk-description.ts": "c1ab49b3900de856293a4fad14629c9eed71c362f6afbdd43796c2b83f1db0f5",
+    "studio/capabilities/installed-authoring-test-host.ts": "76d6ce8de96c023707da67dc431d9ac74abb0b1e3c8cf94988a971ed37e98635",
+    "studio/capabilities/installed-authoring-test-protocol.ts": "1d7ff8a729e95f598bb62627eebee2b917e70a021f55d839d3550c502c363440",
+    "studio/capabilities/installed-capability-test-catalog.ts": "392e666704dcabbf946bfae2050acb018aea7b3fac3f403b770f3b6b6e4539f7",
+    "studio/capabilities/installed-capability-test-runner.ts": "d4e01adf34dcbcb085f16e8f8fa5e219303053bc3729adb520527bed906d3e9d",
+    "studio/capabilities/installed-component-test-fixture.ts": "045f72981d7cb3b1b2c54106a58cf73b60a8c22f7a81b90f85bd64de5ffdd95f",
+    "studio/capabilities/installed-sdk-contract.ts": "ca29bf08740aad8707ee890bc02f7b491b4e746d1a58d21e17bc8ec2ff570a43",
+    "studio/capabilities/installed-sdk-test-host.ts": "38efd097943dbe9b60bb73abad525c4ec5ffccee2064d92dbd88d746474c7619",
+    "studio/capabilities/installed-test-scratch.ts": "d2d1f102b0969bd65f64a61b7cddbcc255a73bffa50453fbab8e0fd702dff706",
+    "studio/capabilities/native-capability-contracts.ts": "3e76286682132eec08fc505e19a18a1c76ff3f0f29d44147e7d38ded5dbce975",
+    "studio/capabilities/runtime-support.ts": "b062832e2e662f06857d1c5f260d7a82ac4bfa5c25ad11ac08b140310e74a50c",
+    "studio/commands/domains/animation-queries.ts": "6ea5434571d85697f2e331f8ace302c96eb93fde2bd6365f0565e9f0c9bc96e3",
+    "studio/commands/domains/history.ts": "04fe2a301cce402846f7fc368efd0c7ae416d7b1a7ab35ce573b285067c87751",
+    "studio/commands/domains/model-jobs.ts": "23d1d821e6202eb47666eb84e3c37d125c630c6e701a3f5fc60c3da18caa998e",
+    "studio/commands/native-live-tools.ts": "66271d997ae32990118d88db0c9c2d61217cdf2d6f3d06b73608c84b3f6ae06b",
+    "studio/commands/native-ui-commands.ts": "a25d3e6e7ee2e9775a2c82e325412d5899ca2d681a53bbc78124f9968dd395e1",
+    "studio/commands/registry.ts": "1624a241bc71323466913c413c0e637a941807c52971de89be45070f8aa8407e",
+    "studio/compiler/game-sdk-contract.ts": "e07a8dd50334eb8582308133775899e49b4ea047b037f211199e32b6bcbb73bf",
+    "studio/compiler/native-animation-skins.ts": "3ee28760ed324a49155b6d26fc7507e4ddddaeb6781c6ca0753dbb6fd2dc6a01",
+    "studio/compiler/native-animation.ts": "b1f87d1032c89c3b2f9739cfb17d7f9e50f5ce2ac68f80367b217848b8b2ff04",
+    "studio/compiler/native-audio-v2.ts": "74442c30588418562705645929c241370584f4d24af45b192be363e017a18e02",
+    "studio/compiler/native-audio-wave.ts": "2ff84a0dddff18ab71f8c3d566586353ab805d1a1dbff94ab547e16d16030030",
+    "studio/compiler/native-audio.ts": "4066fa94ab65fcb4ce18e885089b19d4ef4d8edd3e747f0d1769e385c7ecd3ea",
+    "studio/compiler/native-controller-attachments.ts": "260ffdb01c83b812494bcd7391988c25c71e12f0f07318672fac2a33dd64d417",
+    "studio/compiler/native-controller-components.ts": "34aa14108ad2c6234f3c3e29dc94afcdb714d340f2a4ba78c5868d004bce9b7a",
+    "studio/compiler/native-controller-resources.ts": "a1ade95b4d28110aefa02be53c31880e0bf4a3bea4c0832a671db2c14df3f48d",
+    "studio/compiler/native-definition-cache.ts": "7742bf20a6f9cdce00e473a3ffcb2176f6a7ffd56ab85f5fac54762e8bdfa543",
+    "studio/compiler/native-module-compiler.ts": "2a665115dee095424e21e2194a366cca051e27e9550d0be2372ef05eb946bea2",
+    "studio/compiler/native-navigation.ts": "bf08baa266dc17befa4055a7743291e93492d8b8c31ef7a2185ac20f3e5f65d5",
+    "studio/compiler/native-physics-prefabs.ts": "5e29cdc79cf921269d294c224c288919a5db3ba66448cc8ef12d8a0f30ae73e6",
+    "studio/compiler/native-player-package.ts": "c930dd1e38c4fbd709e8390afa39563eaffa7516ae1c5e53540312eb0e4c7595",
+    "studio/compiler/native-prefab-loader.ts": "853b38083b72e3c6024026a27956dbfd3504eafc74404895702ee5faa93bd0d5",
+    "studio/compiler/native-prepared-request.ts": "e7ff8e7d6654136eb6da1f92a7abb5beaa01b2962b8995113f804c5ef9ae08a7",
+    "studio/compiler/native-project-contract.ts": "af48ea6ca0e3a7990778b3b37bb5b4af006d375f25b227506e1870c26155fd10",
+    "studio/compiler/native-project-loader.ts": "2faa891c942fdc5780929c1b1ed22da0f3dd3cd70a2a0f384c631f9367fc5466",
+    "studio/compiler/native-project-presentation-selection.ts": "8457fc08f355d8f901078e2784b8dad7e8a85c5702fedf2232c7f68c1297629b",
+    "studio/compiler/native-render-source.ts": "f01fa1868187fab57d9fe3fa21a775c30339d3106868897423c89ba20d9e7504",
+    "studio/compiler/native-resource-catalog.ts": "fcae92965c4f78144cda5dd7080416ab529a56569dd926161883cce8bb88424f",
+    "studio/compiler/native-runtime-selection.ts": "980b7d0f5228d9d84a58d224098993b362d8e32d1911d7c39d1b365e94315284",
+    "studio/compiler/native-scene-physics.ts": "c822d4676fa57f4306e5b0d0ea3b958a1868363bbeea3988ffb5df7285124af3",
+    "studio/compiler/native-sprite-image-inspection.ts": "25a04742945dab720e895fcb97746d6b3651aec8f679a7f10ab9df3cd57cfdf8",
+    "studio/compiler/native-ui-admission-v2.ts": "66e5e49de68a4969e78fa98b6f939c80d48f13f6fa2aa0685883decc48f51468",
+    "studio/compiler/native-ui-backend-v2.ts": "1b76b2cdfbd527a3adbca10de15a96433d0a64d5d4b473e3bc5da134d250753f",
+    "studio/compiler/native-ui-bundle-v3.ts": "e74f6d1e81b25f92d0df44b812719978462b8729e8575daaa52076abc45c0dc5",
+    "studio/compiler/native-ui-catalog.ts": "182dc16f263e513b7224d85adb5109b1fa3ae3ab0b706de818f45f7a129aeab4",
+    "studio/compiler/native-ui-delivery.ts": "a4777a0a21dc6ec0e70173d94235134f690e710854fd12ff107bc4f93df9d3ac",
+    "studio/compiler/native-ui-font-v2.ts": "dc430b5a98a8037f853a3dfbc0c9f6c3f1970e6cc4dd3dab8628b2d26d345a19",
+    "studio/compiler/native-ui-font-verification-v2.ts": "49f12afa792fbd3c322589958adb3019b5d9d19ced34b8126b49f49d5c327589",
+    "studio/compiler/native-ui-image-inspection-v2.ts": "68160f2324d586f66082dffae3e58701497d344513bb86878090be89d73076bb",
+    "studio/compiler/native-ui-images-v2.ts": "7233f83d355c903e2d847e4eccbb3f4592b5983947eed8065fb53dba8d55940c",
+    "studio/compiler/native-ui-prepared-source-v2.ts": "8da7ce768590ac6c88a55e0f0718eeeebfc0da45728d24cb4d4eb9846d876b07",
+    "studio/compiler/native-ui-presentation-resource-v2.ts": "1928ad4eb35f6d0e4ddb86d375c86ec54a170b3784a316756d3e04e07a2a3c28",
+    "studio/compiler/native-ui-resource-source-v2.ts": "b8a45948b3683675b459f2c0253516f08ec19ac35920ecac640f0659816bc408",
+    "studio/compiler/native-ui-session-source-v2.ts": "47029d3eb71f5cd39635b4251c45bfd308f9f251a6caa9ccc6c17f4350ef9ca0",
+    "studio/compiler/native-ui-source.ts": "17d463afe237bdd1b212adea2a2869bcd4922b1b255811ee301e03468529e7ce",
+    "studio/compiler/native-ui-state-source.ts": "258a091b3cf39b3f229bfd1bd5ed164052710ced78e5973ff41a97f32fc8b77f",
+    "studio/compiler/project-path.ts": "49ea5392a458028ce562ecf33d8c34adfebcd37820608d0fb76266c7c705bbc8",
+    "studio/compiler/resource-path.ts": "23b6deb93f60e427a0646b92636474b1ff54f550279357e0f69c69c525bd14ba",
+    "studio/contracts/animation-source.ts": "cd9219d2f220f0944c8827d1edaa5f0d6ba9391f0180ab16252c08f907fd58c1",
+    "studio/contracts/commands/model-job-schemas.ts": "77eb2a68c7aeb319169fb7d820815fee53a38d774975e03d95ce2b659a7e541a",
+    "studio/contracts/component-definitions.ts": "039aa6a25dea6b95849752b3e0fcd62fe822e02a0c93e8abb0a533a8ccd9acb3",
+    "studio/contracts/model-error.ts": "1dc8ae680de9699eee69995e39d96c6ad0e87d65e3925fe3cf2ad3303a94f9fc",
+    "studio/contracts/native-audio-delivery.ts": "3557fd7612273c222dc4f7c83f0efebd20e10434a35162e825708faa850403bc",
+    "studio/contracts/native-camera3d-descriptor.ts": "3d88ec02e0ab9ecb1bacf517fb94d31c36fd06faa7c63608a0042816a0966cfe",
+    "studio/contracts/native-directional-light-descriptor.ts": "4008ec4a2befe2b81b63ba2b394812f516d57eaf95c99496ba38bdfaa2b226c5",
+    "studio/contracts/native-material-descriptor.ts": "169e7c20b5d91109afe4823613f7f90d3833f183cd12834a2d73108df1b8d1ea",
+    "studio/contracts/native-point-light-descriptor.ts": "20f3f754334c30da621461090904a8b49e69354105876ced640eff067032e759",
+    "studio/contracts/native-shape2d-descriptor.ts": "efca988562d679f02171ac32e7490d9cba3c5c5afd9267c3effb2a26992ad3c9",
+    "studio/contracts/native-sprite2d-descriptor.ts": "216919ad2a3a75dab28ef8f9a0de6448ef71d76c5d49d91e0ee1bce90024648a",
+    "studio/contracts/native-ui-resources-v2.ts": "a90be97e64361f35d5f95e37cee7bf03dd25aa5adc0e5ed5728dad031e09c37e",
+    "studio/contracts/project.ts": "518524a056e086364f0011b1ffa07dedafd1bca5901a9508fa7638d641b8a350",
+    "studio/contracts/render-settings.ts": "bdb40f8b9f98ac7b5d3903f9c5672b1fd105c155e6325d4836e39e1d6fb9d33b",
+    "studio/contracts/runtime-session-protocol.ts": "38add46ecac4e53ca6289640dae8da1bb5c52dddcbcfadaec524e9dc3529a7ee",
+    "studio/engine-math/animation-math.ts": "2f4f8facf435d51ee9aebad7ec2f7afccf96dedde58d42deb2fc1863e41239b8",
+    "studio/engine-math/model-shadow-frame.ts": "b2d7a7aa7bea9bebfa9d2f38b6c7b6acf8918f5de356ac481eda832d06806807",
+    "studio/engine-math/sprite-atlas-pixels.ts": "d9459fdd65d3a2404f7065718f0cd8377ab83e93a37dbe2b664435c965803058",
+    "studio/model/control-mesh-build.ts": "884d4db413fbda2583a34f9eb4ded188b71d7ccd23406f2274ab4835366a52a9",
+    "studio/model/control-mesh-frames.ts": "8d63ed9cfcd855b18c7593cb87dd91a3c318e546d63bd1179e31a0e909e832a2",
+    "studio/model/control-mesh-normals.ts": "ca3c5a1f155b936734fa584aa554a2f6411ba038de3a541a73fdd478f668f00d",
+    "studio/model/control-mesh-operations.ts": "561c8bc1d5be74be274319c6e5440650c20fcb86738383fe24cf2b80a6c6ff2d",
+    "studio/model/control-mesh-query.ts": "c9b3931b5ac8bf8be91efa28ecd9707ee357f3536b9614740e05361e8bd095dd",
+    "studio/model/control-mesh-relax.ts": "30a037bbf169265a1897025023467175b793cd88cda740f9b1f1b9131d962010",
+    "studio/model/control-mesh-subdivision.ts": "bf2b5a7b237ea6bf87e3fe80d7e8110d2f436c1a7998ca98074b9609b18b0258",
+    "studio/model/control-mesh-thickness.ts": "99dceb00646b4ccbeb350118036d7743def3d70c703e2e21107ccc3569d3cca8",
+    "studio/model/control-mesh-uv.ts": "506a0ac7faf7ac8aa634cf7fab3a57e1ac83fcd28722ddf8c89ff8d4fc5d0fd3",
+    "studio/model/control-mesh.ts": "fb2f5e0989bf9c9887ac37179dcaefa7166c23cdf2c5c72f9aad88f36a474f4b",
+    "studio/model/control-selection.ts": "ba8365cfc3fa106788e3d23dc32d47277ab1bf3c51f6925ef875ed761f00222e",
+    "studio/model/control-topology-report.ts": "0a1f25e9b565cd344ad452a32ac271023c291b364f7821368071f8e6f11059ba",
+    "studio/model/control-uv-islands.ts": "abf81dc08cc986ce8387173a41e09236cff11677a3e35274159a1f53f1c3f27d",
+    "studio/model/loft-transform.ts": "041db259390a1ccfe26ee9296b9e1e93a9963c65fa4f5932204093dc89866692",
+    "studio/model/material-alpha.ts": "f334fc1c67cee509cfa344284bd56d55869b7f1116c2e65b17e04e31f8d9c346",
+    "studio/model/material-authoring-service.ts": "ffd55de813368cc527edcf58ab16759f55245df110efc0bfdbc1782a93bf2aee",
+    "studio/model/material-emissive.ts": "39f210634f2cc726bf97b6c4e2c3655cb46cac31946929b7b5b1c6f433db508f",
+    "studio/model/material-outline.ts": "2adf771105f17431db5098a965a0c4bc34016bfa4d2555e44e6b9b0b61318cc4",
+    "studio/model/material-pbr.ts": "329da9518156fcd1ade55e76fd05b5b62dcc7271608de7df09bf42d2644b2d77",
+    "studio/model/material-source.ts": "732ea312d3f68502f4f18325ecc6e56200dd55b21331e205f4814f86c1959742",
+    "studio/model/material-textures.ts": "1390e12cff31ed28322ec1081c32e86a3b3f43180dbdb3edfbc80b5334c140ba",
+    "studio/model/material-toon.ts": "1b74da716d2511f9439041bc62b2595adab1c17d9fff991397e64542917a2e2a",
+    "studio/model/model-authoring-schema.ts": "bed4e8beb3a22c904c5e7ca34980767e7afade94344d70ade7a3b3f62d692afb",
+    "studio/model/model-authoring-service.ts": "cb6cf68dfc517dd956209aa3a5e267cb79b031cf3b05d5de188cdae3c985c433",
+    "studio/model/model-build-jobs.ts": "d1994b3c66a2b8a0bd4d1fce1cf32bfde92cb0701e545661cf376f8596f3824f",
+    "studio/model/model-build.ts": "94cc66fa1409dfdbc7768a9a26ce15ba416e50067eb361b91d982ffa22267e08",
+    "studio/model/model-commands.ts": "d45f427ef8b3a1aee33c24fd9f545b62ec806bfbf77615c6356a7429b747fca3",
+    "studio/model/model-content-hash.ts": "8493abe8e94c169104f9d085afa9738cfe8f8bb67dde40bb77e555214fd33d7c",
+    "studio/model/model-context-references.ts": "bd71e4056e1896ea6ecea6109a313dbcffb337bb14e2f9869b0f259566566f0d",
+    "studio/model/model-copy-identity.ts": "921e86a439e9b8c4aebf8d0a015aa18c7ca5e19862a94fa748be4e826c3a8643",
+    "studio/model/model-export-compatibility.ts": "5a55bd819d0b66b9bd72104c7cc875ead56668133155b3de12e65f1134da50da",
+    "studio/model/model-geometry.ts": "9d00ec76490c90407c830a05345cc9769980f9f66cb79dcac4b61b1d2d37e94a",
+    "studio/model/model-glb-container.ts": "f35ba2030b0aafdbf23f69f7cdd56db7ae3a76039a2d716a29544c20e667c97a",
+    "studio/model/model-glb.ts": "7b09e7d2a574f543623dc615bd6f2bdb47998cde916a3322bd09def0fcf5f730",
+    "studio/model/model-gltf-accessor.ts": "ec59c7f41c4a706235540ca5fd5e34c48125d690c739d6b0d3347af75de5a516",
+    "studio/model/model-gltf-document.ts": "18c0d0dcffb605cc972a5655653d4d608478bcc42f6500bc9081e9d910a9b4cd",
+    "studio/model/model-gltf-hierarchy.ts": "3c64fd42ce0e7feeceaaf64cdfa89a5d26659fbd03d87f9f35b42e649aeb155a",
+    "studio/model/model-gltf-image.ts": "2b3b54c1896e971d66d1a7038f52fec9b009a9f3ea434bdbef98c644b7ca5452",
+    "studio/model/model-gltf-import-plan.ts": "2e1db115a8e2e7dc3baf8be1382f060c01aae840f3d79464046b1e3e28e33d82",
+    "studio/model/model-gltf-json.ts": "dc88bb241342799c3426a18aa4cf3d3e62bda7c60ba2c444ab65ae736d09d2de",
+    "studio/model/model-gltf-material.ts": "bb1d99b8533dd704e39edede5f0c8db08c247f77e8885c0f8854827dab86c3fd",
+    "studio/model/model-gltf-primitive.ts": "499567032132560e7ceef730a6accad8f31ccb2825bfd4f68aa5c94f51999a4c",
+    "studio/model/model-gltf-source.ts": "a1e1fbb83d2a445c3a5863cc4304f04b32321bb5cbaac8171cd3766df3747317",
+    "studio/model/model-image-alignment.ts": "bbafe8655136934ee67d299ba428b553ba869aa98be1ba9315a50ff3d886df01",
+    "studio/model/model-image-inspection.ts": "37ebab7a74b3587ee46e268e76182ab021f82aa225aef2479bc9253b3a7598c5",
+    "studio/model/model-import-duplicate.ts": "dcce0f4b10ac126b7bb24edd54f367f9c1839d1fbc3a3771295aaf517736e183",
+    "studio/model/model-import-geometry.ts": "8f5d206e2ee1c0747446347e57cf6c32009bd192013177c99e4206260abe449a",
+    "studio/model/model-import-identity.ts": "657f702f1a8e9a15fd2db641f4f50c5370655c5c43fa83a57fe1290d698902a2",
+    "studio/model/model-import-origin.ts": "1fe1d63b82dd6ddd297fd81d861b1b3a9c8a376e62612a613b9db4a36fb3ff8c",
+    "studio/model/model-import-overrides.ts": "9afa06a9b3f6038b6aa80a02102b84021f05f9ae9aa615696834cbbc2a6221bc",
+    "studio/model/model-import-parametric.ts": "59cc0baa69ee6ec41df7be4fc114dd07c48a22dff1574ccc9effc17d7369435e",
+    "studio/model/model-import-preview-executor.ts": "320c0126f6457d6e146d46f07b4cfc4c593c2be6b4febc7bc4b6d00a152260ec",
+    "studio/model/model-import-resource-service.ts": "299c5a69fec17fbff5b60ce8a256372a401444a177032ab2797535c14de4358b",
+    "studio/model/model-import-service.ts": "46f07a24824f7cb79a967dde45d03aa13992bbf5f328dc00aa13d57d73e05a0f",
+    "studio/model/model-import-settings.ts": "cd3f917340c24e2798b020bbad176722fd32ea751632e5cd8888106acd4a13be",
+    "studio/model/model-import-structure.ts": "1cf0e1e2d6e0418ea597a2bbec7dcd03e9d6de4805d64b3b1b6bf56a84477273",
+    "studio/model/model-import-texture-snapshots.ts": "c0390c3abf70f6d16f0bfdffafe356015a64f9d7ac5430e91ac9ad7b5679c7c6",
+    "studio/model/model-import-texture.ts": "7821bcae858734497d4ffca65340b060f15a9323b9bb166b5e4dab4a66e45973",
+    "studio/model/model-input-store.ts": "cddf0ba426537673364a5c0ca992f3b66658dc5d16c39bcb68328f5e411a5dd1",
+    "studio/model/model-loft.ts": "93e061aecf12364caa3592506262225fc2d7d9bc10b3d1d37f507001412eb84e",
+    "studio/model/model-material-inputs.ts": "10ab1c378a854f5512b2fffa770d38e4564bc88bdd1f88a5b8bff370be56660e",
+    "studio/model/model-normal-preparation.ts": "d0d64f08af9ac4cf3e5aba7b0f47d6e5c0f097c2c6017e871c842ff71989a86c",
+    "studio/model/model-obj-geometry.ts": "d5a8508113ecc4a2bdd0ffd9165b3b0c993b67c010a65c5816d6b0c0969b674b",
+    "studio/model/model-obj-material.ts": "e8b591004133da4a78d5af1b8ef272bbe293688deda283f67d443d97dc7eacc9",
+    "studio/model/model-obj-normalize.ts": "5c54dbcb872ee91e3d443343518186ed3c7503f3349b718ba2c9ed21cf841b7f",
+    "studio/model/model-obj-source.ts": "b07d1acf6ee497c58bee5b6cabeffef76a0f0171369819267a4d587034a89def",
+    "studio/model/model-observation-capture.ts": "424765a55ed61bccd93fd0af9e41713108f5e38269f0dafd5e2332851bad9ba8",
+    "studio/model/model-observation-diagnostic.ts": "d1d4a927cd31a86fa4c1528fed2bd19b8650ae88822411d4f16dd5bdb14b8975",
+    "studio/model/model-observation-focus.ts": "111cc332d29e77eea90e88f0209882de60a00588157c6f42f155fce8a29bc564",
+    "studio/model/model-observation-lighting.ts": "4659899a280314afb6ed64809d57354c5317c25b5c87a7a51f39e9a2999015dc",
+    "studio/model/model-observation-report.ts": "f2eeea9268ccfd09bf291819bcf9340445b75b348374f71839b94f50d9fd66c5",
+    "studio/model/model-observation-views.ts": "705b5ee1de79c51fbcedd4d66a2227fff774fda8a0767ea421e934c87efa1649",
+    "studio/model/model-operation-schema.ts": "f45e51200a3164267eab485509b8a5a71ea43eb4fe703be9d5a0d20a71a29cda",
+    "studio/model/model-preview-settings.ts": "69b6e34a98fdbafcff713460b586df13de9e95abee4b99a0984799ac6235637e",
+    "studio/model/model-query-receipt.ts": "831640b626409ca23020df6bacd8f235ba908e7e0e6b3d352263837b4a6c7213",
+    "studio/model/model-recipe.ts": "9835c2679e689c2ba70c3ee1bfd72571e4eacd57c7c0700da8ecc2a480b5f964",
+    "studio/model/model-resource-read.ts": "c89fd99b2c64aa20e9f42813aed25c9852c83d5ab53cc97e0d0b53c740b53c71",
+    "studio/model/model-resource-references.ts": "a38aa7509fb5eda876043f078957c02fb79c98534ea4ac09da7e57cae0702159",
+    "studio/model/model-resource-service.ts": "310788a05b75d7577360f456446d909d7c38e812fae4988134ea58b4393b25cd",
+    "studio/model/model-scheduled-build.ts": "22f06fa419b4daf4c61383514ce18cbabd2fda987e14198499e42536d01915d1",
+    "studio/model/model-sweep.ts": "d2187de90713550067edb6a63cea5586b0686b5ec047d5f25238e0d6b1a9b0a6",
+    "studio/model/model-tangent-buffer.ts": "5c37907b7e86548b94e2270b0baede14fd2552a427e8dfeb6369977cb587cce4",
+    "studio/model/model-tangent-frame.ts": "57a0b4aa05cb57b496d394220c129908ad4f27c856b1e16b97f9f898f042ccc0",
+    "studio/model/model-transaction-paths.ts": "bf3295ffcde43bfa0bdaeb9fa2a91f7b6ef904297a92115bb65d3f06e0d8a859",
+    "studio/model/model-types.ts": "602f6994f372a8eb89a6435b731204174508061582d6ef7c4cc43eb32ec09b76",
+    "studio/model/polygon-triangulation.ts": "f4f34f910b98af5d5095b63c095e3bb9a9d62a1e6678de80829371b5626c7de9",
+    "studio/model/project-material-dependencies.ts": "bcbb616ce0c2541e4a4b99d7a61089fe7eedcd0ad485c3430b20e478767f81c5",
+    "studio/presentation/affine2d-geometry.ts": "69ace931d0d98bfbfea53b4c0212eb5bc4444763744fbe552bafff3aba83883d",
+    "studio/presentation/host-presentation-decoders.ts": "2a168625cc5cf0987422a273279ebf4cd004dd9598f716861c8c1acdad270887",
+    "studio/presentation/native-audio-bridge-v2.ts": "a886782c90e49d659fb6f4928167ac6558ebb1caf3b93b90273ecf33ae309fcc",
+    "studio/presentation/native-audio-bridge.ts": "ea3283d4f2dc631bd37ba2fb75e26e3af534a9ec770d6a9f110f02f6cef4dae7",
+    "studio/presentation/native-audio-delivery-bridge.ts": "c7f93fabada714d907aa91f8ccd595fc4913224f7f1c4e3fa341f6b5e260924a",
+    "studio/presentation/native-controller-render-transport.ts": "0de6c570af3eac3ef7018b4ff43b0c35d12a1c98c5537a29c425ab6ba43d6bb3",
+    "studio/presentation/native-controller-wire.ts": "0c9d1ee27e2df6b3e90f7033d06acd3c791bc04106f34e7d90d53b87a683304b",
+    "studio/presentation/native-render-bridge.ts": "3b3d2d7269ff7fd506199f08c86ca4a6386343da7c6699a99468a3a8faa5bd4d",
+    "studio/presentation/native-ui-delivery-v2.ts": "7d6261f76cb7d8dabe764fd1ca8f50a225ab8f749275f1b1ce9be46e2d008312",
+    "studio/presentation/native-ui-publication.ts": "58c09c6572f344c8e6edf3ac05bd62982ea9017316e1d23f2f84a07e2f6113bf",
+    "studio/presentation/native-ui-state-bridge.ts": "d4e254f736b2b28e47a3de6db1b99d67f977af2fcab132967a28c8a538e0f91b",
+    "studio/presentation/runtime-projection.ts": "041051d9f94b85fb3d098d65febf7d6431f34e2fbec733fa3986c38d1f694702",
+    "studio/project/model-knowledge-plan.ts": "3c02af7e32c1637b3c8f04350adbca786acd74fbeeb5cd84d2f883a6f211bde8",
+    "studio/project/project-doctor.ts": "5d54b2b2ed4d5fc58db16cfd76bb1a6e2deca033bd0818d22a9e4aaebf5bb1ad",
+    "studio/project/project-manager.ts": "d0fa105336ba41b1018f853f113572174613559a5423bf13f8a66f8bca9c8be1",
+    "studio/project/project-schema.ts": "daf629b35d7d896c0b144e36bd2fcf5ba69f5e8c95343e4ab6dc9bd6e0b0a26e",
+    "studio/project/template-composer.ts": "e0ab911a65945b6609565fda664c60d627521e3d8c0d03e6b936e0f6bd825d97",
+    "studio/resource-validation/ambient-light.ts": "8e5b72b1572452014ded603a8228258944351d25fa89dce03a333b3572a11195",
+    "studio/resource-validation/animation-bone-lod-binding.ts": "800e09d1da24e6324b001f2e515276da414344b03becd5673229db21ae57d17d",
+    "studio/resource-validation/animation-constraint-binding-parser.js": "a4e5bdba513f250ae95d979defedee9bd788e108ed97a34595a89adfe7f02054",
+    "studio/resource-validation/animation-constraint-binding.ts": "05f4a7bd7a834c59178b03006bcb5fb0cc596007bcf27dacf27c4ef0a6ca26fd",
+    "studio/resource-validation/animation-diagnostic.ts": "d156aa6ffdea934e45fe6e56cadee5c89239b741618a844ad974d807a9e3e589",
+    "studio/resource-validation/animation-layer-binding-parser.js": "848633091097e725805eb8483ea3ca8ac19f4d9c0f2bf356260a41246a78229b",
+    "studio/resource-validation/animation-lod-binding.ts": "5d2eb4276c1097c261a1713571a1d0a345a7d572f9f8e5c50eb31ee991ed912a",
+    "studio/resource-validation/animation-morph-binding.ts": "cdd7399ffa9600205deff6c25ea94c37beb1c637d1494ce2370bd74e76e60be4",
+    "studio/resource-validation/animation-morph-retarget-binding.ts": "be36fdab028eceaa5f47fd6705f74b4d64025cba55f3ad7727c9520e6adb964d",
+    "studio/resource-validation/animation-node-binding-parser.js": "1ee09537cc56436db2b89682bcc6330073d56daacd5a477fc6a018db8273d33b",
+    "studio/resource-validation/animation-node-layer-binding-parser.js": "cbfd970655ff7a9a5742dc09538b1af2aa5e1fed23739d60948adcbc8758e436",
+    "studio/resource-validation/animation-node-machine-binding-parser.js": "768cb10b52e89888cd46eefad5d3ff9124380ddb8f187c36f458691318e1058e",
+    "studio/resource-validation/animation-root-motion-binding-parser.js": "b80d8e111ec392950a11ea5991c5d5b055afb5061fdf952d94c5b477660f822c",
+    "studio/resource-validation/animation-root-motion-binding.ts": "3d77bf185c903875e722ca775bd44a17599557d385f3d4af187a7b441aee226f",
+    "studio/resource-validation/animation-scene-binding-parser.js": "2dc352d9b5cf6a1a1e4d2b0ba2f3eae5c412b2c23499423d755de0e5d8b47f94",
+    "studio/resource-validation/animation-source.ts": "8026ea94e4b1d97ea4a6e407184b91d40433077899ff24990f1db81c1260f950",
+    "studio/resource-validation/model-shadow-settings.ts": "f2643e43702d2bb9954e6a32e3a247defa64c2bb62150dcb0b2a8e203e89d5cf",
+    "studio/resource-validation/native-animation-pose.ts": "284a23fd211d7fed7a348953a52353e003d1050b74ae9b2cf5ec655052bb7e24",
+    "studio/resource-validation/native-audio-delivery-v2.ts": "4543144cece5d270eb67938899cc6ae7ce2257e8dcdb1a7c6bbaabfe65479503",
+    "studio/resource-validation/native-audio-v2.ts": "616ddaaae7be6e4dccb499dec2692a5ab126a4c93994ae03f065af5b9e41afbb",
+    "studio/resource-validation/native-audio-voice-authoring.ts": "09c2d8c89ae297102f0695f841333db86832b49d5e391dc916a5c0765eeed8b9",
+    "studio/resource-validation/native-camera3d-policy.ts": "09110d12eaba9a3fc8dc614acaf6469d321e4e92903800784a6addf2a267799f",
+    "studio/resource-validation/native-component-observation.ts": "94ee03a103f2d99ea90afdadcf501858f47ffed72edda22e6234960b52a864b5",
+    "studio/resource-validation/native-component-value.ts": "36fb60abbcf50b480510ae0653d9c7771172ffb5b0e606eb182fd5d188cd7269",
+    "studio/resource-validation/native-controller-attachments.ts": "76f5ec0da7f96e3fe51f3577527bbb4850de20e9f6c8b2cee33166a20718f1c7",
+    "studio/resource-validation/native-controller-component-definitions.ts": "f7bff519f27689f3aa91ab33c57c775b03b6523d5adf6f9f49cfa38c0cafb36e",
+    "studio/resource-validation/native-controller-glb-corners.ts": "e81435f7104cec2b19eb391d824d281162f662129e2f27f453190dc9eec8d235",
+    "studio/resource-validation/native-controller-number-admission.ts": "b198f84ea31b16fa34464eb380b6ebf265e7c1671beab37acd2877ae37c5c1c0",
+    "studio/resource-validation/native-controller-partition.ts": "d428d643012346b358d0e6e228ed0bcbd156b8bc87e0bc8bb14f85efd9343f06",
+    "studio/resource-validation/native-controller-render.ts": "8fda4487a55a83c75e9757840736e289fa2dac8c2c70ea7417209687ffadda65",
+    "studio/resource-validation/native-directional-light-policy.ts": "5303d5c8b02bed90b77ae03b2bd2a82800656203b5778a075882b15f4a2628fe",
+    "studio/resource-validation/native-immutable-data.ts": "70fd6000c2fafe8745a43859273954401e22781f8d1eb88d2107caf87c41a30a",
+    "studio/resource-validation/native-material-policy.ts": "fcbf14adc35813b44ea54a5bbde96081400c2817a7f6fb136dcd79f84ae8ad00",
+    "studio/resource-validation/native-object-observation.ts": "a7c25597a88b49317113eec694b1d3f515dbdc13bbff6d7b03d235f867f6e600",
+    "studio/resource-validation/native-object-state.ts": "827f041b7eaa15b606d036e5ef5107c05ba66381402fe5cf5bdfb535ed792eb9",
+    "studio/resource-validation/native-render-policy.ts": "e908a1c7167de4cce12eb1fcb3c5f41c73953514b8314acda91e206e2cc46a7e",
+    "studio/resource-validation/native-render3d.ts": "40808ced953171fef97c3dc978fff84e70ae5b53b6258aef6636314bbea7279a",
+    "studio/resource-validation/native-shape2d-policy.ts": "0346fb65b9f24201c72b95f3b2d28334322c2e0c33bd216bbefbbb95313ea316",
+    "studio/resource-validation/native-sprite2d-policy.ts": "8f56842e2bb2f3df1a06aa2878ad5a809a1ec27ccaeb38db0ce5835ab166a995",
+    "studio/resource-validation/native-ui-command-v2.ts": "e628fb03f168d7788ff773c71ede124dd9664a6e233034b9726c07653425b1aa",
+    "studio/resource-validation/native-ui-font-v2.ts": "0d92c8f0b59fe1bd086bdd420aeeaf490bc7146fec938240647038d4119e9d8b",
+    "studio/resource-validation/native-ui-publication-transition-v2.ts": "6fb6d4c81f22064ab8f624939413eedec23f18f050fc3bebc59f3317cd60648b",
+    "studio/resource-validation/native-ui-publication-v2.ts": "edf0369182c9d2c2c05e0d551564a94dfe6389a1212607a576909ba1d39d7381",
+    "studio/runtime-host/adapters/native-reply-scan.ts": "43aa43dc6121fbfc1ee64206de5bca3cf92118ba4dc6035f69de4fcc10159579",
+    "studio/runtime-host/adapters/native-runtime-client.ts": "ce2322b24737b65f84b36bc3bdcce17991d15e223c194d280a0c99302334100a",
+    "studio/runtime-host/adapters/native-ui-client-v2.ts": "6aff73ffbcefb88af2d9582ada09f18633dbc660a0d87ae47f7bd1a4b2b9ad79",
+    "studio/runtime-host/adapters/native-ui-client.ts": "60ab99a3f0f5e97d182d4508adac2854ff92c99a6cf86642d054be1ec9b7f8cd",
+    "studio/runtime-host/adapters/preview-process.ts": "8e443bd95ede9769845324cfb63637881c0ae05d5f36a0cb9b36ecaededd63ae",
+    "studio/runtime-host/compute-identity.ts": "46b26b6ac7954335fb9ea7e799bec36ded8104d031ad9e71a77cfb9a947fcd8b",
+    "studio/runtime-host/native-host-clock.ts": "5abbe4c77ee974ea736297750509b37646b0efaf00371ca9e92f0e68284bc1ca",
+    "studio/runtime-host/native-host-reply.ts": "9ec0ea7acf98a11e3c423df234089a6d68db3e31eb17a334f5c859d9f4630d4e",
+    "studio/runtime-host/native-json-number.ts": "a361efe6dda1cda1a916ef600c9ba14d8f9a1f5e7b0c89b863dbb2dbebe403f4",
+    "studio/runtime-host/native-physical-actions.ts": "9c633d92c031340e957a1f4db2417b901540f944e50bb8778353a7ef54c20caa",
+    "studio/runtime-host/native-pipe-chunk.ts": "32f35326a182ae1e959d132ea0cf47207e8bdd2575f3558f668bb8e811f68d1b",
+    "studio/runtime-host/native-session-host.ts": "aea22c1eac2299d931ee71cf9c5223d879d66b57e2d07d85691a9268a71d018e",
+    "studio/runtime-host/native-studio-input-audit.ts": "a40bdc081405fef65f91faa3175b56c2b63984378d0861f5a944356c78826560",
+    "studio/runtime-host/native-studio-input-policy.ts": "ee0deaf3bd21f05e90af4892ca40bbdef2c456e254717b5e1fc21a4c1e071c38",
+    "studio/runtime-host/native-ui-host-v2.ts": "ec9d9acc47346ce8a14f6790caa32599e787dbef2d45f1841c40c8e090e2f538",
+    "studio/runtime-host/native-ui-host.ts": "e9abfdbb43b4a57162d7d18ece116b1faad7e3bb6079ab6465cda0299e546f9c",
+    "studio/runtime-host/native-ui-session-owner-v2.ts": "e023a9f60e1d8bb2eb56c0c1652e20c5c7d56df1c4a2ee7305e441d7f96eb513",
+    "studio/runtime-host/native-ui-session-owner.ts": "06fa4b37d79aeb9bee3e816d83035ba52344b799e7bb9fc56936489195eb9ce2",
+    "studio/runtime-host/native-worker-pool.ts": "24be8761cc60e381db509b87fbc7e4599405afb47adf8ee9902a49d7986700f1",
+    "studio/runtime-host/runtime-input-log.ts": "d56c7767f8a2300c0abb127d1a492d9f0bca5849b56fdf9a4cddb5f27c3f5823",
+    "studio/settings/development-policy-service.ts": "cd0c99edb1f368343f05caa20e2a4534a2cd81b55dac4c7e2e227426de56a25e",
+    "studio/tasks/admission.ts": "6b2db9cf3888e5f6a6c710312177e86ca5c1146eb3b0873fdaf0dca837b1e1b1",
+    "studio/tasks/client.ts": "7ab751cb59a272fb835813493c9e867377e7dc3389db5d0fd86eba0bc8170a69",
+    "studio/tasks/coordinator.ts": "c3b1e062d90ecd866469572a780a77d811a2729c8c965a7825ffad55c39b6c7e",
+    "studio/tasks/discovery.ts": "d071b7d4526789bfc350bdbe69982133c9757b3936ae045c56dc625d8fe7c003",
+    "studio/tasks/index.ts": "13868fe81355ee39acf7925a4b034fb8924d688de8d0209365489de95b3306aa",
+    "studio/tasks/transport.ts": "fa41d7b93424cb7c9533ca0eec91538222972d1fdeaf63f80f4d333419ec4f50",
+    "studio/workspace/atomic-rename.ts": "1aa3e3951027318a7081d6f6085df3d3745e0cd2f7debeca08375a89e690125c",
+    "studio/workspace/changesets/index.ts": "1c301e3f997445a55fa169a796d6033ef865726781b5e46f58f0e6555b7ce94e",
+    "studio/workspace/changesets/preview-executor.ts": "8379859daf59bc666805a512936d7d9e7927f7082bd880e88c02eced0a429015",
+    "studio/workspace/changesets/preview-task.ts": "a1c9b147710407d8636b68a362b6570e2d0cd5eafba06fadc6941de762e78d23",
+    "studio/workspace/compute-client.ts": "102985f894252bdd4c58cd3955558015d131cd337cee6688c0e532cb06b97d8c",
+    "studio/workspace/continuous-tick-scheduler.ts": "e6c90d47383c7eccc1d38f831ad297fc04ce09b1d66172f8e5539dbf483540fa",
+    "studio/workspace/goal-change-authorization.ts": "36cbf540d9538adec9be2907c3cbbf22ca90195622eca1dc6b537049572ea442",
+    "studio/workspace/history/index.ts": "261982dfaf7d6a88a38fbffab8ebee04c003f03e4135e7f1762628cb0774f1f9",
+    "studio/workspace/native-audio-publication-v2.ts": "97716c560ad22564c19520d7f1ac984b7fb7544239f97610123f6b6479bebeaa",
+    "studio/workspace/native-audio-publication.ts": "374962f3e2aefe198d910d17fe8e5452cf79e7954dfb5cd374772a7125e0d88d",
+    "studio/workspace/native-runtime-controller-transport.ts": "68441646e43fd2ed42bc005425891dc9d66fb9e0bdbc2ab4f67964c80a23ac09",
+    "studio/workspace/native-runtime-publication.ts": "bff77cba1906ed0d9c285430868dd1f5f332a083c360419f7c2a05fd296888a1",
+    "studio/workspace/reference-source-hash.ts": "f5da4fe70a87f0317c4c4f4287aa7bba0dc3498f8e1f2450b5e8b3f5847017ff",
+    "studio/workspace/runtime-control-service.ts": "d6108c796146fa6ab09942d9190f5b6782de36b35fb21bdb5f843a93f6b70530",
+    "studio/workspace/runtime-observation-service.ts": "7d52454c2729157b44fc128c7c73ce4f847c946ad0f1f6834e759f1c3c56e9b2",
+    "studio/workspace/runtime-project-test-service.ts": "d1d47bc9f4e3612e082f41ac6064035b6e9eff9697c924ad98ce3c60a62d058a",
+    "studio/workspace/runtime-test-assertions.ts": "6cb7aa3843b0eab47b6cfaa6a123c78e15fa9e77d08088d629504539a9808a91",
+    "studio/workspace/runtime-test-reports.ts": "36e6875149e1b6da695e889642441e568452f2eb00dc382c1cdd6b63601652d8",
+    "studio/workspace/runtime-ui-content-assertions.ts": "7ad4eac46d6a58e81a96d01fb0d3febc07a40b56780c909de4b6a7b0ee17e5dc",
+    "studio/workspace/scene-authoring-service.ts": "0856c416d9e8d1f44155fa8ecc7254804069d1fbca5a89f44ee3536090d4d7ca",
+    "studio/workspace/scene-component-diagnostics.ts": "a08c0c12ac9b04e578bd466750f5759bc0e2cd426727cc13c47aa35654f7478f",
+    "studio/workspace/session-host-service.ts": "3a71640a9238d80cfa148a1bd3b514ed8a2c527366afdf0514dafec3ce8c3cb8",
+    "studio/workspace/studio-command-registry.ts": "3b63d253f8a10dca3e4c000caaf64752a595889c1b01792d3b26dc31230484e9",
+    "studio/workspace/studio-game-build-service.ts": "53c5b3d5b1101c26e61d4d485d28b065d47f5a4c0665cba9a2a8e8c1ec480856",
+    "studio/workspace/studio-language-service.ts": "ae6b3441cddd36dbe200b1bebd2bf79d93306f91705484994c76ea6aa0657e1e",
+    "studio/workspace/transactions/index.ts": "773a9de3638ead2d68de30a37fdc2f8baa29828bad355a2425e21c022f04017f",
+    "studio/workspace/transactions/persistence.ts": "46cfa96ee081c84a1152b2b0e2ac4f297b7b8f2f194d0c8a00e8f305e4c1565f",
+    "studio/workspace/workspace-fingerprint.ts": "5f5c8e009bf178158e8a1206a1b77f94ac18756b89ac3cbcb1a31713506ea316",
+    "studio/workspace/workspace-git-status.ts": "29793fced36d29d88eb938379b42e194b6c7353638c16b23ed13d4d0d50fcfc2",
+    "studio/workspace/workspace-json-diagnostics.ts": "4b9e8ccb789236313f97ac3366337778162687a2e63b1a214412a0e5152548b8",
+    "studio/workspace/workspace-transaction-receipts.ts": "52087813f04bad338d3436a8648abc8d88b82c83ddf15122d89aa9de56e765ea",
+    "studio/workspace/workspace-write-lock.ts": "4cf027bf60dbbbe5ca050b6679c284a91cc9422e8063c6b46615839e278c0f5f"
+  }
+}

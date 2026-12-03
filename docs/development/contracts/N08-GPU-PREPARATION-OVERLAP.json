@@ -1,0 +1,22 @@
+{
+  "identity": "n08-gpu-preparation-overlap/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-preparation-overlap-before-cvw6ftti\\webgl3d-renderer.ts",
+      "sha256": "5aab5e2815816512abe208bbf7cde1422920a97986b2c24d9273e6978ea9e3cb"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/palette-admission-progress-wgab5vhw/result.json",
+  "previousRejected": "artifacts/engine-product/N08/draw-cpu-overlap-rejected-0om3swak/result.json",
+  "behavior": "Allow one controller GPU preparation candidate behind at most one submitted prior main frame on the same WebGL context. Check prior main owner/scope/resources/error before starting, but do not block preparation on pending completion. Recheck its nonblocking completion only after complete animation GPU validation and before draw-ready barrier/default-surface clear/shadow/main publication. No subsequent main frame submits before prior main completes. Same-picture hold still reports pending until its main fence completes. Existing one-pending-generator ownership, zero-timeout polls, two preparation tasks perRAF and whole detached snapshot publication remain.",
+  "lifecycle": "Prior main completion fence remains owned while next animation candidate waits. Disposal/cancellation retires both. Same-context command order keeps prior main reads before subsequent animation writes. Ordinary normal-composition preserved framebuffer stays intact; no forceflush, blocking wait, global GPU flag or partial candidate exposure. Default animation timeout and idle-safe main timeout unchanged.",
+  "checks": [
+    "One main plus one pending candidate; barrier does not cross until prior main signals; owner/resource/error cleanup",
+    "Actual GPU same-context preparation submission while prior main poll held pending; max2owned fences; whole PNG old/new equality; input unaffected",
+    "Real5200msidle,resize/device recovery and zero-owned retirement",
+    "Original async-pool complete fields and rejection/lifecycle cases",
+    "Ordinary120input100msbudget and full stage trace if needed"
+  ]
+}

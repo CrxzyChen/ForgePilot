@@ -1,0 +1,70 @@
+{
+  "identity": "n08-demand-matrix-reuse/1",
+  "status": "FROZEN_BEFORE_BUILD_CAPTURE",
+  "createdAt": "2026-10-20T05:50:55.536222+00:00",
+  "method": "Original256RAF/16384event scalar observer, current synchronous demand stages plus five aggregate counters per full submission. Two-slot projection-token map reset each frame only counts exact Object.is equality of sixteen private model matrix lanes on actual frustum cache misses. No products/clipping omitted, no GL calls/tracing/timers/forcedGC added. Complete original4200callback and12controls/retirement. This is feasibility attribution, not paired performance evidence. Distinct private matrix identities with identical sixteen lanes are counted separately: this differs from the previously rejected same-token-pair cache. No prior timing capture for this contract.",
+  "groups": {
+    "submit-renderer": [
+      "material",
+      "context",
+      "retention-matrices",
+      "camera-controls",
+      "budget-shadow",
+      "requests-demand",
+      "animation-budget"
+    ],
+    "submit-controller": [
+      "validation-actors",
+      "model-bindings"
+    ],
+    "submit-model": [
+      "model-plan",
+      "skin-list"
+    ],
+    "submit-pool": [
+      "admission",
+      "batch-plan",
+      "storage",
+      "deformation-submit",
+      "gather",
+      "certificate-submit"
+    ],
+    "submit-demand": [
+      "packet-and-requests",
+      "palette",
+      "bounds",
+      "visibility"
+    ]
+  },
+  "invariants": [
+    "preserveDrawingBuffer=true,desynchronized=false,RAF-only,0/4msmax2tasks,oneinputreplacement;allvalidationandmainfencebarrier retained."
+  ],
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\prepare-animation-submit-stages.mjs": "a92f7d6eec5decc3ea23dad25ae1f5f9f382beb69547f1b370a398b63347fe3e",
+    "D:\\game-creator\\scripts\\engine-product\\capture-animation-submit-stages.mjs": "bd98671771c8e1900bcdeb3484123cca004f860007e37e34de6a91375116ed56",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-cadence-window.mjs": "3ff683ed8b6cd1128e8b67f055a35e7f11d36ba02956db2d365962ebc4e39311",
+    "D:\\game-creator\\scripts\\engine-product\\capture-cadence-passive.mjs": "eb98d91ace7aa0984b484b272f83b9cbb03710cbfafeddbbf4918c7fca8c71b7",
+    "D:\\game-creator\\scripts\\engine-product\\cadence-observer.mjs": "4e006e55ba447f49ad6273b5bca3181c11fcb26e193eaff76a8210745d5d0f4b",
+    "D:\\game-creator\\scripts\\engine-product\\cadence-passive-observer.mjs": "b26163689f5a7082c865db950eb785e0c45457a44237a555a9d5f9920008824f",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "7bba0126570b53158cba861e4b60d152c46ba458f1835fd53d06b48df0de9528",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-controller-model-resource.ts": "b6991cc172c7caf499f8e58f2ae3a69ac9258a8b70d999b14805f5e9c8f93ada",
+    "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-model-resource.ts": "8bebe5b7ad62117a758eed6701a8945c856c612d74bd6d6b4f8414a87112b1c4",
+    "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts": "44aa4507985f8d42dd5d1b70fb276d16105b7bd5f20d4df598f65bbfa3e6a541",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78",
+    "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-animation-demand-stages.mjs": "5f9cf975737c9316ecba8f08a37620d80e0a02e4aa74e3e1106d23de06d61df6",
+    "D:\\game-creator\\scripts\\engine-product\\capture-animation-demand-stages.mjs": "da96f3e28184acde218d2097c56532d2cf7ce61a230bf35cb73e303ce0038e0a",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-jm4wu8\\capture-j50IHP\\animation-submit-stages-analysis.json": "579c932061ba4f42c5417119d203671c1e917d1d345855b87093e37cd06848eb",
+    "D:\\game-creator\\studio\\animation\\native-controller-palette.ts": "935941eaebc80a7d4abe027b0865597030adaab058cef66878b61c688771f51f",
+    "D:\\game-creator\\studio\\electron\\renderer\\controller-frame-bounds-cache.ts": "99e57e240ea36a8599cc2d312ad38acef9737d792bfe3e1a299e23f57449e25b",
+    "D:\\game-creator\\studio\\electron\\renderer\\studio-presentation-numeric-cache.ts": "b90124efc887c8a5a2080ce4b7038ea65b00a1218dfa7bba99e63e2bbe97875f",
+    "D:\\game-creator\\studio\\animation\\native-controller-bounds.ts": "c7ba1b0b8b5bc34e2b5fc73427006fd1b21e1f6cd1080807c1f0ccf016cc1159",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-demand-matrix-reuse.mjs": "e44e9c6df288bdb37ef4d4628ceffeee7350738ac1618ac6642b0f1b552d18a8",
+    "D:\\game-creator\\scripts\\engine-product\\capture-demand-matrix-reuse.mjs": "5c670f79c37d95400dc239d603e3ac1cd7c10f9fc08a38dc9c3b79529bf0b545",
+    "D:\\game-creator\\scripts\\engine-product\\analyze-demand-matrix-reuse.py": "75f70e7d069071f68ae64748c456ab77cca036160d128271e3083ba0ed5e24e8",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-submit-stages-final-verification.json": "d8466b4b712c84e2def9e627339601c517d74baf5db931277f632c08f3d798d5",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\demand-matrix-reuse-pre-capture-correction.json": "bc7d4bdc665e34e98b98cabb50eb5e17c373c6265601f472016774a11e5a49e4"
+  },
+  "preCaptureCorrection": "D:\\game-creator\\artifacts\\engine-product\\N08\\demand-matrix-reuse-pre-capture-correction.json"
+}

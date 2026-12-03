@@ -1,0 +1,34 @@
+{
+  "identity": "n08-combined-selection/1",
+  "status": "FROZEN_BEFORE_CANDIDATE",
+  "createdAt": "2026-10-20T07:18:22.042303+00:00",
+  "productionChanged": false,
+  "qualification": "NOT_RUN",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-content-source.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\combined-selection-before-ghiahj69\\viewport-content-source.ts",
+      "sha256": "23a93a2b0cdb14a56989580e82f398b8ddf1173d72f89b03dfa3ad0832d554a8"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-resource-targets.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\combined-selection-before-ghiahj69\\viewport-resource-targets.ts",
+      "sha256": "bd318d38dc5759f68e08dc527114abfaaea4ab5b751c2155a61aea7d803e0704"
+    }
+  ],
+  "basis": "Existing same-owner React getter attribution identifies complete resource selection as repeated work; current source still scans private drawables separately for images and resource candidates. Prior recursivecrossframe comparator/singleton/mapoverwrite failures retained. CurrentnativeUIcall average0.31ms isnotmajorcachewait cause.",
+  "behavior": "Isolated two-source candidate only: one index pass over private ordinary-array drawables collects original imageMap and the same adjacent-deduplicated resource worklist; process original resource validation/serialization only after all image selection, preserving error precedence. Original classifications and generic public target/image paths unchanged. No new persistent history. Resource worklist is local and at most drawablecount references. Original iterators/customfilter/constructor fall back. Existing same-array resource-cache performance and failure isolation are explicit required checks before any adoption.",
+  "validation": "Reuse68targetcollision/lastvalue/error and3genericaccess assertions plus108image and6access assertions unchanged. Add completecontent differential including wrongimage+badLOD error order,invalidstaticasset,hidden/noasset/sparse,private andgeneric,resource/catalog changes,samearraynewenvelope,failedselection/recovery. ActualElectron fresh24frames and96warm/21alternatingrounds,>=10percent lower completecontent median required before ordinarytrial. Also measure samearray versions and reject >5percent slowdown. No bestofretry. Ifeligible run original21content invalidation andactualGameScene pixel/device/idle plus types/lint andordinarycontrol/twocandidates<=100ms andcontrol+5ms beforeadoption.",
+  "invariants": [
+    "preserveDrawingBuffer=true",
+    "desynchronized=false",
+    "RAF-only",
+    "mainframebarrier",
+    "0/4msmax2preparationtasks",
+    "unchangedfullresourceandnumericvalidation",
+    "noinstallation/publication"
+  ],
+  "sourceHashes": {
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\native-ui-call-final-verification.json": "44879d81f42ff846de82e36f8cbb9d405c98e8cea5d3bb6fca15a4b82f1bcf19"
+  }
+}

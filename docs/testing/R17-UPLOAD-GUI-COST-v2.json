@@ -1,0 +1,44 @@
+{
+  "identity": "r17-upload-gui-cost/2",
+  "status": "FROZEN_BEFORE_ACTORS",
+  "originalCase": "P88-02-C4",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "hostContract": "docs/testing/R17-UPLOAD-HOST-COST-v1.json",
+  "hostVerificationRequired": "SCOPED_COLLECTION_VERIFIED",
+  "repetitions": 3,
+  "warmRequests": 40,
+  "measuredRequests": 500,
+  "intervalMs": 100,
+  "idleWindowMs": 10000,
+  "studioContentSize": [
+    1440,
+    920
+  ],
+  "studioZoomFactor": 1,
+  "limits": {
+    "cellSeconds": 240,
+    "operationSeconds": 70,
+    "readinessAttempts": 100,
+    "readinessSeconds": 30,
+    "journalBytes": 536870912
+  },
+  "method": [
+    "Reuse all five current SDK10 fixtures, operation order, private prepared application and exact source hashes from the completed host contract. Three repetitions of five fresh private GUI application sessions,15 sessions total, only after host collection and independent verification finish. No simultaneous performance actor, installation, publication or active user client change.",
+    "Use the full ordinary Electron main/preload/renderer. A test-only main adapter wraps only the existing player diagnostic IPC handler, preserving the handler, arguments, return values and errors, and records raw requests/replies. Synchronous journal persistence is part of observed GUI latency; no replacement application, IPC protocol or session owner.",
+    "Navigate through Run > Player diagnostics and activate actual DOM buttons with HTMLElement.click. This is scripted DOM activation, not physical input dispatch latency. Renderer MutationObserver records the busy transition and subsequent settled DOM, then records two requestAnimationFrame callbacks. These callbacks do not establish compositor presentation, photon latency or GPU frame completion. Report the three boundaries separately.",
+    "Verify two complete advancing renderer resource replies with expected resource path/hash/payload and dynamic groups before fixed40warm and500measured rotated button actions. Controller presets additionally validate a real controller GPU reply. Keep original late calls at100ms requested pacing and one pending;100 samples per operation/preset/repetition. No adaptive warmup, dropped slots, rebasing, favorable retry or automatic100ms user-frequency claim.",
+    "Compare each rendered upload table row count, ordered payload bytes, summary and source Tick/device/render-attempt context to the exact raw reply for that same button activation, including zero-event snapshots; validate session, project revision, owner, formats and bounds. Check empty error state. Retain raw IPC journal, renderer timing records, source identities and end-state screenshot outside timed requests.",
+    "Observe fixed10second idle windows after readiness and after measurement. Record complete diagnostic IPC sequence before/after each interval; assert no unsolicited diagnostic calls during these scoped windows. This is finite observed behavior, not proof that no future polling is possible. Lifecycle and resource reads remain outside the idle intervals.",
+    "Hold OS process handles for the owned main/renderer/GPU/utility and native Player process identities from read-only descendant inventory. Read per-process CPU before/after the whole measured phase, excluding helper and unrelated processes. Retain query brackets and96DPI1280x720 native window checks. Do not subtract human/MCP results as pure renderer cost or treat CPU deltas as per-call causal attribution.",
+    "Close the owned diagnostic session using the actual normal-close button and require graceful exit0 and teardownComplete with no forced/disposal fallback. Close the private project/application normally; failures preserve raw evidence and may clean up only their owned test processes. No source edits during actors. Formal33/48,48tasks192cases and all original mapping identities remain unchanged. Complete frame timing, physical memory, broad observer perturbation and performance/capacity qualification remain separate.",
+    "Visibility amendment: before each timed DOM activation, scroll the real button into the clipped viewport and require center-point hit-test and complete rectangle visibility. After the settled DOM timestamp, scroll that operation result summary into view and require the same geometry/hit-test after two rAF callbacks. Thus rAF endpoints include result navigation/layout; DOM settlement and rAF remain separate, not physical input or compositor presentation. Full table contents are validated in DOM; only the summary is required visible, not every row. Record geometry for button and summary, plus pre-warm and post-warm screenshots. No style or product mutation.",
+    "A stop-request.json in the private matrix directory prevents the next cell after the current actor finishes normal cleanup. An interrupted matrix is never accepted. Source hashes remain frozen during actors; metadata stop requests do not alter product or measurement code."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "supersedes": {
+    "contract": "docs\\testing\\R17-UPLOAD-GUI-COST-v1.json",
+    "sha256": "e2337767eb815572d88eff7dce8fda26a7db7fb573b23d2e311f7577faad0276",
+    "review": "artifacts\\engine-functional\\r17-upload-gui-cost\\visibility-review-sxe77l2c\\review.json"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": 1,
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Native compilation of component-registry 2.0.0-alpha.1 descriptors",
+  "command": "cargo test --offline -p ai-game-script-host --lib",
+  "expectations": [
+    "number/string/boolean/vec2/vec3/color/resource fields use the existing registry vocabulary",
+    "Unknown, missing and invalid fields reject; vectors require finite axes",
+    "Duplicate types/fields, unsupported versions, unknown descriptor fields and invalid defaults reject during registry load",
+    "Content revision is derived from canonical descriptor data and changes when defaults or field types change",
+    "Validation is by explicit component type, never inferred from component instance ID"
+  ],
+  "limits": { "registryBytes": 8388608, "types": 4096, "fieldsPerType": 256 },
+  "report": "artifacts/r10-native-schema-v1/result.json",
+  "qualification": "NOT_RUN"
+}

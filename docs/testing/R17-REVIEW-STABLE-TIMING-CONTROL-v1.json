@@ -1,0 +1,12 @@
+{
+  "identity": "r17-review-stable-timing-control/1",
+  "status": "FROZEN_BEFORE_CONTROL",
+  "baseline": "artifacts/engine-functional/r17-review-weak-owners/candidate-UmNawq/verified.json",
+  "parentProfile": "docs/testing/R17-REVIEW-WEAK-OWNERS-v1.json",
+  "workflow": "Same current private bundle,864-history clone and256ordinary complete review/confirm/cancel cycles. Preserve all original weak-reference capture points, five weak references per cycle, source/history/approval checks, normal close and naturalGC.",
+  "intervention": "Install the exact authoringRendererTimingV2 function once as a non-writable private window property before the first proposal. Each timed action calls that stable function with the identical JSON spec instead of evaluating a new function expression. Compare Function.toString at installation and completion against the bound original implementation. No business API wrapping, function-body changes, object groups, early dialog close, CDP reconnect or product modification.",
+  "hypothesis": "Repeated evaluation of the serialized timing function may retain closed dialog owners or contribute to growing heap use. A stable function tests this specific measurement-execution factor; a negative result does not exclude every observer or Inspector effect.",
+  "admission": "Stop on failure and preserve it without automatic retry. Record collection counts and all heap/DOM/IPC evidence descriptively. Do not promote timing/memory qualification or change production based only on this control.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

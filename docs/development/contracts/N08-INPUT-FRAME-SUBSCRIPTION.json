@@ -1,0 +1,9 @@
+{
+  "identity": "n08-input-frame-subscription/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-caIu4v/capture-7pXS5y/input-latency-analysis.json",
+  "observation": "Independent Electron presentation-event observer of the ordinary composed page. Subscribe only to the unique owned window, retain no whole images, crop the same1x1CSS pixel at DPI1, and resolve a request only with a frame callback after that request began. Return actualPNG for independent RGB validation. One subscription and one pending request, bounded5second timeout and64KiBPNG. Window destruction retires the observer. Never use WebGL/renderTick/game state to decide pixels.",
+  "invariants": "Unchanged synchronized production source, fixture,seed,600warmup,120alternatinginputs,100msbudget,ledger/audio/processretirement. All observer time remains included. Existing capturePage failures remain valid and are not relabelled. Presentation events establish composed-page capture, not OS scanout or physical input.",
+  "reference": "https://www.electronjs.org/docs/latest/api/web-contents#contentsbeginframesubscriptiononlydirty-callback",
+  "qualification": "NOT_RUN"
+}

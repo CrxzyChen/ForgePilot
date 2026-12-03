@@ -1,0 +1,11 @@
+{
+  "identity": "n08-input-desktop-pixel/2",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "baseline": "artifacts/engine-product/N08/production-publication-progress-6j_7k__2/result.json",
+  "method": "Read exactly one physical-desktop pixel at the owned Electron client-relative marker using Windows GetDC/GetPixel. Verify targetPID/executable/birth,visibleHWND,clientbounds,ClientToScreen conversion and WindowFromPoint rootownership for every sample. Encode measuredRGB as1x1PNG for unchanged independentdecode validation. This observes actualdesktopcomposition, not predictedgame/canvasstate; no physicalkeyboard/photon orscanoutclaim.",
+  "foreground": "SmokeMode remainsnonactivating/focusablefalse. Validate visibleownedunoccludedHWND only andrecordforegroundindependently. Page.bringToFront is not anOSforegroundproof and isremoved. Do notclaimforegroundlatency.",
+  "bounds": "One owned Python helper, oneNDJSONrequest in flight,\u226416000requests, request\u2264512bytes, reply\u226464KiB,1pixel/attempt,128attempts/2secondinput,600warmup120inputs100msP95. Include allcommand/readback/IPC/PNG/decode latency. Close helper normally and verify PID/birth retirement separately from13applicationprocesses. Occlusion orinvalidgeometryfails; nohiddenfallback.",
+  "qualification": "NOT_RUN; only ordinarymixedDPI1semanticinput-to-owneddesktop-pixel upperbound. All priorfailures and fullprofiledeferrals remain.",
+  "preservedScopeFailure": "D:/game-creator/artifacts/engine-product/N08/desktop-observer-scope-before-izppfr3g/result.json"
+}

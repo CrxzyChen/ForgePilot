@@ -1,0 +1,28 @@
+{
+  "identity": "n08-gpu-morph-certificate/1",
+  "status": "FROZEN_BEFORE_PROTOTYPE",
+  "parent": "docs/development/contracts/N08-GPU-OUTPUT-SUMMARY-FEASIBILITY.json",
+  "basis": "artifacts/engine-product/N08/gpu-summary-progress-c9upiczn/result.json",
+  "scope": "Actual ordinary async skinning admission requires morph on every request (selected-skin-output-pool.ts beginAsyncWithStorage). Existing non-morph prototype must not be integrated as an ordinary input optimization. New isolated GPU certificate may accept only results mathematically guaranteed to pass unchanged binary64 CPU validator; every uncertain/invalid block causes complete original CPU readback/validation in original order. No GPU approximate rejection and no partial bounds publication.",
+  "proof": {
+    "originalSquaredNormTolerance": "binary64 1e-3",
+    "originalDotTolerance": "binary64 1e-3",
+    "fixedPointFractionalBits": 16,
+    "componentAdmission": "all16 float32 lanes finite; normal.w exactly+1; tangent.w exactly+1 or-1; each normal/tangent/outline component absolute value <=2, else complete CPU fallback",
+    "quantization": "Decode original uint bits; truncate abs(component)*65536 to an integer using exponent/mantissa shifts, then restore sign. Error strictly less than1/65536; do not use float shader arithmetic.",
+    "integerOperations": "Use exact highp32-bit uint arithmetic and umulExtended (or separately proven16-bit limb product), high/low64-bit carry/subtract. Sum3 squares, and signed dot via separate positive/negative product sums. Reject unsupported shader capability before any result may be accepted.",
+    "certificate": "Every vector Q16 squared norm differs from2^32 by at most2^21; absolute signed Q16 dot at most2^21. This is1/2048 in real units, deliberately stricter than original1e-3.",
+    "errorDerivation": "For each |a|,|b|<=2 and Q16 errors<delta, product discrepancy <=4delta+delta^2. Three terms <=3*(4delta+delta^2). Binary64 float32 products are exact; a conservative extra2^-40 covers the bounded three-term sums/subtraction. Therefore any certificate accepted norm/dot deviates by less than1/2048+3*(4/65536+1/65536^2)+2^-40<1e-3.",
+    "upperErrorRational": "738198273/1099511627776",
+    "upperErrorDecimal": 0.0006713874181514257,
+    "finiteSum": "Sixteen finite float32 values cannot overflow binary64; all-lanes finite is exactly equivalent to original sum finiteness. Preserve sentinel/error ordering by using original full CPU path whenever any certificate fails."
+  },
+  "output": "Per-block exact integer-key coordinate bounds and explicit certified/fallback status. Apply no bounds unless all blocks in the transaction certify. If any does not, original CPU kernel receives the unchanged actual output and pre-validation bounds, preserving first error and partial state. Morph CPU path remains authoritative.",
+  "validation": [
+    "Differential against unchanged CPU kernel using threshold-adjacent directions, cancellation, all float32 extreme/NaN/Inf/subnormal/signed-zero lanes, late GPU corruption, multiple segments, and every fallback preserves original errors/partial bounds. Never assert all valid outputs must certify.",
+    "Actual existing WebGlSkinner morph+instanced shader with128 outputs; certificates must inspect actual GPU bytes, not CPU source proxy. Compare full output and exact CPU bounds, measure full bytes versus summary plus fallback work.",
+    "Original pending foreign READ-buffer baseline remains an explicit platform failure; settled foreign-state and all lifecycle/allocation checks must remain. No transient poll-binding workaround.",
+    "Production integration requires complete original256MiB GPU/64MiB CPU/16MiB scratch budgets and all original ownership/ordered publication/rollback/device/close checks; ordinary uninstrumented120input measurement only after functional checks."
+  ],
+  "qualification": "NOT_RUN; no implementation, production acceptance or input benefit claimed"
+}

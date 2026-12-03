@@ -10,12 +10,9 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import {
-  audioMasterSpec,
-  masterAudioCandidate,
-} from '../studio/workspace/audio-candidate-master.ts';
-import { StudioAssetJobBroker } from '../studio/workspace/studio-asset-job-broker.ts';
-import { StudioChangeSetService } from '../studio/workspace/studio-change-set-service.ts';
+import { audioMasterSpec, masterAudioCandidate } from '../studio/workspace/audio-candidate-master.ts';
+import { StudioAssetJobBroker } from '../studio/workspace/asset-jobs/index.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
 
 const root = resolve(import.meta.dirname, '..');
@@ -24,7 +21,7 @@ const player = resolve(
 );
 const temporary = mkdtempSync(join(tmpdir(), 'aigame-p31-audio-master-'));
 const projectRoot = join(temporary, 'project');
-cpSync(join(root, 'examples/tank-arena'), projectRoot, {
+cpSync(join(root, 'fixtures/authoring/tank-arena'), projectRoot, {
   recursive: true,
   filter: (source) =>
     !['.git', '.aigame', 'out', 'dist'].includes(
@@ -80,6 +77,7 @@ const mcp = spawnSync(mcpNode, [mcpServer, '--project', projectRoot], {
     ELECTRON_RUN_AS_NODE: '1',
     AIGAME_STUDIO_KERNEL_CLI: kernelCliPath,
     AIGAME_STUDIO_GAME_RUNTIME: player,
+    AIGAME_COMPUTE_SERVICE_DIRECTORY: join(temporary, 'bundled-service'),
   },
   input:
     JSON.stringify({
@@ -178,7 +176,7 @@ assert.equal(measured.subjectiveListening, false);
 assert(measured.audio!.peak > 0 && measured.audio!.peak < 1);
 assert(measured.audio!.rms > 0);
 assert.match(preview.dataUrl, /^data:audio\/wav;base64,/u);
-const selected = resumed.select(job.id, master.id, 'human', {
+const selected = await resumed.select(job.id, master.id, 'human', {
   reason: 'TEST FIXTURE ONLY: technical acceptance, not subjective listening',
   license: 'test-fixture',
 });

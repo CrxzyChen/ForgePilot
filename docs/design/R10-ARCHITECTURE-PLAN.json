@@ -1,0 +1,948 @@
+{
+  "version": "r10-architecture-plan/1",
+  "round": "R10",
+  "identity": "r10-architecture/1",
+  "title": "框架结构与依赖整理",
+  "date": "2026-09-30",
+  "planningStatus": "READY",
+  "implementationStatus": "COMPLETED",
+  "qualification": "NOT_EVALUATED",
+  "deliveryStatusAuthority": "lib/roadmap.ts",
+  "specification": "docs/rounds/ROUND-10-ARCHITECTURE.md",
+  "checklist": "docs/rounds/ROUND-10-ARCHITECTURE-CHECKLIST.md",
+  "acceptanceCriteria": "docs/testing/ROUND-10-ARCHITECTURE-CRITERIA.md",
+  "boardRules": "docs/testing/ROUND-10-ARCHITECTURE-BOARD.md",
+  "architectureDecision": "docs/architecture/0029-engine-architecture-layout.md",
+  "firstWorkItem": "P64-01",
+  "phases": [
+    "P64",
+    "P65",
+    "P66",
+    "P67",
+    "P68"
+  ],
+  "fixedTaskCount": 15,
+  "accepted": 15,
+  "tasks": [
+    {
+      "id": "P64-01",
+      "phase": "P64",
+      "title": "生产模块归属与结构基线",
+      "dependsOn": [],
+      "targetPaths": [
+        "studio/",
+        "crates/",
+        "lib/",
+        "app/",
+        "components/",
+        "scripts/",
+        "templates/",
+        "schemas/"
+      ],
+      "deliverable": "生成逐文件归属、源码哈希、当前构建入口、有效测试身份、既有缺陷及缺失能力清单。",
+      "acceptance": "全部生产文件恰好归属一个域，未知/重复归属为0；当前支持、缺失、失败、忽略均明确登记；记录本身不要求补能力或修复既有缺陷。",
+      "cases": [
+        {
+          "id": "P64-01-C1",
+          "assertion": "完整生产文件集合无遗漏"
+        },
+        {
+          "id": "P64-01-C2",
+          "assertion": "故意删除归属记录被拒绝"
+        },
+        {
+          "id": "P64-01-C3",
+          "assertion": "重复归属被拒绝"
+        }
+      ],
+      "status": "PASSED",
+      "acceptanceReadiness": "SPECIFIED",
+      "evidence": [
+        "artifacts/r10-architecture/inventory/run-9WZGcN/result.json"
+      ],
+      "runner": {
+        "command": "node scripts/check-r10-architecture-inventory.ts",
+        "availability": "AVAILABLE"
+      },
+      "requiredEvidence": [
+        "source-and-tool-hashes",
+        "case-results-including-failures-and-skips",
+        "before-after-observations",
+        "reproduction-command"
+      ],
+      "workKind": "module-ownership",
+      "validationScope": "STRUCTURE_AND_EXISTING_BEHAVIOR"
+    },
+    {
+      "id": "P64-02",
+      "phase": "P64",
+      "title": "依赖矩阵与扩展接口边界",
+      "dependsOn": [
+        "P64-01"
+      ],
+      "targetPaths": [
+        "docs/design/R10-ARCHITECTURE-PLAN.json",
+        "docs/architecture/0029-engine-architecture-layout.md"
+      ],
+      "deliverable": "冻结允许依赖、基础类型、内部端口、现有实现与预留扩展点的职责。",
+      "acceptance": "Rust/TS域依赖矩阵无循环；每个共享类型和端口有唯一所有者；未实现能力标DEFERRED且不注册为可用；只声明内部扩展边界，不实现新功能或新增公开SDK API。",
+      "cases": [
+        {
+          "id": "P64-02-C1",
+          "assertion": "world依赖QuickJS反例被拒绝"
+        },
+        {
+          "id": "P64-02-C2",
+          "assertion": "编译器依赖编辑器类型反例被拒绝"
+        },
+        {
+          "id": "P64-02-C3",
+          "assertion": "未实现扩展点不能宣称可用"
+        }
+      ],
+      "status": "PASSED",
+      "acceptanceReadiness": "SPECIFIED",
+      "evidence": [
+        "artifacts/r10-architecture/P64-02/run-IFo5Uy/result.json"
+      ],
+      "runner": {
+        "command": "node scripts/check-r10-architecture-boundaries.ts",
+        "availability": "AVAILABLE"
+      },
+      "requiredEvidence": [
+        "source-and-tool-hashes",
+        "case-results-including-failures-and-skips",
+        "before-after-observations",
+        "reproduction-command"
+      ],
+      "workKind": "dependency-boundary",
+      "validationScope": "STRUCTURE_AND_EXISTING_BEHAVIOR"
+    },
+    {
+      "id": "P64-03",
+      "phase": "P64",
+      "title": "测试身份与施工分批清单",
+      "dependsOn": [
+        "P64-01",
+        "P64-02"
+      ],
+      "targetPaths": [
+        "tests/",
+        "scripts/",
+        "fixtures/"
+      ],
+      "deliverable": "建立当前位置→目标位置→稳定案例身份映射，冻结分批搬迁、针对性检查和源文件恢复范围。",
+      "acceptance": "有效既有案例映射100%；原有失败/忽略不变成PASS；迁移必测项不跳过；不保留旧源码转发入口；计划只含框架任务。",
+      "cases": [
+        {
+          "id": "P64-03-C1",
+          "assertion": "测试案例无映射被拒绝"
+        },
+        {
+          "id": "P64-03-C2",
+          "assertion": "功能建设混入施工计划被拒绝"
+        },
+        {
+          "id": "P64-03-C3",
+          "assertion": "必测迁移回归SKIP不能判PASS"
+        }
+      ],
+      "status": "PASSED",
+      "acceptanceReadiness": "SPECIFIED",
+      "evidence": [
+        "artifacts/r10-architecture/P64-03/run-qKTM4W/result.json"
+      ],
+      "runner": {
+        "command": "node scripts/check-r10-architecture-test-map.ts",
+        "availability": "AVAILABLE"
+      },
+      "requiredEvidence": [
+        "source-and-tool-hashes",
+        "case-results-including-failures-and-skips",
+        "before-after-observations",
+        "reproduction-command"
+      ],
+      "workKind": "migration-plan",
+      "validationScope": "STRUCTURE_AND_EXISTING_BEHAVIOR"
+    },
+    {
+      "id": "P65-01",
+      "phase": "P65",
+      "title": "现有 SDK 源与模板安装归位",
+      "dependsOn": [
+        "P64-03"
+      ],
+      "targetPaths": [
+        "sdk/game-sdk/",
+        "templates/sdk/",
+        "studio/project/"
+      ],
+      "deliverable": "迁移现有SDK声明与描述源，调整模板安装、相关文件引用和初始化检查。",
+      "acceptance": "已支持的2D/3D/mixed预设沿用既有创建/编译/运行案例；安装声明与唯一源一致；SDK名称、版本、操作集和拒绝行为保持；不增加API或模板玩法。",
+      "cases": [
+        {
+          "id": "P65-01-C1",
+          "assertion": "已有三预设安装回归"
+        },
+        {
+          "id": "P65-01-C2",
+          "assertion": "篡改安装声明被发现"
+        },
+        {
+          "id": "P65-01-C3",
+          "assertion": "旧项目拒绝行为保持"
+        }
+      ],
+      "status": "PASSED",
+      "acceptanceReadiness": "SPECIFIED",
+      "evidence": [
+        "artifacts/r10-architecture/P65-01/run-X1Xyi9/result.json"
+      ],
+      "runner": {
+        "command": "node scripts/check-r10-architecture-sdk-install.ts",
+        "availability": "AVAILABLE"
+      },
+      "requiredEvidence": [
+        "source-and-tool-hashes",
+        "case-results-including-failures-and-skips",
+        "before-after-observations",
+        "reproduction-command"
+      ],
+      "workKind": "sdk-source-relocation",
+      "validationScope": "STRUCTURE_AND_EXISTING_BEHAVIOR"
+    },
+    {
+      "id": "P65-02",
+      "phase": "P65",
+      "title": "现有共享类型与契约归位",
+      "dependsOn": [
+        "P64-03"
+      ],
+      "targetPaths": [
+        "schemas/",
+        "studio/contracts/"
+      ],
+      "deliverable": "将已有TypeScript创作文档、运行DTO、语义ID和诊断类型移到共享契约层；Rust基础类型拆分归P67-01。",
+      "acceptance": "运行契约不导入编辑器实现；共享类型单一源；Schema、字段、错误与协议版本语义保持；不补新协议能力或新数据类型。",
+      "cases": [
+        {
+          "id": "P65-02-C1",
+          "assertion": "现有契约可独立类型检查"
+        },
+        {
+          "id": "P65-02-C2",
+          "assertion": "编辑器反向类型导入被拒绝"
+        },
+        {
+          "id": "P65-02-C3",
+          "assertion": "现有非法输入拒绝回归"
+        }
+      ],
+      "status": "PASSED",
+      "acceptanceReadiness": "SPECIFIED",
+      "evidence": [
+        "artifacts/r10-architecture/P65-02/run-vNKbdU/result.json"
+      ],
+      "runner": {
+        "command": "node scripts/check-r10-architecture-contracts.ts",
+        "availability": "AVAILABLE"
+      },
+      "requiredEvidence": [
+        "source-and-tool-hashes",
+        "case-results-including-failures-and-skips",
+        "before-after-observations",
+        "reproduction-command"
+      ],
+      "workKind": "contract-relocation",
+      "validationScope": "STRUCTURE_AND_EXISTING_BEHAVIOR"
+    },
+    {
+      "id": "P65-03",
+      "phase": "P65",
+      "title": "现有项目准入与编译器归位",
+      "dependsOn": [
+        "P65-01",
+        "P65-02"
+      ],
+      "targetPaths": [
+        "studio/compiler/"
+      ],
+      "deliverable": "迁移已有准入、脚本/资源编译、依赖哈希和运行包生成，更新构建引用。",
+      "acceptance": "相同现有输入产生相同规范化编译结果；原有版本/路径/引用拒绝保持；编译模块无会话/窗口/呈现依赖；不扩展资源格式或编译功能。",
+      "cases": [
+        {
+          "id": "P65-03-C1",
+          "assertion": "已有预设编译结果比较"
+        },
+        {
+          "id": "P65-03-C2",
+          "assertion": "现有非法路径/缺资源拒绝回归"
+        },
+        {
+          "id": "P65-03-C3",
+          "assertion": "现有缓存行为回归"
+        }
+      ],
+      "status": "PASSED",
+      "acceptanceReadiness": "SPECIFIED",
+      "evidence": [
+        "artifacts/r10-architecture/P65-03/run-nKKOoT/result.json"
+      ],
+      "runner": {
+        "command": "node scripts/check-r10-architecture-compiler.ts",
+        "availability": "AVAILABLE"
+      },
+      "requiredEvidence": [
+        "source-and-tool-hashes",
+        "case-results-including-failures-and-skips",
+        "before-after-observations",
+        "reproduction-command"
+      ],
+      "workKind": "compiler-module-relocation",
+      "validationScope": "STRUCTURE_AND_EXISTING_BEHAVIOR"
+    },
+    {
+      "id": "P66-01",
+      "phase": "P66",
+      "title": "现有运行宿主与会话归位",
+      "dependsOn": [
+        "P65-03"
+      ],
+      "targetPaths": [
+        "studio/runtime-host/"
+      ],
+      "deliverable": "搬迁进程客户端、Worker、输入队列、会话和既有回执代码，更新内部接口。",
+      "acceptance": "已有启停/暂停/单步/输入/取消/失败隔离行为保持；单步与队列规则不改变；未实现会话功能不补齐；只修复搬迁引入的回归。",
+      "cases": [
+        {
+          "id": "P66-01-C1",
+          "assertion": "现有会话生命周期回归"
+        },
+        {
+          "id": "P66-01-C2",
+          "assertion": "现有慢Tick输入/取消/关闭回归"
+        },
+        {
+          "id": "P66-01-C3",
+          "assertion": "现有失败会话拒绝回归"
+        },
+        {
+          "id": "P66-01-C4",
+          "assertion": "现有过期回执拒绝回归"
+        }
+      ],
+      "status": "PASSED",
+      "acceptanceReadiness": "SPECIFIED",
+      "evidence": [
+        "artifacts/r10-architecture/P66-01/run-bE5Noy/result.json"
+      ],
+      "runner": {
+        "command": "node scripts/check-r10-architecture-host.ts",
+        "availability": "AVAILABLE"
+      },
+      "requiredEvidence": [
+        "source-and-tool-hashes",
+        "case-results-including-failures-and-skips",
+        "before-after-observations",
+        "reproduction-command"
+      ],
+      "workKind": "host-module-relocation",
+      "validationScope": "STRUCTURE_AND_EXISTING_BEHAVIOR"
+    },
+    {
+      "id": "P66-02",
+      "phase": "P66",
+      "title": "现有 Studio 呈现适配归位",
+      "dependsOn": [
+        "P65-02",
+        "P66-01"
+      ],
+      "targetPaths": [
+        "studio/presentation/"
+      ],
+      "deliverable": "搬迁现有画面、UI、音频、相机和资源投影适配，整理模块引用。",
+      "acceptance": "相同提交结果产生相同既有投影；呈现不修改权威世界；既有退出/代际规则保持；不增加画面效果、音频输出或UI功能。",
+      "cases": [
+        {
+          "id": "P66-02-C1",
+          "assertion": "同提交现有投影比较"
+        },
+        {
+          "id": "P66-02-C2",
+          "assertion": "现有旧代际/退出拒绝回归"
+        },
+        {
+          "id": "P66-02-C3",
+          "assertion": "已有资源复用回归"
+        }
+      ],
+      "status": "PASSED",
+      "acceptanceReadiness": "SPECIFIED",
+      "evidence": [
+        "artifacts/r10-architecture/P66-02/run-p1NgiB/result.json"
+      ],
+      "runner": {
+        "command": "node scripts/check-r10-architecture-presentation.ts",
+        "availability": "AVAILABLE"
+      },
+      "requiredEvidence": [
+        "source-and-tool-hashes",
+        "case-results-including-failures-and-skips",
+        "before-after-observations",
+        "reproduction-command"
+      ],
+      "workKind": "presentation-module-relocation",
+      "validationScope": "STRUCTURE_AND_EXISTING_BEHAVIOR"
+    },
+    {
+      "id": "P66-03",
+      "phase": "P66",
+      "title": "现有语义工具与编排接线",
+      "dependsOn": [
+        "P66-01",
+        "P66-02"
+      ],
+      "targetPaths": [
+        "studio/commands/",
+        "studio/server/",
+        "studio/workspace/",
+        "studio/capabilities/"
+      ],
+      "deliverable": "更新已有人工/AI命令、授权事务、能力描述与构建编排的模块引用。",
+      "acceptance": "原有工具名称、入参、权限、回执与审计行为保持；控制面不进入独立Player Tick依赖；未实现能力仍不可用，不新增AI操作或治理功能。",
+      "cases": [
+        {
+          "id": "P66-03-C1",
+          "assertion": "现有同操作路由回归"
+        },
+        {
+          "id": "P66-03-C2",
+          "assertion": "现有未授权/过期修订拒绝回归"
+        },
+        {
+          "id": "P66-03-C3",
+          "assertion": "现有取消/重试副作用回归"
+        }
+      ],
+      "status": "PASSED",
+      "acceptanceReadiness": "SPECIFIED",
+      "evidence": [
+        "artifacts/r10-architecture/P66-03/run-IGtdes/result.json"
+      ],
+      "runner": {
+        "command": "node scripts/check-r10-architecture-control.ts",
+        "availability": "AVAILABLE"
+      },
+      "requiredEvidence": [
+        "source-and-tool-hashes",
+        "case-results-including-failures-and-skips",
+        "before-after-observations",
+        "reproduction-command"
+      ],
+      "workKind": "control-wiring",
+      "validationScope": "STRUCTURE_AND_EXISTING_BEHAVIOR"
+    },
+    {
+      "id": "P67-01",
+      "phase": "P67",
+      "title": "现有 Rust 基础类型与世界拆分",
+      "dependsOn": [
+        "P66-03"
+      ],
+      "targetPaths": [
+        "crates/engine-core/",
+        "crates/engine-world/"
+      ],
+      "deliverable": "将已有基础类型、组件、索引、层级、生命周期和查询代码抽入对应crate及端口。",
+      "acceptance": "world不依赖VM/窗口/GPU；相同输入下现有状态与查询结果保持；不新增世界算法或访问能力；不引入全世界复制或第二运行世界。",
+      "cases": [
+        {
+          "id": "P67-01-C1",
+          "assertion": "已有无VM组件/查询回归"
+        },
+        {
+          "id": "P67-01-C2",
+          "assertion": "已有Tick分批状态比较"
+        },
+        {
+          "id": "P67-01-C3",
+          "assertion": "world依赖QuickJS/wgpu反例拒绝"
+        }
+      ],
+      "status": "PASSED",
+      "acceptanceReadiness": "SPECIFIED",
+      "evidence": [
+        "artifacts/r10-architecture/P67-01/run-3NcmRL/result.json"
+      ],
+      "runner": {
+        "command": "node scripts/check-r10-architecture-world.ts",
+        "availability": "AVAILABLE"
+      },
+      "requiredEvidence": [
+        "source-and-tool-hashes",
+        "case-results-including-failures-and-skips",
+        "before-after-observations",
+        "reproduction-command"
+      ],
+      "workKind": "world-module-extraction",
+      "validationScope": "STRUCTURE_AND_EXISTING_BEHAVIOR"
+    },
+    {
+      "id": "P67-02",
+      "phase": "P67",
+      "title": "现有 QuickJS 执行与绑定拆分",
+      "dependsOn": [
+        "P67-01"
+      ],
+      "targetPaths": [
+        "crates/engine-script-quickjs/"
+      ],
+      "deliverable": "抽离既有VM、模块执行、沙箱与SDK绑定代码，通过受控端口连接已有世界能力。",
+      "acceptance": "公开SDK操作集、权限、预算、沙箱与失败行为保持；只调整内部连接，不增加绑定或实现缺失功能；未实现扩展点保持明确不可用。",
+      "cases": [
+        {
+          "id": "P67-02-C1",
+          "assertion": "既有SDK/权限回归"
+        },
+        {
+          "id": "P67-02-C2",
+          "assertion": "既有非法访问无部分提交回归"
+        },
+        {
+          "id": "P67-02-C3",
+          "assertion": "既有失败VM隔离/显式重建回归"
+        },
+        {
+          "id": "P67-02-C4",
+          "assertion": "已有模块编译行为回归"
+        }
+      ],
+      "status": "PASSED",
+      "acceptanceReadiness": "SPECIFIED",
+      "evidence": [
+        "artifacts/r10-architecture/P67-02/run-1G8pzz/result.json"
+      ],
+      "runner": {
+        "command": "node scripts/check-r10-architecture-guest.ts",
+        "availability": "AVAILABLE"
+      },
+      "requiredEvidence": [
+        "source-and-tool-hashes",
+        "case-results-including-failures-and-skips",
+        "before-after-observations",
+        "reproduction-command"
+      ],
+      "workKind": "guest-module-extraction",
+      "validationScope": "STRUCTURE_AND_EXISTING_BEHAVIOR"
+    },
+    {
+      "id": "P67-03",
+      "phase": "P67",
+      "title": "现有运行库与两端宿主接线",
+      "dependsOn": [
+        "P67-01",
+        "P67-02"
+      ],
+      "targetPaths": [
+        "crates/engine-runtime/",
+        "crates/player/"
+      ],
+      "deliverable": "提取已有Tick执行、提交、检查点与会话代码，令game-runtime与Player引用同一运行库。",
+      "acceptance": "现有同输入/seed产生相同状态与事件；无头/独立Player既有依赖边界保持；仅对已有保存、恢复、场景能力做回归，不补齐缺失功能，不扩大恢复保证。",
+      "cases": [
+        {
+          "id": "P67-03-C1",
+          "assertion": "已有两端同输入回归"
+        },
+        {
+          "id": "P67-03-C2",
+          "assertion": "已有新进程保存重开回归"
+        },
+        {
+          "id": "P67-03-C3",
+          "assertion": "已有场景/损坏存档/回执回归"
+        },
+        {
+          "id": "P67-03-C4",
+          "assertion": "已有无头启动回归"
+        }
+      ],
+      "status": "PASSED",
+      "acceptanceReadiness": "SPECIFIED",
+      "evidence": [
+        "artifacts/r10-architecture/P67-03/run-gZU2tJ/result.json"
+      ],
+      "runner": {
+        "command": "node scripts/check-r10-architecture-composition.ts",
+        "availability": "AVAILABLE"
+      },
+      "requiredEvidence": [
+        "source-and-tool-hashes",
+        "case-results-including-failures-and-skips",
+        "before-after-observations",
+        "reproduction-command"
+      ],
+      "workKind": "runtime-composition",
+      "validationScope": "STRUCTURE_AND_EXISTING_BEHAVIOR"
+    },
+    {
+      "id": "P68-01",
+      "phase": "P68",
+      "title": "框架依赖门禁与负例",
+      "dependsOn": [
+        "P67-03"
+      ],
+      "targetPaths": [
+        "scripts/",
+        "docs/design/R10-ARCHITECTURE-PLAN.json"
+      ],
+      "deliverable": "建立TS/Cargo生产依赖、模块归属、旧路径和任务范围门禁及报告。",
+      "acceptance": "实际源码符合矩阵；反向依赖、未知归属、旧转发入口均明确失败；施工任务只能使用框架workKind；门禁建设属于框架治理，不是引擎功能建设。",
+      "cases": [
+        {
+          "id": "P68-01-C1",
+          "assertion": "正常框架结构通过"
+        },
+        {
+          "id": "P68-01-C2",
+          "assertion": "TS/Cargo反向依赖失败"
+        },
+        {
+          "id": "P68-01-C3",
+          "assertion": "未知归属失败"
+        },
+        {
+          "id": "P68-01-C4",
+          "assertion": "旧路径转发入口失败"
+        }
+      ],
+      "status": "PASSED",
+      "acceptanceReadiness": "SPECIFIED",
+      "evidence": [
+        "artifacts/r10-architecture/P68-01/run-zCBM3H/result.json"
+      ],
+      "runner": {
+        "command": "node scripts/check-r10-architecture-guard.ts",
+        "availability": "AVAILABLE"
+      },
+      "requiredEvidence": [
+        "source-and-tool-hashes",
+        "case-results-including-failures-and-skips",
+        "before-after-observations",
+        "reproduction-command"
+      ],
+      "workKind": "architecture-guard",
+      "validationScope": "STRUCTURE_AND_EXISTING_BEHAVIOR"
+    },
+    {
+      "id": "P68-02",
+      "phase": "P68",
+      "title": "测试组织与 AI 开发指令",
+      "dependsOn": [
+        "P68-01"
+      ],
+      "targetPaths": [
+        "tests/",
+        "fixtures/engine/",
+        "scripts/",
+        "AGENTS.md"
+      ],
+      "deliverable": "按职责整理已有测试、夹具和命令，维护主要域职责、依赖与针对性检查指令。",
+      "acceptance": "既有有效案例映射完整；不减少断言、不以SKIP掩盖迁移回归；命令与资源引用闭合；新增断言仅保护结构/迁移，不承担功能补齐。",
+      "cases": [
+        {
+          "id": "P68-02-C1",
+          "assertion": "缺少映射或悬空命令失败"
+        },
+        {
+          "id": "P68-02-C2",
+          "assertion": "指令命令和资源存在"
+        },
+        {
+          "id": "P68-02-C3",
+          "assertion": "受影响的既有回归逐项有结果"
+        }
+      ],
+      "status": "PASSED",
+      "acceptanceReadiness": "SPECIFIED",
+      "evidence": [
+        "artifacts/r10-architecture/P68-02/run-7c3tHM/result.json"
+      ],
+      "runner": {
+        "command": "node scripts/check-r10-architecture-workflow.ts",
+        "availability": "AVAILABLE"
+      },
+      "requiredEvidence": [
+        "source-and-tool-hashes",
+        "case-results-including-failures-and-skips",
+        "before-after-observations",
+        "reproduction-command"
+      ],
+      "workKind": "test-and-instruction-organization",
+      "validationScope": "STRUCTURE_AND_EXISTING_BEHAVIOR"
+    },
+    {
+      "id": "P68-03",
+      "phase": "P68",
+      "title": "框架结构与迁移回归总验收",
+      "dependsOn": [
+        "P68-02"
+      ],
+      "targetPaths": [
+        "docs/testing/ROUND-10-ARCHITECTURE-ACCEPTANCE.md",
+        "artifacts/"
+      ],
+      "deliverable": "核对模块归属、依赖门禁、构建接线、同修订证据与既有行为回归，提交框架整理报告。",
+      "acceptance": "15项框架条件及适用迁移回归全部通过；未实现功能/既有缺陷已登记但不补齐；无新SDK能力、算法、协议语义或性能资格任务；未增加结构绕行。",
+      "cases": [
+        {
+          "id": "P68-03-C1",
+          "assertion": "源码/工具/二进制引用一致"
+        },
+        {
+          "id": "P68-03-C2",
+          "assertion": "既有受影响回归与结果比较"
+        },
+        {
+          "id": "P68-03-C3",
+          "assertion": "缺功能只登记且不虚报可用"
+        },
+        {
+          "id": "P68-03-C4",
+          "assertion": "必测结构/迁移缺证据时结项失败"
+        }
+      ],
+      "status": "PASSED",
+      "acceptanceReadiness": "SPECIFIED",
+      "evidence": [
+        "artifacts/r10-architecture/P68-03/run-lXkwfM/result.json"
+      ],
+      "runner": {
+        "command": "node scripts/check-r10-architecture-final.ts",
+        "availability": "AVAILABLE"
+      },
+      "requiredEvidence": [
+        "source-and-tool-hashes",
+        "case-results-including-failures-and-skips",
+        "before-after-observations",
+        "reproduction-command"
+      ],
+      "workKind": "framework-acceptance",
+      "validationScope": "STRUCTURE_AND_EXISTING_BEHAVIOR"
+    }
+  ],
+  "ownership": [
+    {
+      "id": "core",
+      "target": "crates/engine-core/",
+      "owns": "语义ID、基础类型、错误与预算类型",
+      "mayDependOn": []
+    },
+    {
+      "id": "world",
+      "target": "crates/engine-world/",
+      "owns": "常驻组件、索引、层级、生命周期、空间查询",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "guest",
+      "target": "crates/engine-script-quickjs/",
+      "owns": "QuickJS执行、沙箱和受控SDK绑定",
+      "mayDependOn": [
+        "core",
+        "world"
+      ]
+    },
+    {
+      "id": "runtime",
+      "target": "crates/engine-runtime/",
+      "owns": "顺序Tick、状态提交、检查点与会话",
+      "mayDependOn": [
+        "core",
+        "world",
+        "guest",
+        "physics",
+        "navigation",
+        "animation"
+      ]
+    },
+    {
+      "id": "player",
+      "target": "crates/player/",
+      "owns": "窗口、GPU、音频、版本化资源与呈现",
+      "mayDependOn": [
+        "core",
+        "runtime",
+        "animation",
+        "ui"
+      ]
+    },
+    {
+      "id": "physics",
+      "target": "crates/physics/",
+      "owns": "通用物理计算",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "navigation",
+      "target": "crates/navigation/",
+      "owns": "通用导航计算",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "animation",
+      "target": "crates/animation/",
+      "owns": "通用动画计算",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "ui",
+      "target": "crates/ui/",
+      "owns": "游戏UI布局与命中计算",
+      "mayDependOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "contracts",
+      "target": "studio/contracts/",
+      "owns": "创作与运行DTO，不依赖编辑器实现",
+      "mayDependOn": []
+    },
+    {
+      "id": "sdk",
+      "target": "sdk/game-sdk/",
+      "owns": "唯一SDK声明和接口契约",
+      "mayDependOn": [
+        "contracts"
+      ]
+    },
+    {
+      "id": "compiler",
+      "target": "studio/compiler/",
+      "owns": "准入、脚本/资源编译、依赖闭包与运行包",
+      "mayDependOn": [
+        "contracts",
+        "sdk",
+        "math",
+        "validation"
+      ]
+    },
+    {
+      "id": "host",
+      "target": "studio/runtime-host/",
+      "owns": "进程/Worker、有界输入、会话和回执",
+      "mayDependOn": [
+        "contracts",
+        "compiler",
+        "validation"
+      ]
+    },
+    {
+      "id": "presentation",
+      "target": "studio/presentation/",
+      "owns": "已提交结果到Studio画面/UI/音频的适配",
+      "mayDependOn": [
+        "contracts",
+        "math",
+        "validation"
+      ]
+    },
+    {
+      "id": "control",
+      "target": "studio/commands/ + server/ + workspace/",
+      "owns": "人工/AI语义工具、授权事务、审计和编排",
+      "mayDependOn": [
+        "contracts",
+        "compiler",
+        "host",
+        "presentation",
+        "sdk",
+        "math",
+        "validation"
+      ]
+    },
+    {
+      "id": "math",
+      "target": "studio/engine-math/",
+      "owns": "既有纯数学值运算；无编辑器、会话、编译、I/O依赖",
+      "mayDependOn": [
+        "contracts"
+      ]
+    },
+    {
+      "id": "validation",
+      "target": "studio/resource-validation/",
+      "owns": "既有纯资源与呈现数据校验器；不编排会话、编辑或编译",
+      "mayDependOn": [
+        "contracts",
+        "math"
+      ]
+    }
+  ],
+  "scopeRules": [
+    "只做框架结构、模块、依赖、接口边界、构建接线、架构门禁、测试与指令整理",
+    "现有功能只搬迁和回归；不新增或补齐引擎能力、SDK API、算法、玩法和视觉/音频效果",
+    "只修复迁移本身引入的回归；既有功能缺陷与能力缺口登记DEFERRED",
+    "内部扩展接口可以声明，未实现功能不得假实现或声明可用",
+    "不建设性能采样工具，不设置性能资格或优化任务；禁止新增明显结构绕行",
+    "Actual module boundaries and executable runners are maintained; only applicable passing evidence counts. No engine capability or performance qualification is inferred."
+  ],
+  "retiredPlanningPaths": [
+    "docs/rounds/ROUND-10-ENGINE.md",
+    "docs/rounds/ROUND-10-CHECKLIST.md",
+    "docs/testing/ROUND-10-HUMAN-BOARD.md",
+    "docs/testing/ROUND-10-ACCEPTANCE-CRITERIA.md",
+    "docs/design/ENGINE-DEVELOPMENT-BACKLOG.json",
+    "docs/history/round10-engine-2026-09-30"
+  ],
+  "scopePolicy": {
+    "mode": "FRAMEWORK_ONLY",
+    "allowedWorkKinds": [
+      "module-ownership",
+      "dependency-boundary",
+      "migration-plan",
+      "sdk-source-relocation",
+      "contract-relocation",
+      "compiler-module-relocation",
+      "host-module-relocation",
+      "presentation-module-relocation",
+      "control-wiring",
+      "world-module-extraction",
+      "guest-module-extraction",
+      "runtime-composition",
+      "architecture-guard",
+      "test-and-instruction-organization",
+      "framework-acceptance"
+    ],
+    "forbiddenWork": [
+      "新增或补齐引擎功能",
+      "新增SDK公开API或改变运行语义",
+      "玩法与游戏制作",
+      "物理、导航、动画、渲染、音频、UI算法或功能实现",
+      "性能优化、性能达标和测量能力建设",
+      "以迁移为名修复既有功能缺陷"
+    ],
+    "existingCapabilities": "保持实际已实现行为与既有拒绝/失败语义",
+    "missingCapabilities": "记录为DEFERRED，后续轮次实现，不作为R10必须补齐项",
+    "internalExtensionPoints": "可以声明接口、模块和依赖端口；未实现能力不得注册为可用或用假实现返回成功",
+    "migrationRegressions": "仅修复本轮结构调整引入的回归，保留原有断言"
+  },
+  "regressionPolicy": {
+    "scope": "STRUCTURE_AND_EXISTING_BEHAVIOR",
+    "baseline": "冻结当前源码、工具链、有效案例身份、支持/缺失能力与既有缺陷；不新建功能或性能资格基线",
+    "required": "针对受影响的既有行为运行同输入回归；必测结构与迁移回归不能跳过",
+    "missingFeature": "登记DEFERRED并在施工前固定适用性，不因缺功能补实现",
+    "preexistingFailure": "如实登记；不扩大为功能修复任务，迁移后不能把新增失败伪装成既有失败",
+    "performance": "不设置P95/内存资格、不新增计数器或采样工具、不实施性能优化；有现成计数时可比对并记录",
+    "structureCostRule": "不新增每Tick进程/JSON边界、全世界复制、双运行世界或关闭校验的结构绕行"
+  }
+}

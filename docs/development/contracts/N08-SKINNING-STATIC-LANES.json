@@ -1,0 +1,25 @@
+{
+  "identity": "n08-skinning-static-lanes/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": "artifacts/engine-product/N08/joint-matrix-reuse-progress-jykt839q/result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\joint-matrix-reuse-before-k068thbv\\webgl-animation-skinner.ts",
+      "sha256": "fee693d2ee054bff5e314b06c883168d3affe62b55c2d60d9d491750c348957d"
+    }
+  ],
+  "translation": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\N08\\joint-matrix-shader-translation\\run-kiCXZr\\result.json",
+    "sha256": "e468d9f2d1e3a2ea53d0f491a7684bd4b8d2fba83863fdfe9493c2f61d76ef7e"
+  },
+  "change": "Statically spell the four fixed loop iterations with x/y/z/w component access. Preserve all8matrix reads, all8weighted terms includingzero, exact statement grouping and result/blended accumulation order. No new branch or palette reuse. Base and derived morph shader share this body.",
+  "evidence": "Actual ANGLE HLSL retains loop, clamp and dynamic index helper calls in original and rejected reuse shaders. This is compiler input, not final vendor ISA; removal of helper calls must not be claimed as measured speedup.",
+  "acceptance": [
+    "actual frozen/current GPU outputs including extreme/invalid,base/morph; keep original strict diagnostic and existing tolerance thresholds",
+    "original async pool and actual PNG,Game/Scene pointer,idle,device recovery,resource retirement",
+    "ordinary120input and all120GPU trace vs adjacent original;100msbudget unchanged;normal composition preserved"
+  ],
+  "baselineInputP95Ms": 106.8632,
+  "baselineAnimationGpuP95Ms": 9.9072
+}

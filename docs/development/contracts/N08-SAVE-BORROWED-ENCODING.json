@@ -1,0 +1,20 @@
+{
+  "identity": "native-save-borrowed-encoding/1",
+  "status": "FROZEN_NOT_RUN",
+  "task": "N08-07",
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\save-encoding-baseline-mkh4o1qs\\baseline.json",
+  "scope": [
+    "Serialize captured components and navigation by immutable borrow instead of a second owned deep clone. The original owned checkpoint capture and solver state remain intact.",
+    "Serialize persistence identity tuple and envelope from borrowed typed fields instead of transient Value trees that copy the payload."
+  ],
+  "invariants": [
+    "Byte-identical canonical metadata, digest preimage and final envelope; no format version change, no weakened validation, length limits or integrity checks.",
+    "CaptureTick, receiptTick, request outcome projection, ordered single-flight and all cancellation/failure handling unchanged. No asynchronous save or scheduler exemption.",
+    "Borrowed data never escapes serialization scope; no live world handle or public protocol addition."
+  ],
+  "checks": [
+    "Independent old owned serialization oracle, both absent/present navigation and escaping-sensitive save payloads.",
+    "Existing physics persistence integrity/admission, save failure and ordinary SDK lifecycle tests.",
+    "Three sequential same-load profiled save runs and disabled-observer control; exact saved bytes against baseline. Existing frame/input budgets do not become accepted from diagnostic timings."
+  ]
+}

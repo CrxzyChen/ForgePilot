@@ -1,0 +1,7 @@
+# C10-A3 · 普通生命周期的模块纹理清单
+
+2026-11-06，实施前冻结。当前普通qualityTargets仅列辅助渲染目标，active/pending specular atlas存在于模块inventory但未导出；旧日志只能保留NOT_RECORDED。
+
+保持既有textures/effectBuffers/effectCounters语义，增加effectTextures，使用已取得的同一模块inventory和现有renderer_frame_targets::describe输出真实角色、尺寸、层数、mip、格式、逻辑载荷与resourceBudget。清单沿用owner的32项上限，不增加另一套缓存、资源所有者或预算计费。此路径仅在普通退休前后调用，不新增逐帧扫描、GPU读回或等待；格式/溢出失败沿用现有失败边界。
+
+在新普通日志里结合选中资源、localReflectionWork及实际environment-specular/specular-pending清单验证退休。specular-disabled等设备fallback可继续存在；不把共享global/local atlas名称单独当作局部反射启用证据，也不把逻辑载荷等同物理VRAM。旧日志缺失不回填；原GPU owner断言保留，增加同一库存的普通导出对应检查。

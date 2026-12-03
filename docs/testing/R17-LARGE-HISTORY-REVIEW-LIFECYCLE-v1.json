@@ -1,0 +1,25 @@
+{
+  "identity": "r17-large-history-review-lifecycle/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "historyResult": "artifacts/engine-functional/r17-workbench-long-session-phases/diagnostic-vs4N6T/1-mixed-common/result.json",
+  "historyResultSha256": "dad46aacc173b2a0790a789f8ae73656fd5612e5b9b9276fc86da7b9977e444c",
+  "repairAudit": "artifacts/engine-functional/r17-editor-command-lifetime/audit-nwk8ek27/audit.json",
+  "prepared": {
+    "baseline": "artifacts/engine-functional/r17-workbench-long-session-phases/prepared-xuGIOe/prepared.json",
+    "candidate": "artifacts/engine-functional/r17-workbench-long-session-phases/prepared-jdOv31/prepared.json"
+  },
+  "order": ["baseline", "candidate"],
+  "preset": "mixed",
+  "priorHistory": 864,
+  "cycles": 864,
+  "snapshotEveryCycles": 32,
+  "contentSize": [1440, 920],
+  "limits": {"singleReplyBytes": 134217728, "compressedRepliesBytes": 8589934592, "actionSeconds": 90, "cellSeconds": 1800, "metadataJournalBytes": 268435456, "phaseJournalBytes": 67108864},
+  "workflow": "Clone the entire unchanged retained864-transaction/864-undo project into a fresh private directory, add one ordinary pending neutral audio-volume proposal, and retain all865 visible history cards. Perform864complete metadata/file review/confirm/cancel cycles on that same proposal using the existing real Workbench UI actor. Preserve prior durable changes/receipts, pending proposal and authored source. Normal project/window close only; no approvals, applies or undo in this diagnostic.",
+  "observation": "Original four renderer action timings, visibility/hit geometry, ordered review IPC and caller/task phase evidence. After closing every32cycles, collect DOM/editor/style counts and Runtime.getHeapUsage counters; no heap snapshot, forced GC, profiler, history pruning, restart or explicit history refresh during a cell. Heap counters are descriptive and GC-dependent.",
+  "sourceAdmission": "Same exact audited pre/post private bundles as the fixed-history256experiment, including actual mapped SourceEditor source and all other source/binary bindings. Preserve old256and original864mixed-run evidence. This is a distinct large fixed-history/original-operation-count control, not a repeated unchanged full qualification matrix.",
+  "review": "Run baseline first. If it completes, run candidate once with the identical actor. Compare first/last32 and all raw action samples descriptively, including stable card counts and observed heap counters. Stop and preserve any failure without automatic retry. This combined large-history/lifetime control does not isolate repeated history replacement, apply/undo, wall-clock aging or observer perturbation; those remain separate if slowdown is absent.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,43 @@
+/* Game UI pixels use the verified bundled face, independent of shell fonts. */
+.native-ui-surface {
+  --native-ui2-text: var(--game-ui-text, #f0f4f7);
+}
+.native-ui2-node {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+.native-ui2-fill {
+  position: absolute;
+  box-sizing: border-box;
+}
+.native-ui2-composite {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.native-ui-surface[data-ui-composite='linear'] > .native-ui2-node > .native-ui2-fill,
+.native-ui-surface[data-ui-composite='linear'] > .native-ui2-node > .native-ui2-pixels {
+  visibility: hidden;
+}
+.native-ui2-pixels {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.native-ui2-panel {
+  background: var(--game-ui-panel, #17232c);
+}
+.native-ui2-button {
+  background: var(--game-ui-button, #34495a);
+  border: 1px solid var(--game-ui-border, #89a3b5);
+}
+.native-ui2-node[aria-disabled='true'] {
+  opacity: 0.5;
+}
+.native-ui2-node[data-ui-focused] .native-ui2-button {
+  outline: 2px solid var(--game-ui-focus, #f2d48b);
+  outline-offset: -3px;
+}

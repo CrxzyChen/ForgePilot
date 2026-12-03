@@ -1,0 +1,27 @@
+{
+  "identity": "r16-bottom-panel-subscription/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "source": {
+    "studio/electron/renderer/WorkbenchRuntimeView.tsx": {
+      "snapshot": "artifacts/engine-functional/r16-bottom-panel-subscription/original-WorkbenchRuntimeView.tsx",
+      "sha256": "46e2e6826ee52932e19fe6f0d1422ee9bbe011cd56a48a47de4c71e65cd548a5"
+    },
+    "studio/electron/renderer/Workbench.tsx": {
+      "snapshot": "artifacts/engine-functional/r16-bottom-panel-subscription/original-Workbench.tsx",
+      "sha256": "561c9973c7f735e0ea4d3f8b992dd7d7e5c4faa4fb5d3df27bb2fea71a6dbd7e"
+    },
+    "studio/electron/renderer/workbench-runtime-store.ts": {
+      "snapshot": "artifacts/engine-functional/r16-bottom-panel-subscription/original-workbench-runtime-store.ts",
+      "sha256": "2d0b5bbf35e42f64808072d5e9338672fe7d30a94f90fb0fb258d4ccf9d6d2c6"
+    }
+  },
+  "scope": "Bottom dock subscribes only to the fields displayed by its selected panel. Preserve all diagnostics,debug watch/callstack/scopes,profiler ticks,events and tab switching. No changes to authoritative publication,ordinary viewport,audio,status-bar Tick or performance budgets.",
+  "cases": [
+    "600 native empty-diagnostic tick publications cause zero inactive console/tasks/tests/problemless bottom changes; original subscription is expected to fail.",
+    "New diagnostics,clear/failure,mutable reused arrays,debug watch/scopes,profiler everytick and event timeline updates remain visible.",
+    "Switch panel reads latest complete store immediately;stale command rejection and cancellation unchanged.",
+    "Actual React/Electron render and panel-switch test through real store and component."
+  ],
+  "adoption": "Work reduction and all semantic cases must pass; current product validation and ordinary UI integration required. No claim of RSS cause or acceptance. Original long memory failure preserved.",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,16 @@
+{
+  "version": "r10-physics-host-external/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "format": "AIGEXEC1; u32 little-endian metadata and solver lengths; SHA256 domain-separated lengths and payloads; canonical JSON metadata; complete AIGPHYS2 solver container",
+  "limits": { "metadataBytes": 268435456, "solverBytes": 33554477, "headerBytes": 48 },
+  "expectations": [
+    "Export captures complete committed component/script/driver/solver state without mutating the live execution",
+    "Read rejects unsupported magic, zero or excessive lengths before payload allocation; bounded reads reject truncation, checksum mismatch and trailing data",
+    "Read produces an explicitly untrusted value; canonical JSON rejects duplicate or normalized metadata",
+    "Restore uses complete physical semantic admission and canonical backend roundtrip, then current-source execution/input/model/authority/binding/pose checks",
+    "Ordinary two- and three-dimensional prefab lifecycle snapshots roundtrip through bytes and continue identically to an independently uninterrupted execution",
+    "Correctly rehashed invalid bindings, source revision, tick and solver poses reject; original live execution is unchanged",
+    "Navigation and persistence mailboxes remain rejected until their complete state support is implemented"
+  ],
+  "boundary": "In-process byte import and candidate construction; atomic disk IO, process protocol, new-process continuation and performance qualification are separate pending gates."
+}

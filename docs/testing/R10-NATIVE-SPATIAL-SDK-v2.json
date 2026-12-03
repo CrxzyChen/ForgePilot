@@ -1,0 +1,22 @@
+{
+  "acceptanceId": "P60-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "QuickJS querySpatialSnapshot on explicitly constructed spatial worlds; default manifest and capability discovery integration pending",
+  "semantics": [
+    "querySpatialSnapshot takes a strict tagged region/nearest/ray request, optional strict filter and a required integer limit 1..256",
+    "Results contain snapshotTick and detached hits with stable object IDs and distances; topology-dependent work counters are host-only and cannot influence gameplay state",
+    "All callbacks in a Tick read the last committed index; component writes and callback structural safe points affect this query only after the whole Tick commits",
+    "A snapshot may reference an object destroyed in the current uncommitted Tick; callers must treat it as snapshot identity, not a current component handle",
+    "Binding exists only on explicit spatial worlds and is callback-scope checked before and after argument conversion",
+    "No JSON text serialization, mutable engine handles or full-world copy; at most 256 results, worst-case query visits O(N) nodes",
+    "Spatial semantics revision advances to native-spatial2d/2; previous spatial checkpoints are rejected by execution identity"
+  ],
+  "fixtures": [
+    "QuickJS with JSON parse/stringify disabled: query output isolation, strict bad arguments and stale/closed scope rejection",
+    "Real script writes then queries before commit and across callback safe points: snapshot unchanged within Tick, refreshed next Tick",
+    "Checkpoint restore replays snapshot queries and state identically; nonspatial worlds do not expose the function"
+  ],
+  "command": "cargo test -p ai-game-script-host --lib --offline",
+  "supersedes": "R10-NATIVE-SPATIAL-SDK-v1.json: remove topology-dependent work counters from gameplay; host diagnostics retain them"
+}

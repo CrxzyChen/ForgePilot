@@ -1,0 +1,28 @@
+{
+  "identity": "n08-static-leaf-window/1",
+  "status": "FROZEN_BEFORE_VIEWPORT_REGRESSION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\static-leaf-window-reference-gnfh69rv\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\static-leaf-window-reference-gnfh69rv\\webgl3d-renderer.ts",
+      "sha256": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-render-projection.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\static-leaf-window-reference-gnfh69rv\\native-render-projection.ts",
+      "sha256": "5a7e02bf34b65519bb4120b1e526c23e11376c4453a7376a7b5e32f77e84da51"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\native-static-leaf-pool.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\static-leaf-window-reference-gnfh69rv\\native-static-leaf-pool.ts",
+      "sha256": "3ca7064927fe38bfc3b57a76da676cf78c5a41fb4720c7bbc272ef2c85ea99ca"
+    }
+  ],
+  "scope": "Current production candidate generates actual neutral frames; Game/Scene PNG,pointer,pendingoldframe,idle,device loss/restoration andownedresource retirement use unchanged original assertions. Reference presenter is byte-identical current noflicker presenter; cross-producer value equivalence separately proven by121frame original/candidate census, not by this renderer comparison.",
+  "qualification": "NOT_RUN"
+}

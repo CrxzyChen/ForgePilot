@@ -1,0 +1,17 @@
+{
+  "version": "r10-native-scene-resources/1",
+  "scope": "P60-02/P60-03 Player native scene commit, background static reads and actual offscreen GPU",
+  "fixture": "Two compiled /7 scenes with one shared OBJ and one different OBJ each; mailbox/2 switches via ordinary Player worker/window controller",
+  "requirements": [
+    "Failure to select a target does not cancel old reads or replace old scene",
+    "Successful scene commit cancels pending reads before any target render, including while paused",
+    "Late old success or error cannot upload, fail or mutate the target presentation",
+    "A pending read with an identical key is also cancelled at the session boundary",
+    "Resident shared hash/path mesh is retained without repeat decode/upload",
+    "Unreferenced GPU resources are reclaimed at scene commit even with no redraw",
+    "100 A/B replacements preserve pause, bounded resident meshes (at most 2), and correct current scene identity",
+    "Each new scene renders after fresh target read completion; GPU capture contains visible geometry"
+  ],
+  "notCovered": ["OS input", "real window surface", "device loss", "whole process memory qualification", "native animated or audio resource lifecycle", "performance timing qualification"],
+  "expected": { "switches": 100, "maxResidentMeshes": 2, "sharedMeshUploads": 1, "oldPayloadUploads": 0, "oldErrorsDelivered": 0 }
+}

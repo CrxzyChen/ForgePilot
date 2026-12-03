@@ -4,7 +4,8 @@ export type GenerationToolCapability =
   | 'soundEffect'
   | 'music'
   | 'speechRecognition'
-  | 'speechGeneration';
+  | 'speechGeneration'
+  | 'threeD';
 
 export function generationToolAdapterReady(input: {
   toolId: GenerationToolCapability;

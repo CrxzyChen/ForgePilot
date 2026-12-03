@@ -1,0 +1,15 @@
+{
+  "version": "r10-installed-authoring-host/1",
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Relocated fixed authoring worker lifecycle, not public recipe or performance qualification",
+  "expectations": [
+    "Build current product modules and fixed worker into a new directory outside the repository",
+    "Reuse only hash-verified external Electron/compiler dependencies; use current fixed native binaries and complete templates",
+    "Execute copied Electron with System32-only PATH and empty NODE_PATH",
+    "Use the same six-case verifier for source and installed execution: complete hierarchy and 3D transactions, pre-abort, ready cancellation, MCP cancellation and forced worker exit",
+    "Unknown recipe IDs reject; observed worker, guard and MCP PIDs exit and their scratch directories are removed",
+    "All source, deployed and reused dependency hashes remain identical after both normal and exceptional paths"
+  ]
+}

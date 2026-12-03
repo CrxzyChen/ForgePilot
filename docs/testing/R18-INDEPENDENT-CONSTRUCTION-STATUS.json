@@ -1,0 +1,2902 @@
+{
+  "identity": "r18-independent-construction-status/1",
+  "formalProgress": "0/6; overall33/48",
+  "formalDependency": "R17_UNACCEPTED",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "currentCombinedBaseline": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-baseline\\current-delivery-registration-r63nu1xl\\record.json",
+    "sha256": "c782b03e4b9523eef535689b27bdd15becb36b5f0bf65a1a8e95d5ee8f40ebbf"
+  },
+  "presets": {
+    "3d": "SCOPED_NATIVE_AND_PORTABLE_BASELINES_EXECUTED",
+    "mixed": "SCOPED_NATIVE_AND_PORTABLE_BASELINES_EXECUTED",
+    "2d": "SCOPED_NATIVE_AND_PORTABLE_BASELINES_EXECUTED"
+  },
+  "originalCases": [
+    {
+      "id": "P90-01-C1",
+      "scenario": "能力合同、交付矩阵及字段可见性/生命周期定义",
+      "expected": "每项feature映射到引擎内部、编译准入、guest、Studio和Player；支持/不支持明确，未实现不可注册",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_CONTRACT_SCOPE",
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-01\\run-kJOIJB\\result.json",
+            "sha256": "ee7c087386d94bf7eb0c06d9a39041b84516362c75706e67ae911dbb062bd0cc"
+          }
+        ],
+        "remaining": "Full feature execution and formal dependency are separate."
+      }
+    },
+    {
+      "id": "P90-01-C2",
+      "scenario": "SDK成本、预算、权限及失败范围合同",
+      "expected": "每个高频操作写明复杂度、返回值大小/有效期、失效/回收、超预算错误及恢复边界",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_CONTRACT_SCOPE",
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-01\\run-kJOIJB\\result.json",
+            "sha256": "ee7c087386d94bf7eb0c06d9a39041b84516362c75706e67ae911dbb062bd0cc"
+          }
+        ],
+        "remaining": "Full feature execution and formal dependency are separate."
+      }
+    },
+    {
+      "id": "P90-01-C3",
+      "scenario": "Schema/模板/描述与无效选择反例",
+      "expected": "合法样例准入；未知版本/后端/权限配置拒绝；模板资源引用完整",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_CONTRACT_SCOPE",
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-01\\run-kJOIJB\\result.json",
+            "sha256": "ee7c087386d94bf7eb0c06d9a39041b84516362c75706e67ae911dbb062bd0cc"
+          }
+        ],
+        "remaining": "Full feature execution and formal dependency are separate."
+      }
+    },
+    {
+      "id": "P90-01-C4",
+      "scenario": "精确子集与剩余决策冻结",
+      "expected": "形成可执行case参数；未确定值阻止相关实现项启动，不把规划文档当能力验收",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_CONTRACT_SCOPE",
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-01\\run-kJOIJB\\result.json",
+            "sha256": "ee7c087386d94bf7eb0c06d9a39041b84516362c75706e67ae911dbb062bd0cc"
+          }
+        ],
+        "remaining": "Full feature execution and formal dependency are separate."
+      }
+    },
+    {
+      "id": "P90-02-C1",
+      "scenario": "固定中立夹具、输入和随机种子",
+      "expected": "生成版本化fixture/hash，规模保持本轮fixture参数；不使用特定游戏名字或数据分支",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_BASELINE_SCOPE",
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-baseline\\current-delivery-registration-r63nu1xl\\record.json",
+            "sha256": "c782b03e4b9523eef535689b27bdd15becb36b5f0bf65a1a8e95d5ee8f40ebbf"
+          },
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-observer-baseline\\reverified-a6f3rowr\\record.json",
+            "sha256": "f0d51439d7fb096c8b6a4e4c05498f9c9c7c48a5a109682ac8a9b302bc1c634b"
+          }
+        ],
+        "remaining": "Baseline evidence does not qualify implementation or numeric performance."
+      }
+    },
+    {
+      "id": "P90-02-C2",
+      "scenario": "现有实现和缺口失败基线",
+      "expected": "逐case记录PASS/FAIL/NOT_IMPLEMENTED/NOT_RUN及失败位置；基线记录验收不要求待实现功能或性能先通过",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_BASELINE_SCOPE",
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-baseline\\current-delivery-registration-r63nu1xl\\record.json",
+            "sha256": "c782b03e4b9523eef535689b27bdd15becb36b5f0bf65a1a8e95d5ee8f40ebbf"
+          },
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-observer-baseline\\reverified-a6f3rowr\\record.json",
+            "sha256": "f0d51439d7fb096c8b6a4e4c05498f9c9c7c48a5a109682ac8a9b302bc1c634b"
+          }
+        ],
+        "remaining": "Baseline evidence does not qualify implementation or numeric performance."
+      }
+    },
+    {
+      "id": "P90-02-C3",
+      "scenario": "工作量计数、原始采样与等价参照",
+      "expected": "计数器启停不改状态；原始结果绑定修订；单步/批次或全量参照明确",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_BASELINE_SCOPE",
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-baseline\\current-delivery-registration-r63nu1xl\\record.json",
+            "sha256": "c782b03e4b9523eef535689b27bdd15becb36b5f0bf65a1a8e95d5ee8f40ebbf"
+          },
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-observer-baseline\\reverified-a6f3rowr\\record.json",
+            "sha256": "f0d51439d7fb096c8b6a4e4c05498f9c9c7c48a5a109682ac8a9b302bc1c634b"
+          }
+        ],
+        "remaining": "Baseline evidence does not qualify implementation or numeric performance."
+      }
+    },
+    {
+      "id": "P90-02-C4",
+      "scenario": "预算与采样方法冻结",
+      "expected": "实现前固定CPU/内存/队列/工作量阈值和适用参考硬件；后续变更另版本，失败后不得静默改小规模",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "NOT_RUN",
+        "evidence": [],
+        "remaining": "Independent active-memorytrend tolerance and exact release/window/observer admission still require qualification-method closure; existing frozen targets do not imply those missing values are measured.",
+        "methodSupplement": {
+          "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-frame-tick-admission\\verified-3cr8upda\\record.json",
+          "sha256": "12ee95a2d9370a13e5d2ada26813e45ae7264a5686246eb4a77f2192203edc00"
+        }
+      },
+      "profileRefs": [
+        {
+          "path": "D:\\game-creator\\artifacts\\engine-functional\\memory-v3-adoption\\r18-integrated-piy_srjn\\record.json",
+          "sha256": "8dd490d4a7afee571ace349f4538f68e3776f40ff50792723e34822f634c97d2",
+          "scope": "Implementation and scoped integration evidence; not P90-02-C4 acceptance or long-window/whole-profile qualification.",
+          "qualification": "NOT_RUN",
+          "formalAdmission": false
+        }
+      ]
+    },
+    {
+      "id": "P91-01-C1",
+      "scenario": "2D/3D/mixed从模板创作到预览、保存重开及独立运行",
+      "expected": "世界、空间、运动、动画、UI、音频与生命周期组合一致",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_FROZEN_FUNCTIONAL_SCOPE",
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-delivery-case-closure\\run-k6gdjshi\\result.json",
+            "sha256": "5bfdfdf273291a7158f60bd55660e5c1cbbbe451cd419784093b3ba6dafaab1a"
+          }
+        ],
+        "remaining": "Original functional assertions re-evaluated against current bound raw executions. No missing assertion within this case scope. Whole task/round dependencies, other original cases, numerical qualification and physical devices remain separate."
+      }
+    },
+    {
+      "id": "P91-01-C2",
+      "scenario": "中断/取消/超载、损坏内容、不支持选择和缺交付证据",
+      "expected": "明确失败不伪报；各域恢复保证和会话隔离可复核",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_FROZEN_FUNCTIONAL_SCOPE",
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-integration-case-closure\\run-zn5bszxm\\result.json",
+            "sha256": "9cbb1a9c74a6488de4c843cbffa2f63b8affed8e71869d126bdcd37f3d06c55d"
+          }
+        ],
+        "remaining": "Original functional assertions re-evaluated from bound raw records, including current original admission23negatives. No missing assertion in this case scope. Whole-task dependencies, long-time stability, numerical qualification and physical devices remain separate."
+      }
+    },
+    {
+      "id": "P91-01-C3",
+      "scenario": "至少3次完整旅程与60分钟运行，触发项目/资源/设备失效",
+      "expected": "无旧结果/泄漏/队列积压；随机/回放及失效结果保持",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PARTIAL_BASELINE_EXECUTED_NOT_CASE_ACCEPTANCE",
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\verified-eaqczz7g\\record.json",
+            "sha256": "93b2468b5fdf92b712bffd111ab965ac2cdc875b36e41417f0512879e6f76238"
+          },
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-restore-baseline\\verified-40y281bs\\record.json",
+            "sha256": "345ec8d0fc0c952b14219cb1f5c0c949c7a66eea9d21ec726026dc735c7d0556"
+          },
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-runtime-revision-integration\\verified-n8q4qrql\\record.json",
+            "sha256": "7f65dcaac3abb9d0d2968dd4c7ac88fef2f59c7001b3f2de36d3722333d8e6ea"
+          },
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\three-journeys-bm6i2xtx\\record.json",
+            "sha256": "094e1e7c9b5aa6b7f60dd3d53400b02bdef12f58cbeb86ef945d233164b2d342"
+          },
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-player-long-run\\verified-ripbsypr\\record.json",
+            "sha256": "366a6f6aa652ddd0ad25f7e74d2c688fe277a519d4b0fbf67dc6ddae2d8129e4"
+          },
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-long-run-matrix\\run-rbsj5rdf\\record.json",
+            "sha256": "82c23d658250a3b70fe515a91cc0a39819b6270dbc12b26d6ff0f74920f89ae3"
+          }
+        ],
+        "remaining": "Nine authored journeys and the complete six-cell functional duration matrix are verified. Original residency/queue/no-leak and performance obligations remain; sampled process counters and owner retirement alone do not establish bounded trends or complete transient peaks.",
+        "supplementalRendererControllerOwnership": {
+          "status": "PASS_PRIVATE_RECEIVER_WORK_AND_SEMANTICS",
+          "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-renderer-controller-ownership\\review-3odzexuj\\record.json",
+          "sha256": "575564c622aedda87f47ae3c9acc83b3c7d65fe10faaf42caf055278c984cde5",
+          "summary": {
+            "newCasesPassed": 5,
+            "unchangedRegressionCasesPassed": 19,
+            "refreshRepetitionsPassed": 6,
+            "numericCopyBytesPerFull32ActorPacketBefore": 224256,
+            "numericCopyBytesPerFull32ActorPacketAfter": 0,
+            "newCaches": 0,
+            "formalProgress": "33/48",
+            "scopedOriginalCases": {
+              "R17": 21,
+              "R18": 15
+            }
+          },
+          "originalCases": [
+            "P91-01-C3",
+            "P91-02-C1",
+            "P92-01-C4"
+          ],
+          "qualification": "NOT_RUN",
+          "formalAdmission": false
+        },
+        "supplementalPoseDecoderOwnership": {
+          "status": "PASS_PRIVATE_DECODER_WORK_AND_SEMANTICS",
+          "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-pose-decoder-ownership\\review-3iEaVd\\record.json",
+          "sha256": "e29f2c6f6ada7f2d90d4ed2f09147b04e599d6493074981975bb21d15a822f20",
+          "summary": {
+            "newCasesPassed": 3,
+            "unchangedRegressionCasesPassed": 5,
+            "fullCaptures": 6,
+            "negativeControls": 26,
+            "installedReleasePackets": 17,
+            "authoritativeTicks": 16,
+            "additionalAdmissionCopyBytesBefore": 224256,
+            "additionalAdmissionCopyBytesAfter": 0,
+            "newCaches": 0,
+            "formalProgress": "33/48",
+            "r17ScopedCriteria": 21,
+            "r18ScopedCriteria": 16
+          },
+          "qualification": "NOT_RUN",
+          "formalAdmission": false
+        }
+      },
+      "profileRefs": [
+        {
+          "path": "D:\\game-creator\\artifacts\\engine-functional\\memory-v3-adoption\\r18-integrated-piy_srjn\\record.json",
+          "sha256": "8dd490d4a7afee571ace349f4538f68e3776f40ff50792723e34822f634c97d2",
+          "scope": "Implementation and scoped integration evidence; not P90-02-C4 acceptance or long-window/whole-profile qualification.",
+          "qualification": "NOT_RUN",
+          "formalAdmission": false
+        }
+      ]
+    },
+    {
+      "id": "P91-01-C4",
+      "scenario": "人工与AI均使用公开语义入口和普通SDK样例",
+      "expected": "无私有缓存补丁、特定游戏快路径或基准专用启动",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_FROZEN_FUNCTIONAL_SCOPE",
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-integration-case-closure\\run-zn5bszxm\\result.json",
+            "sha256": "9cbb1a9c74a6488de4c843cbffa2f63b8affed8e71869d126bdcd37f3d06c55d"
+          }
+        ],
+        "remaining": "Original functional assertions re-evaluated from bound raw records, including current original admission23negatives. No missing assertion in this case scope. Whole-task dependencies, long-time stability, numerical qualification and physical devices remain separate."
+      }
+    },
+    {
+      "id": "P91-02-C1",
+      "scenario": "锁定硬件驱动/构建/修订，600热身+3600帧采样，3次重复",
+      "expected": "720p/60Hz候选目标：整帧P95<=16.7ms，输入到可见P95<=100ms；最终档案须满足冻结目标",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "NOT_RUN",
+        "evidence": [],
+        "remaining": "Release/reference-machine numeric profile, complete frame and physical-input evidence, independent memory trend and observer qualification remain incomplete.",
+        "supplementalRendererControllerOwnership": {
+          "status": "PASS_PRIVATE_RECEIVER_WORK_AND_SEMANTICS",
+          "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-renderer-controller-ownership\\review-3odzexuj\\record.json",
+          "sha256": "575564c622aedda87f47ae3c9acc83b3c7d65fe10faaf42caf055278c984cde5",
+          "summary": {
+            "newCasesPassed": 5,
+            "unchangedRegressionCasesPassed": 19,
+            "refreshRepetitionsPassed": 6,
+            "numericCopyBytesPerFull32ActorPacketBefore": 224256,
+            "numericCopyBytesPerFull32ActorPacketAfter": 0,
+            "newCaches": 0,
+            "formalProgress": "33/48",
+            "scopedOriginalCases": {
+              "R17": 21,
+              "R18": 15
+            }
+          },
+          "originalCases": [
+            "P91-01-C3",
+            "P91-02-C1",
+            "P92-01-C4"
+          ],
+          "qualification": "NOT_RUN",
+          "formalAdmission": false
+        },
+        "supplementalPoseDecoderOwnership": {
+          "status": "PASS_PRIVATE_DECODER_WORK_AND_SEMANTICS",
+          "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-pose-decoder-ownership\\review-3iEaVd\\record.json",
+          "sha256": "e29f2c6f6ada7f2d90d4ed2f09147b04e599d6493074981975bb21d15a822f20",
+          "summary": {
+            "newCasesPassed": 3,
+            "unchangedRegressionCasesPassed": 5,
+            "fullCaptures": 6,
+            "negativeControls": 26,
+            "installedReleasePackets": 17,
+            "authoritativeTicks": 16,
+            "additionalAdmissionCopyBytesBefore": 224256,
+            "additionalAdmissionCopyBytesAfter": 0,
+            "newCaches": 0,
+            "formalProgress": "33/48",
+            "r17ScopedCriteria": 21,
+            "r18ScopedCriteria": 16
+          },
+          "qualification": "NOT_RUN",
+          "formalAdmission": false
+        }
+      }
+    },
+    {
+      "id": "P91-02-C2",
+      "scenario": "缺GPU/输入样本、失败/忽略必测、超预算或修改规模",
+      "expected": "资格拒绝/NOT_RUN；不得降目标、删内容、跳Tick或用平均FPS转绿",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_REJECTION_EVIDENCE_SCOPE",
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-qualification-rejection\\verified-r9rkm_de\\record.json",
+            "sha256": "f48a7b9fe41c600e5676a26528724de1d11c81cf21be5c8b7dacf7fc92f68368"
+          },
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-qualification-rejection\\verified-dvn8bcsp\\record.json",
+            "sha256": "62491924408776a7d5d96c8bbdc9ec18624b9096e76c6c82b78c772ee6b13b8e"
+          },
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-frame-tick-admission\\verified-3cr8upda\\record.json",
+            "sha256": "12ee95a2d9370a13e5d2ada26813e45ae7264a5686246eb4a77f2192203edc00"
+          }
+        ],
+        "remaining": "None within rejection behavior. Positive reference-hardware qualification, independent memory method and observer admission remain in their original cases.",
+        "qualification": "NOT_RUN",
+        "formalAdmission": false
+      }
+    },
+    {
+      "id": "P91-02-C3",
+      "scenario": "冷启动、资源变化、设备重建与60分钟长时运行分别测量",
+      "expected": "原始样本、最大值、分位数、驻留与队列峰值有身份和预算",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "NOT_RUN",
+        "evidence": [],
+        "remaining": "Release/reference-machine numeric profile, complete frame and physical-input evidence, independent memory trend and observer qualification remain incomplete."
+      },
+      "profileRefs": [
+        {
+          "path": "D:\\game-creator\\artifacts\\engine-functional\\memory-v3-adoption\\r18-integrated-piy_srjn\\record.json",
+          "sha256": "8dd490d4a7afee571ace349f4538f68e3776f40ff50792723e34822f634c97d2",
+          "scope": "Implementation and scoped integration evidence; not P90-02-C4 acceptance or long-window/whole-profile qualification.",
+          "qualification": "NOT_RUN",
+          "formalAdmission": false
+        }
+      ]
+    },
+    {
+      "id": "P91-02-C4",
+      "scenario": "发布能力矩阵、限制、开发规范及AI完整旅程结果",
+      "expected": "运行内部/编译准入/guest/Studio/Player分别绑定证据；仅经验证档案可宣称性能",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_DELIVERY_EVIDENCE_SCOPE",
+        "dimensions": {
+          "delivery": "PASS",
+          "evidence": "PASS"
+        },
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-delivery-report-case\\run-cxxqv8dw\\record.json",
+            "sha256": "f382446416e79d76cfdd9001b74cad0b363a04c8619eb33352c236631b94b746"
+          },
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-delivery-report-case\\run-cxxqv8dw\\review.json",
+            "sha256": "cc9fa7b7e7cf884519ed59c41846baa31fcad2a64105b0fc16a2d9c61f01e10e"
+          }
+        ],
+        "remaining": "None within this original delivery/evidence case. Numerical qualification in other cases and formal R16/R17 dependencies remain separate.",
+        "qualification": "NOT_RUN",
+        "formalAdmission": false
+      }
+    },
+    {
+      "id": "P92-01-C1",
+      "scenario": "SDK、编译准入与两端宿主纵向接线",
+      "expected": "同一fixture经普通SDK、Studio预览和独立Player获得匹配结果；可选能力选择与不支持后端明确",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_FROZEN_FUNCTIONAL_SCOPE",
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-integration-case-closure\\run-zn5bszxm\\result.json",
+            "sha256": "9cbb1a9c74a6488de4c843cbffa2f63b8affed8e71869d126bdcd37f3d06c55d"
+          }
+        ],
+        "remaining": "Original functional assertions re-evaluated from bound raw records, including current original admission23negatives. No missing assertion in this case scope. Whole-task dependencies, long-time stability, numerical qualification and physical devices remain separate."
+      }
+    },
+    {
+      "id": "P92-01-C2",
+      "scenario": "人工与AI命令、审批、非法写入和过期结果",
+      "expected": "同语义产物一致；未授权/冲突/过期请求拒绝并审计，不绕过校验事务",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_FROZEN_FUNCTIONAL_SCOPE",
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-delivery-case-closure\\run-k6gdjshi\\result.json",
+            "sha256": "5bfdfdf273291a7158f60bd55660e5c1cbbbe451cd419784093b3ba6dafaab1a"
+          }
+        ],
+        "remaining": "Original functional assertions re-evaluated against current bound raw executions. No missing assertion within this case scope. Whole task/round dependencies, other original cases, numerical qualification and physical devices remain separate."
+      }
+    },
+    {
+      "id": "P92-01-C3",
+      "scenario": "模板初始化、资源引用、重开与失效",
+      "expected": "新项目安装当前合同与知识资源；既有本地规则保持；该域资源/任务恢复边界明确",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_FROZEN_FUNCTIONAL_SCOPE",
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-template-lifecycle-case\\run-hgzdep7w\\result.json",
+            "sha256": "c6e4cf5a56e41fe773e22cb70e39d49dd7a97c8c13c2c86427f5e2b9d68a800f"
+          }
+        ],
+        "remaining": "Installed SDK/knowledge and all93local links checked across current /6,/7,/8 templates. Three real Workbench reopens preserve source; three addressed inverses preserve local rules. Resource/task failure recovery reuses current integration raw assertions. Long-time/numerical scope and formal dependencies remain separate."
+      }
+    },
+    {
+      "id": "P92-01-C4",
+      "scenario": "默认入口与测量入口同路径",
+      "expected": "普通模板/人工/MCP/Player共享已验证策略；提供窗口/设备证据时不以headless代替",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PARTIAL_BASELINE_EXECUTED_NOT_CASE_ACCEPTANCE",
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\verified-eaqczz7g\\record.json",
+            "sha256": "93b2468b5fdf92b712bffd111ab965ac2cdc875b36e41417f0512879e6f76238"
+          },
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-restore-baseline\\verified-40y281bs\\record.json",
+            "sha256": "345ec8d0fc0c952b14219cb1f5c0c949c7a66eea9d21ec726026dc735c7d0556"
+          },
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-runtime-revision-integration\\verified-n8q4qrql\\record.json",
+            "sha256": "7f65dcaac3abb9d0d2968dd4c7ac88fef2f59c7001b3f2de36d3722333d8e6ea"
+          },
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-host-parity\\verified-bi1bariq\\record.json",
+            "sha256": "d2291ff4fc446a87adac7e7a9a7e9899f29e35701f43e401bb05063e0014fcd1"
+          },
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-standalone-player-window\\verified-nekvggom\\record.json",
+            "sha256": "c105b7f48646f7a973b961fb9e47e8340e8928c67253c3445933046e09fb788e"
+          }
+        ],
+        "remaining": "Public four-path component parity plus actual Studio/standalone Player frames verified. Bounded Player capture uses normal renderer/worker with fixed Tick; it is not ordinary long-run input/latency evidence. Complete default-versus-measurement scope assembly; numerical observer and physical-device qualification remain.",
+        "supplementalStudioCollectorFunctionalParity": {
+          "status": "PASS_THREE_PRESET_STUDIO_COLLECTOR_FUNCTIONAL_PARITY",
+          "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-studio-collector-parity\\review-tzdhdk3v\\record.json",
+          "sha256": "22ae1f01bc8ce1c32019598c54ce0a093148aa7decd2cc928f878378f7739d24",
+          "summary": {
+            "pairs": 3,
+            "independentWindows": 6,
+            "committedTicks": 864,
+            "inputActions": 858,
+            "exactFullPhysicsSavePairs": 3,
+            "exactRgbaPairs": 3,
+            "normalExits": 6,
+            "observedRetiredOwners": 60,
+            "selectedDrawObservations": 389,
+            "failedMandatoryCases": 0,
+            "skips": 0
+          },
+          "originalCases": [
+            "P90-02-C4",
+            "P92-01-C4"
+          ],
+          "remaining": [
+            "Numerical observer overhead with prefrozen measurement/reference-machine method",
+            "Actual presentation/fullframe/GPU/physicalinput association and original preset/resolution/repetition obligations",
+            "Independent bounded-memory calibration and qualification; deferred audio/GPU and unavailable192DPI remain",
+            "P92-01-C4 complete four-path strategy/source applicability and its work/performance dimensions remain open"
+          ],
+          "qualification": "NOT_RUN",
+          "formalAdmission": false
+        },
+        "supplementalStudioCollectorCost": {
+          "status": "MEASURED_CONDITIONAL_COLLECTOR_COST",
+          "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-studio-collector-cost\\review-ft2qb6ew\\record.json",
+          "sha256": "d4fcf09081929abdda863ee4e5cbc2966b74df6917395ab127fea68d12645dcc",
+          "summary": {
+            "presets": 3,
+            "repetitions": 3,
+            "pairs": 9,
+            "independentWindows": 18,
+            "totalDraws": 75600,
+            "measuredDraws": 64800,
+            "normalExits": 18,
+            "retiredObservedOwners": 180,
+            "measuredCommittedTicks": 54541,
+            "corruptionControls": 12,
+            "skips": 0
+          },
+          "empiricalFindings": [
+            {
+              "preset": "2d",
+              "scope": "Descriptive range of six separately retained arms, not pooled percentiles or a significance claim.",
+              "ticksPerSecondRange": [
+                57.513348588863465,
+                57.632590315142195
+              ],
+              "singleTickHostDurationP95MsRange": [
+                12.557800000002317,
+                12.902799999996205
+              ],
+              "drawSectionP95MsRange": [
+                6.199999988079071,
+                6.4000000059604645
+              ]
+            },
+            {
+              "preset": "3d",
+              "scope": "Descriptive range of six separately retained arms, not pooled percentiles or a significance claim.",
+              "ticksPerSecondRange": [
+                33.79411565240049,
+                34.07433897544264
+              ],
+              "singleTickHostDurationP95MsRange": [
+                31.7045999999973,
+                32.071100000001024
+              ],
+              "drawSectionP95MsRange": [
+                14.300000011920929,
+                14.400000005960464
+              ]
+            },
+            {
+              "preset": "mixed",
+              "scope": "Descriptive range of six separately retained arms, not pooled percentiles or a significance claim.",
+              "ticksPerSecondRange": [
+                33.6590772735054,
+                34.220667005718354
+              ],
+              "singleTickHostDurationP95MsRange": [
+                32.02159999999276,
+                32.394899999999325
+              ],
+              "drawSectionP95MsRange": [
+                14.300000011920929,
+                14.900000005960464
+              ]
+            }
+          ],
+          "originalCases": [
+            "P90-02-C4",
+            "P91-02-C1",
+            "P92-01-C4"
+          ],
+          "remaining": [
+            "Actual presentation/fullframe/GPU/physical-input association and original performance qualification",
+            "Independent active-memory tolerance and bounded-memory qualification",
+            "Complete four-path strategy/source applicability and performance admission; conditional common-probe measurements are not an allowed-overhead threshold",
+            "Deferred second physical audio output/GPU administrator capture and unavailable real192DPI remain explicit"
+          ],
+          "qualification": "NOT_RUN",
+          "formalAdmission": false,
+          "sourceApplicability": {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-studio-collector-cost\\review-ft2qb6ew\\record.json",
+            "sha256": "d4fcf09081929abdda863ee4e5cbc2966b74df6917395ab127fea68d12645dcc",
+            "applicability": "BEFORE_FIX_NUMERICAL_BASELINE",
+            "changedProductFiles": 4,
+            "remaining": "About34Tick/s and32ms host P95 are pre-fix common-probe measurements. No post-fix throughput, whole-frame, GPU, input-latency or memory-qualification claim."
+          }
+        },
+        "supplementalRendererControllerOwnership": {
+          "status": "PASS_PRIVATE_RECEIVER_WORK_AND_SEMANTICS",
+          "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-renderer-controller-ownership\\review-3odzexuj\\record.json",
+          "sha256": "575564c622aedda87f47ae3c9acc83b3c7d65fe10faaf42caf055278c984cde5",
+          "summary": {
+            "newCasesPassed": 5,
+            "unchangedRegressionCasesPassed": 19,
+            "refreshRepetitionsPassed": 6,
+            "numericCopyBytesPerFull32ActorPacketBefore": 224256,
+            "numericCopyBytesPerFull32ActorPacketAfter": 0,
+            "newCaches": 0,
+            "formalProgress": "33/48",
+            "scopedOriginalCases": {
+              "R17": 21,
+              "R18": 15
+            }
+          },
+          "originalCases": [
+            "P91-01-C3",
+            "P91-02-C1",
+            "P92-01-C4"
+          ],
+          "qualification": "NOT_RUN",
+          "formalAdmission": false
+        },
+        "supplementalPoseDecoderOwnership": {
+          "status": "PASS_PRIVATE_DECODER_WORK_AND_SEMANTICS",
+          "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-pose-decoder-ownership\\review-3iEaVd\\record.json",
+          "sha256": "e29f2c6f6ada7f2d90d4ed2f09147b04e599d6493074981975bb21d15a822f20",
+          "summary": {
+            "newCasesPassed": 3,
+            "unchangedRegressionCasesPassed": 5,
+            "fullCaptures": 6,
+            "negativeControls": 26,
+            "installedReleasePackets": 17,
+            "authoritativeTicks": 16,
+            "additionalAdmissionCopyBytesBefore": 224256,
+            "additionalAdmissionCopyBytesAfter": 0,
+            "newCaches": 0,
+            "formalProgress": "33/48",
+            "r17ScopedCriteria": 21,
+            "r18ScopedCriteria": 16
+          },
+          "qualification": "NOT_RUN",
+          "formalAdmission": false
+        }
+      }
+    },
+    {
+      "id": "P92-02-C1",
+      "scenario": "逐项功能、负例和生命周期整轮验收",
+      "expected": "本轮前5项全部适用case已通过；0失败、0必测忽略；仅声明范围可完成",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "NOT_RUN",
+        "evidence": [],
+        "remaining": "Earlier implementation/integration/numeric qualification and formalR17dependency are incomplete; no round acceptance."
+      }
+    },
+    {
+      "id": "P92-02-C2",
+      "scenario": "工作量和冻结性能预算验收",
+      "expected": "按本轮夹具冷热/变更测量；相关FP规则有计数和预算；未测/超预算不得资格PASS",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "NOT_RUN",
+        "evidence": [],
+        "remaining": "Earlier implementation/integration/numeric qualification and formalR17dependency are incomplete; no round acceptance."
+      }
+    },
+    {
+      "id": "P92-02-C3",
+      "scenario": "原始证据、测试身份、失败与忽略核对",
+      "expected": "保留断言/case身份；明确适用性与排除理由；报告绑定当前源/二进制/工具/项目修订",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_EVIDENCE_AUDIT_SCOPE",
+        "dimensions": {
+          "evidence": "PASS"
+        },
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-evidence-acceptance\\verified-cxxswk1o\\record.json",
+            "sha256": "8159eac89e83d051fa01c83dbeee59e205df3aac5adc92ef28d8e6ea2d1ac1c0"
+          }
+        ],
+        "remaining": "None in this evidence-only case. Source changes remain explicit and do not readmit historical functional/performance results. Numeric qualification, whole-round dependencies and delivery owner confirmation remain separate.",
+        "qualification": "NOT_RUN",
+        "formalAdmission": false
+      }
+    },
+    {
+      "id": "P92-02-C4",
+      "scenario": "两端交付矩阵、文档与看板结项",
+      "expected": "能力按内部/准入/guest/Studio/Player分别计；证据先通过再更新lib/roadmap.ts；负责人确认单列",
+      "status": "NOT_RUN",
+      "currentExecution": {
+        "status": "PASS_DELIVERY_REPORT_SCOPE",
+        "caseDimensions": [
+          "delivery"
+        ],
+        "evidence": [
+          {
+            "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-final-delivery\\verified-rss6k4fp\\record.json",
+            "sha256": "2ca2eca22562d64591036a94898fdd6334637972bc7e7b5f2a9bdf0fcddeafa4",
+            "status": "PASS_ORIGINAL_DELIVERY_REPORT_CASE",
+            "case": "P92-02-C4",
+            "summary": {
+              "features": 10,
+              "layersPerFeature": 5,
+              "originalCases": 24,
+              "comparedProductInputs": 1705,
+              "changedProductInputs": 28,
+              "preservedAuditedNonpasses": 71,
+              "scopedCriteriaBefore": 16,
+              "scopedCriteriaAfterRegistration": 17,
+              "formalProgress": "33/48",
+              "ownerConfirmation": "NOT_CONFIRMED"
+            },
+            "qualification": "NOT_RUN",
+            "formalAdmission": false
+          }
+        ],
+        "remaining": "Original delivery-report scope complete. Owner confirmation is NOT_CONFIRMED; whole-round qualification and formal dependencies remain. No installation/publication authorization.",
+        "sourceApplicability": "Original matrix execution scopes remain historical.1705bound product inputs were compared and28changes kept explicit; no full current-source capability readmission."
+      }
+    }
+  ],
+  "next": [
+    "Review read body/frame serialization counts3+3to2+2;8new cases,48Unicode/size comparisons,actual262144-byte inclusive and+1 rejection,5output-owner,current-wire,type and4architecture cases pass. Original6/7 and5/6 old error expectation mismatches retained. Latest numeric:FAIL_CONTROL_NUMERIC_ENVELOPE;failing presets:2d,3d.",
+    "Stop the sequence of small allocation optimizations followed by full memory matrices. Prioritize R18 continuous100ms native observer and frozen stage-schedule integration,which is independently missing. R17 still needs direct evidence separating occupied heap from committed capacity in failing2D/3D forward groups before choosing a material capacity fix; no test-only flags,forcedGC,budget change or unchanged retry.",
+    "R16 active raw adapter is implemented with original resource/work checks,39cycles,native coverage and approved budgets. Complete missing whole-profile composition without rerunning old64k-binding audits. R18 still needs separately validated100ms observation and frozen comparable strata preserving original warmup,duration/events; existing30second samples remain functional evidence.",
+    "Complete method caseP90-02-C4 on its own requirements independently of later product numeric success. Formal33/48,R17scoped23/24,R18scoped17/24 unchanged. Frame/input qualification remains; administratorGPU and secondaudio owner-deferred; native192DPI unavailable. No deferred-action prompts,installation or publication."
+  ],
+  "limits": [
+    "Construction scope is not original case acceptance. Do not lower1024/32/4,600+3600frames x3,60minutes or original targets.",
+    "Original contract4criteria and baseline3criteria executed in independent scope; fullnumeric method and complete implementation/integration/qualification remain unfinished.",
+    "No installation/publication/user-client replacement."
+  ],
+  "previousCombinedBaseline": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-baseline\\delivery-registration-isw3pa9j\\record.json",
+    "sha256": "b6a29427a5bcc091281a1b724dfd191f8a7d270dd375dd7ce9c466e4d10fa428"
+  },
+  "currentPortableBaseline": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-baseline\\current-delivery-registration-r63nu1xl\\record.json",
+    "sha256": "c782b03e4b9523eef535689b27bdd15becb36b5f0bf65a1a8e95d5ee8f40ebbf"
+  },
+  "currentExecutedScope": {
+    "nativeTicks": 864,
+    "portableTicks": 432,
+    "presets": [
+      "2d",
+      "3d",
+      "mixed"
+    ],
+    "originalCasesPromoted": 0,
+    "fullContractComplete": false,
+    "contractScopeComplete": true,
+    "observerTicks": 864,
+    "completeSolverSaveModeParity": true,
+    "restoreContinuationTicks": 1296,
+    "restoreNegativeScenarios": 18,
+    "workbenchApprovedChanges": 72,
+    "workbenchJourneysPerPreset": 3,
+    "visibleStudioPresets": 3,
+    "workbenchPortableTicks": 1296,
+    "runtimeRecoveryCells": 6,
+    "runtimeRecoveryRejections": 48,
+    "resourceQueueRecoveryPresets": 2,
+    "fullScaleHostParityPresets": 3,
+    "fullScaleHostParityPaths": 4,
+    "fullScaleHostParityTicks": 1728,
+    "authoringFailureRecoveryCells": 9,
+    "unapprovedApplyRejections": 9,
+    "actualApprovalWorkerCancellations": 3,
+    "freshApprovalApplyUndoRecoveries": 9,
+    "mcpAuthoringRecoveryCells": 6,
+    "completeMcpReviews": 24,
+    "mcpAuthoringRejections": 15,
+    "reviewedMcpTransactions": 18,
+    "combinedHumanMcpSourceOracles": 3,
+    "standalonePlayerWindowCases": 6,
+    "controlledDeviceRebuilds": 3,
+    "resourceReadingBoundaryCancellations": 4,
+    "defaultResourceWorkerRecoveries": 4,
+    "workbenchNativeTicks": 1296,
+    "sourceUnavailablePortableRuns": 9,
+    "normalJourneyWorkbenchExits": 9,
+    "workbenchFullDurationPresets": [
+      "mixed",
+      "3d",
+      "2d"
+    ],
+    "workbenchLongRunSeconds": {
+      "mixed": 3600.0755166000004,
+      "3d": 3600.7825362999997,
+      "2d": 3600.5850996
+    },
+    "playerFullDurationPresets": [
+      "mixed",
+      "3d",
+      "2d"
+    ],
+    "playerLongRunSeconds": {
+      "mixed": 3600.5944038,
+      "3d": 3600.1879262,
+      "2d": 3600.4816392
+    },
+    "deliveryMatrixFeaturesDocumented": 10,
+    "verifiedHostPresetDurations": 6,
+    "deliveryReportCaseVerified": "P91-02-C4",
+    "qualificationRejectionControls": 50
+  },
+  "currentContractExecution": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-01\\run-kJOIJB\\result.json",
+    "sha256": "ee7c087386d94bf7eb0c06d9a39041b84516362c75706e67ae911dbb062bd0cc"
+  },
+  "currentBaselineAssembly": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-baseline-assembly\\run-lkag1k9e\\result.json",
+    "sha256": "0065e977f071aac2cab326e974afd674bd3a400e837ae8ca4d0c2d4255726bcf"
+  },
+  "currentObserverBaseline": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-observer-baseline\\reverified-a6f3rowr\\record.json",
+    "sha256": "f0d51439d7fb096c8b6a4e4c05498f9c9c7c48a5a109682ac8a9b302bc1c634b"
+  },
+  "currentOriginalCaseBook": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-baseline-assembly\\run-lkag1k9e\\original-case-baseline.json",
+    "sha256": "fa5d59844c660ca3d789052d2aa940e151206088e01dd1ba9ba7ff36ebc9deb9"
+  },
+  "currentOriginalCriteriaSummary": {
+    "contractCriteriaExecuted": 4,
+    "baselineCriteriaExecuted": 3,
+    "executedOriginalCriteria": 17,
+    "originalCriteria": 24,
+    "completeOriginalTasksInIndependentScope": [
+      "P90-01"
+    ],
+    "remainingBaselineCriterion": "P90-02-C4",
+    "formalTasksPromoted": 0,
+    "functionalCriteriaExecuted": 6,
+    "executedFunctionalCaseIds": [
+      "P91-01-C1",
+      "P91-01-C2",
+      "P91-01-C4",
+      "P92-01-C1",
+      "P92-01-C2",
+      "P92-01-C3"
+    ],
+    "deliveryCriteriaExecuted": 2,
+    "executedDeliveryCaseIds": [
+      "P91-02-C4",
+      "P92-02-C4"
+    ],
+    "sourceApplicability": "The sole product delta memoizes complete canonical animation resource keys under the existing privately validated immutable controller catalog. All other effective fields are serialized each call; generic/unowned inputs retain the original formatter.64entries/1MiB estimated retained strings per weak catalog, matching the existing64resource loader scale; byte-pressure and oversize bypass remain correct. Full original schema/mutation assertions, actual owned-controller wire viewport pixel/device/lifetime checks and ordinary Workbench cache activation cover this delta. Earlier async/authoring/duration evidence retains its execution epoch; full-key byte equivalence does not rerun or promote those historical tests. No complete frame,input,observer or process-memory qualification is established.",
+    "rejectionCriteriaExecuted": 1,
+    "executedRejectionCaseIds": [
+      "P91-02-C2"
+    ],
+    "evidenceAuditCriteriaExecuted": 1,
+    "executedEvidenceAuditCaseIds": [
+      "P92-02-C3"
+    ]
+  },
+  "currentRestoreBaseline": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-restore-baseline\\verified-40y281bs\\record.json",
+    "sha256": "345ec8d0fc0c952b14219cb1f5c0c949c7a66eea9d21ec726026dc735c7d0556"
+  },
+  "currentWorkbenchJourney": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\verified-eaqczz7g\\record.json",
+    "sha256": "93b2468b5fdf92b712bffd111ab965ac2cdc875b36e41417f0512879e6f76238"
+  },
+  "sourceApplicability": "Current Workbench record reviews the four-file installed-font propagation change against prior control/build/portable evidence. Initial-parameter regression inputs remain current. Older baseline/restore records remain scoped to bound revisions; no blanket numeric qualification. Current MCP authoring recovery record confines the new source change to proposeRollback conflict audit, reviews unaffected old isolation cells, and reruns affected inverse cells in new private bundles. Older native/Workbench numerical evidence is not promoted.",
+  "currentRecoveryBaseline": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-runtime-revision-integration\\verified-n8q4qrql\\record.json",
+    "sha256": "7f65dcaac3abb9d0d2968dd4c7ac88fef2f59c7001b3f2de36d3722333d8e6ea"
+  },
+  "currentHostParity": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-host-parity\\verified-bi1bariq\\record.json",
+    "sha256": "d2291ff4fc446a87adac7e7a9a7e9899f29e35701f43e401bb05063e0014fcd1"
+  },
+  "currentAuthoringFailureBaseline": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-authoring-failure-baseline\\verified-9ypqa9yd\\record.json",
+    "sha256": "530969da4c80f670a146b019270d501fdd93b78770a81cca92816cccb8244d41"
+  },
+  "currentMcpAuthoringRecovery": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-mcp-authoring-recovery\\verified-cDW5Ob\\record.json",
+    "sha256": "b41ffd01942ca5e57fa29a6cd816705251bae7e440a33d1501e2229a3cbb559f"
+  },
+  "currentWindowResourceLifecycle": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-standalone-player-window\\verified-nekvggom\\record.json",
+    "sha256": "c105b7f48646f7a973b961fb9e47e8340e8928c67253c3445933046e09fb788e"
+  },
+  "currentThreeJourneys": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-journey\\three-journeys-bm6i2xtx\\record.json",
+    "sha256": "094e1e7c9b5aa6b7f60dd3d53400b02bdef12f58cbeb86ef945d233164b2d342"
+  },
+  "currentDeliveryCaseClosure": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-delivery-case-closure\\run-k6gdjshi\\result.json",
+    "sha256": "5bfdfdf273291a7158f60bd55660e5c1cbbbe451cd419784093b3ba6dafaab1a"
+  },
+  "currentLongRunPreflight": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-long-run\\preflight-WbWXuP\\preflight-verification.json",
+    "sha256": "128424c2ec7f08ecb0f2fb1f4373122ea6e5e0b3ce48bb97efc3f94c9396b608"
+  },
+  "currentLongRunExecution": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-long-run\\run-FeAMLI\\live-session.json",
+    "status": "COMPLETED_FUNCTIONAL_DURATION_SCOPE_VERIFIED",
+    "execSession": 90549,
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentPlayerLongRunPreparation": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-player-long-run\\prepared-zegdaf\\preparation-review.json",
+    "sha256": "0e11120da843d318139a1a0d1726b95226c291efa38e35f7eb9ebc1da12a7647"
+  },
+  "currentIntegrationCaseClosure": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-integration-case-closure\\run-zn5bszxm\\result.json",
+    "sha256": "9cbb1a9c74a6488de4c843cbffa2f63b8affed8e71869d126bdcd37f3d06c55d"
+  },
+  "currentAffectedAdmission": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\R18\\P90-01-current-admission\\run-w6YRwO\\result.json",
+    "sha256": "101af75ebfd37133713bf094ba7995182e33dee0193057b1ea387cdaca12d251"
+  },
+  "currentTemplateLifecycleCase": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-template-lifecycle-case\\run-hgzdep7w\\result.json",
+    "sha256": "c6e4cf5a56e41fe773e22cb70e39d49dd7a97c8c13c2c86427f5e2b9d68a800f"
+  },
+  "currentReleasePreparation": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-current-release\\prepared-GDRGrJ\\preparation-review.json",
+    "sha256": "aa6f290fd0031968a804b66fc9a2b6ef2de74719bfd39431fff220230e379ccf"
+  },
+  "currentLongRunVerifierPreparation": {
+    "controls": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-long-run\\verifier-controls-v6c6vyzr\\result.json",
+      "sha256": "6a3a106cd72e36ff9198d33afe7d6f6cba73f725e3fb0f54cccdbf7592b0a103"
+    },
+    "actor": "scripts/engine/verify-r18-workbench-long-run.py",
+    "status": "REJECTION_CONTROLS_VERIFIED_MIXED_FULL_DURATION_SCOPE_VERIFIED",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentLongRunMixedVerification": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-long-run\\verified-7bt8nz67\\record.json",
+    "sha256": "415fab323bcc71fcbaad29b672bb6444f6459318fd1174c353a5c788db786703"
+  },
+  "currentReleaseBuild": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-current-release\\prepared-GDRGrJ\\build-binding.json",
+    "sha256": "a8729d7757c083b8da8674ab3f7affaa8c4a191b2ff60bc13d41665d4ec2e393"
+  },
+  "currentReleaseBuildExecution": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-current-release\\prepared-GDRGrJ\\live-build.json",
+    "status": "TERMINAL_BUILD_PASS_NOT_RUNTIME_QUALIFICATION",
+    "execSession": 76356,
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentPlayerLongRunPreflight": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-player-long-run\\preflight-tgAZf5\\preflight-verification.json",
+    "sha256": "7db5eabe49ec5f6bdffced71e199c004528c7ab17a820dbd7d09ea0f99c27b9c"
+  },
+  "currentReleaseAdmissionPreparation": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-current-release-admission\\prepared-NzuOWW\\preparation-review.json",
+    "sha256": "02ae69f150de67bd6d712dc858abb90da5f48968611cf51d54073141231a51e7"
+  },
+  "currentPlayerLongRunVerifierPreparation": {
+    "actor": "D:\\game-creator\\scripts\\engine\\verify-r18-player-long-run.py",
+    "controls": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-player-long-run\\verifier-controls-qo2i0r02\\result.json",
+      "sha256": "27cff85692a5ef951d24d9a7f542b3168270e509b545e415279ce0070109f6e2"
+    },
+    "status": "REJECTION_CONTROLS_APPLICABLE_RELEASE_BINDING_VERIFIED_FULL_DURATION_NOT_RUN",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "releaseBindingReview": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-player-long-run\\release-profile-zzegrimn\\preparation-review.json",
+      "sha256": "b5230af5fae77b55503077f2a755abcf970458abd569122906166eb660c3100c"
+    }
+  },
+  "currentLongRun3dVerification": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-long-run\\verified-ugyxzizm\\record.json",
+    "sha256": "537943c4690b8d040efb245b3a99b0cdf769d43e189508c740fe5be61abd25ee"
+  },
+  "currentReleaseRuntimeAdmission": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-current-release-admission\\verified-4qxqxtbz\\record.json",
+    "sha256": "1482bc2cbefcb305837d3197ef3eacbb9bcd45dba5cbdfc63abd5c488aaa1135"
+  },
+  "currentPlayerReleaseLongRunPreparation": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-player-long-run\\release-profile-zzegrimn\\preparation-review.json",
+    "sha256": "b5230af5fae77b55503077f2a755abcf970458abd569122906166eb660c3100c"
+  },
+  "currentLongRun2dVerification": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-long-run\\verified-8bniz_8s\\record.json",
+    "sha256": "d58d577159e9457e4fcb68f197ad55d6ff96b51d8289d354f91aa925589085f5"
+  },
+  "currentStudioLongRunMatrix": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-workbench-long-run\\three-presets-j6rclg4b\\record.json",
+    "sha256": "8b01ca959defe3679b011585e3c1e6cf87be965d9c186fe4dad54448dd1e0b28"
+  },
+  "currentPlayerReleaseLongRunPreflight": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-player-long-run\\preflight-ovLHYP\\preflight-verification.json",
+    "sha256": "a788f432e8e31c237c8348c2932f91ec1044bdd5491254553b00f7bfcd43ec65"
+  },
+  "currentPlayerLongRunExecution": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-player-long-run\\run-CrbogA\\live-session.json",
+    "status": "COMPLETED_FUNCTIONAL_DURATION_SCOPE_VERIFIED",
+    "execSession": 24216,
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentPlayerMixedVerification": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-player-long-run\\verified-1xwl5vfx\\record.json",
+    "sha256": "4d468df8e7f54a861e7665dc6c3aac681efec7301b683d3e9f5cbe069cbe0f13"
+  },
+  "currentDeliveryMatrix": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-delivery-matrix\\run-v2_66rgi\\review.json",
+    "sha256": "5771b8a478939dc0127e0bf9512fa0a281933d678a308148f2fb095111923be8"
+  },
+  "currentPlayer3dVerification": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-player-long-run\\verified-ripbsypr\\record.json",
+    "sha256": "366a6f6aa652ddd0ad25f7e74d2c688fe277a519d4b0fbf67dc6ddae2d8129e4"
+  },
+  "currentLongRunMatrixAssemblyPreparation": {
+    "actor": {
+      "path": "D:\\game-creator\\scripts\\engine\\assemble-r18-long-run-matrix.py",
+      "sha256": "fd69ca589bd73825f55418bf7adac1bf6aa35e26b8bd364664fc2016967b41f9"
+    },
+    "controls": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-long-run-matrix\\controls-v_w684dr\\record.json",
+      "sha256": "4ce4449c6895c6d97629d6873baad31abae5ff50b1d4a1f7b95a6cd4bf8f5f47"
+    },
+    "status": "FULL_SIX_CELL_MATRIX_VERIFIED",
+    "actualCompletedCells": 5,
+    "requiredCells": 6,
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentDeliveryReportCasePreparation": {
+    "actor": {
+      "path": "D:\\game-creator\\scripts\\engine\\check-r18-delivery-report-case.py",
+      "sha256": "d1a40ecffb7e09fad4e55c9f8a4a2b0b63c42032371f620f83463faea74fe560"
+    },
+    "controls": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-delivery-report-case\\controls-egx1hspr\\record.json",
+      "sha256": "59a2604aafc6e7b7618403afb560c280f7a9046519977483f83dbfa4f136155d"
+    },
+    "status": "ORIGINAL_DELIVERY_EVIDENCE_CASE_VERIFIED",
+    "originalCase": "P91-02-C4",
+    "requiredDimensions": [
+      "delivery",
+      "evidence"
+    ],
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentPlayer2dVerification": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-player-long-run\\verified-rs2i7aqb\\record.json",
+    "sha256": "b6df27df8a1bc89153304dbb45dc6331e0b6fea535a26624e7b6ab391170934c"
+  },
+  "currentSixHostLongRunMatrix": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-long-run-matrix\\run-rbsj5rdf\\record.json",
+    "sha256": "82c23d658250a3b70fe515a91cc0a39819b6270dbc12b26d6ff0f74920f89ae3"
+  },
+  "currentSixHostLongRunMatrixReview": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-long-run-matrix\\run-rbsj5rdf\\review.json",
+    "sha256": "8f7e827e693f2e1af595890179bdbf4f8a6f65562fa9a27788affa2038e055a8"
+  },
+  "previousDeliveryMatrix": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-delivery-matrix\\run-js5ojkus\\review.json",
+    "sha256": "3426a88665a6068846510acd7cae173a061e6eaa1dbb1b49798f9a5c0cdf2df7"
+  },
+  "currentDeliveryReportCase": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-delivery-report-case\\run-cxxqv8dw\\record.json",
+    "sha256": "f382446416e79d76cfdd9001b74cad0b363a04c8619eb33352c236631b94b746"
+  },
+  "currentDeliveryReportCaseReview": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-delivery-report-case\\run-cxxqv8dw\\review.json",
+    "sha256": "cc9fa7b7e7cf884519ed59c41846baa31fcad2a64105b0fc16a2d9c61f01e10e"
+  },
+  "currentDeveloperDeliveryGuide": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-delivery-report-case\\run-cxxqv8dw\\developer-guide.json",
+    "sha256": "2ef533009c895907d770a97d4f4021843ab438bb93a69436aead8dc087d211f6"
+  },
+  "currentMixedMeshProjectionFix": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-mixed-mesh-projection\\verified-vn6h_3z9\\record.json",
+    "sha256": "152c0fb056b2b2849072c65062ac8d17107f16c95925321c82b8812ac01f232a"
+  },
+  "currentSourceApplicabilityDelta": {
+    "status": "SHARED_PROJECTION_CHANGE_SCOPED_REVIEW",
+    "evidence": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-mixed-mesh-projection\\verified-vn6h_3z9\\record.json",
+      "sha256": "152c0fb056b2b2849072c65062ac8d17107f16c95925321c82b8812ac01f232a"
+    },
+    "affectedSource": {
+      "path": "D:\\game-creator\\studio\\presentation\\native-render-projection.ts",
+      "beforeSha256": "a89c23c06825819449cfdbd80507392657d0e551bb69a9663d878519fcc127d9",
+      "afterSha256": "40d0c8b91a3baa27b7b49259ae3f359c8a37d35a24bb84902adc0080f2762991",
+      "snapshot": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-mixed-mesh-projection\\verified-vn6h_3z9\\native-render-projection.ts",
+        "sha256": "40d0c8b91a3baa27b7b49259ae3f359c8a37d35a24bb84902adc0080f2762991"
+      },
+      "review": "Only existing reuse eligibility expands to mixed3D-only mesh parts; static-source/dual-space/light/camera guards unchanged."
+    },
+    "historicalEvidence": "Previous six durations, delivery matrix and journey artifacts retain their bound source revision. This record reviews the single shared source delta and covers current mixed projection and five preview recovery paths; it does not rebind all historical artifacts to current source or replace final qualification.",
+    "wholeCurrentDeliveryMatrixReassembled": false,
+    "newFormalAcceptance": false,
+    "additionalDelta": {
+      "evidence": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-render-transfer-ownership\\verified-_dhd9ebl\\record.json",
+        "sha256": "7ee2849027eb4aa9426341ef86910c614c4d5e3f051ebf20f5c4c5a9c9416570"
+      },
+      "sources": [
+        {
+          "path": "D:\\game-creator\\studio\\workspace\\native-runtime-publication.ts",
+          "sha256": "9314bdb12abbb644b2f3b1462a4b1b1f3c631f56e89401f5e8baa77f80147e59",
+          "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\r18-render-transfer-ownership\\verified-_dhd9ebl\\native-runtime-publication.ts",
+          "previousSha256": "bff77cba1906ed0d9c285430868dd1f5f332a083c360419f7c2a05fd296888a1"
+        },
+        {
+          "path": "D:\\game-creator\\studio\\workspace\\runtime-publication-subscription.ts",
+          "sha256": "73f8684379552222b444f274eb9b271d361203ca70b5e623bc3b3a4075d5a450",
+          "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\r18-render-transfer-ownership\\verified-_dhd9ebl\\runtime-publication-subscription.ts",
+          "previousSha256": "799c971ee2c8c3a6c80728354265f09b59678af13f5885c84491b998beb42ebf"
+        },
+        {
+          "path": "D:\\game-creator\\studio\\electron\\renderer\\runtime-publication-port.ts",
+          "sha256": "ffc7b4110d3570103c65d733e26045c478ff1d7581aa743e4a78e71bf7d3356d",
+          "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\r18-render-transfer-ownership\\verified-_dhd9ebl\\runtime-publication-port.ts",
+          "previousSha256": "d370e02dc7e73ade2c2d598826d0c14e6f0d7c69366f4a1c0ceeb5c7edc440d9"
+        }
+      ],
+      "wholeCurrentDeliveryMatrixReassembled": false,
+      "newFormalAcceptance": false
+    },
+    "nativeControllerSchema": {
+      "evidence": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-controller-field-schema\\verified-zhqfp727\\record.json",
+        "sha256": "5650a697bc585a8734b029747b88755cdbf3d5784c41565094ff32508776667c"
+      },
+      "source": {
+        "path": "D:\\game-creator\\crates\\engine-runtime\\src\\native_execution\\animation_clock\\controllers.rs",
+        "sha256": "21b513066d28d1d8687ee379d429294b5e75b56d64d08cfa8974a7705fc72e19"
+      },
+      "reviewedBuild": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-controller-field-schema\\admission-1xkiniva\\reviewed-build-binding.json",
+        "sha256": "c65ad48b3c2312d1b27b9511fbbbcf23a9e579e8163b9ebe60cf726527566fc3"
+      },
+      "wholeCurrentDeliveryMatrixReassembled": false,
+      "newFormalAcceptance": false,
+      "currentStudioWindow": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-current-studio-candidate\\verified-dc79qw_j\\record.json",
+        "sha256": "acb94f0aea59905f96ffa0d5075496de4836b186f170fa66c4b194c3b2268d41"
+      }
+    },
+    "spriteUniformLocations": {
+      "evidence": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-sprite-uniforms\\verified-y9ekmu3e\\record.json",
+        "sha256": "430d946d2672f16cd763539996a0e24ab607bebd6958c20547a107185f6a2b78"
+      },
+      "source": {
+        "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl2d-sprites.ts",
+        "sha256": "42d35521a94753cb296369c615b6b18cf27a1b0b0ac9a47e1723e7ab55774304"
+      },
+      "affectedWindows": [
+        "2d",
+        "mixed"
+      ],
+      "wholeCurrentDeliveryMatrixReassembled": false,
+      "newFormalAcceptance": false
+    }
+  },
+  "currentUiPublicationAttribution": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-studio-phases\\prepared-dEbZW5\\review.json",
+    "sha256": "9bc51fa5d74eba1dd3908cac20dc2d13d17548567e8ae78d7942a87730c56a6b",
+    "status": "VERIFIED_DIAGNOSTIC_ONLY",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "originalCases": [
+      "P91-02-C1",
+      "P91-02-C3"
+    ],
+    "patches": 1345,
+    "updatesPerPatch": [
+      1
+    ],
+    "nativeRequestMedianMs": 0.39250000000174623,
+    "validationMedianMs": 0.028800000000046566,
+    "consumerDeliveryMedianMs": 6.717400000001362,
+    "normalExit": true,
+    "retiredOwners": 38,
+    "scope": "Private current mixed-reuse main/native-session-worker; pinned Release runtime/Player; unchanged development helpers and renderer. Consumer delivery includes message transit, renderer application and ACK. It does not isolate those costs or measure compositor/GPU/scanout. All five original recovery events passed. No product edit in this attribution step.",
+    "nextAction": "Inspect renderer work and competing runtime-publication work during consumer delivery; freeze a concrete redundant-work or scheduling failure before editing. Preserve exact delta order, one in-flight publication, failed-paint rejection, cancellation and stale-session retirement. Do not optimize native UI layout based on this result or remove delivery ACK."
+  },
+  "currentRendererTransferOwnershipFix": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-render-transfer-ownership\\verified-_dhd9ebl\\record.json",
+    "sha256": "7ee2849027eb4aa9426341ef86910c614c4d5e3f051ebf20f5c4c5a9c9416570",
+    "status": "VERIFIED_FUNCTIONAL_WORK_AND_SCOPED_LATENCY_REDUCTION",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "runtimeOwnershipMedianBeforeMs": 2.4000000059604645,
+    "runtimeOwnershipMedianAfterMs": 1.2999999821186066,
+    "scope": "Private MessagePort structured-clone ownership only. Generic caller copying, message order/ACK,256-message capacity, validation, refresh and retirement retained. Current main/native worker/renderer preview path rebuilt; other workers/preload remain bound originals. Release runtime/Player only; not full Release Studio."
+  },
+  "currentControllerFieldSchemaFix": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-controller-field-schema\\verified-zhqfp727\\record.json",
+    "sha256": "5650a697bc585a8734b029747b88755cdbf3d5784c41565094ff32508776667c",
+    "status": "VERIFIED_FUNCTIONAL_AND_BOUNDED_SCHEMA_REUSE",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "scope": "Production native controller decoder only; no world observation/borrow API, SDK/protocol, committed Tick, failed-session or rollback change. New private Release runtime and Player admitted on all three presets,144Ticks/path,all components. Current Studio actual-window path has not yet been refreshed to these native bytes.",
+    "latencyConclusion": "Small difference only; no significant latency improvement or resolution of pose-refresh bottleneck established."
+  },
+  "currentNativePoseStageAttribution": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-native-pose-stages\\measure-g8oqdt7y\\review.json",
+    "sha256": "0aee576c5f4b717af3879ec0ab8aa9a1a0830e40b22e3e2e45e7c3cf300f5a8f",
+    "status": "VERIFIED_NATIVE_STAGE_DIAGNOSTIC",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "originalCasesCompleted": [],
+    "ordinaryWireParity": 435,
+    "instrumentedEncoderByteParity": 435,
+    "normalCloses": 3,
+    "stageMedianMs": {
+      "observeMs": 2.3231,
+      "encodeMs": 0.35835,
+      "serializeMs": 0.08485000000000001,
+      "deflateMs": 0.15645
+    },
+    "conclusion": "Committed pose calculation dominates measured native pose stages. Compression is about0.155ms and does not justify a delivery-priority rewrite. Direct library timings exclude transport/renderer/scheduling; do not subtract these from prior window runs or claim full latency qualification.",
+    "stopConditionMet": true
+  },
+  "currentStudioCandidateApplicability": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-ik-candidate-windows\\verified-a9_341nj\\record.json",
+    "sha256": "8d34a5cbb9e9faaca1242219ccce4b14321d410fe087ed97df671d47168e6111",
+    "status": "VERIFIED_CURRENT_IK_CANDIDATE_AFFECTED_PATHS",
+    "build": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-current-release\\prepared-QgucB9\\build-binding.json",
+      "sha256": "fef3be4c3ee7a7c8b59b7acca5979ed6476345b7bcf294a649ef8ebf7af5eb61"
+    },
+    "recoveries": 15,
+    "normalWindowExits": 3,
+    "retiredWindowOwners": 114,
+    "scope": "Same current Release native pair; original 3preset component/source-isolation assertions, full32actor default decoder and affected Studio window recovery. Studio bundles are byte-identical to verified post-port bundles. Other native helpers retain development builds.",
+    "limits": [
+      "Studio1280x720 client is not a720p game viewport.",
+      "Short integration and diagnostic probes do not renew historical long-duration evidence or qualify fullframe/input/GPU/memory.",
+      "Standalone Player headless parity is not a standalone Player window test."
+    ],
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "normalExits": 3,
+    "retiredOwners": 114
+  },
+  "currentSpriteUniformLifetimeFix": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-sprite-uniforms\\verified-y9ekmu3e\\record.json",
+    "sha256": "430d946d2672f16cd763539996a0e24ab607bebd6958c20547a107185f6a2b78",
+    "status": "VERIFIED_PIXELS_WORK_AND_AFFECTED_WINDOWS",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "scope": "One renderer source;16GPU pixel/write pairs,6negative controls,10actual-window recoveries; current native pair unchanged.",
+    "work": {
+      "completePixelPairs": 16,
+      "addressedUniformWriteTracePairs": 16,
+      "negativeControls": 6,
+      "drawables": 1152,
+      "beforeQueriesPerOrdinaryFrame": 6918,
+      "afterColdOrRebuildQueries": 12,
+      "afterWarmQueries": 0,
+      "contextLossAndRestore": true,
+      "mixedOverlay": true,
+      "nullableLocationsPreserved": true
+    }
+  },
+  "currentQualificationRejectionCase": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-qualification-rejection\\verified-dvn8bcsp\\record.json",
+    "sha256": "62491924408776a7d5d96c8bbdc9ec18624b9096e76c6c82b78c772ee6b13b8e",
+    "controls": 50,
+    "cliChecks": 3,
+    "version2Supplement": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-frame-tick-admission\\verified-3cr8upda\\record.json",
+      "sha256": "12ee95a2d9370a13e5d2ada26813e45ae7264a5686246eb4a77f2192203edc00"
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentAudioCapacityPeaks": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-workbench-audio-capacity\\verified-1pgypylh\\record.json",
+    "sha256": "0b49ae8631bb0fec64362338669f154786a2c88666663295c284cff1cbe99a04",
+    "status": "PASS_SCOPED_LIFETIME_AUDIO_CAPACITY",
+    "unitReceipt": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-workbench-audio-capacity\\unit-admission-eokthxpn\\record.json",
+      "sha256": "e63d9aed1e50c15ffab3458bd49444346fc81d0110e59ff668b2a9c958eaea38"
+    },
+    "originalCases": [
+      "P86-02-C2",
+      "P91-02-C3"
+    ],
+    "scope": "Lifetime logical audio owner admission peaks. Not physical-memory peaks or aggregate concurrent process/device allocation.",
+    "peaks": {
+      "residentBytes": 1536000,
+      "reservedBytes": 384000,
+      "chargedPcmBytes": 1536000,
+      "retainedClips": 4,
+      "activeVoices": 32,
+      "resourceLanes": 1,
+      "activeDeviceOperations": 1,
+      "queuedDeviceOperations": 1
+    },
+    "limits": {
+      "pcmBytes": 268435456,
+      "resourceLanes": 1,
+      "activeDeviceOperations": 1,
+      "queuedDeviceOperations": 4
+    },
+    "workload": {
+      "cycles": 39,
+      "matchedRetiredOwners": 39,
+      "distinctFrames": 4680,
+      "committedTicks": 30182,
+      "audioStartStopPairs": 1248
+    },
+    "unitCases": 28,
+    "observerControls": 7,
+    "negativeCapacityControls": 10,
+    "source": {
+      "path": "studio/electron/renderer/native-audio-output-v2.ts",
+      "sha256": "2b2854cd826603893cf066cdc966750c806d0b92b11b489cb125771f09f4521a"
+    },
+    "memoryFinding": {
+      "status": "REVIEW_REQUIRED",
+      "rssAlert": "ALERT",
+      "interpretation": "Current owner charge and queue lifetime peaks passed. Boundary RSS is not a whole-run peak; independent bounded-trend method remains unresolved."
+    },
+    "remaining": [
+      "Encoded IO/decoder temporary buffers and device-internal copies",
+      "UI/GPU/native capacities",
+      "Whole-process RSS/private peaks and independently justified bounded trend",
+      "Observer equivalence and reference-machine repetitions"
+    ],
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "subsequentUiCapacityCoverage": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-mixed-ui-capacity\\verified-m9i98893\\record.json",
+      "sha256": "1c3da849b2785eef74b0fbbf34a0109a120ef51fc79cb54c919d092f426238e5"
+    }
+  },
+  "currentUiCapacityPeaks": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-mixed-ui-capacity\\verified-m9i98893\\record.json",
+    "sha256": "1c3da849b2785eef74b0fbbf34a0109a120ef51fc79cb54c919d092f426238e5",
+    "status": "PASS_SCOPED_LIFETIME_UI_CAPACITY",
+    "unitReceipt": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-ui-capacity\\unit-admission-6kqjiyuz\\record.json",
+      "sha256": "011e88516065e28e9492ac4a87cecad26b91259e4299cbb665a4ce6cf195957b"
+    },
+    "supplementalLeasedLimit": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\R16\\ui-capacity-leased-limit\\run-sn92gD\\result.json",
+      "sha256": "97bcffa9a6e2bb84e4eb6e2f595bdb9a5d4fd97a40da9a40facb2569319d5462"
+    },
+    "observerReceipt": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-mixed-ui-capacity\\observer-check-gwbc5g\\result.json",
+      "sha256": "88bf4ce42bafdcce6c6fb6ea62002e03ea8ef0d0f9d630658c5f4f4008c4bd27"
+    },
+    "historicalOracleReview": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-ui-capacity-glyph-parity\\oracle-review-12o_bhsx\\record.json",
+      "sha256": "324368914bf4c683e6bdd2abc57c3972010ebb1ad96ec4184d0534c71faa2676"
+    },
+    "originalCases": [
+      "P86-02-C2",
+      "P91-02-C3"
+    ],
+    "summary": {
+      "owners": 39,
+      "perOwnerImagePeakBytes": 1024,
+      "glyphPeakRanges": {
+        "residentBytes": [
+          70092,
+          123168
+        ],
+        "reservedBytes": [
+          2600,
+          4488
+        ],
+        "chargedBytes": [
+          70092,
+          123168
+        ],
+        "entries": [
+          52,
+          52
+        ],
+        "metricPairs": [
+          126,
+          126
+        ]
+      },
+      "limits": {
+        "imageBytes": 268435456,
+        "glyphBytes": 33554432,
+        "glyphEntries": 2048,
+        "metricPairs": 512
+      },
+      "scope": "Per-owner lifetime logical image/glyph charge. These are not process RSS, driver allocation or surface-paint canvas peaks."
+    },
+    "workload": {
+      "cycles": 39,
+      "matchedRetiredUiOwners": 39,
+      "distinctFrames": 4680,
+      "committedTicks": 30102,
+      "audioStartStopPairs": 1248,
+      "maximumObservedGlyphEntries": 52,
+      "maximumObservedGlyphBytes": 123168
+    },
+    "unitCases": 26,
+    "supplementalCases": 1,
+    "observerControls": 6,
+    "negativeCapacityControls": 11,
+    "memoryFinding": {
+      "status": "REVIEW_REQUIRED",
+      "rssAlert": "ALERT",
+      "interpretation": "Lifetime logical cache charge does not qualify whole-process memory or calibrated trend."
+    },
+    "remaining": [
+      "Charges are logical requested payload bounds, not physical allocator or GPU-resident measurements",
+      "Encoded IO, browser decode temporaries, font realization and device copies remain separate",
+      "Surface paint canvases and compositor allocations are outside these cache counters",
+      "No full process-memory peak, calibrated trend or observer-neutrality qualification"
+    ],
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "subsequentSourceChange": {
+      "source": "studio/electron/renderer/native-ui-glyph-cache-v2.ts",
+      "before": "f3ca481305a2846a4cba5bed7915474e0f791be93b1e3297af90dc91f3c09240",
+      "after": "16703980a1ae9a1008ceaf1cf3fd6bda3e3984b392f55a752cf06ec2556b61c8",
+      "affectedValidation": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-glyph-pair-failure\\admission-4a7bv0pz\\record.json",
+        "sha256": "1feaa8f40aad3d290fd58931e9f534d94c87f82a9d14fdd30285ff4c15d791fc"
+      },
+      "scope": "Prior mixed collection remains immutable under its source identity;22targeted checks do not rerun39cycle mixed workload."
+    },
+    "subsequentPaintResizeChange": {
+      "before": "ea34d217e14bae2ea0bc9ee4928c90409c2d2760a0be372e90c0c8e11a608baf",
+      "after": "4e71d559daef3e28afa4e85dec33a1b254bff2b64771551b91a49085148b61b6",
+      "source": "studio/electron/renderer/native-ui-surface-v2.ts",
+      "affectedValidation": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-paint-resize\\admission-ykak7cn7\\record.json",
+        "sha256": "9b7e29ed8a4af8ec365e2c41e3e643a7d160850b1ed294dfeadfa63578e916a7"
+      },
+      "scope": "Prior mixed collection remains bound to its prior surface source; targeted20cases do not refresh that whole run."
+    }
+  },
+  "currentGlyphPairFailureRetirement": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-glyph-pair-failure\\admission-4a7bv0pz\\record.json",
+    "sha256": "1feaa8f40aad3d290fd58931e9f534d94c87f82a9d14fdd30285ff4c15d791fc",
+    "status": "PASS_SCOPED_GLYPH_FAILURE_RETIREMENT",
+    "cases": 22,
+    "baselineFailures": 3,
+    "source": {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\native-ui-glyph-cache-v2.ts",
+      "sha256": "16703980a1ae9a1008ceaf1cf3fd6bda3e3984b392f55a752cf06ec2556b61c8"
+    },
+    "scope": "Acquire every glyph into the existing cleanup list before pair measurement can throw. Failure releases only this prepare call leases, including cache hits shared with an independent run. Successful positions, exact three-DPI pixels, warm measurement reuse, capacity limits and View cleanup assertions verified. No failed-session continuation or new retry policy.",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentPaintResizeBound": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-paint-resize\\admission-ykak7cn7\\record.json",
+    "sha256": "9b7e29ed8a4af8ec365e2c41e3e643a7d160850b1ed294dfeadfa63578e916a7",
+    "status": "PASS_SCOPED_PAINT_RESIZE",
+    "cases": 20,
+    "baselineFailures": 5,
+    "controls": 6,
+    "source": {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\native-ui-surface-v2.ts",
+      "sha256": "4e71d559daef3e28afa4e85dec33a1b254bff2b64771551b91a49085148b61b6"
+    },
+    "scope": "Shrinking axis is written before the growing axis when recycling paint canvases. Same two setters, final pixels and atomic preparation remain. All transient requested logical areas bounded by max(old,target). In the200node36publication fixture,400paint owners retire and peak requested RGBA storage is6553600bytes. This is not whole-process or physical GPU memory.",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "subsequentOriginalNativeSafety": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-current-paint-safety\\verified-4d1l3xvu\\record.json",
+      "sha256": "1bde4cc914a94edf7a081c321ab9001f555ce6846820bfcc0cf89063d4e81257"
+    }
+  },
+  "currentNativePaintSafety": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-current-paint-safety\\verified-4d1l3xvu\\record.json",
+    "sha256": "1bde4cc914a94edf7a081c321ab9001f555ce6846820bfcc0cf89063d4e81257",
+    "status": "PASS_SCOPED_CURRENT_NATIVE_PAINT_SAFETY",
+    "originalWrapperCases": 1,
+    "originalExecutedAssertions": 3,
+    "negativeControls": 7,
+    "retiredCanvases": 43,
+    "scope": "Original3real Electron preload/native UI reset, ordered ack and consumer failure retirement checks preserved byte-exactly, admitted with current private host bindings. No full native Rust regression, GPU timings, physical output, memory trend or performance qualification.",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentFrameTickMeasurementMethod": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-frame-tick-admission\\verified-3cr8upda\\record.json",
+    "sha256": "12ee95a2d9370a13e5d2ada26813e45ae7264a5686246eb4a77f2192203edc00",
+    "status": "PASS_PREFLIGHT_SCOPE",
+    "controlsV2": 19,
+    "controlsV1": 50,
+    "cliChecks": 6,
+    "scope": "Version2 separates presented frames from all committed simulation ticks.19controls and50unchanged legacy results;3v2and3v1CLI checks. These are CONTROL vectors, no real hardware measurements or positive performance qualification.",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "previousQualificationRejectionCase": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-qualification-rejection\\verified-r9rkm_de\\record.json",
+    "sha256": "f48a7b9fe41c600e5676a26528724de1d11c81cf21be5c8b7dacf7fc92f68368",
+    "controls": 50,
+    "cliChecks": 3,
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentPlayerProfileWindow": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-player-profile-window\\work-5feslds7\\verified\\record.json",
+    "sha256": "13eb12d5127443214d5ecae454f4cace03616fd4b7db4ba152cc184dc7708658",
+    "status": "PASS_COLLECTION_CAPACITY_AND_STARTUP_COUNT_FIX",
+    "presentations": 4200,
+    "warmupFrames": 600,
+    "measuredFrames": 3600,
+    "windowSeconds": 71.5,
+    "targetedTests": 30,
+    "cliControls": 5,
+    "corruptionControls": 6,
+    "scope": "Actual1280x720 ordinary authored2DPlayer on RTX3060Laptop/Vulkan;4200CPUrows/4200GPUrawpairs and normalexit. Scoped30test reuse explicitly bound; final readiness expression verified by currentwindow/CLI/smoke. No completeframe/physicalinput/memory qualification.",
+    "sourceChanges": [
+      "crates/player/src/main.rs",
+      "crates/player/src/complete_frame_profile.rs",
+      "crates/player/src/window_gpu_profile.rs"
+    ],
+    "preflightV2Usable": false,
+    "remaining": "Independent complete simulation ledger/frontier, fullframe and physicalinput provenance, observer and memory qualification,18cell R18matrix remain. Preserve old executable evidence; no wholeRust or allPlayer readmission.",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentUiResourceReplyCapacity": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-resource-reply-capacity\\verified-tt0tq5uh\\record.json",
+    "sha256": "237339168742e0f9ced3878b18ddb546982bba046524987fc31e211502bac3b3",
+    "status": "PASS_SCOPED_UNSETTLED_READ_CAPACITY",
+    "originalCases": [
+      "P86-02-C2",
+      "P91-02-C3"
+    ],
+    "source": {
+      "path": "studio/electron/native-ui-resource-reply.ts",
+      "sha256": "4b24b7f74ba16b55a12255023708bf802c96d9da6bb9ee894427fd6051cd40f8"
+    },
+    "summary": {
+      "newOwnerCases": 3,
+      "originalOwnerCases": 5,
+      "originalElectronCases": 7,
+      "newElectronNavigationScenario": 1,
+      "actualNavigationRequests": 8,
+      "rejectedBeforeRead": 6,
+      "maximumUnsettledReads": 2,
+      "recoveredExactFontReplies": 2,
+      "retainedMainBuffers": 0,
+      "electron": "44.1.1",
+      "node": "24.19.0",
+      "typecheck": {
+        "status": "PASS",
+        "toolChunk": "7829b9"
+      },
+      "lint": {
+        "status": "PASS",
+        "toolChunk": "2995f4"
+      }
+    },
+    "scope": "Cold UI encoded-resource IPC lane only. Retirement preserves unresolved-read reservations, max2 permits an old read to drain while replacement proceeds. Excess rejects before callback; matching acknowledgment, stale payload detachment and original error identity preserved.",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "remaining": "Other encoded/decoder/browser/native capacities, wholeprocess peaks and independently justified trend calibration remain. No RSS or whole-round acceptance."
+  },
+  "currentPaintStorageCapacity": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-paint-storage\\verified-_i3_mt6s\\record.json",
+    "sha256": "5803fe08a7c7ef6759ce424ed1b0053b978469d7a05c47a3a9459ddb65e79979",
+    "status": "PASS_SCOPED_PAINT_STORAGE_CAPACITY",
+    "originalCases": [
+      "P86-02-C2",
+      "P91-02-C3"
+    ],
+    "sources": [
+      {
+        "path": "studio/electron/renderer/native-ui-surface-v2.ts",
+        "sha256": "4ce0039749ec10ea0835424f69797e78bc7faf238927c90c740fa0298f483f9f"
+      },
+      {
+        "path": "studio/electron/renderer/native-ui-view-v2.ts",
+        "sha256": "36c59ab18b01294740c305e30469a7377cd1373efb7e33bc37e0e4649975f40d"
+      }
+    ],
+    "summary": {
+      "scenarios": 23,
+      "controlledCapacity": 3,
+      "originalRealPaint": 5,
+      "originalUiCapacity": 7,
+      "originalCleanup": 8,
+      "typecheck": {
+        "status": "PASS",
+        "toolChunk": "7c01fb"
+      },
+      "lint": {
+        "status": "PASS",
+        "toolChunk": "5e0708"
+      }
+    },
+    "scope": "256MiB requestedRGBA live/staged/spare payload; controlled virtual canvas capacity edge cases and separate real Electron pixel/cleanup regressions. No process/GPU physical memory claim. Default300x150 creation charged; detached spares reclaimed; live frame unchanged on refusal.",
+    "sourceApplicability": "Previous39cycle mixed UI and native paint safety evidence retains its original surface/view source scope; not reclassified as current capacity or fullmemory acceptance.",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "remaining": "Independent memory trend/observer method, wholeprocess peak qualification, fullframe/physicalinput and deferred devices."
+  },
+  "currentPlayerCommitLedger": {
+    "status": "PASS_SCOPED_PLAYER_COMMIT_COLLECTION",
+    "originalCases": [
+      "P90-02-C4",
+      "P91-02-C1",
+      "P92-01-C4"
+    ],
+    "summary": {
+      "passedRustCases": 25,
+      "ignoredUnaccepted": 1,
+      "cliControls": 5,
+      "corruptionControls": 8,
+      "commits": 4200,
+      "measuredCommits": 3600,
+      "trailingCommits": 0,
+      "beforeTick": 0,
+      "measurementStartTick": 600,
+      "afterTick": 4200,
+      "presentations": 4200,
+      "workerClosed": true
+    },
+    "scope": "Actual private ordinary Player4200presentations with independent worker commits and pre-render frontier;600warm/3600measured presentation cuts. Reuses original CPU/GPU/present identity checks. Step elapsed wall durations are not CPU or fullframe time.",
+    "remaining": "Studio equivalent collector/source applicability, wholeframe/physicalinput/observer/reference-hardware and bounded-memory qualification; original ignored GPU save actor remains unaccepted.",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-player-commit-ledger\\work-9re8t2c1\\review.json",
+    "sha256": "055206c24aae1539534728c1d5020b7666816430012e5362df49354c61686580",
+    "unacceptedIgnored": [
+      {
+        "identity": "native_player_worker::save_tests::scene_restore_tests::exported_scene_save_actor",
+        "status": "IGNORED_UNACCEPTED",
+        "reason": "Original exported-package/storage/GPU scene-save actor; not invoked by new collector. Preserve original ignore and do not claim whole native worker suite acceptance."
+      }
+    ],
+    "sourceApplicability": "Private current Player collector only. Final post-close report delta has exact source applicability to25Rust cases; five finalCLI and actual4200window checks passed. Earlier duration, memory and host performance receipts retain their own revisions. No wholesale source readmission."
+  },
+  "currentBoundedTrendAdmission": {
+    "status": "PASS_SCOPED_ADMISSION_IMPLEMENTATION",
+    "originalCases": [
+      "P86-02-C2",
+      "P90-02-C4",
+      "P91-02-C3"
+    ],
+    "summary": {
+      "newControlledCases": 20,
+      "originalAdapterCases": 25,
+      "actualReadinessCasesPreserved": 4,
+      "actualReadinessStatus": "FAIL",
+      "actualTrendStatus": "MISSING_CALIBRATION",
+      "historicalBindingChanges": 194,
+      "inspectedUniqueBindings": 64273,
+      "changedDuringRun": 0,
+      "originalHelperAstsUnchanged": 8,
+      "legacyReviewMisuseRejected": true
+    },
+    "scope": "New executable declared-calibration comparison and optional original-v2 adapter entry. Synthetic control values are never hardware calibration. Missing current calibration and old source drift remain explicit; no GUI or long workload run.",
+    "engineeringLimits": "Hash/schema/date checks do not independently prove engineering rationale or real-world provenance. The threshold basis, owner/platform capacities, actual raw workload, observer and peak obligations still need review.",
+    "remaining": "No justified actual numeric tolerance has been frozen. Independent active/control source epoch and engineering basis remain required before a fresh qualification run. Do not fit failed active drift, equate idle noise to active allocation or rerun unchanged long workloads.",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-bounded-trend-admission\\work-xcrckn03\\review.json",
+    "sha256": "6b04cd7077f97f8a5fe482f6fdf616c768d872d4ea0c248bb158d58ce07acf73",
+    "contract": "docs/testing/R16-BOUNDED-TREND-ADMISSION-v1.json",
+    "module": "scripts/engine/r16_bounded_trend_admission.py",
+    "command": "python -X utf8 scripts/engine/check-r16-acceptance-v2.py --task P86-02 --memory-trend-manifest <addressed-manifest.json>"
+  },
+  "currentUiColdLoadCapacity": {
+    "status": "PASS_SCOPED_COLD_LOAD_CAPACITY",
+    "originalCases": [
+      "P86-02-C2",
+      "P91-02-C3"
+    ],
+    "summary": {
+      "newElectronCases": 8,
+      "originalImageCapacityCases": 7,
+      "originalPendingStartCases": 8,
+      "originalCleanupCases": 8,
+      "failures": 0,
+      "skips": 0,
+      "maximumUnsettledLoads": 2,
+      "replacementStarts": 8,
+      "rejectedBeforeIO": 6,
+      "typecheck": {
+        "status": "PASS",
+        "terminalChunk": "10f364",
+        "session": 22518
+      },
+      "lint": {
+        "status": "PASS",
+        "terminalChunk": "cb15ee"
+      }
+    },
+    "sources": [
+      {
+        "path": "D:\\game-creator\\studio\\electron\\renderer\\native-ui-resources-v2.ts",
+        "sha256": "7ac02dd47ac5a2abc74d1e5cea5bbc7e769fb9566e46ceaf5d710dc88ba46e8d"
+      },
+      {
+        "path": "D:\\game-creator\\studio\\electron\\renderer\\native-ui-view-v2.ts",
+        "sha256": "9104c360066083049d7045560ba3a20cb1a6a47c5e4c953301486c5a77d15afa"
+      }
+    ],
+    "scope": "Whole unresolved renderer load covers read/hash/font/decode. Two admissions permit one retiring predecessor plus replacement; ready owners coexist; overload fails before IO. Actual Electron browser operations with controlled stage latches, ordinary NativeUiViewV2 replacement, and unchanged original regression assertions.",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-ui-cold-load\\verified-21mrayim\\record.json",
+    "sha256": "9b4a115645b3b276cc2b20d29230b67fc2fcb0232afa43da24b6e82f50729831",
+    "remaining": "Independent justified memory trend tolerance, observer/reference-machine and wholeframe/physical-input qualification; deferred GPU/audio and unavailable real192DPI coverage. Earlier evidence retains its own source revision."
+  },
+  "currentStudioCommitLedger": {
+    "status": "PASS_SCOPED_STUDIO_HOST_COMMIT_COLLECTION",
+    "summary": {
+      "controlledCases": 13,
+      "nativeHostCases": 7,
+      "originalSummaryAssertions": 6,
+      "originalTimingModes": 4,
+      "originalRestoreCloseRuns": 6,
+      "architectureHostCases": 4,
+      "dependencyGuardCases": 4,
+      "actualSuccessfulCommits": 32,
+      "actualFrontierCuts": 4,
+      "actualFailedTickPrefix": 4,
+      "actualProjectionFailurePrefix": 8,
+      "typecheck": {
+        "status": "PASS",
+        "terminalChunk": "bb258c"
+      },
+      "lint": {
+        "status": "PASS",
+        "chunks": [
+          "1e8b79",
+          "78f26f"
+        ]
+      }
+    },
+    "sources": [
+      {
+        "path": "D:\\game-creator\\studio\\runtime-host\\native-project-session.ts",
+        "sha256": "a6e0e16cfc172dea27b60fb2eb5f158bc3eebff173a1283ec1cb02ae420dc0b7"
+      },
+      {
+        "path": "D:\\game-creator\\studio\\runtime-host\\native-session-host.ts",
+        "sha256": "d5a9c0751cf2c74063db2e0092c34b8cc1ca32636bf5c9839eaf03313ca94234"
+      },
+      {
+        "path": "D:\\game-creator\\studio\\workspace\\runtime-session-worker.ts",
+        "sha256": "144b71ea202084e1b102613bc7a30a522cd34b00aa309399eaacb0c975d876e5"
+      },
+      {
+        "path": "D:\\game-creator\\studio\\contracts\\native-commit-ledger.ts",
+        "sha256": "33a853f7cc98327b8ca367e0a67b117aee2049be40d74bf59e6b48b35f8b6b5a"
+      },
+      {
+        "path": "D:\\game-creator\\studio\\runtime-host\\native-commit-ledger.ts",
+        "sha256": "47d3e9b114a50d7120c8e9ef8e4359b0c0a68ea16e441b33cfd8cd3b1ce3c421"
+      }
+    ],
+    "scope": "Trusted opt-in ordinary Studio NativeSessionHost/Worker continuous native commit ledger, O(1) explicit worker frontier query and graceful final retirement report. Original default-off paths and actual native failures/restore remain truthful. Native timing tick is converted to resulting state tick+1.",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-studio-commit-ledger\\verified-lx7lpa3n\\record.json",
+    "sha256": "c8ebd9d847beb04ea9e8383f740af4b77b5ab74506d0a8f6678cb92a0fed5df2",
+    "originalCases": [
+      "P90-02-C4",
+      "P91-02-C1",
+      "P92-01-C4"
+    ],
+    "remaining": "Ordinary Studio RuntimeControlService trusted selection, renderer frame association with precise observation cuts, wholeframe/physicalinput/observer/reference-machine and bounded-memory qualification."
+  },
+  "currentStudioFrameCommitAssociation": {
+    "status": "PASS_SCOPED_CONTROL_PUBLICATION_AND_COMPONENT_DRAW",
+    "summary": {
+      "ordinaryControlAndRegistryCases": 5,
+      "rendererControls": 21,
+      "actualNativeFixtureDraws": 4,
+      "controlledResourceFreeCanvasReuseDraws": 1,
+      "originalViewportCases": 6,
+      "originalPreviewWorkerCases": 7,
+      "contractCases": 3,
+      "hostCases": 4,
+      "dependencyGuardCases": 4,
+      "typecheck": "PASS",
+      "probeTypecheck": "PASS",
+      "lint": "PASS",
+      "utf8Parity": {
+        "status": "PASS",
+        "byteVectors": 63,
+        "parserVectors": 70,
+        "qualification": "NOT_RUN"
+      }
+    },
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-studio-frame-publication\\verified-qg6vf010\\record.json",
+    "sha256": "4080f87433a65dbb2f32f4a84c5f9e1e312ea0f3c1e76d5f0661b0708687251d",
+    "scope": "Trusted ordinary Studio registry/control selection, worker publication-order commit cuts, actual EngineViewport observation and retirement. Four native-fixture WebGL draws plus a separately controlled resource-free Canvas reuse draw. Component draw observations are not physical presents.",
+    "originalCases": [
+      "P90-02-C4",
+      "P91-02-C1",
+      "P92-01-C4"
+    ],
+    "remaining": [
+      "Continuous real Workbench 4200-frame composition and each-commit-once preflight; 4200 controlled observer capacity is not that run.",
+      "Actual presentation/fullframe/GPU and physical-input association, observer equivalence and reference-machine qualification.",
+      "Independent bounded-memory calibration and numerical qualification; deferred devices remain open."
+    ],
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentStudioContinuousCollection": {
+    "status": "PASS_SCOPED_2D_WORKBENCH_DRAW_LEDGER_COLLECTION",
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-studio-continuous-collection\\review-5h1cgwbp\\record.json",
+    "sha256": "a67b4567df59499637e9755530163983a6bbc2c54e2d45ea405f29bed98b2a3d",
+    "summary": {
+      "draws": 4200,
+      "warmupDraws": 600,
+      "measuredDraws": 3600,
+      "allCommits": 4398,
+      "measuredCommits": 3756,
+      "tailCommits": 14,
+      "elapsedMs": 76613.76,
+      "repeatedDisplayedTicks": 6,
+      "coalescedDisplayedTransitions": 189,
+      "corruptionControls": 18,
+      "normalExit": true,
+      "observedRetiredOwners": 10,
+      "lint": {
+        "status": "PASS",
+        "terminalChunk": "bccca0"
+      }
+    },
+    "originalCases": [
+      "P90-02-C4",
+      "P91-02-C1",
+      "P92-01-C4"
+    ],
+    "remaining": [
+      "Actual presentation mapping (drawId must never become presentId), fullframe/GPU/input source provenance",
+      "Independent observer/reference-machine and bounded-memory admission before numerical qualification",
+      "Original workload/resolution/preset/repetition matrix qualification; this single collection run is not a performance cell"
+    ],
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentStudioCollectorParity": {
+    "status": "PASS_THREE_PRESET_STUDIO_COLLECTOR_FUNCTIONAL_PARITY",
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-studio-collector-parity\\review-tzdhdk3v\\record.json",
+    "sha256": "22ae1f01bc8ce1c32019598c54ce0a093148aa7decd2cc928f878378f7739d24",
+    "summary": {
+      "pairs": 3,
+      "independentWindows": 6,
+      "committedTicks": 864,
+      "inputActions": 858,
+      "exactFullPhysicsSavePairs": 3,
+      "exactRgbaPairs": 3,
+      "normalExits": 6,
+      "observedRetiredOwners": 60,
+      "selectedDrawObservations": 389,
+      "failedMandatoryCases": 0,
+      "skips": 0
+    },
+    "originalCases": [
+      "P90-02-C4",
+      "P92-01-C4"
+    ],
+    "remaining": [
+      "Numerical observer overhead with prefrozen measurement/reference-machine method",
+      "Actual presentation/fullframe/GPU/physicalinput association and original preset/resolution/repetition obligations",
+      "Independent bounded-memory calibration and qualification; deferred audio/GPU and unavailable192DPI remain",
+      "P92-01-C4 complete four-path strategy/source applicability and its work/performance dimensions remain open"
+    ],
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentStudioCollectorCost": {
+    "status": "MEASURED_CONDITIONAL_COLLECTOR_COST",
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-studio-collector-cost\\review-ft2qb6ew\\record.json",
+    "sha256": "d4fcf09081929abdda863ee4e5cbc2966b74df6917395ab127fea68d12645dcc",
+    "summary": {
+      "presets": 3,
+      "repetitions": 3,
+      "pairs": 9,
+      "independentWindows": 18,
+      "totalDraws": 75600,
+      "measuredDraws": 64800,
+      "normalExits": 18,
+      "retiredObservedOwners": 180,
+      "measuredCommittedTicks": 54541,
+      "corruptionControls": 12,
+      "skips": 0
+    },
+    "empiricalFindings": [
+      {
+        "preset": "2d",
+        "scope": "Descriptive range of six separately retained arms, not pooled percentiles or a significance claim.",
+        "ticksPerSecondRange": [
+          57.513348588863465,
+          57.632590315142195
+        ],
+        "singleTickHostDurationP95MsRange": [
+          12.557800000002317,
+          12.902799999996205
+        ],
+        "drawSectionP95MsRange": [
+          6.199999988079071,
+          6.4000000059604645
+        ]
+      },
+      {
+        "preset": "3d",
+        "scope": "Descriptive range of six separately retained arms, not pooled percentiles or a significance claim.",
+        "ticksPerSecondRange": [
+          33.79411565240049,
+          34.07433897544264
+        ],
+        "singleTickHostDurationP95MsRange": [
+          31.7045999999973,
+          32.071100000001024
+        ],
+        "drawSectionP95MsRange": [
+          14.300000011920929,
+          14.400000005960464
+        ]
+      },
+      {
+        "preset": "mixed",
+        "scope": "Descriptive range of six separately retained arms, not pooled percentiles or a significance claim.",
+        "ticksPerSecondRange": [
+          33.6590772735054,
+          34.220667005718354
+        ],
+        "singleTickHostDurationP95MsRange": [
+          32.02159999999276,
+          32.394899999999325
+        ],
+        "drawSectionP95MsRange": [
+          14.300000011920929,
+          14.900000005960464
+        ]
+      }
+    ],
+    "originalCases": [
+      "P90-02-C4",
+      "P91-02-C1",
+      "P92-01-C4"
+    ],
+    "remaining": [
+      "Actual presentation/fullframe/GPU/physical-input association and original performance qualification",
+      "Independent active-memory tolerance and bounded-memory qualification",
+      "Complete four-path strategy/source applicability and performance admission; conditional common-probe measurements are not an allowed-overhead threshold",
+      "Deferred second physical audio output/GPU administrator capture and unavailable real192DPI remain explicit"
+    ],
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "sourceApplicability": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-studio-collector-cost\\review-ft2qb6ew\\record.json",
+      "sha256": "d4fcf09081929abdda863ee4e5cbc2966b74df6917395ab127fea68d12645dcc",
+      "applicability": "BEFORE_FIX_NUMERICAL_BASELINE",
+      "changedProductFiles": 4,
+      "remaining": "About34Tick/s and32ms host P95 are pre-fix common-probe measurements. No post-fix throughput, whole-frame, GPU, input-latency or memory-qualification claim."
+    }
+  },
+  "currentRendererControllerOwnership": {
+    "status": "PASS_PRIVATE_RECEIVER_WORK_AND_SEMANTICS",
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-renderer-controller-ownership\\review-3odzexuj\\record.json",
+    "sha256": "575564c622aedda87f47ae3c9acc83b3c7d65fe10faaf42caf055278c984cde5",
+    "summary": {
+      "newCasesPassed": 5,
+      "unchangedRegressionCasesPassed": 19,
+      "refreshRepetitionsPassed": 6,
+      "numericCopyBytesPerFull32ActorPacketBefore": 224256,
+      "numericCopyBytesPerFull32ActorPacketAfter": 0,
+      "newCaches": 0,
+      "formalProgress": "33/48",
+      "scopedOriginalCases": {
+        "R17": 21,
+        "R18": 15
+      }
+    },
+    "originalCases": [
+      "P91-01-C3",
+      "P91-02-C1",
+      "P92-01-C4"
+    ],
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentEvidenceAcceptanceAudit": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-evidence-acceptance\\verified-cxxswk1o\\record.json",
+    "sha256": "8159eac89e83d051fa01c83dbeee59e205df3aac5adc92ef28d8e6ea2d1ac1c0",
+    "status": "PASS_ORIGINAL_EVIDENCE_AUDIT_CASE",
+    "originalCase": "P92-02-C3",
+    "summary": {
+      "originalCases": 24,
+      "priorScopedCases": 15,
+      "reports": 688,
+      "edges": 1093,
+      "uniqueFiles": 71436,
+      "inputEpochs": 71068,
+      "preservedNonpasses": 71,
+      "changedInputEpochs": 132,
+      "issues": 0
+    },
+    "negativeControls": 19,
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "scope": "Original evidence-only case; historical input differences stay explicit. Prior15scoped cases are not readmitted to current product sources."
+  },
+  "currentPoseDecoderOwnership": {
+    "status": "PASS_PRIVATE_DECODER_WORK_AND_SEMANTICS",
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-pose-decoder-ownership\\review-3iEaVd\\record.json",
+    "sha256": "e29f2c6f6ada7f2d90d4ed2f09147b04e599d6493074981975bb21d15a822f20",
+    "summary": {
+      "newCasesPassed": 3,
+      "unchangedRegressionCasesPassed": 5,
+      "fullCaptures": 6,
+      "negativeControls": 26,
+      "installedReleasePackets": 17,
+      "authoritativeTicks": 16,
+      "additionalAdmissionCopyBytesBefore": 224256,
+      "additionalAdmissionCopyBytesAfter": 0,
+      "newCaches": 0,
+      "formalProgress": "33/48",
+      "r17ScopedCriteria": 21,
+      "r18ScopedCriteria": 16
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentFinalDeliveryCase": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-final-delivery\\verified-rss6k4fp\\record.json",
+    "sha256": "2ca2eca22562d64591036a94898fdd6334637972bc7e7b5f2a9bdf0fcddeafa4",
+    "status": "PASS_ORIGINAL_DELIVERY_REPORT_CASE",
+    "case": "P92-02-C4",
+    "summary": {
+      "features": 10,
+      "layersPerFeature": 5,
+      "originalCases": 24,
+      "comparedProductInputs": 1705,
+      "changedProductInputs": 28,
+      "preservedAuditedNonpasses": 71,
+      "scopedCriteriaBefore": 16,
+      "scopedCriteriaAfterRegistration": 17,
+      "formalProgress": "33/48",
+      "ownerConfirmation": "NOT_CONFIRMED"
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentMaterialAdmissionReuse": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-material-admission-reuse\\review-5j8ky0oa\\record.json",
+    "sha256": "38d111b605a65f5efbbdcf8967e45ab99eea2ccd03342d1a5bfe03d78f3689ac",
+    "status": "PASS_PRIVATE_IMMUTABLE_MATERIAL_WORK_AND_RENDERER_PARITY",
+    "summary": {
+      "newCasesPassed": 4,
+      "unchangedTransportRegressionCasesPassed": 6,
+      "dependencyGuardCasesPassed": 4,
+      "fullSnapshots": 6,
+      "newInvalidMaterialFamilies": 11,
+      "unitRepeatValidationBefore": 672,
+      "unitRepeatValidationAfter": 0,
+      "actualResizeValidationBefore": 1344,
+      "actualResizeValidationAfter": 0,
+      "crossBuildPixelPairs": 4,
+      "deviceRecoveryPixelPairs": 2,
+      "retiredGlObjects": 0,
+      "formalProgress": "33/48",
+      "r18ScopedCriteria": 17
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentPrimitiveGroupReuse": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-primitive-group-reuse\\review-wy2vlgk3\\record.json",
+    "sha256": "c04abfae53efa538f6c5c5055b366d029d2fc712585cc5b820603fa125438f05",
+    "status": "PASS_PRIVATE_GROUP_WORK_BYTES_CAPACITY_AND_VIEWPORT_PARITY",
+    "summary": {
+      "newCasesPassed": 5,
+      "originalOracleCasesPassed": 1,
+      "dependencyGuardCasesPassed": 4,
+      "fullSnapshots": 6,
+      "unitRepeatSerializationsBefore": 672,
+      "unitRepeatSerializationsAfter": 0,
+      "actualResizeSerializationsBefore": 1090,
+      "actualResizeSerializationsAfter": 0,
+      "crossBuildPixelPairs": 4,
+      "deviceRecoveryPixelPairs": 2,
+      "retiredGlObjects": 0,
+      "maximumGenerationAdmissions": 4096,
+      "maximumLogicalChargeBytes": 4194304,
+      "formalProgress": "33/48",
+      "r18ScopedCriteria": 17
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentPostReuseStudioPhases": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-post-reuse-studio-phases\\review-8_ofaqdq\\record.json",
+    "sha256": "ac644dcc7f3b60666a06d707a767ed661727aed41fccc439061be79cd5f93ef9",
+    "status": "VERIFIED_CURRENT_DIAGNOSTIC_ONLY",
+    "nextAction": "Prioritize the host/UI delivery and publication path: running single-Tick native wait15.51ms, UI publication7.85ms and summary publication3.60ms medians remain. Renderer UI synchronous work is only0.20ms median, so do not optimize UI paint as if it explained the whole wait. Inspect the unconditional second legacy runtime broadcast and receiver demand first; freeze a work/failure baseline before changing transport. Preserve existing legacy subscribers, ordered UI acknowledgement, failure handling, backpressure and every authoritative Tick. Do not rerun the unchanged30second or18window/60minute matrices.",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentControllerPortLayout": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-controller-port-layout\\review-884flczf\\record.json",
+    "sha256": "2a6a0329c947ee0e0d15deca0aeab071786a4fe498380041a13b6fef32ed834f",
+    "status": "PASS_PRIVATE_PORT_LAYOUT_WORK_VALUES_AND_LIFECYCLE",
+    "summary": {
+      "newUnitCases": 5,
+      "newElectronGateCases": 2,
+      "preservedRealElectronAssertions": 15,
+      "additionalMalformedFullElectronAssertions": 1,
+      "originalRegressionCases": 11,
+      "dependencyGuardCases": 4,
+      "snapshots": 6,
+      "actorsPerSnapshot": 32,
+      "repeatedActorLabelFieldsBefore": 32,
+      "repeatedActorLabelFieldsAfter": 0,
+      "originalActorMetadataCodeUnits": 110270,
+      "numericBytesPerFullPacketUnchanged": 224256,
+      "maximumLayoutsPerEndpoint": 1,
+      "maximumLogicalBytesPerEndpoint": 262144,
+      "malformedReuseControls": 12,
+      "formalProgress": "33/48",
+      "r17ScopedCriteria": 21,
+      "r18ScopedCriteria": 17
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentPostPortStudioPhases": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-post-port-studio-phases\\review-4waf6hci\\record.json",
+    "sha256": "c6bd336679c3099d68d6b52ffce07a3f5bd2c032626fe1e03538c9f284e49504",
+    "status": "VERIFIED_CURRENT_DIAGNOSTIC_ONLY",
+    "nextAction": "Independent active-memory calibration remains unresolved; do not turn existing positive active drift or idle noise into a tolerance, or repeat unchanged39cycle collection. Current post-port diagnostic still has28.61ms median host advances: native wait16.17ms, UI publication8.08ms, summary3.80ms. Prioritize the committed-pose read/transport/admission path (worker poseRefresh6.51ms median) and UI delivery queue, preserving complete numeric validation, identity pins, failed-session handling, ordered ticks and UI ACK. Freeze a focused work baseline before modifying that path. The private-port repair remains verified in work/semantic scope but has not established end-to-end improvement. Do not add the deferred private-label micro-optimization without evidence of its contribution; no unchanged30second/18window/60minute rerun. Full720p/physicalinput/GPU/observer and memory qualification remain open; deferred audio/GPU and unavailable192DPI stay separate.",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentNativeIkMatrixWorkspace": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-ik-matrix-workspace\\review-_2fxi8o7\\record.json",
+    "sha256": "26d29af13bd6a96a0267348a68cd5808f5611462b305bccc68f8a35a7b6e67c2",
+    "status": "PASS_IK_WORK_VALUES_FAILURES_AND_NATIVE_REGRESSION",
+    "tests": {
+      "animationLibrary": 59,
+      "originalHeadless": 2,
+      "nativePose": 8,
+      "nativeDeformation": 5,
+      "dependencyGuard": 4
+    },
+    "work": {
+      "localMatricesBefore": 48,
+      "localMatricesAfter": 18,
+      "residentCacheBytes": 0
+    },
+    "diagnostic": [
+      {
+        "repetition": 0,
+        "oldAdmittedMs": {
+          "p50": 0.4158,
+          "p95": 0.4563,
+          "maximum": 0.5395000000000001
+        },
+        "workspaceMs": {
+          "p50": 0.2219,
+          "p95": 0.2519,
+          "maximum": 0.3251
+        }
+      },
+      {
+        "repetition": 1,
+        "oldAdmittedMs": {
+          "p50": 0.4061,
+          "p95": 0.4653,
+          "maximum": 0.5551
+        },
+        "workspaceMs": {
+          "p50": 0.21889999999999998,
+          "p95": 0.2628,
+          "maximum": 0.3212
+        }
+      },
+      {
+        "repetition": 2,
+        "oldAdmittedMs": {
+          "p50": 0.40875,
+          "p95": 0.46099999999999997,
+          "maximum": 0.6103999999999999
+        },
+        "workspaceMs": {
+          "p50": 0.22125,
+          "p95": 0.2575,
+          "maximum": 0.2893
+        }
+      }
+    ],
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "sourceApplicability": "Current native library pose/deformation tests passed. Previous Studio/Player executable captures predate this IK change and retain their original build scope; no window or frame readmission.",
+    "preservedPreparationFailures": [
+      "D:\\game-creator\\artifacts\\engine-functional\\r18-ik-matrix-workspace\\review-n12td_kx\\failed-check.py",
+      "D:\\game-creator\\artifacts\\engine-functional\\r18-ik-matrix-workspace\\review-op5_cn51\\failed-check.py"
+    ]
+  },
+  "currentUiDeliveryTransportProbe": {
+    "status": "VERIFIED_PAIRED_TRANSPORT_DIAGNOSTIC",
+    "decision": "DO_NOT_REPLACE_UI_TRANSPORT_FOR_THIS_WAIT",
+    "groups": [
+      {
+        "order": "ipc-first",
+        "ipc": {
+          "samples": 240,
+          "p50Ms": 7.689150000000154,
+          "p95Ms": 18.079999999999927,
+          "minimumMs": 0.17920000000049185,
+          "maximumMs": 39.48350000000028
+        },
+        "port": {
+          "samples": 240,
+          "p50Ms": 7.453449999999066,
+          "p95Ms": 17.98700000000099,
+          "minimumMs": 0.18219999999928405,
+          "maximumMs": 39.52990000000136
+        },
+        "pairedIpcMinusPort": {
+          "samples": 240,
+          "p50Ms": -0.018650000001798617,
+          "p95Ms": 0.1257999999979802,
+          "minimumMs": -0.11779999999998836,
+          "maximumMs": 16.088999999999942
+        },
+        "ordinaryUiDelivery": {
+          "samples": 240,
+          "p50Ms": 10.601700000000164,
+          "p95Ms": 28.89419999999882,
+          "minimumMs": 0.4587000000010448,
+          "maximumMs": 61.22570000000087
+        },
+        "ordinaryUiSynchronous": {
+          "samples": 240,
+          "p50Ms": 0.19999998807907104,
+          "p95Ms": 0.30000001192092896,
+          "minimumMs": 0.09999999403953552,
+          "maximumMs": 0.4000000059604645
+        }
+      },
+      {
+        "order": "port-first",
+        "ipc": {
+          "samples": 240,
+          "p50Ms": 7.8998499999997875,
+          "p95Ms": 19.94840000000113,
+          "minimumMs": 0.22999999999956344,
+          "maximumMs": 114.5705999999991
+        },
+        "port": {
+          "samples": 240,
+          "p50Ms": 7.833049999999275,
+          "p95Ms": 19.871800000000803,
+          "minimumMs": 0.17229999999835854,
+          "maximumMs": 114.53009999999995
+        },
+        "pairedIpcMinusPort": {
+          "samples": 240,
+          "p50Ms": 0.04070000000047003,
+          "p95Ms": 0.12890000000152213,
+          "minimumMs": -0.04469999999855645,
+          "maximumMs": 9.689300000001822
+        },
+        "ordinaryUiDelivery": {
+          "samples": 240,
+          "p50Ms": 10.311850000001868,
+          "p95Ms": 29.975399999999354,
+          "minimumMs": 0.5372000000024855,
+          "maximumMs": 202.79809999999998
+        },
+        "ordinaryUiSynchronous": {
+          "samples": 240,
+          "p50Ms": 0.19999998807907104,
+          "p95Ms": 0.30000001192092896,
+          "minimumMs": 0,
+          "maximumMs": 0.5
+        }
+      }
+    ],
+    "pairedPublications": 512,
+    "warmPairs": 32,
+    "measuredPairs": 480,
+    "actualUiPublicationsMatched": 512,
+    "recoveries": 5,
+    "normalExit": true,
+    "retiredOwners": 38,
+    "sourceApplicability": "Reuse the exact previously recorded mixed Workbench bundles and native binaries. The subsequent IK source repair is not in these historical binaries; this experiment makes no current-native or end-to-end acceptance claim.",
+    "limits": [
+      "Probe consumers do not paint; their acknowledgement never completes a product publication.",
+      "Extra probe traffic changes load; results select an implementation direction, not actual frame performance or performance qualification.",
+      "No device capture, long-run rerun, installation, active-client replacement or original acceptance promotion."
+    ],
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-ui-delivery-transport-probe\\prepared-ri3z9oih\\review.json",
+    "sha256": "96ad4d08275d3f6ab2bc5fc056aa4369e8dd43860de512394d181cd600b47b73"
+  },
+  "currentIkCandidateIntegration": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-ik-candidate-windows\\verified-a9_341nj\\record.json",
+    "sha256": "8d34a5cbb9e9faaca1242219ccce4b14321d410fe087ed97df671d47168e6111",
+    "status": "VERIFIED_CURRENT_IK_CANDIDATE_AFFECTED_PATHS",
+    "build": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-current-release\\prepared-QgucB9\\build-binding.json",
+      "sha256": "fef3be4c3ee7a7c8b59b7acca5979ed6476345b7bcf294a649ef8ebf7af5eb61"
+    },
+    "recoveries": 15,
+    "normalWindowExits": 3,
+    "retiredWindowOwners": 114,
+    "scope": "Same current Release native pair; original 3preset component/source-isolation assertions, full32actor default decoder and affected Studio window recovery. Studio bundles are byte-identical to verified post-port bundles. Other native helpers retain development builds.",
+    "limits": [
+      "Studio1280x720 client is not a720p game viewport.",
+      "Short integration and diagnostic probes do not renew historical long-duration evidence or qualify fullframe/input/GPU/memory.",
+      "Standalone Player headless parity is not a standalone Player window test."
+    ],
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "normalExits": 3,
+    "retiredOwners": 114
+  },
+  "previousStudioCandidateApplicability": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-current-studio-candidate\\verified-dc79qw_j\\record.json",
+    "sha256": "acb94f0aea59905f96ffa0d5075496de4836b186f170fa66c4b194c3b2268d41",
+    "status": "VERIFIED_THREE_PRESET_CURRENT_WINDOW_APPLICABILITY",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "recoveries": 15,
+    "normalExits": 3,
+    "retiredOwners": 114,
+    "scope": "Current mixed-mesh/MessagePort Studio bundles plus reviewed current native Release runtime/Player. Three short actual-window sessions; actual game-runtime image path verified at existing snapshots. Other native helpers remain development. Player binary binding and earlier three-preset headless semantic admission are separate from a standalone Player window."
+  },
+  "currentActualViewportGeometry": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-actual-viewport\\verified-4FnAbt\\record.json",
+    "sha256": "30a2d92f081d57217459bd4c9e401dc3d20104239681061cb280b8c0e872e406",
+    "status": "PASS_GEOMETRY_AND_UI_SCOPE",
+    "summary": {
+      "actual720pPresets": 3,
+      "orderedTicksPerPreset": 9,
+      "uiLayoutChecks": 2,
+      "negativeControls": 13
+    },
+    "originalCases": [
+      "P90-02-C4",
+      "P91-02-C1",
+      "P92-01-C4"
+    ],
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentStudioGeometryCollection": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-studio-720p-collection\\verified-tp6k4hfk\\record.json",
+    "sha256": "b8a530a53e78606402086073555b7e41e85a6e2712e83d23384edf7db4744242",
+    "status": "PASS_GEOMETRY_BOUND_CONTINUOUS_COLLECTION",
+    "summary": {
+      "presets": 3,
+      "draws": 12600,
+      "geometryChecks": 27648,
+      "originalLedgerControls": 54,
+      "newRawGeometryControls": 21,
+      "geometryUnitCases": 16,
+      "originalObserverControls": 21
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentProjectedFrustumRepair": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-projected-frustum\\verified-nn385gsj\\record.json",
+    "sha256": "a9882cf146811bb0a04f8d70e491fd1739d790f4e39b26769f5275be2180f17e",
+    "status": "PASS_PRODUCT_REPAIR_NOT_PERFORMANCE",
+    "summary": {
+      "gateCases": 6,
+      "actualStaticObjects": 1024,
+      "warmMainShadowMultiplicationsBefore": 2048,
+      "warmMainShadowMultiplicationsAfter": 0,
+      "newOracleComparisons": 4096,
+      "legacyFrustumComparisons": 9600,
+      "realViewportDrawables": 672,
+      "realControllerActors": 32,
+      "exactPixelPairs": 4,
+      "actualProjectedCalls": 9600,
+      "actualCacheMisses": 3008,
+      "actualReuses": 6592,
+      "retainedGlAfterClose": 0
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "nextProjectedFrustumDeliveryAction": "Resource-only notification repair is complete:600playback updates now emit0redundant notifications, latest pending/refresh bindings preserved;9gate cases plus unchanged revision checks pass. Actual672drawable/32actor component has4exact PNG pairs,resize/device recovery/zeroownedGLrelease and effect reinstalls3to2. Current ordinary full mixed720p diagnostic has353commits/10.179296s (~34.678Ticks/s),draw-callbackP95 13.8ms,10owners retired; separate prior337commits/10.182215s does not establish causal speedup or60Hz. Stop this repair and reuse its current affected-path applicability. Remaining critical path is ordinary main-thread rendering and serial host completion; current render transaction samples5.614s/10.179s and resource-selection still0.584s. Use these sources plus existing UI/native wait attribution to choose a concrete critical-path work assertion before the next product change; do not expand compositor tools or repeat unchanged profiles/long runs. Independent memory method and fullframe/GPU/physicalinput/observer qualification remain open. GPUadmin/second audio remain deferred,native192DPI unavailable; formal33/48,R17scoped23/24,R18scoped17/24 unchanged.",
+  "currentDrawCompositorAssociation": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-draw-compositor-trace\\verified-xnle_o_z\\record.json",
+    "sha256": "91cc47df26f1019191b237885e28266e234201f48e28e439c546b765e0e9fc01",
+    "status": "PASS_SCOPED_ASSOCIATION_PARTIAL_COVERAGE",
+    "summary": {
+      "markedDraws": 365,
+      "statuses": {
+        "EXACT_MAIN_FRAME_SURFACE_CHAIN": 308,
+        "INCOMPLETE_STRICT_SURFACE_CHAIN": 57
+      },
+      "drawsWithReportedDisplayFeedback": 308,
+      "completePipelineStates": {
+        "STATE_PRESENTED_PARTIAL": 400,
+        "STATE_PRESENTED_ALL": 477,
+        "STATE_NO_UPDATE_DESIRED": 9,
+        "STATE_DROPPED": 10
+      },
+      "controls": 20,
+      "allObservedDraws": 970,
+      "orderedCommits": 744,
+      "retiredProcessOwners": 11
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "nextDrawCompositorAction": "PARKED_AFTER_SCOPED_REPAIR: existing363/365 scheduling/display feedback chains remain valid in their recorded scope;2tail gaps and game-canvas content provenance remain unqualified. Do not collect another trace or add pixel-readback/backend instrumentation before it is necessary for a concrete original acceptance decision. Resume only after delivery-critical product performance work; no new per-frame pixel gate.",
+  "currentDrawCompositorIdentity": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-draw-compositor-trace\\identity-2o96iqkn\\record.json",
+    "sha256": "16f828a283125f9a257c7d3146855de5004bb8fe37b505b2c2fbee62554a8d0d",
+    "status": "PASS_SCOPED_IDENTITY_REPAIR_WITH_TWO_TAIL_GAPS",
+    "summary": {
+      "draws": 365,
+      "statuses": {
+        "EXACT_FIRST_DRAW_SURFACE_IDENTITY": 363,
+        "INCOMPLETE_IDENTITY_CHAIN": 2
+      },
+      "withReportedDisplayFeedback": 363,
+      "previousExactChainsIndependentlyMatched": 308,
+      "previousGapsResolved": 55,
+      "controls": 20,
+      "newCaptures": 0
+    },
+    "contentWitnessReview": {
+      "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-draw-compositor-trace\\identity-2o96iqkn\\content-witness-review.json",
+      "sha256": "dc531c6aef01b6e2cbccef35480325c6586827fd5eba65b31c35bf724fb7c299"
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentPostFrustumDeliveryDecision": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-post-frustum-delivery\\current-xx0c8owy\\delivery-decision.json",
+    "sha256": "ac14c3b24f8ee324935f64d25830f76ef2c03591c547d74a7baf65be158e0261",
+    "status": "CURRENT_DIAGNOSTIC_VERIFIED_DELIVERY_NOT_QUALIFIED",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentAnimationResourceNotifications": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-animation-resource-notifications\\current-n78hxk9p\\record.json",
+    "sha256": "1b3d379e944c1b836fffd1dbedbdcfc6dd48dbecc0a35daa69b0fa4ba7324309",
+    "status": "PASS_RESOURCE_NOTIFICATIONS_COMPONENT_PARITY_AND_CURRENT_DIAGNOSTIC",
+    "summary": {
+      "gateCases": 9,
+      "playbackOnlyUpdates": 600,
+      "extraNotificationsBefore": 600,
+      "extraNotificationsAfter": 0,
+      "componentEffectInstallsAcrossTwoContentUpdatesBefore": 3,
+      "componentEffectInstallsAcrossTwoContentUpdatesAfter": 2,
+      "exactPixelPairs": 4,
+      "viewportActors": 32,
+      "viewportDrawables": 672,
+      "normalRelease": true
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentStableMeshTransform": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-stable-mesh-transform\\verified\\record.json",
+    "sha256": "974695892a9f5a3145e6baac29188754d2ce9b1ad4e142c4ad5ea2d9853399e0",
+    "status": "PASS_AFFECTED_PROJECTION_WORK_AND_FUNCTIONAL_SCOPE",
+    "summary": {
+      "gateCases": 5,
+      "mixedNativeTicks": 144,
+      "neutral3dNativeTicks": 720,
+      "stableTransformUpdates": 15356,
+      "duplicateMatrixAndTransformRebuildsBefore": 15356,
+      "duplicateMatrixAndTransformRebuildsAfter": 0,
+      "mixedInvalidationComparisons": 23,
+      "neutralInvalidationComparisons": 15,
+      "ordinary720pMeasuredCommits": 367,
+      "retiredOwners": 10
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentHeldPresentation": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-held-presentation\\verified\\record.json",
+    "sha256": "75e89dc0c4fb4705a5be0ebb3f1b0272ace0c4a204a071f5bcb6e238f8bf202c",
+    "status": "PASS_AFFECTED_WORK_PIXEL_AND_LIFETIME_SCOPE",
+    "summary": {
+      "gateCases": 9,
+      "verifiedSourceAndArtifactBindings": 12915,
+      "pureCadenceFrames": 360,
+      "componentNativeTicks": 135,
+      "originalAsyncNativeTicks": 600,
+      "componentPixelPairs": 4,
+      "observedPixelPairs": 4,
+      "componentGlDrawCallsBefore": 1955,
+      "componentGlDrawCallsAfter": 1431,
+      "ordinary720pMeasuredCommits": 361,
+      "ordinary720pDrawCallbacks": 476,
+      "ordinary720pRetainedCallbacks": 105,
+      "ordinary720pRetiredOwners": 10
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentPoseLabelAdmission": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-pose-label-admission\\verified\\record.json",
+    "sha256": "a0ce1e92e2e32081d4bf8670a286adeacd9ee1168421976780c99166406e8692",
+    "status": "PASS_AFFECTED_ADMISSION_WORK_AND_SEMANTICS",
+    "summary": {
+      "gateCases": 15,
+      "verifiedSourceAndArtifactBindings": 8967,
+      "originalFullCaptures": 6,
+      "actorsPerCapture": 32,
+      "warmLabelMatchersBefore": 6720,
+      "warmLabelMatchersAfter": 0,
+      "newOriginalOracleComparisons": 157,
+      "newRejectedMutationComparisons": 52,
+      "warmMatrixQuaternionRejections": 2048,
+      "internEvictionLayouts": 100,
+      "originalBitwiseNumericFields": 196511,
+      "originalNegativeCases": 2075,
+      "currentNativeTicks": 16,
+      "currentNativePackets": 17,
+      "ordinary720pMeasuredCommits": 341,
+      "retiredOwners": 13
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentPoseProjectionOverlap": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-pose-projection-overlap\\verified\\record.json",
+    "sha256": "16d7d8f0d8630a45e4292b31ba7275489778b17c5278f6a7fe06816b0cb1fda0",
+    "status": "PASS_SAME_TICK_OVERLAP_AND_FAILURE_SEMANTICS",
+    "summary": {
+      "gateCases": 20,
+      "verifiedSourceAndArtifactBindings": 9031,
+      "normalNativeTicks": 260,
+      "batchedNativeTicks": 21,
+      "batchedPoseRequests": 5,
+      "serialPortNativeTicks": 16,
+      "failureAndCloseCases": 4,
+      "originalPauseCases": 4,
+      "originalCommitLedgerCases": 7,
+      "pairedNativeTicks": 600,
+      "pairedFullPayloadComparisons": 300,
+      "measuredPairs": 240,
+      "ordinary720pMeasuredCommits": 366,
+      "retiredOwners": 10
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentPublicationBridgeDemand": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-publication-bridge-demand\\verified\\record.json",
+    "sha256": "ca44a427188926e52c4a9e735b4d29687ada3d281e764901e556ff897102b1d1",
+    "status": "PASS_SUBSCRIBER_DRIVEN_DELIVERY_AND_ORIGINAL_INTERFACES",
+    "summary": {
+      "gateCases": 12,
+      "realElectronScenarios": 21,
+      "originalElectronScenarios": 15,
+      "newElectronScenarios": 6,
+      "verifiedSourceAndArtifactBindings": 8124,
+      "baselineUnsubscribedBridgeSends": 120,
+      "currentUnsubscribedBridgeSends": 0,
+      "actualDefaultWindowLegacyIpcSends": 0,
+      "originalOrderedPortUpdates": 600,
+      "immediateSubscriptionDisposals": 100,
+      "actualNativeControllerActors": 32,
+      "ordinary720pMeasuredCommits": 397,
+      "retiredOwners": 10
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentTransferredRenderProof": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-transferred-render-proof\\verified\\record.json",
+    "sha256": "b80915309778bd98b61f57ff9b4151a0e945e284e34fdb1a8d389c97d03704b2",
+    "status": "PASS_AFFECTED_TRANSFERRED_DATA_SCOPE_WITH_PRESERVED_HISTORICAL_ASSERTION_CONFLICT",
+    "summary": {
+      "passedGateCases": 17,
+      "architectureGuardCases": 4,
+      "verifiedSourceAndArtifactBindings": 10037,
+      "preservedHistoricalFailedAssertions": 1,
+      "originalFullCaptures": 6,
+      "actorsPerCapture": 32,
+      "publicationEntryTraversalsBefore": 38574,
+      "publicationEntryTraversalsAfter": 0,
+      "currentNativePairedTicks": 300,
+      "currentNativeFullPayloadAndPublicationComparisons": 300,
+      "measuredPairs": 240,
+      "originalImmutableTransportNativeTicks": 96,
+      "originalDataOwnershipCases": 6,
+      "originalWorkerBufferCases": 3,
+      "ordinary720pMeasuredCommits": 441,
+      "retiredOwners": 10
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentFrameMatrixBorrow": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-frame-matrix-borrow\\verified\\record.json",
+    "sha256": "c273187e268d528820069a532715a6389ab410ef42764683ea1fb2e5344684ee",
+    "status": "PASS_AFFECTED_MATRIX_OWNERSHIP_PIXEL_AND_LIFETIME_SCOPE",
+    "summary": {
+      "passedGateCases": 9,
+      "architectureGuardCases": 4,
+      "verifiedSourceAndArtifactBindings": 13002,
+      "numericReadsBefore": 32256,
+      "numericReadsAfter": 4032,
+      "localMeasuredPairs": 120,
+      "localFasterPairs": 115,
+      "exactPixelPairs": 4,
+      "originalNumericOracleComparisons": 9600,
+      "originalAsyncNativeTicks": 600,
+      "originalAsyncFrames": 20,
+      "actualPrivateViewportReads": 30952,
+      "actualPrivateViewportResolutions": 4704,
+      "ordinary720pMeasuredCommits": 412,
+      "retiredOwners": 10
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentAnimationKeyReuse": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-animation-key-reuse\\verified\\record.json",
+    "sha256": "f2cd3e522f667344946b5b7db82275c84d2430d23f553fd65f08a776e16c36e1",
+    "status": "PASS_CANONICAL_KEY_WORK_ACTUAL_OWNED_VIEWPORT_AND_WORKBENCH_ACTIVATION",
+    "summary": {
+      "passedGateCases": 10,
+      "architectureGuardCases": 4,
+      "verifiedSourceAndArtifactBindings": 16242,
+      "actualCaptureKeyComparisons": 6144,
+      "fullCompositionsBefore": 6144,
+      "fullCompositionsAfter": 24,
+      "originalNativeOracleComparisons": 1024,
+      "originalFormatterBranchComparisons": 420,
+      "localMeasuredPairs": 120,
+      "localFasterPairs": 120,
+      "ownedViewportKeyRequests": 5513,
+      "ownedViewportCompositionsBefore": 5513,
+      "ownedViewportCompositionsAfter": 12,
+      "ownedViewportExactPixelPairs": 4,
+      "genericViewportExactPixelPairs": 4,
+      "responseCorruptionControls": 4,
+      "ordinary720pMeasuredCommits": 409,
+      "retiredOwners": 10,
+      "actualWorkbenchKeyHits": 30720
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentMemoryEncodedBufferBound": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-encoded-buffer-bound\\verified\\record.json",
+    "sha256": "273b6ce3717de2c99dca59e4e8e728a18a12e1b72b5c56c5fa8c13162be69986",
+    "status": "PARTIAL_LOGICAL_CAPACITY_ONLY",
+    "summary": {
+      "passedCases": 2,
+      "encodedBytesPerRead": 26214400,
+      "backingBytesPerRead": 26214401,
+      "maximumCombinedReadingAndRetainedReplySlots": 2,
+      "maximumOwnedBackingBytes": 52428802,
+      "backingBytesAfterSettlement": 0,
+      "sourceIdenticalOwnerModules": 7
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentBoundedCalibrationObserver": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-bounded-calibration-observer\\registration\\record.json",
+    "sha256": "54be611749cda352ad59a4fd1830f031d47a8de020088dffdead6b80b44378ac",
+    "status": "PASS_COLLECTOR_SCOPE_REFERENCE_EXECUTION_STARTED",
+    "summary": {
+      "baselineFailures": 2,
+      "passedCollectorCases": 5,
+      "idleCorruptionsRejected": 4,
+      "historicalCompletedCyclesRetainedPerArm": 39,
+      "historicalQueriesRetainedPerArm": 79,
+      "completedRecordPayloadsRetainedAfterRepair": 0,
+      "currentPreparedReferenceParents": 6,
+      "changedStudioSourcesSinceHistoricalCalibration": 148
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "executionOutcome": {
+      "status": "FAIL_OBSERVER_COVERAGE",
+      "result": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-bounded-calibration-observer\\prepared-Fi5u2e\\result.json",
+        "sha256": "5fb071ccebec8d9de8472514568e0287ce7c28ce18627c98333482c58517b11a"
+      },
+      "skippedSlots": 24,
+      "notRunArms": 4,
+      "oldToolSession": "81998_EXITED_1"
+    }
+  },
+  "currentBoundedCalibrationAudit": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-bounded-calibration-observer\\audit-controls-rwe034to\\registration\\record.json",
+    "sha256": "edcbbd75da30bb530074afddaffde522aede567d9abaca0fcc5bec31c316db60",
+    "status": "PASS_AUDITOR_CONTROLS_CURRENT_MATRIX_PENDING",
+    "summary": {
+      "cases": 5,
+      "corruptionsRejected": 7,
+      "historicalCycleRecords": 78,
+      "historicalProcessQueries": 158,
+      "historicalTimelineSamples": 5921,
+      "currentProbeReconstructions": 6
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentBoundedCalibrationV4": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-timeline-writer\\registered-v_gwh1m7\\record.json",
+    "sha256": "7f44ca278bfe51e7ca709fdfbb75106e6cde222bc2c16847d8ea61d980ef7a03",
+    "status": "PASS_WRITER_SCOPE_REFERENCE_EXECUTION_STARTED",
+    "summary": {
+      "writerCases": 8,
+      "writerAdmissionCorruptions": 7,
+      "childErrorControls": 4,
+      "currentChildSchemaBaselines": 2,
+      "exactProbeReconstructions": 6,
+      "preservedFailedV3Slots": 24,
+      "preservedFailedV3Gaps": 10,
+      "oldUnexecutedArms": 4,
+      "pendingRecordLimit": 128,
+      "pendingUtf8ByteLimit": 1048576,
+      "preparedV4Parents": 6
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false,
+    "executionOutcome": {
+      "status": "COLLECTED_PENDING_INDEPENDENT_REVIEW",
+      "toolSession": "95577_EXITED_0",
+      "result": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-bounded-calibration-observer\\prepared-v4-rcgbq4k6\\result.json",
+        "sha256": "17cf9dff09d321a19f0cc7a97f2f7c08fe7bf0797c03daa96498256ee90d08ad"
+      },
+      "independentReview": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-bounded-calibration-observer\\prepared-v4-rcgbq4k6\\review-c0x7efz4\\result.json",
+        "sha256": "e9ac40633214c9b7cd503d3d53854d0c560fee315342d0f731afd74981819c84"
+      },
+      "qualified": false
+    }
+  },
+  "currentBoundedCalibrationV4Review": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-timeline-writer\\reviewed-sq7xdn1s\\record.json",
+    "sha256": "11945fb92a2f86ad98a86d85546ece93977e14a3bf641f9c14a59387c83e9581",
+    "status": "PASS_REFERENCE_INTEGRITY_TREND_QUALIFICATION_UNRESOLVED",
+    "summary": {
+      "parents": 6,
+      "cycles": 234,
+      "rawBoundaryQueries": 474,
+      "frameRecords": 28080,
+      "activeCompletedFrames": 14040,
+      "activeCommittedTicks": 89967,
+      "timelineSamples": 34600,
+      "missingTimelineSlots": 0,
+      "completePersistentMetricSeries": 180,
+      "incompleteTransientMetricSeries": 6,
+      "transientOwners": 3,
+      "activeSampledRssPeakMiB": [
+        1020.71875,
+        1055.64453125,
+        1059.10546875
+      ],
+      "studioTreeBudgetMiB": 1536,
+      "maximumWriterPendingRecords": 4,
+      "maximumWriterPendingBytes": 16463,
+      "maximumFlushMs": 321.9225
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentLifecycleTrendAdmission": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r16-lifecycle-trend\\registered-jh0lh3jl\\record.json",
+    "sha256": "678109ddd816d49cd2998407311f0c61fadf9a5fd7b7b868150ac943d23ba7db",
+    "status": "PASS_METHOD_REPAIR_NUMERIC_BASIS_UNRESOLVED",
+    "summary": {
+      "controls": 31,
+      "originalAssertionsPreserved": 20,
+      "adapterControls": 25,
+      "realReferenceParents": 6,
+      "finiteHelpers": 3,
+      "incompleteSeriesClassified": 6,
+      "newCaptures": 0,
+      "productRuntimeChanges": 0,
+      "numericTolerance": null,
+      "formalProgress": "33/48",
+      "R17Scoped": "23/24",
+      "R18Scoped": "17/24"
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentViewportTargetSinglePass": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-viewport-target-single-pass\\verified-om2cqn2y\\record.json",
+    "sha256": "ee7629f20c370b39aa597299932a60dffbb9fcba09c8313e777c74bfd420f996",
+    "status": "PASS_WORK_AND_COMPONENT_PARITY_NOT_PERFORMANCE",
+    "summary": {
+      "gateCases": 8,
+      "drawableSelectionVisitsBefore": 3072,
+      "drawableSelectionVisitsAfter": 1024,
+      "replacementSnapshots": 10,
+      "serializedOracleComparisons": 144,
+      "actualElectronSnapshots": 600,
+      "scaleFactor": 1.5,
+      "retiredOwners": 8,
+      "staleDraws": 0
+    },
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentMemoryPolicyV3": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\memory-v3-adoption\\r18-integrated-piy_srjn\\record.json",
+    "sha256": "8dd490d4a7afee571ace349f4538f68e3776f40ff50792723e34822f634c97d2"
+  },
+  "currentR17ControlMemoryV3": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\memory-v3-adoption\\r17-evaluation-1p3b6e17\\result.json",
+    "sha256": "f6faf5fdaa43ab10f267ec9591479b7093fc7e8d63857628f1d00845c6a7c441",
+    "status": "FAIL_CONTROL_NUMERIC_ENVELOPE",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentHistoryParseReuse": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-history-parse-reuse\\verified-mk2vwctn\\record.json",
+    "sha256": "8269a83d2f17647806d48a74060d2a099a199aa1496bdd9d269ea87fee51d424",
+    "status": "PASS_HISTORY_REUSE_REPAIR_WITH_REMAINING_NUMERIC_FAILURE",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentChangeReadOnce": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-change-read-once\\verified-25k1qqit\\record.json",
+    "sha256": "eca538b25bfc48435726a7a8c4d33c93252584fd37e43bd45c05f383e603446e",
+    "status": "PASS_READ_WORK_AND_CURRENT_PROTOCOL_WITH_LEGACY_ASSERTION_FAILURE",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentChangePublicRead": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-change-public-read\\verified-1w0o_t3z\\record.json",
+    "sha256": "6bfbc48e344e010d034754ed5491dfb09d58fad69d91d7d1c606630223bb32e8",
+    "status": "PASS_PUBLIC_READ_WORK_AND_RECOVERY_WITH_LEGACY_ASSERTION_FAILURE",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentReviewSerialization": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-review-serialization\\verified-x6ad7mmu\\record.json",
+    "sha256": "2c805c86471c42389368b31bc8ed0133f360dcc0dc5721e70e95040eb22f7018",
+    "status": "PASS_REVIEW_SERIALIZATION_AND_CURRENT_BOUNDARIES_WITH_LEGACY_FAILURES",
+    "qualification": "NOT_RUN",
+    "formalAdmission": false
+  },
+  "currentContinuousNativeMemoryV3": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\memory-v3-adoption\\r18-integrated-piy_srjn\\record.json",
+    "sha256": "8dd490d4a7afee571ace349f4538f68e3776f40ff50792723e34822f634c97d2"
+  },
+  "nextMemoryV3Action": [
+    "Later Electron utility owner role/lifecycle admission remains strict and incomplete; do not launch known-ineligible full matrix",
+    "Independent R18 workload disturbance equivalence and current Release/hardware applicability",
+    "Complete all prescribed60minute host/preset/repetition windows and original resource/qualification composition"
+  ]
+}

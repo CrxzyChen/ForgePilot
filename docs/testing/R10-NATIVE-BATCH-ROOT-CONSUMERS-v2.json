@@ -1,0 +1,39 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "fixture": {
+    "objects": 512,
+    "active": 256,
+    "readsPerActivePerTick": 8,
+    "ticks": 32,
+    "writeModes": [
+      "scalar-root",
+      "batch-root"
+    ],
+    "batchSizes": [
+      1,
+      8
+    ],
+    "consumers": [
+      "none",
+      "complete",
+      "presentation"
+    ],
+    "repetitions": 3,
+    "batchRootRequestEntries": 32
+  },
+  "expectations": [
+    "Run 36 fresh native processes through NativeProjectSession and ordinary SDK; scalar mode performs 256 root writeField calls and batch mode eight writeBatch calls of 32 roots per Tick",
+    "At Tick 0 the single 256-root request exceeds the existing 64KiB conservative conversion budget, must reject SDK_VALUE_LIMIT and leave every component unchanged before the bounded requests execute",
+    "Each mode has identical complete checkpoints across repeats, batch sizes and observer modes; across source variants compare every checkpoint field except execution_revision, which must be distinct and retained",
+    "Active updates=32, static updates=0, other values unchanged; selected observation agrees with complete checkpoint",
+    "Compilation count remains one and committed system calls/module instantiations equal Tick count",
+    "Presentation excludes custom component deltas; full/off consumers receive 256 changed components per Tick",
+    "All sessions close, observer residency clears; preserve hashes before/after and all failures"
+  ],
+  "command": "node scripts/check-r10-native-batch-root-consumers.ts",
+  "qualification": "NOT_RUN",
+  "scope": "Real SDK batch-root transport/state equivalence, not CPU or lifecycle qualification",
+  "previousRevision": "R10-NATIVE-BATCH-ROOT-CONSUMERS-v1.json",
+  "change": "v1 failed because it assumed the entry limit alone admitted this request; existing SDK also limits total conversion charge to 64KiB. Preserve full 512/256 workload, all state equivalence and safety limits, add explicit oversized rejection, and use eight bounded requests rather than relax the runtime. No performance claim."
+}

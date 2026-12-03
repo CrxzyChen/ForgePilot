@@ -1,0 +1,18 @@
+{
+  "identity": "r16-ui-subscription-failure-ownership/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "source": "studio/electron/preload.ts",
+  "hypothesis": "subscribeNativeUi installs an IPC listener before awaiting workspaceNativeUiWatch. A rejected invoke bypasses the non-ok reply cleanup, retaining the callback in ipcRenderer after subscription failure. Establish or reject this concrete error-path ownership defect; do not infer a cause for successful long lifecycle memory trends.",
+  "method": "Bundle the actual whole preload without source specialization. Append a read-only diagnostic exposing listenerCount only for its native UI publication channel. Use an isolated actual Electron main/renderer/contextBridge/IPC window, its own userData, and explicit native UI watch handler success, domain rejection or thrown transport error. Fresh window per case. No runtime/device or user client interference.",
+  "caseIds": [
+    "success-delivery-and-explicit-unsubscribe-retire-listener",
+    "domain-watch-rejection-retains-no-listener",
+    "thrown-watch-IPC-retains-no-listener",
+    "thirty-concurrent-watch-IPC-failures-retain-no-listeners",
+    "failed-subscription-rejects-late-addressed-publication"
+  ],
+  "expected": "Successful subscription remains live for one publication and one acknowledgement and detaches on explicit unsubscribe. Domain and thrown IPC failures reject to the caller, leave zero native UI listeners, and deliver no subsequent addressed publication. Thirty actual concurrent rejected calls leave zero listeners; no swallowed errors, fake success or altered public payload.",
+  "limits": "Specific preload error-path listener ownership only. No forced GC, heap/RSS budget, leak magnitude, original long-lifecycle attribution, UI paint, hardware or full R16 qualification. Baseline FAIL and raw failed listener counts remain immutable.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

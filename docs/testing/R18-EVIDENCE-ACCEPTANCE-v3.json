@@ -1,0 +1,15 @@
+{
+  "identity": "r18-evidence-acceptance/3",
+  "status": "FROZEN_BEFORE_RELATIVE_INPUT_RESOLUTION",
+  "originalCase": "P92-02-C3",
+  "parent": "docs/testing/R18-EVIDENCE-ACCEPTANCE-v2.json",
+  "preservedFailure": "artifacts/engine-functional/r18-evidence-acceptance/run-h7ofqgaw/result.json",
+  "failure": "Expanded acquisition retained688reports but resolved2555distinct relative inputs incorrectly from the repository root. All reported integrity issues were missing paths from seven producer-specific documents; none was an observed changed retained file. Do not hide these failures or treat them as product regressions.",
+  "resolution": [
+    "build-r18-current-release.py writes cache-inputs.json with source equal to the frozen contract cacheSource and hashes keyed by path.relative_to(source). Resolve against that absolute declared source, validate it against the adjacent frozen contract, and reject traversal. Do not use the post-build destination as the input cache.",
+    "check-r18-host-parity.mjs writes sourceHashes from seed.completedSource and asserts every file under all three roots sdk,mcp,studio. Resolve every relative entry separately under all three exact origin.parent/preset/role roots, including failed observations. Reject missing roots, foreign paths and traversal."
+  ],
+  "validation": "Independently check these roots against producer code, cache contracts and original report metadata. Add negative controls for omitted project roles, foreign roots and escaping names. Preserve complete expanded report selection, all current/historical hashes and previous failed audit attempts.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

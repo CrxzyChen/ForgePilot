@@ -1,13 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { isAbsolute, normalize, sep } from 'node:path';
 
-import {
-  PROJECT_FORMAT_VERSION,
-  ProjectError,
-  type ProjectManifest,
-} from './project-types.ts';
+import { PROJECT_FORMAT_VERSION, ProjectError, type ProjectManifest } from '../contracts/project.ts';
 
 const semanticId = /^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$/u;
+
+/** Local project IDs keep the readable authoring namespace after their scope. */
+export function localProjectNamespace(projectId: string): string {
+  return projectId.replace(/^local(?:-[0-9a-f]{32})?:/u, '');
+}
 
 export function isSafeProjectRelativePath(value: string): boolean {
   if (!value || isAbsolute(value) || value.includes('\\')) return false;

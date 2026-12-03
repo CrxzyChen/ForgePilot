@@ -1,0 +1,10 @@
+{
+  "identity": "r15-pose-inline-immutability/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "remainingDecisions": [],
+  "baseline": "Owning native pose validation copies every array and object, then a generic recursive Object.values walk allocates a second traversal array for every object and numerical array. Preserve current failed Studio input and postcycle RSS measurements; this construction alone is not performance qualification.",
+  "construction": "Only the private validated-output builder may freeze each newly allocated array/object as it is completed. Public validation remains independent and mutable; internal owning validation remains complete, detached and deeply frozen. Never adopt input references, skip fields, accept already-marked input without revalidation, expose a partial result, change precision or change runtime transport/cadence. Freeze only new copies, never caller data. Remove the generic second graph walk from this owning path.",
+  "acceptance": "Freeze a before-edit source snapshot and actual full32actor parent pose packets. Count Object.values traversal allocations on the exact owning call only. After construction compare every value against the frozen original, including negative zero, all actual parent epochs, nested immutability, mutable public results, detached inputs and late malformed actor/identity rejection. Existing ownership and original31 assertions stay unchanged. Measure current normal Studio input and same-host cycles serially with original budgets; no forced GC or larger idle. Reject without default-path benefit; no performance pass from allocation counts."
+}

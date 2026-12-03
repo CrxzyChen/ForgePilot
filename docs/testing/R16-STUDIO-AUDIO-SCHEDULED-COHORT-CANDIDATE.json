@@ -1,0 +1,33 @@
+{
+  "identity": "r16-studio-audio-scheduled-cohort-candidate/1",
+  "status": "FROZEN_BEFORE_CANDIDATE_IMPLEMENTATION",
+  "failureBaseline": "artifacts/engine-functional/r16-audio-cohort-control/audit-oee32f3j/result.json",
+  "implementation": "NOT_IMPLEMENTED",
+  "qualification": "NOT_RUN",
+  "frozenSources": {
+    "studio/electron/renderer/native-audio-output-v2.ts": "3aecfec6027ba7aec5da835b8d51d292209fde92495990a008efc77e08229c98",
+    "studio/electron/renderer/native-audio-web-device-v2.ts": "d0edad8217be416691132f21518092ca3a8aa19e90e3d3d9d2f0255bfb822ead",
+    "scripts/engine/check-r16-audio2-output.ts": "fc97bc892976fe3c6c6c8514f903770811a4257442f9f5ca6d0c6aefa45e2dcd",
+    "scripts/engine/check-r16-audio2-web-device.ts": "ab7362d8d1aaaf6da585787c6f2853d6eccf5dc4eabad9e63e72fda073ad3ef4",
+    "scripts/engine/studio_audio_control_clocks.py": "18a1dca6920d3e25d845da7e7e5583eab7f162fdb5bb671cd24f17200affe44f",
+    "docs/testing/ROUND-16-CRITERIA.md": "23fd1f2f6ef4b567baa4f2e8eecddc1f48116c442f87ed91a505c90eca4f0cf2"
+  },
+  "scope": "Isolated source candidate; root product, active client, SDK, Game IR and public device wire unchanged.",
+  "method": {
+    "cohort": "One optional backend-only start cohort marker per AudioOutput reconcile. All WebAudio starts with that marker use one context deadline. Manual calls without a marker retain immediate behavior. No per-game/voice-name branch.",
+    "leadSeconds": 0.02,
+    "late": "Explicit NATIVE_AUDIO_SOURCE_COHORT_LATE before a late source start. Existing output failure path retires cursors and exposes declared recovery; never report a partial successful cohort.",
+    "ownership": "Device retains only its latest cohort marker/deadline. A replacement creates a fresh context owner; no deadline crosses device generations.",
+    "semantics": "Preserve voice/clip/gain/loop/PCM, current admitted snapshot phase, start/stop order and authoritative Tick/SDK values. Schedule only the derived endpoint operation.",
+    "regression": "Keep original11 output and actual WebAudio assertions. Add controls for equal deadline despite an advancing context clock, new cohort, manual calls, late rejection and retirement. Preserve the original zero-when clock assertion and all recorded arguments.",
+    "actualCapture": "One candidate rich-off/on pair; each independently owned ordinary Studio executes the full700Tick/fourclip/32voice journey. Keep all original15 signal windows/assertions and original clock-check failures. New scheduled-source admission must check actual when, offset and deadline coherence. Never project actual scheduled arguments to zero or silently waive failures."
+  },
+  "standard": {
+    "url": "https://www.w3.org/TR/webaudio/#dom-audiobuffersourcenode-start",
+    "fact": "The when argument uses AudioContext time; zero/past time plays immediately. A common explicit future when can schedule nodes together. This is API semantics, not proof of the historical failure cause."
+  },
+  "criteriaBudgetsWorkloadsOrSdkChanged": false,
+  "installationOrPublication": false,
+  "actualDistinctDeviceSwitch": "NOT_RUN",
+  "adoption": "NOT_ADOPTED; relevant current checks and frozen criteria must be satisfied before root adoption."
+}

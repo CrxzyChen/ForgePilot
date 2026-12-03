@@ -1,0 +1,24 @@
+{
+  "identity": "r17-long-session-repair-replay/1",
+  "status": "FROZEN_BEFORE_PILOT",
+  "profile": "docs/testing/R17-WORKBENCH-LONG-SESSION-PHASES-v1.json",
+  "prepared": "artifacts/engine-functional/r17-workbench-long-session-phases/prepared-nDmBku/prepared.json",
+  "productionRepair": "docs/testing/R17-DIFF-REGISTRY-REPAIR-BINDING.json",
+  "priorActor": {
+    "path": "scripts/engine/measure-r17-workbench-long-session-phases.mjs",
+    "sha256": "ecda3ba09900bbc242308884a435778395c4b4a40ca97b2d9416fa1f37fab26a"
+  },
+  "actor": {
+    "path": "scripts/engine/measure-r17-workbench-long-session-repaired.mjs",
+    "sha256": "26fa7c61dedea435ee45f723369e67d9a230c35d5745bf251234ad576af157a6"
+  },
+  "closeCorrection": "docs/testing/R17-HISTORY-REFRESH-CLOSE-CORRECTION.json",
+  "allowedActorChanges": [
+    "Separate output directory",
+    "Extend the already evidenced normal-window-close acknowledgement/exit race to this new pilot and long replay; keep original actor and historical failures unchanged."
+  ],
+  "businessChanges": 0,
+  "required": "Unchanged24/24/168pilot and864/864/6048long replay; exact matching pilot build/profile/actor binding; original independent verifier and source/approval/undo/phase checks; normal exit0without forced cleanup. Run only after current256-cycle memory regression finishes, avoiding overlapping instrumented runs.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,19 @@
+{
+  "identity": "n08-certificate-transform-feedback/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "source": {
+    "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts",
+    "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4",
+    "snapshot": "artifacts/engine-product/N08/certificate-mrt-before-o2kq80lu/skin-output-certificate.ts"
+  },
+  "previousCandidate": "artifacts/engine-product/N08/gpu-morph-production-OHfcKb/result.json",
+  "behavior": "Isolated candidate only. One vertex invocation per256-vertex block evaluates the unchanged integer certificate and writes two interleaved uvec4 values to a private transform-feedback output. Source COPY staging, conservative fallback, original status-before-bounds validation, existing transaction fence and no-flicker contexts retained. Reject foreign active TF before mutation; preserve named/default TF, indexed/generic bindings, program, textures, pixel storage and framebuffer. No raster output textures or readPixels; GPU payload reduces32768 bytes, CPU scratch unchanged. No production adoption until real parity/lifetime and ordinary input evidence.",
+  "required": [
+    "350 original/candidate/CPU comparisons with bounds, all16lanes, threshold and block edges",
+    "silent/partial TF output or readback cannot publish old or invalid results",
+    "actual named/default foreign TF state, active TF rejection, allocation failures, owner close/rebuild and exact GPU accounting",
+    "30alternating pairs on128parts49152vertices using real GPU timer queries",
+    "ordinary120input capture and lifecycle regression if candidate is adopted"
+  ],
+  "qualification": "NOT_RUN"
+}

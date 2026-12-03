@@ -1,0 +1,11 @@
+{
+  "identity": "r16-winheap-pid-snapshot/1",
+  "task": "P85-01-C4",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-goD5MI/result.json",
+  "reason": "Current sparse dumps identify7.3517MiB GPU CRT heap allocated-object growth. Existing Chromium native samples expose malloc/partition_alloc routes, not proven full Windows heap coverage. Obtain Windows heap allocation stacks for the owned diagnostic GPU PID.",
+  "method": "Use separate elevated recorder and ordinary-token current-build Workbench. Preserve original30cycles/3600frames/960audio pairs and every per-cycle assertion. Recorder verifies GPU PID,birth and ancestry, enables WPR heap snapshot by PID only, records a unique named HeapSnapshot session, snapshots aftercycles3and30, saves ETL and disables that PID. No name/IFEO configuration, global recording cancellation, user-client restart, installation or publication.",
+  "safety": "Immutable source-bound request and single-use directory. Recorder executes only fixed WPR commands; no request-supplied shell/code. Refuse preexisting recording. Bound startup and workload waits, reject stale PID/birth, cancel only its named recording on failure. Preserve failed commands including nonzero exits with misleading Succeed text. Exit of the owned target also terminates lifetime-scoped PID configuration.",
+  "acceptance": "Preparation validation is not capture success. Actual capture requires zero command failures, both snapshots, complete original workload, target identity, nonempty ETL and verified cleanup. Native snapshot stacks cover allocations after enablement; exported events and symbol coverage require independent audit. This is attribution only and never32MiB RSS qualification.",
+  "permission": "Current unelevated PID capability probe returned0xd0000061 for both enable/disable despite Succeed in stdout. Elevated Windows recorder token is needed; ordinary Workbench remains unelevated.",
+  "qualification": "NOT_RUN"
+}

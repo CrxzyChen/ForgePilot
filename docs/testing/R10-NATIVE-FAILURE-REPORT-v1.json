@@ -1,0 +1,9 @@
+{
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "fixture": "Retained run-7FyL6O package: movement callback incorrectly iterates inputEvents function, causing a first-Tick script error",
+  "previousEvidence": "artifacts/r10-native-os-input-v1/run-7FyL6O/stderr.txt reports only NATIVE_WORKER_UNAVAILABLE",
+  "assertions": ["Three new actual Player windows exit nonzero", "Reported failure retains SDK_SYSTEM_FAILED with scripts/movement.ts and fixture:movement identity", "No subsequent worker-unavailable error overwrites the first fatal error", "Normal pause/step and cancellation paths remain usable"],
+  "command": "node scripts/check-r10-native-failure-report.ts",
+  "qualification": "NOT_RUN"
+}

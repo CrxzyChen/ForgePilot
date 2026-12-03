@@ -1,0 +1,30 @@
+{
+  "identity": "r17-observation-cost/2",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "originalCases": ["P87-02-C3", "P88-02-C4"],
+  "priorFailure": "artifacts/engine-functional/R17/observation-cost-baseline/run-7FwF5i/result.json",
+  "priorAnalysis": "artifacts/engine-functional/r17-observation-cost-baseline/record-749p80hk/record.json",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "modes": {
+    "default": {"observe": false, "observeTiming": false, "observeSdkAccess": false},
+    "counters": {"observe": false, "observeTiming": true, "observeSdkAccess": true},
+    "projection": {"observe": true, "observeTiming": false, "observeSdkAccess": false}
+  },
+  "presets": ["2d", "3d", "mixed"],
+  "orders": [["default", "counters", "projection"], ["counters", "projection", "default"], ["projection", "default", "counters"]],
+  "warmTicks": 8,
+  "measuredTicks": 100,
+  "seed": 1701,
+  "requirements": [
+    "Each of the 27 cells uses a fresh Node observer and native runtime process, an exact private fixture clone, and a fresh compiler cache. Cells are sequential in repetition/preset/rotated-mode order; OS cache and user power mode remain unchanged.",
+    "Advance exactly 108 ordered single Ticks, input:neutral/value=tick%5. Preserve all returned committed records, including script state/random/events and component deltas. Compare complete records across modes/repetitions for each preset and compare all final selected observable components at Tick108.",
+    "Before the deliberately refused checkpoint, capture final native component values and actual projection counters. Non-projection modes must own no projection; projection mode must own actual components. All owners must retire on close.",
+    "Assert SDK_PHYSICS_SAVE_UNAVAILABLE for the complete solver checkpoint, retaining the actual error code. This refusal is a negative capability check and never establishes solver persistence, full solver state equality or rollback. The original 27 failed cases stay immutable.",
+    "Preserve original ordered-Tick, native timing/SDK counter selection, one compilation, unchanged per-Tick source work and exact source restoration assertions. No production changes and no new observation protocol.",
+    "Measure each request with the same outside wall/parent CPU bracket in every mode; persist raw receipts only after the cell. Record opening/closing separately. No forced GC, adaptive warmup, discarded samples, pooled modes or favorable reruns.",
+    "Report each independent 100-sample P50/P95/max and within-repetition absolute/relative contrasts. These measure selected headless observer paths; no numeric equivalence tolerance is invented. Full MCP/GUI sampler disturbance, memory and round qualification remain separate."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

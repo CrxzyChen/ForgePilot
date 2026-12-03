@@ -1,0 +1,15 @@
+{
+  "acceptanceId": "P59-02",
+  "revision": "native-sdk-access-counters/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Rust host diagnostics for component QuickJS bindings; not yet published through session protocol or capability discovery",
+  "expectations": [
+    "Count readField, writeField, readBatch, writeBatch, readView and view.read once per native binding entry, after QuickJS typed argument conversion and before scope or value validation",
+    "Count rejected and reentrant calls; each batch counts one entry regardless of item count, including empty batches",
+    "Host storage access and SDK construction do not count as guest binding calls",
+    "Counters survive tick rollback and scope expiry; newly opened or restored worlds start at zero; diagnostics are excluded from checkpoints",
+    "Use fixed-size allocation-free counters; saturate at the JSON-safe integer maximum and expose an explicit overflow flag without changing gameplay behavior",
+    "Preserve scope checks, permissions, value isolation, batch atomicity and getter reentrancy"
+  ],
+  "command": "cargo test --locked -p ai-game-script-host --lib native_components"
+}

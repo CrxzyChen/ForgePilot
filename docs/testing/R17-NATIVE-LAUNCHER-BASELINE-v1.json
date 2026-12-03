@@ -1,0 +1,22 @@
+{
+  "identity": "r17-native-launcher-baseline/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "baselineProfile": "docs/testing/R17-CONTROL-PHASE-BASELINE-v2.json",
+  "baselineActor": {"path": "scripts/engine/measure-r17-control-phases-v2.mjs", "sha256": "f2f1f67f62babe6038bfcab40169f7e519a8792290545271f0d360b6ea047b16"},
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "originalCases": ["P87-02-C3", "P88-01-C1", "P88-01-C3", "P88-01-C4", "P89-02-C2"],
+  "presets": ["2d", "3d", "mixed"],
+  "warmOperations": 8,
+  "measuredOperationsPerPreset": 24,
+  "journeyCycles": 3,
+  "seed": 1701,
+  "precondition": "Run only after the active fixed18-cell Node matrix reaches COLLECTED. Do not contend with its actors, change its bound inputs, or replace its evidence.",
+  "delivery": "A private app root uses the byte-bound ordinary bundled MCP/compute/preview workers and existing kernel/world/player binaries. Build aigame-mcp from current Cargo sources into an isolated target directory. Use the production engineMcpLaunch with the repository Electron executable and actual Rust launcher, project cwd and --project dot. Rust supplies ELECTRON_RUN_AS_NODE. Record exact paths, hashes, PID, safe launch configuration and Electron/Node/V8 versions. No installation, package release, user-client restart or claim of an installed distributable.",
+  "measurement": "Retain the original phase actor assertions and operation recipe: 8 warm forward changes plus exact reviewed inverses,24 measured forward changes plus exact reviewed inverses,three cycles and human source oracle per preset. Query,proposal,apply,forward and restoration times include ordinary request completion and observer checks. Keep all failures, startup and maxima; report original P95<=1000ms as a regression target only. No extra warmup, forced GC, overhead subtraction or selected best run.",
+  "observerLimits": {"perRequestMs": 30000, "perClientWireBytes": 33554432, "normalCloseObservationMs": 5000},
+  "failureHandling": "Request failures remain failures. Emergency cleanup may terminate only the spawned launcher process tree. A forced exit is not normal retirement or a2s product cancellation pass. Observer deadlines do not relax original cold60s/cancel2s product budgets.",
+  "missingDimensions": ["100 measured samples and three independent runs for this exact runtime entry", "Installed release distribution", "Human desktop timing", "Broader queries and build/replay", "Internal phase partition", "Observer overhead equivalence", "Memory retention and complete descendant retirement", "Full R16/R17/R18 qualification"],
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

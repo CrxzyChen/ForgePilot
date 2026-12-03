@@ -1,0 +1,80 @@
+{
+  "identity": "n08-render-worker-task/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-client.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-task-before-2fty2tje\\viewport-worker-client.ts",
+      "sha256": "971016c9fea4830decca491edf0c5dd88b67048e694aee2c8ba212f87acabc7c"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-content.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-task-before-2fty2tje\\viewport-worker-content.ts",
+      "sha256": "7734ea65302ff3c81f76cc74e9068a9bdbebfa1d3203fe65b1a0dadf50a519df"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-images.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-task-before-2fty2tje\\viewport-worker-images.ts",
+      "sha256": "069e5f29bf4a705fd8492c518247c89d1f9f95a25d38e533bc5fe006e2eb52b4"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-observation.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-task-before-2fty2tje\\viewport-worker-observation.ts",
+      "sha256": "420b3621bcfe6163b6d4d51f8e307052ec2c1be2a5637abfff8d7dbf649d3841"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-picture-consumer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-task-before-2fty2tje\\viewport-worker-picture-consumer.ts",
+      "sha256": "afc7dc02a4c3374fdab8764213d1c11698f357d493052a57a0b10258eebb7053"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-presenter.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-task-before-2fty2tje\\viewport-worker-presenter.ts",
+      "sha256": "14456296617bf89518e75f50c841844402a90c41db5ba928323c9f9d32fad825"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-protocol.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-task-before-2fty2tje\\viewport-worker-protocol.ts",
+      "sha256": "b50e7c3ad6017cd042ea8eaae32e41dfafbbe57ed57b86295dbcf87ffc6dad60"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-resource-packet.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-task-before-2fty2tje\\viewport-worker-resource-packet.ts",
+      "sha256": "0a03e12cfc2172d95cef3cdeeb8c83d66a4d721d61a9e3a6f4d24180bc943d7f"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-server.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-task-before-2fty2tje\\viewport-worker-server.ts",
+      "sha256": "88385992f17111a184550bbd4d72c395b88bb6961725c7f3f1ef2a2c24dff16a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-render.worker.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-task-before-2fty2tje\\viewport-render.worker.ts",
+      "sha256": "11ba0a9d36e9b17c65fd8608e38a134e785c5142061c93bfa5d06a862d25a790"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-task-before-2fty2tje\\EngineViewport.tsx",
+      "sha256": "17f8427aaa0e9708fc75256b9586db0f64cb60a98c6afa654e050e9e5ac7c543"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-task-before-2fty2tje\\webgl3d-renderer.ts",
+      "sha256": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-draw-observation.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-worker-task-before-2fty2tje\\viewport-draw-observation.ts",
+      "sha256": "84cd468502d61a4769c032a19f009c99aace820d12a1a6379d68be43723566c1"
+    }
+  ],
+  "baseline": {
+    "candidate": 137.1015,
+    "control": 114.4187,
+    "repeat": 152.6965,
+    "retained": false
+  },
+  "change": "Worker private OffscreenCanvas frame callback uses bounded task ownership instead of display RAF. Host visible bitmap and matching overlay still publish in one RAF; existing input, workload, context options, one outstanding picture and two preparation tasks remain unchanged.",
+  "retention": "Candidate/control/candidate-repeat; both candidate P95 must improve at least 5ms against direct control; 100ms qualification separately. Failed default restored to pre-channel EngineViewport.",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,10 @@
+{
+  "identity": "r16-release-audio-observation-endpoint/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "parent": "docs/testing/R16-PLAYER-AUDIO-OBSERVATION-ENDPOINT.json",
+  "method": "Run three sequential off/on pairs of the existing ordinary 700-tick,32-voice SDK audio journey on the current Release Player. Reuse the unmodified capture-r16-player-audio-journey.py helper and WASAPI packet observer. The only paired Player CLI difference is --native-audio-cursor-trace; the input trace and device stdio remain enabled in both arms. Do not build or run checks concurrently with capture.",
+  "bindings": "Verify every original public-audio fixture, observer and Release build binding. The sole permitted historical mismatch is studio/runtime-host/adapters/native-runtime-client.ts: this Node host adapter is not loaded by the standalone native Player worker. Record both hashes and receipts; all native Cargo/Rust/resources/package/binary bindings must still match. Historical receipts are not relabeled current.",
+  "acceptance": "Every arm must finish and retire its owned Player and observer; preserve raw PCM, packets, committed ticks and clock bridges. Apply all fifteen original signal-analysis cases unchanged, including prelaunch silence, continuity, clock bounds and twelve frozen action windows. For enabled arms apply the original lifecycle-v2 control-clock audit. Compare exact endpoint identity/format and frozen expected gains between arms, with nonoverlapping QPC capture intervals. Preserve every failed arm and do not retry or alter thresholds.",
+  "limits": "Release executable and repeated signal/semantic evidence only; not Release CPU/GPU performance, exact cross-parent waveform phase, all-observers-off, physical endpoint replacement/unplug, 144 DPI,30-cycle residency or full R16 qualification. The unchanged helper's historical debug scope label is retained in raw output; wrapper receipts explicitly bind the actual Release command. No OS settings, build, installation, publication or product change.",
+  "qualification": "NOT_RUN"
+}

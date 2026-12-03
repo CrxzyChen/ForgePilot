@@ -1,0 +1,31 @@
+{
+  "identity": "n08-private-actor-control-lifetime/1",
+  "status": "FROZEN_BEFORE_REPAIR",
+  "parent": "docs/development/contracts/N08-PRIVATE-ACTOR-CONTROL-REUSE.json",
+  "failure": "D:\\game-creator\\artifacts\\engine-functional\\N08\\actor-control-reuse\\run-YwNiDK\\result.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-animation-control-cache.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\N08\\actor-control-reuse\\run-YwNiDK\\studio-animation-control-cache.ts",
+      "sha256": "1eae4982b9d5f4347ccc5c04628e9db75b6e5f2f938c8b8a4301b6d814f2048d"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\selected-animation-actors.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\N08\\actor-control-reuse\\run-YwNiDK\\selected-animation-actors.ts",
+      "sha256": "0bc27cc2c02f6c0b2282f459f7c70e2357f237dc5cadc4bbad281dac47fe319a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\N08\\actor-control-reuse\\run-YwNiDK\\webgl3d-renderer.ts",
+      "sha256": "4616051f8695c02369e99c461e020698e4fa59a20653a5aec00c0a891f6bcbf6"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-actor-control-reuse.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\N08\\actor-control-reuse\\run-YwNiDK\\check-actor-control-reuse.mjs",
+      "sha256": "00c4547c4f35a8d444e612b72be1cabbc0c084a38311eea6462397391b18d094"
+    }
+  ],
+  "observed": "137snapshots/17536parts exact actor values pass; cache reaches1096rows/4192296B; parsed2180/reused15356 fails provisional10x test assumption. Current typecheck also rejects sourceHash on nonselected union.",
+  "change": "Per-call current-frame visit identity and finally pruning release unused binding keys/control entries. Ordinary renderer calls cache.actors so every outcome prunes; generation/device clears remain. Same4096rows/4MiB, no increased budget. Current native proof derives expected hits from actual private binding identities in preceding frame and verifies exact parse/reuse totals, replacing unsupported10x expectation while retaining its failure. Narrow preparation/control type to selected1.9 after unchanged schema check.",
+  "required": "Same original/full functional assertions and fixed100ms input budget; cold/hit/inactive/changed/malformed/current-frame pruning/clear tests plus actual current native frame membership counts."
+}

@@ -1,0 +1,18 @@
+{
+  "identity": "glyph-raster-owner-pairs/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "task": "N08-01",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-K8ABVo/candidate.json",
+  "failure": "artifacts/engine-product/N08/studio-startup-memory-matrix-f4zl1l1q/result.json",
+  "owners": "artifacts/engine-product/N08/studio-owner-failure-tbadmu0o/result.json",
+  "baseline": "Two complete windows: first PASS, second FAIL, third NOT_RUN. All 78 lifetimes/9360 frames and 12200 complete samples passed coverage and functional assertions. Second-window DPI2 tree slope 39.8876953125 MiB and positive-owner slope 37.6123046875 exceed 30.72; GPU slope 24.6630859375 and renderer slope 12.91015625. DPI1.5 positive-owner endpoint 30.7578125 also exceeds budget. Peak remains within budget. Legacy performance.memory reports the same rounded/cached values every cycle and cannot attribute renderer-private growth.",
+  "question": "Under the current glyph-only CPU raster candidate, separate renderer JS/DOM/native/bitmap retention, GPU active resources and allocator reservation across the failed DPI2 group. Do not infer allocator causes from OS role growth or constant legacy heap values.",
+  "boundaries": [7, 19, 37],
+  "phases": ["before-close", "after-close"],
+  "collection": "Reuse the exact second failed actor, all original 39 lifetimes/4680 frames/40 assertions/audio32/retirement/deadlines. The actual ordinary fixture is 20 rows and 24 UI nodes. Add only six separately sealed deterministic:false detailed memory-infra dumps at the fixed phase boundaries. No heap sampling, GC, purge, added idle/warmup, product change or numeric retry.",
+  "observation": "Keep the tested phase-addressable observer algorithm, 32 MiB trace limit, 1 MiB reads, 15-second command/seal deadline and 1200-second workload timeout. Only selected cycle IDs change. Preserve required Browser/Tab/GPU providers, native PID/birth, actual Runtime.getHeapUsage, DOM counters, geometry and alias graph. Missing providers/dumps remain explicit failures.",
+  "preflight": "Actual six sealed traces plus failed-dump INCOMPLETE case, unknown/out-of-order/duplicate phase rejection. Collection starts only after this passes.",
+  "analysis": "Check every input hash and original completion. Compare same-phase endpoints and before/after Stop. Do not sum overlapping allocator subtrees or shared-image aliases, and do not equate these dumps to exact private-commit accounting.",
+  "qualification": "DIAGNOSTIC_ONLY",
+  "limitations": ["Tracing changes allocation/timing and cannot qualify N08-01 or erase its numeric failure.", "Listening remains deferred. No install/publication/active-client replacement."]
+}

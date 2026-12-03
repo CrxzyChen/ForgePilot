@@ -1,0 +1,42 @@
+{
+  "identity": "r15-selected-studio-skin-output/2",
+  "parent": "r15-render-animation/1",
+  "task": "P82-01",
+  "frozen": true,
+  "remainingDecisions": [],
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "failureEvidence": {
+    "longAttempt": "artifacts/engine-functional/R15/studio-frame-before/run-3mYmGr/result.json",
+    "longAttemptResult": "FAIL: Electron process timeout180s; no completed600-frame measurement or performance acceptance",
+    "shortDiagnostic": "artifacts/engine-functional/R15/studio-frame-diagnostic/run-7iBDCU/result.json",
+    "shortScope": "Full512 static/32 actors x4parts,9 authoritative walk ticks150..158; diagnostic only, not600-frame qualification",
+    "observed": "128 actual GPU skinner allocations,128 deformations/readbacks per refreshed full pose;1024 deformations/readbacks through Tick158. Representative refresh handlers61..70ms; held handlers18..26ms. Long baseline continues separately with unchanged work and budgets."
+  },
+  "selection": "Private ordinary Studio WebGL2 output ownership for derived1.9 only. No SDK/content schema or controller capability addition. Existing advanced and1.8 paths preserve their validation and behavior.",
+  "inputs": "A cold, private input owner copies a successfully admitted preview part's128-byte vertex input and bone mapping. Its opaque identity includes the particular verified source/model preview generation and semantic skin/part. The copied input cannot be replaced or mutated through returned public arrays. New preview objects, revisions or parts receive new owners. Public hashes, drawable IDs, ticks and caller-provided mutable byte arrays alone never establish equivalence.",
+  "reuse": "Pool is scoped to one WebGL2 context and presenter generation. Reuse requires the same private immutable input owner and all exact float32 palette bits after finite/size/affine validation. Equal GPU outputs do not merge authoritative actor identities, clocks or cadence decisions. Current binding/source/model/skin/clock checks precede both held and pooled reuse. No approximation, quantization, dropped bones or cross-context reuse.",
+  "output": "Each immutable input owner holds one stable WebGlSkinner kernel with original influence validation, input/palette/program/default-output storage. Each published pose row owns an additional immutable output buffer and verified exact bounds. New row uses the original shader to perform actual transform feedback into its owned buffer, actual readback and original tangent/coordinate/bounds validation before publication. A published output is never updated in place. Kernel palette/work state may change between sequential submissions but never aliases a published pose output. Different palettes get separate rows while prior consumers keep their buffers.",
+  "lifetime": "Drawable parts hold counted leases. Replacement acquires validated new rows before releasing old leases; failure disposes newly acquired temporary rows and never publishes partial output. Last output lease release disposes that buffer and removes its exact key. Last live output of an input owner releases its kernel and copied input. No unleased GPU output history is retained. Removed drawable/resource, session/scene/generation change, context recovery and unmount release leases. Context teardown disposes kernels and buffers once; later lease release is inert.",
+  "budgets": {
+    "liveOutputsPerContext": 256,
+    "gpuPayloadBytesPerContext": 268435456,
+    "cpuInputBytesPerContext": 67108864,
+    "pressure": "Reject before new GPU allocation with an explicit error; never evict or overwrite leased outputs. Existing combined viewport256MiB gate remains authoritative and its conservative estimate is not claimed as measured allocation.",
+    "liveInputKernelsPerContext": 256
+  },
+  "observations": "Original allocations counter continues to count actual successful WebGlSkinner kernel constructions, matching its previous meaning; it is not output-buffer count. Report outputBufferAllocations separately as actual successfully allocated extra output buffers. Report actual transform-feedback updates/readbacks/pooled reuse, resident unique outputs/input kernels, immutable copied CPU inputs and numeric GPU storage separately from logical drawable count/held-pose reuse. Count kernel default-output/input/palette storage plus every leased output buffer exactly once. Payload excludes driver RSS and shader memory. CPU input accounting includes both pool input and kernel baseInput copies.",
+  "validation": [
+    "Real WebGL2 equal-input/equal-palette consumers share immutable buffers and bounds; different palette/input/context/generation misses and independent held consumers remain unchanged",
+    "Nonfinite/nonaffine/wrong-size palettes reject even when similar cached rows exist; malformed cold input and GPU/readback failure never publish a row",
+    "Pressure, failed replacement, last release and teardown dispose exactly once without damaging other consumers",
+    "Original full512/32x4 short Studio/Player pixel parity and original selected cadence/resource integrity cases remain unchanged",
+    "Unchanged120warm600 measured frames x3 real ordinary viewport measurement records successes and budget failures; GPU timestamp/RSS/input/full controller3 journey remain explicit separate qualifications",
+    "Original selected Studio one-actor cadence test executes unchanged:4 actual kernel constructions across27 captures; output-buffer allocation count stays distinct and honest, and static final refresh adds no output allocation/update/readback"
+  ],
+  "acceptance": "Partial P82-01 performance construction only. A short diagnostic or pool counter reduction cannot accept P82, R15, controller3, stable60FPS, complete Studio performance or R18. Frozen parent workload/budgets are unchanged.",
+  "supersedes": {
+    "identity": "r15-selected-studio-skin-output/1",
+    "baseline": "artifacts/engine-functional/R15/studio-skin-output-before/run-Uoo8NG/result.json",
+    "reason": "Before integration, original one-actor cadence test requires4 actual WebGlSkinner allocations across27 captures. Allocate one stable input/program kernel per immutable input, and separate immutable leased output buffers; preserve that original identity/assertion and instrument actual output buffer allocations separately. Version1 was never integrated into the ordinary renderer."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "identity": "n08-binding-admission-sharing/1",
+  "task": "N08-02",
+  "scope": "Reuse successful full animation binding admission only within one synchronous NativeAnimationProjection.withSharedClocks pass, for the exact same clock and static source/skin tuple.",
+  "authority": "Game IR and committed clock values remain authoritative. No public SDK, numeric precision, scheduler or fixture change.",
+  "ownership": "A scope owns detached admitted bindings. Each binding call returns independent mutable state and speed records. No returned record seeds the cache.",
+  "key": ["world identity", "world tick", "clock object", "clock component", "source path", "source hash", "skin ID", "projection selected-residency version"],
+  "capacity": "At most the projection's 4096 admitted static bindings per scope; scope released in finally. No historical Tick retention.",
+  "invalidation": ["new scope even at same Tick", "world mismatch", "Tick mismatch", "nested scope restoration", "scope success or exception"],
+  "failures": "Original parser validates every distinct tuple before cache insertion. Invalid first reads never seed either clock or binding reuse. Unscoped reads retain original observation and complete parsing behavior.",
+  "validation": ["all existing clock-sharing assertions unchanged", "identical and distinct skins/sources/clocks", "mutation isolation and malformed bindings", "frozen-before versus current full 450-Tick render/audio/UI/state equality using current Release", "ordinary window continuous warmup with original workload and overload guard"],
+  "qualification": "NOT_RUN; source work reduction or diagnostic profiles alone do not meet N08-02 acceptance."
+}

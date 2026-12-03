@@ -1,0 +1,24 @@
+{
+  "identity": "r17-mcp-write-transport/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "cases": [
+    "small-commit-lost-response",
+    "paged-commit-lost-response",
+    "failed-output-before-apply"
+  ],
+  "sizes": [
+    64,
+    140000,
+    140000
+  ],
+  "limits": {
+    "retirementMs": 15000,
+    "caseMs": 60000
+  },
+  "delivery": "Existing byte-bound current private Rust/Electron bundle; production engineMcpLaunch. Three fresh neutral2d projects; exact complete review on original connection, reconnect through a new actual launcher.",
+  "faults": "For committed cases, destroy parent stdout read handle before sending the fully reviewed change.apply request, forcing actual response write failure. For pre-dispatch case, pause parent stdout and burst8 existing2MiB report reads; only after terminal diagnostic attempt apply. Never drain blocked pipe before launcher OS exit. No fake write callback, permission bypass or artificial success.",
+  "expected": "Lost response does not undo a committed write: reconnect must recover applied state, exact after bytes and one bound durable apply receipt. Duplicate apply must reject without new transaction. Apply after known failed output cannot create a transaction; old paged review proof from failed connection is invalid on reconnect. Fresh complete review then apply works. Explicit reviewed inverse restores exact initial authoring source in each case. Sampled product descendants retire; no claim of in-flight transactional interruption or general rollback. Source-side artifact and complete raw wire/process evidence retained.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

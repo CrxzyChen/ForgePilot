@@ -1,0 +1,20 @@
+{
+  "identity": "r16-glyph-constructor-cleanup/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": "artifacts/engine-functional/r16-glyph-constructor-cleanup/original.ts",
+  "sha256": "96c2ea2b2813c0fdcb9a0c6ac2cd56e68cfeb7a3e815c18578712c48e0dd440f",
+  "candidate": "artifacts/engine-functional/r16-glyph-constructor-cleanup/candidate.ts",
+  "candidateSha256": "33cf81470dfb70f3a4c3e643815be533f12727d348e7f6dab4618931d83390ba",
+  "product": "studio/electron/renderer/native-ui-glyph-cache-v2.ts",
+  "before": "    this.#measure.font = `100px \"${family}\"`;\n    const metrics = this.#measure.measureText('国Ag');\n    // UI size is logical ascent+descent, as in the native host's scaled face.\n    this.#fontScale =\n      100 / (metrics.fontBoundingBoxAscent + metrics.fontBoundingBoxDescent);\n    if (!Number.isFinite(this.#fontScale) || this.#fontScale <= 0)\n      throw Error('NATIVE_UI_GLYPH_GEOMETRY');",
+  "after": "    try {\n      this.#measure.font = `100px \"${family}\"`;\n      const metrics = this.#measure.measureText('国Ag');\n      // UI size is logical ascent+descent, as in the native host's scaled face.\n      this.#fontScale =\n        100 / (metrics.fontBoundingBoxAscent + metrics.fontBoundingBoxDescent);\n      if (!Number.isFinite(this.#fontScale) || this.#fontScale <= 0)\n        throw Error('NATIVE_UI_GLYPH_GEOMETRY');\n    } catch (error) {\n      // Failed construction has no owner that can call dispose().\n      this.#measure.canvas.width = 0;\n      this.#measure.canvas.height = 0;\n      this.#raster.canvas.width = 0;\n      this.#raster.canvas.height = 0;\n      throw error;\n    }",
+  "scope": "Only constructor font assignment, measureText and invalid metrics failures reset both already-created private native canvases and rethrow the same error. Successful constructor body unchanged. No pooling; field-initializer context creation failures outside this scope.",
+  "cases": [
+    "Native font setter/measureText thrown object identity preserved; NaN/infinite/zero/negative geometry rejected with original error.",
+    "All six failed constructors leave both retained contexts0x0/defaultfont.",
+    "Unrelated live owner pixels/context state/work unaffected and subsequent independent constructor recovers.",
+    "Original8 glyph metric/bitmap cases and three DPI exact images unchanged."
+  ],
+  "qualification": "NOT_RUN",
+  "rss": "Exceptional-path correctness only. No successful-lifecycle RSS benefit claimed; original full process-tree budget failures remain."
+}

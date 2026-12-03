@@ -1,0 +1,17 @@
+{
+  "identity": "r17-fixed-history-review-evidence-correction/1",
+  "scope": "Post-measurement evidence bookkeeping only; original reports and journals remain immutable. No business rerun, threshold change or formal admission.",
+  "collector": {
+    "path": "scripts/engine/check-r17-fixed-history-review-lifecycle.mjs",
+    "beforeSha256": "3205b8868e46c1ed11af9c1b37f6b38d9527add5a972c9b71f22a80ea437ed98",
+    "afterSha256": "3c0c8bc938580b37fb86506d8302d90b7839336991f62f1cec25ce3ac7046791",
+    "change": "Normalize both paths with resolve before excluding result.json from its own artifact manifest. The historical entries must match the exact reconstructed initial RUNNING payload; all other artifact hashes remain mandatory. Each historical collector binding is checked against its frozen source copy and this one-line correction."
+  },
+  "historicalResults": [
+    "artifacts/engine-functional/r17-fixed-history-review-lifecycle/baseline-meTGL8/result.json",
+    "artifacts/engine-functional/r17-fixed-history-review-lifecycle/candidate-lOZDgV/result.json"
+  ],
+  "cancellationOrder": "WorkbenchReviewFlow.action(cancel) rejects the pending request inside #cancel before its own async IPC reply settles. Group actions by request start boundaries; require page/ack/read/confirm to finish inside the request, cancellation to start inside it and finish before the next request, and every action to belong to exactly one request. All 256 request errors must be CHANGESET_REVIEW_CANCELLED and all cancellation replies successful.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

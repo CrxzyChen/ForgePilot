@@ -1,0 +1,14 @@
+[package]
+name = "studio-launcher"
+description = "Studio desktop startup policy and runtime lifetime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "studio-launcher"
+path = "src/main.rs"
+
+[lints]
+workspace = true

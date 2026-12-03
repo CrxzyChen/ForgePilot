@@ -1,0 +1,12 @@
+{
+  "identity": "r16-mixed-player-attached-dpi150-scenes/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parents": ["docs/testing/R16-MIXED-PLAYER-SCENE-JOURNEY.json", "docs/testing/R16-MIXED-PLAYER-SCENE-FAILURE-AUDIO.json", "docs/testing/R16-MIXED-PLAYER-DPI150-INPUT.json"],
+  "scope": "Current ordinary Release Project10/GameSDK2 UI200/audio32 native-player/16. Original22normal scene phases plus two exact terminal image failure cases and two separately identified instrumented failure-audio cases on an already attached actual144DPI monitor. No OS display changes.",
+  "specialization": "Reuse original helpers and initial owned-window placement wrapper. Only replace exact fixed DPI1 assertion with1.5 and fixed1280x720physical-client assertion with1920x1080. All original actions,expected vectors,resource errors,exit status,empty stdout in original failures,byte restoration and cleanup assertions stay unchanged. Require exactly one occurrence of each specialized geometry assertion before execution.",
+  "normal": "Four same-parent main/next replacements,five sessions,120committedTicks in each,9accepted physical-window semantic decisions commit once.160unique audio cursors;all old-session stops precede any new-session start. Six actual device inventory brackets preserve hostSession/endpoint/generation1.",
+  "failureAudio": "Two original failures keep empty stdout. Two separate observed failures retire64cursors total,preserve incomplete failed-session status and exact native diagnostic,retired=true,clockFailed=false,truncated=false. Never relabel failed sessions successful.",
+  "evidence": "Current source/build/compiler/resource hash closure,PIDbirth,actual GetDpiForWindow144 and monitor-contained geometry,all original24phase identities/vectors,scaled composed image quadrants and terminal cleanup. Preserve every failure. Audit placement specialization separately from gameplay assertions.",
+  "limits": "Posted window functional paths only. No physical hardware input,200%DPI,source export/reopen,30same-parent lifecycle,endpoint continuity or performance/full-round qualification.",
+  "qualification": "NOT_RUN"
+}

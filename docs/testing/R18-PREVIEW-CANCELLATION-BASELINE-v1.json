@@ -1,0 +1,14 @@
+{
+  "identity": "r18-preview-cancellation-baseline/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "originalCases": ["P91-01-C2", "P92-01-C3"],
+  "source": "artifacts/engine-functional/r18-workbench-journey/run-hcrdXs/observations.json",
+  "presets": ["3d", "mixed"],
+  "scope": "Actual full-size combined controller resource preparation behind the existing main-process request owner. Hold delivery of two actual completed resource results to deterministically fill the16-slot queue. Verify duplicate/overload/foreign-owner cancellation, queued cancellation, workspace retirement, stale result rejection, slot recovery and unchanged authored source.",
+  "reasonExistingEvidenceInsufficient": "Existing owner/loader tests did not exercise the combined controller/UI2 resources that just exposed the installed-backend omission. This checks that resource recovery keeps the existing ownership and capacity contract.",
+  "limits": { "active": 2, "pending": 16, "observerTimeoutMs": 30000 },
+  "stopCondition": "One complete owner/queue lifecycle per3d/mixed with two initial and two recovery resource preparations each. No retries or performance sampling.",
+  "exclusions": ["2D has no full controller resource; do not invent support.", "Controlled delay is after actual resource completion, not proof of native in-flight worker interruption.", "No GUI, GPU, audio-device, full-case or long-run qualification."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

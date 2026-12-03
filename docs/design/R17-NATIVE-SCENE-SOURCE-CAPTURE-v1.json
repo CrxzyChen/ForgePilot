@@ -1,0 +1,21 @@
+{
+  "identity": "r17-native-scene-source-capture/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "scope": "Capture a bounded internal scene-source DTO from the compiler's existing admitted read. This is a prerequisite for source-index delivery, not Player admission, a public SDK capability, an upload event or full file/field/Tick attribution.",
+  "definition": "NativeCompiledDefinition.sceneSource has exactly format=native-scene-source/1, sceneId, path and sourceSha256. The source path and ID match the fully admitted scene; SHA256 comes from the same dependency read that supplied the parsed scene bytes. Preserve the actual raw bytes' hash, including whitespace. Do not independently reread, serialize the parsed scene to hash, retain a raw scene buffer, add a second whole-source hashing pass or infer a path from an ID.",
+  "ownership": "Public project preparation returns independent mutable DTOs. Session preparation retains metadata in its existing bounded definition owner; the value walk must charge and freeze the DTO along with the definition. Reuse validates original dependency contents and backend identity. Same-length content edits with restored mtime invalidate both the definition and its source hash. No new cache or history.",
+  "bounds": "Preserve existing 64MiB scene admission, at most four cached definitions and 8MiB total charged cache. Added metadata is charged by the existing retained-value walk, not a separate allowance; oversized definitions remain caller-owned. No raw source bytes survive in the DTO or cache.",
+  "admission": "Keep full existing Scene and project admission and source-revision checks. Failed preparation returns no source metadata. Selected manifest paths remain independent from scene IDs; multiple manifests may select distinct files with identical scene IDs. Source-index assembly and runtime binding remain separate, exact-selector operations.",
+  "acceptance": [
+    "Freeze four cases and preserve their missing-sceneSource failure baseline before modifying compiler/contracts.",
+    "All three current R17 authoring fixtures: compare exact raw source SHA256, path and admitted Scene ID; preserve original sources.",
+    "Whitespace-only source change preserves semantic Scene but changes raw source hash and project revision. Original bytes and timestamps are restored after each check.",
+    "Two manifests and distinct scene files with the same Scene ID retain distinct paths/hashes; no scene-ID path inference or alias fallback.",
+    "Public DTO mutation does not affect another preparation; session DTO is frozen and reused only while source contents match. Same-size/restored-mtime edit invalidates cached metadata; restored source re-admits. Original cache bounds remain unchanged.",
+    "Run existing cache/replay admission regression and relevant compiler/contracts/dependency checks. Record failures and skips explicitly. No full cold matrix rerun solely for metadata checks; retain its exact prior source applicability."
+  ],
+  "downstream": "Version and implement package/preview source-index delivery, Player admission and scene/save lifecycle binding, stable component identities, actual upload events, file/field/Tick lookup and host/UI vertical journeys separately. This capture alone does not make any of them available.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

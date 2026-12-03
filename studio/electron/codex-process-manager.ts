@@ -1,10 +1,17 @@
+import { engineMcpLaunch } from './engine-mcp-launch.ts';
 import { EventEmitter } from 'node:events';
-import {
-  projectActivity,
-  reduceFeedback,
-  type CopilotFeedback,
-  type CopilotActivity,
-} from './copilot-activity.ts';
+import type { DevelopmentPolicy } from '../settings/development-policy-service.ts';
+import { developmentExecutionPolicy, nativePermissionConfig, permissionFromCodex, type DevelopmentPermission, type NativePermissionMode } from './development-execution-policy.ts';
+import { prepareCopilotProjectInput, type CopilotProjectAttachment } from './copilot-project-input.ts';
+type PreparedCopilotInput = Awaited<
+  ReturnType<typeof prepareCopilotProjectInput>
+>;
+import { readCopilotThreadPreference, writeCopilotThreadPreference, preferenceMatchesServer } from './copilot-thread-preferences.ts';
+import { reconcileCopilotThreadConfiguration, type CopilotThreadConfiguration } from './copilot-thread-configuration.ts';
+import { selectCopilotModel, copilotGoalSelectionLock, assertCopilotEffort, assertCopilotInputModalities, reconcileCopilotSelection, captureCopilotTurnSelection, shouldRefreshCopilotCatalog, type CopilotTurnSelection } from './copilot-model-selection.ts';
+import { stopCapturedCodexGoal } from './codex-goal-stop.ts';
+import { createMcpThreadBinding, bindMcpThread } from '../workspace/mcp-thread-binding.ts';
+import { projectActivity, reduceFeedback, type CopilotFeedback, type CopilotActivity } from './copilot-activity.ts';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
@@ -25,10 +32,7 @@ import type { ThreadGoalClearResponse } from '../../generated/codex-app-server/v
 import type { JsonValue } from '../../generated/codex-app-server/serde_json/JsonValue.ts';
 import type { McpServerElicitationRequestParams } from '../../generated/codex-app-server/v2/McpServerElicitationRequestParams.ts';
 import { CodexAppServerClient } from '../server/codex-app-server-client.ts';
-import {
-  resolveBundledCodexSidecar,
-  type CodexSidecarLaunch,
-} from '../server/codex-sidecar-resolver.ts';
+import { resolveBundledCodexSidecar, type CodexSidecarLaunch } from '../server/codex-sidecar-resolver.ts';
 import type { CompletionRun } from '../workspace/completion-run-service.ts';
 
 export type CodexProcessStatus =
@@ -45,6 +49,7 @@ export type CodexApproval = {
   reason: string | null;
   itemId: string | null;
   canAccept?: boolean;
+  permissions?: import('../../generated/codex-app-server/v2/RequestPermissionProfile.ts').RequestPermissionProfile;
   elicitation?: McpServerElicitationRequestParams;
 };
 
@@ -59,6 +64,8 @@ export type CodexTurnState = {
   id: string;
   mode: CodexTurnMode;
   prompt: string;
+  /** Requested configuration, not a claim of server-confirmed effective values. */
+  requestSelection?: CopilotTurnSelection | null;
   status: 'inProgress' | 'completed' | 'interrupted' | 'failed';
   text: string;
   activities: string[];
@@ -100,6 +107,7 @@ export type CodexStudioState = {
   requiresOpenaiAuth: boolean;
   threadId: string | null;
   model: string | null;
+  threadConfiguration?: CopilotThreadConfiguration | null;
   models: Array<
     Pick<
       Model,
@@ -112,7 +120,25 @@ export type CodexStudioState = {
     >
   >;
   reasoningEffort: string;
-  permission: 'read-only' | 'on-request';
+  modelSelectionNotice?: string | null;
+  modelCatalog?: {
+    status:
+      | 'loading'
+      | 'fresh'
+      | 'stale'
+      | 'error'
+      | 'unauthenticated'
+      | 'empty';
+    epoch: number;
+    revision: number;
+    fetchedAt: number | null;
+    error: string | null;
+    models: Model[];
+    source: 'codex-app-server/model/list';
+  };
+  permission: DevelopmentPermission;
+  permissionPending?: boolean;
+  developmentPolicy?: DevelopmentPolicy;
   conversations: CodexConversationSummary[];
   transcript: CodexTranscriptEntry[];
   history?: { hasMore: boolean; loading: boolean };
@@ -322,26 +348,88 @@ export class CodexProcessManager {
   #client: CodexAppServerClient | null = null;
   #state = initialState();
   #generation = 0;
+  #conversationRequest = 0;
   #stopping = false;
   #restartAttempted = false;
   #mcpEnabled = true;
   #projectSkillsEnabled = true;
   #assetBrokerConnection: AssetBrokerConnection | null = null;
   #messageStream = new StudioAgentMessageStream();
-  #requestedTurn: { mode: CodexTurnMode; prompt: string } | null = null;
+  #turnSubmission: object | null = null;
+  #goalControlEpoch = 0;
+  #requestedTurn: {
+    mode: CodexTurnMode;
+    prompt: string;
+    selection: CopilotTurnSelection;
+    input: PreparedCopilotInput;
+  } | null = null;
+  // Keep image bytes out of renderer state and retain only the latest submitted turn.
+  #turnInputSnapshot: {
+    threadId: string;
+    projectRoot: string;
+    turnId: string;
+    value: PreparedCopilotInput;
+  } | null = null;
   #historyThreadId: string | null = null;
   #historyTurns: Turn[] = [];
   #historyCursor: string | null = null;
   #historyLoaded = false;
   #historyLoadingOlder = false;
   #historyRefresh = 0;
+  #catalogEpoch = 0;
+  #catalogRevision = 0;
+  #catalogFlight: Promise<void> | null = null;
+  #accountRefresh: {
+    generation: number;
+    client: CodexAppServerClient;
+    promise: Promise<void>;
+  } | null = null;
+  #defaultReasoningEffort = 'medium';
+
+  #invalidateModelCatalog(): void {
+    this.#conversationRequest++;
+    this.#patch({ threadConfiguration: null });
+    this.#turnSubmission = null;
+    this.#requestedTurn = null;
+    this.#turnInputSnapshot = null;
+    this.#catalogEpoch++;
+    this.#catalogFlight = null;
+    this.#patch({
+      models: [],
+      modelCatalog: {
+        status: 'unauthenticated',
+        epoch: this.#catalogEpoch,
+        revision: this.#catalogRevision,
+        fetchedAt: null,
+        error: null,
+        models: [],
+        source: 'codex-app-server/model/list',
+      },
+    });
+  }
+
+  async refreshModels(
+    mode: 'manual' | 'if-stale' = 'manual',
+  ): Promise<CodexStudioState> {
+    if (mode !== 'manual' && mode !== 'if-stale')
+      throw new Error('无效的 Codex 目录刷新方式。');
+    if (shouldRefreshCopilotCatalog(this.#state.modelCatalog, mode))
+      await this.#refreshModels(this.#generation);
+    return this.getState();
+  }
 
   constructor(options: CodexProcessManagerOptions) {
     this.#options = options;
   }
 
   getState(): CodexStudioState {
-    return structuredClone(this.#state);
+    const state = structuredClone(this.#state);
+    if (
+      state.modelCatalog?.status === 'fresh' &&
+      shouldRefreshCopilotCatalog(state.modelCatalog, 'if-stale')
+    )
+      state.modelCatalog.status = 'stale';
+    return state;
   }
 
   setCompletionRunSnapshot(run: CompletionRun | null): void {
@@ -378,6 +466,8 @@ export class CodexProcessManager {
 
   async logout(): Promise<CodexStudioState> {
     const client = this.#requireClient();
+    this.#invalidateModelCatalog();
+    this.#patch({ account: null });
     await client.request('account/logout', undefined);
     this.#patch({
       account: null,
@@ -394,121 +484,375 @@ export class CodexProcessManager {
   async startTurn(
     mode: CodexTurnMode,
     prompt: string,
+    attachments: readonly CopilotProjectAttachment[] = [],
+    goalTokenBudget?: number | null,
+  ): Promise<CodexStudioState> {
+    return this.#submitTurn(
+      mode,
+      prompt,
+      undefined,
+      attachments,
+      undefined,
+      goalTokenBudget,
+    );
+  }
+
+  async #submitTurn(
+    mode: CodexTurnMode,
+    prompt: string,
+    retrySelection?: CopilotTurnSelection,
+    attachments: readonly CopilotProjectAttachment[] = [],
+    retryInput?: PreparedCopilotInput,
+    goalTokenBudget?: number | null,
   ): Promise<CodexStudioState> {
     const client = this.#requireClient();
     const threadId = this.#state.threadId;
     if (!threadId || !this.#state.account) {
       throw new Error('请先登录并等待项目 Codex 线程就绪。');
     }
-    if (this.#state.activeTurn?.status === 'inProgress') {
+    if (this.#state.threadConfiguration?.threadId !== threadId)
+      throw new Error('请等待当前会话的 OpenAI 模型配置完成确认。');
+    if (
+      this.#turnSubmission ||
+      this.#state.activeTurn?.status === 'inProgress'
+    ) {
       throw new Error('当前已有 Codex turn 正在执行。');
     }
     const trimmed = prompt.trim();
+    if (
+      goalTokenBudget != null &&
+      (!Number.isSafeInteger(goalTokenBudget) || goalTokenBudget <= 0)
+    )
+      throw new Error('Goal token budget 必须为正整数。');
     if (!trimmed || trimmed.length > 20_000) {
       throw new Error('Codex 请求必须为 1–20000 个字符。');
     }
-    const modeInstruction =
-      mode === 'ask'
-        ? 'Ask mode: inspect and explain only. Do not modify files or run mutating tools.'
-        : mode === 'plan'
-          ? 'Plan mode: inspect the project and produce a concrete plan or ChangeSet proposal. Do not apply project changes.'
-          : mode === 'goal'
-            ? 'Goal mode: establish and pursue a durable project goal. Maintain a visible plan, use the ai-game-engine MCP tools and project skills, and route every mutation through a human-approved ChangeSet. If a structured plan tool is unavailable, include and keep updated a STUDIO_PLAN block in your response with one line per step formatted exactly as `- [completed|in_progress|pending] step` so Studio can display execution state.'
-            : 'Agent mode: use the ai-game-engine MCP tools and project skills. Every mutation must be proposed as a ChangeSet and wait for human approval; do not write project files directly.';
-    if (mode === 'goal') {
-      if (!this.#state.goal) {
-        const response = await client.request<ThreadGoalSetResponse>(
-          'thread/goal/set',
-          { threadId, objective: trimmed, status: 'active' },
+    const turnSelection = captureCopilotTurnSelection(
+      this.#state.models,
+      retrySelection?.model ?? this.#state.model,
+      retrySelection
+        ? (retrySelection.effort ?? '')
+        : this.#state.reasoningEffort,
+      retrySelection?.catalogRevision ??
+        this.#state.modelCatalog?.revision ??
+        0,
+    );
+    assertCopilotInputModalities(
+      this.#state.modelCatalog?.models.find(
+        (model) => model.model === turnSelection.model,
+      ) ?? {},
+      ['text'],
+    );
+    const submission = {};
+    const generation = this.#generation;
+    const epoch = this.#catalogEpoch;
+    const projectRoot = this.#state.projectRoot;
+    const permission = this.#state.permission;
+    const inputModel = structuredClone(
+      this.#state.modelCatalog?.models.find(
+        (model) => model.model === turnSelection.model,
+      ) ?? {},
+    );
+    const assertCurrent = () => {
+      if (
+        this.#turnSubmission !== submission ||
+        this.#generation !== generation ||
+        this.#catalogEpoch !== epoch ||
+        this.#client !== client ||
+        this.#state.threadId !== threadId ||
+        this.#state.projectRoot !== projectRoot ||
+        !this.#state.account ||
+        this.#state.permission !== permission
+      )
+        throw new Error(
+          'Codex 提交期间账号、项目、会话或权限已改变，请在当前会话重新提交。',
         );
-        this.#patch({ goal: response.goal, goalPlan: initialGoalPlan() });
-      } else if (
-        this.#state.goal.status !== 'active' &&
-        this.#state.goal.status !== 'complete'
-      ) {
-        const response = await client.request<ThreadGoalSetResponse>(
-          'thread/goal/set',
-          { threadId, status: 'active' },
-        );
-        this.#patch({ goal: response.goal });
-      }
-    }
-    this.#messageStream = new StudioAgentMessageStream();
-    this.#requestedTurn = { mode, prompt: trimmed };
-    let response;
+    };
+    this.#turnSubmission = submission;
     try {
-      response = await client.startTurn(
-        threadId,
-        `${modeInstruction}\n\nDeveloper request:\n${trimmed}`,
-        {
-          approvalPolicy:
-            (mode === 'agent' || mode === 'goal') &&
-            this.#state.permission === 'on-request'
-              ? 'on-request'
-              : 'never',
-          sandboxPolicy:
-            mode === 'agent' || mode === 'goal'
-              ? {
-                  type: 'workspaceWrite',
-                  writableRoots: [this.#state.projectRoot ?? ''],
-                  networkAccess: false,
-                  excludeTmpdirEnvVar: false,
-                  excludeSlashTmp: false,
-                }
-              : { type: 'readOnly', networkAccess: false },
-          model: this.#state.model,
-          effort: this.#state.reasoningEffort,
-        },
+      if (!projectRoot) throw new Error('请先打开游戏项目。');
+      const prepared =
+        retryInput ??
+        (await prepareCopilotProjectInput(
+          projectRoot,
+          trimmed,
+          attachments,
+          inputModel,
+        ));
+      assertCopilotInputModalities(
+        inputModel,
+        prepared.input.some((item) => item.type === 'image')
+          ? ['text', 'image']
+          : ['text'],
       );
+      assertCurrent();
+      const modeInstruction =
+        mode === 'ask'
+          ? 'Ask mode: inspect and explain only. Do not modify files or run mutating tools.'
+          : mode === 'plan'
+            ? 'Plan mode: inspect the project and produce a concrete plan or ChangeSet proposal. Do not apply project changes.'
+            : mode === 'goal'
+              ? 'Goal mode: establish and pursue a durable project goal. Maintain a visible plan and use the ai-game-engine MCP tools and project skills. Route semantic game edits through validated ChangeSets. Inspect the returned approval status: an approved ChangeSet may be applied with change.apply under the current Codex permissions; do not request duplicate human approval. After proposing an authorized edit, inspect its diff and continue by calling change.apply with its exact proposalHash in the same task. Do not stop at the proposal or ask the user to transfer, resend, or manually apply it. Codex handles any required approval for that tool call. If the user requested only a preview, stop after previewing. Never grant or expand your own permissions or bypass preview/validation/audit/rollback. Use semantic MCP changes for game data; ordinary code and documentation may use native file tools under Codex permissions. If a structured plan tool is unavailable, include and keep updated a STUDIO_PLAN block in your response with one line per step formatted exactly as `- [completed|in_progress|pending] step` so Studio can display execution state.'
+              : 'Agent mode: use the ai-game-engine MCP tools and project skills. Semantic game edits must be proposed as validated ChangeSets. Inspect the returned approval status: an approved ChangeSet may be applied with change.apply under the current Codex permissions; do not request duplicate human approval. After proposing an authorized edit, inspect its diff and continue by calling change.apply with its exact proposalHash in the same task. Do not stop at the proposal or ask the user to transfer, resend, or manually apply it. Codex handles any required approval for that tool call. If the user requested only a preview, stop after previewing. Never grant or expand your own permissions or bypass preview/validation/audit/rollback. Use semantic MCP changes for game data; ordinary code and documentation may use native file tools under Codex permissions.';
+      if (mode === 'goal') {
+        if (!this.#state.goal) {
+          const response = await client.request<ThreadGoalSetResponse>(
+            'thread/goal/set',
+            {
+              threadId,
+              objective: trimmed,
+              status: 'active',
+              tokenBudget: goalTokenBudget ?? null,
+            },
+          );
+          assertCurrent();
+          this.#patch({ goal: response.goal, goalPlan: initialGoalPlan() });
+        } else if (
+          this.#state.goal.status !== 'active' &&
+          this.#state.goal.status !== 'complete'
+        ) {
+          const response = await client.request<ThreadGoalSetResponse>(
+            'thread/goal/set',
+            { threadId, status: 'active' },
+          );
+          assertCurrent();
+          this.#patch({ goal: response.goal });
+        }
+      }
+      assertCurrent();
+      this.#messageStream = new StudioAgentMessageStream();
+      this.#requestedTurn = {
+        mode,
+        prompt: trimmed,
+        selection: turnSelection,
+        input: prepared,
+      };
+      let response;
+      try {
+        response = await client.startTurn(
+          threadId,
+          `${modeInstruction}\n\nDeveloper request:\n${trimmed}`,
+          {
+            input: [
+              {
+                type: 'text',
+                text: `${modeInstruction}\n\nDeveloper request:\n${trimmed}`,
+                text_elements: [],
+              },
+              ...prepared.input.slice(1),
+            ],
+            approvalPolicy: developmentExecutionPolicy(
+              permission,
+              mode,
+              projectRoot,
+            ).approvalPolicy,
+            approvalsReviewer: developmentExecutionPolicy(
+              permission,
+              mode,
+              projectRoot,
+            ).approvalsReviewer,
+            sandboxPolicy: developmentExecutionPolicy(
+              permission,
+              mode,
+              projectRoot,
+            ).sandboxPolicy,
+            model: turnSelection.model,
+            effort: turnSelection.effort,
+          },
+        );
+      } finally {
+        if (this.#turnSubmission === submission) this.#requestedTurn = null;
+      }
+      assertCurrent();
+      this.#patch({ permissionPending: false });
+      this.#persistThread(threadId);
+      this.#turnInputSnapshot = {
+        threadId,
+        projectRoot,
+        turnId: response.turn.id,
+        value: prepared,
+      };
+      // turn/started and early deltas can precede the RPC response.
+      if (this.#state.activeTurn?.id !== response.turn.id)
+        this.#patch({
+          activeTurn: {
+            id: response.turn.id,
+            mode,
+            prompt: trimmed,
+            requestSelection: turnSelection,
+            status: 'inProgress',
+            text: '',
+            activities: ['turn/start'],
+            feedback: {
+              startedAt: Date.now(),
+              updatedAt: Date.now(),
+              items: [],
+            },
+            plan: mode === 'goal' ? this.#state.goalPlan : [],
+            diff: '',
+            usage: null,
+            error: null,
+          },
+        });
+      return this.getState();
     } finally {
-      this.#requestedTurn = null;
+      if (this.#turnSubmission === submission) this.#turnSubmission = null;
     }
-    // turn/started and early deltas can precede the RPC response.
-    if (this.#state.activeTurn?.id !== response.turn.id)
-      this.#patch({
-        activeTurn: {
-          id: response.turn.id,
-          mode,
-          prompt: trimmed,
-          status: 'inProgress',
-          text: '',
-          activities: ['turn/start'],
-          feedback: { startedAt: Date.now(), updatedAt: Date.now(), items: [] },
-          plan: mode === 'goal' ? this.#state.goalPlan : [],
-          diff: '',
-          usage: null,
-          error: null,
-        },
-      });
-    return this.getState();
   }
 
   setModel(model: string): CodexStudioState {
-    if (!this.#state.models.some((candidate) => candidate.model === model)) {
-      throw new Error(`Codex 模型不可用：${model}`);
-    }
-    this.#patch({ model });
+    this.#assertSelectionUnlocked();
+    const selection = selectCopilotModel(
+      this.#state.models,
+      model,
+      this.#state.reasoningEffort,
+    );
+    this.#saveThreadPreference(selection.model, selection.reasoningEffort);
+    this.#patch({
+      model: selection.model,
+      reasoningEffort: selection.reasoningEffort,
+      modelSelectionNotice: selection.adjusted
+        ? selection.reasoningEffort
+          ? `已按模型支持列表调整推理强度为 ${selection.reasoningEffort}。`
+          : '该模型未提供可调推理强度，提交时不指定强度。'
+        : null,
+    });
     return this.getState();
   }
 
   setReasoningEffort(reasoningEffort: string): CodexStudioState {
-    const model = this.#state.models.find(
-      (candidate) => candidate.model === this.#state.model,
-    );
-    if (
-      model &&
-      !model.supportedReasoningEfforts.some(
-        (option) => option.reasoningEffort === reasoningEffort,
-      )
-    )
-      throw new Error(`当前模型不支持推理强度：${reasoningEffort}`);
-    this.#patch({ reasoningEffort });
+    this.#assertSelectionUnlocked();
+    assertCopilotEffort(this.#state.models, this.#state.model, reasoningEffort);
+    this.#saveThreadPreference(this.#state.model!, reasoningEffort);
+    this.#patch({ reasoningEffort, modelSelectionNotice: null });
     return this.getState();
   }
 
-  setPermission(permission: 'read-only' | 'on-request'): CodexStudioState {
+  #assertSelectionUnlocked(): void {
+    const reason = copilotGoalSelectionLock(this.#state);
+    if (reason) throw new Error(reason);
+    if (this.#state.goal && this.#turnSubmission)
+      throw new Error('Goal 轮次正在提交，请等待提交完成后再操作模型配置。');
+  }
+
+  #saveThreadPreference(model: string, effort: string): void {
+    const configuration = this.#state.threadConfiguration;
+    if (
+      !this.#state.projectRoot ||
+      !configuration ||
+      configuration.threadId !== this.#state.threadId
+    )
+      return;
+    writeCopilotThreadPreference(
+      this.#state.projectRoot,
+      configuration,
+      model,
+      effort || null,
+    );
+  }
+
+  #restoreThreadPreference(
+    configuration: ReturnType<typeof reconcileCopilotThreadConfiguration>,
+  ) {
+    try {
+      const preference = readCopilotThreadPreference(
+        this.#state.projectRoot!,
+        configuration.threadConfiguration.threadId,
+      );
+      if (!preference) return configuration;
+      if (
+        !preferenceMatchesServer(preference, configuration.threadConfiguration)
+      )
+        return {
+          ...configuration,
+          modelSelectionNotice:
+            '服务端会话配置已改变，采用服务端返回值，未用旧偏好覆盖。',
+        };
+      let notice: string | null = null;
+      try {
+        captureCopilotTurnSelection(
+          this.#state.models,
+          preference.model,
+          preference.effort ?? '',
+        );
+      } catch {
+        notice =
+          '已恢复本会话的模型偏好，但当前目录无法验证，请重新选择后提交。';
+      }
+      return {
+        ...configuration,
+        model: preference.model,
+        reasoningEffort: preference.effort ?? '',
+        modelSelectionNotice: notice,
+      };
+    } catch (error) {
+      return {
+        ...configuration,
+        modelSelectionNotice: `无法读取本地会话偏好，保留服务端配置。${error instanceof Error ? error.message : String(error)}`,
+      };
+    }
+  }
+
+  setPermission(permission: DevelopmentPermission): CodexStudioState {
     this.#patch({ permission });
     return this.getState();
+  }
+
+  async setNativePermission(
+    permission: NativePermissionMode,
+  ): Promise<CodexStudioState> {
+    if (!['on-request', 'auto-review', 'full-access'].includes(permission))
+      throw new Error('无效的 Codex 权限模式。');
+    if (
+      this.#state.activeTurn?.status === 'inProgress' ||
+      this.#state.goal?.status === 'active'
+    )
+      throw new Error('请先停止当前任务再切换权限。');
+    this.#requireClient();
+    if (!this.#state.threadId || !this.#state.projectRoot)
+      throw new Error('请先打开 Codex 对话。');
+    // The native protocol applies configuration on turn/start. Rejoining a loaded
+    // thread with thread/resume intentionally ignores configuration overrides.
+    this.#patch({ permission, permissionPending: true });
+    return this.getState();
+  }
+
+  setDefaultReasoningEffort(effort: string): void {
+    if (!effort || effort.length > 64)
+      throw new Error('新会话默认推理强度无效。');
+    this.#defaultReasoningEffort = effort;
+  }
+
+  #newConversationSettings(binding: string) {
+    const initial = reconcileCopilotSelection(
+      this.#state.models,
+      null,
+      this.#defaultReasoningEffort,
+    );
+    return {
+      model: initial.model,
+      approvalPolicy: developmentExecutionPolicy(
+        this.#state.permission,
+        'agent',
+        this.#state.projectRoot,
+      ).approvalPolicy,
+      approvalsReviewer: developmentExecutionPolicy(
+        this.#state.permission,
+        'agent',
+        this.#state.projectRoot,
+      ).approvalsReviewer,
+      sandbox: developmentExecutionPolicy(
+        this.#state.permission,
+        'agent',
+        this.#state.projectRoot,
+      ).sandbox,
+      config: {
+        ...this.#projectConfig(binding),
+        ...(initial.model
+          ? { model_reasoning_effort: initial.reasoningEffort || null }
+          : {}),
+      },
+    };
   }
 
   setIntegrationPreferences(input: {
@@ -542,30 +886,71 @@ export class CodexProcessManager {
     const previous = this.#state.activeTurn;
     if (!previous || previous.status === 'inProgress')
       throw new Error('没有可以重试的已结束 Codex turn。');
-    return this.startTurn(previous.mode, previous.prompt);
+    if (!previous.requestSelection)
+      throw new Error(
+        '原轮次没有可验证的模型配置，请明确选择模型并提交新请求。',
+      );
+    const snapshot = this.#turnInputSnapshot;
+    if (
+      !snapshot ||
+      snapshot.threadId !== this.#state.threadId ||
+      snapshot.projectRoot !== this.#state.projectRoot ||
+      snapshot.turnId !== previous.id
+    )
+      throw new Error('原轮次输入快照不可用，请重新附加文件并提交新请求。');
+    return this.#submitTurn(
+      previous.mode,
+      previous.prompt,
+      previous.requestSelection,
+      [],
+      snapshot.value,
+    );
   }
 
   async createConversation(): Promise<CodexStudioState> {
     const client = this.#requireClient();
     if (!this.#state.account) throw new Error('请先登录 Codex。');
-    const created = await client.startThread({
-      model: this.#state.model,
-      config: this.#projectConfig(),
+    const root = this.#state.projectRoot!;
+    const generation = this.#generation;
+    const request = ++this.#conversationRequest;
+    const binding = createMcpThreadBinding(root);
+    const created = await client.startThread(
+      this.#newConversationSettings(binding),
+    );
+    if (
+      generation !== this.#generation ||
+      client !== this.#client ||
+      request !== this.#conversationRequest
+    )
+      return this.getState();
+    this.#patch({
+      permission: permissionFromCodex(created),
+      permissionPending: false,
     });
+    const configuration = reconcileCopilotThreadConfiguration(
+      created,
+      this.#state.models,
+      'thread/start',
+    );
+    bindMcpThread(root, binding, created.thread.id);
     this.#historyThreadId = created.thread.id;
     this.#historyTurns = [];
     this.#historyCursor = null;
     this.#historyLoaded = false;
     this.#historyLoadingOlder = false;
     this.#patch({
+      ...configuration,
       threadId: created.thread.id,
+      status: 'ready',
+      error: null,
       activeTurn: null,
       transcript: [],
       history: { hasMore: false, loading: false },
       goal: null,
       goalPlan: [],
     });
-    this.#persistThread(created.thread.id);
+    // Empty native threads have no durable rollout yet. Keep the previous
+    // recovery pointer until the first turn has actually been accepted.
     await this.#refreshConversations(this.#generation);
     return this.getState();
   }
@@ -573,12 +958,38 @@ export class CodexProcessManager {
   async selectConversation(threadId: string): Promise<CodexStudioState> {
     if (!this.#state.conversations.some((thread) => thread.id === threadId))
       throw new Error('该 Codex 对话不属于当前项目。');
-    await this.#requireClient().resumeThread(threadId, {
-      model: this.#state.model,
-      config: this.#projectConfig(),
+    const client = this.#requireClient();
+    const root = this.#state.projectRoot!;
+    const generation = this.#generation;
+    const request = ++this.#conversationRequest;
+    const binding = createMcpThreadBinding(root);
+    const resumed = await client.resumeThread(threadId, {
+      config: this.#projectConfig(binding),
       excludeTurns: true,
     });
-    this.#patch({ threadId, activeTurn: null, goalPlan: [] });
+    if (
+      generation !== this.#generation ||
+      client !== this.#client ||
+      request !== this.#conversationRequest
+    )
+      return this.getState();
+    this.#patch({
+      permission: permissionFromCodex(resumed),
+      permissionPending: false,
+    });
+    const configuration = reconcileCopilotThreadConfiguration(
+      resumed,
+      this.#state.models,
+      'thread/resume',
+      threadId,
+    );
+    bindMcpThread(root, binding, threadId);
+    this.#patch({
+      ...this.#restoreThreadPreference(configuration),
+      threadId,
+      activeTurn: null,
+      goalPlan: [],
+    });
     this.#persistThread(threadId);
     await this.#hydrateConversation(threadId, this.#generation);
     return this.getState();
@@ -644,6 +1055,7 @@ export class CodexProcessManager {
     if (!threadId) throw new Error('当前项目没有 Codex 对话。');
     const trimmed = objective.trim();
     if (!trimmed) throw new Error('Goal objective 不能为空。');
+    this.#goalControlEpoch++;
     const response = await this.#requireClient().request<ThreadGoalSetResponse>(
       'thread/goal/set',
       {
@@ -661,6 +1073,14 @@ export class CodexProcessManager {
     const threadId = this.#state.threadId;
     if (!threadId || !this.#state.goal)
       throw new Error('当前对话没有可更新的 Goal。');
+    if (status === 'active') {
+      const goal = this.#state.goal;
+      if (goal.status === 'active') return this.getState();
+      if (goal.status === 'complete')
+        throw new Error('已完成的 Goal 不能继续，请明确创建新目标。');
+      return this.#resumeIdleGoal();
+    }
+    this.#goalControlEpoch++;
     const response = await this.#requireClient().request<ThreadGoalSetResponse>(
       'thread/goal/set',
       { threadId, status },
@@ -669,15 +1089,283 @@ export class CodexProcessManager {
     return this.getState();
   }
 
-  async stopGoal(): Promise<CodexStudioState> {
-    if (!this.#state.goal) throw new Error('当前对话没有可停止的 Goal。');
-    if (this.#state.activeTurn?.status === 'inProgress') {
-      await this.interruptTurn();
+  async #resumeIdleGoal(): Promise<CodexStudioState> {
+    let client = this.#requireClient();
+    const { threadId, projectRoot, permission } = this.#state;
+    const goal = structuredClone(this.#state.goal);
+    if (!goal || !threadId || !projectRoot || !this.#state.account)
+      throw new Error('请先登录并恢复原 Goal 会话。');
+    if (this.#turnSubmission || this.#state.activeTurn?.status === 'inProgress')
+      throw new Error('当前已有 Codex turn 正在执行。');
+    if (this.#state.pendingApprovals.length)
+      throw new Error('请先处理待审批请求，再恢复 Goal。');
+    const selection = captureCopilotTurnSelection(
+      this.#state.models,
+      this.#state.model,
+      this.#state.reasoningEffort,
+      this.#state.modelCatalog?.revision ?? 0,
+    );
+    const accountIdentity = JSON.stringify(this.#state.account);
+    const goalEpoch = this.#goalControlEpoch;
+    const mcpEnabled = this.#mcpEnabled;
+    const skillsEnabled = this.#projectSkillsEnabled;
+    const brokerConnection = this.#assetBrokerConnection;
+    let generation = this.#generation;
+    let catalogEpoch = this.#catalogEpoch;
+    let conversationRequest = this.#conversationRequest;
+    const submission = {};
+    this.#turnSubmission = submission;
+    const current = () => {
+      if (
+        this.#generation !== generation ||
+        this.#catalogEpoch !== catalogEpoch ||
+        this.#conversationRequest !== conversationRequest ||
+        this.#mcpEnabled !== mcpEnabled ||
+        this.#projectSkillsEnabled !== skillsEnabled ||
+        this.#assetBrokerConnection !== brokerConnection ||
+        this.#client !== client ||
+        this.#turnSubmission !== submission ||
+        this.#goalControlEpoch !== goalEpoch ||
+        this.#state.threadId !== threadId ||
+        this.#state.projectRoot !== projectRoot ||
+        this.#state.permission !== permission ||
+        JSON.stringify(this.#state.account) !== accountIdentity ||
+        this.#state.goal?.createdAt !== goal.createdAt ||
+        this.#state.goal?.objective !== goal.objective
+      )
+        throw new Error(
+          '继续期间账号、项目、权限或 Goal 已改变，未恢复旧目标。',
+        );
+    };
+    const assertLedger = (actual: ThreadGoal | null) => {
+      if (
+        !actual ||
+        actual.threadId !== threadId ||
+        actual.createdAt !== goal.createdAt ||
+        actual.objective !== goal.objective ||
+        actual.tokenBudget !== goal.tokenBudget ||
+        actual.tokensUsed !== goal.tokensUsed ||
+        actual.timeUsedSeconds !== goal.timeUsedSeconds ||
+        actual.status !== goal.status
+      )
+        throw new Error('原 Goal 状态或累计用量已改变，未自动继续。');
+    };
+    try {
+      // Closing an owned process is allowed only when all its loaded threads are idle.
+      const loaded = await client.request<{
+        data: string[];
+        nextCursor: string | null;
+      }>('thread/loaded/list', { limit: 100 });
+      current();
+      if (
+        !Array.isArray(loaded.data) ||
+        loaded.nextCursor ||
+        loaded.data.length > 100
+      )
+        throw new Error('无法确认内核所有会话空闲，未重连。');
+      for (const id of new Set([...loaded.data, threadId])) {
+        const read = await client.request<{
+          thread: { status: { type: string } };
+        }>('thread/read', { threadId: id, includeTurns: false });
+        current();
+        const kernelStatus = read.thread?.status?.type;
+        if (!['idle', 'notLoaded'].includes(kernelStatus))
+          throw new Error(
+            kernelStatus === 'active'
+              ? `AI 内核会话 ${id} 仍报告 active，暂不能重连。请查看该会话的任务或待处理请求；这不代表游戏运行时正在执行。`
+              : `无法确认 AI 内核会话 ${id} 已空闲（状态：${kernelStatus ?? 'unknown'}），暂不能重连。该状态不等于任务仍在执行。`,
+          );
+        if (id !== threadId) {
+          const other = await client.request<ThreadGoalGetResponse>(
+            'thread/goal/get',
+            { threadId: id },
+          );
+          current();
+          if (other.goal?.status === 'active')
+            throw new Error('内核的其他 Goal 仍在自动推进，未重连。');
+        }
+      }
+      const original = await client.request<ThreadGoalGetResponse>(
+        'thread/goal/get',
+        { threadId },
+      );
+      current();
+      assertLedger(original.goal);
+      const latest = this.getState();
+      if (
+        latest.pendingApprovals.length ||
+        latest.activeTurn?.status === 'inProgress'
+      )
+        throw new Error('检查期间出现新任务或审批，未重连。');
+      generation = ++this.#generation; // Invalidates old process exit/notification callbacks.
+      this.#invalidateModelCatalog();
+      catalogEpoch = this.#catalogEpoch;
+      conversationRequest = this.#conversationRequest;
+      this.#turnSubmission = submission;
+      this.#patch({ status: 'recovering', error: null });
+      await client.close();
+      current();
+      const launch = this.#options.resolveLaunch
+        ? this.#options.resolveLaunch()
+        : resolveBundledCodexSidecar({
+            applicationRoot: this.#options.applicationRoot,
+            runtimeExecutable: this.#options.runtimeExecutable,
+          });
+      client = new CodexAppServerClient({
+        cwd: projectRoot,
+        binary: launch.command,
+        prefixArguments: launch.prefixArguments,
+        env: launch.env,
+      });
+      this.#client = client;
+      this.#bindClient(client, projectRoot, generation);
+      await client.connect();
+      current();
+      const account = await client.request<GetAccountResponse>('account/read', {
+        refreshToken: false,
+      });
+      current();
+      if (JSON.stringify(account.account) !== accountIdentity) {
+        this.#patch({ account: account.account });
+        throw new Error('重连后的账号已改变，未恢复 Goal。');
+      }
+      await this.#applyProjectSkillPreference();
+      current();
+      await this.#refreshModels(generation);
+      current();
+      captureCopilotTurnSelection(
+        this.#state.models,
+        selection.model,
+        selection.effort ?? '',
+      );
+      const binding = createMcpThreadBinding(projectRoot);
+      const resumed = await client.resumeThread(threadId, {
+        model: selection.model,
+        approvalPolicy: developmentExecutionPolicy(
+          permission,
+          'goal',
+          projectRoot,
+        ).approvalPolicy,
+        approvalsReviewer: developmentExecutionPolicy(
+          permission,
+          'goal',
+          projectRoot,
+        ).approvalsReviewer,
+        sandbox: developmentExecutionPolicy(permission, 'goal', projectRoot)
+          .sandbox,
+        config: {
+          ...this.#projectConfig(binding),
+          model_reasoning_effort: selection.effort,
+        },
+        excludeTurns: true,
+      });
+      current();
+      const configuration = reconcileCopilotThreadConfiguration(
+        resumed,
+        this.#state.models,
+        'thread/resume',
+        threadId,
+      );
+      if (
+        resumed.model !== selection.model ||
+        resumed.reasoningEffort !== selection.effort
+      )
+        throw new Error('Codex 未确认所选模型与推理强度，未恢复 Goal。');
+      if (permissionFromCodex(resumed) !== permission)
+        throw new Error('Codex 未确认所选原生权限，未恢复 Goal。');
+      const restored = await client.request<ThreadGoalGetResponse>(
+        'thread/goal/get',
+        { threadId },
+      );
+      current();
+      assertLedger(restored.goal);
+      bindMcpThread(projectRoot, binding, threadId);
+      this.#patch({
+        ...configuration,
+        permission: permissionFromCodex(resumed),
+        permissionPending: false,
+        status: 'ready',
+        error: null,
+      });
+      current();
+      const beforeActivation = this.#state.goal;
+      const activated = await client.request<ThreadGoalSetResponse>(
+        'thread/goal/set',
+        { threadId, status: 'active' },
+      );
+      current();
+      if (
+        !activated.goal ||
+        activated.goal.createdAt !== goal.createdAt ||
+        activated.goal.objective !== goal.objective ||
+        activated.goal.status !== 'active'
+      )
+        throw new Error('Codex 未确认原 Goal 恢复，请刷新状态。');
+      // Do not overwrite a newer streamed ledger with an earlier RPC acknowledgement.
+      if (this.#state.goal === beforeActivation)
+        this.#patch({ goal: activated.goal });
+      return this.getState();
+    } catch (error) {
+      if (
+        this.#generation === generation &&
+        this.#client === client &&
+        this.#conversationRequest === conversationRequest &&
+        this.#state.projectRoot === projectRoot &&
+        this.#state.threadId === threadId &&
+        this.#state.goal?.createdAt === goal.createdAt
+      )
+        this.#patch({
+          status: 'error',
+          error: `${error instanceof Error ? error.message : String(error)} 若内核连接不可用，请关闭并重新打开项目，再继续原 Goal。`,
+        });
+      throw error;
+    } finally {
+      if (this.#turnSubmission === submission) this.#turnSubmission = null;
     }
-    return this.setGoalStatus('paused');
+  }
+
+  async stopGoal(): Promise<CodexStudioState> {
+    this.#goalControlEpoch++;
+    const threadId = this.#state.threadId;
+    const goal = this.#state.goal;
+    if (!threadId || !goal) throw new Error('当前对话没有可停止的 Goal。');
+    const client = this.#requireClient();
+    const generation = this.#generation;
+    const turn = this.#state.activeTurn;
+    const response = await stopCapturedCodexGoal({
+      threadId,
+      turnId: turn?.status === 'inProgress' ? turn.id : null,
+      interrupt: (targetThread, targetTurn) =>
+        client.interruptTurn(targetThread, targetTurn),
+      assertConnection: () => {
+        if (client !== this.#client || generation !== this.#generation)
+          throw new Error(
+            '停止过程中 Codex 连接已更换，未向新连接发送停止请求。',
+          );
+        if (
+          this.#state.threadId === threadId &&
+          this.#state.goal?.createdAt !== goal.createdAt
+        )
+          throw new Error('原 Goal 已被替换，未停止新 Goal。');
+      },
+      pause: (targetThread) =>
+        client.request<ThreadGoalSetResponse>('thread/goal/set', {
+          threadId: targetThread,
+          status: 'paused',
+        }),
+    });
+    if (
+      client === this.#client &&
+      generation === this.#generation &&
+      this.#state.threadId === threadId &&
+      this.#state.goal?.createdAt === goal.createdAt
+    )
+      this.#patch({ goal: response.goal });
+    return this.getState();
   }
 
   async clearGoal(): Promise<CodexStudioState> {
+    this.#goalControlEpoch++;
     const threadId = this.#state.threadId;
     if (!threadId || !this.#state.goal)
       throw new Error('当前对话没有可移除的 Goal。');
@@ -732,6 +1420,27 @@ export class CodexProcessManager {
     if (!approval) throw new Error('审批请求已失效或不存在。');
     if (decision === 'accept' && approval.canAccept === false)
       throw new Error('此请求需要完整表单或手动流程，不能用通用批准按钮代替。');
+    if (approval.method === 'item/permissions/requestApproval') {
+      const requested = approval.permissions;
+      client.respond(id, {
+        permissions:
+          decision === 'accept' && requested
+            ? {
+                ...(requested.network ? { network: requested.network } : {}),
+                ...(requested.fileSystem
+                  ? { fileSystem: requested.fileSystem }
+                  : {}),
+              }
+            : {},
+        scope: 'turn',
+      });
+      this.#patch({
+        pendingApprovals: this.#state.pendingApprovals.filter(
+          (item) => item.id !== id,
+        ),
+      });
+      return this.getState();
+    }
     const modern =
       approval.method === 'item/commandExecution/requestApproval' ||
       approval.method === 'item/fileChange/requestApproval';
@@ -762,7 +1471,9 @@ export class CodexProcessManager {
 
   async stop(): Promise<void> {
     this.#generation += 1;
+    this.#invalidateModelCatalog();
     this.#stopping = true;
+    this.#accountRefresh = null;
     const client = this.#client;
     this.#client = null;
     await client?.close();
@@ -779,6 +1490,8 @@ export class CodexProcessManager {
     projectRoot: string,
     generation: number,
   ): Promise<CodexStudioState> {
+    this.#invalidateModelCatalog();
+    const epoch = this.#catalogEpoch;
     try {
       const launch = this.#options.resolveLaunch
         ? this.#options.resolveLaunch()
@@ -793,7 +1506,7 @@ export class CodexProcessManager {
         version: launch.version,
         model: this.#state.model,
         reasoningEffort: this.#state.reasoningEffort,
-        permission: this.#state.permission,
+        permission: 'on-request',
       };
       this.#emit();
       const client = new CodexAppServerClient({
@@ -807,21 +1520,20 @@ export class CodexProcessManager {
       await client.connect();
       if (generation !== this.#generation) return this.getState();
       await this.#applyProjectSkillPreference();
-      const account = await client.request<GetAccountResponse>('account/read', {
-        refreshToken: false,
-      });
-      this.#patch({
-        status: 'ready',
-        account: account.account,
-        requiresOpenaiAuth: account.requiresOpenaiAuth,
-        error: null,
-      });
-      if (account.account) {
-        await this.#refreshModels(generation);
-        await this.#ensureProjectThread(generation);
+      if (generation !== this.#generation) return this.getState();
+      // App Server can announce the account during initialize or account/read.
+      // Startup joins that refresh instead of returning early or creating a
+      // second session. A logout invalidates the epoch without starting a refresh.
+      if (epoch === this.#catalogEpoch) void this.#refreshAccount(generation);
+      while (generation === this.#generation && client === this.#client) {
+        const refresh = this.#accountRefresh;
+        if (!refresh || refresh.generation !== generation || refresh.client !== client)
+          break;
+        await refresh.promise;
+        if (this.#accountRefresh === refresh) break;
       }
     } catch (error) {
-      if (generation === this.#generation) {
+      if (generation === this.#generation && epoch === this.#catalogEpoch) {
         this.#patch({
           status: 'error',
           error: error instanceof Error ? error.message : String(error),
@@ -887,6 +1599,8 @@ export class CodexProcessManager {
         reason?: string | null;
         itemId?: string;
         callId?: string;
+        command?: string;
+        cwd?: string;
       };
       const elicitation =
         request.method === 'mcpServer/elicitation/request'
@@ -906,6 +1620,17 @@ export class CodexProcessManager {
         (!schema.required ||
           (Array.isArray(schema.required) && schema.required.length === 0)),
       );
+      const permissionRequest =
+        request.method === 'item/permissions/requestApproval'
+          ? request.params
+          : null;
+      const supported = [
+        'item/commandExecution/requestApproval',
+        'item/fileChange/requestApproval',
+        'applyPatchApproval',
+        'execCommandApproval',
+        'item/permissions/requestApproval',
+      ].includes(request.method);
       this.#patch({
         pendingApprovals: [
           ...this.#state.pendingApprovals,
@@ -914,9 +1639,23 @@ export class CodexProcessManager {
             method: request.method,
             reason: elicitation
               ? `${elicitation.serverName}: ${elicitation.message}${emptyForm ? '' : `\n需要完整表单或手动流程；当前通用按钮不能代填。\n请求结构：${JSON.stringify(schema)}`}`
-              : (params.reason ?? null),
+              : [
+                  params.reason,
+                  params.command,
+                  params.cwd,
+                  permissionRequest
+                    ? JSON.stringify(permissionRequest.permissions)
+                    : null,
+                ]
+                  .filter(Boolean)
+                  .join('\n') || null,
             itemId: params.itemId ?? params.callId ?? null,
-            ...(elicitation ? { elicitation, canAccept: emptyForm } : {}),
+            ...(elicitation
+              ? { elicitation, canAccept: emptyForm }
+              : { canAccept: supported }),
+            ...(permissionRequest
+              ? { permissions: permissionRequest.permissions }
+              : {}),
           },
         ],
         lastEvent: request.method,
@@ -947,49 +1686,77 @@ export class CodexProcessManager {
     });
   }
 
-  async #refreshAccount(generation: number): Promise<void> {
+  #refreshAccount(generation: number): Promise<void> {
     const client = this.#client;
-    if (!client || generation !== this.#generation) return;
-    try {
-      const account = await client.request<GetAccountResponse>('account/read', {
-        refreshToken: false,
-      });
-      if (generation !== this.#generation) return;
-      this.#patch({
-        status: 'ready',
-        account: account.account,
-        requiresOpenaiAuth: account.requiresOpenaiAuth,
-        error: null,
-      });
-      if (account.account) {
-        await this.#refreshModels(generation);
-        await this.#ensureProjectThread(generation);
-      }
-    } catch (error) {
-      if (generation === this.#generation) {
-        this.#patch({
-          status: 'error',
-          error: error instanceof Error ? error.message : String(error),
+    if (!client || generation !== this.#generation) return Promise.resolve();
+    this.#invalidateModelCatalog();
+    this.#patch({ account: null });
+    const epoch = this.#catalogEpoch;
+    const refresh = { generation, client, promise: Promise.resolve() };
+    this.#accountRefresh = refresh;
+    refresh.promise = (async () => {
+      try {
+        const account = await client.request<GetAccountResponse>('account/read', {
+          refreshToken: false,
         });
+        if (
+          generation !== this.#generation ||
+          epoch !== this.#catalogEpoch ||
+          client !== this.#client
+        )
+          return;
+        this.#patch({
+          status: 'ready',
+          account: account.account,
+          requiresOpenaiAuth: account.requiresOpenaiAuth,
+          error: null,
+        });
+        if (account.account) {
+          await this.#refreshModels(generation);
+          if (epoch !== this.#catalogEpoch) return;
+          await this.#ensureProjectThread(generation);
+        }
+      } catch (error) {
+        if (generation === this.#generation && epoch === this.#catalogEpoch) {
+          this.#patch({
+            status: 'error',
+            error: error instanceof Error ? error.message : String(error),
+          });
+        }
+      } finally {
+        if (this.#accountRefresh === refresh) this.#accountRefresh = null;
       }
-    }
+    })();
+    return refresh.promise;
   }
 
   async #ensureProjectThread(generation: number): Promise<void> {
     if (
       !this.#client ||
-      this.#state.threadId ||
+      (this.#state.threadId &&
+        this.#state.threadConfiguration?.threadId === this.#state.threadId) ||
       generation !== this.#generation
     )
       return;
+    const client = this.#client;
+    const epoch = this.#catalogEpoch;
+    const request = this.#conversationRequest;
+    const bindingRoot = this.#state.projectRoot!;
+    const current = () =>
+      generation === this.#generation &&
+      epoch === this.#catalogEpoch &&
+      client === this.#client &&
+      request === this.#conversationRequest &&
+      bindingRoot === this.#state.projectRoot &&
+      !!this.#state.account;
     const sessionPath = join(
       this.#state.projectRoot ?? '',
       '.aigame',
       'local',
       'codex-session.json',
     );
-    let storedThreadId: string | null = null;
-    if (existsSync(sessionPath)) {
+    let storedThreadId: string | null = this.#state.threadId;
+    if (!storedThreadId && existsSync(sessionPath)) {
       try {
         const stored = JSON.parse(readFileSync(sessionPath, 'utf8')) as {
           threadId?: unknown;
@@ -1001,40 +1768,68 @@ export class CodexProcessManager {
       }
     }
     let threadId: string;
-    const projectConfig = this.#projectConfig();
+    let configuration: ReturnType<typeof reconcileCopilotThreadConfiguration>;
+    const binding = createMcpThreadBinding(bindingRoot);
+    const projectConfig = this.#projectConfig(binding);
     if (storedThreadId) {
       try {
-        const resumed = await this.#client.resumeThread(storedThreadId, {
-          model: this.#state.model,
+        const resumed = await client.resumeThread(storedThreadId, {
           config: projectConfig,
           excludeTurns: true,
         });
-        threadId = resumed.thread.id;
-      } catch {
-        const created = await this.#client.startThread({
-          model: this.#state.model,
-          config: projectConfig,
+        if (!current()) return;
+        this.#patch({
+          permission: permissionFromCodex(resumed),
+          permissionPending: false,
         });
-        threadId = created.thread.id;
+        configuration = reconcileCopilotThreadConfiguration(
+          resumed,
+          this.#state.models,
+          'thread/resume',
+          storedThreadId,
+        );
+        threadId = resumed.thread.id;
+      } catch (error) {
+        if (!current()) return;
+        throw new Error(
+          `恢复原 Codex 会话失败，未新建或替换会话：${error instanceof Error ? error.message : String(error)}`,
+          { cause: error },
+        );
       }
     } else {
-      const created = await this.#client.startThread({
-        model: this.#state.model,
-        config: projectConfig,
+      const created = await client.startThread(
+        this.#newConversationSettings(binding),
+      );
+      if (!current()) return;
+      this.#patch({
+        permission: permissionFromCodex(created),
+        permissionPending: false,
       });
+      configuration = reconcileCopilotThreadConfiguration(
+        created,
+        this.#state.models,
+        'thread/start',
+      );
       threadId = created.thread.id;
     }
-    if (generation === this.#generation) {
-      this.#persistThread(threadId);
-      this.#patch({ threadId });
-      const mcp = await this.#client.request<{
+    if (!current()) return;
+    bindMcpThread(bindingRoot, binding, threadId);
+    if (current()) {
+      if (storedThreadId) this.#persistThread(threadId);
+      this.#patch({
+        ...(storedThreadId
+          ? this.#restoreThreadPreference(configuration)
+          : configuration),
+        threadId,
+      });
+      const mcp = await client.request<{
         data: Array<{
           name: string;
           runtimeStatus: string | null;
           tools: Record<string, unknown>;
         }>;
       }>('mcpServerStatus/list', { threadId, detail: 'full' });
-      if (generation === this.#generation) {
+      if (current()) {
         this.#patch({
           mcpServers: mcp.data.map((server) => ({
             name: server.name,
@@ -1043,67 +1838,30 @@ export class CodexProcessManager {
           })),
         });
       }
+      if (!current()) return;
       await this.#refreshConversations(generation);
-      await this.#hydrateConversation(threadId, generation);
+      // Newly created threads are not materialized until their first turn.
+      // Resume history only for an existing thread; completion notifications
+      // hydrate new threads once they actually have persisted turns.
+      if (current() && storedThreadId)
+        await this.#hydrateConversation(threadId, generation);
     }
   }
 
-  #projectConfig(): { [key: string]: JsonValue | undefined } {
-    const toolchainBin = existsSync(join(this.#options.applicationRoot, 'bin'))
-      ? join(this.#options.applicationRoot, 'bin')
-      : join(this.#options.applicationRoot, 'target', 'debug');
-    const runtime = this.#options.runtimeExecutable ?? process.execPath;
+  #projectConfig(binding: string): { [key: string]: JsonValue | undefined } {
     return this.#mcpEnabled
       ? {
+          ...nativePermissionConfig(this.#state.permission),
           mcp_servers: {
-            'ai-game-engine': {
-              // This tool cannot approve anything. The shared ChangeSet service
-              // requires a separately reviewed, hash-bound approval at apply time.
-              // Do not ask a second, context-free transport question afterwards.
-              tools: { 'change.apply': { approval_mode: 'approve' } },
-              command: join(
-                toolchainBin,
-                process.platform === 'win32' ? 'aigame-mcp.exe' : 'aigame-mcp',
-              ),
-              args: ['--project', '.'],
-              env: {
-                AIGAME_STUDIO_NODE_RUNTIME: runtime,
-                AIGAME_STUDIO_ENGINE_MCP_SERVER: join(
-                  this.#options.applicationRoot,
-                  'dist',
-                  'electron',
-                  'engine-mcp',
-                  'server.js',
-                ),
-                AIGAME_STUDIO_KERNEL_CLI: join(
-                  toolchainBin,
-                  process.platform === 'win32' ? 'kernelctl.exe' : 'kernelctl',
-                ),
-                AIGAME_STUDIO_GAME_RUNTIME: join(
-                  toolchainBin,
-                  process.platform === 'win32'
-                    ? 'ai-game-player.exe'
-                    : 'ai-game-player',
-                ),
-                AIGAME_STUDIO_SCRIPT_HOST: join(
-                  toolchainBin,
-                  process.platform === 'win32'
-                    ? 'project-script-host.exe'
-                    : 'project-script-host',
-                ),
-                ...(this.#assetBrokerConnection
-                  ? {
-                      AIGAME_STUDIO_ASSET_BROKER_URL:
-                        this.#assetBrokerConnection.url,
-                      AIGAME_STUDIO_ASSET_BROKER_TOKEN:
-                        this.#assetBrokerConnection.token,
-                    }
-                  : {}),
-              },
-            },
+            'ai-game-engine': engineMcpLaunch(
+              this.#options.applicationRoot,
+              this.#options.runtimeExecutable ?? process.execPath,
+              binding,
+              this.#assetBrokerConnection,
+            ),
           },
         }
-      : {};
+      : nativePermissionConfig(this.#state.permission);
   }
 
   async #applyProjectSkillPreference(): Promise<void> {
@@ -1336,42 +2094,86 @@ export class CodexProcessManager {
     return this.#client;
   }
 
-  async #refreshModels(generation: number): Promise<void> {
+  #refreshModels(generation: number): Promise<void> {
     const client = this.#client;
-    if (!client || generation !== this.#generation) return;
-    const response = await client.listModels({ includeHidden: false });
-    if (generation !== this.#generation) return;
-    const visible = response.data.filter((model) => !model.hidden);
-    const preferred = visible.find((model) => model.isDefault) ?? visible[0];
-    const selected =
-      visible.find((model) => model.model === this.#state.model) ?? preferred;
-    const supported = selected?.supportedReasoningEfforts ?? [];
-    const reasoningEffort = supported.some(
-      (option) => option.reasoningEffort === this.#state.reasoningEffort,
-    )
-      ? this.#state.reasoningEffort
-      : (selected?.defaultReasoningEffort ?? 'medium');
+    if (!client || generation !== this.#generation || !this.#state.account)
+      return Promise.resolve();
+    if (this.#catalogFlight) return this.#catalogFlight;
+    const epoch = this.#catalogEpoch;
+    const previous = this.#state.modelCatalog;
+    const current = () =>
+      generation === this.#generation &&
+      epoch === this.#catalogEpoch &&
+      client === this.#client;
     this.#patch({
-      model: selected?.model ?? selected?.id ?? null,
-      reasoningEffort,
-      models: visible.map(
-        ({
-          id,
-          model,
-          displayName,
-          isDefault,
-          supportedReasoningEfforts,
-          defaultReasoningEffort,
-        }) => ({
-          id,
-          model,
-          displayName,
-          isDefault,
-          supportedReasoningEfforts,
-          defaultReasoningEffort,
-        }),
-      ),
+      modelCatalog: {
+        status: 'loading',
+        epoch,
+        revision: this.#catalogRevision,
+        fetchedAt: previous?.fetchedAt ?? null,
+        error: null,
+        models: previous?.models ?? [],
+        source: 'codex-app-server/model/list',
+      },
     });
+    const flight = (async () => {
+      try {
+        const response = await client.listAllModels();
+        if (!current()) return;
+        const visible = response.data.filter((model) => !model.hidden);
+        const selection = reconcileCopilotSelection(
+          visible,
+          this.#state.model,
+          this.#state.reasoningEffort,
+        );
+        this.#patch({
+          ...selection,
+          modelCatalog: {
+            status: response.data.length ? 'fresh' : 'empty',
+            epoch,
+            revision: ++this.#catalogRevision,
+            fetchedAt: Date.now(),
+            error: null,
+            models: response.data,
+            source: 'codex-app-server/model/list',
+          },
+          models: visible.map(
+            ({
+              id,
+              model,
+              displayName,
+              isDefault,
+              supportedReasoningEfforts,
+              defaultReasoningEffort,
+            }) => ({
+              id,
+              model,
+              displayName,
+              isDefault,
+              supportedReasoningEfforts,
+              defaultReasoningEffort,
+            }),
+          ),
+        });
+      } catch (error) {
+        if (current())
+          this.#patch({
+            modelCatalog: {
+              status: previous?.fetchedAt ? 'stale' : 'error',
+              epoch,
+              revision: this.#catalogRevision,
+              fetchedAt: previous?.fetchedAt ?? null,
+              models: previous?.models ?? [],
+              source: 'codex-app-server/model/list',
+              error: error instanceof Error ? error.message : String(error),
+            },
+          });
+      } finally {
+        if (current()) this.#catalogFlight = null;
+      }
+    })();
+    this.#catalogFlight = flight;
+    return flight;
   }
 
   #updateTurnFromNotification(method: string, params: unknown): void {
@@ -1393,6 +2195,17 @@ export class CodexProcessManager {
         return;
       const mode =
         this.#requestedTurn?.mode ?? (this.#state.goal ? 'goal' : 'agent');
+      if (
+        this.#requestedTurn &&
+        this.#state.threadId &&
+        this.#state.projectRoot
+      )
+        this.#turnInputSnapshot = {
+          threadId: this.#state.threadId,
+          projectRoot: this.#state.projectRoot,
+          turnId: started.id,
+          value: this.#requestedTurn.input,
+        };
       this.#messageStream = new StudioAgentMessageStream();
       this.#patch({
         activeTurn: {
@@ -1400,6 +2213,7 @@ export class CodexProcessManager {
           mode,
           prompt:
             this.#requestedTurn?.prompt ?? this.#state.goal?.objective ?? '',
+          requestSelection: this.#requestedTurn?.selection ?? null,
           status: 'inProgress',
           text: '',
           activities: ['turn/started'],

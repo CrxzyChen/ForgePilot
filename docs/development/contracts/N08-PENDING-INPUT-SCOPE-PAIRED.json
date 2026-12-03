@@ -1,0 +1,18 @@
+{
+  "identity": "n08-pending-input-scope-paired/1",
+  "status": "FROZEN_BEFORE_RUN",
+  "createdAt": "2026-10-20T01:14:59.884535+00:00",
+  "previousFailure": "artifacts/engine-functional/N08/pending-input-scope-checked/run-KftzcN/result.json",
+  "correction": "Use valid semantic session suffix -replacement, not secondcolon. Same publication/cancel/resourceassertions. Baselinecontrol uses actualproduction4sources and only cancellation observer; noinputcutoverexists.",
+  "purpose": "Distinguish candidate-specific lifecycle regression from current baseline behavior; no promotion until requiredscope passes",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-pending-input-scope-checked.mjs",
+      "sha256": "0231e0fce1c95c30fc68ca0ce22f6dc1669a8c931987779b0d467ad26a2e4785"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-pending-input-scope-paired.mjs",
+      "sha256": "c4e4262cae0d6c8a328c295b279e5bc3dd74c4b26e7d0fbd7b9f4829195780ee"
+    }
+  ]
+}

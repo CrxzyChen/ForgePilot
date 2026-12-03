@@ -1,0 +1,42 @@
+{
+  "version": "r10-navigation-backend-probe/1",
+  "status": "FROZEN_BEFORE_PROBE",
+  "purpose": "Compare Windows-native mesh generation and path backends before fixing the P61-02 engine contract; not capability acceptance",
+  "candidates": {
+    "generation": "rerecast=0.4.0",
+    "query": ["polyanya=0.17.1", "landmass=0.9.2"]
+  },
+  "geometry": {
+    "extentXZ": [12, 10],
+    "sourceCellSize": 1,
+    "hole": {"x": [5, 7], "z": [2, 7]},
+    "barrier": {"x": [5, 7], "z": [0, 10]},
+    "rampHeight": "y = x * 0.25",
+    "steepHeight": "y = x * 2",
+    "winding": "upward-facing triangles",
+    "startXZ": [1.5, 4],
+    "targetXZ": [10.5, 4]
+  },
+  "generation": {
+    "agentRadius": 0.3,
+    "agentHeight": 1.8,
+    "cellSize": 0.15,
+    "cellHeight": 0.1,
+    "walkableClimb": 0.2,
+    "maximumSlopeDegrees": 45,
+    "maximumSourceTriangles": 240,
+    "maximumGridCells": 8192,
+    "maximumOutputPolygons": 1024
+  },
+  "assertions": [
+    "Flat open floor and floor around hole generate nonempty bounded meshes and paths in both candidates",
+    "Every hole-route segment sampled at 100 equal intervals avoids the open obstacle rectangle; path is longer than the direct route and shorter than 20 world units",
+    "A full-width barrier yields no route between opposite sides in both candidates",
+    "A 14-degree ramp produces finite path positions whose y is within 0.25 of x*0.25; final height rises more than 2 units",
+    "A greater-than-45-degree surface has zero walkable source triangles",
+    "Landmass flat-floor agent reaches target within 0.15 in 1200 fixed 1/60 updates at desired speed 2; cancellation clears desired velocity",
+    "Three fresh Windows processes have identical serialized geometry/path and agent state results; no cross-platform determinism claim"
+  ],
+  "timings": "Record cold mesh generation and query elapsed duration as exploratory diagnostics, never as performance qualification",
+  "qualification": "NOT_RUN"
+}

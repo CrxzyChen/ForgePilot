@@ -1,0 +1,31 @@
+{
+  "identity": "n08-late-input-atomic-wait/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-20T18:36:32.475907+00:00",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-session-schedule.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-atomic-before-sn0irmg8\\native-session-schedule.ts",
+      "sha256": "7f2af4f529b138dc1c059496f773e6280d911a918b1a201dab8e5332815a1824"
+    },
+    {
+      "source": "D:\\game-creator\\scripts\\engine-product\\check-session-schedule-owner.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-atomic-before-sn0irmg8\\check-session-schedule-owner.mjs",
+      "sha256": "80014f578d288f13b916c7751d3bae6fc8d1fd4a6bf2632ded4759f58038c192"
+    }
+  ],
+  "evidence": {
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-oEP8fE\\capture-nzU1kx\\result.json": "4c160c152d9d4b047f85c2d658d1eb7c9d09fb003b873da513561a6a91419095",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-oEP8fE\\capture-nzU1kx\\late-input-wake-analysis.json": "5ea7d4732e174fd5f1c05ddf2ed1133cf35f5f6b614fc97a3740e06568b9a44c"
+  },
+  "finding": "277/277 native gaps>25ms coincide with Worker wake lateness>5ms. Wake latenessP95=11.9709ms; idle publishP95=2.3777ms. Timer/task wake boundary dominates, no exclusive OS driver attribution.",
+  "change": "Replace setTimeout-based sampling sleep with cancellable Atomics.waitAsync on one reused private four-byte SharedArrayBuffer per scheduler. Awaiting is nonblocking; no busy loop, extra process/Worker, global timer-resolution change, or per-Tick protocol message.",
+  "invariants": [
+    "At most one active wait per scheduler. Cancel increments wake word and notifies; stale completed waiter cannot mutate or cancel a new generation.",
+    "Retain same conservative native hint and local accumulated deadline; native remains final authority.",
+    "Immediate/early/spurious wake rechecks actual deadline. Pause/reset/close/failure settle wait immediately and retain retirement joins.",
+    "If waitAsync fails, report terminal scheduler failure; no unmeasured fallback to former timer.",
+    "Original lifecycle, debt, release, publication and full ordinary/input checks before adoption."
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,47 @@
+{
+  "version": "r12-current-viewport-revalidation/1",
+  "frozen": true,
+  "task": "P74-01",
+  "identity": "r12-space-resource/1",
+  "scope": "Versioned current correctness observer and explicit neutral fixture camera. Not an engine feature or performance budget change. No historical camera-dependent cost equivalence claim.",
+  "priorFailures": [
+    "artifacts/engine-functional/R12/P74-01/run-YXX3zc/result.json",
+    "artifacts/engine-functional/R12/P74-01/run-MohNvb/result.json"
+  ],
+  "priorObserverContract": "artifacts/engine-functional/r12-current-viewport-measurement/run-8Zg6Fq/contract.json",
+  "snapshots": {
+    "observer": "artifacts/engine-functional/r12-current-viewport-measurement/run-8Zg6Fq/original-studio-image-window.ts",
+    "fixture": "artifacts/engine-functional/r12-current-viewport-measurement/run-8Zg6Fq/original-space-resource-delivery-fixture.ts"
+  },
+  "snapshotHashes": {
+    "artifacts/engine-functional/r12-current-viewport-measurement/run-8Zg6Fq/original-studio-image-window.ts": "f4043da3d5cdfcf9dd5740b24517888f078afce5fb21f17943e31abbd4c1a2a5",
+    "artifacts/engine-functional/r12-current-viewport-measurement/run-8Zg6Fq/original-space-resource-delivery-fixture.ts": "256bf817aad2b0d88fb8a77e3f87fdd5bff2d71caab0392ef7aa86f33964039a"
+  },
+  "camera": {
+    "object": "fixture:object-0512",
+    "component": "instance:delivery-camera3d",
+    "type": "render:camera3d",
+    "fieldOfView": 179,
+    "primary": true,
+    "near": 0.1,
+    "far": 100,
+    "clearColor": "#101820",
+    "reason": "Existing object0512 at[0,64,0] centers existing124-unit Y footprint; maximum admitted perspective FOV intersects all original cube bounds. No transform,geometry,texture,object,simulation input or native pipeline selection changes."
+  },
+  "fixturePreserved": {
+    "objects": 1024,
+    "meshes": 4,
+    "images": 8,
+    "publications": 600,
+    "originalProcessTimeoutMs": 60000,
+    "originalAssertions": "Every existing assertion retained. Add actual last-frame mainCandidates/mainSubmissions1024 checks; never count culled objects as submitted."
+  },
+  "observer": {
+    "publication": "Same full authoritative payload values, new publication identity to trigger current dependency",
+    "paint": "Await actual requestAnimationFrame before per-frame original submission assertion",
+    "warm": "All8 original images plus white texture uploaded before warm boundary",
+    "counters": "Actual WebGL ordinary calls and actual instanced instance argument; raw counters reported separately",
+    "qualification": "Correctness only; no performance PASS from handlerMs or this report"
+  },
+  "implementationRequired": "Original P74-01 and dependent closures must actually pass current source/hash receipts, strict default planning must pass. Failed runs remain immutable; no favorable sample selection."
+}

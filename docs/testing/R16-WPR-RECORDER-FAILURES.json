@@ -1,0 +1,16 @@
+{
+  "identity": "r16-wpr-recorder-failures/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "parent": "docs/testing/R16-STUDIO-WPR-WINDOW.json",
+  "problem": "command() currently appends its ledger only after subprocess.run returns. A timed-out WPR operation has no structured command record. An exception in the final named status query escapes finally before FAILED state/result publication,leaving the host without a terminal receipt.",
+  "cases": [
+    "start-timeout-keeps-raw-operation-and-named-cleanup",
+    "stop-timeout-keeps-raw-operation-and-named-cleanup",
+    "final-status-timeout-publishes-unverified-failure",
+    "cancel-denied-remains-failed-and-unverified",
+    "host-birth-mismatch-never-starts-recorder"
+  ],
+  "method": "Execute the real recorder source against immutable on-disk requests and the real current-process PID/birth check. Replace only subprocess WPR responses and monotonic deadline progression with a fixed fault model. Every modeled command must use the installed WPR path and the one request nonce. Save model invocations,actual recorder outputs,executed source snapshots and binding hashes. The model must never invoke WPR,create a real recorder session,launch Studio or change a system policy.",
+  "required": "All attempted operations,including timeouts,have addressable command/raw-output records. Failure always produces FAILED state and a result; first domain error is retained. Unverified final state stays explicit. Cleanup uses only the same named instance and never claims successful capture/qualification from model output.",
+  "limits": "Transport/failure handling only. Fault-created bytes are labeled NOT_AN_ETL and are not device evidence. No live administrator capture,real cleanup capability,GPU timing,CPU/RSS,frame identity or original R16 formal case is accepted. Preserve baseline failures and existing ordinary control without rerunning passing host behavior."
+}

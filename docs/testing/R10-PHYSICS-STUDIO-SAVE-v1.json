@@ -1,0 +1,13 @@
+{
+  "version": "r10-physics-studio-save/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "expectations": [
+    "Ordinary native 2D/3D project loading admits an explicitly selected physics/mailbox combination",
+    "NativeProjectSession explicit save/load uses full physical transfer with source/scene envelope and existing atomic store",
+    "SDK mailbox save projects completion into the file; load cancels unresolved requests and does not redispatch the completed save",
+    "Physical restore builds rendering/observation projection from the engine-validated candidate, preserving derived poses and restored Tick",
+    "Wrong source, wrong scene, damaged file or invalid solver transfer rejects without replacing live state",
+    "Two ordinary project dimensions resume identically across live replacement and a fresh process; existing nonphysical save and mailbox flows remain passing"
+  ],
+  "boundary": "Studio project session and derived observation integration; real Electron interaction, embedded Player integration and performance qualification are separate pending gates."
+}

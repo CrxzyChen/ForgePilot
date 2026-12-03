@@ -1,0 +1,24 @@
+{
+  "identity": "r17-capture-pair-remainder-execution/1",
+  "status": "FROZEN_BEFORE_REMAINDER_EXECUTION",
+  "reuseContract": "docs/testing/R17-CAPTURE-PAIR-INTERRUPTION-REUSE-v1.json",
+  "profile": "docs/testing/R17-WORKBENCH-CAPTURE-COST-PAIR-v3.json",
+  "originalActor": "scripts/engine/measure-r17-workbench-capture-cost-pair-v3.mjs",
+  "actor": "scripts/engine/measure-r17-capture-pair-remainder.mjs",
+  "admission": "scripts/engine/r17-capture-pair-recovery-admission.mjs",
+  "prefixVerifier": "scripts/engine/verify-r17-capture-pair-completed-prefix.py",
+  "driver": "scripts/engine/run-r17-capture-pair-remainder.mjs",
+  "verifier": "scripts/engine/verify-r17-capture-pair-remainder.py",
+  "schedule": ["3-2d-common", "3-2d-full", "3-3d-common", "3-3d-full", "3-mixed-common", "3-mixed-full"],
+  "requirements": [
+    "Require successful independent verification of every original session in repetitions1/2, exact source/pilot/actor/verifier bindings and the immutable interruption audit. A RUNNING or failed prefix report cannot start collection.",
+    "Check the current reference-machine identity against the original and record the new observation. Reference identity is necessary, not proof of identical transient OS/cache conditions; record reboot and temporal separation explicitly.",
+    "The new actor preserves the original per-session business loop byte-for-byte. Only command admission, remaining-job selection, source/provenance binding, output root and partial-collection status change. Every new session has a fresh original fixture, 8warm+100measured cycles and all864apply/864undo/6048actions.",
+    "Run all six jobs once in original order. Stop on any failed session, retain its evidence and do not select replacement timings. Existing interrupted3-2d-common stays separate; no samples are copied from it.",
+    "The actual wrapper records driver command, PID, start, stdout/stderr, normal exit or signal. The six-session matrix requires unchanged inputs and complete artifact indexing. Neither prefix nor suffix alone becomes full18-session evidence.",
+    "Before combined admission, independently check each new session using the original cell-loop assertions and verify exact18-session coverage, original three repetitions and per-repetition/per-mode distributions. Preserve old interrupted matrix and absent exit; never fabricate a whole uninterrupted driver or pool across runs."
+  ],
+  "counts": {"sessions":6,"forward":5184,"undos":5184,"actions":36288,"measuredGroups":336},
+  "qualification":"NOT_RUN",
+  "formalAdmission":false
+}

@@ -1,0 +1,22 @@
+{
+  "version": "r10-ui-state-projection/1",
+  "scope": "Native UI state patch -> owning Studio command/MCP -> retained renderer consumer; transient presentation only, no guest SDK or automatic MCP push subscription",
+  "fields": [
+    "text",
+    "visible",
+    "enabled"
+  ],
+  "bounds": {
+    "nodes": 4096,
+    "textUtf8Bytes": 65536
+  },
+  "assertions": [
+    "text patch returns exactly one node, no layout or parse",
+    "identical patch returns zero changed nodes",
+    "parent state patch includes affected subtree only",
+    "invalid fields and stale tokens reject",
+    "disabled/hidden held control cannot activate",
+    "renderer preserves unrelated elements and updates focus from same native receipt"
+  ],
+  "qualification": "NOT_RUN"
+}

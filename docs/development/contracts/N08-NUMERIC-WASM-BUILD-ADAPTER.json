@@ -1,0 +1,10 @@
+{
+  "identity": "n08-numeric-wasm-build-adapter/1",
+  "status": "FROZEN_BEFORE_ADAPTER_FIX",
+  "parent": "docs/development/contracts/N08-NUMERIC-WASM-INTEGRATION.json",
+  "source": "D:\\game-creator\\scripts\\engine-product\\prepare-studio-window-clock.mjs",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\numeric-wasm-integration-before-zpbimmhq\\prepare-studio-window-clock.mjs",
+  "sha256": "01b32fcdcbc9b024557586bc7fad73b6a84ad04598e12801c30e2b4ae018e9e6",
+  "failure": "artifacts/engine-product/N08/numeric-wasm-build.log",
+  "change": "The existing relocated ordinary build resolves two shared helpers explicitly. Add the new numeric WASM generator to this same dependency rewrite and bind Rust/generated source inputs. No runtime/profile/fixture change."
+}

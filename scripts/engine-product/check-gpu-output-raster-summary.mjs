@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/check-gpu-output-summary.mjs'),contract=resolve('docs/development/contracts/N08-GPU-OUTPUT-RASTER-SUMMARY.json');let code=readFileSync(source,'utf8');const edits=[];
+const replace=(before,after)=>{assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});};
+replace("'gpu-output-summary','ACTUAL_INTEGER_GPU_OUTPUT_VALIDATION_FEASIBILITY_NOT_PRODUCTION'","'gpu-output-raster-summary','ACTUAL_INTEGER_FRAMEBUFFER_OUTPUT_VALIDATION_FEASIBILITY_NOT_PRODUCTION'");
+replace("'artifacts/engine-product/N08/gpu-summary-feasibility-'","'artifacts/engine-product/N08/gpu-raster-summary-feasibility-'");
+replace("metafile:true,logLevel:'silent'});",`metafile:true,logLevel:'silent',plugins:[{name:'raster-prototype-only',setup(b){b.onLoad({filter:/gpu-output-summary-probe\\.mjs$/},args=>{let text=readFileSync(args.path,'utf8');const from="from './gpu-output-summary-prototype.ts'",to="from './gpu-output-raster-summary-prototype.ts'";assert.equal(text.split(from).length,2);return{contents:text.replace(from,to),loader:'js',resolveDir:${JSON.stringify(resolve('scripts/engine-product'))}};});}}]});`);
+replace('[import.meta.filename,contract,','[import.meta.filename,contract,'+[import.meta.filename,source,contract].map(p=>JSON.stringify(p)).join(',')+',');
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,prefix,_q,p)=>prefix+JSON.stringify(pathToFileURL(resolve(dirname(source),p)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/gpu-raster-summary-adapter-')),generated=join(out,'check.mjs');writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),contract,contractSha256:hashFile(contract),edits,generated,generatedSha256:hashFile(generated)},null,2));await import(pathToFileURL(generated).href);

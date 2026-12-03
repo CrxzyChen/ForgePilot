@@ -1,0 +1,15 @@
+{
+  "revision": "r10-ui-incremental-controls/1",
+  "acceptanceId": "P62-02",
+  "scope": "Internal interaction control deltas only, not source/SDK/render layout invalidation",
+  "cases": [
+    "Patch one of 4096 controls: exactly one changed record, preserved paint order and unrelated focus/capture",
+    "Repeated same-value patch reports zero changed records",
+    "Incremental result equals full replacement for geometry, enabled and visible changes",
+    "Duplicate, unknown ID, invalid bounds and oversized batch reject all changes atomically",
+    "Disabling held target cancels activation while retaining input ownership through release",
+    "Replacement rebuilds semantic lookup; stale IDs reject"
+  ],
+  "budget": { "maxControls": 4096, "maxPatches": 4096 },
+  "command": "python -X utf8 scripts/check-r10-ui-kernel.py"
+}

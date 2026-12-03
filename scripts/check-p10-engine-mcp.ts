@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 
 import { ProjectManager } from '../studio/project/project-manager.ts';
-import { StudioChangeSetService } from '../studio/workspace/studio-change-set-service.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
 
 const repository = resolve(process.cwd());
@@ -167,7 +167,7 @@ try {
   assert.equal(applied.status, 'applied');
   assert.match(readFileSync(scenePath, 'utf8'), /"x": 7/u);
   assert.equal(readFileSync(inputPath, 'utf8'), inputBefore);
-  assert.equal(changes.test(changeId).status, 'tested');
+  assert.equal((await changes.test(changeId)).status, 'tested');
   assert.equal(changes.rollback(changeId).status, 'rolledBack');
   assert.equal(readFileSync(scenePath, 'utf8'), sceneBefore);
   assert.equal(readFileSync(inputPath, 'utf8'), inputBefore);

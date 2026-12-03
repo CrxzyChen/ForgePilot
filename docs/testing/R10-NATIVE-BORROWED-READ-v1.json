@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Default readField argument ownership and ordered semantic-key lookup",
+  "expectations": [
+    "Default readField borrows QuickJS string storage through safe rquickjs CString values for the synchronous call; it does not construct owned Rust object/component/pointer Strings",
+    "The resident BTreeMap retains ComponentKey ownership and object-then-component ordering; borrowed lookup agrees with owned lookup for present and absent pairs",
+    "No handles or mutable values escape; returned objects and arrays remain independent copies",
+    "Preserve strict string argument conversion, embedded NUL and Unicode handling, JSON pointer escaping, scope expiry and component-before-pointer error precedence",
+    "Native component/execution regression and 512/256 workload across 1/8 ticks and all observation modes pass; work reductions do not imply CPU qualification"
+  ],
+  "commands": [
+    "cargo test -p ai-game-script-host --lib native_ --offline",
+    "cargo test -p ai-game-script-host --lib quickjs_ --offline",
+    "cargo build -p ai-game-script-host --bin native-runtime --offline",
+    "node scripts/check-r10-native-access-consumers.ts"
+  ],
+  "qualification": "NOT_RUN"
+}

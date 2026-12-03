@@ -1,0 +1,11 @@
+{
+  "identity": "n08-alpha-location-ordinary-pair/1",
+  "status": "FROZEN_BEFORE_CONTROL_AND_REPEAT",
+  "first": "artifacts/engine-product/N08/input-capture-page-prepared-Yx0y65/capture-yS7Azr/result.json",
+  "firstP95Ms": 132.6071,
+  "control": "D:\\game-creator\\artifacts\\engine-product\\N08\\alpha-location-control-uuhx0fr_\\prepared.json",
+  "controlSha256": "f543300b89884bf756be5bc9365bc2ea95f350d09b67e4d62918642525008dc3",
+  "candidate": "artifacts/engine-product/N08/input-capture-page-prepared-Yx0y65/prepared.json",
+  "decision": "One current ordinary result is slower than older controls,so collect adjacent exact-before control then current repeat sequentially. If both current P95 values exceed control by at least5ms,restore exact before source. Otherwise keep proven warm-work reduction but report all samples and unresolved100ms budget; this criterion does not establish input improvement or qualification.",
+  "qualification": "NOT_RUN"
+}

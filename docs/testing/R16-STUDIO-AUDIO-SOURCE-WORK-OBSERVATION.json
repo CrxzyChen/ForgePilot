@@ -1,0 +1,34 @@
+{
+  "identity": "r16-studio-audio-source-work-observation/1",
+  "status": "FROZEN_BEFORE_INSTRUMENTATION",
+  "cases": ["P85-02-C3", "P85-02-C4"],
+  "failureBaseline": "artifacts/engine-functional/R16/P85-02/run-_ex190a_/result.json",
+  "sourceClockFailure": "artifacts/engine-functional/r16-studio-audio-control-clocks/run-bk0audaw/result.json",
+  "unchangedCriteria": "docs/testing/ROUND-16-CRITERIA.md",
+  "purpose": "Measure direct admitted AudioOutput snapshot-to-source tick and actual32voice work. Independent last-publication labels cannot establish this association.",
+  "frozenSources": {
+    "studio/electron/renderer/native-audio-output-v2.ts": "3aecfec6027ba7aec5da835b8d51d292209fde92495990a008efc77e08229c98",
+    "scripts/engine/studio_audio_control_clocks.py": "18a1dca6920d3e25d845da7e7e5583eab7f162fdb5bb671cd24f17200affe44f",
+    "scripts/engine/r16-studio-audio-precommit-probe.mjs": "adecd5f74fe05a91ef43646808553fe9b4add3cb04a67a34b9389faa9676e745",
+    "scripts/build-electron.mjs": "151b664604faa592b699925fd211cf7b22341abb0691db45c2f4b9eba894f5f5"
+  },
+  "method": {
+    "isolation": "Source-equivalent isolated Studio build; no product/active client replacement",
+    "startStop": "Bounded measurement-only records immediately before originaldevice.start/cursor.stop; exactsemantic voice, originalsnapshot tick and originalphase arguments. Preserve every originalcall/argument/result/order/throw.",
+    "work": "Read originalpublicwork scalar getter around originalupdate/retirement and actualsource boundaries. Preserve update return identity, originalerror and disposepromise identity; report observer overhead separately.",
+    "boundedLedger": {
+      "events": 8192,
+      "bytes": 2097152,
+      "overflow": "FAIL;nevertruncate-success"
+    },
+    "actualJourney": "Unchanged ordinaryProject10/GameSDK2 32voice/fourclip 700Tick journey; original15signal and control checks preserved. Realinput/pendingIO record must be actual and addressed; source/unit proof alone never becomes that measurement.",
+    "clockAdmission": "New trace must bind originalevents1:1 to directsource records before a detached read-only comparison adapter may substitute the source tick for testing. OriginalobservedTick/raw/originalcheckerFAIL remain immutable.",
+    "costAdmission": "Per-host PCM/queue/mix/work data, source-bound hot0repeatdecode and actual inputduringpendingIO applicability. FullnumericRSS/GPU qualification isP86,not an addedP85gate.",
+    "controls": "Exactsourcepatch reversal; synchronousreturn/throw,promiseidentity,all original11outputcases and instrumentfalsepositives,overflow/unknownvoice/stalegeneration/missingrecord rejects"
+  },
+  "missingHardware": "ActualdistinctA-B-A physicalendpoint remainsNOT_RUN; instrumentation doesnot supply a second device.",
+  "installationOrPublication": false,
+  "criteriaBudgetsWorkloadsOrSdkChanged": false,
+  "qualification": "NOT_RUN",
+  "implementation": "NOT_IMPLEMENTED"
+}

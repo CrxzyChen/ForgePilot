@@ -1,0 +1,13 @@
+{
+  "identity":"r15-full-numeric-scalar-readback/1",
+  "parent":"r15-render-animation/1",
+  "task":"P83-02",
+  "frozen":true,
+  "statusAtFreeze":"NOT_IMPLEMENTED",
+  "remainingDecisions":[],
+  "baseline":"Current short3t5wNa complete CPU P9518.6ms, completion13.4ms,132measured/one run, still unqualified. Full validation remains a measured hot consumer.",
+  "selection":"Mechanically load each original Float32 readback lane once and unroll the16 finite checks, three exact direction expressions and three sequential min/max updates. Every actual lane, sentinel, unit-normal/tangent/outline, orthogonality, handedness and position remains checked. Original arithmetic association, thresholds, error identity, per-vertex order and partially mutated bounds are preserved. No approximate arithmetic, sampled checks or GPU summary.",
+  "ownership":"No retained data or scratch, no new worker/GPU path. Only the existing unpublished actual full readback kernel changes.",
+  "acceptance":"Original independent loop identities/assertions retained; exact valid/error/bounds comparison with all16 NaN/Inf lanes, signed zero, late vertices, threshold boundary Float32 bit patterns and invalid segments. Actual synchronous/async full GPU checks and ordinary cull/cadence/context/lifecycle repeated for current source. Parent120warm600x3 complete CPU16.7ms gate unchanged.",
+  "qualification":"NOT_RUN"
+}

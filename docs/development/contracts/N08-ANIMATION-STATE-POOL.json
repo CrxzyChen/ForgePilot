@@ -1,0 +1,28 @@
+{
+  "identity": "n08-animation-state-pool/1",
+  "status": "FROZEN_BEFORE_TRIAL",
+  "qualification": "NOT_RUN",
+  "source": "D:\\game-creator\\studio\\presentation\\native-render-projection.ts",
+  "sourceSha256": "5a7e02bf34b65519bb4120b1e526c23e11376c4453a7376a7b5e32f77e84da51",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\animation-state-pool-candidate-h4a_kojn\\original.ts",
+  "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\animation-state-pool-candidate-h4a_kojn\\candidate.ts",
+  "candidateSha256": "d7a8a69b8a1357c3a4b5bf84d073bfa9106722419511e8704bd056cd45c51810",
+  "helper": "D:\\game-creator\\artifacts\\engine-product\\N08\\animation-state-pool-candidate-h4a_kojn\\animation-state-pool.ts",
+  "helperSha256": "25cb6469b7e498dca3b3e7394a566950c67a6ff5ec91dbf36e4c6c1a4adf1f46",
+  "contract": "D:\\game-creator\\docs\\development\\contracts\\N08-ANIMATION-STATE-POOL.json",
+  "baseline": "artifacts/engine-product/N08/retained-browser-preparation-progress-lycgnjov/result.json",
+  "scope": "Isolated candidate only. Full conversion after original admission/deepfreeze; intern animation.state trees across material parts within projection. Dynamic transform path unchanged; original tint/material sharing retained.",
+  "ownership": "One projection pool,128entries/262144logicalchargedbytes FIFO; max16nodes/64fields/depth3, strings<=256 and aggregate2048, key<=4096. Fully frozen plain tree only, accessor/symbol/hidden/hole/alias/cycle/customprototype/nonfinite fallback; key order,undefined and signedzero preserved. No external handles/controller buffers.",
+  "retention": {
+    "localMedianReductionAtLeast": 0.1,
+    "localP95NoRegression": true,
+    "ordinary120InputP95AtMostMs": 100,
+    "ordinaryCandidateAndRepeatAtMostControlPlusMs": 5,
+    "required": "Original projection/value/lifecycle/pixel tests and strict type/lint checks before ordinary adoption. Preserve all failed experiments."
+  },
+  "invariants": [
+    "No production installation before localgate",
+    "No original validation, quality, inputorTick omission",
+    "FixedNativeUI2,preserveDrawingBuffer true,desynchronized false,RAF-only,max2preparation0/4 unchanged"
+  ]
+}

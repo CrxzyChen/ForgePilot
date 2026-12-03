@@ -2,11 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-import {
-  CodexProcessManager,
-  type CodexStudioState,
-} from '../studio/electron/codex-process-manager.ts';
-import { StudioChangeSetService } from '../studio/workspace/studio-change-set-service.ts';
+import { CodexProcessManager, type CodexStudioState } from '../studio/electron/codex-process-manager.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
 
 const repository = resolve(process.cwd());
@@ -67,7 +64,7 @@ try {
   const current = registry.readText(replayRelativePath);
   const invalidReplay = JSON.parse(current.source) as Record<string, unknown>;
   invalidReplay.ticks = 'broken-on-purpose';
-  const bad = changes.propose({
+  const bad = await changes.propose({
     summary: 'P10 deliberate deterministic replay failure',
     operations: [
       {
@@ -84,7 +81,7 @@ try {
   badChangeId = bad.id;
   changes.approve(bad.id);
   changes.apply(bad.id);
-  const failed = changes.test(bad.id);
+  const failed = await changes.test(bad.id);
   assert.equal(failed.status, 'failed');
   assert.match(failed.error ?? '', /内核命令失败/u);
 
@@ -116,7 +113,7 @@ try {
   assert.equal(repair.status, 'awaitingApproval');
   changes.approve(repair.id);
   changes.apply(repair.id);
-  assert.equal(changes.test(repair.id).status, 'tested');
+  assert.equal((await changes.test(repair.id)).status, 'tested');
 
   changes.rollback(repair.id);
   repairChangeId = null;

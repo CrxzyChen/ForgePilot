@@ -1,0 +1,20 @@
+{
+  "identity": "r17-player-diagnostic-commands/8",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases": ["P88-02-C1", "P88-02-C3", "P88-02-C4"],
+  "nativeContract": "docs/design/R17-PLAYER-FRAME-TARGETS-v1.json",
+  "selection": "Explicit native-player-diagnostic-session/8 selects native-player-control/7. Existing renderer operation admits resources/3 only for this version; sessions1-7 preserve their explicit native versions and data. Controller GPU, main/shadow, sprite, decode, audio and witnessed close remain available with original semantics.",
+  "admission": "Exact nested target keys, exactly three ordered semantic roles, positive u32 dimensions, one layer/mip, actual four-sample color/depth and single-sample square shadow; color format must match bytes per texel. Every product and aggregate must remain an exact safe integer, with independent BigInt arithmetic. Color/depth dimensions match. Fixed scope and explicit exclusions retained. Reject older/newer format mismatches, missing/unknown fields, unknown formats, invalid arithmetic and oversize data before publication.",
+  "limits": {"rendererDataBytes": 524288, "nativeControlFrameBytes": 540672, "hostCommandBytes": 1048576, "completeMcpWireBytes": 3153920},
+  "ui": "Existing manual resource-read action. Show persistent target logical payload separately from resource-budget payload and combined observed total; dimensions, samples and formats available in a compact disclosure. Disabled shadow still reports allocated payload, without claiming a pass executed. Preserve latest-only ownership, stale response guards, error states, resource actions and closed-session labels. No automatic polling/history or new global styles.",
+  "acceptance": [
+    "Original source human/MCP two fixtures reject session/8 before implementation; retain failures.",
+    "Native resources/3 admission, at least30 invalid data controls, explicit control7 versus older format isolation and exact524288 data boundary/one byte over.",
+    "Original v7 command journeys retained under explicit v8 selection through source human/MCP and private packaged MCP, with added target arithmetic; old v7 regression remains separate.",
+    "Real full Workbench two fixtures show target metadata and totals, preserve resource opening, normal stop, project-close owned retirement and reopen. Controlled minimum-width/150% view checks include old snapshots and stale-owner handling.",
+    "Complete MCP wire admission retains exact boundary/one-byte-over; native reply and host command bounds retained; targeted types/lint, UI contract and actual dependency guard.",
+    "Evidence binds current source/native binary/private application, original assertions and failures. This is diagnostic delivery, not memory/GPU/performance qualification."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

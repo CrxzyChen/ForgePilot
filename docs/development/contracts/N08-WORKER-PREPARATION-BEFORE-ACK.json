@@ -1,0 +1,59 @@
+{
+  "identity": "n08-worker-preparation-before-ack/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-20T23:58:11.192066+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-presenter.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\worker-ack-before-z49lsbye\\viewport-worker-presenter.ts",
+      "sha256": "14456296617bf89518e75f50c841844402a90c41db5ba928323c9f9d32fad825"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-server.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\worker-ack-before-z49lsbye\\viewport-worker-server.ts",
+      "sha256": "88385992f17111a184550bbd4d72c395b88bb6961725c7f3f1ef2a2c24dff16a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-client.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\worker-ack-before-z49lsbye\\viewport-worker-client.ts",
+      "sha256": "971016c9fea4830decca491edf0c5dd88b67048e694aee2c8ba212f87acabc7c"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-protocol.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\worker-ack-before-z49lsbye\\viewport-worker-protocol.ts",
+      "sha256": "b50e7c3ad6017cd042ea8eaae32e41dfafbbe57ed57b86295dbcf87ffc6dad60"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-picture-consumer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\worker-ack-before-z49lsbye\\viewport-worker-picture-consumer.ts",
+      "sha256": "afc7dc02a4c3374fdab8764213d1c11698f357d493052a57a0b10258eebb7053"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\worker-ack-before-z49lsbye\\viewport-presentation-scheduler.ts",
+      "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\worker-ack-before-z49lsbye\\EngineViewport.tsx",
+      "sha256": "924cab24935117c5b5ca08a948f13231fcd0e8207dc5b592636672d8e7447c99"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/certificate-parallel-final-verification.json",
+  "prior": "scripts/engine-product/record-render-worker-channel-progress.py",
+  "change": "Explicit opt-in init capability before-host-ack/1. Host can send at most one prepare-next per validated bitmap receipt before host RAF publication. Worker may advance next immutable presentation to draw-ready while its detached previous bitmap awaits host ACK. ACK still gates every next draw/bitmap transfer. Existing main GPU fence and single pending animation transaction unchanged. Default direct Studio remains until qualification.",
+  "bounds": [
+    "One unacknowledged bitmap, one speculative next submission per serial, two submitted host snapshot references plus one latest coalesced presentation. Native authoritative Tick/input never coalesced.",
+    "Existing per-RAF max2 preparation tasks at0/4ms unchanged; no extra poll loop. Host acknowledgement does not reset allowance.",
+    "Stale/duplicate/non-capable early commands fail closed before admission. Close/device loss cancels candidate and retires bitmaps/resources; no task publication.",
+    "Next snapshot can be replaced at original valid boundary, with exact published submission/host snapshot/overlay/picking. Preserve existing validation, identity/generation and failure handling."
+  ],
+  "checks": [
+    "Original13actualbitmap/GLlifecycle checks; controlled actualcontroller successor preparation while ACK held, no publication before ACK, duplicate/stale/close/device cases.",
+    "Actual channel pixels/textures/view-only/resource ownership and early-submit/ack/badserial/retirement; source-bound ordinary integration lifecycle before performance.",
+    "Before any adoption require current direct/worker comparison: same1198objects/native-run-loop binary and120inputABBA; bothB P95<=100ms and<=mean(A P95)+5ms.4200drawA/B candidate>=5percent successfulcallbackrate improvement; no favorable resampling.",
+    "Old3rejectedWorker scheduling trials remain rejected; this capability removes a specific hostRAF prerequisite for preparation, not an unconditional retry. No adoption on private tests alone."
+  ],
+  "qualification": "NOT_RUN",
+  "ordinaryAdopted": false
+}

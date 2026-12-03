@@ -1,0 +1,15 @@
+{
+  "version": "r10-physics-execution-checkpoint/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Opaque in-memory full physics execution checkpoint; no external-byte decoder or file-save admission",
+  "expectations": [
+    "Capture rejects failed/cancelled executions, navigation state, persistence mailboxes and in-flight driver commands",
+    "Restore consumes a fresh source execution only; matching complete source revision and world model are required",
+    "Source validator and engine policy reconstruct component storage; saved data never provides write grants",
+    "Saved script/input/random/event state, component state and full physics state share the same tick",
+    "Engine-owned transform validation compares restored components with solver poses before candidate is returned",
+    "Original execution is unchanged on candidate failures; continuous 2D/3D execution equals restored execution over 32 ticks",
+    "Guest engine-write protection still rejects writes after successful restore"
+  ],
+  "qualification": "Shared component storage changes require the full host unit suite. Disk/new-process persistence remains NOT_IMPLEMENTED."
+}

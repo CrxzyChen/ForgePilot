@@ -1,0 +1,12 @@
+{
+  "revision": "r10-ui-keyboard-reveal/1",
+  "scope": "Native Tab traversal with vertical focus reveal and host projection; not general keyboard widgets or OS DPI acceptance",
+  "cases": [
+    "Tab traverses all 100 rows and reveals each focused row",
+    "Reverse Tab wraps from first to last and reveals it",
+    "Held Tab repeat does not advance twice",
+    "Already visible focus movement performs no layout",
+    "Input response carries geometry only when focus reveal changes scroll"
+  ],
+  "cost": "Bounded source-order candidate scan and ancestor range checks; at most two full UI layout passes when scroll changes, no source parsing"
+}

@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P60-03",
+  "version": "r10-player-save-io-faults/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Rust Player production save transaction on actual temporary filesystem; deterministic injected I/O failures, not power-loss durability",
+  "faults": ["partial-write", "sync", "rename", "rename-and-cleanup"],
+  "expectations": [
+    "Each failed replacement returns exactly one failed receipt with SAVE_WRITE_FAILED and matching request and slot identity",
+    "Original slot bytes remain identical and a subsequent production read returns the original payload",
+    "Ordinary cleanup removes incomplete temporary files; failed cleanup remains visible in diagnostics without replacing the primary failure",
+    "Successful replacement changes saved payload and leaves no temporary files",
+    "Truncated and integrity-corrupt files are rejected without changing their bytes",
+    "Fault injection is scoped to a test thread and absent from production binaries; no process-global environment override"
+  ],
+  "command": "node scripts/check-r10-player-save-io-faults.ts",
+  "qualification": "NOT_RUN"
+}

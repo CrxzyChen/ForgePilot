@@ -1,0 +1,32 @@
+{
+  "identity": "n08-ready-task-presentation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ready-task-present-before-fbufyc12\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ready-task-present-before-fbufyc12\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ready-task-present-before-fbufyc12\\webgl3d-renderer.ts",
+      "sha256": "3503fbb638b449b694c9c97a60ae1a4b484fbaa168bf4973bad4abc977e9da4c"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/private-patch-owner-progress-jgmswkh8/result.json",
+  "queueEvidence": "artifacts/engine-product/N08/current-presentation-queue-progress-stkqek0_/result.json",
+  "change": "Optional ready-presentation callback runs only after an existing bounded warm preparation task returns ready. Invoke the same whole-frame draw and all current scope/resource/error checks. A successful early draw consumes the queued RAF draw slot; that RAF resets the allowance without drawing twice. A request arriving after early success must survive the skipped slot and schedule continuation even when needsFrame returns false. Keep one RAF, one task, max2tasks0/4ms; no added polling or task loop. Default scheduler callers retain RAF-only drawing. Cold/no-ready/failed/hidden/disposed cases retain RAF behavior. No input/candidate replacement or main/animation overlap.",
+  "required": [
+    "Original scheduler/owner/early-start assertions unchanged and new fake-clock tests for ready success/failure, latest-content dispatch, post-success invalidation, mount replacement and stale handle retirement",
+    "Actual Game/Scene PNG/input/cold/idle/device lifecycle with observed successful task draws and no owned objects after close",
+    "Ordinary diagnostics-off120inputs with original600warmup,100msbudget and complete pixel/ledger/audio/13owner retirement",
+    "Do not adopt on a label or counting alone: inspect actual whole-window behavior and input result; no physical-display claim"
+  ],
+  "context": "Keep desynchronized:false,preserveDrawingBuffer:true,all original resource/numeric/fence checks,full frame atomicity,1198object mixed load andquality. No install, publication or user-client restart.",
+  "qualification": "NOT_RUN"
+}

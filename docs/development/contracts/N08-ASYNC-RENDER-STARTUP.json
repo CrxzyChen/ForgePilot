@@ -1,0 +1,26 @@
+{
+  "identity": "n08-async-render-startup/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "date": "2026-10-22",
+  "measurement": [
+    "artifacts/engine-product/N08/host-loop-mixed-cb2_d2po/result.json",
+    "artifacts/engine-product/N08/host-loop-ui-ljhtuxjp/result.json"
+  ],
+  "finding": "Warm callback P95 0.060/0.091ms; maxima 0.663/1.430ms. UI layout and commit validation are microsecond-scale in these fixtures. Resumed callback blocks for 685.224/552.015ms while creating window and synchronously waiting for Renderer::new; not yet a per-substage startup attribution.",
+  "decision": "Keep measured short UI/identity/ordering checks synchronous. Move graphics instance/device/pipeline initialization to the existing render owner; only required window and raw surface acquisition stay on the interaction owner, with distinct timing.",
+  "protocol": [
+    "One initial instance preparation, one surface acquisition request, one GPU initialization and one ready acknowledgement; private owner-local state, no public handles",
+    "Simulation scheduling and frame admission activate only after successful initialization; input remains bounded and window close/cancel is handled during startup",
+    "Inputs accepted while startup is pending move once into the paused SimulationRunner before resume, preserving bounded capacity, order and original audit IDs. Cancelled startup inputs receive an explicit terminal disposition; never silently retain or re-accept them.",
+    "Closing prevents late activation. Initialization failure/panic remains explicit. No duplicate owner or fallback. Accepted work retires and real join precedes completed close",
+    "Initialization deadline is 15 seconds. Deadline expiry fails the session; it does not claim to interrupt an uninterruptible driver call or prove resources retired before actual owner retirement",
+    "No worker join on ordinary startup poll; render lifecycle has one owner. Surface creation retains platform thread constraints"
+  ],
+  "checks": [
+    "Blocked startup responds to cancel/input without activating simulation; failure and panic cannot report ready; late completion after close cannot restart",
+    "Actual ordinary GPU startup and close while initialization is pending, actual device recovery and exact fixed-Tick image equivalence",
+    "Before/after callback and synthetic dispatch diagnosis with UI input/layout coverage",
+    "Unchanged ordinary Player/Studio input, lifecycle, complete CPU/GPU and cadence gates; no stable60 claim from a short average"
+  ],
+  "qualification": "NOT_RUN"
+}

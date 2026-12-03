@@ -1,0 +1,26 @@
+{
+  "identity": "n08-pending-input-idle-device/1",
+  "status": "FROZEN_BEFORE_SEPARATE_DEVICE_RUN",
+  "createdAt": "2026-10-20T01:05:24.628509+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-pending-input-cutover-lifecycle.mjs",
+      "sha256": "6343f00372ad94f4e30a7297c9e988f5f1eeb9badf7f8aeb0596c404c40baee5"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-pending-input-idle-device.mjs",
+      "sha256": "daa840217a4b2c101c6034deb8bd04e1db6ab4ac713310f4107a7bb22c87f872"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-pending-input-types.mjs",
+      "sha256": "d4f5a6f931e361b310499eed24d4242d7a8226da078ca6d5b32e4a89940eb863"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-pending-input-types-bound.mjs",
+      "sha256": "1e2462c2a1d6427f1904bc0336e3aef718dd63fdf67e73e8ec3496edc201459e"
+    }
+  ],
+  "originalFailure": "artifacts/engine-functional/N08/pending-input-cutover-lifecycle/run-KqPTwC/result.json",
+  "method": "Keep original combinedcase failure. Separate actual5200msidle/resize/device scenario without forced TIMEOUT_EXPIRED. Existing syntheticprobe flags now remainzero; retain sync creation/deletion and exactpixels. Original actualGPU-pending cancellation remains run-FlDY9q. Never change production5000ms timeout or0/4ms scheduler.",
+  "qualification": "NOT_RUN"
+}

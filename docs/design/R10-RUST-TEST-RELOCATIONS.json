@@ -1,0 +1,306 @@
+{
+  "identity": "r10-architecture/1",
+  "moves": [
+    {
+      "origin": "crates/script-host/src/native_components/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_tests.rs",
+      "name": "quickjs_batches_are_ordered_atomic_isolated_and_scope_bound",
+      "kind": "test",
+      "bodySha256": "ea9d3174fe384d8f3808416083d0f3ef3233de25627c8b6aeba805d4be77d460"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_tests.rs",
+      "name": "quickjs_batch_result_budget_is_enforced_before_returning_values",
+      "kind": "test",
+      "bodySha256": "936971e608cf0e2df7d4046eb7a9473eec41e29dcf757d5eceeccdbe9e2c4fbd"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_tests.rs",
+      "name": "quickjs_reads_and_writes_native_values_with_json_functions_disabled",
+      "kind": "test",
+      "bodySha256": "6a9b249993a1adbf009f4465d1fd8362257e6a29b28ad0ae42e1bff1e75af284"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_tests.rs",
+      "name": "quickjs_copy_does_not_invoke_polluted_prototype_setters",
+      "kind": "test",
+      "bodySha256": "0996fcc34a8187eaf691c7c2b2206c30884e70f8ad38d9aa6df548354fdd3d4d"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_tests.rs",
+      "name": "component_enabled_binding_is_strict_and_scope_bound",
+      "kind": "test",
+      "bodySha256": "4cfa5a971f87d09b2b44befbafded44407fd36e2d0a91d1941fe911846bb82d5"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/charge_read_tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_charge_read_tests.rs",
+      "name": "native_batch_charge_binding_copies_and_duplicate_budget",
+      "kind": "test",
+      "bodySha256": "c93382d02a95d1f6492da8ede85b01920c528ba30f070d64c4f9269c4777264e"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/access_work_tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_access_work_tests.rs",
+      "name": "binding_entries_count_rejections_reentrancy_and_survive_rollback",
+      "kind": "test",
+      "bodySha256": "cf2da851e0d28c026d90733a3f1e3487a728749569944d7440bc116e27c40d69"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/query/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_query_tests.rs",
+      "name": "typed_query_binding_rejects_bad_arguments_and_stale_scope",
+      "kind": "test",
+      "bodySha256": "d74bd339b5f27b8b11ccb37c49ed11e035b725c3e5aa52e52e5de24016ee3f07"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial2d/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_spatial2d_tests.rs",
+      "name": "execution",
+      "kind": "fixture-helper",
+      "bodySha256": "b3d6b35851e5c98bc9ad4c325155745491bf2cc239e2c8ddfe3a05e3fa5a85ad"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial2d/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_spatial2d_tests.rs",
+      "name": "spatial_execution_checkpoint_rebuilds_and_continues",
+      "kind": "test",
+      "bodySha256": "3e0b9a59de29a496ae6cbbacb34ee7ec007141d4eba989a2f1c1eb6d8ae18d6c"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial2d/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_spatial2d_tests.rs",
+      "name": "spatial_execution_rejects_identity_and_invalid_restore_without_live_mutation",
+      "kind": "test",
+      "bodySha256": "21babe249caef7de4c75ace9666e71d03083bba644f550b683fae2b813da85ed"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial2d/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_spatial2d_tests.rs",
+      "name": "spatial_execution_failed_script_commit_preserves_checkpoint_and_queries",
+      "kind": "test",
+      "bodySha256": "2b5b4ab1d338aa858dfd2372436991661ef338de70cc7ca0b95760cca8d6a04e"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial2d/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_spatial2d_tests.rs",
+      "name": "spatial_sdk_strict_values_isolation_and_scope",
+      "kind": "test",
+      "bodySha256": "3561be1c87fdbd1cedf3ec02a4a6f53ae532d4fdf0832d36d761247239b78edf"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial2d/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_spatial2d_tests.rs",
+      "name": "spatial_sdk_entry_counter_includes_rejection_reentrancy_and_rollback",
+      "kind": "test",
+      "bodySha256": "4dcb200236c2b2ff4e400d8809b8d1af82b3f40f82da7064fa20b08973e129c7"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial2d/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_spatial2d_tests.rs",
+      "name": "spatial_sdk_tick_snapshot_and_restore_match",
+      "kind": "test",
+      "bodySha256": "d4e0db9aafad760907a85c2b1bfbe5135228f4e39ee6ccb6259805cfdbca2c3b"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial2d/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_spatial2d_tests.rs",
+      "name": "spatial_sdk_is_absent_on_nonspatial_worlds",
+      "kind": "test",
+      "bodySha256": "d3ce277fd045d924b0e2bcb57d33755788174bad5c569ebd4ec651e3a56c783a"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial3d/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_spatial3d_tests.rs",
+      "name": "native_spatial3d_sdk_and_checkpoint_replay",
+      "kind": "test",
+      "bodySha256": "b7674d4f0895b377a77a8d9d14a78a449c858ba3fe495f78089a646205603a68"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial_mixed/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_spatial_mixed_tests.rs",
+      "name": "parsed",
+      "kind": "fixture-helper",
+      "bodySha256": "a2fc53c081982b2fe9643eff054fa197ca329c2633f81cce38a4c8b6f3d6bb12"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial_mixed/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_spatial_mixed_tests.rs",
+      "name": "mixed_guest_snapshot_is_explicit_and_checkpoint_continues",
+      "kind": "test",
+      "bodySha256": "85d3772914e07c3d60c3ec4e9cf5277065848eda79c43d9989d280d121291a38"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial_mixed/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_spatial_mixed_tests.rs",
+      "name": "mixed_extension_does_not_change_single_space_request_shapes",
+      "kind": "test",
+      "bodySha256": "9d5f9a337e89b467fc67d55fe9d00dbb8190ad9f2b44d1adf5c33663cd084b4a"
+    },
+    {
+      "origin": "crates/script-host/src/native_components/spatial_mixed/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_spatial_mixed_tests.rs",
+      "name": "mixed_binding_preserves_value_isolation_and_callback_expiry",
+      "kind": "test",
+      "bodySha256": "314ece4ca1f8c5f6dd144ca367e030d2385dc6e539913d6672630b0bb54859d0"
+    },
+    {
+      "origin": "crates/script-host/src/native_schema/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_schema_tests.rs",
+      "name": "typed_program",
+      "kind": "fixture-helper",
+      "bodySha256": "d0c9b1f9484691eddd37ece7b13f3c1924fc9417188a071fcbecb3d3ce28e399"
+    },
+    {
+      "origin": "crates/script-host/src/native_schema/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_schema_tests.rs",
+      "name": "native_typed_registry_drives_sdk_checkpoint_and_delta",
+      "kind": "test",
+      "bodySha256": "340393ee3f9e0e330e2b213605f92e9be2f079c05bbf6ff7f1e72bcbea8d3152"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/engine_write/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_engine_write_tests.rs",
+      "name": "restore_program",
+      "kind": "fixture-helper",
+      "bodySha256": "e0439476dcac636601df5906239b419bf8a07212a7bbefc317534d62e04efb05"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/engine_write/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_engine_write_tests.rs",
+      "name": "engine_owned_checkpoint_restores_all_models_and_continues",
+      "kind": "test",
+      "bodySha256": "ebbd977d9b48d26a23f74cbb57e88acfb99b38f380568fb4c1db97a1692e4211"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/engine_write/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_engine_write_tests.rs",
+      "name": "ownership_restore_rejects_changed_source_missing_records_and_checkpoint_policy_injection",
+      "kind": "test",
+      "bodySha256": "e21e37cbd793c24537fc022595440c57638171e94c80db9d072ed93f21480497"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/engine_write/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_engine_write_tests.rs",
+      "name": "quickjs_guest_reads_owned_components_but_cannot_write_or_restore_without_policy",
+      "kind": "test",
+      "bodySha256": "ee0bd33a4f10d07c29355407cdbe6ca650772e38aa96d68296d81b6e7bf800c0"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/object_state/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_object_state_tests.rs",
+      "name": "open",
+      "kind": "fixture-helper",
+      "bodySha256": "fece193d5ad8ab8ebc7705cbefe10a455ca9d9cea2d4a272ef2e9adf71cdbbf1"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/object_state/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_object_state_tests.rs",
+      "name": "native_object_world_sdk_visibility_delta_and_checkpoint_restore",
+      "kind": "test",
+      "bodySha256": "d5f5d6463163ee826c4ec0933cf5001866542f45425cf2ba5d9f6d6699cf1681"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/object_state/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_object_state_tests.rs",
+      "name": "native_object_world_failure_reverts_metadata_and_components_together",
+      "kind": "test",
+      "bodySha256": "94c43ae6dc8b92bbde0cc0bff9b304e6708964ba2e5534718789989b396e5290"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/object_state/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_object_state_tests.rs",
+      "name": "native_object_world_checks_all_descendant_authority_and_preserves_accepted_work",
+      "kind": "test",
+      "bodySha256": "a19bfdf062888b9950dbf2eeb3da6dfbd6dc6e0e46e294b4b14ca432d1408781"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/prefab/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_prefab_tests.rs",
+      "name": "open",
+      "kind": "fixture-helper",
+      "bodySha256": "c0ea4390529998e853369af376e38ece5c3022e34c6a5e2860705f6a7b9cee06"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/prefab/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_prefab_tests.rs",
+      "name": "native_prefab_instances_are_atomic_independent_and_revision_bound",
+      "kind": "test",
+      "bodySha256": "9830e76a9166964c9b86287d35f6cb91c759c1721b8adfffc87fa4462a9d6176"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/prefab/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_prefab_tests.rs",
+      "name": "native_prefab_failure_rolls_back_entire_instance_group",
+      "kind": "test",
+      "bodySha256": "72085f7df55e234054695dff72040bc033a0fc4266c9798b7f45fa4bb63458b9"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/prefab/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_prefab_tests.rs",
+      "name": "native_prefab_capacity_rejection_preserves_accepted_queue",
+      "kind": "test",
+      "bodySha256": "b5c2707cda159c2592aba7e5c63380fb05ecadec433a6fc3ceed01b9857de60c"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/prefab/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_prefab_tests.rs",
+      "name": "native_prefab_late_collision_does_not_queue_earlier_objects",
+      "kind": "test",
+      "bodySha256": "0daf330a9ce4937708f61da33498bf6ae8101b8a12314f82728cb5ea5bbb0c8b"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/prefab/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_prefab_tests.rs",
+      "name": "component_enabled_prefab_state_and_late_failure_rollback",
+      "kind": "test",
+      "bodySha256": "5e98b1d684597e3851fab470fb8c0979656c6f18ab469c63e7765eb42e4f8714"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/transform2d/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_transform2d_tests.rs",
+      "name": "native_transform2d_duplicate_rolls_back_execution_and_restore_rebuilds",
+      "kind": "test",
+      "bodySha256": "56c1fe6fc1c5b9a2cb05f90dee2ec5c55c5e6cafccc4dbf7e185bf0b0980ba8e"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/transform3d/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_transform3d_tests.rs",
+      "name": "native_transform3d_deep_chain_and_execution_restore",
+      "kind": "test",
+      "bodySha256": "34d0a9c4f22c94ef15068a241627fd2ec051a927034c43b06433cf310403901d"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/physics_write/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_physics_write_tests.rs",
+      "name": "resident_solver_outputs_feed_component_transactions_for_120_ticks",
+      "kind": "test",
+      "bodySha256": "de188692e3a55e83d43bd2e8f4c627cad301bdc73237cf3497fefcbdc400e892"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/object_state/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_object_state_tests.rs",
+      "name": "program",
+      "kind": "fixture-helper",
+      "bodySha256": "8c71d426cbdbbb09909442ec6a7420e3591d059bf20d451bdcf3581bbb230b3d"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/prefab/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_prefab_tests.rs",
+      "name": "program",
+      "kind": "fixture-helper",
+      "bodySha256": "1ff9aa3b43090a445b32f37a70c79c4d9eccf095c21e175f40d16e6b6e3830f5"
+    },
+    {
+      "origin": "crates/engine-world/src/native_components/spatial2d/tests.rs",
+      "current": "crates/script-host/src/retained_world_tests/native_components_spatial2d_tests.rs",
+      "name": "program",
+      "kind": "fixture-helper",
+      "bodySha256": "2dd653ffbe5fdff2fd33c829e7a9b717e4d7c39380d3a1435ba4614d79e4af6e"
+    }
+  ]
+}

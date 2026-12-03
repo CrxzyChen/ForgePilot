@@ -1,0 +1,16 @@
+{
+  "type":"render:weather",
+  "label":"Visual weather /1",
+  "fields":[
+    {"name":"version","type":"string","default":"native-weather/1","constraints":{"enum":["native-weather/1"]}},
+    {"name":"mode","type":"string","default":"cycle","constraints":{"enum":["clear","overcast","rain","cycle"]}},
+    {"name":"periodTicks","type":"number","default":10800,"constraints":{"minimum":3600,"maximum":5184000,"gpuFinite":true}},
+    {"name":"anchorTick","type":"number","default":0,"constraints":{"minimum":0,"maximum":9007199254740991,"gpuFinite":true}},
+    {"name":"startPhase","type":"number","default":0,"constraints":{"minimum":0,"maximum":1,"gpuFinite":true}},
+    {"name":"intensity","type":"number","default":1,"constraints":{"minimum":0,"maximum":1,"gpuFinite":true}},
+    {"name":"windX","type":"number","default":1.2,"constraints":{"minimum":-8,"maximum":8,"gpuFinite":true}},
+    {"name":"windZ","type":"number","default":0.4,"constraints":{"minimum":-8,"maximum":8,"gpuFinite":true}},
+    {"name":"seed","type":"number","default":37,"constraints":{"minimum":0,"maximum":65535,"gpuFinite":true}},
+    {"name":"dropCount","type":"number","default":2048,"constraints":{"minimum":128,"maximum":4096,"gpuFinite":true}}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "identity": "r16-native-startup-retirement/1",
+  "source": "studio/runtime-host/adapters/native-runtime-client.ts",
+  "failureEvidence": "artifacts/engine-functional/R16/ui-session-v2/run-G7AjS6/result.json",
+  "contract": "Retire failed direct spawns without signaling an absent OS process. Preserve first terminal domain error, reject pending requests exactly once, await the actual close event, and leave zero request/process/timer residency. Injected/deferred transport lifecycle stays owned by its kill port.",
+  "cases": [
+    "missing-executable-immediate-dispose-retires-without-kill-error",
+    "missing-executable-start-error-rejects-all-pending",
+    "pidless-injected-transport-still-retires-through-kill",
+    "successful-direct-child-still-terminates-on-dispose"
+  ],
+  "limits": "No native execution or OS permission error is converted into successful execution. Lifecycle retirement success only; failed session continuation remains rejected. No Rust edits or formal R16 acceptance."
+}

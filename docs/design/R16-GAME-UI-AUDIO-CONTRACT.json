@@ -1,0 +1,389 @@
+{
+  "version": "r16-game-ui-audio-contract/1",
+  "identity": "r16-game-ui-audio/1",
+  "task": "P84-01",
+  "date": "2026-10-05",
+  "status": "FROZEN_CONTRACT_TARGET_NOT_RUN",
+  "frozen": true,
+  "qualification": "NOT_RUN",
+  "targetSourceDraft": {
+    "schemas": "docs/design/R16-TARGET-SOURCE-SCHEMAS.json",
+    "semantics": "docs/design/R16-TARGET-SOURCE-SEMANTICS.json",
+    "check": "node scripts/engine/check-r16-target-source-shapes.ts",
+    "status": "FROZEN_SOURCE_TARGET_NOT_REGISTERED",
+    "currentAdmissionCheck": "node scripts/engine/check-r16-current-admission.ts"
+  },
+  "authority": "Game IR owns authored documents, resources and bindings. World owns committed component state and voice clocks; UI session owns disposable layout, scroll, focus and capture; hosts own device generations and output. A source audit, command receipt or voice intent does not prove visible or audible delivery.",
+  "entry": {
+    "dependency": "R15",
+    "currentRevisionRevalidation": "CURRENT_CROSS_ROUND_STRICT_PASS",
+    "currentRevisionEvidence": {
+      "closing": "artifacts/engine-functional/R15/P83-02/run-Uy6MJI/result.json",
+      "strictPlanning": "artifacts/engine-functional/r12-borrowed-snapshot-strict-planning/run-TeamqN/result.json",
+      "acceptedTasks": 30,
+      "rustIgnoredUnaccepted": 112,
+      "scope": "R15 entry prerequisite only. R16 draft, baseline, implementation and device qualification remain unaccepted."
+    },
+    "formalCases": "NOT_RUN",
+    "implementationPermittedAfter": [
+      "P84-01 exact contract and examples pass",
+      "P84-02 immutable failure baseline and measurement budgets pass"
+    ]
+  },
+  "sdk": {
+    "name": "Game SDK",
+    "version": "game-sdk/2",
+    "backend": "game-runtime",
+    "library": "ai-game-runtime",
+    "declaration": "sdk/game-sdk/game-sdk.d.ts",
+    "operations": [
+      "ctx.readField",
+      "ctx.writeField",
+      "ctx.readBatch",
+      "ctx.writeBatch",
+      "ctx.readAudio",
+      "ctx.controlAudio",
+      "ctx.readInput",
+      "ctx.inputEvents"
+    ],
+    "newPublicOperations": [],
+    "currentSelection": {
+      "manifest": "game-project/9",
+      "ui": "native-ui-catalog/4",
+      "document": "native-ui-document/1",
+      "audio": "native-scene-audio/1",
+      "audioBindings": "native-audio-bindings/1"
+    },
+    "targetSelection": {
+      "manifest": "game-project/10",
+      "ui": "native-ui-catalog/5",
+      "document": "native-ui-document/2",
+      "audio": "native-scene-audio/2",
+      "audioBindings": "native-audio-bindings/2"
+    },
+    "targetSelectionStatus": "NOT_IMPLEMENTED_UNAVAILABLE",
+    "versionRule": "Explicit new source selections, matching compiler/runtime admission and installed template contract are required. Existing selections retain their own meaning. Unknown versions, backends and mixed source envelopes reject; no implicit migration or fallback to an older SDK.",
+    "declarationSha256": "17d907c7d7949722f50347d632addec722b5878f88f8c4d8cc2933e427a0dfe1",
+    "operationContracts": [
+      {
+        "name": "ctx.readField",
+        "complexity": "O(log components + pointer traversal + returned value)",
+        "result": "Detached independent selected value; selected component <=65536 conservative charge bytes, depth<=32 and4096 value nodes. No entire UI tree or PCM.",
+        "visibility": "Sees prior permitted component writes in callback; independent result stays a snapshot, no live reference.",
+        "invalidation": "Modified component invalidates derived projection at successful commit; result itself does not mutate.",
+        "overBudget": "Structured value/pointer/schema error; no partial mutation."
+      },
+      {
+        "name": "ctx.writeField",
+        "complexity": "Input conversion + indexed lookup + affected component copy and whole candidate validation; first undo snapshot retained once per Tick.",
+        "result": "void; bounded scalar/text/vec3 candidate under existing65536-byte component charge and selected text reservation.",
+        "visibility": "Write authority required; immediate component visibility inside callback, host projection only after successful commit.",
+        "invalidation": "Dirty addressed component/leaf and dependent list or audio gain; unrelated nodes/resources retain identity.",
+        "overBudget": "Permission/schema/value/reservation errors reject; failed Tick discards component and deferred audio intents."
+      },
+      {
+        "name": "ctx.readBatch",
+        "complexity": "O(requests*log components + total pointer traversal + copied results)",
+        "result": "Independent ordered values; <=256 requests,65536 request-charge bytes and1MiB result charge.",
+        "visibility": "Includes earlier component writes and repeated requested fields; no engine view ownership.",
+        "invalidation": "Snapshots remain detached; callback exit releases bridge conversion scratch.",
+        "overBudget": "Reject entire over-budget request before result delivery."
+      },
+      {
+        "name": "ctx.writeBatch",
+        "complexity": "Bounded conversion + indexed grouping + once-per-component staged candidate copy + final whole candidate validation.",
+        "result": "void; <=256 writes and65536 request-charge bytes independently enforced.",
+        "visibility": "All candidate validation before installation; ordered duplicate writes retain last value; caller getter side effects are outside rollback.",
+        "invalidation": "Only successfully changed bound components dirty derived state; failed batch/Tick publishes none.",
+        "overBudget": "Atomic capacity/schema/permission rejection; no device or solver rollback implied."
+      },
+      {
+        "name": "ctx.readAudio",
+        "complexity": "Ordered voice/component/clip lookup and constant-size scalar copy; <=128voices and1024clips.",
+        "result": "Detached10-field scalar clock result; IDs<=256bytes, no samples, device handle or output proof.",
+        "visibility": "Last committed voice at fixed Tick, including fractional sample phase; pending controls invisible.",
+        "invalidation": "Ordinary call re-evaluates committed clock; no guest-maintained cache or output cursor.",
+        "overBudget": "Unknown binding/unsupported selection rejects; device unavailable is reported by host independently."
+      },
+      {
+        "name": "ctx.controlAudio",
+        "complexity": "Bounded conversion plus ordered permission/pending lookup; commit touches changed voices only.",
+        "result": "void; <=256 accepted controls/Tick across callbacks.",
+        "visibility": "Requires writable bound voice; controls commit only after guest success. Reads do not see pending controls.",
+        "invalidation": "play/seek/stop/playSequence invalidate only affected cursor; volume/bus only affected gain. PCM reused by content identity.",
+        "overBudget": "Capacity/permission/control validation rejects; failed Tick discards all pending controls."
+      },
+      {
+        "name": "ctx.readInput",
+        "complexity": "O(log held actions + fixed-size value copy); <=256 declared/held actions.",
+        "result": "Detached null/boolean/finite number/vec2/vec3 value, at most3numeric lanes.",
+        "visibility": "Current authoritative held state, survives empty input frames.",
+        "invalidation": "Next ordered input transition replaces held value; blur emits releases through normal queue.",
+        "overBudget": "SDK_INPUT_LIMIT or SDK_INPUT_DECLARATION rejects invalid frames before authoritative advance."
+      },
+      {
+        "name": "ctx.inputEvents",
+        "complexity": "O(current Tick transitions + copied event data)",
+        "result": "Detached ordered array, <=256 transitions/Tick; each semantic ID<=256bytes and value<=3numbers.",
+        "visibility": "Exact press/release/value order for current Tick; UI-consumed events excluded before gameplay admission.",
+        "invalidation": "New Tick has its own transition batch; returned copy not retained by engine.",
+        "overBudget": "SDK_INPUT_LIMIT rejects overflow; never silently drop authoritative input."
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "id": "ui-layout-images-list",
+      "sources": [
+        "crates/ui/src/document.rs",
+        "crates/ui/src/session.rs",
+        "studio/compiler/native-ui-catalog.ts",
+        "studio/compiler/native-ui-state-source.ts",
+        "studio/electron/renderer/native-ui-surface.ts",
+        "crates/player/src/native_ui_window.rs"
+      ],
+      "current": {
+        "engine": "Panel/button/label and retained layout/state patches exist",
+        "compiler": "Catalog4 and ui:state bindings exist",
+        "guest": "Permissioned component field writes exist",
+        "studio": "All source nodes get DOM entries, including clipped rows",
+        "player": "Derived layout and bundled text consumer exist"
+      },
+      "target": {
+        "engine": "Versioned image nodes and fixed-height list visibility; indexed incremental state",
+        "compiler": "Exact document2/catalog5 and content-hashed image/font closure",
+        "guest": "Ordinary bound state writes; no DOM or layout handles",
+        "studio": "Visible list rows and image resources retained by version",
+        "player": "Same semantic geometry, clipping, image and visibility results"
+      },
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "text-font-fallback",
+      "sources": [
+        "crates/player/src/unicode_text.rs",
+        "studio/electron/renderer/native-ui-surface.ts"
+      ],
+      "current": {
+        "engine": "Text byte reservations exist",
+        "compiler": "No document-specific font selector",
+        "guest": "ui:state text writes use existing permissions",
+        "studio": "Browser text alone does not prove portable face selection",
+        "player": "Bundled Noto Sans SC, 512-glyph cache clears at capacity"
+      },
+      "target": {
+        "engine": "Bounded text and deterministic fallback decisions",
+        "compiler": "Pinned bundled font identity and explicit fallback policy",
+        "guest": "Independent committed text fields",
+        "studio": "Pinned portable face, measured glyph and DPI results",
+        "player": "Same face/fallback and bounded incremental glyph lifetime"
+      },
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "focus-input-routing",
+      "sources": [
+        "crates/ui/src/interaction.rs",
+        "crates/ui/src/session.rs",
+        "crates/player/src/native_ui_window.rs"
+      ],
+      "current": {
+        "engine": "Semantic control focus/capture and consumed flag exist",
+        "compiler": "UI semantic action bindings exist",
+        "guest": "Ordered semantic gameplay input exists",
+        "studio": "Host routing needs exact current-contract execution",
+        "player": "Host routing needs exact current-contract execution"
+      },
+      "target": {
+        "engine": "Shared capture ownership and eligible semantic focus across changes",
+        "compiler": "Unknown action, duplicate target and malformed binding rejection",
+        "guest": "Exactly one ordered activation or unconsumed gameplay event",
+        "studio": "DPI-normalized pointer/keyboard/scroll, blur and reopen",
+        "player": "Equivalent ordinary-window routing and lifecycle"
+      },
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "audio-buses-spatial-devices",
+      "sources": [
+        "studio/compiler/native-audio.ts",
+        "studio/electron/renderer/native-audio-output.ts",
+        "crates/player/src/native_audio_output.rs",
+        "crates/player/src/native_audio_residency.rs"
+      ],
+      "current": {
+        "engine": "Committed voice timelines and deferred controls exist",
+        "compiler": "Pinned WAV source and voice bindings exist",
+        "guest": "readAudio/controlAudio exist; failed callbacks discard controls",
+        "studio": "Bounded shared PCM and output cursors; host bus gain exists",
+        "player": "Background decode, shared PCM and default Rodio device exist"
+      },
+      "target": {
+        "engine": "Committed bus/listener/emitter components and bounded derived gain",
+        "compiler": "Exact audio2 closure and permissioned component bindings",
+        "guest": "Existing clock controls and ordinary field writes",
+        "studio": "32 voices, attenuation and explicit device generation lifecycle",
+        "player": "Equivalent committed controls and actual output/capture qualification"
+      },
+      "qualification": "NOT_RUN"
+    }
+  ],
+  "ui": {
+    "units": "Logical pixels; physical coordinates divide by actual host DPI exactly once. Finite geometry, half-open hit rectangles and parent-before-child source order remain mandatory.",
+    "nodes": [
+      "panel",
+      "button",
+      "label",
+      "image"
+    ],
+    "list": {
+      "kind": "fixed-height children of one clipping panel",
+      "items": 200,
+      "visibleRows": 20,
+      "rowHeightLogicalPx": 24,
+      "overscanRows": 0,
+      "identity": "Stable authored semantic node IDs, never row indices in public commands",
+      "scroll": "Clamp finite logical offset to content extent; fractional scrolling may intersect 21 rows; use actual clipped geometry for hit testing",
+      "focus": "Offscreen focused row has no active hit/capture. Keyboard navigation scrolls the next eligible semantic row into view before transferring focus."
+    },
+    "images": "Content-hashed declared PNG/JPEG resource IDs; bounded decode through existing resource ownership. No arbitrary file URL, network fetch or renderer handle in the document.",
+    "text": {
+      "face": "font:noto-sans-sc; bundled Noto Sans SC regular400; pinned file hash and17772300bytes in target source semantics and delivery contract.",
+      "fontSelection": "Semantic bundled face ID only in this round",
+      "missingFont": "Emit structured fallback diagnostic and use pinned bundled default when explicitly permitted by document policy; otherwise reject",
+      "missingGlyph": "Render pinned U+FFFD replacement, emit codepoint/node diagnostic, retain original authoritative text",
+      "maximumDocumentTextBytes": 65536,
+      "maximumNodes": 4096,
+      "maximumDocumentBytes": 4194304,
+      "cache": "Per-host bounded font hash/glyph/size/DPI-generation key; incremental eviction, active frame retains leased glyphs; no clear-all churn at capacity"
+    },
+    "state": "Existing ui:state text/visible/enabled writes remain bound, byte-budgeted and permission checked. A text-only write updates the addressed leaf; visibility propagates only to dependent subtree/list membership. Source/viewport changes are explicit bounded full-layout triggers.",
+    "routing": "Pointer capture owns down/up as a pair; Tab/Shift-Tab moves semantic focus, Enter/Space activate once on the defined release. Consumed events never also reach gameplay. Unconsumed events preserve order. Blur/close releases both UI and gameplay held input. Restore focus on reopen only if the same document version and target remain eligible; stale captures never restore.",
+    "errors": "Malformed source, unknown IDs, oversized text, nonfinite layout, stale revision and conflicting writes reject atomically with source/semantic address. A host presentation failure is reported separately from world commit."
+  },
+  "audio": {
+    "fixtureVoices": 32,
+    "capacity": {
+      "voices": 128,
+      "buses": 32,
+      "acceptedControlsPerTick": 256,
+      "decodedBytes": 268435456,
+      "decodeLanesPerHost": 1
+    },
+    "source": "Pinned PCM WAV resources with existing format and sample-rate validation; source/decoded capacities preserve existing admission rules.",
+    "buses": "One master and flat child buses. Committed volume in [0,1] and muted boolean; effective gain = master gain * child gain * voice gain * spatial gain. No arbitrary graph or cycles.",
+    "spatial": "One committed listener and optional emitter binding per voice. Finite world coordinates, reference distance >0 and maximum distance > reference. Euclidean distance d gives gain1 for d<=reference, gain0 for d>=maximum, otherwise (maximum-d)/(maximum-reference). No implicit Doppler, occlusion or HRTF. Stereo source is not silently downmixed.",
+    "controls": "Existing play/pause/resume/stop/seek/volume/bus controls preserve ordering, tick-derived sample phase, loop and playSequence. Bus/emitter/listener changes use ordinary permissioned components. Pending writes/controls are invisible before successful commit; failure discards them.",
+    "devices": "Host-owned opaque semantic device ID and generation; no OS pointer or array index. Selection/recovery is a structured host action, not per-Tick guest work. On lost/unavailable device stop old cursors, report unavailable, retain authoritative clocks, cancel stale loads and await explicit recovery. Recovery starts each active voice once at current committed phase. Close/switch acknowledgement requires retirement of the old generation.",
+    "rollback": "World/control rollback does not rewind already emitted sound or restore an external device. Device errors do not report playback success. Failed authoritative sessions remain isolated.",
+    "residency": "PCM keyed by admitted content hash and decode format; immutable samples shared across voices. Output cursor keyed by semantic voice and playback/device generation. Last resource ownership, scene exit and close release pending work and cursors. Device recovery can reuse verified CPU PCM but rebuilds device-bound output.",
+    "measurement": "Both normal hosts must produce actual endpoint loopback capture or an identified human listening result. Record selected endpoint/generation, sample rate/channels, capture timestamps and source hashes. Fake device tests only prove lifecycle semantics, not audible delivery."
+  },
+  "cost": {
+    "fields": "Reuse existing indexed semantic component operations and their detached return-value limits. No UI tree, PCM or full world crosses the guest boundary for a scalar read/write.",
+    "layout": "Cold/source/viewport invalidation may resolve the admitted document once. Hot single-leaf data change touches that leaf and dependent layout only. Fixed-list scrolling selects intersecting rows plus entering/leaving delta; no per-frame full list reconstruction.",
+    "audio": "At most128 admitted voice states and32 buses; one bounded output update per published revision, constant per-voice gain/phase math and shared PCM. Decode/file/device I/O stays outside input dispatch and authoritative Tick.",
+    "observation": "Explicit bounded counters; toggling measurement cannot change world/input/audio-clock results. Report work, queued loads, PCM/glyph/image residency, cancellations and device state separately.",
+    "overBudget": "Structured admission/queue/capacity error; never drop authoritative input, skip ticks, lower content scale or claim an unavailable device succeeded."
+  },
+  "fixture": {
+    "id": "neutral-ui-audio-v1",
+    "listItems": 200,
+    "visibleRows": 20,
+    "audioVoices": 32,
+    "cycles": 30,
+    "dpiScales": [
+      1,
+      1.5,
+      2
+    ],
+    "seed": 1601,
+    "logicalViewport": [
+      1280,
+      720
+    ],
+    "warmupTicks": 120,
+    "measuredTicks": 600,
+    "warmupFrames": 120,
+    "measuredFrames": 600,
+    "repetitions": 3,
+    "batches": [
+      1,
+      4,
+      8
+    ],
+    "rowHeight": 24,
+    "sharedClips": 4,
+    "targetNodes": 204
+  },
+  "acceptance": {
+    "contract": [
+      "P84-01-C1",
+      "P84-01-C2",
+      "P84-01-C3",
+      "P84-01-C4"
+    ],
+    "baseline": [
+      "P84-02-C1",
+      "P84-02-C2",
+      "P84-02-C3",
+      "P84-02-C4"
+    ],
+    "ui": [
+      "P85-01-C1",
+      "P85-01-C2",
+      "P85-01-C3",
+      "P85-01-C4"
+    ],
+    "audio": [
+      "P85-02-C1",
+      "P85-02-C2",
+      "P85-02-C3",
+      "P85-02-C4"
+    ],
+    "integration": [
+      "P86-01-C1",
+      "P86-01-C2",
+      "P86-01-C3",
+      "P86-01-C4"
+    ],
+    "closing": [
+      "P86-02-C1",
+      "P86-02-C2",
+      "P86-02-C3",
+      "P86-02-C4"
+    ],
+    "negativeExamples": [
+      "unknown SDK/backend/manifest/source version",
+      "undeclared or escaped resource path/hash mismatch",
+      "unknown UI binding/action",
+      "duplicate node or invalid parent",
+      "text reservation overflow",
+      "nonfinite geometry/DPI",
+      "missing font/glyph explicit policy",
+      "unauthorized component/control write",
+      "stale device generation or presentation revision",
+      "voice/decoded/queue capacity exceeded",
+      "device unavailable or lost during load",
+      "scene exit followed by late completion"
+    ],
+    "templates": "Update template sources and initialization resource closure only after supported installed contracts exist. Preserve existing project-local instructions. Human/AI share approved semantic commands, validation, transactions and audit.",
+    "publication": "NOT_AUTHORIZED"
+  },
+  "remainingDecisions": [],
+  "deliveryContract": "docs/design/R16-DELIVERY-CONTRACT.json",
+  "measurementContract": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+  "freeze": {
+    "receipt": "D:\\game-creator\\artifacts\\engine-functional\\r16-contract-freeze\\run-RzhZqh\\result.json",
+    "targetInputPreparation": "artifacts/engine-functional/r16-contract-inputs/run-8zu9rq/result.json",
+    "contracts": {
+      "docs/design/R16-TARGET-SOURCE-SCHEMAS.json": "aba3aba3739747827274ed957200b261f6f27c0f8f1db3f0cbb805e6ccdb931d",
+      "docs/design/R16-TARGET-SOURCE-SEMANTICS.json": "981274ecb37ed6fbd2c9272969bb1cad69c8ca59bc585a64bc772b710db631ca",
+      "docs/design/R16-DELIVERY-CONTRACT.json": "263f02c7fd98299dfe450b3703a1105f5e6f304376d5f0d170fbb00eda3663cf",
+      "docs/design/R16-MEASUREMENT-CONTRACT.json": "dc61d451dbb996761ea794d16ab1ac71857181b489c6001053daae4ff2beb77b"
+    },
+    "sourceDraftRevision": "artifacts/r16-vector-draft-before-8tH21G/result.json",
+    "qualification": "NOT_RUN",
+    "scope": "Exact source/delivery/measurement decisions frozen before P84-02 and product implementation; formal P84-01 still must execute."
+  }
+}

@@ -1,0 +1,1127 @@
+{
+  "version": "r10-ownership-policy/1",
+  "identity": "r10-architecture/1",
+  "sourceRoots": [
+    "studio",
+    "crates",
+    "lib",
+    "app",
+    "components",
+    "scripts",
+    "templates",
+    "schemas",
+    "assets",
+    "packaging",
+    "hooks",
+    "tools",
+    "generated",
+    "third-party",
+    "examples/tank-legacy-regression/crates",
+    ".cargo",
+    ".agents",
+    "public",
+    ".openai",
+    "sdk",
+    "crates/engine-presentation/"
+  ],
+  "rootFiles": [
+    "AGENTS.md",
+    "Cargo.toml",
+    "Cargo.lock",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "rust-toolchain.toml",
+    "rustfmt.toml",
+    "vite.config.ts",
+    "next.config.ts",
+    "components.json",
+    ".oxlintrc.json",
+    ".oxfmtrc.json",
+    ".gitignore",
+    ".gitleaks.toml",
+    ".nvmrc",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scopeDefinition": "Enumerate product code, schemas/templates, Cargo workspace legacy IR members, vendored backends, runtime assets, build and verification sources. Fixtures/tests are enumerated separately as test identities. Generated downloads, caches, outputs and evidence are not authoring sources.",
+  "excludedPrefixes": [
+    {
+      "prefix": "public/round",
+      "reason": "Generated historical/current board documentation copies, checked by their own synchronization gate."
+    }
+  ],
+  "outsideSourceScopes": {
+    "docs": "Architecture and evidence documents; hashed separately by scoped gates.",
+    "tests": "Test sources/fixtures, indexed separately.",
+    "fixtures": "Neutral resource and test inputs, indexed separately.",
+    "artifacts": "Disposable machine evidence and recovery snapshots.",
+    "dist/target/node_modules/.next/.vinext/.wrangler/work/output/outputs/.tmp*/NVIDIA Corporation": "Build, dependency, tool, environment or preview output; not source authority.",
+    "nestedCaches": "Any directory with an excludedDirectoryName is pruned before traversal, including backend probes; binary build caches are never source."
+  },
+  "resolution": "Longest matching explicit prefix; unknown paths and equal specificity are rejected. Composite domains acknowledge current coupling and require subsequent split.",
+  "rules": [
+    {
+      "prefix": "crates/player/web-entry/",
+      "domain": "web-entry",
+      "disposition": "retain",
+      "targets": [
+        "crates/player/web-entry/"
+      ],
+      "rationale": "N13-03 scalar WASI ABI into Application; no direct Runtime/World or native device dependency."
+    },
+    {
+      "prefix": "studio/project/",
+      "domain": "studio-project",
+      "disposition": "retain",
+      "targets": [
+        "studio/project/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "studio/workspace/",
+      "domain": "studio-workspace",
+      "disposition": "retain",
+      "targets": [
+        "studio/workspace/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "studio/commands/",
+      "domain": "studio-commands",
+      "disposition": "retain",
+      "targets": [
+        "studio/commands/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "studio/capabilities/",
+      "domain": "studio-capabilities",
+      "disposition": "retain",
+      "targets": [
+        "studio/capabilities/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "studio/server/",
+      "domain": "studio-server",
+      "disposition": "retain",
+      "targets": [
+        "studio/server/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "studio/settings/",
+      "domain": "studio-settings",
+      "disposition": "retain",
+      "targets": [
+        "studio/settings/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "studio/tasks/",
+      "domain": "studio-tasks",
+      "disposition": "retain",
+      "targets": [
+        "studio/tasks/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "studio/model/",
+      "domain": "model-authoring",
+      "disposition": "retain",
+      "targets": [
+        "studio/model/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "studio/animation/",
+      "domain": "animation-authoring",
+      "disposition": "retain",
+      "targets": [
+        "studio/animation/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "studio/electron/",
+      "domain": "studio-shell",
+      "disposition": "retain",
+      "targets": [
+        "studio/electron/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "studio/contracts/",
+      "domain": "contracts",
+      "disposition": "retain",
+      "targets": [
+        "studio/contracts/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "crates/player/",
+      "domain": "player",
+      "disposition": "retain",
+      "targets": [
+        "crates/player/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "crates/servers/physics/",
+      "domain": "physics",
+      "disposition": "retain",
+      "targets": [
+        "crates/servers/physics/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "crates/servers/navigation/",
+      "domain": "navigation",
+      "disposition": "retain",
+      "targets": [
+        "crates/servers/navigation/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "crates/servers/animation/",
+      "domain": "animation",
+      "disposition": "retain",
+      "targets": [
+        "crates/servers/animation/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "crates/ui/",
+      "domain": "ui",
+      "disposition": "retain",
+      "targets": [
+        "crates/ui/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "crates/engine-mcp/",
+      "domain": "engine-mcp",
+      "disposition": "retain",
+      "targets": [
+        "crates/engine-mcp/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "crates/compute-guard/",
+      "domain": "compute-guard",
+      "disposition": "retain",
+      "targets": [
+        "crates/compute-guard/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "examples/tank-legacy-regression/crates/",
+      "domain": "existing-ir-kernel",
+      "disposition": "retain",
+      "targets": [
+        "examples/tank-legacy-regression/crates/"
+      ],
+      "rationale": "当前Cargo工作区仍含这些IR库和工具；记录真实构建归属，不将历史目录名当成可玩游戏支持。"
+    },
+    {
+      "prefix": "templates/sdk/",
+      "domain": "sdk",
+      "disposition": "split",
+      "targets": [
+        "sdk/game-sdk/",
+        "templates/sdk/"
+      ],
+      "rationale": "SDK源与安装副本需分离；仅搬迁既有声明，不增加API。"
+    },
+    {
+      "prefix": "templates/",
+      "domain": "project-template-source",
+      "disposition": "retain",
+      "targets": [
+        "templates/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "schemas/",
+      "domain": "contracts",
+      "disposition": "retain",
+      "targets": [
+        "schemas/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "lib/",
+      "domain": "delivery-board",
+      "disposition": "retain",
+      "targets": [
+        "lib/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "app/",
+      "domain": "delivery-board",
+      "disposition": "retain",
+      "targets": [
+        "app/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "components/",
+      "domain": "delivery-board",
+      "disposition": "retain",
+      "targets": [
+        "components/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "scripts/",
+      "domain": "build-and-verification-tools",
+      "disposition": "retain",
+      "targets": [
+        "scripts/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "tools/",
+      "domain": "backend-research-tools",
+      "disposition": "retain",
+      "targets": [
+        "tools/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "packaging/",
+      "domain": "delivery-packaging",
+      "disposition": "retain",
+      "targets": [
+        "packaging/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "hooks/",
+      "domain": "workflow-hooks",
+      "disposition": "retain",
+      "targets": [
+        "hooks/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "assets/",
+      "domain": "studio-brand-assets",
+      "disposition": "retain",
+      "targets": [
+        "assets/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "generated/",
+      "domain": "generated-build-inputs",
+      "disposition": "retain",
+      "targets": [
+        "generated/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "third-party/",
+      "domain": "vendored-backend",
+      "disposition": "retain",
+      "targets": [
+        "third-party/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": ".cargo/",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        ".cargo/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": ".agents/",
+      "domain": "agent-instructions",
+      "disposition": "retain",
+      "targets": [
+        ".agents/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "public/",
+      "domain": "delivery-board-assets",
+      "disposition": "retain",
+      "targets": [
+        "public/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": ".openai/",
+      "domain": "development-hosting",
+      "disposition": "retain",
+      "targets": [
+        ".openai/"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "AGENTS.md",
+      "domain": "agent-instructions",
+      "disposition": "retain",
+      "targets": [
+        "AGENTS.md"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "Cargo.toml",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        "Cargo.toml"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "Cargo.lock",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        "Cargo.lock"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "package.json",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        "package.json"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "package-lock.json",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        "package-lock.json"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "tsconfig.json",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        "tsconfig.json"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "rust-toolchain.toml",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        "rust-toolchain.toml"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "rustfmt.toml",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        "rustfmt.toml"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "vite.config.ts",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        "vite.config.ts"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "next.config.ts",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        "next.config.ts"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "components.json",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        "components.json"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": ".oxlintrc.json",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        ".oxlintrc.json"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": ".oxfmtrc.json",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        ".oxfmtrc.json"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": ".gitignore",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        ".gitignore"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": ".gitleaks.toml",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        ".gitleaks.toml"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": ".nvmrc",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        ".nvmrc"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "LICENSE",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        "LICENSE"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "THIRD-PARTY-NOTICES.md",
+      "domain": "build-configuration",
+      "disposition": "retain",
+      "targets": [
+        "THIRD-PARTY-NOTICES.md"
+      ],
+      "rationale": "现有独立职责保持，更新引用时使用真实归属。"
+    },
+    {
+      "prefix": "sdk/game-sdk/",
+      "domain": "sdk",
+      "disposition": "retain",
+      "targets": [
+        "sdk/game-sdk/"
+      ],
+      "rationale": "唯一声明和现有描述数据源已归位；模板只安装副本，公开API保持。"
+    },
+    {
+      "prefix": "studio/compiler/",
+      "domain": "compiler",
+      "disposition": "retain",
+      "targets": [
+        "studio/compiler/"
+      ],
+      "rationale": "Existing implementations relocated to their explicit framework owner."
+    },
+    {
+      "prefix": "studio/engine-math/",
+      "domain": "math",
+      "disposition": "retain",
+      "targets": [
+        "studio/engine-math/"
+      ],
+      "rationale": "Existing implementations relocated to their explicit framework owner."
+    },
+    {
+      "prefix": "studio/resource-validation/",
+      "domain": "validation",
+      "disposition": "retain",
+      "targets": [
+        "studio/resource-validation/"
+      ],
+      "rationale": "Existing implementations relocated to their explicit framework owner."
+    },
+    {
+      "prefix": "studio/presentation/",
+      "domain": "presentation",
+      "disposition": "retain",
+      "targets": [
+        "studio/presentation/"
+      ],
+      "rationale": "Existing implementations relocated to their explicit framework owner."
+    },
+    {
+      "prefix": "studio/runtime-host/",
+      "domain": "host",
+      "disposition": "retain",
+      "targets": [
+        "studio/runtime-host/"
+      ],
+      "rationale": "Existing process, Worker lease, queue and committed session lifecycle behind internal ports."
+    },
+    {
+      "prefix": "crates/engine-core/",
+      "domain": "core",
+      "disposition": "retain",
+      "targets": [
+        "crates/engine-core/"
+      ],
+      "rationale": "Actual independent crate; existing code and behavior relocated without new capability."
+    },
+    {
+      "prefix": "crates/engine-world/",
+      "domain": "world",
+      "disposition": "retain",
+      "targets": [
+        "crates/engine-world/"
+      ],
+      "rationale": "Actual independent crate; existing code and behavior relocated without new capability."
+    },
+    {
+      "prefix": "crates/engine-script-quickjs/",
+      "domain": "guest",
+      "disposition": "retain",
+      "targets": [
+        "crates/engine-script-quickjs/"
+      ],
+      "rationale": "Actual independent crate; existing code and behavior relocated without new capability."
+    },
+    {
+      "prefix": "crates/engine-runtime/",
+      "domain": "runtime",
+      "disposition": "retain",
+      "targets": [
+        "crates/engine-runtime/"
+      ],
+      "rationale": "Actual independent crate; existing code and behavior relocated without new capability."
+    },
+    {
+      "prefix": "crates/engine-interaction/",
+      "domain": "interaction",
+      "disposition": "retain",
+      "targets": [
+        "crates/engine-interaction/"
+      ],
+      "rationale": "N10-02 设备动作和可见 UI 交互的实际状态所有者。"
+    },
+    {
+      "prefix": "crates/platform/drivers/wait/",
+      "domain": "platform-wait",
+      "disposition": "retain",
+      "targets": [
+        "crates/platform/drivers/wait/"
+      ],
+      "rationale": "内部 OS 期限等待后端；不拥有运行时或帧调度。"
+    },
+    {
+      "prefix": "studio/asset-library/animation-install.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/animation-install.ts"
+      ],
+      "rationale": "动画版本引入的冷准入与项目拷贝；运行时不读素材库。"
+    },
+    {
+      "prefix": "studio/asset-library/animation-preview.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/animation-preview.ts"
+      ],
+      "rationale": "有界动画预览宿主与临时资源回收。"
+    },
+    {
+      "prefix": "studio/asset-library/animation-version-change.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/animation-version-change.ts"
+      ],
+      "rationale": "动画实例版本变更的事务计划。"
+    },
+    {
+      "prefix": "studio/asset-library/animation.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/animation.ts"
+      ],
+      "rationale": "动画素材闭包捕获与库准入。"
+    },
+    {
+      "prefix": "studio/asset-library/audio.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/audio.ts"
+      ],
+      "rationale": "共享音频的有界冷解码与来源校验。"
+    },
+    {
+      "prefix": "studio/asset-library/capture.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/capture.ts"
+      ],
+      "rationale": "捕获选中项目素材的独立发布闭包。"
+    },
+    {
+      "prefix": "studio/asset-library/catalog.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/catalog.ts"
+      ],
+      "rationale": "素材库独立目录历史与安全删除清单。"
+    },
+    {
+      "prefix": "studio/asset-library/connections.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/connections.ts"
+      ],
+      "rationale": "用户素材库连接，不拥有项目版本。"
+    },
+    {
+      "prefix": "studio/asset-library/dependency-closure.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/dependency-closure.ts"
+      ],
+      "rationale": "素材发布依赖闭包。"
+    },
+    {
+      "prefix": "studio/asset-library/effect-install.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/effect-install.ts"
+      ],
+      "rationale": "复合效果的项目安装准入。"
+    },
+    {
+      "prefix": "studio/asset-library/effect-preview.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/effect-preview.ts"
+      ],
+      "rationale": "有界效果预览、可信执行器和资源回收。"
+    },
+    {
+      "prefix": "studio/asset-library/effect.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/effect.ts"
+      ],
+      "rationale": "复合效果库准入与源闭包。"
+    },
+    {
+      "prefix": "studio/asset-library/environment-install.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/environment-install.ts"
+      ],
+      "rationale": "环境预设独立项目副本的安装。"
+    },
+    {
+      "prefix": "studio/asset-library/environment.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/environment.ts"
+      ],
+      "rationale": "环境预设库发布与读取。"
+    },
+    {
+      "prefix": "studio/asset-library/files.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/files.ts"
+      ],
+      "rationale": "素材库专属路径、哈希、预算与原子文件操作。"
+    },
+    {
+      "prefix": "studio/asset-library/metadata.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/metadata.ts"
+      ],
+      "rationale": "素材来源元数据闭包。"
+    },
+    {
+      "prefix": "studio/asset-library/operations.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/operations.ts"
+      ],
+      "rationale": "有界素材库工作任务分派，消费 contracts DTO。"
+    },
+    {
+      "prefix": "studio/asset-library/preview.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/preview.ts"
+      ],
+      "rationale": "按资源种类准备 authoring 预览 DTO。"
+    },
+    {
+      "prefix": "studio/asset-library/project-bridge.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/project-bridge.ts"
+      ],
+      "rationale": "库与项目的显式发布/引入桥接。"
+    },
+    {
+      "prefix": "studio/asset-library/project-install.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/project-install.ts"
+      ],
+      "rationale": "选中素材及依赖的受审项目事务计划。"
+    },
+    {
+      "prefix": "studio/asset-library/project-version-change.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/project-version-change.ts"
+      ],
+      "rationale": "已选实例的项目版本迁移计划。"
+    },
+    {
+      "prefix": "studio/asset-library/references.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/references.ts"
+      ],
+      "rationale": "删除或替换前的项目语义引用守卫。"
+    },
+    {
+      "prefix": "studio/asset-library/source-import.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/source-import.ts"
+      ],
+      "rationale": "库内源文件导入，复用导入器而不建立游戏工程。"
+    },
+    {
+      "prefix": "studio/asset-library/store.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/store.ts"
+      ],
+      "rationale": "素材库不可变版本和 blob 存储。"
+    },
+    {
+      "prefix": "studio/asset-library/version-candidate-admission.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/version-candidate-admission.ts"
+      ],
+      "rationale": "独立候选项目编译准入与临时资源回收。"
+    },
+    {
+      "prefix": "studio/asset-library/version-instances.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/asset-library/version-instances.ts"
+      ],
+      "rationale": "冷态版本实例发现，不访问运行世界。"
+    },
+    {
+      "prefix": "studio/effects/effect-application.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/effects/effect-application.ts"
+      ],
+      "rationale": "复合效果创作与显式项目应用，不是低层运行契约。"
+    },
+    {
+      "prefix": "studio/effects/instance-module.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/effects/instance-module.ts"
+      ],
+      "rationale": "复合效果创作与显式项目应用，不是低层运行契约。"
+    },
+    {
+      "prefix": "studio/effects/project-context.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/effects/project-context.ts"
+      ],
+      "rationale": "复合效果创作与显式项目应用，不是低层运行契约。"
+    },
+    {
+      "prefix": "studio/effects/project.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/effects/project.ts"
+      ],
+      "rationale": "复合效果创作与显式项目应用，不是低层运行契约。"
+    },
+    {
+      "prefix": "studio/effects/version-change.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/effects/version-change.ts"
+      ],
+      "rationale": "复合效果创作与显式项目应用，不是低层运行契约。"
+    },
+    {
+      "prefix": "studio/environment/preset.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/environment/preset.ts"
+      ],
+      "rationale": "可复用环境预设的创作、预览与项目应用。"
+    },
+    {
+      "prefix": "studio/environment/preview.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/environment/preview.ts"
+      ],
+      "rationale": "可复用环境预设的创作、预览与项目应用。"
+    },
+    {
+      "prefix": "studio/environment/project.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": [
+        "studio/environment/project.ts"
+      ],
+      "rationale": "可复用环境预设的创作、预览与项目应用。"
+    },
+    {
+      "prefix": "studio/landscape/scatter.ts",
+      "domain": "studio-landscape",
+      "disposition": "retain",
+      "targets": [
+        "studio/landscape/scatter.ts"
+      ],
+      "rationale": "地表与植被分布的创作准备；不扩大 compiler/validation 允许依赖。"
+    },
+    {
+      "prefix": "studio/landscape/surface.ts",
+      "domain": "studio-landscape",
+      "disposition": "retain",
+      "targets": [
+        "studio/landscape/surface.ts"
+      ],
+      "rationale": "地表与植被分布的创作准备；不扩大 compiler/validation 允许依赖。"
+    },
+    {
+      "prefix": "crates/platform/api/",
+      "domain": "platform-api",
+      "disposition": "retain",
+      "targets": [
+        "crates/platform/api/"
+      ],
+      "rationale": "N11-02 已接入普通文件与完成通知链路的中立 OS/设备端口；不依赖领域服务。"
+    },
+    {
+      "prefix": "crates/platform/drivers/",
+      "domain": "platform-drivers",
+      "disposition": "retain",
+      "targets": [
+        "crates/platform/drivers/"
+      ],
+      "rationale": "N11-02 实际 OS/设备实现；只依赖中立端口及登记设备库。"
+    },
+    {
+      "prefix": "crates/servers/resources/",
+      "domain": "resources",
+      "disposition": "retain",
+      "targets": [
+        "crates/servers/resources/"
+      ],
+      "rationale": "N11-04 real CPU pool, bounded lanes and immutable content cache ownership; device-free."
+    },
+    {
+      "prefix": "crates/servers/rendering/",
+      "domain": "rendering",
+      "disposition": "retain",
+      "targets": [
+        "crates/servers/rendering/"
+      ],
+      "rationale": "N11-05 首个实际 Rendering 迁移切片：材质/裁剪/排序/通道/驻留与私有 GPU 目标；无 Runtime/World/Player 依赖。"
+    },
+    {
+      "prefix": "crates/servers/text/",
+      "domain": "text",
+      "disposition": "retain",
+      "targets": [
+        "crates/servers/text/"
+      ],
+      "rationale": "N11-06 actual CPU text owner / explicit UI protocol composition; no retired forwarding implementation."
+    },
+    {
+      "prefix": "crates/ui-host/",
+      "domain": "ui-host",
+      "disposition": "retain",
+      "targets": [
+        "crates/ui-host/"
+      ],
+      "rationale": "N11-06 actual CPU text owner / explicit UI protocol composition; no retired forwarding implementation."
+    },
+    {
+      "prefix": "crates/servers/audio/",
+      "domain": "audio",
+      "disposition": "retain",
+      "targets": [
+        "crates/servers/audio/"
+      ],
+      "rationale": "N11-07 actual CPU playback/mixing/PCM ownership; Platform receives neutral PCM only; Host owns World projection and delivery."
+    },
+    {
+      "prefix": "crates/servers/storage/",
+      "domain": "storage",
+      "disposition": "retain",
+      "targets": [
+        "crates/servers/storage/"
+      ],
+      "rationale": "N11-10 actual container, integrity, partition packs, ordered storage owner and receipt ledger. Host owns candidate composition; Runtime owns gameplay checkpoints; Platform owns native Files."
+    },
+    {
+      "prefix": "crates/engine-presentation/",
+      "domain": "native-presentation",
+      "disposition": "retain",
+      "targets": [
+        "crates/engine-presentation/"
+      ],
+      "rationale": "N11-09 actual detached committed projections and View-local display ownership; no Player/World/VM/device dependency."
+    },
+    {
+      "prefix": "crates/engine-application/",
+      "domain": "application",
+      "disposition": "retain",
+      "targets": [
+        "crates/engine-application/"
+      ],
+      "rationale": "N11-11 shared execution assembly, detached persistence and session lifecycle; no concrete platform or second runtime."
+    },
+    {
+      "prefix": "studio/external-art/",
+      "domain": "control-external-art",
+      "disposition": "retain",
+      "targets": [
+        "studio/external-art/"
+      ],
+      "rationale": "Existing Studio cold authoring DCC process, validation and asset registration. No Tick/Runtime/Server owner; actual lower-layer dependency prohibitions remain unchanged."
+    },
+    {
+      "prefix": "crates/servers/networking/",
+      "domain": "networking",
+      "disposition": "retain",
+      "targets": [
+        "crates/servers/networking/"
+      ],
+      "rationale": "N13-01 bounded framing, handshake, epoch/order and protocol queues. Platform owns sockets; Runtime owns authority/SDK values; Application owns session composition."
+    },
+    {
+      "prefix": "crates/player/mobile-entry/",
+      "domain": "player-entry",
+      "disposition": "retain",
+      "targets": [
+        "crates/player/mobile-entry/"
+      ],
+      "rationale": "N13-02 Android ABI symbol only; calls the same Player library, no runtime or device policy."
+    },
+    {
+      "prefix": "crates/servers/media/",
+      "domain": "media",
+      "disposition": "retain",
+      "targets": [
+        "crates/servers/media/"
+      ],
+      "rationale": "N13-08 bounded CPU video decoding, capture frame generations and independent media clock; Platform owns native capture, Rendering owns GPU, Host owns consent."
+    }
+  ],
+  "excludedDirectoryNames": [
+    "target",
+    "node_modules",
+    ".git",
+    ".next",
+    ".vinext",
+    ".wrangler"
+  ]
+}

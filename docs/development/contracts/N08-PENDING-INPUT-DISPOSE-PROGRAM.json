@@ -1,0 +1,42 @@
+{
+  "identity": "n08-pending-input-dispose-program/1",
+  "status": "FROZEN_BEFORE_TEST",
+  "createdAt": "2026-10-20T01:18:03.114764+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-cutover-before-2rxvbxks\\webgl3d-renderer.ts",
+      "sha256": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-cutover-before-2rxvbxks\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-cutover-before-2rxvbxks\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\Workbench.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-cutover-before-2rxvbxks\\Workbench.tsx",
+      "sha256": "51799a9f35c6fa922c79dc33a23d17201b79922517a380f81a2bdad08625311a"
+    }
+  ],
+  "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-cutover-lifecycle-candidate-wnereaqe\\candidate.json",
+  "reason": "Currentbaseline andinputcandidate both fail projectscope withSUMMARY_GL1282; exact diagnostic firsterror useProgram1282. Deleted currentprogram can remain current until next useProgram, then state restore tries invaliddeletedprogram.",
+  "change": "Unbindcurrentprogram before ownedrenderer resource disposal; nohotpath/cache/validation/contextattributes/publication change.",
+  "acceptance": [
+    "Samegeneration/project fourcases allpass, complete135PNGparity, zero ownedresources/fences/readbackbeforeReady",
+    "Currentproductionordinary120 original100msP95 and >=5ms below92.4018 control; nooptionalcutovercounter",
+    "Current4source types/lint"
+  ],
+  "qualification": "NOT_RUN",
+  "testSources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-pending-input-scope-dispose-fixed.mjs",
+      "sha256": "d16f846f096cb9ef4b7e76ff0694f0c0cd43b7cced9b9159f731738d578d73cd"
+    }
+  ]
+}

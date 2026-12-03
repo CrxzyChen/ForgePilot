@@ -1,0 +1,9 @@
+{
+  "type":"render:mesh-variants", "label":"Static geometry variants /1",
+  "fields":[
+    {"name":"version","type":"string","default":"native-mesh-variants/1","constraints":{"enum":["native-mesh-variants/1"]}},
+    {"name":"alteredMesh","type":"resource","default":""},
+    {"name":"brokenMesh","type":"resource","default":""},
+    {"name":"state","type":"string","default":"base","constraints":{"enum":["base","altered","broken"]}}
+  ]
+}

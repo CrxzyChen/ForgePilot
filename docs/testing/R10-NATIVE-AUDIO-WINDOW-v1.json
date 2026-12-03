@@ -1,0 +1,24 @@
+{
+  "fixtureRevision": "native-audio-window/1",
+  "acceptanceId": "P62-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectedPresets": [
+    "empty-2d",
+    "empty-3d",
+    "empty"
+  ],
+  "source": "Previously verified ordinary audio projects copied to isolated fixture directories; hash-updated 440Hz PCM, gain0.01, play/pause/resume script",
+  "expectations": [
+    "Current production Player opens each ordinary exported package in a real Winit window, reaches Tick24, presents at least two frames and exits successfully",
+    "No native-audio-output failure diagnostic; resources are loaded from each package root",
+    "Current source and executable identities remain unchanged during verification"
+  ],
+  "notProven": [
+    "Captured audio signal",
+    "Human listening",
+    "Output latency",
+    "Studio playback",
+    "Clean standalone installer"
+  ],
+  "qualification": "NOT_RUN"
+}

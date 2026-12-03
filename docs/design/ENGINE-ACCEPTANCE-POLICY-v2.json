@@ -1,0 +1,1389 @@
+{
+  "identity": "engine-acceptance-policy/2",
+  "date": "2026-10-11",
+  "status": "ACTIVE",
+  "authority": {
+    "kind": "DIRECT_USER_INSTRUCTION",
+    "instruction": "修正验收方案",
+    "scope": "Version future acceptance methodology; preserve old evidence and current formal progress."
+  },
+  "plan": "docs/design/ENGINE-FUNCTIONAL-PLAN.json",
+  "guide": "docs/testing/ENGINE-ACCEPTANCE-POLICY-v2.md",
+  "beforeManifest": "artifacts/engine-functional/acceptance-policy-v2/before-tgmuoztq/manifest.json",
+  "appliesToTasks": [
+    "P85-02",
+    "P86-01",
+    "P86-02",
+    "P87-01",
+    "P87-02",
+    "P88-01",
+    "P88-02",
+    "P89-01",
+    "P89-02",
+    "P90-01",
+    "P90-02",
+    "P91-01",
+    "P91-02",
+    "P92-01",
+    "P92-02"
+  ],
+  "preservation": {
+    "planIdentity": "engine-functional-r11-r18/1",
+    "tasks": 48,
+    "cases": 192,
+    "acceptedAtRevision": 33,
+    "round16AcceptedAtRevision": 3,
+    "round17AcceptedAtRevision": 0,
+    "formalDependenciesUnchanged": true,
+    "historicalResultsImmutable": true,
+    "runtimeLimitsChanged": false,
+    "formalAdmission": false,
+    "qualification": "NOT_RUN"
+  },
+  "protectedContracts": [
+    {
+      "path": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "sha256": "dc61d451dbb996761ea794d16ab1ac71857181b489c6001053daae4ff2beb77b",
+      "snapshot": "artifacts/engine-functional/acceptance-policy-v2/before-tgmuoztq/docs/design/R16-MEASUREMENT-CONTRACT.json"
+    },
+    {
+      "path": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "sha256": "9c91998d015af97395ae8daa943aec8354118398cd1074e5e58328dd8eed0146",
+      "snapshot": "artifacts/engine-functional/acceptance-policy-v2/before-tgmuoztq/docs/design/R17-AUTHORING-CONTRACT-v1.json"
+    },
+    {
+      "path": "docs/design/R17-CHANGESET-SOURCE-CONTRACT-v1.json",
+      "sha256": "b4ede98932e81a0f2d157874122f45af12a092f84ac1e4d6c3e42849730a1ef2",
+      "snapshot": "artifacts/engine-functional/acceptance-policy-v2/before-tgmuoztq/docs/design/R17-CHANGESET-SOURCE-CONTRACT-v1.json"
+    },
+    {
+      "path": "docs/design/R17-CHANGESET-DIFF-CONTRACT-v1.json",
+      "sha256": "87d7c12bff99f842e97a5792563cfbd89e34ad0d8cbeac9b8281ec93fda0860d",
+      "snapshot": "artifacts/engine-functional/acceptance-policy-v2/before-tgmuoztq/docs/design/R17-CHANGESET-DIFF-CONTRACT-v1.json"
+    },
+    {
+      "path": "docs/testing/R16-MEMORY-ACCEPTANCE-AMENDMENT.json",
+      "sha256": "36808b6572cf7e908f9880e329fa0ce9cbd4cff53028d4b78e333b5c4f662b65",
+      "snapshot": "artifacts/engine-functional/acceptance-policy-v2/before-tgmuoztq/docs/testing/R16-MEMORY-ACCEPTANCE-AMENDMENT.json"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "R16.simulationP95Ms",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/simulationP95Ms",
+      "legacyValue": 8,
+      "category": "ALLOCATION_TARGET",
+      "activeValue": 8,
+      "blocking": false,
+      "rationale": "分项分配用于归因；端到端时间必须独立验证，不能相加分位数或单凭分项通过推断整帧。"
+    },
+    {
+      "id": "R16.simulationP99Ms",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/simulationP99Ms",
+      "legacyValue": 16.7,
+      "category": "EXPERIENCE_TARGET",
+      "activeValue": 16.7,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.meanProcessCpuMsPerTick",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/meanProcessCpuMsPerTick",
+      "legacyValue": 8,
+      "category": "ALLOCATION_TARGET",
+      "activeValue": 8,
+      "blocking": false,
+      "rationale": "分项分配用于归因；端到端时间必须独立验证，不能相加分位数或单凭分项通过推断整帧。"
+    },
+    {
+      "id": "R16.frameProcessingP95Ms",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/frameProcessingP95Ms",
+      "legacyValue": 16.7,
+      "category": "EXPERIENCE_TARGET",
+      "activeValue": 16.7,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.gpuMainPassP95Ms",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/gpuMainPassP95Ms",
+      "legacyValue": 8,
+      "category": "ALLOCATION_TARGET",
+      "activeValue": 8,
+      "blocking": false,
+      "rationale": "分项分配用于归因；端到端时间必须独立验证，不能相加分位数或单凭分项通过推断整帧。"
+    },
+    {
+      "id": "R16.inputToComposedPixelP95Ms",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/inputToComposedPixelP95Ms",
+      "legacyValue": 100,
+      "category": "EXPERIENCE_TARGET",
+      "activeValue": 100,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.coldReadyMaxMs",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/coldReadyMaxMs",
+      "legacyValue": 5000,
+      "category": "EXPERIENCE_TARGET",
+      "activeValue": 5000,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.closeMaxMs",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/closeMaxMs",
+      "legacyValue": 2000,
+      "category": "EXPERIENCE_TARGET",
+      "activeValue": 2000,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.runtimePeakRssMiB",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/runtimePeakRssMiB",
+      "legacyValue": 512,
+      "category": "SAFETY_LIMIT",
+      "activeValue": 512,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.playerPeakRssMiB",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/playerPeakRssMiB",
+      "legacyValue": 1024,
+      "category": "SAFETY_LIMIT",
+      "activeValue": 1024,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.studioViewportPeakRssMiB",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/studioViewportPeakRssMiB",
+      "legacyValue": 1536,
+      "category": "SAFETY_LIMIT",
+      "activeValue": 1536,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.warmRssGrowthMiB",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/warmRssGrowthMiB",
+      "legacyValue": 16,
+      "category": "DIAGNOSTIC_ALERT",
+      "activeValue": 16,
+      "blocking": false,
+      "rationale": "工作集增长不等于存活资源泄漏；调查阈值不单独给资格PASS/FAIL。有界趋势、退休和峰值仍需独立通过。"
+    },
+    {
+      "id": "R16.postCycleRssGrowthMiB",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/postCycleRssGrowthMiB",
+      "legacyValue": 32,
+      "category": "DIAGNOSTIC_ALERT",
+      "activeValue": 32,
+      "blocking": false,
+      "rationale": "工作集增长不等于存活资源泄漏；调查阈值不单独给资格PASS/FAIL。有界趋势、退休和峰值仍需独立通过。"
+    },
+    {
+      "id": "R16.gpuPayloadMiB",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/gpuPayloadMiB",
+      "legacyValue": 256,
+      "category": "SAFETY_LIMIT",
+      "activeValue": 256,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.glyphEntries",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/glyphEntries",
+      "legacyValue": 2048,
+      "category": "SAFETY_LIMIT",
+      "activeValue": 2048,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.glyphPayloadMiB",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/glyphPayloadMiB",
+      "legacyValue": 32,
+      "category": "SAFETY_LIMIT",
+      "activeValue": 32,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.imageDecodedMiB",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/imageDecodedMiB",
+      "legacyValue": 256,
+      "category": "SAFETY_LIMIT",
+      "activeValue": 256,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.pcmDecodedMiB",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/pcmDecodedMiB",
+      "legacyValue": 256,
+      "category": "SAFETY_LIMIT",
+      "activeValue": 256,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.hostQueuedRequests",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/hostQueuedRequests",
+      "legacyValue": 16,
+      "category": "SAFETY_LIMIT",
+      "activeValue": 16,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.hostAudioQueuedOperations",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/hostAudioQueuedOperations",
+      "legacyValue": 4,
+      "category": "SAFETY_LIMIT",
+      "activeValue": 4,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.decodeLanes",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/decodeLanes",
+      "legacyValue": 1,
+      "category": "SAFETY_LIMIT",
+      "activeValue": 1,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.decodeQueuedUniqueClips",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/decodeQueuedUniqueClips",
+      "legacyValue": 1024,
+      "category": "SAFETY_LIMIT",
+      "activeValue": 1024,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R16.deviceOperationTimeoutMs",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/budgets/deviceOperationTimeoutMs",
+      "legacyValue": 5000,
+      "category": "EXPERIENCE_TARGET",
+      "activeValue": 5000,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R17.projectSourceBytes",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/projectSourceBytes",
+      "legacyValue": 33554432,
+      "category": "CAPACITY_PROFILE",
+      "activeValue": 33554432,
+      "blocking": true,
+      "rationale": "当前实现准入边界保留；新产品容量按内容类型、活动工作集、完整审核和传输另验，不把现有数值当普遍项目限制。",
+      "valueRole": "CURRENT_IMPLEMENTATION_LIMIT_ONLY",
+      "qualificationRule": "VERSIONED_CAPACITY_PROFILE_AND_MIGRATION_SCENARIOS"
+    },
+    {
+      "id": "R17.projectSourceFiles",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/projectSourceFiles",
+      "legacyValue": 4096,
+      "category": "CAPACITY_PROFILE",
+      "activeValue": 4096,
+      "blocking": true,
+      "rationale": "当前实现准入边界保留；新产品容量按内容类型、活动工作集、完整审核和传输另验，不把现有数值当普遍项目限制。",
+      "valueRole": "CURRENT_IMPLEMENTATION_LIMIT_ONLY",
+      "qualificationRule": "VERSIONED_CAPACITY_PROFILE_AND_MIGRATION_SCENARIOS"
+    },
+    {
+      "id": "R17.operationsPerChangeSet",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/operationsPerChangeSet",
+      "legacyValue": 16,
+      "category": "CAPACITY_PROFILE",
+      "activeValue": 16,
+      "blocking": true,
+      "rationale": "当前实现准入边界保留；新产品容量按内容类型、活动工作集、完整审核和传输另验，不把现有数值当普遍项目限制。",
+      "valueRole": "CURRENT_IMPLEMENTATION_LIMIT_ONLY",
+      "qualificationRule": "VERSIONED_CAPACITY_PROFILE_AND_MIGRATION_SCENARIOS"
+    },
+    {
+      "id": "R17.touchedFilesPerChangeSet",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/touchedFilesPerChangeSet",
+      "legacyValue": 16,
+      "category": "CAPACITY_PROFILE",
+      "activeValue": 16,
+      "blocking": true,
+      "rationale": "当前实现准入边界保留；新产品容量按内容类型、活动工作集、完整审核和传输另验，不把现有数值当普遍项目限制。",
+      "valueRole": "CURRENT_IMPLEMENTATION_LIMIT_ONLY",
+      "qualificationRule": "VERSIONED_CAPACITY_PROFILE_AND_MIGRATION_SCENARIOS"
+    },
+    {
+      "id": "R17.inputBytesPerSemanticOperation",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/inputBytesPerSemanticOperation",
+      "legacyValue": 4194304,
+      "category": "CAPACITY_PROFILE",
+      "activeValue": 4194304,
+      "blocking": true,
+      "rationale": "当前实现准入边界保留；新产品容量按内容类型、活动工作集、完整审核和传输另验，不把现有数值当普遍项目限制。",
+      "valueRole": "CURRENT_IMPLEMENTATION_LIMIT_ONLY",
+      "qualificationRule": "VERSIONED_CAPACITY_PROFILE_AND_MIGRATION_SCENARIOS"
+    },
+    {
+      "id": "R17.diffPreviewBytes",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/diffPreviewBytes",
+      "legacyValue": 262144,
+      "category": "CAPACITY_PROFILE",
+      "activeValue": 262144,
+      "blocking": true,
+      "rationale": "当前实现准入边界保留；新产品容量按内容类型、活动工作集、完整审核和传输另验，不把现有数值当普遍项目限制。",
+      "valueRole": "CURRENT_IMPLEMENTATION_LIMIT_ONLY",
+      "qualificationRule": "VERSIONED_CAPACITY_PROFILE_AND_MIGRATION_SCENARIOS"
+    },
+    {
+      "id": "R17.returnedDiagnosticBytes",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/returnedDiagnosticBytes",
+      "legacyValue": 1048576,
+      "category": "CAPACITY_PROFILE",
+      "activeValue": 1048576,
+      "blocking": true,
+      "rationale": "当前实现准入边界保留；新产品容量按内容类型、活动工作集、完整审核和传输另验，不把现有数值当普遍项目限制。",
+      "valueRole": "CURRENT_IMPLEMENTATION_LIMIT_ONLY",
+      "qualificationRule": "VERSIONED_CAPACITY_PROFILE_AND_MIGRATION_SCENARIOS"
+    },
+    {
+      "id": "R17.queuedAuthoringOperations",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/queuedAuthoringOperations",
+      "legacyValue": 16,
+      "category": "SAFETY_LIMIT",
+      "activeValue": 16,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R17.simultaneousWriteTransactionsPerProject",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/simultaneousWriteTransactionsPerProject",
+      "legacyValue": 1,
+      "category": "SAFETY_LIMIT",
+      "activeValue": 1,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R17.warmSemanticOperationP95Ms",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/warmSemanticOperationP95Ms",
+      "legacyValue": 1000,
+      "category": "EXPERIENCE_TARGET",
+      "activeValue": 1000,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R17.coldProposalDeadlineMs",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/coldProposalDeadlineMs",
+      "legacyValue": 60000,
+      "category": "EXPERIENCE_TARGET",
+      "activeValue": 60000,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R17.cancelToQuiescenceMs",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/cancelToQuiescenceMs",
+      "legacyValue": 2000,
+      "category": "EXPERIENCE_TARGET",
+      "activeValue": 2000,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R17.coldProjectBuildDeadlineMs",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/coldProjectBuildDeadlineMs",
+      "legacyValue": 60000,
+      "category": "EXPERIENCE_TARGET",
+      "activeValue": 60000,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R17.controlProcessPeakRssBytes",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/controlProcessPeakRssBytes",
+      "legacyValue": 1073741824,
+      "category": "SAFETY_LIMIT",
+      "activeValue": 1073741824,
+      "blocking": true,
+      "rationale": "保留既有值；仅在原定义的硬件、负载、入口和进程/资源范围内验收，不从小夹具推断普遍规模。"
+    },
+    {
+      "id": "R17.postWarmControlRssGrowthBytes",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/postWarmControlRssGrowthBytes",
+      "legacyValue": 67108864,
+      "category": "DIAGNOSTIC_ALERT",
+      "activeValue": 67108864,
+      "blocking": false,
+      "rationale": "工作集增长不等于存活资源泄漏；调查阈值不单独给资格PASS/FAIL。有界趋势、退休和峰值仍需独立通过。"
+    },
+    {
+      "id": "R17.fullHistoryRowsWithoutConsumer",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/fullHistoryRowsWithoutConsumer",
+      "legacyValue": 0,
+      "category": "WORK_INVARIANT",
+      "activeValue": 0,
+      "blocking": true,
+      "rationale": "限定无消费者/稳定修订的热路径；冷启动和版本失效单列。"
+    },
+    {
+      "id": "R17.repeatedSourceScanPerAuthoritativeTick",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/repeatedSourceScanPerAuthoritativeTick",
+      "legacyValue": 0,
+      "category": "WORK_INVARIANT",
+      "activeValue": 0,
+      "blocking": true,
+      "rationale": "限定无消费者/稳定修订的热路径；冷启动和版本失效单列。"
+    },
+    {
+      "id": "R17.unauthorizedOrRejectedSourceWrites",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/unauthorizedOrRejectedSourceWrites",
+      "legacyValue": 0,
+      "category": "HARD_CORRECTNESS",
+      "activeValue": 0,
+      "blocking": true,
+      "rationale": "权限与精确源恢复不得以性能优化或预算修订为由削弱。"
+    },
+    {
+      "id": "R17.rollbackOwnedFileByteDifferences",
+      "source": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+      "pointer": "/budget/rollbackOwnedFileByteDifferences",
+      "legacyValue": 0,
+      "category": "HARD_CORRECTNESS",
+      "activeValue": 0,
+      "blocking": true,
+      "rationale": "权限与精确源恢复不得以性能优化或预算修订为由削弱。"
+    },
+    {
+      "id": "R16.work.hotFullWorldSnapshots",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/hotFullWorldSnapshots",
+      "legacyValue": 0,
+      "activeValue": 0,
+      "category": "WORK_INVARIANT",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.hotModuleCompilations",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/hotModuleCompilations",
+      "legacyValue": 0,
+      "activeValue": 0,
+      "category": "WORK_INVARIANT",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.hotPcmDecodes",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/hotPcmDecodes",
+      "legacyValue": 0,
+      "activeValue": 0,
+      "category": "WORK_INVARIANT",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.hotImageDecodes",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/hotImageDecodes",
+      "legacyValue": 0,
+      "activeValue": 0,
+      "category": "WORK_INVARIANT",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.hotUnchangedGlyphRasterizations",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/hotUnchangedGlyphRasterizations",
+      "legacyValue": 0,
+      "activeValue": 0,
+      "category": "WORK_INVARIANT",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.hotStaticImageUploads",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/hotStaticImageUploads",
+      "legacyValue": 0,
+      "activeValue": 0,
+      "category": "WORK_INVARIANT",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.hotFullUiTreeRebuilds",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/hotFullUiTreeRebuilds",
+      "legacyValue": 0,
+      "activeValue": 0,
+      "category": "WORK_INVARIANT",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.textOnlyLayoutNodes",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/textOnlyLayoutNodes",
+      "legacyValue": 1,
+      "activeValue": 1,
+      "category": "WORK_INVARIANT",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.listScrollVisitedNodesMax",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/listScrollVisitedNodesMax",
+      "legacyValue": 48,
+      "activeValue": 48,
+      "category": "WORK_INVARIANT",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.retainedRowsAligned",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/retainedRowsAligned",
+      "legacyValue": 20,
+      "activeValue": 20,
+      "category": "WORK_INVARIANT",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.retainedRowsFractionalMax",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/retainedRowsFractionalMax",
+      "legacyValue": 21,
+      "activeValue": 21,
+      "category": "WORK_INVARIANT",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.maxFixtureRetainedNodes",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/maxFixtureRetainedNodes",
+      "legacyValue": 25,
+      "activeValue": 25,
+      "category": "WORK_INVARIANT",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.steadyActiveVoices",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/steadyActiveVoices",
+      "legacyValue": 32,
+      "activeValue": 32,
+      "category": "WORK_INVARIANT",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.sharedDecodedClips",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/sharedDecodedClips",
+      "legacyValue": 4,
+      "activeValue": 4,
+      "category": "WORK_INVARIANT",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.fixturePcmBytes",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/fixturePcmBytes",
+      "legacyValue": 1536000,
+      "activeValue": 1536000,
+      "category": "WORK_INVARIANT",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.liveSessionsAfterClose",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/liveSessionsAfterClose",
+      "legacyValue": 0,
+      "activeValue": 0,
+      "category": "HARD_CORRECTNESS",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.cursorsAfterClose",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/cursorsAfterClose",
+      "legacyValue": 0,
+      "activeValue": 0,
+      "category": "HARD_CORRECTNESS",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.loadsAfterClose",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/loadsAfterClose",
+      "legacyValue": 0,
+      "activeValue": 0,
+      "category": "HARD_CORRECTNESS",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.queuedOperationsAfterClose",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/queuedOperationsAfterClose",
+      "legacyValue": 0,
+      "activeValue": 0,
+      "category": "HARD_CORRECTNESS",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    },
+    {
+      "id": "R16.work.retiredDeviceCallbacksPublishing",
+      "source": "docs/design/R16-MEASUREMENT-CONTRACT.json",
+      "pointer": "/work/retiredDeviceCallbacksPublishing",
+      "legacyValue": 0,
+      "activeValue": 0,
+      "category": "HARD_CORRECTNESS",
+      "blocking": true,
+      "rationale": "沿用原中立规模、相同版本和资源的热路径/退休定义；动态工作及合法失效另计。"
+    }
+  ],
+  "caseMapping": [
+    {
+      "id": "P85-02-C1",
+      "task": "P85-02",
+      "dimensions": ["functional"],
+      "originalExpected": "实际设备输出与提交意图一致；提供回录或真人结果身份"
+    },
+    {
+      "id": "P85-02-C2",
+      "task": "P85-02",
+      "dimensions": ["functional", "capacity"],
+      "originalExpected": "有失败回执与声明降级；控制状态不冒充已播放"
+    },
+    {
+      "id": "P85-02-C3",
+      "task": "P85-02",
+      "dimensions": ["functional"],
+      "originalExpected": "不重复播放、无旧声音残留，资源和设备失效正确"
+    },
+    {
+      "id": "P85-02-C4",
+      "task": "P85-02",
+      "dimensions": ["work", "performance"],
+      "originalExpected": "共享音频驻留，热运行重复解码0；音频I/O不阻塞玩法输入"
+    },
+    {
+      "id": "P86-01-C1",
+      "task": "P86-01",
+      "dimensions": ["functional"],
+      "originalExpected": "同一fixture经普通SDK、Studio预览和独立Player获得匹配结果；可选能力选择与不支持后端明确"
+    },
+    {
+      "id": "P86-01-C2",
+      "task": "P86-01",
+      "dimensions": ["functional"],
+      "originalExpected": "同语义产物一致；未授权/冲突/过期请求拒绝并审计，不绕过校验事务"
+    },
+    {
+      "id": "P86-01-C3",
+      "task": "P86-01",
+      "dimensions": ["functional"],
+      "originalExpected": "新项目安装当前合同与知识资源；既有本地规则保持；该域资源/任务恢复边界明确"
+    },
+    {
+      "id": "P86-01-C4",
+      "task": "P86-01",
+      "dimensions": ["functional", "work", "performance"],
+      "originalExpected": "普通模板/人工/MCP/Player共享已验证策略；提供窗口/设备证据时不以headless代替"
+    },
+    {
+      "id": "P86-02-C1",
+      "task": "P86-02",
+      "dimensions": ["functional"],
+      "originalExpected": "本轮前5项全部适用case已通过；0失败、0必测忽略；仅声明范围可完成"
+    },
+    {
+      "id": "P86-02-C2",
+      "task": "P86-02",
+      "dimensions": ["work", "capacity", "performance"],
+      "originalExpected": "按本轮夹具冷热/变更测量；相关FP规则有计数和预算；未测/超预算不得资格PASS"
+    },
+    {
+      "id": "P86-02-C3",
+      "task": "P86-02",
+      "dimensions": ["evidence"],
+      "originalExpected": "保留断言/case身份；明确适用性与排除理由；报告绑定当前源/二进制/工具/项目修订"
+    },
+    {
+      "id": "P86-02-C4",
+      "task": "P86-02",
+      "dimensions": ["delivery"],
+      "originalExpected": "能力按内部/准入/guest/Studio/Player分别计；证据先通过再更新lib/roadmap.ts；负责人确认单列"
+    },
+    {
+      "id": "P87-01-C1",
+      "task": "P87-01",
+      "dimensions": ["contract"],
+      "originalExpected": "每项feature映射到引擎内部、编译准入、guest、Studio和Player；支持/不支持明确，未实现不可注册"
+    },
+    {
+      "id": "P87-01-C2",
+      "task": "P87-01",
+      "dimensions": ["contract"],
+      "originalExpected": "每个高频操作写明复杂度、返回值大小/有效期、失效/回收、超预算错误及恢复边界"
+    },
+    {
+      "id": "P87-01-C3",
+      "task": "P87-01",
+      "dimensions": ["contract"],
+      "originalExpected": "合法样例准入；未知版本/后端/权限配置拒绝；模板资源引用完整"
+    },
+    {
+      "id": "P87-01-C4",
+      "task": "P87-01",
+      "dimensions": ["contract"],
+      "originalExpected": "形成可执行case参数；未确定值阻止相关实现项启动，不把规划文档当能力验收"
+    },
+    {
+      "id": "P87-02-C1",
+      "task": "P87-02",
+      "dimensions": ["baseline"],
+      "originalExpected": "生成版本化fixture/hash，规模保持本轮fixture参数；不使用特定游戏名字或数据分支"
+    },
+    {
+      "id": "P87-02-C2",
+      "task": "P87-02",
+      "dimensions": ["baseline"],
+      "originalExpected": "逐case记录PASS/FAIL/NOT_IMPLEMENTED/NOT_RUN及失败位置；基线记录验收不要求待实现功能或性能先通过"
+    },
+    {
+      "id": "P87-02-C3",
+      "task": "P87-02",
+      "dimensions": ["baseline"],
+      "originalExpected": "计数器启停不改状态；原始结果绑定修订；单步/批次或全量参照明确"
+    },
+    {
+      "id": "P87-02-C4",
+      "task": "P87-02",
+      "dimensions": ["baseline"],
+      "originalExpected": "实现前固定CPU/内存/队列/工作量阈值和适用参考硬件；后续变更另版本，失败后不得静默改小规模"
+    },
+    {
+      "id": "P88-01-C1",
+      "task": "P88-01",
+      "dimensions": ["functional"],
+      "originalExpected": "规范化产物与权限结果一致；各域已验能力可发现"
+    },
+    {
+      "id": "P88-01-C2",
+      "task": "P88-01",
+      "dimensions": ["functional", "capacity"],
+      "originalExpected": "拒绝不落盘；审批/审计完整；无GUI专属隐含通道"
+    },
+    {
+      "id": "P88-01-C3",
+      "task": "P88-01",
+      "dimensions": ["functional"],
+      "originalExpected": "恢复源文件真实范围；本地规则保留；模板引用资源全部安装"
+    },
+    {
+      "id": "P88-01-C4",
+      "task": "P88-01",
+      "dimensions": ["work", "performance"],
+      "originalExpected": "文件扫描/AI调用不进入每Tick关键路径；当前能力报告绑定修订"
+    },
+    {
+      "id": "P88-02-C1",
+      "task": "P88-02",
+      "dimensions": ["functional"],
+      "originalExpected": "诊断有地址；无头重放一致；独立产物无需Studio/Node/AI服务"
+    },
+    {
+      "id": "P88-02-C2",
+      "task": "P88-02",
+      "dimensions": ["functional", "capacity"],
+      "originalExpected": "真实原因可定位；缺证据不显示通过或可用"
+    },
+    {
+      "id": "P88-02-C3",
+      "task": "P88-02",
+      "dimensions": ["functional"],
+      "originalExpected": "观察不改权威状态；原始样本可读；产物无源目录依赖"
+    },
+    {
+      "id": "P88-02-C4",
+      "task": "P88-02",
+      "dimensions": ["work", "performance"],
+      "originalExpected": "无消费者时完整历史生成0；默认路径与测试路径一致"
+    },
+    {
+      "id": "P89-01-C1",
+      "task": "P89-01",
+      "dimensions": ["functional"],
+      "originalExpected": "同一fixture经普通SDK、Studio预览和独立Player获得匹配结果；可选能力选择与不支持后端明确"
+    },
+    {
+      "id": "P89-01-C2",
+      "task": "P89-01",
+      "dimensions": ["functional"],
+      "originalExpected": "同语义产物一致；未授权/冲突/过期请求拒绝并审计，不绕过校验事务"
+    },
+    {
+      "id": "P89-01-C3",
+      "task": "P89-01",
+      "dimensions": ["functional"],
+      "originalExpected": "新项目安装当前合同与知识资源；既有本地规则保持；该域资源/任务恢复边界明确"
+    },
+    {
+      "id": "P89-01-C4",
+      "task": "P89-01",
+      "dimensions": ["functional", "work", "performance"],
+      "originalExpected": "普通模板/人工/MCP/Player共享已验证策略；提供窗口/设备证据时不以headless代替"
+    },
+    {
+      "id": "P89-02-C1",
+      "task": "P89-02",
+      "dimensions": ["functional"],
+      "originalExpected": "本轮前5项全部适用case已通过；0失败、0必测忽略；仅声明范围可完成"
+    },
+    {
+      "id": "P89-02-C2",
+      "task": "P89-02",
+      "dimensions": ["work", "capacity", "performance"],
+      "originalExpected": "按本轮夹具冷热/变更测量；相关FP规则有计数和预算；未测/超预算不得资格PASS"
+    },
+    {
+      "id": "P89-02-C3",
+      "task": "P89-02",
+      "dimensions": ["evidence"],
+      "originalExpected": "保留断言/case身份；明确适用性与排除理由；报告绑定当前源/二进制/工具/项目修订"
+    },
+    {
+      "id": "P89-02-C4",
+      "task": "P89-02",
+      "dimensions": ["delivery"],
+      "originalExpected": "能力按内部/准入/guest/Studio/Player分别计；证据先通过再更新lib/roadmap.ts；负责人确认单列"
+    },
+    {
+      "id": "P90-01-C1",
+      "task": "P90-01",
+      "dimensions": ["contract"],
+      "originalExpected": "每项feature映射到引擎内部、编译准入、guest、Studio和Player；支持/不支持明确，未实现不可注册"
+    },
+    {
+      "id": "P90-01-C2",
+      "task": "P90-01",
+      "dimensions": ["contract"],
+      "originalExpected": "每个高频操作写明复杂度、返回值大小/有效期、失效/回收、超预算错误及恢复边界"
+    },
+    {
+      "id": "P90-01-C3",
+      "task": "P90-01",
+      "dimensions": ["contract"],
+      "originalExpected": "合法样例准入；未知版本/后端/权限配置拒绝；模板资源引用完整"
+    },
+    {
+      "id": "P90-01-C4",
+      "task": "P90-01",
+      "dimensions": ["contract"],
+      "originalExpected": "形成可执行case参数；未确定值阻止相关实现项启动，不把规划文档当能力验收"
+    },
+    {
+      "id": "P90-02-C1",
+      "task": "P90-02",
+      "dimensions": ["baseline"],
+      "originalExpected": "生成版本化fixture/hash，规模保持本轮fixture参数；不使用特定游戏名字或数据分支"
+    },
+    {
+      "id": "P90-02-C2",
+      "task": "P90-02",
+      "dimensions": ["baseline"],
+      "originalExpected": "逐case记录PASS/FAIL/NOT_IMPLEMENTED/NOT_RUN及失败位置；基线记录验收不要求待实现功能或性能先通过"
+    },
+    {
+      "id": "P90-02-C3",
+      "task": "P90-02",
+      "dimensions": ["baseline"],
+      "originalExpected": "计数器启停不改状态；原始结果绑定修订；单步/批次或全量参照明确"
+    },
+    {
+      "id": "P90-02-C4",
+      "task": "P90-02",
+      "dimensions": ["baseline"],
+      "originalExpected": "实现前固定CPU/内存/队列/工作量阈值和适用参考硬件；后续变更另版本，失败后不得静默改小规模"
+    },
+    {
+      "id": "P91-01-C1",
+      "task": "P91-01",
+      "dimensions": ["functional"],
+      "originalExpected": "世界、空间、运动、动画、UI、音频与生命周期组合一致"
+    },
+    {
+      "id": "P91-01-C2",
+      "task": "P91-01",
+      "dimensions": ["functional", "capacity"],
+      "originalExpected": "明确失败不伪报；各域恢复保证和会话隔离可复核"
+    },
+    {
+      "id": "P91-01-C3",
+      "task": "P91-01",
+      "dimensions": ["functional", "performance"],
+      "originalExpected": "无旧结果/泄漏/队列积压；随机/回放及失效结果保持"
+    },
+    {
+      "id": "P91-01-C4",
+      "task": "P91-01",
+      "dimensions": ["work", "performance"],
+      "originalExpected": "无私有缓存补丁、特定游戏快路径或基准专用启动"
+    },
+    {
+      "id": "P91-02-C1",
+      "task": "P91-02",
+      "dimensions": ["performance", "evidence"],
+      "originalExpected": "720p/60Hz候选目标：整帧P95<=16.7ms，输入到可见P95<=100ms；最终档案须满足冻结目标"
+    },
+    {
+      "id": "P91-02-C2",
+      "task": "P91-02",
+      "dimensions": ["functional", "evidence"],
+      "originalExpected": "资格拒绝/NOT_RUN；不得降目标、删内容、跳Tick或用平均FPS转绿"
+    },
+    {
+      "id": "P91-02-C3",
+      "task": "P91-02",
+      "dimensions": ["functional", "performance"],
+      "originalExpected": "原始样本、最大值、分位数、驻留与队列峰值有身份和预算"
+    },
+    {
+      "id": "P91-02-C4",
+      "task": "P91-02",
+      "dimensions": ["delivery", "evidence"],
+      "originalExpected": "运行内部/编译准入/guest/Studio/Player分别绑定证据；仅经验证档案可宣称性能"
+    },
+    {
+      "id": "P92-01-C1",
+      "task": "P92-01",
+      "dimensions": ["functional"],
+      "originalExpected": "同一fixture经普通SDK、Studio预览和独立Player获得匹配结果；可选能力选择与不支持后端明确"
+    },
+    {
+      "id": "P92-01-C2",
+      "task": "P92-01",
+      "dimensions": ["functional"],
+      "originalExpected": "同语义产物一致；未授权/冲突/过期请求拒绝并审计，不绕过校验事务"
+    },
+    {
+      "id": "P92-01-C3",
+      "task": "P92-01",
+      "dimensions": ["functional"],
+      "originalExpected": "新项目安装当前合同与知识资源；既有本地规则保持；该域资源/任务恢复边界明确"
+    },
+    {
+      "id": "P92-01-C4",
+      "task": "P92-01",
+      "dimensions": ["functional", "work", "performance"],
+      "originalExpected": "普通模板/人工/MCP/Player共享已验证策略；提供窗口/设备证据时不以headless代替"
+    },
+    {
+      "id": "P92-02-C1",
+      "task": "P92-02",
+      "dimensions": ["functional"],
+      "originalExpected": "本轮前5项全部适用case已通过；0失败、0必测忽略；仅声明范围可完成"
+    },
+    {
+      "id": "P92-02-C2",
+      "task": "P92-02",
+      "dimensions": ["work", "capacity", "performance"],
+      "originalExpected": "按本轮夹具冷热/变更测量；相关FP规则有计数和预算；未测/超预算不得资格PASS"
+    },
+    {
+      "id": "P92-02-C3",
+      "task": "P92-02",
+      "dimensions": ["evidence"],
+      "originalExpected": "保留断言/case身份；明确适用性与排除理由；报告绑定当前源/二进制/工具/项目修订"
+    },
+    {
+      "id": "P92-02-C4",
+      "task": "P92-02",
+      "dimensions": ["delivery"],
+      "originalExpected": "能力按内部/准入/guest/Studio/Player分别计；证据先通过再更新lib/roadmap.ts；负责人确认单列"
+    }
+  ],
+  "verdicts": {
+    "diagnosticCannotPromoteOrFailFunctional": true,
+    "missingEvidence": "NOT_RUN",
+    "uncalibratedTrend": "REVIEW_REQUIRED",
+    "formalCompletion": "ALL_REQUIRED_CASE_DIMENSIONS_PASS_WITH_CURRENT_EVIDENCE",
+    "legacyRunnerRole": "ORIGINAL_PROTOCOL_REGRESSION_ONLY",
+    "policyCheckRole": "PLAN_VALIDATION_ONLY"
+  },
+  "measurement": {
+    "referenceProfileFields": [
+      "sourceHash",
+      "binaryHash",
+      "sdkContractHash",
+      "fixtureHash",
+      "OS",
+      "CPU",
+      "GPU",
+      "driver",
+      "memory",
+      "powerMode",
+      "runtimeVersions",
+      "buildProfile",
+      "deliveryEntry",
+      "logicalResolution",
+      "physicalResolution",
+      "dpi",
+      "workload",
+      "samplingMethod"
+    ],
+    "latency": {
+      "retainedTargets": {
+        "frameP95Ms": 16.7,
+        "inputToComposedPixelP95Ms": 100,
+        "warmSemanticOperationP95Ms": 1000
+      },
+      "regression": {
+        "warmOperations": 8,
+        "measuredOperationsPerPreset": 24,
+        "journeyCycles": 3,
+        "role": "REGRESSION_NOT_TAIL_QUALIFICATION"
+      },
+      "qualification": {
+        "warmOperationsPerClass": 8,
+        "measuredOperationsPerClass": 100,
+        "independentRuns": 3,
+        "quantile": "NEAREST_RANK",
+        "acceptance": "EACH_RUN_P95_WITHIN_ORIGINAL_TARGET",
+        "rationale": "100 samples yields about five upper-tail observations; engineering floor, not a confidence guarantee.",
+        "groupBy": [
+          "preset",
+          "sourceOrBundledEntry",
+          "humanOrMcp",
+          "coldOrWarm",
+          "semanticOperationClass"
+        ],
+        "requiredOutput": [
+          "rawSamples",
+          "p50",
+          "p95",
+          "max",
+          "exceedanceCount",
+          "actualEndToEndMs",
+          "phaseBreakdown"
+        ],
+        "includeActualWorkerStartup": true,
+        "confidenceClaimRequiresPrefrozenMethod": true,
+        "defaultIterationGate": false
+      }
+    },
+    "memory": {
+      "resourceRetirement": "HARD_GATE",
+      "peakBudgets": "RETAIN_ORIGINAL_SCOPE_AND_VALUES",
+      "growth": "ALERT_NOT_LEAK_PROOF",
+      "boundedRetention": "REQUIRED_FOR_PERFORMANCE_QUALIFICATION",
+      "calibrationStatus": "NOT_RUN",
+      "numericTrendTolerance": null,
+      "calibrationIndependentOfQualification": true,
+      "requireUniqueRssRootCause": false,
+      "requirePerProcessAndCoherentTreeMetrics": true,
+      "forbidSumOfIndependentPeaks": true,
+      "unresolvedSustainedGrowth": "REVIEW_REQUIRED",
+      "r16Sampling": {
+        "warmCycles": 9,
+        "measuredCycles": 30,
+        "repetitions": 3,
+        "groupByFinalDpi": true
+      }
+    },
+    "observation": {
+      "functionalParity": "REQUIRED",
+      "numericOverhead": "MEASURE_SEPARATELY_WITH_PREDECLARED_METHOD",
+      "missingCompleteGpuFrameTiming": "INCOMPLETE_PERFORMANCE_PROFILE",
+      "forcedGcOrFavorableDelayedSamples": false
+    },
+    "r18": {
+      "warmFrames": 600,
+      "measuredFrames": 3600,
+      "repetitions": 3,
+      "longRunMinutes": 60
+    }
+  },
+  "capacityMigration": {
+    "status": "NOT_IMPLEMENTED",
+    "currentGuardsRemainActive": true,
+    "wholeProject32MiBIsUniversalLimit": false,
+    "assetBytesSeparateFromEditableText": true,
+    "transactionAtomicityPreserved": true,
+    "reviewPageTargetBytes": 262144,
+    "completeEnvelopeAccounting": true,
+    "approvalBindsCompleteChangeSet": true,
+    "newNumericProfilesRequireBaseline": true,
+    "scenarios": [
+      {
+        "id": "CAP-ASSET-01",
+        "mapsTo": ["P88-01-C1", "P88-01-C3", "P88-01-C4"],
+        "minimumValidAssetBytes": 41943040,
+        "expected": "Change a small text file with a supported neutral >=40MiB asset present; preserve asset identity, source conflicts, permission checks and exact owned recovery. No rejection solely from total asset bytes exceeding32MiB."
+      },
+      {
+        "id": "CAP-REVIEW-01",
+        "mapsTo": ["P88-01-C1", "P88-01-C2", "P89-01-C2"],
+        "expected": "Review exceeding256KiB uses bounded pages tied to complete revision/content; detect missing page, stale token, cancellation and unauthorized reads. Never fabricate approval from partial display."
+      },
+      {
+        "id": "CAP-ENVELOPE-01",
+        "mapsTo": ["P88-02-C2", "P88-02-C4"],
+        "expected": "Count actual UTF8 complete MCP text and structured envelope, escaping and duplicated fields; bounded paging/streaming, queues and cancellation, not only inner diagnostic arrays."
+      },
+      {
+        "id": "CAP-TRANSACTION-01",
+        "mapsTo": ["P88-01-C2", "P88-01-C3"],
+        "expected": "Retain16/17 operation and file boundary checks and old applied inverse recovery. Larger atomic scope requires a separate frozen capacity profile; never silently split a transaction."
+      }
+    ]
+  },
+  "adapters": [
+    {
+      "task": "P85-02",
+      "status": "AVAILABLE",
+      "legacyCommand": "python -X utf8 scripts/engine/check-p85-audio.py",
+      "newReportRequires": [
+        "acceptancePolicy.identity",
+        "acceptancePolicy.sha256",
+        "policyCases",
+        "currentSourceAndArtifactEvidence"
+      ],
+      "scope": "CURRENT_BINDINGS_AND_LAYERED_READINESS",
+      "qualificationStatus": "NOT_IMPLEMENTED",
+      "command": "python -X utf8 scripts/engine/check-r16-acceptance-v2.py --task P85-02",
+      "contract": "docs/testing/R16-ACCEPTANCE-ADAPTER-v2.json"
+    },
+    {
+      "task": "P86-01",
+      "status": "AVAILABLE",
+      "legacyCommand": "python -X utf8 scripts/engine/check-p86-integration-current-v4.py",
+      "newReportRequires": [
+        "acceptancePolicy.identity",
+        "acceptancePolicy.sha256",
+        "policyCases",
+        "currentSourceAndArtifactEvidence"
+      ],
+      "scope": "CURRENT_BINDINGS_AND_LAYERED_READINESS",
+      "qualificationStatus": "NOT_IMPLEMENTED",
+      "command": "python -X utf8 scripts/engine/check-r16-acceptance-v2.py --task P86-01",
+      "contract": "docs/testing/R16-ACCEPTANCE-ADAPTER-v2.json"
+    },
+    {
+      "task": "P86-02",
+      "status": "AVAILABLE",
+      "legacyCommand": "python -X utf8 scripts/engine/check-p86-acceptance.py",
+      "newReportRequires": [
+        "acceptancePolicy.identity",
+        "acceptancePolicy.sha256",
+        "policyCases",
+        "currentSourceAndArtifactEvidence"
+      ],
+      "scope": "CURRENT_BINDINGS_AND_LAYERED_READINESS",
+      "qualificationStatus": "NOT_IMPLEMENTED",
+      "command": "python -X utf8 scripts/engine/check-r16-acceptance-v2.py --task P86-02",
+      "contract": "docs/testing/R16-ACCEPTANCE-ADAPTER-v2.json"
+    },
+    {
+      "task": "P87-01",
+      "status": "NOT_IMPLEMENTED",
+      "legacyCommand": null,
+      "newReportRequires": [
+        "acceptancePolicy.identity",
+        "acceptancePolicy.sha256",
+        "policyCases",
+        "currentSourceAndArtifactEvidence"
+      ]
+    },
+    {
+      "task": "P87-02",
+      "status": "NOT_IMPLEMENTED",
+      "legacyCommand": null,
+      "newReportRequires": [
+        "acceptancePolicy.identity",
+        "acceptancePolicy.sha256",
+        "policyCases",
+        "currentSourceAndArtifactEvidence"
+      ]
+    },
+    {
+      "task": "P88-01",
+      "status": "NOT_IMPLEMENTED",
+      "legacyCommand": null,
+      "newReportRequires": [
+        "acceptancePolicy.identity",
+        "acceptancePolicy.sha256",
+        "policyCases",
+        "currentSourceAndArtifactEvidence"
+      ]
+    },
+    {
+      "task": "P88-02",
+      "status": "NOT_IMPLEMENTED",
+      "legacyCommand": null,
+      "newReportRequires": [
+        "acceptancePolicy.identity",
+        "acceptancePolicy.sha256",
+        "policyCases",
+        "currentSourceAndArtifactEvidence"
+      ]
+    },
+    {
+      "task": "P89-01",
+      "status": "NOT_IMPLEMENTED",
+      "legacyCommand": null,
+      "newReportRequires": [
+        "acceptancePolicy.identity",
+        "acceptancePolicy.sha256",
+        "policyCases",
+        "currentSourceAndArtifactEvidence"
+      ]
+    },
+    {
+      "task": "P89-02",
+      "status": "NOT_IMPLEMENTED",
+      "legacyCommand": null,
+      "newReportRequires": [
+        "acceptancePolicy.identity",
+        "acceptancePolicy.sha256",
+        "policyCases",
+        "currentSourceAndArtifactEvidence"
+      ]
+    },
+    {
+      "task": "P90-01",
+      "status": "NOT_IMPLEMENTED",
+      "legacyCommand": null,
+      "newReportRequires": [
+        "acceptancePolicy.identity",
+        "acceptancePolicy.sha256",
+        "policyCases",
+        "currentSourceAndArtifactEvidence"
+      ]
+    },
+    {
+      "task": "P90-02",
+      "status": "NOT_IMPLEMENTED",
+      "legacyCommand": null,
+      "newReportRequires": [
+        "acceptancePolicy.identity",
+        "acceptancePolicy.sha256",
+        "policyCases",
+        "currentSourceAndArtifactEvidence"
+      ]
+    },
+    {
+      "task": "P91-01",
+      "status": "NOT_IMPLEMENTED",
+      "legacyCommand": null,
+      "newReportRequires": [
+        "acceptancePolicy.identity",
+        "acceptancePolicy.sha256",
+        "policyCases",
+        "currentSourceAndArtifactEvidence"
+      ]
+    },
+    {
+      "task": "P91-02",
+      "status": "NOT_IMPLEMENTED",
+      "legacyCommand": null,
+      "newReportRequires": [
+        "acceptancePolicy.identity",
+        "acceptancePolicy.sha256",
+        "policyCases",
+        "currentSourceAndArtifactEvidence"
+      ]
+    },
+    {
+      "task": "P92-01",
+      "status": "NOT_IMPLEMENTED",
+      "legacyCommand": null,
+      "newReportRequires": [
+        "acceptancePolicy.identity",
+        "acceptancePolicy.sha256",
+        "policyCases",
+        "currentSourceAndArtifactEvidence"
+      ]
+    },
+    {
+      "task": "P92-02",
+      "status": "NOT_IMPLEMENTED",
+      "legacyCommand": null,
+      "newReportRequires": [
+        "acceptancePolicy.identity",
+        "acceptancePolicy.sha256",
+        "policyCases",
+        "currentSourceAndArtifactEvidence"
+      ]
+    }
+  ],
+  "workOrder": {
+    "r16": "Close scoped resource, frame association and calibrated bounded-memory gaps without repeating unchanged passing matrices.",
+    "r17": "Continue authorized independent construction; freeze new capacity/cache baselines before product implementation.",
+    "secondPhysicalOutput": "DEFERRED_NOT_RUN",
+    "formalDependenciesUnchanged": true,
+    "r18": "Retain final integrated qualification; do not move R16/R17 costs into R18."
+  }
+}

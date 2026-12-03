@@ -1,0 +1,214 @@
+{
+  "version": "r10-contract-relocation/1",
+  "identity": "r10-architecture/1",
+  "scope": "Declaration/function/schema preservation only; Rust core extraction belongs to P67-01.",
+  "moves": [
+    {
+      "origin": "studio/runtime/runtime-session-protocol.ts",
+      "current": "studio/contracts/runtime-session-protocol.ts",
+      "names": null,
+      "baseline": "artifacts/r10-architecture/contract-before/runtime-session-protocol.ts",
+      "sha256": "c0232582d8451f92e8d7dc22b6c3418be6d95ed20b23abf128c745e6c8483e69"
+    },
+    {
+      "origin": "studio/workspace/scene-authoring-service.ts",
+      "current": "studio/contracts/scene-documents.ts",
+      "names": [
+        "SceneComponentDocument",
+        "SceneObjectDocument",
+        "SceneDocument",
+        "PrefabDocument"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/scene-authoring-service.ts",
+      "sha256": "c5c5fb2cfd8e1a748835260f40bb3f59922c9c5910a37be7ef6bd57cfad547cd"
+    },
+    {
+      "origin": "studio/model/model-shadow-settings.ts",
+      "current": "studio/contracts/render-settings.ts",
+      "names": [
+        "DirectionalShadowSettings",
+        "DIRECTIONAL_SHADOW_SETTINGS_SCHEMA"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/model-shadow-settings.ts",
+      "sha256": "e958cc9b85e8d693e0b14ac769118c325d590b68d3bf65a937a27bb670404bc8"
+    },
+    {
+      "origin": "studio/animation/animation-types.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationMatrix",
+        "AnimationVector3"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-types.ts",
+      "sha256": "4f5f22c47abbc1e041a1946459952962ffa3edb57f26a5e4aa91fa1146f9cd7b"
+    },
+    {
+      "origin": "studio/animation/animation-lod-binding.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationLodBinding"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-lod-binding.ts",
+      "sha256": "3f3a8ca111a16c36a458304491a2f769e728e540068ddbd37cdada754cf23cff"
+    },
+    {
+      "origin": "studio/animation/animation-bone-lod-binding.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationBoneLodBinding"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-bone-lod-binding.ts",
+      "sha256": "0b6379622d6b33b64b1ee376e18fb50f910834230bfc9468ca814d2baebe4599"
+    },
+    {
+      "origin": "studio/animation/animation-root-motion-binding.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationRootMotionBinding"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-root-motion-binding.ts",
+      "sha256": "2c2699c8b8dde75c619a140e1bdecc0171a0fd63f1f489b6d8b8a6085a7faf60"
+    },
+    {
+      "origin": "studio/animation/animation-root-motion.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationRootMotionTarget"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-root-motion.ts",
+      "sha256": "2ffeed8e1dcabe82a930e9a0f24aea6c88d1b76a33ee9fefad6478097e2eed66"
+    },
+    {
+      "origin": "studio/animation/animation-constraint-binding.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationConstraintBinding",
+        "AnimationConstraintOverride"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-constraint-binding.ts",
+      "sha256": "cdca3b24701c9fa7157b371583a91f16d997dd654b4158cccaf1d8bce824bf98"
+    },
+    {
+      "origin": "studio/animation/animation-morph-binding.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationMorphBinding"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-morph-binding.ts",
+      "sha256": "81c1d00efed9c5f59fd8f244333ad188fab656c9e81184afb0f19198470ccb3c"
+    },
+    {
+      "origin": "studio/animation/animation-morph-retarget-binding.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationMorphRetargetBinding"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-morph-retarget-binding.ts",
+      "sha256": "b1a61a0f5c4238142b70dd5137c21d32459c0ebde61f02d3be34c2c81e438ba6"
+    },
+    {
+      "origin": "studio/animation/animation-node-binding.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationNodeBinding"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-node-binding.ts",
+      "sha256": "c2fb33f47179d13bb20a8bc11a1f60fcacb2b534ad59a7bbd021cda6af19a08b"
+    },
+    {
+      "origin": "studio/animation/animation-instance.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationInstance"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-instance.ts",
+      "sha256": "833fb17c14c2c24ab8ea9760fa599490d1fc168ebde0da8d568933cdccc51a51"
+    },
+    {
+      "origin": "studio/animation/animation-node-layer-binding.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationNodeLayerBinding"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-node-layer-binding.ts",
+      "sha256": "6067754bd8318ec5564d9dce63b588245d265a7ed13e27bd8bb0f4b84c523889"
+    },
+    {
+      "origin": "studio/animation/animation-layer-instance.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationLayerInstance"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-layer-instance.ts",
+      "sha256": "9db155163eb8b3125c1617a1b2d614195df64b0157e98a8c03a1f5ad7c484a78"
+    },
+    {
+      "origin": "studio/animation/animation-node-machine-binding.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationNodeMachineBinding"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-node-machine-binding.ts",
+      "sha256": "f963127ec53086f41e4c5d07e9285602fe183802cd99a7031987cd7f769b23ec"
+    },
+    {
+      "origin": "studio/animation/animation-state-machine.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationMachineState"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-state-machine.ts",
+      "sha256": "6463b7520bf2b78aa39801d325d7aa5ea567bd3eded30308a0e519ce0866f490"
+    },
+    {
+      "origin": "studio/animation/animation-crossfade.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationCrossfade"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-crossfade.ts",
+      "sha256": "1210c1168299ab1d5c112b2f3297d50d19693604defe583a54effda9250eac69"
+    },
+    {
+      "origin": "studio/animation/animation-scene-binding.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationSceneBinding"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-scene-binding.ts",
+      "sha256": "f709cd568f9f4f3b4b3aa304a9a9c24e2b7ef50f2095128e8f8cbf365101e9b7"
+    },
+    {
+      "origin": "studio/animation/animation-retarget-binding.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationRetargetBinding"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-retarget-binding.ts",
+      "sha256": "c7cab371be8d0ca8441bfa9ab98d9a50cf8430f709d160fb5b3ec9931933c186"
+    },
+    {
+      "origin": "studio/animation/animation-layer-binding.ts",
+      "current": "studio/contracts/animation-bindings.ts",
+      "names": [
+        "AnimationLayerBinding"
+      ],
+      "baseline": "artifacts/r10-architecture/contract-before/animation-layer-binding.ts",
+      "sha256": "b9936f4f0b2ce773e936b2429772537f7f746ebf4ffdc795c30b3c2b5ac47677"
+    }
+  ],
+  "removedForwarders": [
+    {
+      "origin": "studio/animation/animation-layer-binding.ts",
+      "implementation": "studio/animation/animation-layer-binding-parser.js"
+    },
+    {
+      "origin": "studio/animation/animation-node-layer-binding.ts",
+      "implementation": "studio/animation/animation-node-layer-binding-parser.js"
+    },
+    {
+      "origin": "studio/animation/animation-node-machine-binding.ts",
+      "implementation": "studio/animation/animation-node-machine-binding-parser.js"
+    }
+  ]
+}

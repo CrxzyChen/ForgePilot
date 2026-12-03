@@ -1,0 +1,27 @@
+{
+  "identity": "n08-input-output-cost/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts",
+      "sha256": "04fdb7ad017bb41cec2510ab5cfab957edd5c00fae7b81365923fc5536c7f5d5"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-numeric-kernel.ts",
+      "sha256": "7c20fdc9330a97bea2e849d7007eeaff4e3b9b5dee05e9f5e35676a52c86abba"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "5aab5e2815816512abe208bbf7cde1422920a97986b2c24d9273e6978ea9e3cb"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/input-cpu-phases-progress-0nn12_7f/result.json",
+  "method": "Test-build-only source-bound timing inside original pool generator. Record CPU admission, allocation/submission/gather before yield, actual readback plus GL check, full numeric validation and whole-batch commit. No scheduling, GL call order, ownership or validation changes. Global128-completed-batch ring enabled only after600Tick warmup; harvest after120ordinary inputs. Reuse original phase ring too. Async yields excluded from timed spans. Report nested costs separately; no performance qualification or observer subtraction.",
+  "checks": [
+    "Exact source replacements and frozen source identities",
+    "Original120input/mixed/render/audio/ledger/retirement checks unchanged",
+    "Finite nonnegative costs; completed rows only;128ring bound",
+    "Real readback bytes and all validated segments remain unchanged"
+  ],
+  "failureBaseline": "run-BagBh3 completed120inputs but diagnostic assertion expected every pool call to be deferred. Existing held-frame path calls acquireAll with zero skin requests synchronously. Accept nondeferred rows only when requests=fresh=bytes=0; save raw rows before assertions. Preserve failure and original collector."
+}

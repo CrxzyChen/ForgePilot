@@ -1,0 +1,22 @@
+{
+  "identity": "r16-paint-storage-capacity/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "originalCases": ["P86-02-C2", "P91-02-C3"],
+  "scope": "Studio native-ui2 retained leaf paint storage. Source layout and public SDK stay authoritative and unchanged; this is a declared host allocation capacity.",
+  "capacityBytes": 268435456,
+  "engineeringBasis": "Use the existing Player UI raster256MiB storage class (crates/player/src/ui_raster_v2.rs GPU_LIMIT) for Studio leaf canvas requestedRGBA payload. Includes live, detached staging and retained spare canvases together, including initial300x150 dimensions. Image decoded residency and glyph caches keep their separate existing bounds. This is not an estimate of browser/driver bytes or a new total1536MiB budget.",
+  "requirements": [
+    "Account current and lifetime-peak requestedRGBA bytes incrementally at canvas create/resize/release; no recurring full-node traversal on ordinary updates.",
+    "Check growth before create/resize, including transient dimensions. Evict only detached spare paints if needed; never discard the visible frame to make an allocation fit.",
+    "Reject an impossible live+staging set with NATIVE_UI_PAINT_CAPACITY before allocating it. Keep original atomic frame publication, glyph lease retirement, no-ACK and failed-view handling.",
+    "Close and hidden-paint retirement release tracked bytes. Preserve lifetime maxima after disposal.",
+    "Expose separately named native-ui-paint-capacity/1 accounting; existing image/glyph counters retain their meanings."
+  ],
+  "validation": [
+    "A controlled canvas storage seam reproduces pre-fix capacity overflow without allocating hundreds ofMiB. Verify exact boundary, refusal before allocation, spare eviction and retirement against an independent dimension ledger.",
+    "Retain original real-Electron resize/pixel/atomicity, UI capacity and cleanup assertions; actual pixels and ordinary bounded workloads must remain unchanged.",
+    "Never label controlled logical payload tests as physical memory or complete native host qualification."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

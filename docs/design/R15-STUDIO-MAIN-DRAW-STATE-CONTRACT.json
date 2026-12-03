@@ -1,0 +1,21 @@
+{
+  "identity": "r15-studio-main-draw-state/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-01",
+  "frozen": true,
+  "remainingDecisions": [],
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "before": "artifacts/engine-functional/R15/studio-draw-state-before/run-vYAlcD/result.json",
+  "frameBefore": "artifacts/engine-functional/R15/studio-frame-after/run-iMydZE/result.json",
+  "scope": "Private selected1.9 main pass state submission, same original ordered draws/geometry/shaders. Other paths or disabled batching forward original calls. No SDK/content/clock/visibility/order change.",
+  "ownership": "One synchronous main pass, after shadow/lighting and before overlays. Exact Object.is numeric values and uniform location/type identify uniform hits. Texture hits identify actual context-owned texture and unit; validate live texture before hits. Cache owns copied values only, never GPU objects. Cold texture uploads explicitly invalidate texture knowledge. All main writes to tracked uniform locations/texture units pass through this owner; no prior-pass/frame/device state reuse. Restore original final active texture unit. External writes require invalidation, no guessed state.",
+  "bounds": "At most64 uniform rows and8 texture units/16KiB private numeric estimate; pressure forwards original calls. Scalar/array shape/finiteness and unit/context/current program failure stay negative. Failure clears knowledge; no failed submission is recorded as a hit. Actual GL error/device loss at pass completion rejects; no fabricated success.",
+  "work": "Count requested/exact reuse/physical uniform and active/bind texture calls separately; diagnostic counters wrap actual API calls. Do not call a requested write a physical write. No performance claim without uninstrumented original120warm600x3.",
+  "cases": [
+    "Actual GPU pixels and uniform state equal original for alternating materials, scalar/vectors/signedzero/mutable callers, primitive/GLB and optional outline writes; no draw order changes",
+    "Texture unit isolation, cold upload invalidation, local changes, null/invalid/foreign/deleted texture and program/type/shape/value errors, injected submission failure and explicit external-write invalidation",
+    "64uniform/8unit pressure forwards original, disabled path, next pass/context rebuild and teardown own no GPU resources; original cadence and two-host pixels retained",
+    "Full512/32x4 actual driver counts and original120warm600x3 preserve16.7ms and all failures; fullcontroller3/GPU/RSS/input qualification remains separate"
+  ],
+  "acceptance": "Partial submission construction only, no parent acceptance from reduced calls"
+}

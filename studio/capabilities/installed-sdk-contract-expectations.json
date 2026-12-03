@@ -1,0 +1,239 @@
+{
+  "version": "native-sdk-contract-expectations/1",
+  "scope": "Frozen public selection/version/limit baseline; independent declaration and compiler checks are also required.",
+  "operations": [
+    {
+      "name": "ctx.readAudio",
+      "minManifest": 6,
+      "requiredCapability": "native-scene-audio/1"
+    },
+    {
+      "name": "ctx.controlAudio",
+      "minManifest": 6,
+      "requiredCapability": "native-scene-audio/1"
+    },
+    {
+      "name": "ctx.readAnimation",
+      "minManifest": 5,
+      "requiredCapability": "native-scene-animation/1"
+    },
+    {
+      "name": "ctx.controlAnimation",
+      "minManifest": 5,
+      "requiredCapability": "native-scene-animation/1"
+    },
+    {
+      "name": "ctx.updateNavigationObstacles",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-navigation/1",
+      "requiredPhysicsDimension": "3d"
+    },
+    {
+      "name": "ctx.readNavigationMesh",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-navigation/1",
+      "requiredPhysicsDimension": "3d"
+    },
+    {
+      "name": "ctx.navigate",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-navigation/1",
+      "requiredPhysicsDimension": "3d"
+    },
+    {
+      "name": "ctx.cancelNavigation",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-navigation/1",
+      "requiredPhysicsDimension": "3d"
+    },
+    {
+      "name": "ctx.readNavigation",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-navigation/1",
+      "requiredPhysicsDimension": "3d"
+    },
+    {
+      "name": "ctx.instantiatePhysicsPrefab",
+      "minManifest": 6,
+      "requiredCapability": "native-physics-prefabs/1"
+    },
+    {
+      "name": "ctx.destroyPhysicsObject",
+      "minManifest": 6,
+      "requiredCapability": "native-scene-physics/1"
+    },
+    {
+      "name": "ctx.moveCharacter",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-physics/1",
+      "requiredPhysicsDimension": "3d"
+    },
+    {
+      "name": "ctx.readCharacterMovement",
+      "minManifest": 7,
+      "requiredCapability": "native-scene-physics/1",
+      "requiredPhysicsDimension": "3d"
+    },
+    {
+      "name": "ctx.commandPhysics",
+      "minManifest": 6,
+      "requiredCapability": "native-scene-physics/1"
+    },
+    {
+      "name": "ctx.queryPhysicsSnapshot",
+      "minManifest": 6,
+      "requiredCapability": "native-scene-physics/1"
+    },
+    {
+      "name": "ctx.requestScene",
+      "minManifest": 2,
+      "requiredCapability": "native-persistence-mailbox/2"
+    },
+    {
+      "name": "ctx.requestSave",
+      "minManifest": 2,
+      "requiredCapability": "native-persistence-mailbox/1"
+    },
+    {
+      "name": "ctx.requestLoad",
+      "minManifest": 2,
+      "requiredCapability": "native-persistence-mailbox/1"
+    },
+    {
+      "name": "ctx.takePersistenceResult",
+      "minManifest": 2,
+      "requiredCapability": "native-persistence-mailbox/1"
+    },
+    {
+      "name": "ctx.querySpatialSnapshot",
+      "minManifest": 6
+    },
+    {
+      "name": "ctx.tick",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.readField",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.readView",
+      "minManifest": 2
+    },
+    {
+      "name": "view.read",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.writeField",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.readBatch",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.writeBatch",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.readComponentEnabled",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.setComponentEnabled",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.queryObjects",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.queryComponents",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.readObject",
+      "minManifest": 5
+    },
+    {
+      "name": "ctx.writeObjectState",
+      "minManifest": 5
+    },
+    {
+      "name": "ctx.instantiatePrefab",
+      "minManifest": 4
+    },
+    {
+      "name": "ctx.spawnTyped",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.addTypedComponent",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.removeComponent",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.destroy",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.readInput",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.inputEvents",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.getState",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.setState",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.randomU32",
+      "minManifest": 2
+    },
+    {
+      "name": "ctx.emit",
+      "minManifest": 2
+    },
+    {
+      "name": "defineSystem",
+      "minManifest": 2
+    },
+    {
+      "name": "defineBehavior",
+      "minManifest": 2
+    }
+  ],
+  "limits": {
+    "maxObjects": 65536,
+    "maxComponents": 65536,
+    "maxWorldChargeBytes": 67108864,
+    "maxValueChargeBytes": 65536,
+    "maxValueNodes": 4096,
+    "maxValueDepth": 32,
+    "maxFieldPointerBytes": 4096,
+    "maxBatchRequestChargeBytes": 65536,
+    "maxBatchRequests": 256,
+    "maxBatchReadChargeBytes": 1048576,
+    "maxStructuralOperationsPerCallback": 256,
+    "maxEventsPerTick": 256,
+    "maxEventChargeBytesPerTick": 1048576,
+    "maxInputActions": 256,
+    "maxInputEventsPerTick": 256,
+    "maxQueryPage": 256,
+    "maxPhysicsQueryHits": 256,
+    "maxAnimationInstances": 4096,
+    "maxAnimationCatalogs": 256,
+    "maxAnimationClipsPerCatalog": 256,
+    "maxAnimationCommandsPerTick": 256
+  }
+}

@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
+import {join,resolve,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/fixtures/controller-viewport-capture.ts');
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/preparation-failure-diagnostic-'));
+let code=readFileSync(source,'utf8');
+const before="logLevel:'error',...(frozenRenderer?",after=`logLevel:'error',plugins:[{name:'trace-preparation-failure',setup(api){api.onLoad({filter:/EngineViewport\\.tsx$/},async args=>{let text=readFileSync(args.path,'utf8');const before='failed: error => { preparationFailure = { error }; },';assert.equal(text.split(before).length,2);text=text.replace(before,'failed: error => { console.error("N08_PREPARATION_FAILURE",String(error),(error as Error)?.stack,document.querySelector(".engine-model-resource-status")?.textContent);preparationFailure = { error }; },');return{contents:text,loader:'tsx',resolveDir:resolve(args.path,'..')};});}}],...(frozenRenderer?`;
+assert.equal(code.split(before).length,2);code=code.replace(before,after);
+const windowMarker='await w.loadFile(';
+assert.equal(code.split(windowMarker).length,2);
+code=code.replace(windowMarker,`w.webContents.on('console-message',(_e,level,message)=>{fs.appendFileSync(${JSON.stringify(join(out,'renderer-errors.log').replaceAll('\\','/'))},String(message)+String.fromCharCode(10));});await w.loadFile(`);
+// Preserve original private probe conditions and failures; add observation only.
+code=code.replace("throw Error('Pending surfaced as failure');","throw Error('Pending surfaced as failure:'+document.querySelector('.engine-model-resource-status')?.textContent);");
+code=code.replace(/(from\s*|import\s*\()(['"])(\.{1,2}\/[^'"]+)\2/g,(_m,prefix,_q,p)=>prefix+JSON.stringify(pathToFileURL(resolve(dirname(source),p)).href));
+const helper=join(out,'capture.ts');writeFileSync(helper,code);
+writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sha256:hashFile(source),helper,helperSha256:hashFile(helper),before,after},null,2));
+const {captureControllerViewport}=await import(pathToFileURL(helper).href);
+const root=resolve('artifacts/engine-functional/r15-controller-async-viewport/run-sADGCM/render-animation-4');
+const frame=resolve('artifacts/engine-functional/r15-controller-async-viewport/run-sADGCM/new-context/frame-0.json');
+console.log(JSON.stringify({out,root,frame,frameSha256:hashFile(frame)}));
+await captureControllerViewport(join(out,'probe'),root,[JSON.parse(readFileSync(frame,'utf8'))],[],false,false,false,true);

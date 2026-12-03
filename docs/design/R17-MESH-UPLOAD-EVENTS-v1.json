@@ -1,0 +1,39 @@
+{
+  "identity": "r17-mesh-upload-events/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase": "P88-02-C1",
+  "scope": "Actual native mesh instance outputs and shared material-data settings CPU upload calls. Complete this native vertical slice through compiler-indexed ordinary Player control delivery; host/MCP/GUI delivery remains explicitly unavailable until its own versioned implementation. No full original-case or performance admission.",
+  "selection": "Explicit native-player-control/10 inherits1..9 operations unchanged and adds read-mesh-uploads -> MESH_UPLOADS_OBSERVED/native-player-mesh-upload-events/1. Earlier versions reject the new operation. One request for the next render preparation attempt, existing2s deadline and bounded request slot. No automatic history, polling, observer-only hashing or source reread.",
+  "categories": {
+    "mesh-instance": "Each actual native mesh instance create_buffer_init or write_buffer, exact148-byte final GpuMesh3D payload. Includes authored/imported material scalar outputs. Compare final outputs for changed field names; never infer which authoring edit caused them. One event per actual part buffer; no private part index exposed.",
+    "material-data-settings": "Each actual16-byte settings buffer initialization by dynamic material image binding. These bindings can be shared across draws; record resource dependencies and SHARED_BINDING_NOT_UNIQUE_DRAW, never duplicate calls per referencing object or invent a unique referrer. Ordinary static imported material uniforms remain in static-upload capture."
+  },
+  "provenance": "Version2 detached upload provenance selected only by control10; old upload_snapshot and versions8/9 retain version1. Bind exact selected mesh and material component keys from the same committed snapshot; do not reverse a render hash or expose ECS/array/GPU handles. Default render snapshots remain unchanged. Source/Tick/session/generation and device/render-attempt context apply to the observed committed presentation. Transform ancestors/constraints/attachments and imported per-part material contributors remain explicit unresolved dependencies.",
+  "bounds": {
+    "maxEvents": 256,
+    "maxReturnedBytes": 524288,
+    "maxReplyBytes": 540672,
+    "maxPendingRequests": 1,
+    "deadlineMs": 2000,
+    "maxIdentityStringBytes": 4096,
+    "maxProvenanceBindingCharge": 262144,
+    "errorCharacters": 1024
+  },
+  "capture": "Charge escaped identity/resource metadata before cloning into events. Overflow keeps rendering correct and reports complete=false/dropped count. Invalid or missing semantic identity is explicit. No event is inferred from cumulative work. Validation failures before uploads produce no event; later failure/defer retains completed CPU calls. Cancelled/expired reads discard retained events. Actual default upload work, validation ordering and pixels must remain unchanged.",
+  "acceptance": [
+    "Freeze actual current binary control10 rejection and ordinary control9 regression before implementation.",
+    "Actual GPU cold/warm, separate transform/material output changes, shared imported parts/data bindings, reordered draws, release/reload and new device; exact call bytes, observer-on/off pixels/work, no public private-slot/part/cache keys.",
+    "Bounds/missing metadata/cancellation/timeout and failures before/after writes, plus inherited protocol selection/owner/version/unknown-field/reply limits and normal teardown.",
+    "Compiler-indexed ordinary source with Game SDK mesh/material changes through actual control10 window, exact source/object/component keys and live Tick/session; no synthetic render snapshots substituted for this journey.",
+    "Preserve original test identities/assertions, run relevant full Player tests and explicit applicable GPU tests. Record skipped device cases as unaccepted. Native binary/source/sdk/fixture bindings and real dependency guard."
+  ],
+  "remaining": [
+    "controller palettes/dynamic geometry",
+    "internal/default/UI and other upload categories",
+    "host/MCP/GUI mesh-event delivery and navigation",
+    "numeric observer overhead, memory, full R16/R17/R18 qualification"
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "preImplementationCorrection": "Before production edits, corrected the literal layout size from160 to148 bytes (37 repr(C) f32 values). The initial selection baseline retains the original contract snapshot; this does not alter a measured budget or assertion."
+}

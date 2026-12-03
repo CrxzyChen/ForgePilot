@@ -1,0 +1,8 @@
+{
+  "identity": "n08-worker-send-timeline/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "baseline": "artifacts/engine-product/N08/schedule-gc-progress-k3ueudvc/interval-attribution.json",
+  "method": "Extend the existing bounded Worker/GC timeline with worker-reply-prepare(kind20), worker-post-message(kind21). The first covers postReply entry through commit frontier and layout encoding to postMessage entry. The second covers the synchronous postMessage call. Append both scalar intervals after that call and carry them in the next existing reply; no new message, buffer clone or payload. ID is actual message.tick; same64row bound and dropped-row rejection. Last reply may lack a subsequent carrier, explicitly unmeasured. Existing main reply callback boundary bounds remaining transfer/deserialization/dispatch gap.",
+  "mainCpu": "Use existing15second ordinary main V8 profiler with1000us sampling and current collector, including current cold readiness and scalar progress. Add Runtime.evaluate performance.now/timeOrigin immediately before and after Profiler.start as an alignment bracket, not exact sample clock. Keep all runtime paused/overload outcomes and cleanup. Sample weights are diagnostic, not CPU milliseconds or full-frame qualification.",
+  "invariants": "Unchanged1198object32actor mixed profile,60Hz,100ms protection,original numeric validation and bounded metadata reuse. No installation, forced GC, workload reduction, runtime observer or lifecycle change. Preserve source hashes, all failures, ring loss and trace-clock uncertainty."
+}

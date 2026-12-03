@@ -1,0 +1,22 @@
+/** Full actual viewport parity plus the warm location/signature work regression. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/check-draw-fence-idle-gpu.mjs');
+let code=readFileSync(source,'utf8');const edits=[];
+const replace=(before,after)=>{assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});};
+replace("const contract='docs/development/contracts/N08-DRAW-BACKPRESSURE.json'","const contract='docs/development/contracts/N08-ALPHA-UNIFORM-LOCATION.json'");
+replace("'draw-fence-idle-gpu','ACTUAL_5200MS_IDLE_THEN_NEW_WHOLE_FRAME_AND_DEVICE_RETIREMENT'","'alpha-uniform-location','ACTUAL_WARM_LOCATION_REUSE_PIXELS_IDLE_DEVICE_LIFETIME'");
+replace("drawBackpressureWaits:globalThis.__n08DrawWaits??0,", "mainDrawState:globalThis.__n08MainDrawState,drawBackpressureWaits:globalThis.__n08DrawWaits??0,");
+const hook="if(args.path.endsWith('webgl3d-renderer.ts')){const before='  mainState.finish();',after='  mainState.finish();globalThis.__n08MainDrawFrames=(globalThis.__n08MainDrawFrames??0)+1;globalThis.__n08MainDrawState={...mainState.report(),completedMainPasses:globalThis.__n08MainDrawFrames};';assert.equal(contents.split(before).length,2);contents=contents.replace(before,after);}";
+replace("return{contents,loader:args.path.endsWith('.tsx')?'tsx':'ts'",hook+"return{contents,loader:args.path.endsWith('.tsx')?'tsx':'ts'");
+const checks="assert.equal(before.samples[2].mainDrawState.errorChecks,3);assert.equal(game.samples[2].mainDrawState.errorChecks,2);assert.equal(scene.samples[2].mainDrawState.errorChecks,2);const admissions=r=>r.samples[2].mainDrawState.validationSignatureAdmissions-r.samples[1].mainDrawState.validationSignatureAdmissions;const passes=r=>r.samples[2].mainDrawState.completedMainPasses-r.samples[1].mainDrawState.completedMainPasses;assert(passes(before)>0&&passes(game)>0&&passes(scene)>0);assert.equal(admissions(before),passes(before));assert.equal(admissions(game),0);assert.equal(admissions(scene),0);";
+replace(" assert(game.samples.at(-1).drawBackpressureWaits>0);",checks+" assert(game.samples.at(-1).drawBackpressureWaits>0);");
+replace('return{mainDrawWaits:',"return{warmChecks:{before:before.samples[2].mainDrawState.errorChecks,current:game.samples[2].mainDrawState.errorChecks,scene:scene.samples[2].mainDrawState.errorChecks},warmPasses:{before:passes(before),current:passes(game),scene:passes(scene)},newWarmAdmissions:{before:admissions(before),current:admissions(game),scene:admissions(scene)},mainDrawWaits:");
+replace('[import.meta.filename,source,contract,','[import.meta.filename,'+JSON.stringify(import.meta.filename)+',source,contract,');
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,prefix,_q,p)=>prefix+JSON.stringify(pathToFileURL(resolve(dirname(source),p)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/alpha-location-check-adapter-')),generated=join(out,'check.mjs');writeFileSync(generated,code);
+writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),adapter:import.meta.filename,adapterSha256:hashFile(import.meta.filename),edits,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

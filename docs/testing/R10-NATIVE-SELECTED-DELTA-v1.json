@@ -1,0 +1,22 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-selected-delta/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "selection": "presentation-components/1",
+  "expectations": [
+    "Absent selection retains existing complete component delta behavior",
+    "Explicit presentation selection includes core:transform, core:transform2d, core:transform3d and every render: type, including unsupported render types",
+    "Custom values are excluded before delta value cloning, without suppressing authoritative writes, validation, structural work or rollback",
+    "Selected-to-unselected replacement emits a projection removal; unselected-to-selected replacement emits the current selected record; deletion uses pre-Tick type membership",
+    "Object membership, object metadata and transform deltas remain complete",
+    "Open and advance receipts identify selected mode; selection is immutable for a session and retry receipts remain identical",
+    "Full checkpoints and bounded native observations retain custom state; restoring under either mode and replaying identical inputs yields equivalent authoritative state",
+    "Invalid selection is rejected; failed Ticks publish no uncommitted values"
+  ],
+  "commands": [
+    "cargo test -p ai-game-script-host native_ --offline",
+    "node scripts/check-r10-native-selected-delta.ts"
+  ],
+  "scope": "Native production-side selection foundation; no default Studio migration or memory qualification claim",
+  "qualification": "NOT_RUN"
+}

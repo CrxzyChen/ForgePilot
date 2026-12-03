@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-game-kernel.local/schemas/native-audio-source-v2.schema.json",
+  "$comment": "Audio definitions installed verbatim from frozen R16-TARGET-SOURCE-SCHEMAS.json. Runtime and host admission are independently required.",
+  "$ref": "#/$defs/audioSource",
+  "$defs": {
+    "semantic": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_./-]*$"
+    },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object",
+        "component"
+      ],
+      "properties": {
+        "object": {
+          "$ref": "#/$defs/semantic"
+        },
+        "component": {
+          "$ref": "#/$defs/semantic"
+        }
+      }
+    },
+    "audioSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "buses",
+        "listener",
+        "voices"
+      ],
+      "properties": {
+        "version": {
+          "const": "native-audio-bindings/2"
+        },
+        "buses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "key"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/semantic"
+              },
+              "key": {
+                "$ref": "#/$defs/key"
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "listener": {
+          "$ref": "#/$defs/key"
+        },
+        "voices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "key",
+              "emitter"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/semantic"
+              },
+              "key": {
+                "$ref": "#/$defs/key"
+              },
+              "emitter": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/key"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 128
+        }
+      }
+    },
+    "bus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "busId",
+        "volume",
+        "muted"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "native-audio-bus/1"
+        },
+        "busId": {
+          "$ref": "#/$defs/semantic"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "muted": {
+          "type": "boolean"
+        }
+      }
+    },
+    "listener": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "position"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "native-audio-listener/1"
+        },
+        "position": {
+          "$ref": "#/$defs/position"
+        }
+      }
+    },
+    "emitter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "position",
+        "referenceDistance",
+        "maximumDistance"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "native-audio-emitter/1"
+        },
+        "position": {
+          "$ref": "#/$defs/position"
+        },
+        "referenceDistance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000
+        },
+        "maximumDistance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000
+        }
+      }
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        }
+      }
+    }
+  }
+}

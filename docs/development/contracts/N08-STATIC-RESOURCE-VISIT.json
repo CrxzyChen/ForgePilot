@@ -1,0 +1,18 @@
+{
+  "identity": "n08-static-resource-visit/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "source": "D:\\game-creator\\studio\\electron\\renderer\\viewport-resource-targets.ts",
+  "sourceSha256": "7111e0b1b455cd5355a293fafe50ea832a5a7785e90f0fbaeab7d93dd61eadac",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\resource-target-overwrite-before-661o26s3\\viewport-resource-targets.ts",
+  "basis": "Post-map overwrite trial rejected0.550to0.558333ms. Current workload1024sameOBJrefs; newpre-traversal local static resource ID/path/effectivehash equality avoids repeatedhelper/lowercase/key/objectwork ratherthan onlyMapoverwrite.",
+  "behavior": "Per-call map only for receiver-private drawable array. Visible asset withresourceLod===undefined andanimation===undefined; require stringid/path/effectivehash. Ifsameasset ID alreadyobserved withexactpath/hash skip repeatedprocessing. Otherwise originalhelper/key/targets run, then subsequent identicalstaticreferences mayreuse. DeclaredLOD andanimated items alwaysoriginal. Generic/mutable/accessor exactoriginal. No crossframecache orretainedstate; input/currentcall boundsmapcapacity. Preservecollision,lastvalue,firstoccurrenceorder anderrors.",
+  "retention": "Original44differential and3genericaccess cases,newcollision/lastvalue cases,24changingcompletecontentframes;21alternatingrealElectronrounds/96warm require>=10percent lowercompleteselectormedian. Onlythen original21contentinvalidations,GameScene2lifecycle,types/lint,ordinarycontrol andtwo120inputcandidates both<=100ms and<=control+5ms. Failure preserves candidate andrestoresproductionbytes;no retryforgreen.",
+  "invariants": [
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "RAF-only publication",
+    "0/4ms,max2preparationtasks",
+    "originalnumeric/resource/LODvalidation"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "identity": "r16-viewport-frame-source/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "source": "artifacts/engine-functional/r16-viewport-frame-source/original-viewport.tsx",
+  "sha256": "3f1c54309111e4fd1488e2022ac6447907f1c8effa58248ec7684c849b63a04d",
+  "work": "600 immutable same-payload Tick publications with replacement input/refresh callbacks must not rerender the viewport content component after warm mount. Each frame still reaches current presentation identity; no Tick drop or fake image proof.",
+  "implementation": "Per mounted viewport separates latest committed frame notification from content snapshot notification. Only deeply immutable identical payload and same protocol/kind/session/generation/correlation may reuse content. Mutable/accessor/new payload/lifetime always notifies content. React wrapper commits callbacks and frame in layout effect; memoized content receives stable forwarding callbacks. Draw uses latest frame only when its bound content snapshot is current.",
+  "behavior": "Original DOM/CSS and drawing/hit/input code retained. Latest input/mode/refresh callbacks, image changes/visibility/retry/project/unmount,mutable inputs,session/generation/correlation and 3D async/overlap/device checks. Stale scheduled draw must not consume new content with old resource state. Listeners unsubscribe with effect ownership.",
+  "measurement": "Focused actual component build adds exactly one counter statement before its existing uiOwnsInput useState, in both frozen baseline and candidate. Preserve source strings/hashes and generated bundle. Separate full Studio and original3D runs use uninstrumented product.",
+  "limits": "Content-render counts are not RSS or performance qualification. Preserve52.4140625MiB six-cycle FAIL and122.89453125MiB original long FAIL. Current short lifecycle before any long rerun;no package/install/OS scale changes."
+}

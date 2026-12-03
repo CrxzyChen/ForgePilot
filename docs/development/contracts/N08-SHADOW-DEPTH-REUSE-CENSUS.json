@@ -1,0 +1,40 @@
+{
+  "identity": "n08-shadow-depth-reuse-census/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "baseline": "artifacts/engine-product/N08/input-candidate-boundaries-progress-4q_macff/result.json",
+  "sources": [
+    {
+      "path": "studio/electron/renderer/model-shadow-pass.ts",
+      "sha256": "690c09d74aed182c5ab9dd46b74eed7e3e2d5cacc55ca26ae8b0b780f658ea5f"
+    },
+    {
+      "path": "studio/electron/renderer/selected-skin-model-resource.ts",
+      "sha256": "8bebe5b7ad62117a758eed6701a8945c856c612d74bd6d6b4f8414a87112b1c4"
+    },
+    {
+      "path": "studio/electron/renderer/webgl3d-renderer.ts",
+      "sha256": "4fba4f95d8e2b994522efd74e819bf7b764cf678ffc533125a78772be5b9c398"
+    },
+    {
+      "path": "studio/electron/renderer/selected-skin-output-pool.ts",
+      "sha256": "fd0abeac94563887cf22716d2b221170638bab039702d32c5d66d14db481e5d3"
+    },
+    {
+      "path": "scripts/engine-product/prepare-studio-engine-profile.mjs",
+      "sha256": "a333128280a58a1013c44db7096c1747690d37f67999536983b361d22604b0d0"
+    },
+    {
+      "path": "scripts/engine-product/capture-input-diagnostics-off.mjs",
+      "sha256": "3693456d5f159fb47842e91b5d724275c9cf830d48998d691dc7b13c9deab3cc"
+    }
+  ],
+  "method": "Isolated ordinary build only. Expose existing frozen per-output-row bounds identity as diagnostic depth-content version through derivedModel andShadowCaster. Observe existing drawOwnedFrame arguments without changing itsdraw orGPUcalls. Compare ordered lightmatrix/caster matrices/scalars/GL object identities/actual validated deformed row version. Reset at600Tickwarmup;retain onlyonepreviousframe<=4096casters/4MiB andbounded counters,nohistory. Original120inputs,load,checks,normalretirement unchanged.",
+  "purpose": "Decide whether complete shadow depth reuse has actual ordinary hits before adding production cache ornewownership paths. A matchingdiagnostic signature doesnotbyitselfauthorizeproduction reuse; immutable geometry,alpha texture,leasedoutput validity anderror/state/budget enforcement mustbeproven separately.",
+  "checks": [
+    "original120pixel input,fullledger,5corruptions and13retirements",
+    "actual private outputversions present foralldeformedcasters",
+    "reportequal/changedcount andfirstchange categories,neverclaimGPUtime",
+    "sourcehash equality andnooptionalGPU/CPUprofiling"
+  ],
+  "qualification": "NOT_RUN"
+}

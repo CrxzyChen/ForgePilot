@@ -1,0 +1,20 @@
+{
+  "identity": "n08-activity-query-drain/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb",
+    "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593",
+    "D:\\game-creator\\scripts\\engine-product\\certificate-owned-batch-probe.mjs": "a8d84b440faaead4a1d4aa91cd278162f77023ae8c65da7612683549f5e6f73e",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-surface.ts": "0491641ae85b654b8405fd6d4fa332d726694a4edf06f79f6b3713829cdce2aa",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-context-lifecycle.ts": "4b5577ebd220d53b9a73beeafbde71d8bf525671af1796d1bc15ee1c89bb79a8",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\gpu-sync-source-dv5pkvx1\\gles2_implementation.cc": "3e92d94ab9e502a5a4795c3c919d877d52ab4c9eab50e3e123d7b900f5715c63"
+  },
+  "productionChanged": false,
+  "basis": "Two synchronous activity queries account for156.4ms of403.7ms measured submission scopes. Prior2-to-1query local trial gave5.13percent complete-transaction improvement and was rejected. Current ownedContexts merely remembers caller supplied HTMLCanvasElement/OffscreenCanvas; its map is not an exclusive context lease. Matching Chromium GetHelper explicitly returnsfalse for TRANSFORM_FEEDBACK_ACTIVE.",
+  "method": "Use unchanged current skinner, certificate and fence. Neutral384vertices/16bones/fourkernels/128outputs part-major fixture,8warmup and31balanced-order triples. Baseline, finish-before-skin-activity-query, finish-before-certificate-activity-query. Each keeps both original activity queries and full certified outputs. Time drain, actual query, submit and complete skin+certificate+zero-timeout-fence+read separately. No profiler, no ordinary source edits, no guard removal. Assert exact twoqueries,31triples,matching complete bounds,zeroGLerror,all resources retired.",
+  "decision": "Diagnostic only, never install gl.finish or treat relocated waits as optimization. Compare per-call distributions and complete elapsed; a decrease in query wall accompanied by drain wall is waiting relocated, not work removed. This intervention cannot uniquely distinguish CPU command-service queue from GPU hardware. Fullframe/input qualifications remainNOT_RUN. Existing failed2-to-1 candidate is not retried.",
+  "ownershipConstraint": "Do not activate a context-wide inactivity cache from ownedContexts or rememberWebGlContext. Public borrowed surfaces can return the same GL context; any future owner path must create/own the context, revoke on raw access, and validate lifetime/context loss/restoration. Generic callers retain original authoritative query, including active-after-delete."
+}

@@ -1,0 +1,13 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Host delivery binds outcomes to explicit session identity; after restore an old session cannot complete a reused request ID",
+    "At most 16 unique generated IDs and strict typed outcomes, no unknown fields; caller mutation cannot alter queued delivery",
+    "Native runtime rejects unknown or already consumed IDs without advancing or modifying checkpoint",
+    "A multi-Tick request injects outcomes into only its first Tick and records them in that committed Tick",
+    "Direct session and actual Worker host support the same outcome delivery and restore behavior"
+  ],
+  "limitations": "Trusted host result-input bridge only, not disk dispatch, durable idempotency or full Studio SDK qualification"
+}

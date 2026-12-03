@@ -1,0 +1,8 @@
+{
+  "identity": "n08-clock-shared-renderer-cpu/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "baseline": "artifacts/engine-functional/N08/studio-engine-profile-window/run-u1rwdR/result.json",
+  "reason": "Current mixed ordinary native commit window is complete at60.0017Hz, but draw-start cadence P95 is49.3ms. Capture current renderer V8 samples to identify work remaining after scoped clock observation sharing, without assuming that native throughput establishes complete frame performance.",
+  "method": "Use the same current prepared build and source-bound generated collector. Preserve the real1280x720/DPI1 window, admission, cold readiness, actual native process identity, pause hold, source preservation and normal13-process retirement checks. Resume ordinary continuous runtime, wait for at least600 committed warmup ticks with runtime still running, then sample renderer V8 at1000us for15seconds, <=40000samples and32MiB. Record exact starting tick, actual graphics context, full independent native ledger and bounded draw callbacks. Retain overload/failure. This diagnostic does not run the4200-draw window or its12corruption controls; those are bound in the baseline, not claimed as repeated here.",
+  "interpretation": "Source-map sample attribution is a statistical diagnostic, not exact function CPU, GPU completion, OS present, frame P95 or input latency. Keep idle/program/GC and unmapped frames explicit. The profiler can perturb execution; performance acceptance uses unprofiled ordinary windows. No product edits, installation, power/display changes or user-client replacement."
+}

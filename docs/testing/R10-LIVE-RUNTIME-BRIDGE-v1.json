@@ -1,0 +1,20 @@
+{
+  "version": "r10-live-runtime-bridge/1",
+  "scope": "Authenticated loopback MCP to owning native Studio runtime, including UI state publications",
+  "limits": {
+    "requestBytes": 262144,
+    "responseBytes": 4194304,
+    "timeoutMs": 30000
+  },
+  "assertions": [
+    "bad auth and wrong project reject before dispatch",
+    "unsupported commands never fall back to local simulation",
+    "Studio and MCP share session identity/tick/UI token",
+    "MCP input and one step affect that same world once",
+    "MCP UI patch refreshes mounted subscribed view",
+    "project replacement rejects late reply",
+    "missing token, nonloopback URL, disconnect fail closed",
+    "standalone MCP without bridge preserves independent runtime mode"
+  ],
+  "qualification": "NOT_RUN"
+}

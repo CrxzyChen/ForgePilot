@@ -47,7 +47,12 @@ try {
       '--out',
       generatedRoot,
     ],
-    { cwd: workspaceRoot, encoding: 'utf8', env: launch.env },
+    {
+      cwd: workspaceRoot,
+      encoding: 'utf8',
+      env: launch.env,
+      windowsHide: true,
+    },
   );
   assert.equal(result.status, 0, result.stderr || result.error?.message);
 

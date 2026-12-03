@@ -1,0 +1,19 @@
+{
+  "identity": "r17-template-integration/1",
+  "originalCase": "P89-01-C3",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "profiles": [
+    {"preset": "2d", "templatePreset": "empty-2d", "manifest": "game-project/6", "layers": ["base", "2d", "empty", "windows", "sdk", "runtime-2d"]},
+    {"preset": "3d", "templatePreset": "empty-3d", "manifest": "game-project/7", "layers": ["base", "3d", "empty", "windows", "sdk", "runtime-3d"]},
+    {"preset": "mixed", "templatePreset": "empty", "manifest": "game-project/8", "layers": ["base", "2d", "3d", "empty", "windows", "sdk", "runtime-mixed"]}
+  ],
+  "checks": [
+    "Create fresh projects with ordinary ProjectManager. Compare every selected template file with ordered layer overrides and parameter expansion, every agent fragment, all gameplay/build/model reference resources, and installed SDK declarations. Admit the selected manifest with the real compiler.",
+    "Edit root and gameplay skill local rules only in owned fixtures, switch among all presets and reopen twice; require every source byte preserved and project locks retired. Also reopen the unchanged original Project10 neutral fixture copies without implicit migration or replacement.",
+    "Reject a historical SDK request, an invalid runtime manifest, and a missing referenced authoring resource during compilation, with no source mutation or source auto-repair. Restore only the injected owned file and re-admit.",
+    "Model-knowledge read-only plan for 3d/mixed must reference installed modeling resources and preserve local rules; do not use this migration to deliver unrelated gameplay skills."
+  ],
+  "dimensions": {"functional": "SCOPED_TEMPLATE_RESOURCE_AND_REOPEN_ADMISSION", "workloadCapacity": "NOT_RUN", "performance": "NOT_RUN", "diagnostic": "RECORDED"},
+  "limitations": ["This supplements the unchanged original 72-change fixture, not a substitute for its authoring journeys.", "Compiler admission is not runtime, GUI/device delivery or recovery of active tasks.", "Source ProjectManager behavior does not establish installer/update qualification.", "Formal P89 and R17 remain NOT_RUN; no install, publication or active-client change."],
+  "formalAdmission": false
+}

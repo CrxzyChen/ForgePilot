@@ -1,0 +1,20 @@
+{
+  "identity":"r17-player-diagnostic-commands/12",
+  "status":"FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases":["P88-02-C1","P88-02-C3","P88-02-C4"],
+  "nativeContract":"docs/design/R17-CONTROLLER-UPLOAD-EVENTS-v1.json",
+  "selection":"Explicit native-player-diagnostic-session/12 selects native-player-control/11 and adds player.diagnostics.controller-uploads. Sessions1..11 preserve their selections and reject this operation. Session12 inherits all session11 reads, source commands, audio and witnessed close. No polling/history/retry or implicit upgrade.",
+  "admission":"Exact native-player-controller-upload-events/1 nested shapes and literals, safe counters, complete/drop relation and unattributed count reconciled to actual retained records. Seven CPU categories retain exact fixed or admitted1/4-part payload sizes: transform144, skin input196608/49152, morph deltas147456/36864, vertex attributes92160/23040, dispatch16, palette1024 and weights16. Cold shared records do not invent an instance; dispatch/hot records carry semantic controller instance or explicit null. Palette dependencies describe up to4 semantic resource/skin identities, not GPU slots or private groups. Canonical project-relative path/lowercase SHA256, scalar error bounds, current attempt/session/device/scene/revision context or explicit unavailable metadata. Native claims are not current-file validation, causal authoring proof or GPU completion.",
+  "bounds":{"events":256,"dataBytes":524288,"nativeFrameBytes":540672,"hostCommandBytes":1048576,"completeMcpWireBytes":3153920,"pendingNativeRequests":1,"identityAndResourceUtf8Bytes":4096,"errorScalars":1024},
+  "sampling":"Fresh current Game SDK9 controller fixture,32 instances/4 parts. Two scene-source byte variants, each through human service, source MCP and private application MCP. Exactly512 explicit reads per journey25ms apart; require actual palette and weight writes, retain zero-event attempts and any cold records. Per-process observer wire bound528*3153920 accommodates the fixed request count at the unchanged complete-response ceiling. No synthetic snapshots or forced controller cadence. This is delivery coverage, not overhead/latency/capacity qualification.",
+  "acceptance":[
+    "Before production changes freeze actual human service/source MCP session12 rejection for both project variants, source dependencies and native binary.",
+    "Admit real native live and GPU observations; reject at least40 malformed controls across exact nested fields, category byte sizes, semantic identities, resource dependencies, counters, context, unavailable state, error and truncation. Preserve all original cases/assertions.",
+    "Exact data/frame/command/MCP wire bounds and one-byte-over; owner/request/status/version correlation, fragmentation, busy, timeout, detach and no retry.",
+    "Six ordinary compiled delivery journeys bind controller/base/animation/model metadata and current project/owner, reject stale/closed/old-session requests, restart and preserve inherited operations; normal witnessed teardown. Private app build only, no install or active-client replacement.",
+    "Source/private-app tools/list advertises strict new version/command arguments, targeted types/lint and real TS/Cargo dependency guard. Keep original48 tasks/192 cases and formal33/48 unchanged."
+  ],
+  "dimensions":{"functionalSafety":"NOT_RUN","workloadCapacity":"BOUNDS_FROZEN_NOT_QUALIFIED","performanceQualification":"NOT_RUN","diagnostics":"FAILURE_BASELINE_PENDING"},
+  "remaining":["Workbench controller upload display/source navigation","controller material/internal/UI and other uploads","observer overhead and original R16/R17/R18 full qualification"],
+  "qualification":"NOT_RUN","formalAdmission":false
+}

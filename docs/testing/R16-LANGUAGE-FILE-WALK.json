@@ -1,0 +1,17 @@
+{
+  "identity": "r16-language-file-walk/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": "D:\\game-creator\\artifacts\\engine-functional\\r16-language-file-walk\\baseline-veilh8se\\studio-language-service.ts",
+  "sha256": "a06dfe77760b87a7f12544956d0a7f31c0dd73f339a1f1fff48e6aa1b527b0fe",
+  "hypothesis": "Existing source-bound main cumulative allocation profile attributes27400108bytes to node:path,including textFiles recursive joins. Avoid rebuilding root-relative paths and recursive flatMap result arrays while preserving fresh full enumeration,stat limits,sorting,source hashes and original errors. This is not retained-RSS attribution.",
+  "profile": "artifacts/engine-functional/r16-current-anonymous-allocation/run-0tC8pj/current-allocation-analysis.json",
+  "scope": "Invocation-owned single output array,DFS unchanged,semantic relative prefix carried from enumerated directory entry names. Native join retained for IO. No cache or watcher;all directories,files and contents still checked as before. Excluded directories,extension case,size threshold,symlink/non-directory handling and failure propagation unchanged.",
+  "checks": [
+    "Baseline30queries records repeated node:path.relative calls",
+    "Current30queries same results without root-relative recomputation",
+    "Nested Unicode/case paths and excluded directory parity for search/diagnostics/references",
+    "File add/remove/rename,4MiB threshold changes and stat/readdir injected errors remain visible",
+    "Existing six reference-cache and language-position regressions"
+  ],
+  "qualification": "NOT_RUN"
+}

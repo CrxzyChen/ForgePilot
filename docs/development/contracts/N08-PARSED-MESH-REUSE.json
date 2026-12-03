@@ -1,0 +1,13 @@
+{
+  "identity": "native-parsed-mesh-reuse/1",
+  "task": "N08-06",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sourceBaseline": "artifacts/engine-product/N08/native-preview-integration-uHNSkC/sources",
+  "measuredBaseline": "artifacts/engine-product/N08/native-critical-path-observer-a20a8b8f/analysis.json",
+  "inputBaseline": "artifacts/engine-product/N08/native-mixed-input-eTpFmH/capture-hp9l2_o1/result.json",
+  "finding": "3600 measured presentations: drawable parsing/admission mean2.944686ms (32.7423% observed CPU), total callback CPU P95 10.2892ms. No deferred callbacks in measured window. Input companion single120transition sample P95 56.6534ms; not qualification.",
+  "change": "Reuse pure parsed static mesh draw values inside one PlayerApp only when semantic ID and the entire input drawable are exactly equal. Animated draws continue parsing and controller frame/catalog/provenance validation on every call. Preserve original parser, stable ordering, upload identities and per-draw dynamic resource validation. No GPU handles or live-world references in cache.",
+  "invalidation": "Changed material, matrix, resource hash/path, visibility or any other drawable field is a miss. Changed or deleted IDs retire by the end of the current parse. Errors clear retained entries. Cache is disposable on owner drop. Pure CPU parse output is device independent; no GPU residency or device-generation validation is cached.",
+  "bounds": "At most2048 entries, 2MiB serialized source total and16KiB per source drawable. Over-capacity input uses unchanged parsing without retention; no rejection or reduced scene. One entry per semantic ID, no animation retention. Memory qualification remains pending.",
+  "verification": "Exact original/cached draw-field comparison across changed ticks, deletion, ID reuse, material/resource/matrix mutation, malformed inputs, private controller bindings and capacity fallback. Real ordinary same-load frame and input reruns, lifecycle controls and source bindings. No budget relaxation."
+}

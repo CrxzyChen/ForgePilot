@@ -1,0 +1,26 @@
+{
+  "version": "game-project/10",
+  "scene": "scenes/main.game.json",
+  "registry": "capabilities/components.json",
+  "builtin_components": ["core:metadata", "core:prefab-instance", "core:transform2d", "render:camera2d", "render:shape2d"],
+  "modules": [],
+  "systems": [],
+  "seed": 7,
+  "input_actions": {
+    "input:move-up": "number",
+    "input:move-down": "number",
+    "input:move-left": "number",
+    "input:move-right": "number",
+    "input:primary-action": "number"
+  },
+  "prefabs": [],
+  "rendering": {"version": "native-scene-render/1"},
+  "capabilities": {
+    "version": "engine-capability-requirements/1",
+    "features": [{"id": "server:rendering-mobile2d", "contract": 1, "fallback": "reject"}]
+  },
+  "renderingFeatures": {
+    "version": "rendering-mobile2d/1", "tier":"mobile2d", "fallback":"reject",
+    "effects":{"automaticExposure":"off","spatialLighting":"off"}
+  }
+}

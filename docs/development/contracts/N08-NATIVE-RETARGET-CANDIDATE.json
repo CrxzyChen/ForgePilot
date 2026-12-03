@@ -1,0 +1,62 @@
+{
+  "identity": "n08-native-retarget-candidate/1",
+  "createdAt": "2026-10-20T02:20:12.395325+00:00",
+  "productionChanged": false,
+  "qualification": "NOT_RUN",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\build-native-retarget-runtime.py",
+      "sha256": "f56f364c98521fe13bb6e0e22caf0f5ac17badadbb0260d2ba0ad1b890ab84e8"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\build-native-tick-phases.py",
+      "sha256": "89692eee7465923eabc475faabf6eb7722f6b8806c1981455cddfad3656149a6"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\native-retarget-cache.rs",
+      "sha256": "4b245d64788c4c4b5c72d271d2b6c65690d553ec77a950517efafa3cfb48eedf"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\native-retarget-cache-tests.rs",
+      "sha256": "82b7819b1dfbdf8e43dccda6f78f8069ca8cbaff15cb12116511f9c5be13583c"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-native-retarget-candidate.py",
+      "sha256": "dc5e9a7fbaf4945e1614a1aab35bcf309b36c98cdce400bf4874dbee25e69aec"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-retarget-candidate-14_y0xop\\prepared.json",
+      "sha256": "65b7dde7d17ce4b007e6ab193ae1537526045aab7e36ece41ccebbf22a9272da"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-retarget-candidate-tests.log",
+      "sha256": "35d9b14c6cfcf0b6300c60de1095fefc33008ef6fa5f00512c742f3ea26b6a85"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\r10-architecture\\rust-regression\\run-ChijMc\\result.json",
+      "sha256": "d7215477076c3e5b714e8f3169990868414bd5733a124452e1af376fa09e68fc"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-retarget-probe-brvbvz3t\\analysis.json",
+      "sha256": "2f38210b03bb67135d3f618cb0c30d56c70c41a4c46712345939c965973cb479"
+    },
+    {
+      "path": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-nC1cHE\\capture-Y0Crdc\\native-tick-phases-analysis.json",
+      "sha256": "52ad98ab2a6cd63ebc5a0f9fd720c9d23d96837cbdf94a644ec6e09654f11276"
+    }
+  ],
+  "contract": "ConstraintProgram owns <=1entry <=32KiB; exact16optional source-bone ten-channel bit keys. Retain source topology/hash validation before lookup, retarget dynamic validation on each new exact key, peractor IK and detached copies. Drop with profile replacement; no claimedhash-only lookup; poison fails closed.",
+  "baseline": {
+    "passed": 1069,
+    "failed": 0,
+    "ignored": 131
+  },
+  "candidateTests": {
+    "passed": 68,
+    "failed": 0,
+    "ignored": 0
+  },
+  "validation": "Full isolated runtime native_session23 and original production vs candidate666Tick state equivalence. Three complete120input windows baseline/candidate/baseline, all PNG/identities/13retirement assertions unchanged.",
+  "performanceCriterion": "Candidate detailed32Tick mean pose <=90% of average two surrounding baseline means, and each same-full120 P95<=100ms; candidate P95<=baseline average+5ms. Maxima retained. No full qualification; if criterion fails, do not promote cache to production.",
+  "noFlicker": "No renderer/source changes; preserveDrawingBuffer true, desynchronized false,RAF-only,unchanged1198objects32actors."
+}

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/capture-input-cpu-phases.mjs');let code=readFileSync(source,'utf8');const edits=[];
+const replace=(before,after)=>{assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});};
+replace('input-game-picking/run-vrKtuz','input-game-picking/run-d03pVg');
+replace('N08-INPUT-CPU-PHASES.json','N08-RENDERER-RECEIVE-PHASES.json');
+replace("'input-cpu-phases','ORDINARY_INPUT_WITH_BOUNDED_CPU_HOTSPOTS_NOT_QUALIFICATION'","'renderer-receive-phases','ORDINARY_RECEIVE_CALLBACK_PHASES_NOT_INPUT_QUALIFICATION'");
+replace("replace('    state.inputRendererTimes=[];'", "replace('if(index===19){state.presentationInputTrace=', 'if(index===119){state.presentationInputTrace=');\nreplace('    state.inputRendererTimes=[];'");
+replace('__n08CpuStart()','__n08ReceiveStart()');replace('__n08CpuReport()','__n08ReceiveReport()');replace('phases.length<=128','phases.length<=2048');
+replace('if(i)assert(row.tick>=phases[i-1].tick);','if(i){assert(row.tick>=phases[i-1].tick);assert(row.work.serial>phases[i-1].work.serial);}');
+replace('Terminal128 completed frames; subcosts overlap phases; no GPU duration or full input cohort attribution','Atmost2048 existing publication callbacks during120inputs; excludes pre-handler event deserialization andqueue waits; no performance qualification');
+replace("resolve('scripts/engine-product/prepare-input-cpu-phases.mjs')", JSON.stringify(import.meta.filename)+",resolve('scripts/engine-product/prepare-renderer-receive-phases.mjs')");
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,prefix,_q,p)=>prefix+JSON.stringify(pathToFileURL(resolve(dirname(source),p)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/renderer-receive-capture-adapter-')),generated=join(out,'capture.mjs');writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sourceSha256:hashFile(source),edits,generated,generatedSha256:hashFile(generated)},null,2));await import(pathToFileURL(generated).href);

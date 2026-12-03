@@ -1,0 +1,67 @@
+.remesh-overlay > canvas {
+  cursor: crosshair;
+}
+.remesh-overlay .remesh-tools {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  max-height: calc(100% - 16px);
+  max-width: calc(100% - 16px);
+  overflow: auto;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  pointer-events: auto;
+  color: var(--text);
+  font-size: 11px;
+}
+.remesh-tools > div,
+.remesh-comparison {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.remesh-tools output,
+.remesh-tools small {
+  white-space: normal;
+}
+.remesh-tools small {
+  color: var(--muted);
+}
+.remesh-pose {
+  display: grid;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  padding-top: 5px;
+}
+.remesh-pose select {
+  max-width: 200px;
+  color: var(--text);
+  background: var(--surface-2);
+}
+.remesh-pose label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.remesh-comparison figure {
+  margin: 0;
+  width: 124px;
+}
+.remesh-comparison figcaption {
+  font-size: 10px;
+  color: var(--muted);
+}
+.remesh-overlay .remesh-comparison canvas {
+  display: block;
+  position: static;
+  height: 94px;
+  width: 124px;
+  background: var(--bg);
+  pointer-events: none;
+}

@@ -1,0 +1,12 @@
+{
+  "identity": "r17-animation-clock-authoring/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "parent": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "authority": ["schemas/animation-instance.schema.json", "crates/engine-runtime/src/native_execution/animation_clock.rs"],
+  "behavior": "Validate the complete animation:clock candidate before component add/update writes. Map flattened speedNumerator/speedDenominator to the existing instance schema; preserve its fractional positionTick allowance, integer anchor/rate/speed bounds, semantic ID syntax, and zero-through-16 speed ratio. Do not clamp or silently normalize. Human commands and AI proposals share validation. Errors identify the component field; failed edits preserve source bytes and successful transaction history.",
+  "validation": "Three original neutral presets: reject invalid denominator, numerator, ratio, anchor/rate/position bounds, version and semantic IDs on update; reject invalid component creation; accept legal edge values including fractional position and zero speed. Real MCP rejects invalid proposals without approval or source writes. Full isolated Workbench native input rejects denominator zero, retains draft, then accepts 4 and numerator 3 through normal Inspector transactions, closes/reopens with 3/4 preserved and runtime stopped at tick zero.",
+  "limits": "Scalar/structural authoring validation only. Catalog references, selected backend/version, matching binding identities and deterministic runtime state remain compiler/runtime admission responsibilities. No skeletal-rendering, real AI conversation, navigation, material or performance qualification claim.",
+  "formalAdmission": false,
+  "qualification": "NOT_RUN",
+  "preserves": "48 tasks / 192 cases, R16 formal dependency, existing schemas and runtime contracts, prior raw failures, deferred second physical audio endpoint; no installation or active client replacement."
+}

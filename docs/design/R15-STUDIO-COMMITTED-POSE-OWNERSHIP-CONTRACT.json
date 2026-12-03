@@ -1,0 +1,10 @@
+{
+  "identity": "r15-studio-committed-pose-ownership/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "remainingDecisions": [],
+  "baseline": "NativeProjectSession validates and detaches a complete native pose observation, then NativeControllerRenderProjection.acceptPoses structured-clones that same detached observation before freezing it. Original public validate/observe callers receive independently mutable results. Input and complete-frame budgets are still not qualified; no saving is inferred without measurements.",
+  "construction": "Keep validateNativeAnimationPoseObservation and public observeAnimationPosesNative mutable-copy semantics unchanged. Add internal owning observation admission that executes the complete original validator, recursively freezes its detached result and privately marks it. NativeProjectSession's committed rendering path uses this admission; controller projection reuses only that marked immutable result. Raw/unmarked/frozen-forged/IPC observations retain the original detached clone path. Pin/order/actor/attachment checks, life-closed check and failure/restore handling remain unchanged. Owning admission always revalidates against the caller's requests and exact expected identity, even if given a marked observation; no SDK/wire/resource/pose algorithm or Tick changes.",
+  "acceptance": "Before edits, count actual redundant observation structuredClone calls on a fresh full32-actor normal rendered96Tick host; freeze original sources and outputs. Compare complete public/owned observations and projection packets against frozen original on real frames, verify nested immutability, caller detachment and unchanged public mutable copies, exact requested identity and malformed-late-actor rejection. Actual normal rendered path must eliminate these redundant post-validator observation clones, headless observation count remains zero; preserve original direct/worker600Tick/full480restore, failed-session and attachment assertions. Current parent performance and whole-image qualification still required, original budgets unchanged."
+}

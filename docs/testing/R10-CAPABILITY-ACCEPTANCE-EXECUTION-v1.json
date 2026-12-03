@@ -1,0 +1,15 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Trusted build-host execution of declared acceptance references; not installed or performance qualification",
+  "expectations": [
+    "Compose the existing definition admission gate; incomplete declarations cannot execute acceptance",
+    "Resolve every declared acceptance test against a host-owned recipe for the same backend before starting any process; absent or mismatched recipes leave the whole batch NOT_RUN",
+    "Execute each unique referenced test once and preserve all associated acceptance IDs; do not accept supplied receipt JSON as executed evidence",
+    "Every child must satisfy capability-evidence-execution/2; a failing child makes the batch FAIL",
+    "After all children finish, recheck every pinned report, explicit input and executable; a later producer modifying an earlier producer's input invalidates the batch",
+    "A real SDK discovery producer is run through this build-host entry; local PASS leaves qualification NOT_EVALUATED and does not change discovery evidence or builtin completeness"
+  ],
+  "command": "node scripts/check-r10-capability-acceptance-execution.ts",
+  "qualification": "NOT_RUN"
+}

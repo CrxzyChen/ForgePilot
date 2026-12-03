@@ -1,0 +1,64 @@
+{
+  "identity": "n08-ordinary-frame-chain/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "sources": [
+    {
+      "path": "studio/electron/renderer/webgl3d-renderer.ts",
+      "sha256": "7bba0126570b53158cba861e4b60d152c46ba458f1835fd53d06b48df0de9528"
+    },
+    {
+      "path": "studio/electron/renderer/controller-gpu-candidate.ts",
+      "sha256": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb"
+    },
+    {
+      "path": "studio/electron/renderer/viewport-presentation-scheduler.ts",
+      "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+    },
+    {
+      "path": "studio/electron/renderer/skin-output-certificate.ts",
+      "sha256": "6f5fb7291d133abdcfd69184f3404f14f02564b97e854eb898f057cdcad1cb60"
+    },
+    {
+      "path": "studio/electron/renderer/EngineViewport.tsx",
+      "sha256": "924cab24935117c5b5ca08a948f13231fcd0e8207dc5b592636672d8e7447c99"
+    },
+    {
+      "path": "scripts/engine-product/ordinary-frame-chain-observer.mjs",
+      "sha256": "115c6804069fb50c7955ef58d27d1a3e2f65a8c90c0e34b2bbd1ac3a44ddc7fe"
+    }
+  ],
+  "question": "Locate where local certificate transfer savings disappear on full ordinary Studio critical path",
+  "arms": {
+    "A": "current production source plus observer",
+    "B": "same observer plus already validated integer raster source transfer candidate"
+  },
+  "capture": {
+    "fixture": "neutral-engine-profile-v1/mixed",
+    "objects": 1198,
+    "draws": 4200,
+    "warmup": 600,
+    "measured": 3600,
+    "traceFreshPublicationWindow": [
+      600,
+      1202
+    ],
+    "rowCapacity": 131072,
+    "order": [
+      "A",
+      "B"
+    ],
+    "extraPolls": 0,
+    "extraTasks": 0,
+    "gpuQueries": 0
+  },
+  "boundaries": [
+    "candidate step start/end with RAF or preparation origin",
+    "animation and main-frame fence submission/existing poll/validation",
+    "certificate CPU enqueue submission duration",
+    "prior main-frame fence blocked/ready",
+    "task and RAF queue/callback",
+    "fresh publication of exact candidate"
+  ],
+  "interpretation": "CPU clock timestamps bound observed completion; not pure GPU execution, driver time, physical photons, or performance qualification. No candidate adoption or favorable resampling from diagnostic runs.",
+  "failurePolicy": "retain failures and original collector negative controls and process retirement; reject overflow or ambiguous candidate/fence association"
+}

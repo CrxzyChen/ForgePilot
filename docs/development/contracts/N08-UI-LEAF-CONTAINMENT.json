@@ -1,0 +1,28 @@
+{
+  "identity": "n08-ui-leaf-containment/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": {
+    "path": "D:\\game-creator\\studio\\electron\\renderer\\native-ui-surface-v2.css",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ui-leaf-contain-before-5fu3ccpq\\native-ui-surface-v2.css",
+    "sha256": "538fb522e22056caf465aea2429e2957093739e68700da7c126628a16e4b3d20"
+  },
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\native-ui-surface-v2.css",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\ui-leaf-contain-before-5fu3ccpq\\native-ui-surface-v2.css",
+      "sha256": "538fb522e22056caf465aea2429e2957093739e68700da7c126628a16e4b3d20"
+    }
+  ],
+  "baseline": "artifacts/engine-functional/N08/native-message-tasks/run-whAovC/result.json",
+  "change": "Only native-ui2-node CSS adds contain:layout paint. Existing absolute geometry and overflow:hidden already define each fixed viewport-clipped leaf. Isolate repeated staged-canvas DOM replacement layout/paint at that leaf; preserve publication staging, resources, DPR, input, ordering and all admission. No forced compositor layer, context/scheduler change or new visual tokens.",
+  "checks": [
+    "ActualElectron frozen/current CSS pixel/geometry/input comparison, repeated canvas swaps, clipped content, order,focus,disabled,hide/show,DPR1/1.5; confirm no ancestor layout propagation.",
+    "Current ordinary full120input candidate/control/candidate with diagnostics disabled and original budgets; native trace candidate to verify causal browser-work reduction.",
+    "Retain only if browser layout+paint per observed frame improves>=25% and neither ordinary candidate P95 regresses by>2ms vs adjacent frozen control, and all pixel/interaction assertions pass. This is local workload reduction, not100msqualification. Otherwise exact restore."
+  ],
+  "invariants": [
+    "preserveDrawingBuffer:true,desynchronized:false,RAF-only publication,two0/4msprechecks",
+    "Neutral1198objects/32actors/128parts/1280x720/DPI1,600warmup/120inputs,100ms/16.7msbudgets"
+  ],
+  "qualification": "NOT_RUN"
+}

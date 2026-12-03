@@ -1,0 +1,32 @@
+{
+  "identity": "n08-first-poll-delay/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": {
+    "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+    "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\first-poll-delay-before-4btqb5cm\\viewport-presentation-scheduler.ts",
+    "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+  },
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\first-poll-delay-before-4btqb5cm\\viewport-presentation-scheduler.ts",
+      "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/input-capture-page-prepared-1ExaaM/capture-HOfjjj/fence-callback-analysis.json",
+  "change": "First preparation task delay0 to2ms; second remains4ms relative to prior callback. Same maximum2tasks,oneRAF,onependingtask. No command flush/query changes. OnlyRAF draws.",
+  "hypothesis": "First zero-delay callbacks mostly observe pending despite native cache permission. Defer first poll by2ms to reduce premature query/flush and possibly avoid second task. Early GPU readiness is NOT directly observed; this is a counterfactual test.",
+  "checks": [
+    "Original frozen7 scheduler/owner/early cases and candidate exactdelay2 variants",
+    "Current realGameScene completepixels/input/idle/device/resource retirement",
+    "Candidate-control-repeat all120 ordinary inputs with no optional profiling; bothcandidateP95 must improve >=5ms against adjacent original control else exact restore"
+  ],
+  "invariants": [
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "max2preparation checks",
+    "RAF-only publication",
+    "original workload,quality,allvalidation,input100ms andframe16.7ms budgets"
+  ],
+  "qualification": "NOT_RUN"
+}

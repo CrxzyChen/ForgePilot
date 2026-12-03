@@ -1,0 +1,28 @@
+{
+  "identity": "r15-selected-studio-frame-palette/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-01",
+  "frozen": true,
+  "remainingDecisions": [],
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "before": {
+    "ordinaryMeasurement": "artifacts/engine-functional/R15/studio-frame-after/run-KIH4Z5/result.json",
+    "measuredRevisionScope": "Before later counter-lifetime/opt-in observation edits; preserve exact receipt fingerprints and three26ms budget failures. Not current parent qualification.",
+    "stageDiagnostic": "artifacts/engine-functional/R15/studio-phase-diagnostic/run-S7zPN4/result.json",
+    "stageScope": "Actual512/32x4 walk ticks150..158,32 bounded observed draw invocations; animation binding CPU+GPU-wait aggregate P95 12.7ms, shadow driver submission2ms. Individual P95 values are not additive; no GPU timestamp attribution.",
+    "paletteCounters": "NOT_INSTRUMENTED_BEFORE"
+  },
+  "selection": "Private derived1.9 Studio frame preparation. No SDK or content/DTO change. Original legacy paths, sampler detached-copy behavior and all original tests remain.",
+  "admission": "Only a preview source actually returned through the admitted selected resource loader is branded in a private WeakSet. Cold loader freezes the derived source graph, preview version fields, part metadata and bone mapping. This does not freeze or mutate authoritative Game IR. Numeric vertex arrays remain protected by the existing private GPU-input copy. Unbranded sources cannot obtain selected frame palette reuse.",
+  "key": "One actual renderer invocation only; exact private frozen source identity, semantic skin ID and entire effective pose map including IDs and all float64 component bits. Different source generation, skin or any pose bit misses. No public hash or actor/Tick identity alone establishes equivalence. Current binding/resource/clock/part validation stays before preparation and GPU-output reuse.",
+  "values": "Original animationSkinPalette executes on actual misses with its existing skeleton/pose/inverse-bind validation. Cache stores detached matrix copies and returns detached matrices to callers. Invalid inputs never establish a successful cache row; mutation of a returned Map or matrix cannot alter another consumer. Authoritative actor clocks are not merged.",
+  "budget": {"entries": 256, "retainedBytes": 8388608, "pressure": "Compute using the original function without retaining a row; count actual preparation, never fabricate a hit. Account key strings, bone strings, matrix numeric slots and row/map overhead. Frame close drops strong source/pose/matrix references."},
+  "observations": "Actual prepared palettes/reused palettes, peak entries and retained byte estimate are distinct from clip sample counts, logical actor decisions, GPU kernels, immutable output buffers and readbacks. Disabled cache uses original calculations; no broad or unmeasured performance claim.",
+  "validation": [
+    "Exact matrices against original pure calculation; equal prepared source/skin/poses reuse, independent returned copies, different frozen sources/skin/pose bits miss",
+    "Unadmitted source, malformed poses and unknown skin reject; pressure and disabled mode use original computation; new frame cannot inherit rows",
+    "Original actual1/2/4 cadence and full512/32x4 two-host pixels execute unchanged, private GPU output pressure/error/release proof remains",
+    "Opt-in phase diagnostic and uninstrumented120warm600 frames x3 retain original16.7ms frame budget and every failure; no controller3, complete journey, RSS/input/totalGPU acceptance from this slice"
+  ],
+  "acceptance": "Partial P82 preparation optimization. Existing unmet budgets remain failures; P82/R15/R18 are not accepted by a cache count or short diagnostic."
+}

@@ -1,0 +1,10 @@
+{
+  "identity": "r16-working-set-regions/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-HZoH36/result.json",
+  "reason": "Native sampled live allocations do not identify a GPU increase comparable to formal RSS growth. Query actual working-set page metadata and virtual-region types to distinguish private, mapped and image residency, including driver images and mappings outside sampled malloc.",
+  "ownership": "Reuse owned-process-tree/2 ancestry and birth checks in the same observer process so that the observer excludes itself. Open only admitted PIDs; verify creation times again on handles before and after metadata queries. No process memory contents are read, no suspension, injection, privilege elevation or working-set modification.",
+  "protocol": "QueryWorkingSet records raw64bit page descriptors with bounded buffer retries. Sort unique resident virtual pages, classify with VirtualQueryEx region metadata, retain all unknown/free/changed states. GetMappedFileNameW only for mapped/image regions, preserving failure codes. Save descriptors, queried region metadata, intervals and separate pre/post GetProcessMemoryInfo counters. Shared flag means sharable, not necessarily physically shared; ShareCount is capped7. Do not deduplicate cross-process pages or claim unique physical RAM.",
+  "validation": "First use a fresh owned neutral child containing touched private pages and file-mapped pages; verify known ranges, mapping identity, raw descriptor counts, sums and birth rejection. Then reuse exact current Studio build with original full workload, adding metadata observations only after original closed samples. Six-cycle capability diagnostic precedes longer attribution as needed.",
+  "limits": "Queries are sequential on running processes, not an atomic memory snapshot. Region changes and timing skew remain explicit. The original32MiB/2000ms samples and134.859375MiB formalFAIL are not replaced by diagnostic measurements. No forcedGC, cache purge, trimming, cap or installation."
+}

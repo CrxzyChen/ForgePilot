@@ -1,0 +1,13 @@
+{
+  "identity": "r16-publication-graph-inventory/2",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "purpose": "Locate graph volume in the already captured 128 real Workbench publications before choosing further allocation work.",
+  "capture": "artifacts/engine-functional/R16/runtime-port-stream/run-wlFMxt/result.json",
+  "method": "Use the installed Electron executable in ELECTRON_RUN_AS_NODE mode with an esbuild ESM bundle, without starting the application or any window. System Node24 cannot deserialize this newer V8 capture; preserve that failure. Verify the original packet artifact hash, decode every packet through the current complete publication subscription, retain original ordering and all fields, then inventory unique reachable objects and Node V8 serialized byte lengths for each complete callback and each top-level field. Verify each complete serialization round trip. Field measurements are standalone and not additive when fields share references.",
+  "cases": [
+    "original-capture-integrity-and-order",
+    "complete-subscription-and-serialization-round-trips",
+    "graph-accounting-controls"
+  ],
+  "limits": "Historical packet content replayed by current decoder only. Node V8 encoded bytes are not Electron MessagePort wire bytes, allocated heap bytes, retained memory, timing or RSS. Object counts count unique reachable objects, including arrays and typed-array backing buffers. No product, observer, workload, budget or qualification change. No missing-field projection and no claim that repeated content can be shared across mutable callbacks."
+}

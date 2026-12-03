@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {cpSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {resolve,join,relative,sep} from 'node:path';
+import {createHash} from 'node:crypto';
+import {spawn} from 'node:child_process';
+import {build} from 'esbuild';
+import electron from 'electron';
+
+const [installed,seed,attempt]=process.argv.slice(2);assert(installed&&seed&&attempt);
+const appRoot=resolve(installed),out=resolve('artifacts/engine-product/N16/02-debug-progress-load',attempt),project=join(out,'project');mkdirSync(out);mkdirSync(join(out,'observation'));
+const sha=(p:string)=>createHash('sha256').update(readFileSync(p)).digest('hex');
+const installation=JSON.parse(readFileSync(join(appRoot,'installation.json'),'utf8'));
+const methods=['scripts/check-n16-debug-progress-electron.ts','scripts/check-n16-debug-progress-electron-probe.ts','scripts/n15-e2e-source.mjs','scripts/n15-save-evolution-source.mjs','scripts/n15-structured-progress-source.mjs','scripts/n15-dynamic-behavior-source.mjs','scripts/n15-pause-composition-source.mjs','scripts/engine/scene-save-state.ts'];
+const inputs={...installation.sources.native,...installation.sources.host,...Object.fromEntries(methods.map(p=>[p,sha(p)]))};
+for(const[p,h]of Object.entries(inputs))assert.equal(sha(p),h,p);
+for(const[p,h]of Object.entries(installation.executables))assert.equal(sha(join(appRoot,p)),h,p);
+writeFileSync(join(out,'source-inputs.json'),JSON.stringify(inputs,null,2)+'\n');writeFileSync(join(out,'installation.json'),JSON.stringify(installation,null,2)+'\n');
+const source=resolve(seed);cpSync(source,project,{recursive:true,filter:p=>!relative(source,p).split(sep).some(x=>['.aigame','out','.git','.ai','.codex','.agents'].includes(x))});
+await build({entryPoints:['scripts/check-n16-debug-progress-electron-probe.ts'],outfile:join(out,'probe.cjs'),bundle:true,platform:'node',format:'cjs',external:['electron']});
+console.log(JSON.stringify({out,stage:'ordinary-electron',target:process.platform}));
+const child=spawn(electron as unknown as string,[join(out,'probe.cjs')],{cwd:appRoot,windowsHide:true,env:{...process.env,AIGAME_STUDIO_ROOT:appRoot,AIGAME_STUDIO_USER_DATA:join(out,'profile'),AIGAME_STUDIO_UI2_GATE_PROJECT:project,AIGAME_COMPUTE_SERVICE_DIRECTORY:join(out,'service'),AIGAME_NATIVE_PREVIEW_OBSERVATION:JSON.stringify({version:'native-game-host-observation/1',frames:32768,directory:join(out,'observation')}),N16_PROGRESS_OUTPUT:out,N16_PROGRESS_MAIN:join(appRoot,'dist/electron/main/main.js')},stdio:['ignore','pipe','pipe']});
+let log='';child.stdout.on('data',b=>{log+=b;});child.stderr.on('data',b=>{log+=b;});const timer=setTimeout(()=>child.kill(),1800000);
+const code=await new Promise<number|null>((ok,no)=>{child.once('error',no);child.once('close',ok);});clearTimeout(timer);writeFileSync(join(out,'electron.log'),log);assert.equal(code,0,log.slice(-5000));
+const result=JSON.parse(readFileSync(join(out,'electron-result.json'),'utf8'));assert.equal(result.status,'PASS');for(const[p,h]of Object.entries(inputs))assert.equal(sha(p),h,p);
+console.log(JSON.stringify({out,status:'PASS',cases:result.cases.length}));

@@ -1,0 +1,35 @@
+{
+  "identity": "r15-selected-studio-skin-output/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-01",
+  "frozen": true,
+  "remainingDecisions": [],
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "failureEvidence": {
+    "longAttempt": "artifacts/engine-functional/R15/studio-frame-before/run-3mYmGr/result.json",
+    "longAttemptResult": "FAIL: Electron process timeout180s; no completed600-frame measurement or performance acceptance",
+    "shortDiagnostic": "artifacts/engine-functional/R15/studio-frame-diagnostic/run-7iBDCU/result.json",
+    "shortScope": "Full512 static/32 actors x4parts,9 authoritative walk ticks150..158; diagnostic only, not600-frame qualification",
+    "observed": "128 actual GPU skinner allocations,128 deformations/readbacks per refreshed full pose;1024 deformations/readbacks through Tick158. Representative refresh handlers61..70ms; held handlers18..26ms. Long baseline continues separately with unchanged work and budgets."
+  },
+  "selection": "Private ordinary Studio WebGL2 output ownership for derived1.9 only. No SDK/content schema or controller capability addition. Existing advanced and1.8 paths preserve their validation and behavior.",
+  "inputs": "A cold, private input owner copies a successfully admitted preview part's128-byte vertex input and bone mapping. Its opaque identity includes the particular verified source/model preview generation and semantic skin/part. The copied input cannot be replaced or mutated through returned public arrays. New preview objects, revisions or parts receive new owners. Public hashes, drawable IDs, ticks and caller-provided mutable byte arrays alone never establish equivalence.",
+  "reuse": "Pool is scoped to one WebGL2 context and presenter generation. Reuse requires the same private immutable input owner and all exact float32 palette bits after finite/size/affine validation. Equal GPU outputs do not merge authoritative actor identities, clocks or cadence decisions. Current binding/source/model/skin/clock checks precede both held and pooled reuse. No approximation, quantization, dropped bones or cross-context reuse.",
+  "output": "Each pooled row owns an immutable WebGlSkinner output and verified exact bounds. New row performs original constructor influence validation, actual transform feedback, actual readback and original tangent/coordinate/bounds validation before publication. A published row is never updated in place. Different palettes acquire a different row while prior consumers continue to hold their output.",
+  "lifetime": "Drawable parts hold counted leases. Successful replacement acquires validated new rows before releasing old leases. Errors release any newly acquired temporary rows and cannot publish partial output. Last lease release disposes all row GPU objects and removes its key; no unleased GPU history is retained. Removed drawable/resource, session/scene/generation change, context recovery and unmount release leases. CPU input owners are weakly associated with preview generations and retained only while needed.",
+  "budgets": {
+    "liveOutputsPerContext": 256,
+    "gpuPayloadBytesPerContext": 268435456,
+    "cpuInputBytesPerContext": 67108864,
+    "pressure": "Reject before new GPU allocation with an explicit error; never evict or overwrite leased outputs. Existing combined viewport256MiB gate remains authoritative and its conservative estimate is not claimed as measured allocation."
+  },
+  "observations": "Count actual allocated rows, transform-feedback updates, GPU readbacks, successful pooled reuse, live unique outputs, immutable input bytes and unique GPU payload separately from logical drawable count and held-pose reuse. Shared allocations are counted once. Payload is numeric buffer/texture storage, not driver RSS or shader memory.",
+  "validation": [
+    "Real WebGL2 equal-input/equal-palette consumers share immutable buffers and bounds; different palette/input/context/generation misses and independent held consumers remain unchanged",
+    "Nonfinite/nonaffine/wrong-size palettes reject even when similar cached rows exist; malformed cold input and GPU/readback failure never publish a row",
+    "Pressure, failed replacement, last release and teardown dispose exactly once without damaging other consumers",
+    "Original full512/32x4 short Studio/Player pixel parity and original selected cadence/resource integrity cases remain unchanged",
+    "Unchanged120warm600 measured frames x3 real ordinary viewport measurement records successes and budget failures; GPU timestamp/RSS/input/full controller3 journey remain explicit separate qualifications"
+  ],
+  "acceptance": "Partial P82-01 performance construction only. A short diagnostic or pool counter reduction cannot accept P82, R15, controller3, stable60FPS, complete Studio performance or R18. Frozen parent workload/budgets are unchanged."
+}

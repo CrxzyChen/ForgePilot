@@ -1,0 +1,122 @@
+{
+  "identity": "r18-combined-observer-baseline/2",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "contract": {
+    "path": "docs\\design\\R18-COMBINED-CONTRACT-v1.json",
+    "sha256": "5cf2f0169c7d638567a7271fca6cd7370e6aaf5e31e4720a9b5516354b79238e"
+  },
+  "originalCase": "P90-02-C3",
+  "presets": [
+    "2d",
+    "3d",
+    "mixed"
+  ],
+  "seeds": [
+    {
+      "preset": "3d",
+      "observations": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-baseline\\run-aTSFSC\\3d-observations.json",
+        "sha256": "db34f8c7be45a684dee637869e316050cc710f06bed4ca3edf077dcee9c8cad8"
+      },
+      "counts": {
+        "gameplayObjects": 1024,
+        "animatedActors": 32,
+        "materialParts": 128,
+        "totalSceneObjects": 1196
+      }
+    },
+    {
+      "preset": "mixed",
+      "observations": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-baseline\\run-aTSFSC\\mixed-observations.json",
+        "sha256": "1cb99ade2498a70c015c955f5fc45ff3c03d1a80db838430000090b86e87346a"
+      },
+      "counts": {
+        "gameplayObjects": 1024,
+        "animatedActors": 32,
+        "materialParts": 128,
+        "totalSceneObjects": 1198
+      }
+    },
+    {
+      "preset": "2d",
+      "observations": {
+        "path": "D:\\game-creator\\artifacts\\engine-functional\\r18-combined-baseline\\run-VWAiEJ\\2d-observations.json",
+        "sha256": "1e6d70159cdcaf16af28bfc07510e6e67939c3d53945a09450d1b85a423bedb9"
+      },
+      "counts": {
+        "gameplayObjects": 1024,
+        "animatedActors": 32,
+        "materialParts": 128,
+        "totalSceneObjects": 1191
+      }
+    }
+  ],
+  "nativeBuild": {
+    "path": "artifacts/engine-functional/r17-current-native-build/prepared-lVEuxp/build.json",
+    "sha256": "807c10189c2d5db69004f242d5400fde4b26e7280241d65696a0c7457352c804"
+  },
+  "scale": {
+    "id": "neutral-engine-profile-v1",
+    "presets": [
+      "2d",
+      "3d",
+      "mixed"
+    ],
+    "gameplayObjects": 1024,
+    "animatedActors": 32,
+    "materialsPerActor": 4,
+    "warmupFrames": 600,
+    "sampleFrames": 3600,
+    "repetitions": 3,
+    "longRunMinutes": 60,
+    "resolution": [
+      1280,
+      720
+    ],
+    "simulationHz": 60,
+    "seed": 1801
+  },
+  "seed": 1801,
+  "ticks": 144,
+  "batchSize": 8,
+  "modes": [
+    {
+      "observe": false,
+      "observeSdkAccess": false
+    },
+    {
+      "observe": true,
+      "observeSdkAccess": true
+    }
+  ],
+  "render": false,
+  "missingAssertion": "Fullcombined single/batch and portable parity exist; observer enabled/disabled checkpoint equivalence and actual workload counters do not. SmallR17fixture evidence does not cover fullcombined content.",
+  "assertions": [
+    "identical ordered input frames tick%5 includingTick0",
+    "every native batch committed withoutfailure",
+    "admitted source work constant perbatch",
+    "compiled module count unchanged afterfirstbatch",
+    "no unrequested full-world checkpoint snapshots beforeexplicit finalcheckpoint",
+    "complete native physics save data and sha256 equal acrossobservermodes",
+    "default observationWork null;selected observationWork exists",
+    "source byte hashes preserved;all6sessionsclosed"
+  ],
+  "stopCondition": "Two144Tick sessions per preset, six total. Stopaftercompleteassertions. No performance/tail/memoryqualification or adaptive repetition.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false,
+  "previousProfile": {
+    "path": "docs\\testing\\R18-COMBINED-OBSERVER-BASELINE-v1.json",
+    "sha256": "bdf67b381190e9105c0e7535290a4f2a5b8b513c7e124f6f56727f9f04a2269f"
+  },
+  "preservedFailure": {
+    "path": "artifacts\\engine-functional\\R18\\P90-02-observer-baseline\\run-Ef9l3W\\result.json",
+    "sha256": "a86e7e95037451926163ab239bc1905c3df27ea4e377c0dad56c8eba0b9fe00d"
+  },
+  "priorActor": {
+    "path": "artifacts\\engine-functional\\R18\\P90-02-observer-baseline\\run-Ef9l3W\\actor-before.ts",
+    "sha256": "a15ca727130ad15de3daf42320b9723bb14de9fc1e4b2c8aa234b09de613cb2f"
+  },
+  "revisionReason": "Plain checkpoint rejects attached physics by design. Use existing savePersistent->checkpoint_physics->PlayerSaveStore dataVersion3, comparing entire physical save data and hash. Same fullscale source, modes, inputs, ticks and work assertions; no component-only substitute.",
+  "capture": "Save to owned slots outside project source with stable game identity and read complete envelope;4MiB existing PlayerSaveStore limit remains unchanged."
+}

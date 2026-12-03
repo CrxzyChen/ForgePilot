@@ -1,0 +1,26 @@
+{
+  "identity": "r16-player-audio2-presentation/1",
+  "parent": "docs/design/R16-DELIVERY-CONTRACT.json",
+  "status": "FROZEN_INTERNAL_TARGET_NOT_RUN",
+  "date": "2026-10-06",
+  "scope": "Player's existing simulation-to-audio-owner boundary, not a new Game SDK or public project selection. Project10/audio2 remains unavailable until both hosts, source admission and lifecycle support are delivered.",
+  "version": "native-audio-presentation/2",
+  "common": ["version", "session", "execution", "revision", "tick", "reset"],
+  "reset": ["source", "voices", "buses", "listener", "emitters"],
+  "delta": ["baseRevision", "voices", "buses", "listener", "emitters"],
+  "source": "Required nullable controls2 with the exact frozen audio metadata/bindings; null requires all row arrays empty and listener null. Resources are the existing separately owned reset-only catalog, audio subset only, exact source hash closure.",
+  "rows": "Identical exact voice/bus/listener/emitter rows and null/inactive semantics to native-audio-payload/2. Reset includes each declared row exactly once; delta updates only declared unique rows. listener null in a delta means unchanged. Missing required nullable fields reject. Unknown fields/duplicate rows/cross-kind keys/invalid state reject before installing state or advancing the shared clock.",
+  "revision": "Safe nonnegative integer, exact next revision and base for deltas. Same-session reset must preserve execution and not move backwards; reset starts a new derived clock owner. Cross-version delta rejects. Source/resource/binding changes reset. Unchanged committed rows publish no packet.",
+  "projection": "Consume only committed core/runtime DTOs. Index all bound keys and object-to-key membership once. Dirty rows only, including effective visibility/enabled and component removal. No audio payload or full-world snapshot on idle Tick. Preserve audio1 packet and original assertions.",
+  "state": "Validate source, declared membership, resource hash closure, PCM metadata and aggregate unique-content budget independently in Player. Keep original voice clocks. Bus master applied exactly once; child applied once additionally. Spatial gain is linear between strict positive reference and maximum world-space distances. Missing/inactive spatial bindings mute only spatial voices and report a structured diagnostic. Stage all rows and gain plans before publishing the shared clock.",
+  "output": "Reuse existing asynchronous PCM lane and device-independent voice phase math; new selection needs hash-deduplicated content ownership and actual metadata checks. Device failure/retirement never claims successful playback. No file/decode/device I/O in authoritative Tick or input dispatch.",
+  "limits": {"voices":128,"buses":32,"clips":1024,"boundRows":289,"clipDecodedBytes":67108864,"uniqueDecodedBytes":268435456},
+  "acceptance": [
+    "Actual initial state2 admission fails before implementation; retain source/binary baseline.",
+    "Reset/delta independent validation includes malformed late rows and atomic unchanged previous clock/state.",
+    "32voice/4clip source from the existing neutral target compiler and real Runtime batches1/4/8 each720Tick; Player row and gain results match TS full projection, idle no packet and checkpoint recovery matches.",
+    "Actual output owner uses shared PCM, applies gains without restarting an equivalent clock and handles pause/resume/scene ownership. Device injection is not audible qualification.",
+    "Original Rust test identities/assertions and audio1 behavior retained; mandatory fixture/device ignores remain unaccepted. Full Rust regression refreshed after production edits."
+  ],
+  "qualification": "NOT_RUN"
+}

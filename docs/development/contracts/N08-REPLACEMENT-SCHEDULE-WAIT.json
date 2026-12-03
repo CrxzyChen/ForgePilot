@@ -1,0 +1,15 @@
+{
+  "identity": "n08-replacement-schedule-wait/1",
+  "date": "2026-10-23",
+  "status": "FROZEN_BEFORE_FIX",
+  "parent": "docs/development/contracts/N08-BACKGROUND-REPLACEMENT-PREPARATION.json",
+  "observedBaseline": "artifacts/engine-product/N08/replacement-journey-load-HB2JjI/native-XrYpFP/result.json",
+  "baselineBuild": "artifacts/engine-product/N08/host-services-verification-r7hlss5c/after/build-binding.json",
+  "defect": "The ordinary mixed load journey installs and retires correctly, but nine read-state samples report Tick overload/paused while its ordered replacement flight is still preparing or installing. The owner loop runs the old-world fixed-Tick debt decision during an operation that explicitly prevents old-world Ticks. The prior synchronous operation did not run this decision until completion.",
+  "fix": "While an admitted replacement preparation retains the replacing persistence flight, wait for I/O/control/delivery wakeups without making a fixed-Tick scheduling decision. Do not alter Tick debt, output capacities, actual operation time or user pause intent. Successful installation uses the existing restored boundary; a failed replacement leaves old-world failure/debt handling unchanged.",
+  "verification": [
+    "A gated replacement may exceed the Tick debt limit without a spurious overload transition; old-world Tick and input admission remain blocked.",
+    "Pause intent, cancellation retirement, queued/rejected controls, failed restore and later Tick overload rules retain existing assertions.",
+    "Ordinary mixed Player and Studio load/scene journeys must still install, retire and retain bounded outputs. Actual load preparation and owner finish timings stay visible; suspension is not stable60Hz qualification."
+  ]
+}

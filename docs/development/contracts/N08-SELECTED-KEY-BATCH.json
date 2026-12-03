@@ -1,0 +1,16 @@
+{
+  "identity": "n08-selected-key-batch/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": "D:\\game-creator\\studio\\electron\\renderer\\viewport-resource-targets.ts",
+  "sourceSha256": "bd318d38dc5759f68e08dc527114abfaaea4ab5b751c2155a61aea7d803e0704",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\selected-key-batch-candidate-dhwskzwf\\original.ts",
+  "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\selected-key-batch-candidate-dhwskzwf\\viewport-resource-targets.ts",
+  "basis": "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-0rStZ0\\capture-nPK6jO\\react-stable-cpu-analysis.json",
+  "method": "One selection-local bounded64-entry memo for private immutable1.9targets without constraints/morph/LOD/machine. Compare every effective key field as primitive strings/null before reusing original animationResourceKey result. Keep last target binding and map insertion semantics. Generic/mutable/other schema/modifier paths unchanged; no crossTick residency.",
+  "gates": [
+    "Exact original differential cases plus each effective-key change, modifiers, capacity, last binding, errors and generic getter behavior",
+    "Count original key evaluations independently of timing; whole content selection21alternating rounds threshold10percent",
+    "Only if local benefit passes: ordinary120input baseline/candidate/repeat100ms plus correctness/lifecycle before retaining"
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,11 @@
+{
+  "version": "r10-workbench-publication/1",
+  "fixture": { "drawables": 512, "inputsPerRun": 128, "repetitions": 3 },
+  "assertions": [
+    "Isolated current Studio build runs production main, preload, Workbench and native worker",
+    "Workbench status bar follows start, single-step, restart and stop without applying command snapshots in the test",
+    "128 input messages per run contain no render payload and preserve ordered lightweight receipts",
+    "All 128 inputs commit and full snapshot retains 512 drawables"
+  ],
+  "scope": "Full Studio live IPC and DOM status journey; input is API-injected, not physical OS input or latency qualification"
+}

@@ -1,0 +1,21 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-player/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Resident native SDK in ordinary Player package observation and live step; flat 2D initial render consumer",
+  "expectations": [
+    "Player opens the same typed compiled program as Studio without Node, external runtime process or TypeScript source",
+    "Native program source/schema/input revisions match Studio execution revision; invalid registry or input rejects",
+    "Ordinary ticks retain the VM and compiled modules; module compilation count stays at initial module count",
+    "Input move=1 for two ticks yields actor x=2, and release yields unchanged x=2; independent process output matches Studio",
+    "Native component deltas drive derived 2D render state; empty ticks do not reconvert objects",
+    "Native package errors do not fall back to legacy scripts; unsupported render configurations reject explicitly",
+    "Live Player stepping and observation use the same native adapter; legacy package behavior remains available"
+  ],
+  "commands": [
+    "cargo test --offline -p ai-game-player native_player",
+    "node scripts/check-r10-native-player.ts"
+  ],
+  "qualification": "NOT_RUN",
+  "remaining": "Default templates, full scene semantics, 3D/resources/animation/audio/UI, isolated scheduling, full independent delivery and performance qualification"
+}

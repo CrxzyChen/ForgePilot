@@ -1,0 +1,14 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Embedded Rust NativePlayer persistence API, not game SDK/window controls or cross-process qualification",
+  "expectations": [
+    "Player reuses the existing 4MiB atomic save store and binds the compiled program, source scene and resource descriptor catalog",
+    "A candidate native world and presentation are built completely before replacing the running Player",
+    "Two-system state, held input, random state, pending events, spawned object membership and presentation restore and continue identically",
+    "Missing, mismatched, truncated and semantically incompatible saves preserve the running world and slot bytes",
+    "Restore enforces source-selected input, object and spatial models and execution revision"
+  ],
+  "remaining": "Player worker/window/SDK routing, resource-file byte validation, cross-process Player acceptance, commit fault injection and scene transition cancellation"
+}

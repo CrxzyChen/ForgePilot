@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "2.0.0-alpha.1",
+  "id": "scene:animation",
+  "name": "Animation clocks",
+  "space": "2d",
+  "objects": [
+    {
+      "id": "actor:a",
+      "name": "actor:a",
+      "enabled": true,
+      "visible": true,
+      "parentId": null,
+      "order": 0,
+      "components": [
+        {
+          "id": "instance:clock",
+          "type": "animation:clock",
+          "enabled": true,
+          "data": {
+            "schemaVersion": "1.0.0",
+            "instanceId": "animation-instance:a",
+            "animationId": "animation:test",
+            "clipId": "clip:move",
+            "simulationTicksPerSecond": 60,
+            "anchorTick": 0,
+            "positionTick": 0,
+            "speedNumerator": 1,
+            "speedDenominator": 1,
+            "playing": true,
+            "loop": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "actor:b",
+      "name": "actor:b",
+      "enabled": true,
+      "visible": true,
+      "parentId": null,
+      "order": 1,
+      "components": [
+        {
+          "id": "instance:clock",
+          "type": "animation:clock",
+          "enabled": true,
+          "data": {
+            "schemaVersion": "1.0.0",
+            "instanceId": "animation-instance:b",
+            "animationId": "animation:test",
+            "clipId": "clip:move",
+            "simulationTicksPerSecond": 60,
+            "anchorTick": 0,
+            "positionTick": 30,
+            "speedNumerator": 1,
+            "speedDenominator": 1,
+            "playing": true,
+            "loop": true
+          }
+        }
+      ]
+    }
+  ]
+}

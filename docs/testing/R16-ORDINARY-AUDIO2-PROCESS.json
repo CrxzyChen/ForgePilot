@@ -1,0 +1,14 @@
+{
+  "identity": "r16-ordinary-audio2-process/1",
+  "parent": "docs/design/R16-PLAYER-AUDIO-CONTROL-CONTRACT.json",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "scope": "Source-built ordinary Player15 audio/UI/mixed and Player16 catalog windows, public source packages and actual native device control. No internal host, debug controls or synthetic scheduling probe.",
+  "cases": [
+    "Observe real owned window and progressing authoritative ticks through ordinary trace; attach exact UTF-8 JSONL control.",
+    "Actual inventory, explicit semantic default selection and same-endpoint recovery; generation increments; no native endpoint identifiers cross protocol.",
+    "Reject malformed JSON, duplicate fields, extra fields, stale host and stale inventory without generation changes; continue with a valid request.",
+    "Explicit output close is completed while ordinary window simulation continues, then close only the owned window and require successful retirement.",
+    "Separate EOF run detaches control while window ticks continue; window shutdown owns final retirement. This does not itself prove audible output after EOF."
+  ],
+  "limits": "Debug build, current hardware only. Loopback, audible signal, distinct physical endpoint switching, physical input, 30-cycle retention and combined performance qualification remain NOT_RUN. Preserve failures and raw streams. Hash current sources, binaries, package resources and scripts."
+}

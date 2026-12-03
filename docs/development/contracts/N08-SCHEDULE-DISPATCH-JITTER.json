@@ -1,0 +1,8 @@
+{
+  "identity": "n08-schedule-dispatch-jitter/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "trigger": "Actual ordinary Studio window commit-gapP95=30.5294ms and draw-start-gapP95=33.30ms despite native simulation costs below1ms in prior control measurement. Source host_schedule_port.rs uses a bounded mpsc recv_timeout deadline. Timer granularity is a hypothesis, not an established cause.",
+  "method": "Use current Release game-runtime --host-schedule through unchanged NativeHostScheduler with an immediate successful controlled callback. No world, project, VM, UI, GPU or audio endpoint. Capture720 callback-arrival monotonic hrtime ns strings; fixed callbacks120 to720 give600 intervals. Record real child PID/birth and verify retirement. Count these as controlled permits, never authoritative game commits. One collection, bounded45sec, preserve all failures.",
+  "meaning": "A repeated long-gap pattern here localizes it to the native deadline/IPC/adapter/OS dispatch path, without identifying the exact timer primitive or separating IPC from OS scheduling. No timer-resolution change, busy spinning, priority/power adjustment or performance qualification is authorized by this diagnostic itself. Product fixes require a frozen implementation contract and proportional real-entry checks."
+}

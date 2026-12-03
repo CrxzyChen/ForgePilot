@@ -1,0 +1,13 @@
+{
+  "identity": "n08-viewport-scheduler-owner/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "before": "D:\\game-creator\\artifacts\\engine-product\\N08\\viewport-scheduler-owner-before-vib3o7_g\\result.json",
+  "finding": "Current draw effect depends on snapshot/payload/tick and resource closures. Its cleanup disposes the scheduler on every content replacement, canceling queued RAF/preparation tasks. Existing short trace only14/164 first polls occurred in preparation. Preserve that evidence without assigning a unique cause.",
+  "change": "One scheduler per mounted viewport effect owner. Committed content effects install fresh callbacks into that owner; old cleanup clears only its own callback token and does not cancel queued scheduling. Mounted-owner teardown disposes both handles. A queued callback always dispatches to the latest installed content effect; absent or stale content is a no-op. Keep existing contentSnapshot freshness check, compatible candidate continuation permission and RAF-only publication barrier. Cold start stays RAF-only; cap still one RAF/one task/two preparations per RAF interval.",
+  "invariants": [
+    "No change to frame-source payload identity/mutable-caller semantics or resource/admission selection.",
+    "No callback uses abandoned render closures or a new owner after its own disposal; StrictMode mount cleanup creates a fresh owner.",
+    "Hidden/unmounted effects remove active callbacks before disposable GPU state can be used. Errors, session/resource invalidation, full output validation and60Hz/100ms stay unchanged."
+  ],
+  "checks": "Deterministic600content installs preserve queued handles and select latest callback; stale cleanup/unsubscribe/dispose/error and original scheduling assertions. Original actual two-context delayed-fence and overlapping whole-frame pixel tests, full ordinary entry and bounded timeline including preparation CPU. No qualification on work counts alone."
+}

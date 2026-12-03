@@ -1,0 +1,78 @@
+{
+  "identity": "n08-late-input-admission/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-20T18:19:47.587918+00:00",
+  "previous": "D:\\game-creator\\artifacts\\engine-product\\N08\\runtime-owner-timeline-final-verification.json",
+  "previousSha256": "c2ea28f27a1118ea139b735481abb6a2a6babce41d4fa62f982eb6cc7261c35e",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-session-schedule.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-before-xb_p5wap\\studio\\runtime-host\\native-session-schedule.ts",
+      "sha256": "1460a88cd43ee909c627fa0c6421802b67b88a0636ffb4416b1a4a28918b6421"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-project-session.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-before-xb_p5wap\\studio\\runtime-host\\native-project-session.ts",
+      "sha256": "8f1ebafa20fb511778e84e60460188b231492f806a139ef8de39c2ff28379951"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-session-host.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-before-xb_p5wap\\studio\\runtime-host\\native-session-host.ts",
+      "sha256": "28c1c318845de46e2ec7b1d9e708ebbeb8847604b5488398f0d7dd438ea1b28e"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-before-xb_p5wap\\studio\\workspace\\runtime-control-service.ts",
+      "sha256": "0f4ab7041be833c9d6db3d6a3c9168d1427f97c2ddd313dda058883d3546f899"
+    },
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\native-runtime\\session_schedule.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-before-xb_p5wap\\crates\\engine-runtime\\src\\bin\\native-runtime\\session_schedule.rs",
+      "sha256": "1178d880c631a90b549733e5682c5f4786a4e2a5ff1f37da9b1049205ba80e00"
+    },
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\game-runtime.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-before-xb_p5wap\\crates\\engine-runtime\\src\\bin\\game-runtime.rs",
+      "sha256": "e41a91ec6b3828ea9e95f9ddedf86c205a2b76caf1145e320d574f8f46a58952"
+    },
+    {
+      "source": "D:\\game-creator\\scripts\\engine-product\\check-session-schedule-owner.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-before-xb_p5wap\\scripts\\engine-product\\check-session-schedule-owner.mjs",
+      "sha256": "db63e7948a40348f9fb522c3b04fc786fe724e47962c42364b94f5e45a2c2348"
+    },
+    {
+      "source": "D:\\game-creator\\scripts\\engine-product\\check-session-schedule-native.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-before-xb_p5wap\\scripts\\engine-product\\check-session-schedule-native.mjs",
+      "sha256": "e612ca89398aea6f3f5b68448b5b86fa9ea9bc1dd862f40af4b9125c373c0aad"
+    },
+    {
+      "source": "D:\\game-creator\\scripts\\engine-product\\check-runtime-owner-worker.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-before-xb_p5wap\\scripts\\engine-product\\check-runtime-owner-worker.mjs",
+      "sha256": "3cd94a66b643cafb539ae7a034b5f55a07732e300d821a6c89fcc20d2d561c7f"
+    },
+    {
+      "source": "D:\\game-creator\\scripts\\engine-product\\build-session-schedule.py",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\late-input-before-xb_p5wap\\scripts\\engine-product\\build-session-schedule.py",
+      "sha256": "3c17654f6f979221d8487295a0be934421d9e8c9f2bea4b6509fc3163d519d3f"
+    }
+  ],
+  "baselineRuntime": "D:\\game-creator\\artifacts\\engine-product\\N08\\session-schedule-build-i7g0p8_7\\game-runtime.exe",
+  "baselineRuntimeSha256": "7e6485a6dafb18aa7b0fcfe123baa6be154cfb5365fd2f9a45171f5f4a0a8ce0",
+  "protocol": "engine-session-schedule/2",
+  "scope": "Internal host control receipt adds bounded native relative deadline hint on resume, piggybacked on existing control RPC. No per-Tick extra RPC or public Game SDK change.",
+  "design": [
+    "Native resume receipt returns period_ns=16666667 and wake_after_ns integer0..period; non-resume receipt null. Reject old/malformed receipts, no fallback.",
+    "Worker records local time before sending resume. Sampling deadline=local send time+native remaining duration: conservative early estimate, never a native permission. Accumulate one period after each admitted Tick; native HostSchedule remains authoritative for actual pacing, catch-up/yield, overload and failed state.",
+    "Do not freeze input frames until sampling deadline. Timers only delay host preparation; never execute native Tick early. Inputs accepted while waiting remain assigned to the actual current unsent Tick.",
+    "Cancel pending wake immediately on pause/reset/close/failure; generation protects stop/start and restoration. Join existing control and native Tick retirement barriers. Fresh resume reanchors hint; an old completion cannot increment new anchor.",
+    "Zero/overdue hints dispatch immediately and retain native catch-up/yield. Headless unscheduled calls remain clock-free. No wall-clock in world or solver."
+  ],
+  "validation": [
+    "Strict hint format, version, bounds and no extra per-Tick RPC",
+    "Input arriving before native due is included in next actual Tick",
+    "Pause before first dispatch cancels without stray Tick; stop/start/reset while timer pending; close joins in-flight and rejects stale callbacks",
+    "Existing lifecycle, save/load, release overflow, native crash/retirement and shared100ms debt tests remain",
+    "Ordinary1198objects/32actors full4200draw and120input comparisons before adoption; preserve failure/budget results and no-flicker settings"
+  ],
+  "qualification": "NOT_RUN"
+}

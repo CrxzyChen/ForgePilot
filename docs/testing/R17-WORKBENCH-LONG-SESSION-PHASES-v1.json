@@ -1,0 +1,20 @@
+{
+  "identity": "r17-workbench-long-session-phases/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC_BUILD_AND_PILOT",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "presets": ["mixed"],
+  "modes": ["common-with-private-phases"],
+  "warmCycles": 8,
+  "measuredCycles": 100,
+  "pilot": {"cycles": [0, 1, 2], "forwardPerSession": 24},
+  "counts": {"forwardPerSession": 864, "undoPerSession": 864, "actionsPerSession": 6048},
+  "contentSize": [1440, 920],
+  "limits": {"singleReplyBytes": 134217728, "compressedRepliesBytes": 8589934592, "actionSeconds": 90, "cellSeconds": 5400, "metadataJournalBytes": 268435456, "phaseJournalBytes": 67108864},
+  "schedule": "One current mixed pilot of24forward/review/approval/apply/undo operations, then one fresh mixed long session of the original8warm+100measured cycles with8operations per cycle and original3-cycle batching/partial final batch. The long session repeats the historical failing cell's operation order and history growth, not the18-cell qualification matrix. Stop on first failure, preserve full source/phase/renderer evidence, no retry or forced GC/history pruning.",
+  "composition": "Build current production normally into a new private app. Add a separate diagnostic-main entry built with the same Vite target/external policy, importing the unchanged main source and exporting its same-instance WorkspaceCommandCostObserver and WorkspaceTaskCostObserver. Do not edit or replace the production main bundle, renderer, preload, schemas, native binaries or source. The existing private capture adapter imports that diagnostic entry and wraps only ordinary propose/list/undo IPC handlers for metadata capture; business arguments, return values and exceptions are forwarded unchanged.",
+  "observation": "Keep existing renderer delivery preload, real complete-review dialogs, normal confirmation/approval and Edit-menu undo, source reference registry, complete persisted approval/transaction receipts, geometry and renderer animation checks. Use common mode without full main reply capture. Record bounded start/end metadata for propose/list/undo; propose composes caller v3 and task v1 observers, undo records caller v3. Structured handler return ok=false remains unchanged and is recorded separately from observer root settlement. Journal I/O and added observation may perturb timings; no overhead/latency qualification claim.",
+  "pilotAdmission": "Before long run, require24successful proposals,24undos,168actions, source restoration, normal app close, complete same-instance task/worker and caller phase records with matched IDs and zero dropped records. Bind the pilot to the exact diagnostic build, profile and actors used by the long run. This verifies wiring, not long-session correctness.",
+  "limitsOfInference": ["Fresh profile/path resets OS pipe identity and prior process history; a failure-free run does not retrospectively repair the old failure.", "One instrumented mixed session is neither the full capture pair nor full formal R17 acceptance.", "Do not adjust task/lock budgets or cache policy based on this run; do not substitute shared-process phases for physical input/compositor/frame measurement.", "No install, publish, active-client replacement, user-project edit or subagent."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

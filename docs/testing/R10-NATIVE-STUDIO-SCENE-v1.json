@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P60-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Shared Studio command and real stdio MCP native scene switching, not GUI or game SDK qualification",
+  "command": "node scripts/check-r10-native-studio-scene.ts",
+  "expectations": [
+    "runtime.switch_scene accepts only a stable scene ID and exact paused session/generation/Tick identity",
+    "A versioned project scene catalog selects a project-relative manifest inside the Worker",
+    "Invalid target leaves the old world, presentation, pending inputs and generation unchanged",
+    "Successful switch remains paused at Tick zero, publishes the target scene, exits the old process and cancels old future inputs",
+    "Live scalar input is synchronized only where target declarations retain the same type; queued automation is not replayed",
+    "Duplicate/stale switches and ticks are rejected; stop during open prevents late scene publication",
+    "Shared Studio registry and MCP produce equivalent target scene state"
+  ],
+  "qualification": "NOT_RUN"
+}

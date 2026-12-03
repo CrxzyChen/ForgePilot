@@ -1,0 +1,6 @@
+{
+  "revision": "r10-ui-client/1",
+  "scope": "Studio-side transport against real UI process; no Workbench or rendering integration",
+  "cases": ["Real process open, input and observation", "Protocol rejection preserves next queued request", "One-slot queue rejects excess without dropping accepted request", "Oversized request rejects locally", "Dispose clears pending work and process residency", "Injected silent process times out and clears pending work"],
+  "budget": { "maxFrameBytes": 4194304, "maxQueuedRequests": 16, "timeoutMs": 5000 }
+}

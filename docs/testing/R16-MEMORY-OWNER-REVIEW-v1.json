@@ -1,0 +1,18 @@
+{
+  "identity": "r16-memory-owner-review/1",
+  "status": "FROZEN_BEFORE_OWNER_TREND_ANALYSIS",
+  "matrix": "artifacts/engine-functional/r16-memory-observer-pair/matrix-kUhTDd/result.json",
+  "matrixSha256": "e1cd2f4b7de03fa73dc668dc96cc9ac23c0891afacab20019cb3f1ca1a64f218",
+  "audit": "artifacts/engine-functional/r16-memory-observer-pair/final-audit-B7hU5P/record.json",
+  "auditSha256": "ad726d9ae50a2c5ee77035fdfa85097639d9af434add51b16c7fe4235ef2d38a",
+  "selection": "All six scheduled on/off parents and all 234 original cycles. Retain nine warmup cycles, then ten measured points per final DPI (1/1.5/2) per arm. No collection, favorable retry, forced GC or new threshold.",
+  "identityRule": "A cohort is the exact native PID and FILETIME100ns birth pair. Never merge by process role or PID alone. Missing observations remain missing; incomplete cohorts cannot supply a complete endpoint decomposition. Check original measured tree status, ancestry, unique identities and coherent native RSS/private sums.",
+  "roleRule": "Electron metrics provide descriptive roles only. Match unique PID and exact equality of creationTime to the native Unix creation timestamp truncated to microseconds then converted to binary64 milliseconds. This declared compatibility projection is not a proof of Electron's internal conversion or sub-microsecond birth identity. No distance tolerance or nearest-time match. Unmatched, ambiguous or changing role labels stay explicit; native identity remains authoritative.",
+  "series": "Recompute native aggregate and each exact cohort's RSS/private bytes independently with Theil-Sen per actual reopen index and first-three/last-three medians. Separately report main heapUsed, heapTotal, external, arrayBuffers and approximate renderer used/total counters. Preserve capacity versus use; do not subtract separately sampled metrics or infer retained objects from heap/RSS trends.",
+  "decomposition": "Only when every measured point in a final-DPI group has the same exact native identity set, decompose the first-to-last native aggregate endpoint byte delta into exact per-cohort endpoint deltas and assert equality. This is observed endpoint attribution, not a sum of independently computed median growths or slopes, not allocation provenance and not a leak diagnosis.",
+  "verification": "Bind selected raw inputs to the frozen matrix and audit. Rerun the unchanged original resource/work evaluator and require agreement with original aggregate trends. Compare recorded workspace source hashes with current sources separately from immutable evidence integrity. Exercise corruption, PID reuse, missing cohort, incompatible creation time, conflicting labels and invalid counters with retained raw observations.",
+  "limits": "Historical offline diagnostic only. No observer-on/off causal subtraction, pooled independent-cycle confidence, leak verdict, allowance fitted to active growth, new numeric tolerance, current product readmission, GPU-frame qualification or formal progress credit. Source drift must be reported.",
+  "numericTolerance": null,
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

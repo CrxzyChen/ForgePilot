@@ -1,0 +1,12 @@
+{
+  "identity": "studio-button-border-paint/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "task": "N08-01",
+  "baseline": "artifacts/engine-product/N08/studio-observer-async-workbench-5NiqmY/paint-path-analysis.json",
+  "allocationEvidence": "artifacts/engine-product/N08/studio-metric-flow-gpu-heap-L9MCLS/native-heap-analysis.json",
+  "hypothesis": "Uniform rounded diagnostic-action borders produce rounded DrawPath commands. An inset spread shadow with the border width moved into padding may preserve pixels and geometry while choosing a different Chromium paint primitive. This is an experiment, not an accepted implementation or a claim about all private growth.",
+  "selectedCss": ".player-diagnostic-actions>button{border-width:0;padding:5px 9px;box-shadow:inset 0 0 0 1px var(--line-strong)}.player-diagnostic-actions>button:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--accent)}",
+  "acceptance": "Actual installed Electron, unchanged Studio and diagnostic CSS, three DPI by six normal/hover/active/focus-visible/disabled/disabled-hover states. Include normal, danger and long-text buttons. Exact whole-window RGBA, original element geometry and lower rounded-path command work required; reject on any pixel or geometry difference. No product edit until this passes.",
+  "bounds": "18 paired captures and bounded document-layer command logs; release snapshots in finally. No GPU flags, numeric retry, reduced update cadence, GC, purge or capacity change.",
+  "qualification": "DIAGNOSTIC_ONLY"
+}

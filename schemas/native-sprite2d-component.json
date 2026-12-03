@@ -1,0 +1,11 @@
+{
+ "type":"render:sprite2d","label":"Sprite 2D","fields":[
+  {"name":"texture","type":"resource","default":"image:unbound"},
+  {"name":"size","type":"vec2","default":{"x":1,"y":1},"constraints":{"minimum":0.001,"maximum":100000,"gpuFinite":true}},
+  {"name":"pivot","type":"vec2","default":{"x":0.5,"y":0.5},"constraints":{"minimum":0,"maximum":1,"gpuFinite":true}},
+  {"name":"tint","type":"color","default":"#ffffff"},
+  {"name":"filter","type":"string","default":"linear","constraints":{"enum":["nearest","linear"]}},
+  {"name":"layer","type":"number","default":0,"constraints":{"minimum":-1000000,"maximum":1000000,"gpuFinite":true}},
+  {"name":"atlasRegion","type":"string","default":""}
+ ]
+}

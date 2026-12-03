@@ -1,0 +1,12 @@
+{
+  "identity": "r17-source-worker-cpu-diagnostic/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC_ACTORS",
+  "parentContract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "currentFailure": "artifacts/engine-functional/r17-current-control-record/record-hbncwz5u/budget-report.json",
+  "scope": "Locate current source-mode one-shot preview worker CPU costs after actual original full-workload P95 failures. Diagnostic timings are not performance qualification and do not replace actual MCP/end-to-end measurements.",
+  "actor": "For each unchanged source/5 preset, own a byte-identical source clone and invoke the actual current studio/workspace/changesets/preview-worker.ts in a fresh Node process. Keep ordinary 512 MiB old-space limit, production environment, advanced IPC serialization, kernel/player paths, request/preview identity and exact first neutral authoring operation. Add only Node --cpu-prof and its owned output directory; do not alter parser/schema/input/state or add a benchmark fast path.",
+  "bindings": "Freeze actor, worker/compute source closure, original contracts, fixture sources, Node executable, actual kernel/player/runtime binaries and installed TypeScript package/module bytes before sampling; revalidate after. Preserve raw CPU profiles, IPC outcomes and building/result/close timelines.",
+  "checks": "Actual worker returns awaitingApproval with one operation and unchanged original source fingerprint. Verify natural exit zero and cleaned scratch. Report self CPU functions from raw profile samples, never fabricate success or infer allocation/RSS causality from CPU samples.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

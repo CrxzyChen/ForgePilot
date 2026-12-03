@@ -1,0 +1,13 @@
+{
+  "identity": "r18-controller-initial-parameters/1",
+  "status": "FROZEN_BEFORE_CORRECTION",
+  "failure": "artifacts/engine-functional/R18/P91-01-workbench-journey-baseline/run-o1bOqC/result.json",
+  "observations": "artifacts/engine-functional/r18-workbench-journey/run-NGXmQV/observations.json",
+  "parent": "r15-controller-project-admission/1",
+  "problem": "3D and mixed source edits changed animation:parameters without the matching committed controller state. Compiler admitted the scene; runtime correctly rejected it at Tick 0. All three private applications exited normally; the 2D journey passed.",
+  "correction": "Cold compiler admission rejects unequal parameter aliases with semantic object/component/field addresses and actual/expected values. It does not rewrite source or weaken runtime validation. This adds earlier reporting for an existing runtime invariant, not a new SDK capability.",
+  "authoring": "For a live animation parameter change, edit the ordinary SDK callback to write p_speed at Tick 0. Engine-owned committed controller fields are not an authoring shortcut. Preserve the original invalid-source GUI failure and test rejection separately.",
+  "verification": "Clone the same full-size 3D/mixed sources; reject an isolated input mismatch and an isolated committed-state mismatch without changing source; accept original source and run a legal SDK parameter write through the native runtime. Then repeat the real Workbench approval/reopen/preview/build/portable journey with a new frozen fixture. Keep 1024 objects, 32 actors, 4 material parts and existing budgets.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

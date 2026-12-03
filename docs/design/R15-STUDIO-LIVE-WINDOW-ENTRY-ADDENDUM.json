@@ -1,0 +1,8 @@
+{
+ "identity":"r15-studio-live-window-entry/1",
+ "parent":"r15-studio-live-window-measurement/1",
+ "frozen":true,
+ "remainingDecisions":[],
+ "baseline":"Actual first fixture run controller-live-studio-window/run-kckVOX fails Unsupported live command before starting Runtime; failure preserved. StudioCommandRegistry.executeNativeLive admits the installed native-live-tools set, which excludes runtime.start. Electron main.ts starts via executeAsync runtime.start. No runtime simulation occurred; no numeric result is claimed.",
+ "clarification":"Use production executeAsync runtime.start for launch; use executeNativeLive for its admitted live controls/read_trace. This corrects the measurement fixture's named entry point, not the normal Studio product path. Preserve the original frozen measurement contract and failed first receipt; all workload, validation, publication, bounds and budget requirements remain unchanged."
+}

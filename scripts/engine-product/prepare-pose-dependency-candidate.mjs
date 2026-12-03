@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/prepare-pose-lead-candidate.mjs');let code=readFileSync(source,'utf8');
+const changes=[];const patch=(a,b)=>{assert.equal(code.split(a).length,2,a);code=code.replace(a,()=>b);changes.push([a,b]);};
+patch('N08-POSE-LEAD.json','N08-POSE-DEPENDENCY.json');patch('N08/pose-lead-candidate-','N08/pose-dependency-candidate-');patch("identity:'n08-pose-lead-candidate/1'","identity:'n08-pose-dependency-candidate/1'");
+patch(' const candidate=join(out,row.path.split',` if(row.path.endsWith('webgl3d-renderer.ts'))patch('preparedController.inputRevision===input.inputPresentationRevision&&','');\n const candidate=join(out,row.path.split`);
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/pose-dependency-candidate-adapter-')),generated=join(out,'prepare.mjs');writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sha256:hashFile(source),changes,generated,generatedSha256:hashFile(generated)},null,2));await import(pathToFileURL(generated).href);

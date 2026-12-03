@@ -1,0 +1,9 @@
+{
+  "identity": "n08-input-parallel-observation/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-63g7p7/capture-GR77FE/input-latency-analysis.json",
+  "change": "Issue independent renderer-status read and1x1composited-pagePNG read concurrently per attempt instead of awaiting a status roundtrip between image reads. Preserve oneimageinflight,2msfailedpollspacing,128attempts,2seconddeadline,600warmup,120inputs,allpixelsandfull100mscommand-to-actualdecodedimageupperbound. Require running status even on accepted samples. No predictedimage or subtraction.",
+  "reason": "Input-to-drawP95=73.2ms for20same-clocktraces but originalserialobservation upperP95=130.2132ms. Read-only observer sequencing should not add avoidable gaps. All original failures retained.",
+  "qualification": "NOT_RUN; same realcompositor image and ordinaryproduction path; no physicalinput or completeprofile claim."
+}

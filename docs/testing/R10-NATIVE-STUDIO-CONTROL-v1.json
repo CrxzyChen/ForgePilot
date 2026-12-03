@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "expectations": [
+    "StudioCommandRegistry routes normal runtime controls to native sessions when scripts/native-runtime.json exists; invalid native manifests never fall back to legacy execution",
+    "Start, pause, single-step, bounded paused advance, resume, restart and stop share the same native world and publish session/generation/Tick identity",
+    "Normal runtime.input numeric controls map to declared boolean or number actions; unknown, mistyped, stale or over-budget input is explicitly rejected",
+    "Only one native advance is in flight; accepted inputs target a future unsent Tick and committed prefixes consume only their own inputs",
+    "Stop/restart/dispose cancel opening or active execution, release the native process and prevent old-generation results from publishing",
+    "Explicit native component observation reads the committed projection and reports unconnected rendering without pretending to capture a frame",
+    "Unsupported legacy replay/test/debug/observation commands on native projects reject explicitly",
+    "A real Studio registry with a generated project advances the real Rust host, observes expected component values and closes it"
+  ],
+  "qualification": "NOT_RUN",
+  "remaining": "Renderer, Player, full input scheduling qualification, templates and full project semantics"
+}

@@ -1,0 +1,145 @@
+{
+  "identity": "r17-developer-delivery-guide/1",
+  "capabilityMatrix": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-final-delivery\\prepared-6ff1p706\\matrix.json",
+    "sha256": "432771b2bd149b0843c93488719c0b2b55d9cf9a0917736100933fa16b069bd7"
+  },
+  "selectedSdk": {
+    "name": "Game SDK",
+    "version": "game-sdk/2",
+    "backend": "game-runtime",
+    "import": "@aigame/sdk",
+    "manifest": "scripts/runtime.json",
+    "template": "core:game-sdk"
+  },
+  "workflow": [
+    "Select the installed Game SDK/backend/content version. Game IR source is authoritative.",
+    "Human and AI changes use the shared semantic commands; read the complete addressed review before host-authorized approval. Preserve conflict, cancellation and audit checks.",
+    "Rollback restores transaction-owned source files. It does not establish solver or external-I/O rollback; failed runtime owners remain failed until a new session.",
+    "Build/replay and diagnostics retain source/tool/artifact identity. Player consumes compiled DTOs, never live World storage or source-authoring authority."
+  ],
+  "limits": [
+    "3D physics is required for navigation; 2D navigation is unavailable.",
+    "Clock authoring is not proof of skeletal pixels, material pixels or real device playback.",
+    "Large assets, paged review and bounded returns have separate versioned implementation evidence in the bound R17 status snapshot. Original whole-project32MiB assumptions are not a universal game capacity promise; 16-file/operation transactions remain a supported bounded profile.",
+    "Functional source evidence and actual scoped host executions do not establish current Release timing, memory or physical device qualification."
+  ],
+  "implementationEvidenceIndex": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-final-delivery\\prepared-6ff1p706\\R17-INDEPENDENT-CONSTRUCTION-STATUS.json",
+    "sha256": "c8c829c80376aef3dbb2163319619fc165b47febb9249a6f7b9193caec0c67c2"
+  },
+  "remainingAcceptance": [
+    {
+      "case": "P89-02-C1",
+      "work": "Re-admit affected functional/negative/lifecycle scopes to the final source closure and assemble the whole round; preserve all mandatory failures and skips."
+    },
+    {
+      "case": "P89-02-C2",
+      "work": "Finish applicable source/packaged, human/MCP, cold/hot per-class end-to-end latency and work/capacity qualification under v2; independently calibrate active-memory trend before fresh qualification."
+    },
+    {
+      "dependency": "R16",
+      "work": "Audio second-output case, current native192DPI integration and memory/GPU/performance qualification remain incomplete; formal R17 acceptance cannot precede R16."
+    }
+  ],
+  "externalConditions": [
+    {
+      "id": "second-physical-audio-output",
+      "status": "OWNER_DEFERRED_NOT_RUN",
+      "cases": [
+        "P85-02-C3"
+      ]
+    },
+    {
+      "id": "administrator-gpu-history-capture",
+      "status": "OWNER_DEFERRED_NOT_RUN",
+      "cases": [
+        "P86-02-C2"
+      ]
+    },
+    {
+      "id": "native-192-dpi-current-coverage",
+      "status": "CURRENT_ENVIRONMENT_UNAVAILABLE",
+      "cases": [
+        "P86-01-C1",
+        "P86-01-C3"
+      ]
+    }
+  ],
+  "ownerConfirmation": {
+    "status": "NOT_CONFIRMED",
+    "releaseAuthorized": false
+  },
+  "formalBoard": {
+    "plan": {
+      "path": "D:\\game-creator\\docs\\design\\ENGINE-FUNCTIONAL-PLAN.json",
+      "sha256": "e0c5b07fae2c5dbe08a896b5996303077847919bf235e5fc299e107152cac8bd"
+    },
+    "roadmap": {
+      "path": "D:\\game-creator\\lib\\roadmap.ts",
+      "sha256": "328db984ecd387281d00a7bc67c1ac61ab249c22df2dbbc2f111f1be552aad9e"
+    },
+    "rounds": {
+      "R11": {
+        "accepted": 6,
+        "total": 6,
+        "dependsOn": [
+          "R10"
+        ]
+      },
+      "R12": {
+        "accepted": 6,
+        "total": 6,
+        "dependsOn": [
+          "R11"
+        ]
+      },
+      "R13": {
+        "accepted": 6,
+        "total": 6,
+        "dependsOn": [
+          "R12"
+        ]
+      },
+      "R14": {
+        "accepted": 6,
+        "total": 6,
+        "dependsOn": [
+          "R13"
+        ]
+      },
+      "R15": {
+        "accepted": 6,
+        "total": 6,
+        "dependsOn": [
+          "R14"
+        ]
+      },
+      "R16": {
+        "accepted": 3,
+        "total": 6,
+        "dependsOn": [
+          "R15"
+        ]
+      },
+      "R17": {
+        "accepted": 0,
+        "total": 6,
+        "dependsOn": [
+          "R16"
+        ]
+      },
+      "R18": {
+        "accepted": 0,
+        "total": 6,
+        "dependsOn": [
+          "R17"
+        ]
+      }
+    },
+    "accepted": 33,
+    "total": 48
+  },
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

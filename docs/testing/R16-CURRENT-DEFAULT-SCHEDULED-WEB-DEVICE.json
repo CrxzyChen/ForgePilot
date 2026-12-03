@@ -1,0 +1,14 @@
+{
+  "identity": "r16-current-default-scheduled-web-device/1",
+  "status": "FROZEN_BEFORE_CURRENT_MEASUREMENT",
+  "parent": "docs/testing/R16-P85-AUDIO-SCHEDULED-IMPLEMENTATION-ADMISSION.json",
+  "original": "scripts/engine/check-r16-audio2-web-device.ts",
+  "originalAssertions": "Keep every original32voice/sharedPCM/pause/two-recovery/current-phase/owner-close assertion and case identity unchanged. Original five-argument manual adapter and its current PASS remain separate.",
+  "adapter": "The new declared adapter forwards the sixth private cohort argument to the actual current backend. Transparent actual AudioBufferSource.start wrapper records currentTime/actual when/offset/cohort/semantic voice, calls the original with unchanged receiver/arguments and returns its value. Context factory creates one original AudioContext per backend owner. No synthetic clock, sink, delayed call or event.",
+  "scheduledChecks": "Exactly96 actual starts, all finite future when within20ms of the recorded actual start-call contextTime; shared actual when within each observed private cohort; original seconds unchanged; all contexts retired by original close. Initial ready cohorts may have different member counts; do not assume all initial32voices share one cohort.",
+  "bound": "At most96 source-start records; overflow explicitly fails. No start/stop/gain/close timing mutation or source replay.",
+  "scope": "Current product, actual selected default WebAudio device and actual future start calls. No loopback, public-project journey, distinct-device switching, full UI matrix or performance qualification.",
+  "criteriaBudgetSdkOrDependencyChanged": false,
+  "qualification": "NOT_RUN",
+  "installationPublicationOrActiveClientRestart": false
+}

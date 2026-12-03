@@ -1,0 +1,704 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aigame.local/schemas/window-control-v1.json",
+  "title": "Internal window-control/1 request",
+  "description": "Ordered native Host extension. Text injections are explicit; hardware IME and device qualification remain separate. UTF-8 byte/range checks are enforced by the UI/Interaction owners. Device commands are internal diagnostics/composition. Semantic tapes are additionally limited to 2048 UTF-8 bytes; the complete native Host request remains limited to 4096 bytes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "window",
+    "command"
+  ],
+  "properties": {
+    "version": {
+      "const": "window-control/1"
+    },
+    "window": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "command": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "list"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "state"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "close"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "text-blur"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "copy"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "cut"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "paste"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "rect"
+          ],
+          "properties": {
+            "kind": {
+              "const": "text-focus"
+            },
+            "rect": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": [
+                {
+                  "type": "number",
+                  "minimum": -1000000000.0,
+                  "maximum": 1000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000.0,
+                  "maximum": 1000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000.0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "phase",
+            "text",
+            "range"
+          ],
+          "properties": {
+            "kind": {
+              "const": "text"
+            },
+            "phase": {
+              "enum": [
+                "enabled",
+                "disabled",
+                "preedit",
+                "commit"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 16384
+            },
+            "range": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "start",
+            "end"
+          ],
+          "properties": {
+            "kind": {
+              "const": "select"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "mode"
+          ],
+          "properties": {
+            "kind": {
+              "const": "capture"
+            },
+            "mode": {
+              "enum": [
+                "release",
+                "confined",
+                "locked"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "event"
+          ],
+          "properties": {
+            "kind": {
+              "const": "lifecycle"
+            },
+            "event": {
+              "enum": [
+                "background",
+                "foreground",
+                "suspend",
+                "resume"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "size"
+          ],
+          "properties": {
+            "kind": {
+              "const": "resize"
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8192
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "input-devices"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "input-record-start"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "input-record-stop"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "request"
+          ],
+          "properties": {
+            "kind": {
+              "const": "input-rumble"
+            },
+            "request": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "device",
+                "low",
+                "high",
+                "milliseconds"
+              ],
+              "properties": {
+                "device": {
+                  "$ref": "#/definitions/inputDevice"
+                },
+                "low": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "high": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "milliseconds": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5000
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "revision",
+            "bindings"
+          ],
+          "properties": {
+            "kind": {
+              "const": "input-rebind"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "bindings": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string",
+                    "maxLength": 240
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 96
+                    },
+                    "maxItems": 32
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "maxItems": 256
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "tape"
+          ],
+          "properties": {
+            "kind": {
+              "const": "input-replay"
+            },
+            "tape": {
+              "$ref": "#/definitions/semanticTape"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "event"
+          ],
+          "properties": {
+            "kind": {
+              "const": "input-inject-pad"
+            },
+            "event": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "device"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "Connected"
+                    },
+                    "device": {
+                      "$ref": "#/definitions/diagnosticDevice"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "device"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "Removed"
+                    },
+                    "device": {
+                      "$ref": "#/definitions/diagnosticDevice"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "device",
+                    "button",
+                    "pressed"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "Button"
+                    },
+                    "device": {
+                      "$ref": "#/definitions/diagnosticDevice"
+                    },
+                    "button": {
+                      "enum": [
+                        "South",
+                        "East",
+                        "West",
+                        "North",
+                        "LeftShoulder",
+                        "RightShoulder",
+                        "LeftStick",
+                        "RightStick",
+                        "Start",
+                        "Select",
+                        "Up",
+                        "Down",
+                        "Left",
+                        "Right"
+                      ]
+                    },
+                    "pressed": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "device",
+                    "axis",
+                    "value"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "Axis"
+                    },
+                    "device": {
+                      "$ref": "#/definitions/diagnosticDevice"
+                    },
+                    "axis": {
+                      "enum": [
+                        "LeftX",
+                        "LeftY",
+                        "RightX",
+                        "RightY",
+                        "LeftTrigger",
+                        "RightTrigger"
+                      ]
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "event"
+          ],
+          "properties": {
+            "kind": {
+              "const": "input-inject-touch"
+            },
+            "event": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "device",
+                "contact",
+                "phase",
+                "position"
+              ],
+              "properties": {
+                "device": {
+                  "$ref": "#/definitions/diagnosticDevice"
+                },
+                "contact": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "phase": {
+                  "enum": [
+                    "Start",
+                    "Move",
+                    "End",
+                    "Cancel"
+                  ]
+                },
+                "position": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "visible"
+          ],
+          "properties": {
+            "kind": {
+              "const": "virtual-keyboard"
+            },
+            "visible": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "definitions": {
+    "inputDevice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "generation"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "diagnosticDevice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "generation"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 4294967296,
+          "maximum": 9007199254740991
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "semanticTape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "mappingRevision",
+        "mappingIdentity",
+        "entries",
+        "truncated"
+      ],
+      "properties": {
+        "version": {
+          "const": "semantic-input/1"
+        },
+        "mappingRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "mappingIdentity": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "tick",
+              "action",
+              "value"
+            ],
+            "properties": {
+              "tick": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "action": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          },
+          "maxItems": 256
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

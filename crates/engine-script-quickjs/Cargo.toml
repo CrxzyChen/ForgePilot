@@ -1,0 +1,20 @@
+[package]
+name = "ai-game-script-quickjs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ai-game-core = { path = "../engine-core" }
+ai-game-world = { path = "../engine-world" }
+rquickjs = "0.12.2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+
+# Mobile ABIs are not included in rquickjs 0.12.2's bundled bindings.
+[target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
+rquickjs = { version = "0.12.2", features = ["bindgen"] }
+
+[lints]
+workspace = true

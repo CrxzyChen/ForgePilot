@@ -1,0 +1,20 @@
+{
+  "identity": "r16-two-endpoint-packet-observer/1",
+  "status": "FROZEN_BEFORE_PREPARATION_BUILD_AND_MEASUREMENT",
+  "oldReceipt": "artifacts/engine-functional/R16/wasapi-packet-observer/run-eWdzQ0/result.json",
+  "oldSource": "scripts/engine/wasapi-packet-observer.rs",
+  "reason": "The original observer intentionally requires one physical endpoint. C3 needs two actual endpoints; preserve that original source and captures and add an explicitly mapped measurement fixture. Do not relabel old one-endpoint assertions or fabricate a second endpoint.",
+  "method": {
+    "fixture": "Exactly two unique concrete available WASAPI output endpoints, one actual default and one other. This is a measurement fixture, not an engine endpoint-capacity restriction. More endpoints require an explicit fixture mapping; never choose by label or array index exposed through the protocol.",
+    "identity": "The pinned CPAL0.16 WASAPI Device Eq compares IMMDevice.GetId values. Deduplicate by that actual equality. In a measurement-only copied CPAL add a read-only GetId accessor, free its COM allocation, hash the ID into an observer semantic ID and reject hash collisions. No pointer, array-index handle or raw OS ID enters a game protocol. Two role collectors must later report the same endpoint inventory and distinct selected IDs.",
+    "selection": "Explicit observer role default or other. Select by actual WASAPI identity against the captured default; never labels, OS configuration changes or fallback selection.",
+    "preserved": "Original real WASAPI packet flags/device positions/QPC, sample/packet bounds, nonfinite/overrun failures, zero-only measurement clock and capture commands remain unchanged. The sole source-selection change is mapped to the two-endpoint fixture; actual sample rate/channels/format remain recorded and stereoF32 is still required.",
+    "inventoryOnly": "Enumerate actual concrete identities and default state, report count/fixture readiness, and return before config lookup or any stream creation. Inventory is not playback acceptance.",
+    "missingHardware": "Normal mode fails TWO_ENDPOINT_FIXTURE_REQUIRED before creating any stream if the actual fixture has fewer or more than two endpoints. Preserve failure, do not install a device or repeat for green.",
+    "artifactIsolation": "Copy the validated old measurement CPAL tree and build a standalone artifact crate offline. Installed CPAL, production player/runtime, old observer source/binary and root Cargo files remain unchanged."
+  },
+  "actualTwoDeviceMeasurement": "NOT_RUN",
+  "ordinaryPlayerCollector": "NOT_IMPLEMENTED_BY_THIS_OBSERVER_PREPARATION",
+  "qualification": "NOT_RUN",
+  "installationPublicationOrActiveClientRestart": false
+}

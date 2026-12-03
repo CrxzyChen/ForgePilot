@@ -1,0 +1,8 @@
+{
+  "identity": "r16-authorized-wpr-capability/1",
+  "status": "FROZEN_BEFORE_OFFLINE_AUDIT",
+  "authorization": "Owner reported executing the existing capability command in an administrator terminal and leaving that terminal available on 2026-10-07. This authorizes bounded performance capture, not OS policy changes, installation or publication.",
+  "procedure": "Audit the existing named five-second capability receipt and every recorded source/tool/artifact hash. Require successful start and stop, initial and final idle status, a nonempty ETL and the original fixed command sequence. Decode the retained ETL offline with the installed tracerpt into summary/report outputs; retain decoder command, exit status and raw outputs.",
+  "limits": "Administrator context is owner-reported, not independently attested by this receipt. This is recorder capability and ETL readability only. No controlled Studio workload, exact frame association, complete GPU main-pass duration, CPU budget or formal R16 case is accepted. Preserve the original unelevated denial and its frozen contract unchanged.",
+  "constraints": "No UI command injection, elevation, registry/policy changes, installation, user-client restart or live recording in this audit. Do not attach to or stop any recorder session. Offline decoding uses only an existing trace."
+}

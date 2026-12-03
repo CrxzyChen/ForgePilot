@@ -1,0 +1,12 @@
+{
+  "identity": "r17-legacy-changeset-recovery-observation/1",
+  "status": "FROZEN_BEFORE_ACTOR",
+  "parentContract": "docs/design/R17-CHANGESET-ADMISSION-CONTRACT-v1.json",
+  "scope": "Actual owned-file inverse of an old 17-file transaction, beyond the new ordinary proposal limit. No prior historical pass is inferred.",
+  "fixture": "Source/5 neutral 2D fixture copied into an owned project, plus 17 owned replacement text files. A private child loads the three exact pre-change product snapshots through Node module loading hooks, preserving their original module URLs. The original direct preparation computes the real 17-file proposal. Store this owned test proposal in its ordinary serialized record format, then use the actual old human approval and transaction apply methods. No fake journal, receipt, approval hash or applied success is constructed.",
+  "currentActor": "Load current product modules normally. Propose a single addressed change.rollback through the real shared worker, then use current approval and apply methods. Verify all 17 inverse diffs, original file hashes, unrelated user file bytes, source fixture bytes and exact transaction result.",
+  "isolation": "Only private fixture source and private compute service are changed. Installed SDK, original test sources, frozen budgets, user client and R16 acceptance sources remain untouched.",
+  "limits": "The current 16-file ordinary proposal limit still rejects new 17-file candidates. The old inverse is admitted solely as recovery of its exact owned byte set; no solver, global state or external-I/O rollback is claimed.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

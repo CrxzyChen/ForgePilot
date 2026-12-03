@@ -1,0 +1,13 @@
+{
+  "acceptanceId": "P59-04",
+  "status": "FROZEN_EXPECTATIONS",
+  "command": "node scripts/check-r10-capability-schemas.ts",
+  "assertions": [
+    "All four existing builtin schema IDs resolve to actual JSON Schemas, without changing their IDs",
+    "Each actual descriptor validates with its matching schema",
+    "Wrong capability identity, wrong schema identity, cross-capability component, absent command/test/build/version fields, invalid field type/default and unknown metadata reject",
+    "Each schema resolves all transitive references from a relocated schema directory without the source tree",
+    "Source reference admission reports schemas resolved, while missing runtime contracts remain INCOMPLETE and qualification NOT_EVALUATED"
+  ],
+  "scope": "Descriptor schema and source reference validation; not installed Studio integration, capability implementation or execution qualification"
+}

@@ -1,0 +1,15 @@
+{
+  "identity": "r15-studio-presentation-numeric-cache/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "frozen": true,
+  "statusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "baseline": "Current default source7/joint15/32-followers short measurement vKViCN:120 warm/132 measured actual frames,total submission/poll/draw CPU P9533.5ms. Current instrumented kT3qmP:672 matrices prepared per frame, repeated main/shadow matrix/bounds work. Neither short run qualifies parent performance.",
+  "selection": "Internal context-owned reuse of existing derived numeric matrix and conservative-frustum results. Sole SDK2, content versions, authority, shaders, geometry, Tick ordering, cadence and original algorithms unchanged. Original standalone FrameMatrixCache/frustum test identities remain.",
+  "matrix": "Key by private context/session/generation/scene plus stable drawable semantic ID and input kind. Compare every original f64 input lane with Object.is before reuse; only an exactly equal previously validated input can hit. Changed/invalid/overflow/singular/shape inputs execute original drawableModelMatrix validation and preparation. Private copied Float32 matrices never escape; getInto copies into caller-owned scratch. At most4096 rows and4MiB estimated payload, prune removed consumers after completed frame; capacity falls back to original computation. Generation/context/close invalidates all rows.",
+  "frustum": "Key by stable drawable semantic ID and main/shadow consumer, under the same private generation owner. Compare original bounds six lanes, all16 current clip-matrix lanes, clip-depth mode and outline margin exactly before reuse. Only a previously valid equal input hits; every changed or malformed input uses original conservativeFrustumVisible. No approximate keys, f32-normalized aliasing, guessed visibility or fixture-specific branches. At most8192 rows and4MiB estimated payload, completed-frame consumer pruning and context/generation/close disposal; no GPU handles/source resources retained.",
+  "failure": "These caches contain validated disposable numeric results only. Cache misses/failures never mutate authoritative state, publish candidate geometry or count as a successful scene presentation. Original validation/errors and full GPU output checks remain. Suspended/canceled presentation retains no unbounded input history; removed/generation-scoped rows and counters are addressable diagnostics.",
+  "acceptance": "Independent exact original matrix/frustum oracle, duplicate/caller mutation isolation, f64 changes below float32 resolution, late NaN/singular/overflow/bounds/shape failures, main versus shadow separation, camera/object/outline invalidation, generation/context/removal/capacity limits. Current original matrix output/cache, ordinary1/2/4,cull/reference PNG,followers/device/lifecycle and GPU numeric checks must pass without dropped assertions. Final uninstrumented120warm600frame x3 complete CPU and separateGPU,RSS/input/reference budgets unchanged.",
+  "qualification": "NOT_IMPLEMENTED_NOT_RUN"
+}

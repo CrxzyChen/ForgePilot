@@ -1,0 +1,11 @@
+{
+  "identity": "r16-current-allocation-sampling/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "source": "artifacts/engine-functional/R16/current-compact-observer/run-sOCxwo/result.json",
+  "question": "Which current JavaScript callsites allocate during the mixed UI/audio lifecycle after the host-font and live-loop fixes? The old renderer profile predates these changes and is not current attribution.",
+  "workload": "Reuse the current compact-observer parent bundles and copied fixture, with its first six complete original cycles. Preserve all per-cycle assertions, 120 distinct captures each, UI200/audio32, DPR1/1.5/2 transitions and the three exact static capture pairs. Preserve original RSS observations as diagnostic data; six sampled cycles cannot qualify the original30x3 budget.",
+  "sampling": {"samplingInterval": 65536, "stackDepth": 32, "includeObjectsCollectedByMajorGC": true, "includeObjectsCollectedByMinorGC": true},
+  "method": "Start renderer CDP and main-process Node inspector heap allocation sampling before the first cycle. Read the renderer cumulative profile after each original closed RSS sample. Stop and save both profiles after the sixth sample; the main profile is read only at the end to avoid profiling repeated serialization of its own calltree. Save requested parameters, replies and monotonic intervals. Do not add native memory tracing, heap snapshots, collectGarbage or cache clearing.",
+  "analysis": "Map callsites against exact bound generated bundles and matching embedded source-map content, including the actual shared baseline build root. Preserve anonymous/native/evaluated and profiler/observer frames. Independently verify profile nodes, sample weights and source totals. Main and renderer estimates are separate and are not additive RSS.",
+  "limits": "Sampling including collected objects estimates cumulative allocations, not retained objects, leaks, physical memory or an allocation-free guarantee. Profiling perturbs allocation/timing. Original141.28515625MiB and compact137.765625MiB long failures remain. No product/qualification-runner changes or acceptance promotion."
+}

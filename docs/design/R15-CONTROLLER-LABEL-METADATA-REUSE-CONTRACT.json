@@ -1,0 +1,21 @@
+{
+  "identity": "r15-controller-label-metadata-reuse/1",
+  "status": "FROZEN_BEFORE_CONSTRUCTION",
+  "previousMatcherProof": "artifacts/engine-functional/R15/controller-semantic-matchers/run-2xYtBo/result.json",
+  "currentDefaultFailure": "artifacts/engine-functional/R15/studio-same-host-cycles/run-AkGaYi/result.json",
+  "growthMiB": 34.99609375,
+  "budgetMiB": 32,
+  "source": "studio/resource-validation/native-controller-number-admission.ts",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-functional\\r15-controller-label-reuse\\run-k7KyYT\\original-native-controller-number-admission.ts",
+  "sourceSha256": "6ed48750059f646ac72711f9c5948a7a487bf901b1cca1134c0dc61b274e24e2",
+  "finding": "Every admitted pose retains fresh equivalent immutable label arrays and rebuilds membership sets. Stable resource labels are metadata, not changing numeric state.",
+  "construction": "Validate every input list with unchanged size/type/duplicate checks and original spread copy semantics first. Intern only bounded dense copied string lists, exact element equality, capacity64. Reuse private membership sets for these own immutable lists, capacity64 combined layouts. Every original numeric lane, grammar check, validation order, copied actor field, identity and buffer detachment remains mandatory. Never cache success for caller data.",
+  "cost": "Bounded64 copied label lists <=144labels/160characters; bounded64 combined membership layouts. Miss/eviction rebuilds exact equivalent set; incompatible/custom iterator candidates follow original uncached path. No references to caller arrays or mutable buffers retained.",
+  "acceptance": [
+    "Original/private/transferred buffer and full negative error parity",
+    "New exhaustive admitted/malformed label shape and mutation oracle comparison against frozen prechange source",
+    "Actual default9samehost cycles and frozen32MiB without forcedGC, reload, changedidle/workload or favorable retries"
+  ],
+  "qualification": "NOT_RUN",
+  "unresolved": "Driver and V8 allocator variability unqualified; this change is not assumed to resolve RSS until default measurement."
+}

@@ -1,0 +1,16 @@
+{
+  "version": "r10-physics-color-release/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Framework fix for Rapier 0.36.0 collider-node removal retaining pair color mask bits",
+  "fixture": "2D and 3D, two overlapping dynamic balls, zero gravity, 160 complete remove/reinsert/step cycles, ordinary engine commands",
+  "expectations": {
+    "activePairs": 1,
+    "pairColor": 0,
+    "ownedColorBitsPerBody": 1,
+    "overflowPairs": 0,
+    "graphConsistency": "Every captured state passes full currently implemented preflight without repairing color masks"
+  },
+  "implementation": "Release colors only for contact edges adjacent to the removed collider before node removal; proportional to affected degree, no full-world scans, no game-specific behavior",
+  "evidence": "Capture original-package regression failure, vendor exact lock-verified sources with provenance, rerun regression and affected physics checks",
+  "qualification": "Functional and bounded-operation regression only; no CPU or final R10 performance qualification"
+}

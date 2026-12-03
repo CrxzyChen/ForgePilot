@@ -1,0 +1,21 @@
+[package]
+name = "studio-compute-guard"
+description = "OS process lifetime guard for the private Studio compute service"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading"] }
+
+# This standalone adapter is the sole FFI boundary. The rest of the workspace
+# retains unsafe_code=forbid; unsafe calls are confined to the Windows module.
+[lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+

@@ -1,0 +1,17 @@
+{
+  "identity": "r16-ordinary-audio2-loopback/1",
+  "parent": "docs/testing/R16-ORDINARY-AUDIO2-PROCESS.json",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "scope": "Independent WASAPI endpoint loopback process alongside ordinary public Player windows. No engine Host or fixture injection in the observer. Actual single default output endpoint only; a separate literal-zero measurement stream keeps the clock alive during silence.",
+  "capture": "F32 endpoint mix, 250ms settling and 500ms capture per stage; require at least 350ms finite samples, nonempty timestamped callback evidence, no callback errors/overrun. Preserve exact PCM and callback metadata.",
+  "acceptance": {
+    "tonesHz": [440, 660, 880, 1100],
+    "minimumPlayingAmplitude": 0.0001,
+    "recoveredAmplitudeRatio": [0.85, 1.15],
+    "eofAmplitudeRatio": [0.85, 1.15],
+    "maximumQuietAmplitude": 0.0001,
+    "maximumClosedToPlayingRatio": 0.05,
+    "stages": "Prelaunch silence, ordinary playing, same-endpoint recovered, explicit close or control EOF, final ordinary window shutdown. UI-only remains silent. The selected public inventory label must match the observer's only default endpoint."
+  },
+  "limitations": "Endpoint mix includes other system audio; contamination fails the measurement rather than being silently subtracted. CPAL does not expose WASAPI discontinuity flags. No acoustic sound, cross-device switch, full SDK journey, 30-cycle retention or combined performance qualification."
+}

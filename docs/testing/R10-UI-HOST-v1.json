@@ -1,0 +1,7 @@
+{
+  "revision": "r10-ui-host/1",
+  "scope": "Framework-managed native UI session identity, revisions, ordering and disposal; no Workbench integration",
+  "cases": ["Concurrent patch/input/observe/resize use revisions in dispatch order", "Invalid patch leaves revision unchanged and later work succeeds", "Queued input captures caller values before later mutation", "Capacity rejects excess without losing accepted work", "Dispose rejects pending operations and returns zero process residency"],
+  "repetitions": 3,
+  "maxQueuedRequests": 16
+}

@@ -1,0 +1,42 @@
+{
+  "identity": "r17-runtime-revision-integration/2",
+  "originalCases": [
+    "P89-01-C3",
+    "P89-01-C4"
+  ],
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "preparedDelivery": "artifacts/engine-functional/r17-ordinary-approval-isolation/delivery-P8lgLs/prepared.json",
+  "presets": [
+    "2d",
+    "3d",
+    "mixed"
+  ],
+  "hosts": [
+    "Studio ordinary command registry/native worker",
+    "ordinary private Rust/Electron MCP"
+  ],
+  "checks": [
+    "Start the frozen project at seed1701/Tick1 with input recording, read selected UI/audio semantic components and export its log. Root authoring Markdown change must preserve the recording content ID, matching the documented exclusion.",
+    "Change one owned WAV PCM byte without changing resource-catalog hash. Old log export/replay must reject NATIVE_INPUT_LOG_REVISION_CONFLICT. The explicitly paused old session keeps its original committed observation without implicitly reloading resources or advancing Tick.",
+    "Recording restart preflight rejects NATIVE_RESOURCE_HASH_MISMATCH and preserves the existing paused session. Default non-recording restart retires the old owner, fails admission with the same error, and exposes no current session/component observation. Never call this failure successful recovery.",
+    "Restore exact owned WAV bytes. A successful new recording restart creates a fresh session; reject old guards and preserve old log bytes. Then change selected UI state source text, restart, and require the new text in the real native component observation. Old recipe revision must reject; exact source restoration plus restart must recover original components and recipe content ID.",
+    "Retain each request/reply, source manifests, log hashes, native observations and normal stop/close. These are host admission and revision boundaries, not GUI pixels, audio-device output, allocation/latency qualification or hot reload."
+  ],
+  "dimensions": {
+    "functional": "SCOPED_HOST_RESOURCE_ADMISSION_AND_RECORDING_REVISION",
+    "workloadCapacity": "NOT_RUN",
+    "performance": "NOT_RUN",
+    "diagnostic": "RECORDED"
+  },
+  "formalAdmission": false,
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "previousProfile": {
+    "path": "D:\\game-creator\\docs\\testing\\R17-RUNTIME-REVISION-INTEGRATION-v1.json",
+    "sha256": "943b949e9b1e017c56a431a068f20652c8ef5ce35fe2f5f41c8cc7d953391a6e"
+  },
+  "originalActorSnapshot": {
+    "path": "D:\\game-creator\\artifacts\\engine-functional\\r17-runtime-revision-integration\\current-prepared-i7ibr7r6\\check-r17-runtime-revision-integration.mjs",
+    "sha256": "0a98dba84cd6ee05c0d0262cda179f3fa91f63b90a53dd7277c3d61607590e1a"
+  },
+  "adaptation": "Optional profile input selection only; original six host/preset cases and assertions unchanged. Reuse current private delivery."
+}

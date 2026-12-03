@@ -1,0 +1,19 @@
+{
+  "identity": "engine-native-control-child-worker-attribution/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "baseline": "artifacts/engine-product/N08/native-control-evaluation-rkql4jzl/result.json",
+  "priorAttribution": "artifacts/engine-product/N08/native-control-attribution-7b0r4jjl/analysis.json",
+  "question": "Measure child Worker heap ownership missing from the prior main/request-isolate capture. A stable main heap and request heap do not establish the ownership of whole-process private commit growth.",
+  "method": "Reuse the exact complete actual-native diagnostic actor and copied application layout, retaining all original work/assertions and existing live allocation profiles. In both selected 2D isolates, observe process worker events before application evaluation and call the installed Worker.getHeapStatistics and Worker.cpuUsage APIs from the parent. Record creation, actual threadId, parent threadId, resource limits, exit, errors, periodic samples and all eight measured group boundaries. No injected application Worker, heap snapshot, forced GC, heap-limit change or altered lock protocol.",
+  "limits": { "intervalMs": 200, "maximumWorkers": 4, "maximumRows": 6000, "requestTimeoutMs": 2000, "maximumBytes": 8388608 },
+  "preflight": "Run the observer against a real Worker using the exact candidate Electron executable in Node mode; require supported APIs, creation, positive heap/CPU observations, boundary records and normal Worker retirement. Run after the active Studio diagnostic terminates, with no concurrent qualification workload.",
+  "interpretation": [
+    "Worker statistics are isolate counters, not a native allocator census. Do not sum shared process RSS or equate total physical heap with Windows private commit.",
+    "A Worker event supplies thread identity, not its module URL. Associate a role only with the exact selected entry and observed creation topology plus unchanged source evidence; preserve unknown roles.",
+    "Requests can finish after a measured boundary: retain request/completion clocks and lag, and do not claim synchronous sampling.",
+    "Overlapping periodic requests are counted and skipped only in this diagnostic observer, never in the numeric collector. Missing boundary coverage, overflow, unsupported APIs, timeout or unexpected live-child errors make attribution incomplete.",
+    "This profiled run cannot qualify memory or replace the retained 23.560546875 MiB 2D slope-window failure. Correct product ownership only after evidence supports it."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

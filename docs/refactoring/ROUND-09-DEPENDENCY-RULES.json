@@ -1,0 +1,323 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "P55 boundaries, P56 shared scheduling and runtime session entry; remaining P56 computation ownership and P57 UI rules follow their modules.",
+  "rules": [
+    {
+      "id": "asset-session-no-host-or-shell",
+      "sources": ["studio/electron/renderer/features/asset-jobs/"],
+      "transitiveDeny": [
+        "studio/electron/renderer/Workbench.tsx",
+        "studio/electron/main.ts",
+        "studio/workspace/asset-jobs/",
+        "node:fs",
+        "node:child_process"
+      ]
+    },
+    {
+      "id": "asset-session-public-entry",
+      "sources": ["studio/", "scripts/"],
+      "excludeSources": ["studio/electron/renderer/features/asset-jobs/"],
+      "ownsSources": false,
+      "deny": [
+        "studio/electron/renderer/features/asset-jobs/asset-jobs-session.ts",
+        "studio/electron/renderer/features/asset-jobs/asset-panel-requests.ts",
+        "studio/electron/renderer/features/asset-jobs/use-asset-jobs-session.ts",
+        "studio/electron/renderer/features/asset-jobs/AssetJobsPanel.tsx",
+        "studio/electron/renderer/features/asset-jobs/panel-entry.ts"
+      ]
+    },
+    {
+      "id": "animation-query-compute-ownership",
+      "sources": [
+        "studio/animation/animation-query-client.ts",
+        "studio/animation/animation-query-executor.ts",
+        "studio/animation/animation-query-process.ts",
+        "studio/animation/animation-query-worker.ts",
+        "studio/animation/animation-task-input.ts",
+        "studio/animation/animation-task-adapter.ts"
+      ],
+      "transitiveDeny": [
+        "studio/model/model-import-preview-executor.ts",
+        "studio/model/model-import-preview-worker.ts",
+        "studio/workspace/studio-command-registry.ts",
+        "studio/electron/",
+        "studio/server/"
+      ]
+    },
+    {
+      "id": "model-build-compute-isolation",
+      "sources": [
+        "studio/model/model-build.ts",
+        "studio/model/model-build-executor.ts",
+        "studio/model/model-build-worker.ts",
+        "studio/model/model-task-adapter.ts"
+      ],
+      "transitiveDeny": [
+        "studio/model/model-authoring-service.ts",
+        "studio/model/model-build-jobs.ts",
+        "studio/workspace/studio-command-registry.ts",
+        "studio/electron/",
+        "studio/server/"
+      ]
+    },
+    {
+      "id": "compute-client-no-algorithm",
+      "sources": [
+        "studio/animation/animation-query-client.ts",
+        "studio/model/model-scheduled-build.ts"
+      ],
+      "transitiveDeny": [
+        "studio/animation/animation-query-worker.ts",
+        "studio/model/model-build.ts"
+      ]
+    },
+    {
+      "id": "preview-process-primitive",
+      "sources": ["studio/runtime/adapters/preview-process.ts"],
+      "allow": ["node:child_process", "node:url"]
+    },
+    {
+      "id": "changeset-preview-ownership",
+      "sources": [
+        "studio/workspace/changesets/preview-task.ts",
+        "studio/workspace/changesets/preview-executor.ts",
+        "studio/workspace/changesets/preview-protocol.ts"
+      ],
+      "transitiveDeny": [
+        "studio/model/model-import-preview-worker.ts",
+        "studio/model/model-import-preview-executor.ts"
+      ]
+    },
+    {
+      "id": "runtime-session-public-entry",
+      "sources": ["studio/"],
+      "excludeSources": ["studio/runtime/session/"],
+      "deny": [
+        "studio/runtime/session/project-runtime.ts",
+        "studio/runtime/session/session-service.ts"
+      ],
+      "ownsSources": false
+    },
+    {
+      "id": "runtime-session-no-host",
+      "sources": ["studio/runtime/session/"],
+      "deny": [
+        "electron",
+        "studio/electron/",
+        "studio/server/",
+        "studio/workspace/studio-command-registry.ts"
+      ],
+      "transitiveDeny": [
+        "electron",
+        "studio/electron/",
+        "studio/server/",
+        "studio/workspace/studio-command-registry.ts",
+        "studio/runtime/runtime-computation.ts"
+      ]
+    },
+    {
+      "id": "task-coordinator-no-domain",
+      "sources": ["studio/tasks/"],
+      "deny": [
+        "electron",
+        "studio/electron/",
+        "studio/server/",
+        "studio/workspace/",
+        "studio/model/",
+        "studio/animation/"
+      ],
+      "transitiveDeny": [
+        "electron",
+        "studio/electron/",
+        "studio/server/",
+        "studio/workspace/",
+        "studio/model/",
+        "studio/animation/"
+      ]
+    },
+    {
+      "id": "task-admission-policy",
+      "sources": ["studio/tasks/admission.ts"],
+      "allow": ["studio/contracts/"]
+    },
+    {
+      "id": "pure-contracts",
+      "sources": ["studio/contracts/"],
+      "allow": ["studio/contracts/"]
+    },
+    {
+      "id": "registry-contracts-only",
+      "sources": ["studio/commands/registry.ts"],
+      "allow": ["studio/contracts/"]
+    },
+    {
+      "id": "domain-no-host",
+      "sources": ["studio/commands/domains/"],
+      "deny": [
+        "electron",
+        "studio/electron/",
+        "studio/server/",
+        "studio/workspace/studio-command-registry.ts",
+        "studio/commands/host-contexts.ts"
+      ],
+      "transitiveDeny": [
+        "electron",
+        "studio/electron/",
+        "studio/server/",
+        "studio/workspace/studio-command-registry.ts"
+      ]
+    },
+    {
+      "id": "state-owner-no-host",
+      "sources": [
+        "studio/workspace/history/",
+        "studio/workspace/transactions/",
+        "studio/workspace/changesets/",
+        "studio/workspace/asset-jobs/"
+      ],
+      "deny": [
+        "electron",
+        "studio/electron/",
+        "studio/server/",
+        "studio/commands/"
+      ],
+      "transitiveDeny": ["electron", "studio/electron/", "studio/server/"]
+    },
+    {
+      "id": "history-storage-only",
+      "sources": ["studio/workspace/history/"],
+      "allow": [
+        "node:fs",
+        "node:path",
+        "studio/contracts/",
+        "studio/workspace/transactions/types.ts",
+        "studio/workspace/transactions/persistence.ts"
+      ]
+    },
+    {
+      "id": "polygon-leaf",
+      "sources": ["studio/model/polygon-triangulation.ts"],
+      "allow": ["studio/model/model-types.ts"]
+    },
+    {
+      "id": "resource-reader-leaf",
+      "sources": ["studio/model/model-resource-read.ts"],
+      "allow": ["node:fs", "node:path", "studio/model/model-types.ts"]
+    },
+    {
+      "id": "material-read-no-authoring",
+      "sources": [
+        "studio/model/model-material-inputs.ts",
+        "studio/animation/animation-project-runtime.ts"
+      ],
+      "transitiveDeny": [
+        "studio/model/model-resource-service.ts",
+        "studio/workspace/scene-authoring-service.ts",
+        "studio/workspace/studio-command-registry.ts",
+        "studio/electron/",
+        "studio/server/"
+      ]
+    },
+    {
+      "id": "morph-base-no-composition",
+      "sources": ["studio/animation/animation-morph-resource.ts"],
+      "transitiveDeny": [
+        "studio/animation/animation-scene-morph-resource.ts",
+        "studio/animation/animation-morph-retarget-resource.ts"
+      ]
+    },
+    {
+      "id": "document-session-no-host-or-shell",
+      "sources": ["studio/electron/renderer/features/documents/"],
+      "transitiveDeny": [
+        "studio/electron/renderer/Workbench.tsx",
+        "studio/electron/main.ts",
+        "studio/workspace/studio-command-registry.ts",
+        "node:fs",
+        "node:child_process"
+      ]
+    },
+    {
+      "id": "document-session-public-entry",
+      "sources": ["studio/", "scripts/"],
+      "excludeSources": ["studio/electron/renderer/features/documents/"],
+      "ownsSources": false,
+      "deny": [
+        "studio/electron/renderer/features/documents/document-session.ts",
+        "studio/electron/renderer/features/documents/use-document-session.ts",
+        "studio/electron/renderer/features/documents/document-synchronization.ts",
+        "studio/electron/renderer/features/documents/use-document-synchronization.ts",
+        "studio/electron/renderer/features/documents/editor-save-state.ts"
+      ]
+    },
+    {
+      "id": "copilot-session-no-host-or-shell",
+      "sources": ["studio/electron/renderer/features/copilot/"],
+      "transitiveDeny": [
+        "studio/electron/renderer/Workbench.tsx",
+        "studio/electron/renderer/App.tsx",
+        "studio/electron/main.ts",
+        "studio/electron/codex-process-manager.ts",
+        "node:fs",
+        "node:child_process"
+      ]
+    },
+    {
+      "id": "copilot-session-public-entry",
+      "sources": ["studio/", "scripts/"],
+      "excludeSources": [
+        "studio/electron/renderer/features/copilot/",
+        "scripts/check-copilot-attachments-ui.ts"
+      ],
+      "ownsSources": false,
+      "deny": [
+        "studio/electron/renderer/features/copilot/copilot-session.ts",
+        "studio/electron/renderer/features/copilot/use-copilot-session.ts",
+        "studio/electron/renderer/features/copilot/CopilotPanel.tsx",
+        "studio/electron/renderer/features/copilot/panel-entry.ts",
+        "studio/electron/renderer/features/copilot/CopilotAttachments.tsx",
+        "studio/electron/renderer/features/copilot/CopilotGoalStopButton.tsx",
+        "studio/electron/renderer/features/copilot/CopilotGoalResumeButton.tsx"
+      ]
+    },
+    {
+      "id": "settings-session-no-host-or-shell",
+      "sources": ["studio/electron/renderer/features/settings/"],
+      "transitiveDeny": [
+        "studio/electron/renderer/Workbench.tsx",
+        "studio/electron/main.ts",
+        "studio/settings/studio-settings-service.ts",
+        "studio/settings/credential-vault-service.ts",
+        "node:fs",
+        "node:child_process"
+      ]
+    },
+    {
+      "id": "settings-session-public-entry",
+      "sources": ["studio/", "scripts/"],
+      "excludeSources": ["studio/electron/renderer/features/settings/"],
+      "ownsSources": false,
+      "deny": [
+        "studio/electron/renderer/features/settings/settings-session.ts",
+        "studio/electron/renderer/features/settings/use-settings-session.ts",
+        "studio/electron/renderer/features/settings/generation-tools.ts",
+        "studio/electron/renderer/features/settings/SettingsPanel.tsx",
+        "studio/electron/renderer/features/settings/panel-entry.ts",
+        "studio/electron/renderer/features/settings/settings-tool-panels.ts"
+      ]
+    }
+  ],
+  "retired": [
+    "studio/electron/renderer/asset-panel-requests.ts",
+    "studio/model/model-job-commands.ts",
+    "studio/animation/animation-commands.ts",
+    "studio/workspace/studio-change-set-service.ts",
+    "studio/workspace/studio-asset-job-broker.ts",
+    "studio/runtime/project-script-runtime.ts",
+    "studio/runtime/runtime-session-service.ts",
+    "studio/electron/renderer/editor-save-state.ts",
+    "studio/electron/renderer/CopilotAttachments.tsx",
+    "studio/electron/renderer/CopilotGoalStopButton.tsx",
+    "studio/electron/renderer/CopilotGoalResumeButton.tsx"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Stable cached definitions reuse one immutable serialized default open request, charged within the existing four-entry/eight-MiB definition cache",
+    "Prepared frames match ordinary native-session/6 request bytes and preserve aggregate queue limits, disposal and native error propagation",
+    "Only encoder-produced immutable packets are accepted; forged or modified packet metadata cannot bypass byte accounting",
+    "Seed and observeTiming overrides use their original serialization path and do not mutate the cached default",
+    "Content/target invalidation and independently mutable public definitions remain intact; repeated real sessions execute and checkpoint correctly",
+    "Serialization counters are work evidence only; lifecycle and performance qualification remain separate"
+  ]
+}

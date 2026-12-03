@@ -1,0 +1,15 @@
+{
+  "identity": "r16-worker-retirement-retry/1",
+  "task": "P85-01-C4",
+  "hypothesis": "NativeSessionHost caches a rejected worker termination in both closing and terminating promises, so the controller's retained-owner retry cannot actually retry the underlying worker.",
+  "requirements": [
+    "A failed termination remains a failure and retains the worker owner.",
+    "Drain the native child close acknowledgement even if worker termination rejects.",
+    "The next explicit close can retry failed termination; concurrent closes share the active attempt.",
+    "Only successful worker and child retirement releases the owner and allows controller restart.",
+    "Preserve ordinary compiler-pool close behavior and existing lifecycle assertions."
+  ],
+  "method": "Inject one synchronous or asynchronous Worker.terminate failure on a real paused native session; restore the actual method on retry and verify threadId=-1 before the next native open.",
+  "qualification": "NOT_RUN",
+  "limits": ["This is controlled failure recovery, not RSS/GPU/device qualification.", "PCM cache proposal remains unapproved and separate."]
+}

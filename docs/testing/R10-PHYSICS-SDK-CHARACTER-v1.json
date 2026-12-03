@@ -1,0 +1,24 @@
+{
+  "acceptanceId": "P61-01",
+  "revision": "native-physics-character/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-physics-source.ts",
+  "contract": {
+    "selection": "native-project/7, native-scene-physics/1, 3D only",
+    "operations": ["ctx.moveCharacter", "ctx.readCharacterMovement"],
+    "body": "Upright centered non-sensor kinematic capsule, zero velocity; shape and collision groups derived from resident body, not guest configuration.",
+    "admission": "Strict request, finite f64 coordinates [-10,10] before conversion; offset .001..radius/2, slope degrees [0,90), snap [0,1]. Bound transform must be writable. Defaults .01,45,.15.",
+    "ordering": "At most one character intent per body per Tick, no velocity/impulse on the same body. Shared total 256 physics commands across callbacks. Apply ordinary motion first, then characters in insertion order, then fixed solver step. Later characters see earlier commits; no simultaneous multi-character solve.",
+    "results": "Read last completed physics Tick only, with snapshotTick, translation, grounded, slidingDownSlope, ordered semantic collision IDs. Null for known bodies not moved in that Tick; unknown IDs reject. Detached values and callback-scoped functions.",
+    "cost": "O(log B + log Q) admission without a query or solver snapshot; Q<=256. One character solve per accepted intent in the engine phase, bounded H<=256 contact IDs. Result lookup/copy O(log B + log Q + H). Solver geometry affects sweep work; no performance qualification claimed.",
+    "failure": "Rejected calls append nothing. Guest failure discards all intents without solving. Engine-phase failure quarantines the session; no full solver rollback. No physical saves, dynamic body creation or autostep."
+  },
+  "assertions": [
+    "Grounded floor motion has x correction in [.09,.101] for desired [.1,-.1,0]; observed x equals previous x plus reported correction within .000001. Collision correction is not unconstrained velocity integration.",
+    "Upward translation 1 clears grounded and produces y correction >.9; results expire after a Tick without a character move.",
+    "Duplicate/mixed commands, unsupported body, missing authority, unknown fields, invalid bounds and shared queue overflow reject. Expired callbacks reject before getters.",
+    "Two fresh hosts produce identical Tick receipts; one solve per intent and no recurring checkpoint capture.",
+    "Ordinary authored capsule/floor/wall project must pass host batches 1/8 and separately packaged Player before claiming character delivery. Wall slide x<=.67 with z progress; jump y increases .9..1.01. Idle contrast remains unchanged. Window and performance qualification remain separate."
+  ]
+}

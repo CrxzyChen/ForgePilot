@@ -1,0 +1,13 @@
+{
+  "identity": "n08-foreign-feedback-stages/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593",
+    "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4",
+    "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb",
+    "D:\\game-creator\\scripts\\engine-product\\certificate-owned-batch-probe.mjs": "a8d84b440faaead4a1d4aa91cd278162f77023ae8c65da7612683549f5e6f73e"
+  },
+  "prior": "artifacts/engine-functional/N08/certificate-foreign-state/run-8mWRvB/result.json",
+  "scope": "Fresh isolated process per variant. Use original skinning/certificate bytes, add diagnostic stage fences and readback only to distinguish skin-only, certificate-only, combined, prior allocation readiness, empty/default/indexed foreign feedback, and unbinding before read. No ordinary timing or implementation acceptance. Preserve failures, actual raw words, errors, context state and GPU-process exits. No production changes."
+}

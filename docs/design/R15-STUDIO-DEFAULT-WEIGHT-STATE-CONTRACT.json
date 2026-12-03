@@ -1,0 +1,20 @@
+{
+  "identity": "r15-studio-default-weight-state/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-01",
+  "frozen": true,
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "remainingDecisions": [],
+  "before": "artifacts/engine-functional/R15/studio-frame-after/run-EH2Kab/result.json",
+  "driverDiagnostic": "artifacts/engine-functional/R15/studio-default-weight-diagnostic/run-sCBaKP/result.json",
+  "measuredRepeatedWork": "Actual full640visible default draw frames each issue1280 vertexAttribI4ui calls for the same two zero joint constants during visibility preparation, plus two uniform and four float/disable commands per object. Diagnostic instrumentation is not performance qualification.",
+  "selection": "Only selected1.9 default presentation with no weightBoneId display request. Retain original per-visible-object setup for legacy and explicit weight display. No SDK/protocol/content changes or removal of weight editor functionality.",
+  "change": "Move one unchanged weightView=0,weightBone=-1 and zero joint/value constant setup after all visibility/binding preparation and lighting, immediately before main draws. Visibility/binding preparation uses owned shader/VAO adapters and needs no main weight display state. Existing GLB weight display branch and all per-object culling, draw ordering, pixels and geometry remain. Two actual integer attribute-constant calls per renderer frame, independent of object count.",
+  "ownership": "Per-main-pass state, no retained cache or skipped validation. Private original renderer VAO/program; no new memory budget, handles or authoritative state. Other passes preserve their existing GL state restoration.",
+  "validation": [
+    "Actual default full640 driver calls1280 before versus2 after, bounded diagnostic; no delete/reinterpretation of original before assertion",
+    "Current original two-host512/32x4 pixels and independent1/2/4 playback and disposal assertions unchanged",
+    "Current uninstrumented120warm600x3 retains16.7ms and all failures; diagnostic work reduction alone grants no parent or stable60FPS qualification"
+  ],
+  "acceptance": "Partial preparation optimization; fixed P82/controller3/fulljourney/GPU/RSS/input requirements remain"
+}

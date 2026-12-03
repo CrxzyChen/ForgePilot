@@ -1,0 +1,18 @@
+{
+  "identity": "studio-canvas-pool-gpu-heap/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "task": "N08-01",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-IDH3pg/candidate.json",
+  "failure": "artifacts/engine-product/N08/studio-startup-memory-matrix-do0nmsis/result.json",
+  "owners": "artifacts/engine-product/N08/studio-owner-failure-0d9t4rsn/result.json",
+  "baseProtocol": "docs/development/contracts/N08-GPU-NATIVE-HEAP-SPARSE.json",
+  "options": {"mode": "gpu", "samplingRate": 262144, "stackMode": "native-with-thread-names"},
+  "boundaries": [6, 7, 8, 18, 19, 20, 36, 37, 38],
+  "question": "Identify sampled native allocation stacks and ordinary resource accounting after bounded empty canvas/context reuse. The failed current first window has GPU DPI1.5 after-close endpoint growth 43.59375 MiB. Earlier metric-flow heap stacks and current rejected CSS experiments do not establish this candidate's allocator cause.",
+  "preflight": "Reuse the unchanged installed Electron 44.1.1 sparse profiler preflight run-Zw29ns only after verifying all source/artifact hashes, exact options, nine populated heaps and preserved provider-failure case.",
+  "collection": "Reconstruct the actual first failed current actor with all forty original assertions, 39 lifetimes, 4680 changing captures, audio32, DPI transitions and retirement. Select matrix window index 0 explicitly; preserve its FAIL and unrun windows 2/3. Add only existing profiler and nine post-close dumps. No experimental CSS, GC, purge, additional idle/warmup or numeric qualification.",
+  "analysis": "Use matching local symbols and existing disjoint sampled-heap analyzer; separately analyze ordinary allocator exports. Keep all decreases, unresolved frames and sampling uncertainty. Profiler starts after application startup; its weighted estimates do not equal total OS-private memory or prove a leak.",
+  "bounds": "Nine 32 MiB trace caps, 1 MiB reads, 15-second command/seal deadlines, original 1200-second workload watchdog. Preserve 128 MiB compositor policy and original numeric budgets.",
+  "qualification": "DIAGNOSTIC_ONLY",
+  "limitations": ["No installation, publication or active-client replacement.", "N06-01-A2 remains deferred by the user."]
+}

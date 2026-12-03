@@ -1,0 +1,26 @@
+{
+  "version": "r15-locomotion-controller/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Pure engine-internal two-state decision prerequisite. No project/compiler/guest/host capability registration; native-scene-animation/3 remains unavailable until the entire parent vertical slice exists.",
+  "definition": {
+    "version": "native-locomotion-controller/1",
+    "bytesMax": 65536,
+    "fields": "Strict {version,id,entryState,parameters:[{id,default,min,max}],states:[{id,clipId}],transitions:[{id,from,to,parameter,operator,value,durationTicks}]}.",
+    "identity": "controller:, state:, clip:, parameter: and transition: semantic identities, bounded160 ASCII characters, unique within each collection. Host verifies the supplied64hex definition hash against admitted bytes; the pure module does not read files or prove resource admission.",
+    "states": "Exactly two explicit states, each referencing an admitted clip; entry state must exist. Each state has at most one outgoing non-self transition, max2 overall; no ambiguous priority or inferred humanoid state.",
+    "parameters": "At most8 finite numeric parameters, min<=default<=max. Updates must name declared parameters and stay in bounds. Unchanged inputs reuse admitted definitions, with no JSON definition parsing or filesystem work in a Tick.",
+    "transitions": "Single numeric gt or lte condition; finite threshold within parameter range. Duration integer0..120; fixture uses15. During a crossfade, bounded parameter updates persist but a new state transition waits until the current fade finishes. Duration0 switches immediately.",
+    "clipClockOwnership": "Decision output names semantic origin/target clips and an anchor/duration. Runtime owns all clip clocks, pose sampling, layers, event cursor and root-motion extraction. A decision is never a pose or successful solver move."
+  },
+  "state": {
+    "fields": "Strict {version,definitionHash,instanceId,tick,stateId,parameters,transition:null|{id,from,to,startTick,durationTicks}} with version native-locomotion-state/1.",
+    "time": "Initial committedTick0. Prepare exactly previous.tick+1 <=9007199254740991. New command decision anchors at tick-1, the current guest callback Tick; first committed pose advances one elapsed Tick. Fade finishes at startTick+durationTicks and cannot overflow.",
+    "restore": "Validate hash, actor identity, complete parameter set/ranges, state, transition reference/from/to/duration and active interval before evaluation. Pending fade must match its target state and the frozen source definition. Source changes reject stale state, without mutating prior state.",
+    "batch": "At most32 unique semantic actor instances, same next committed Tick. Prepare detached complete results before publishing any state; one invalid actor rejects the whole batch. Material partitions are not decision inputs;1vs4parts cannot multiply decisions.",
+    "failure": "No input mutation, hidden clocks, wall-clock or randomness. Runtime later publishes only after successful guest/engine commit, preserves terminal failure and does not claim solver/VM/GPU/I/O rollback."
+  },
+  "cost": "Cold strict parsing plus indexes. Hot O(actors*(log(states)+parameterCount)), bounded32 actors/2states/8parameters, one outgoing transition lookup per actor; no full-world scan, pose/palette work or per-material decision duplication.",
+  "qualification": "Unignored tests require32 independent actors,15Tick endpoints, deferred reversals,0Tick transition, parameter errors, stale/forged saves and atomic actor-batch failures. Numerical equality with existing admitted crossfade math is a separate pose prerequisite. Neither core tests nor this contract grants P82-02 acceptance, frame/performance qualification or selected host support."
+}

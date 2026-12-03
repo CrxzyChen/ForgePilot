@@ -1,0 +1,24 @@
+{
+  "identity": "r16-ui-negative-coverage/1",
+  "formalCase": "P85-01-C2",
+  "scope": "Read-only original-identity evidence assembly for internal layout/input rejection,protocol and resource-host paths. Never substitutes for ordinary window/font/DPI acceptance.",
+  "layout": "artifacts/engine-functional/R16/ui-v2-layout/run-On4wVS/result.json",
+  "rust": "artifacts/r10-architecture/rust-regression/run-oojHWI/result.json",
+  "process": "artifacts/engine-functional/R16/ui-resource-process/run-GsRg6r/result.json",
+  "resources": "artifacts/engine-functional/R16/ui-resources-v2/run-M8IRx6/result.json",
+  "host": "artifacts/engine-functional/R16/ui-resource-host-v2/run-PKotev/result.json",
+  "resourceAudit": "artifacts/engine-functional/r16-current-ui-resource-evidence/run-e5awynqh/result.json",
+  "cases": [
+    "current-rust-inventory-and-original-layout-test-identities",
+    "six-original-protocol-tests-and-eight-resource-case-identities",
+    "unchanged-ui-source-and-explicit-unaccepted-font-and-window-gaps"
+  ],
+  "required": "Verify current Rust inventory using the existing verifiedRustRegression port,not a static name map. Match each original executed test identity to actual raw logs/current ledger with no failure or ignored substitution. Verify current resource/process receipt transitive hashes and raw protocol output. Preserve the historical layout suite's catalog-unavailable failure. Verify exact UI source and original test-script bytes. Record actual unit scope and unresolved formal requirements.",
+  "limits": [
+    "52UI library tests comprise33legacy and19document2 tests; they include positive and rejection assertions,not52negative scenarios.",
+    "Six protocol tests and eight resource cases use internal ports. They are not ordinary Studio/Player window or physical input results.",
+    "The pinned font still has no U+FFFD. Explicit rejection does not satisfy the frozen replacement policy; owner decision remains pending.",
+    "Ordinary window/DPI/input-conflict coverage and installed-contract applicability require their own evidence assembly. No formalP85-01-C2 promotion.",
+    "No new runtime execution,device operation,performance run,OS change,installation or publication.112ignoredRust cases remain unaccepted."
+  ]
+}

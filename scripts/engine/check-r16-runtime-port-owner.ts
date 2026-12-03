@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import { EventEmitter } from 'node:events';
+import { RuntimePublicationPortOwner } from '../../studio/electron/runtime-publication-port-owner.ts';
+import { runEngineGate } from './evidence.ts';
+const version='runtime-publication-port/1';
+const delivery={version:'runtime-publication/1' as const,runtime:{status:'stopped' as const,tick:0,seed:1,durationMs:null,stateHash:null},render:{kind:'replace' as const,snapshot:undefined}};
+class Port extends EventEmitter { sent: unknown[]=[]; closed=0; started=0; broken=false; postMessage(v:unknown){if(this.broken)throw Error('broken');this.sent.push(structuredClone(v));}start(){this.started++;}close(){this.closed++;} }
+function fixture(){const port=new Port(),retired:string[]=[];let alive=true,refreshes=0;
+ const owner=new RuntimePublicationPortOwner(port,{alive:()=>alive,refresh:()=>{refreshes++;owner.publish(delivery);},retired:code=>retired.push(code)});
+ return {owner,port,retired,stale:()=>{alive=false;},refreshes:()=>refreshes,control:(value:unknown)=>port.emit('message',{data:value}),refresh:()=>port.emit('message',{data:{version,kind:'refresh',request:1}})};
+}
+await runEngineGate('R16','r16-runtime-publication-port/1','runtime-port-owner','OWNERSHIP_CONTROL_AND_BOUNDED_QUEUE_NOT_WINDOW_OR_RSS',[
+ {id:'ready-refresh-ordered-ack-and-independent-owner',run(){const f=fixture();f.owner.publish(delivery);assert.equal(f.port.sent.length,0);f.refresh();assert.equal(f.refreshes(),1);assert.deepEqual(f.port.sent,[{version,kind:'publication',serial:1,delivery},{version,kind:'refreshed',request:1}]);
+ for(let i=1;i<=600;i++){f.control({version,kind:'ack',serial:i});f.owner.publish({...delivery,runtime:{...delivery.runtime,tick:i}});assert.equal(f.owner.work.pending,1);}
+ assert.equal(f.owner.work.sent,601);f.owner.close('cancel');f.owner.close('again');f.owner.publish(delivery);assert.deepEqual(f.retired,['cancel']);assert.equal(f.port.closed,1);assert.equal(f.port.listenerCount('message'),0);assert.equal(f.port.listenerCount('close'),0);const other=fixture();other.refresh();assert.equal(other.owner.work.sent,1);other.owner.close('cancel');return{ordered:600,independentOwner:true,closeOnce:true};}},
+ {id:'256-outstanding-capacity-overflow-explicitly-retires',run(){const f=fixture();f.refresh();for(let i=0;i<255;i++)f.owner.publish(delivery);assert.equal(f.owner.work.pending,256);const sent=f.port.sent.length;f.owner.publish(delivery);assert.deepEqual(f.retired,['RUNTIME_PORT_OVERFLOW']);assert.equal(f.port.sent.length,sent);assert.equal(f.port.closed,1);return{capacity:256,queuedAfterOverflow:0,overflowReported:true};}},
+ {id:'malformed-controls-reordered-acks-and-refreshes-reject',run(){const bad=[null,[],{}, {version,kind:'ack',serial:0},{version,kind:'ack',serial:2},{version,kind:'ack',serial:1,extra:0},{version,kind:'ack',serial:NaN},{version:'wrong',kind:'ack',serial:1},{version,kind:'refresh',request:1},{version,kind:'refresh',request:3},Object.assign(Object.create({version}),{kind:'ack',serial:1,extra:1})];
+ for(const value of bad){const f=fixture();f.refresh();f.control(value);assert.equal(f.retired.length,1,JSON.stringify(value));assert(f.owner.work.closed);}
+ const duplicate=fixture();duplicate.refresh();duplicate.control({version,kind:'ack',serial:1});duplicate.control({version,kind:'ack',serial:1});assert.deepEqual(duplicate.retired,['RUNTIME_PORT_ACK']);return{rejected:bad.length+1};}},
+ {id:'stale-close-send-failure-and-producer-error-retire',run(){const stale=fixture();stale.refresh();stale.stale();stale.owner.publish(delivery);assert.deepEqual(stale.retired,['RUNTIME_PORT_STALE']);const closed=fixture();closed.port.emit('close');assert.deepEqual(closed.retired,['RUNTIME_PORT_DISCONNECTED']);const broken=fixture();broken.port.broken=true;broken.refresh();assert.deepEqual(broken.retired,['RUNTIME_PORT_SEND_FAILED']);const port=new Port(),retired:string[]=[];new RuntimePublicationPortOwner(port,{alive:()=>true,refresh:()=>{throw Error('refresh failed');},retired:r=>retired.push(r)});port.emit('message',{data:{version,kind:'refresh',request:1}});assert.deepEqual(retired,['refresh failed']);return{failures:4};}},
+],[process.argv[1]!,'studio/electron/runtime-publication-port-owner.ts','docs/testing/R16-RUNTIME-PUBLICATION-PORT.json']);

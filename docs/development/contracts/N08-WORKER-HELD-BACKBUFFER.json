@@ -1,0 +1,56 @@
+{
+  "identity": "n08-worker-held-backbuffer/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-21T00:25:24.537953+00:00",
+  "basis": "artifacts/engine-product/N08/worker-handoff-analysis.json",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-presenter.ts",
+      "sha256": "29295cb15c8b34fa5893b0d57a8bcaeb899ce8d8202090822b2043ff718be367"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-server.ts",
+      "sha256": "0fe0792cc17f6d587b8804f3cac56c28e4857335ef3703c2315f3f3fc0f1b70d"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-client.ts",
+      "sha256": "6ceee7f33c949d33c47263e0c28400f06008373c1643b97c787cb5a13d7489d8"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-protocol.ts",
+      "sha256": "800dc578a43415bb90a6e3e7bb391192a216dbeedcc01591a8ff6de336c61f77"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-worker-picture-consumer.ts",
+      "sha256": "afc7dc02a4c3374fdab8764213d1c11698f357d493052a57a0b10258eebb7053"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "sha256": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "sha256": "7bba0126570b53158cba861e4b60d152c46ba458f1835fd53d06b48df0de9528"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "sha256": "924cab24935117c5b5ca08a948f13231fcd0e8207dc5b592636672d8e7447c99"
+    }
+  ],
+  "mechanism": "New explicit private draw-before-host-ack capability: existing early successor credit may advance preparation AND normal RAF draw into Worker-owned backbuffer while previous detached bitmap awaits host ACK. Keep at most one completed held picture. ACK releases the previous receipt, then transfers/sends the already-drawn held backbuffer without waiting for another Worker RAF. Host still receives one outstanding bitmap and publishes bitmap+matching overlay only in its RAF.",
+  "invariants": [
+    "No draw outside RAF; only detach/transfer of an already completed owned backbuffer may occur in ACK task. Existing main GPU fence, animation validation, one GPU animation transaction and0/4ms task budget retained.",
+    "At most one detached bitmap outstanding plus one held completed backbuffer/snapshot; no third admission/draw while held, no overwrite/resize/clear before transfer. Existing coalescing affects display requests only, not native authoritative ticks.",
+    "Host picture serials and original snapshots/overlay/picking remain exact. Wrong/stale/duplicate ACK, stale lifetime and close/device loss retire held+pending resources without publication. Init capability version explicitly distinguishes old prepare-only behavior.",
+    "Measure memory ownership/accounting and caller validation before claiming no added storage. Do not weaken failure behavior or reuse old pixels as new Tick.",
+    "This changes a measured ACK prerequisite for next RAF draw, unlike rejected arbitrary task clocks, extra polling or two concurrent animation GPU candidates. Default Studio stays direct until ordinary qualification."
+  ],
+  "checks": [
+    "Private actual-controller heldACK: verify next draw completes beforeACK; old detached bitmap pixels unchanged; first and successor full pixels match oracle; no successor transfer beforeACK; deferred transfer needs no extra RAF.",
+    "Close/device loss while held, wrong/stale/duplicateACK, malformed capability, repeated source/version/geometry transitions, exact identity/coalescing, bounded bitmap/backbuffer/GL retirement.",
+    "Current ordinary entry source overlay preserves inputPresentationRevision, fails closed on resource/device errors, lifecycle/HUD/picking/resource/project transition evidence required before adoption.",
+    "Frozen same1198object A/B4200draw benefit>=5percent and120input ABBA bothB P95<=100ms and<=meanA+5ms. No installation or active-client replacement. Prior regression remains rejected."
+  ],
+  "qualification": "NOT_IMPLEMENTED",
+  "ordinaryAdopted": false
+}

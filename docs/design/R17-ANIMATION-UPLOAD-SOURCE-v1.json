@@ -1,0 +1,17 @@
+{
+  "identity":"r17-animation-upload-source/1",
+  "status":"FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases":["P88-02-C1","P88-02-C3","P88-02-C4"],
+  "delivery":"Add player.diagnostics.animation-source to session15, current RUNNING or CLOSED owner only, shared source-read slot. Exact semantic animation/skin/mesh IDs plus sourceSha256/meshSha256 from events2; role animation or mesh. No caller path, directory search, native pipe, retry or inferred causal attribution.",
+  "mapping":"Current game-project/10 manifest explicitly selects native-scene-animation/2 or /3 skins. Native-animation-skins/1 entries matching skinId and sourceSha256 must resolve to one unique portable animation source path (repeated instance bindings to that same path are permitted). Source schema1.0-1.3 animationId and exactly one skinId must bind meshId; catalog3 must contain exactly one matching mesh with raw meshSha256 and OBJ/GLB path. Verify BOTH current source and mesh bytes for either role. Re-read manifest, skins, source, catalog and mesh to reject changes observed across I/O. This establishes current mapping and raw membership, not full compiler/decoder admission, captured mapping authenticity, uploaded buffer hash, unique referrer or triggering edit.",
+  "bounds":{"targetAndCommandBytes":16384,"semanticIdUtf8Bytes":4096,"manifestBytes":1048576,"jsonBytes":4194304,"meshBytes":67108864,"readChunkBytes":65536,"skinSourcePathCharacters":240,"receiptBytes":32768,"completeMcpWireBytesIncludingLf":106496,"pendingSourceReads":1},
+  "acceptance":[
+    "Freeze actual service rejection before implementation, using event identity from a verified current SDK10 ordinary animation fixture and source snapshots.",
+    "Strict detached target, exact fields and generic semantic IDs; valid repeated same-path skin bindings; ambiguous paths, missing/duplicate source skins and catalog meshes, wrong versions/hash/kind, unsafe paths, junctions, malformed UTF8/JSON, changed bytes and I/O cancellation rejected. Exact file/receipt/wire boundaries plus one byte over. Both roles verify both files; no fabricated availability.",
+    "Actual human registry, source MCP and isolated application MCP consume actual events2 uploads and verify both roles running and closed; changed source/mesh/mappings rejected, old version/owner rejected. Shared source-family busy and retirement behavior, tool discovery and inherited image-source regression.",
+    "Workbench opens only reverified actual bytes, rejects late owner/project/document results, preserves unrelated unsaved buffers and revalidates closed history. Freeze before UI implementation and inspect actual Electron. Host completion alone does not satisfy this GUI requirement.",
+    "Targeted type/lint/real dependency guard, unchanged original48tasks192cases and24R17 STATIC_MAPPING_NOT_RUN cases. Native uploads reused only against unchanged binaries/Rust. Formal33/48, R16 dependency and second physical audio deferral remain."
+  ],
+  "qualification":"NOT_RUN",
+  "formalAdmission":false
+}

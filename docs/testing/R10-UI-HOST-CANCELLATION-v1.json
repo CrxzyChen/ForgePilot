@@ -1,0 +1,12 @@
+{
+  "revision": "r10-ui-host-cancellation/1",
+  "scope": "Host cancellation lifecycle; not Workbench or Player acceptance",
+  "cases": [
+    "Pre-aborted signal rejects before touching transport",
+    "Abort during open rejects only after transport close, even with a late success reply",
+    "Abort after ready rejects queued operations and reaches zero process residency",
+    "Abort listeners are removed on disposal and open failure"
+  ],
+  "evidence": "Injected transport for deterministic pending-open race; real native process for ready-session disposal",
+  "qualification": "NOT_RUN"
+}

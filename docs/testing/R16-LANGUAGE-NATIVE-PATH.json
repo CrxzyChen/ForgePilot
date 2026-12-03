@@ -1,0 +1,15 @@
+{
+  "identity": "r16-language-native-path/1",
+  "status": "FROZEN_BEFORE_CANDIDATE_MEASUREMENT",
+  "product": "studio/workspace/studio-language-service.ts",
+  "original": "artifacts/engine-functional/r16-language-native-path/original.ts",
+  "originalSha256": "89e2af8db22b66d5cceab46df6881bf8148c575dd69289fe450ca5e68a35beef",
+  "candidate": "artifacts/engine-functional/r16-language-native-path/candidate.ts",
+  "candidateSha256": "ae6b3441cddd36dbe200b1bebd2bf79d93306f91705484994c76ea6aa0657e1e",
+  "profile": "artifacts/engine-functional/r16-post-reply-allocation/run-fBoRxW/post-reply-allocation-analysis.json",
+  "scope": "Only textFiles traversal: resolved root plus actual readdir single native entry names allow one native separator prefix per directory instead of repeated path.join normalization per entry. Skip allocating nontext file paths. Caller-supplied paths and reference cache inputs retain native join. No file/path/content cache or enumeration/stat/hash/error changes.",
+  "before": "    const walk = (directory: string, prefix: string): void => {\n      for (const entry of readdirSync(directory, { withFileTypes: true })) {\n        if (entry.isDirectory() && EXCLUDED.has(entry.name)) continue;\n        const absolute = join(directory, entry.name);\n        if (entry.isDirectory()) {\n          walk(absolute, prefix + entry.name + '/');\n          continue;\n        }\n        if (!TEXT_EXTENSIONS.has(extname(entry.name).toLowerCase())) continue;\n        if (statSync(absolute).size > 4 * 1024 * 1024) continue;",
+  "after": "    const walk = (directory: string, prefix: string): void => {\n      // The root is resolved and readdir supplies single native entry names.\n      // Only this traversal joins trusted segments; caller paths still use join.\n      const nativePrefix = directory.endsWith(sep) ? directory : directory + sep;\n      for (const entry of readdirSync(directory, { withFileTypes: true })) {\n        if (entry.isDirectory()) {\n          if (EXCLUDED.has(entry.name)) continue;\n          walk(nativePrefix + entry.name, prefix + entry.name + '/');\n          continue;\n        }\n        if (!TEXT_EXTENSIONS.has(extname(entry.name).toLowerCase())) continue;\n        if (statSync(nativePrefix + entry.name).size > 4 * 1024 * 1024) continue;",
+  "adoptionGate": "Exact old/new search/diagnostics/reference/path IO parity, fresh mutations,size/errors,actual directory-junction semantics and caller path normalization. Original regressions. Six isolated Node parents AB/BA/AB on original neutral30warmreferencequeries. Adopt only if median estimated allocation decreases >=10 percent and all values match; no RSS claim.",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/check-worker-ack-mixed.mjs');let code=readFileSync(source,'utf8');
+const before='prepareBeforeAck:true,createWorker:';assert.equal(code.split(before).length,2);code=code.replace(before,'prepareBeforeAck:true,drawBeforeAck:true,createWorker:');
+code=code.replace("'worker-ack-mixed','CURRENT_PRIVATE_OPT_IN_MIXED_PIXELS_AND_VIEW_ONLY_IDENTITY'","'worker-held-mixed','HELD_CAPABILITY_MIXED_PIXELS_AND_VIEW_ONLY_IDENTITY'");
+code=code.replace('[import.meta.filename,source,hostSource,host,','['+[import.meta.filename,source,resolve('docs/development/contracts/N08-WORKER-HELD-BACKBUFFER.json')].map(p=>JSON.stringify(p)).join(',')+',import.meta.filename,source,hostSource,host,');
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/worker-held-mixed-adapter-')),generated=join(out,'check.mjs');writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sha256:hashFile(source),before,generated,generatedSha256:hashFile(generated)},null,2));await import(pathToFileURL(generated).href);

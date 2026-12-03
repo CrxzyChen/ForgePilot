@@ -1,18 +1,11 @@
+import { temporaryFixture } from './test-support/run-storage.mjs';
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import {
-  assertReleaseSourceUnchanged,
-  captureReleaseSource,
-  qualifyReleaseSource,
-  releaseGit,
-  releaseSourcePath,
-} from './release-source-provenance.mjs';
+import { assertReleaseSourceUnchanged, captureReleaseSource, qualifyReleaseSource, releaseGit, releaseSourcePath } from './release-source-provenance.mjs';
 import { prepareReleaseSource } from './prepare-release-source.mjs';
 
-const parent = join(process.cwd(), 'artifacts');
-mkdirSync(parent, { recursive: true });
-const fixture = mkdtempSync(join(parent, 'release-source-gate-'));
+const fixture = temporaryFixture('release-source-gate');
 releaseGit(fixture, ['init', '-q']);
 releaseGit(fixture, ['config', 'core.autocrlf', 'false']);
 writeFileSync(join(fixture, '.gitignore'), 'artifacts/\n.env*\n');

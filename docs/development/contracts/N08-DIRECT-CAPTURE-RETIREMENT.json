@@ -1,0 +1,44 @@
+{
+  "identity": "n08-direct-capture-retirement/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "baseline": [
+    {
+      "path": "artifacts/engine-product/N08/host-services-verification-wrtfafpx/service-ordinary-results.json",
+      "sha256": "3109a59bd1b46787e2f7ec609fdd157a3a360fb1bda464379fd6ce63b2652cf4"
+    },
+    {
+      "path": "artifacts/engine-product/N08/host-services-verification-w_gp4w0d/service-ordinary-results.json",
+      "sha256": "a26e421bd032d05e577db07913dc30e6a6fed91a24b85b91ce011da0ab693671"
+    },
+    {
+      "path": "artifacts/engine-product/N08/host-services-verification-w_gp4w0d/after/window/stdout.txt",
+      "sha256": "d516fa68fdba6b5e606456e1db408a1597aca73db9c0a2c8fc500aab89de64c8"
+    },
+    {
+      "path": "crates/player/src/render_service_owner.rs",
+      "sha256": "e22ad6244d037e8991e9201581e4fbb9faa929dcb3c28f77b924548cc934c930"
+    },
+    {
+      "path": "crates/player/src/main.rs",
+      "sha256": "ebf92f82b0d920fb268f1be4c96dfd8fecb7b84d0d105219c8462f9fb5570ada"
+    },
+    {
+      "path": "crates/player/src/complete_frame_profile.rs",
+      "sha256": "5c61b0c52d2bad92f26fa130dece1ae30206fe4dd17ca750e9eee0c55407c189"
+    },
+    {
+      "path": "scripts/engine-product/verify-native-host-observation.py",
+      "sha256": "ab0428e7a1e5b8de8700e268aa6e4951921d6bee308b662c94a4a7d0d5c51551"
+    }
+  ],
+  "observedFailure": "Two ordinary 4200-frame captures retain 0.0333/0.0300ms unpresented context CPU at shutdown; unchanged join requires zero discarded intervals. Neutral fixture UI is Combined + Tick and legitimately changes every Tick.",
+  "rule": "For a finite presentation collection only, request one reliable end-of-context boundary before the final presentation. Window closes context admission before new capture work starts; render consumes already-admitted context and deferred admission CPU, then finishes the last presentation. Normal Tick and rendering never require this ACK. Manual cancel/failure still accounts unpresented work as explicit discard.",
+  "invariants": [
+    "Do not relax original CPU/GPU/presentation association or conservation assertions.",
+    "Do not omit costs or relabel a discarded callback as a successful presentation.",
+    "Do not remove the fixture per-Tick UI changes or modify its load.",
+    "The final barrier is lifecycle-only, bounded by the existing collection watchdog; close/failure can retire without receiving a late ACK.",
+    "Same-value UI patches still validate, but publish context only when the retained visual state actually changes."
+  ],
+  "verification": "NOT_RUN"
+}

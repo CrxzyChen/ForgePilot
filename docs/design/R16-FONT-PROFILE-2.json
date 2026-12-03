@@ -1,0 +1,15 @@
+{
+  "identity": "r16-font-profile/2",
+  "frozen": true,
+  "ownerAuthorization": "2026-10-07: owner authorized obtaining a new font and offered a200%DPI environment. Retain the declared replacement policy.",
+  "supersedesFontIdentityOnly": ["docs/design/R16-TARGET-SOURCE-SEMANTICS.json#/font", "docs/design/R16-DELIVERY-CONTRACT.json#/uiBundle/font"],
+  "profile": "ai-game-sans-sc/1",
+  "font": {"id": "font:noto-sans-sc", "sha256": "b8d7a285f42eaba2878dc9555a25b8fea229635824a002afd834f5ffc2baecb1", "bytes": 17834600, "weight": 400},
+  "file": "third-party/ai-game-sans-sc/AIGameSansSC.ttf",
+  "family": "AI Game Sans SC",
+  "semanticIdentity": "Keep the semantic resource key; SHA256 identifies the new content version. Old compiled font descriptors and old font bytes must reject under this current runtime profile; no runtime auto-fallback to the old font. The original source font remains available to unchanged legacy internal consumers.",
+  "behavior": "Original authored/state text stays authoritative. Both hosts render each unsupported scalar as realU+FFFD only when missingGlyph=replacement, with one diagnostic per distinct missing scalar per node. Explicit reject still errors. Reject batches atomically; diagnostics and derived render text change only after successful state admission. Unchanged frames, scrolling and resizing must not duplicate diagnostics. Per-node256distinct-missing-scalar capacity remains enforced.",
+  "coverage": "Prepared candidate retains all30890original mappings and31036original glyphs and adds realU+FFFDglyph31036. Release naming changes onlyname/head tables. Original CJK/Latin regular400metrics and rendered masks must remain equal; new replacement must have ink.",
+  "acceptance": ["pinned identity and both licenses", "full scalar coverage agrees in actual Studio/Player parsers", "actual replacement rendering and explicit reject in both hosts", "atomic invalid batch and diagnostic retirement", "current compiler/resource admission rejects stale font identity", "targeted relevant UI/resource regressions"],
+  "limits": "This is a font-profile revision, not R16 acceptance, a new SDK, OS font installation or publication. Physical200%DPI, devices, GPU and RSS gates retain original requirements and failures. Historical frozen contracts and evidence are retained."
+}

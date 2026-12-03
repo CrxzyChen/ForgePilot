@@ -1,0 +1,18 @@
+{
+  "identity": "n08-committed-presentation-borrow/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "before": "artifacts/engine-product/N08/committed-presentation-borrow-before-a9zr2c5e/result.json",
+  "scope": "Trusted runtime committed presentation reads controller/action/deformation scalar values by immediate immutable world borrow. Preserve public detached observe_components, active-system inspect_component, SDK/protocol/Player ownership boundaries. No caches or stored borrowed state.",
+  "invariants": [
+    "One addressed O(log N) read, no world enumeration, allocation or JSON clone; return lifetime tied to world immutable borrow.",
+    "Reject closed/active transaction/system scope before semantic-key validation. Preserve missing and disabled/type distinctions and committed observation value byte limit.",
+    "Keep all controller/action/deformation decoders, actor/source/tick checks, dynamic pose/affine/IK/numeric checks, frame admission, authoritative ordering, failure behavior and physical restore unchanged.",
+    "No Game SDK capability or public runtime protocol change, no Player direct world dependency."
+  ],
+  "verification": [
+    "World borrow/owned observation parity for missing/disabled/type/nested values; actual storage pointer identity, owned independence, transaction/scope/closed/key rejection and postcommit/rollback reads.",
+    "Original runtime pose/compound/session tests; old frozen executable versus new executable real32actor600Tick complete observations/render/audio/UI and physical saves; failures/ignores retained.",
+    "Current Studio/Player Release receipts and ordinary1198object mixed window without diagnostics; record failed gate honestly."
+  ],
+  "limits": "No reduction in workload,60Hz or100ms protection; wall residual is not CPU attribution. Hearing/admin/device holds persist. No installation/publication."
+}

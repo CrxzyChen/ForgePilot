@@ -1,0 +1,20 @@
+{
+  "identity": "studio-gpu-native-heap-attribution/1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "task": "N08-01",
+  "candidate": "artifacts/engine-functional/r16-memory-amendment-workbench/run-sdPmFi/candidate.json",
+  "failure": "artifacts/engine-product/N08/studio-startup-memory-matrix-y4_96ra3/result.json",
+  "allocatorDiagnostic": "artifacts/engine-product/N08/studio-compositor-residual-sgUFKD/gpu-allocation-analysis.json",
+  "question": "Identify sampled live GPU native allocation stacks behind residual allocator growth, with the integrated compositor policy unchanged. The nine-bracket allocator diagnostic confirms DPI 2 tile holdings 117.390625/123.6640625/123.6640625 MiB within 128 MiB and fixed visible 53.40625 MiB; GPU malloc grows 8479489 bytes while Skia remains approximately stable. These overlapping views do not completely decompose the failed uninstrumented GPU growth.",
+  "options": {"mode": "gpu", "samplingRate": 65536, "stackMode": "native-with-thread-names"},
+  "boundaries": [6, 7, 8, 18, 19, 20, 36, 37, 38],
+  "preflight": "In a separate actual installed Electron process, enable native GPU profiling after app readiness and before allocation-producing canvas work. Use the existing nine separately sealed trace collector. Require one complete ordinary allocator dump group plus exactly one GPU heaps_v2 event whose ID matches the requested dumpGuid, with nonempty allocation rows and module maps in every trace; keep the existing controlled provider failure test. API existence alone does not prove runtime collection.",
+  "exportAssociation": "The initial actual preflight run-iiFD3W collected all nine traces but failed its original one-group assertion: installed Electron exports sampled heaps under the requested GUID and ordinary allocators under a separate exporter ID/time. Preserve that failure and exact original script/contract snapshots. Validate each provider group independently in its single-request sealed trace; never correlate by nearest time or merge their overlapping allocation sizes.",
+  "collection": "Only after preflight, enable the fixed options before the original 39-lifetime loop of the failed actual native-bootstrap Workbench actor. Preserve all forty assertions, 4680 changing composed captures, audio32, DPI transitions, project/source changes and exit checks. The only added behavior is the profiler and the nine existing diagnostic boundaries. No new product change, forced GC, cache clear, extra warmup or numeric qualification.",
+  "bounds": "Nine traces maximum, each 32 MiB; 1 MiB stream reads; 15-second command/seal limits and original 1200-second workload watchdog. Missing heap tables, changed PID/birth, missing module maps or failed original work remain INCOMPLETE/FAIL. No smaller workload substitution counted as original workload success.",
+  "symbols": "Use the existing local electron-v44.1.1-win32-x64-symbols.zip only when its recorded SHA256 and MODULE identity exactly match the live Electron image's process_mmaps. Preserve external-module offsets, unresolved PCs, allocation rows and native thread names; do not invent symbol resolution.",
+  "analysis": "Allocation rows are disjoint weighted samples, not exact allocations or Windows private bytes. Match stable symbolized stack/type/allocator identities across all same-DPI brackets; do not sum inclusive stacks. Compare actual exposed allocator totals separately. Late-enabled profiling omits preexisting allocations and sample estimates include uncertainty. Keep all raw traces and negative deltas.",
+  "references": ["https://www.electronjs.org/docs/latest/api/structures/enable-heap-profiling-options", "https://www.electronjs.org/docs/latest/api/content-tracing"],
+  "qualification": "DIAGNOSTIC_ONLY",
+  "limitations": ["Profiler overhead is not qualified; sampled diagnostics cannot replace the failed uninstrumented matrix.", "Original numeric failure and all historical failures remain. No unchanged numeric rerun, installation, publication or active-client replacement."]
+}

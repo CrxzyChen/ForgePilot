@@ -1,0 +1,19 @@
+{
+  "identity": "r16-player-precise-clock/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "originalCase": "P85-02-C1",
+  "baseline": "D:\\game-creator\\artifacts\\engine-functional\\r16-current-player-signal\\prepared-3jvtf440\\clock-baseline.json",
+  "baselineSha256": "b092d92ad307a8d494006fe7aa074f6a586d10fc3c2a57cb2bd367628c4ef655",
+  "change": "Only the external Player capture clock_bridge UTC reads use GetSystemTimePreciseAsFileTime, matching the existing Studio bridge. QueryPerformanceCounter stays between two actual UTC calls. Retain all samples, original 1ms maximum bracket and offset-spread thresholds, six fixed 700-Tick runs, all source/control actions and fifteen original signal assertions. No post-hoc timestamp correction or resampling until passing.",
+  "originalHelper": {
+    "path": "scripts/engine/capture-r16-player-audio-journey.py",
+    "sha256": "58e6856d84359e50e4ff26cf778e1bff23e64c748774201c48748567400d83bf"
+  },
+  "implementation": "Versioned private generated helper; original helper and raw failures stay unchanged.",
+  "preflight": "Bind high-resolution API name and Python identity; verify generated helper differs only in UTC API setup/calls and metadata. Freeze before any device capture.",
+  "acceptance": "All six fixed original arms must pass and close normally; original lifecycle-v2 control assertions and negative controls retained. A failed new arm remains failed.",
+  "limits": [
+    "Measurement repair only; no engine performance or memory claim.",
+    "Second physical endpoint remains deferred."
+  ]
+}

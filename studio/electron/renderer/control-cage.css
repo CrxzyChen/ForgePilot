@@ -1,0 +1,123 @@
+.control-cage-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.control-cage-overlay svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.dense-control-cage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  touch-action: none;
+}
+.dense-control-cage:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+.dense-cage-marker {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%);
+  background: var(--accent);
+  border: 1px solid var(--text);
+  pointer-events: none;
+}
+.control-cage-overlay line,
+.control-cage-overlay .control-cage-wire {
+  stroke: var(--muted);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+.control-cage-overlay .control-cage-wire {
+  fill: none;
+}
+.control-cage-overlay line[data-selected='true'],
+.control-cage-overlay .control-cage-wire[data-selected='true'] {
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 1;
+}
+.control-cage-overlay .control-cage-edge-hit {
+  stroke: transparent;
+  stroke-width: 16;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.control-cage-overlay .control-cage-edge-hit:focus-visible {
+  stroke: var(--accent-soft);
+  outline: 1px solid var(--accent);
+}
+.control-cage-overlay .control-cage-face {
+  fill: transparent;
+  stroke: transparent;
+  pointer-events: all;
+  cursor: pointer;
+}
+.control-cage-overlay .control-cage-face:hover,
+.control-cage-overlay .control-cage-face[aria-pressed='true'] {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+.control-cage-overlay .control-cage-face:focus-visible {
+  outline: 1px solid var(--accent);
+}
+.control-cage-overlay [aria-disabled='true'] {
+  pointer-events: none;
+  cursor: default;
+}
+.control-cage-vertex {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: move;
+  touch-action: none;
+}
+.control-cage-vertex::after {
+  content: '';
+  position: absolute;
+  inset: 11px;
+  border: 1px solid var(--text);
+  background: var(--surface);
+  border-radius: 2px;
+}
+.control-cage-vertex:hover::after,
+.control-cage-vertex[aria-pressed='true']::after,
+.control-cage-vertex:focus-visible::after {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.control-cage-vertex:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 0;
+}
+.control-cage-vertex:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.control-cage-message {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 4px 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 10px;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}

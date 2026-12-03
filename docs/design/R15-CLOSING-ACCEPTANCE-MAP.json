@@ -1,0 +1,388 @@
+{
+  "identity": "r15-closing-acceptance-map/1",
+  "parent": "r15-render-animation/1",
+  "task": "P83-02",
+  "status": "CASE_MAPPING_NOT_RESULT",
+  "prerequisites": [
+    "P81-01",
+    "P81-02",
+    "P82-01",
+    "P82-02",
+    "P83-01"
+  ],
+  "originalProofs": [
+    {
+      "task": "sprite-source-gpu",
+      "command": "scripts/engine/check-r15-sprite-source-gpu.ts",
+      "cases": [
+        "same64-sprite-source-actual-player-window-and-studio-linear-gpu-pixels-cache-and-rebuild"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\sprite-source-gpu\\run-E9l32T\\result.json"
+    },
+    {
+      "task": "selected-full-camera",
+      "command": "scripts/engine/check-r15-selected-full-camera.ts",
+      "cases": [
+        "default1_9-full512static32actors-four-part-residency-two-host-pixels-and-release"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\selected-full-camera\\run-nSM9rC\\result.json"
+    },
+    {
+      "task": "material-features",
+      "command": "scripts/engine/check-r15-material-features.ts",
+      "cases": [
+        "ordinary-source-two-host-imported",
+        "ordinary-source-two-host-mirror",
+        "ordinary-source-two-host-mask-shadow",
+        "ordinary-source-two-host-toon-bands",
+        "ordinary-source-two-host-mr-channels"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\material-features\\run-dKSPt7\\result.json"
+    },
+    {
+      "task": "material-image-delivery",
+      "command": "scripts/engine/check-r15-material-image-delivery.ts",
+      "cases": [
+        "ordinary-selected-image-SDK-save-new-process-independent-Player-and-detached-negatives",
+        "actual-surface-and-EngineViewport-native-image-model-workers-linear-material-pixels-and-release",
+        "actual-device-linear-versus-srgb-sampling-warm-source-scalar-binding-reuse-and-release"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\material-image-delivery\\run-5sYrQ1\\result.json"
+    },
+    {
+      "task": "linear-frame-delivery",
+      "command": "scripts/engine/check-r15-linear-frame-delivery.ts",
+      "cases": [
+        "fresh512-SDK-save-independent-Player-current-linear-viewport-cull-and-immutable-Player-pixels",
+        "fresh-off-camera-caster-keeps-visible-shadow-linear-two-host-mask-and-hide-return"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\linear-frame-delivery\\run-AFbPut\\result.json"
+    },
+    {
+      "task": "render-policy",
+      "command": "scripts/engine/check-r15-render-policy.ts",
+      "cases": [
+        "detached-four-point-one-directional-normalized-affine-and-explicit-selection",
+        "actual-pbr-toon-opaque-mask-resources-and-independent-values",
+        "structured-light-shadow-selection-capacity-and-finite-gpu-negatives"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\render-policy\\run-hugq2n\\result.json"
+    },
+    {
+      "task": "material-delivery",
+      "command": "scripts/engine/check-r15-material-delivery.ts",
+      "cases": [
+        "actual-ten-field-source-sdk-save-new-process-independent-player-and-unchanged-parts",
+        "source-malformed-unknown-missing-range-enum-color-mask-and-undeclared-images-reject",
+        "independent-player-weakened-material-descriptor-and-bad-data-reject",
+        "sdk-valid-mask-on-non-uv-cube-fails-post-commit-with-terminal-host-and-independent-player"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\material-delivery\\run-dAIFV8\\result.json"
+    },
+    {
+      "task": "camera-delivery",
+      "command": "scripts/engine/check-r15-camera-delivery.ts",
+      "cases": [
+        "fresh-sdk-camera-changes-static-list-reuse-player-parity-and-checkpoint-rebuild",
+        "strict-camera-source-primary-and-player-schema-negatives",
+        "relational-camera-failure-after-committed-sdk-tick-is-terminal-in-both-hosts"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\camera-delivery\\run-0aXuVI\\result.json"
+    },
+    {
+      "task": "point-light-delivery",
+      "command": "scripts/engine/check-r15-point-light-delivery.ts",
+      "cases": [
+        "fresh-selected-source-ordinary-sdk-studio-and-player-committed-light-parity",
+        "explicit-selection-no-factory-fallback-and-invalid-source-or-player-schema-reject",
+        "selected-scene-catalog-admits-every-entry-and-rejects-mixed-or-downgraded-entry",
+        "original-tests-and-pending-parent-targets-remain-explicit"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\point-light-delivery\\run-cIZLKE\\result.json"
+    },
+    {
+      "task": "sprite-delivery",
+      "command": "scripts/engine/check-r15-sprite-delivery.ts",
+      "cases": [
+        "sprite-input-corners-match-top-origin-pivot-and-full-affine",
+        "fresh64-source-ordinary-sdk-player-parity-save-hierarchy-texture-and-static-reuse",
+        "strict-source-decoded-atlas-image-and-player-dynamic-schema-negatives",
+        "post-commit-relational-or-region-failure-never-publishes-old-current-frame"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\sprite-delivery\\run-jxLUaD\\result.json"
+    },
+    {
+      "task": "shape-admission",
+      "command": "scripts/engine/check-r15-shape-admission.ts",
+      "cases": [
+        "selected-engine-schema-source-negatives-including-dormant-unknown-shapes",
+        "ordinary-SDK-caught-invalid-values-and-batch-are-atomic-with-save-and-independent-player",
+        "independent-player-rejects-missing-expanded-or-weakened-selected-shape-rules",
+        "uncaught-invalid-SDK-shape-preserves-failed-session-and-restores-without-silent-continuation"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\shape-admission\\run-grihRy\\result.json"
+    },
+    {
+      "task": "studio-device-query-lifecycle",
+      "command": "scripts/engine/check-r15-studio-device-query-lifecycle.ts",
+      "cases": [
+        "same-full512_32x4-nine-current-walk-ticks-debug-profiler-progress"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\studio-device-query-lifecycle\\run-9e109m\\result.json"
+    },
+    {
+      "task": "studio-gpu-timer-default",
+      "command": "scripts/engine/check-r15-studio-gpu-timer-default.ts",
+      "cases": [
+        "same-full512_32x4-nine-current-walk-ticks-debug-profiler-progress"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\studio-gpu-timer-default\\run-COn3pQ\\result.json"
+    },
+    {
+      "task": "studio-sprite-frames",
+      "command": "scripts/engine/check-r15-studio-sprite-frames.ts",
+      "cases": [
+        "ordinary-engine-viewport-real-hash-decoder-image-reuse-pivot-pick-and-resource-release"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\studio-sprite-frames\\run-ihLjUE\\result.json"
+    },
+    {
+      "task": "player-sprite-frames",
+      "command": "scripts/engine/check-r15-player-sprite-frames.ts",
+      "cases": [
+        "ordinary-release-player-full512_32x4-120warm600frames-three-repetitions"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\player-sprite-frames\\run-wKZz0i\\result.json"
+    },
+    {
+      "task": "studio-selected-full-cadence",
+      "command": "scripts/engine/check-r15-selected-studio-full-cadence.ts",
+      "cases": [
+        "real-viewport1_2_4-actor-parts-latest-pose-settle-static-no-work-and-release"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\studio-selected-full-cadence\\run-CYywhP\\result.json"
+    },
+    {
+      "task": "player-full-cadence",
+      "command": "scripts/engine/check-r15-player-full-cadence.ts",
+      "cases": [
+        "ordinary-full512_32x4-player-distance-cadence-1",
+        "ordinary-full512_32x4-player-distance-cadence-2",
+        "ordinary-full512_32x4-player-distance-cadence-4"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\player-full-cadence\\run-CsOuPQ\\result.json"
+    },
+    {
+      "task": "studio-frame-after",
+      "command": "scripts/engine/check-r15-studio-frame-after.ts",
+      "cases": [
+        "actual-production-react-default-viewport-full512_32x4-120warm600raf-handler-samples-three-repetitions"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\studio-frame-after\\run-E8pOKo\\result.json"
+    },
+    {
+      "task": "studio-gpu-pass-after",
+      "command": "scripts/engine/check-r15-studio-gpu-pass-after.ts",
+      "cases": [
+        "actual-production-react-default-viewport-full512_32x4-120warm600raf-handler-samples-three-repetitions"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\studio-gpu-pass-after\\run-qQMB0P\\result.json"
+    },
+    {
+      "task": "selected-release-frames",
+      "command": "scripts/engine/check-r15-selected-release-frames.ts",
+      "cases": [
+        "ordinary-release-player-full512_32x4-120warm600frames-three-repetitions"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\selected-release-frames\\run-wE7QVC\\result.json"
+    },
+    {
+      "task": "controller-project-admission",
+      "command": "scripts/engine/check-r15-controller-project-admission.ts",
+      "cases": [
+        "fresh512static32actors-four-parts-strict-compiler-source7-and-actual-runtime-open",
+        "engine-schema-overrides-missing-disabled-stale-state-and-foreign-body-negatives-reject",
+        "uninstalled-window-and-player-hosts-reject-instead-of-basic-animation-fallback",
+        "cold-export-closure-includes-controller-base-animation-and-real-mesh-files-and-rejects-drift",
+        "strict-full-selection-and-actual-runtime-resource-graph-state-negatives-reject-before-ticks",
+        "fresh-compiled-full-controller-direct-and-worker-host-queues-advance-and-observe-owned-poses"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\controller-project-admission\\run-H94lNr\\result.json"
+    },
+    {
+      "task": "controller-studio-host",
+      "command": "scripts/engine/check-r15-controller-studio-host.ts",
+      "cases": [
+        "fresh512static32actors-four-parts-direct-and-worker600tick-committed-render-packets-complete-restore",
+        "actual-process-one-pose-observation-per-presented-batch-headless-zero-and-uninstalled-port-rejection",
+        "strict-schema-pose-resource-version-and-late-actor-pins-negative-packets-never-publish",
+        "worker-delta-preserves-static-identities-controller-packet-removal-and-malformed-packet-atomicity",
+        "malformed-late-actor-after-actual-committed-tick-fails-session-and-suppresses-current-and-old-frame",
+        "explicit-alternate-controller-scene-direct-and-worker-start-preserves-selected-resource-identity"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\controller-studio-host\\run-h9BX3C\\result.json"
+    },
+    {
+      "task": "controller-studio-resources",
+      "command": "scripts/engine/check-r15-controller-studio-resources.ts",
+      "cases": [
+        "actual-normal-owner-resource-workers-seven-file-closure-four384corner-geometry-and-private-resident-plans",
+        "actual-controller-cold-worker-foreign-pins-and-current-seven-file-receipt-drift-reject",
+        "normal-loader-undeclared-foreign-controller-and-cancelled-late-worker-results-do-not-publish",
+        "actual-cold-worker-resolves-full-controller-from-fixed-alternate-scene-catalog-with-basic-default"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\controller-studio-resources\\run-jMTAd7\\result.json"
+    },
+    {
+      "task": "controller-model-gpu",
+      "command": "scripts/engine/check-r15-controller-model-gpu.ts",
+      "cases": [
+        "actual-controller3-source7-four-glb-corner-resources-and-owned-pose-frame-to-real-gpu-model-transaction"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\controller-model-gpu\\run-DRt6a0\\result.json"
+    },
+    {
+      "task": "controller-attachment-admission",
+      "command": "scripts/engine/check-r15-controller-attachment-admission.ts",
+      "cases": [
+        "source2-strict-semantic-hierarchy-matrix-writer-budget-and-old-selection-negatives",
+        "independently-loaded-player-policy-selection-links-and-cold-resource-revision-reject",
+        "actual-guest-transform-write-is-engine-owned-and-failed-session-remains-terminal"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\controller-attachment-admission\\run-cIhUuj\\result.json"
+    },
+    {
+      "task": "controller-attachment-journey",
+      "command": "scripts/engine/check-r15-controller-attachment-journey.ts",
+      "cases": [
+        "normal32x4-exact-joint15-affine-socket600tick-marker-times-root-driver-and480complete-save-continuation"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\controller-attachment-journey\\run-VZvvyd\\result.json"
+    },
+    {
+      "task": "controller-attachment-lifecycle",
+      "command": "scripts/engine/check-r15-controller-attachment-lifecycle.ts",
+      "cases": [
+        "ordinary-thirtytwo-followers-real-studio-resize-context-loss-and-independent-player-device-destroy",
+        "ordinary-reopen-explicit-local-matrix-revision-invalidates-full-save-and-stale-source-hash-rejects",
+        "detached-studio-projection-late-affine-failure-preserves-entire-previous-publication"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\controller-attachment-lifecycle\\run-z4vSEY\\result.json"
+    },
+    {
+      "task": "controller-partition",
+      "command": "scripts/engine/check-r15-controller-partition.ts",
+      "cases": [
+        "explicit-content2-single1536-and-current-content1-four384-normal-compiler-actual-topology-strict-negatives",
+        "same600-authoritative-journey-full480physics-restore-normal-studio-workers-and-player-one-four-raw-frames",
+        "actual-resident-one-four-same49152-corners-ten-full-and27cadence-epochs-no-material-multiplied-decision-palette"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\controller-partition\\run-UTQbtC\\result.json"
+    },
+    {
+      "task": "controller-studio-cadence",
+      "command": "scripts/engine/check-r15-controller-studio-cadence.ts",
+      "cases": [
+        "normal-full32actors-four-parts-distance1_2_4-settle-resident-resource-device-rebuild-and-release"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\controller-studio-cadence\\run-jSN82t\\result.json"
+    },
+    {
+      "task": "controller-player-lifecycle",
+      "command": "scripts/engine/check-r15-controller-player-lifecycle.ts",
+      "cases": [
+        "normal14-complete-480physical-checkpoint120tick-continuation-equality-and-sdk-full-basic-full-same-device-cold-version-main-shadow"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\controller-player-lifecycle\\run-oo5k9F\\result.json"
+    },
+    {
+      "task": "controller-player-paused",
+      "command": "scripts/engine/check-r15-controller-player-paused.ts",
+      "cases": [
+        "normal-default-window-paused-cold-and-four-single-step-cadence4-gpu-publication-without-continuous-smoke-redraw-or-idle-loop"
+      ],
+      "originalReceipt": "artifacts\\engine-functional\\R15\\controller-player-paused\\run-yK6pDU\\result.json"
+    }
+  ],
+  "performanceProofs": {
+    "controller-runtime-process": 3,
+    "controller-qualified-studio-frames": 1,
+    "controller-qualified-player-frames": 1,
+    "studio-process-counter-window": 1,
+    "controller-player-window-process": 1,
+    "controller-studio-input-pixel": 1,
+    "controller-player-input-pixel": 1,
+    "studio-same-host-cycles": 1,
+    "player-same-process-cycles": 4,
+    "software-backend-images": 10,
+    "software-shadow-masks": 11
+  },
+  "selection": "Newest attempted report wins, including failures. Baseline receipts verify immutable source snapshots; all current implementation and performance sources, binaries and raw artifacts must hash-match. Original constituent case identities are frozen from the pre-adapter refresh selection, not inferred from a later PASS.",
+  "budgets": "Use unchanged R15-RENDER-ANIMATION-CONTRACT values and frozen domain measurement contracts. RuntimeCPU8 belongs to Runtime; complete frameCPU16.7 to both renderers; RSS and warm/post-cycle use declared owned groups. Whole Player/Studio CPU and OS driver allocation diagnostics are retained with their measured failures; they do not redefine RuntimeCPU or owned GPU payload. PhysicalVRAM, keyboard/photon, stableFPS and long duration remain R18.",
+  "cases": {
+    "P83-02-C1": "All20 prerequisite cases and31 original constituent commands/case identities, no failures/skips/changed inputs; baseline is provenance only.",
+    "P83-02-C2": "Numeric frozen work/performance budgets:18 Runtime processes;3x600 completeCPU/GPU each renderer plus3 concurrent Studio windows and3 full720source Player windows;360 real input transitions per host and cold/close;9 surviving-process reopen growth each host;20 independent full-color and20 shadow comparisons.",
+    "P83-02-C3": "Current Rust actual named coverage,261 original library identities,112 original ignored cases remain unaccepted; current evidence source/binary/artifact identities, retained failure baseline and negative/lifecycle evidence.",
+    "P83-02-C4": "Layered selected engine/compiler/guest/Studio/Player delivery matrix and explicit unsupported ranges; documents/checklist/roadmap/board update only after evidence. Owner confirmation remains separate."
+  },
+  "excluded": "No solver rollback, GPU driver physical residency, device hardware failure, whole autonomous game creation or stable60FPS claim.",
+  "performanceCases": {
+    "controller-runtime-process": [
+      "normal-source7-720tick-render-consumer-release-batch-1-process-budget-and-timing-equivalence",
+      "normal-source7-720tick-render-consumer-release-batch-4-process-budget-and-timing-equivalence",
+      "normal-source7-720tick-render-consumer-release-batch-8-process-budget-and-timing-equivalence"
+    ],
+    "controller-qualified-studio-frames": [
+      "normal-source7-release-runtime-default-owner-workers-production-viewport-three-reference-machine-frame-runs"
+    ],
+    "controller-qualified-player-frames": [
+      "normal-source7-sdk2-compiler13-default-release-worker-player-exact672drawables-complete-callback-accounting-three-reference-machine-runs"
+    ],
+    "studio-process-counter-window": [
+      "three-original-full-parent-runs-runtime-cpu-brackets-and-frame-rss-warm-close-budgets-must-pass"
+    ],
+    "controller-player-window-process": [
+      "normal-source7-sdk2-default-release-player-full-process-counter-identities-and-original-parent-budgets-three-reference-machine-runs"
+    ],
+    "controller-studio-input-pixel": [
+      "full512static32controller-parent-input-companion-three-live-studio-120transition-composed-marker-runs"
+    ],
+    "controller-player-input-pixel": [
+      "full512static32controller-parent-input-companion-three-release-player-120transition-composed-marker-runs"
+    ],
+    "studio-same-host-cycles": [
+      "default512static32controller-three-surviving-host-reopen-rss-growth-gpu-release-native-exit-and-identity-runs"
+    ],
+    "player-same-process-cycles": [
+      "diagnostic-source-reversal-original-dependencies-shaders-and-player-unchanged",
+      "same-surviving-player-full-parent-three-reopens-repetition-0",
+      "same-surviving-player-full-parent-three-reopens-repetition-1",
+      "same-surviving-player-full-parent-three-reopens-repetition-2"
+    ],
+    "software-backend-images": [
+      "independent-software-studio-player-full-parent-color-epoch-1",
+      "independent-software-studio-player-full-parent-color-epoch-121",
+      "independent-software-studio-player-full-parent-color-epoch-135",
+      "independent-software-studio-player-full-parent-color-epoch-241",
+      "independent-software-studio-player-full-parent-color-epoch-300",
+      "independent-software-studio-player-full-parent-color-epoch-301",
+      "independent-software-studio-player-full-parent-color-epoch-331",
+      "independent-software-studio-player-full-parent-color-epoch-421",
+      "independent-software-studio-player-full-parent-color-epoch-480",
+      "independent-software-studio-player-full-parent-color-epoch-600"
+    ],
+    "software-shadow-masks": [
+      "generated-observer-source-diff-only-color-clear-and-absolute-original-routing",
+      "independent-software-studio-player-shadow-mask-epoch-1",
+      "independent-software-studio-player-shadow-mask-epoch-121",
+      "independent-software-studio-player-shadow-mask-epoch-135",
+      "independent-software-studio-player-shadow-mask-epoch-241",
+      "independent-software-studio-player-shadow-mask-epoch-300",
+      "independent-software-studio-player-shadow-mask-epoch-301",
+      "independent-software-studio-player-shadow-mask-epoch-331",
+      "independent-software-studio-player-shadow-mask-epoch-421",
+      "independent-software-studio-player-shadow-mask-epoch-480",
+      "independent-software-studio-player-shadow-mask-epoch-600"
+    ]
+  }
+}

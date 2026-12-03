@@ -1,0 +1,19 @@
+{
+  "identity": "r17-addressed-diagnostic-refresh/1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "originalCases": ["P88-02-C1", "P88-02-C2"],
+  "commands": [
+    "scripts/engine/check-r17-diagnostic-return-v2.ts",
+    "scripts/engine/check-r17-diagnostic-parser-parity.ts",
+    "scripts/engine/check-r17-diagnostic-mcp-errors.ts"
+  ],
+  "requirements": [
+    "Run original actors and assertions without modification against current command/MCP source closure. Preserve actual before/after actor hashes, gate evidence and process logs.",
+    "Two aggregate/single-file budget cases reject in actual language service and registry without source writes; original one-MiB budget is unchanged.",
+    "Twelve parser selections retain exact original frozen parser rows, order, codes, messages and positions, including Unicode/CRLF and caller isolation.",
+    "Actual source MCP preserves addressed aggregate/selected budget errors, rejects invalid path types and subsequently returns 2000 exact selected rows.",
+    "Reuse current three-preset native replay script/system/file/Tick evidence by verified source applicability. This profile alone does not complete resource/field/build failure coverage or original-case acceptance."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

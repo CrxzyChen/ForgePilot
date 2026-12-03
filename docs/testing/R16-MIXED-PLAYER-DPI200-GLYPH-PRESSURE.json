@@ -1,0 +1,10 @@
+{
+  "identity": "r16-mixed-player-attached-dpi200-glyph-pressure/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "parents": ["docs/testing/R16-MIXED-PLAYER-GLYPH-PRESSURE.json", "docs/testing/R16-MIXED-PLAYER-DPI200-INPUT.json"],
+  "fontProfile": "docs/design/R16-FONT-PROFILE-2.json",
+  "scope": "Unchanged cold/pressure journeys: 3072 successive scalars, 120 identical warm writes, UI200/audio32. Move only owned windows to the attached actual192DPI monitor using the existing200% panel-placement wrapper. No display configuration changes.",
+  "assertions": "GetDpiForWindow192,2560x1440client,entire tested panel inside monitor work area. Preserve all original aggregate work,3072leaf paints,tick/frame coverage,retirement,audio and composed-image assertions. Audit the installed profile2 font, whose original glyph IDs and outlines are unchanged;3091unique cache keys,3090rasterizations,1043evictions,2048final entries,payload<=32MiB. No extra warm-write work.",
+  "limits": "Aggregate functional pressure only. No per-frame residency oracle,active-set capacity rejection,whole decorated-window fit,RSS,timing,endpoint or full-round qualification.",
+  "qualification": "NOT_RUN"
+}

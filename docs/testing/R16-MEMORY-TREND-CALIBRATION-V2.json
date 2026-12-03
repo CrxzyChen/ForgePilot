@@ -1,0 +1,21 @@
+{
+  "identity": "r16-memory-trend-calibration/2",
+  "status": "FROZEN_BEFORE_REPLACEMENT_CONTROL",
+  "parent": "docs/testing/R16-MEMORY-TREND-CALIBRATION.json",
+  "correction": "Separate workload replay timing from process-observer overhead. Version 1 incorrectly required the boundary AFTER an awaited external Python process to meet an absolute workload deadline; process startup can exceed that interval even when every capture and the pre-query phase boundary are on time.",
+  "failure": "artifacts/engine-functional/r16-memory-trend-calibration/pair-1-5rs96e_w/result.json",
+  "failureFacts": {
+    "idleCompletedRounds": 8,
+    "failedRound": 7,
+    "maximumCaptureStartLatenessMs": 41.28310000000056,
+    "beforeQueryBoundaryLatenessMs": 14.572100000005,
+    "activeObserverCallMs": 106.32050000000163,
+    "idleObserverCallMs": 536.8697000000102,
+    "postQueryBoundaryLatenessMs": 405.4493999999977
+  },
+  "preserves": "All original active lifecycle work/resource/close assertions, 9+30 rounds, three pairs, identical build/fixture/geometry/capture attempts, all raw records, same-PID/birth ownership, full sampled timeline and 250 ms capture-start/pre-query phase tolerance. Version 1's failed control remains failed; no numerical memory allowance changes.",
+  "timing": "Workload phase is openedAt through beforeCloseAt, before starting the external process-memory observation. Every capture-start and this phase-end deadline retain the original 250 ms bound. The later closedAt absolute minimum deadline is retained, but its lateness is reported separately as post-query timing, never silently counted as identical phase duration. Record the external observer call duration from original raw attempt timestamps. Full cycle wall-clock equality is not claimed.",
+  "activeReuse": "The version-1 active arm completed all 39 rounds and has unchanged exact sources, artifacts and required timing/geometry metadata. Reuse that complete arm and the already-frozen memory-independent schedule. A new independent idle parent collects the full 39 rounds under version 2. Do not restart the valid active workload or reuse eight partial idle rounds as a complete control.",
+  "qualification": "NOT_RUN",
+  "limits": "Observer overhead and idle/game content differ and remain explicit. This is reference calibration data, not a causal subtraction, acceptable positive slope, numeric tolerance or formal qualification. Other pairs and a separately frozen justified tolerance remain required."
+}

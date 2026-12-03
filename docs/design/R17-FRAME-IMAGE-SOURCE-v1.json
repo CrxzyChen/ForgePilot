@@ -1,0 +1,18 @@
+{
+  "identity":"r17-frame-image-source/1",
+  "status":"FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase":"P88-02-C1",
+  "selection":"New explicitly formatted native-player-frame-image-source-target/1 with role=image, semantic resource ID and raw content SHA-256. Add player.diagnostics.frame-source for session14 only; existing frame event/control/session response formats are unchanged. Verify while RUNNING or CLOSED, reject replaced sessions. Engine roles and font glyphs have no authoring-file claim and cannot use this command.",
+  "mapping":"Read current game-project/10 scripts/runtime.json and native-resource-catalog/3; require exactly one matching image ID and declared source hash and PNG/JPEG relative path. Check canonical containment, every path segment, symlink/reparse traversal, opened-file identity and metadata before/after bounded reads, exact bytes/hash, and manifest/catalog hashes after resource read. Receipt binds mapping, resolved path, bytes and target; this proves current file membership/bytes, not event authenticity, unique draw or causal authoring attribution.",
+  "bounds":{"targetBytes":8192,"manifestBytes":1048576,"catalogBytes":4194304,"imageBytes":67108864,"chunkBytes":65536,"verificationReturnBytes":16384,"binaryReadsInFlight":1},
+  "opening":"Explicit owner-bound Electron byte port re-verifies mapping and bytes, inspects PNG/JPEG through existing native bounded image inspector, then renderer rechecks receipt identity, target, mapping, resolved path and SHA-256 of copied detached bytes before creating a revocable object URL. Preserve dirty buffers and document generation before and after awaits; late replies and project retirement cannot install a document.",
+  "acceptance":[
+    "Retain real preimplementation command rejection and missing UI/open-port baseline before production edits.",
+    "Source controls: PNG/JPEG/generic semantic ID, current version, missing/duplicate/wrong-kind/hash/path membership, target shape/bounds, raw-byte changes, malformed or changed manifest/catalog, unsafe paths, symlinks, file replacement/read races, cancellation, exact byte limits; no decoder in metadata verification.",
+    "Human/source/private MCP ordinary UI2 window image record -> current source receipt while running and closed, stale session/project/source rejection, old sessions refused and normal process close; tool discovery and return limits.",
+    "Real Electron byte and renderer admission controls: bounded native image inspection, shared busy guard, changed bytes/mapping, untrusted receipt, actual detached-byte hash, cancellation/object URL lifecycle. Workbench image row opens current verified image; font/engine/unavailable rows cannot. Preserve dirty drafts, exact current image pixels, cache/owner retirement and existing source navigation behavior.",
+    "Targeted type/lint/UI and actual dependency guards; source/binary-bound evidence, failures/skips explicit, no installation or active client replacement. Keep formal33/48, original48tasks192cases, R17 mappings and R16 dependency; observer/performance/capacity qualification remains separate."
+  ],
+  "qualification":"NOT_RUN",
+  "formalAdmission":false
+}

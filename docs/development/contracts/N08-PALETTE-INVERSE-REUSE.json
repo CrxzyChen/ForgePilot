@@ -1,0 +1,38 @@
+{
+  "identity": "n08-palette-inverse-reuse/1",
+  "status": "FROZEN_BEFORE_LOCAL_EXECUTION",
+  "createdAt": "2026-10-20T06:01:45.619866+00:00",
+  "source": "D:\\game-creator\\studio\\animation\\native-controller-palette.ts",
+  "sourceSha256": "935941eaebc80a7d4abe027b0865597030adaab058cef66878b61c688771f51f",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-inverse-reuse-candidate-6k8262zv\\before-native-controller-palette.ts",
+  "candidate": "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-inverse-reuse-candidate-6k8262zv\\native-controller-palette.ts",
+  "candidateSha256": "6eb4e5993d2911762a358d8759e069ce291e94e1be218aed8631e5894c1a2078",
+  "edits": [
+    {
+      "before": "function matrix(value:unknown,validateInverseOnly=false):AnimationMatrix{",
+      "after": "function matrix(value:unknown,validateInverseOnly=false,validated?:AnimationMatrix):AnimationMatrix{"
+    },
+    {
+      "before": "  if(validateInverseOnly)assertAnimationMatrixInverse(copy,'/matrix');else invertAnimationMatrix(copy);",
+      "after": "  if(validateInverseOnly){\n    // The previous value is a successful private copy from this prepare call.\n    // Input admission and copying above still run, including custom read order.\n    let same=!!validated&&validated.length===16&&copy.length===16;\n    if(same)for(let lane=0;lane<16;lane++)if(!Object.is(copy[lane],validated![lane])){same=false;break;}\n    if(!same)assertAnimationMatrixInverse(copy,'/matrix');\n  }else invertAnimationMatrix(copy);"
+    },
+    {
+      "before": "this.#groups[0]!.boneIds.map(id=>[id,matrix(pose.boneWorlds[id],true)])",
+      "after": "this.#groups[0]!.boneIds.map((id,index)=>[id,matrix(pose.boneWorlds[id],true,priorWorlds[0]![index])])"
+    }
+  ],
+  "basis": "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-A8C4DQ\\capture-L2uneC\\demand-matrix-reuse-partial-analysis.json",
+  "method": "Reuse only complete inverse validity of exact16-lane Object.is-equal private matrix already validated and successfully composed in this prepare invocation. Reuse existing priorWorlds[0] storage, no new retainedcache/API. All supplied array/shape/finite checks and spreadcopy/readorder retained. Changed or non16 copies take original fullinverse assertion. Coldpath/originalinversefunction untouched; no cross-invocation state.",
+  "diagnostic": "Current baseline/candidate count actual inverse assertions and their nested walltime on32actor realfixture poses; instrumented modules only forwork/correctness. Separate uninstrumented bundles run fullprepare timings, including validation/copy/packing/report.",
+  "localGate": "Original3200palette byte comparisons,16invalidposes,2getter/negativezero cases,40workframes,heldframe/detachment/failure recovery; add customsome/iterator/changinggetter/reentrantcall differential. Recorded1partand4part median fullprepare improvement >=10percent on21alternatingrounds after80warmcalls. Preserve all-changing overhead and anyfailure.",
+  "ordinaryGate": "Only if locally eligible: original palette/controller/attachment regressions, Game/Scene pixels/pointer/idle/device/retirement, targetedtypes/lint. Adjacent original120input control andtwo candidates musteach<=100ms and<=control+5ms; thenproduction120and4200window afterexactpromotion. No installation/publication, noflicker settings unchanged.",
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\animation\\native-controller-palette.ts": "935941eaebc80a7d4abe027b0865597030adaab058cef66878b61c688771f51f",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-inverse-reuse-candidate-6k8262zv\\before-native-controller-palette.ts": "935941eaebc80a7d4abe027b0865597030adaab058cef66878b61c688771f51f",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\palette-inverse-reuse-candidate-6k8262zv\\native-controller-palette.ts": "6eb4e5993d2911762a358d8759e069ce291e94e1be218aed8631e5894c1a2078",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-A8C4DQ\\capture-L2uneC\\demand-matrix-reuse-partial-analysis.json": "81d8a4e4e5e2039efea7636dff82c6321ec27498453a8d012ff2aeabc5b08dea",
+    "D:\\game-creator\\studio\\engine-math\\animation-math.ts": "2eb9022be6a0e3578237b445ccc8bbbd2c184ba685eced5a4978b7f49fcc51e7",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-palette-inverse-reuse.py": "f56f56e759700f68b72a0d3bdf99f670b1d9bda9196aef26f4f595547b3b91e5"
+  }
+}

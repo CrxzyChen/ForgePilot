@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P61-01",
+  "revision": "native-physics-character-commit/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "cargo test --locked -p ai-game-physics --lib",
+  "requirements": [
+    "Provide an engine-only move_character_body operation which computes collision-corrected movement from the resident character body and applies exactly that correction using existing validated Pose commands.",
+    "Preserve the body's orientation and zero velocity. Update the resident query geometry through the existing pose invalidation path. Do not step the world, capture a solver checkpoint or copy the world inside the operation.",
+    "For the existing wall/floor fixture and desired [2,-0.1,1], returned correction is identical to the read-only query and the committed position equals prior position plus correction within 0.00001. Grounded is true, the wall is reported and the character stays before x=0.67.",
+    "A subsequent fixed solver step must not apply the character movement a second time. Restoring after one movement and repeating the same sequence reproduces movements, events and body state exactly.",
+    "Upward desired [0,1,0] clears grounded and moves the body upward by more than 0.9; subsequent read-only queries use the new committed position.",
+    "Unknown body, invalid displacement/controller settings, unsupported body and an out-of-world corrected destination reject without changing body state, Tick or solver work. Query diagnostic counters may reflect attempted work.",
+    "Atomicity is limited to one character operation before the physics step; this is not whole-Tick solver rollback, guest SDK, character component or project delivery."
+  ]
+}

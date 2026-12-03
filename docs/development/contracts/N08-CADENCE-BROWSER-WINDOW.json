@@ -1,0 +1,38 @@
+{
+  "identity": "n08-cadence-browser-window/1",
+  "status": "FROZEN_BEFORE_BUILD_CAPTURE",
+  "createdAt": "2026-10-20T03:53:36.219609+00:00",
+  "method": "Current promoted full1198object32actor mixed ordinary project; first256actual scheduler RAF callbacks bounded16384scalar rows plus32MiB browser trace. No capturePage/screenshot/processsnapshot during sealed scalarwindow. Original4200callback lifecycle/600warm3600measured/nativeclock/12corruption assertions retained; diagnostic is not ordinary qualification.",
+  "hooks": [
+    "scheduler queue/start/end/cancel andprepare result",
+    "actual drawbegin/success/pending/failed",
+    "original fence submit/clientWaitSync/getError beforeafter;no extraGLcalls",
+    "main drawbackpressure observation"
+  ],
+  "analysis": [
+    "Clock map explicit start/end marks with <=2us offsetspread; identify CrRendererMain via trace metadata. Reject negative/nonfinite wall durations; do not infer CPUtime from missingthreadclocks.",
+    "Pair exact scheduler IDs and classify successfuldraw gaps by actual intervening RAF pending callbacks vs delayed RAF. Outsidewindow jobs excluded explicitly.",
+    "Union nested browser spans; GC,message deserialization/dispatch,script,layoutpaint,otherobserved,uncovered priority; no summed nested parent durations, unique causality not inferred from overlap.",
+    "Positive observed GC/message spans only; absent traces are unobserved, notfree. Use first256RAFs asdiagnostic not steadyframequalification.",
+    "At least8negativecontrols: missingmark,offsetdrift,negativebrowserduration,reversedscalartime,missingRAFend,badframecount,overflow,foreignthread."
+  ],
+  "invariants": [
+    "Production sources unchanged. FixedTick,RAF-only,0/4msmax2tasks,preserveDrawingBuffer=true,desynchronized=false,oneinputreplacement.",
+    "No CPUprofiler/forcedGC/heaptrace; noinstallation/publication.",
+    "Keep failures; no favorable timing retries."
+  ],
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\scripts\\engine-product\\cadence-observer.mjs": "4e006e55ba447f49ad6273b5bca3181c11fcb26e193eaff76a8210745d5d0f4b",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-cadence-window.mjs": "3ff683ed8b6cd1128e8b67f055a35e7f11d36ba02956db2d365962ebc4e39311",
+    "D:\\game-creator\\scripts\\engine-product\\cadence-browser-trace.mjs": "b4cc0688c6b138b14ee221fc9b969e29eced25a8608f0ca2c691d5adfd1499cd",
+    "D:\\game-creator\\scripts\\engine-product\\capture-cadence-window.mjs": "568d60b3725f050e465d5f40deaed32bd29b3f603d6c454b09404fc06b843cf7",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-draw-observation.ts": "84cd468502d61a4769c032a19f009c99aace820d12a1a6379d68be43723566c1",
+    "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "7bba0126570b53158cba861e4b60d152c46ba458f1835fd53d06b48df0de9528",
+    "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx": "924cab24935117c5b5ca08a948f13231fcd0e8207dc5b592636672d8e7447c99",
+    "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts": "6f5fb7291d133abdcfd69184f3404f14f02564b97e854eb898f057cdcad1cb60",
+    "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts": "44aa4507985f8d42dd5d1b70fb276d16105b7bd5f20d4df598f65bbfa3e6a541"
+  }
+}

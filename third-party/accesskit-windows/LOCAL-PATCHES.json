@@ -1,0 +1,37 @@
+{
+  "version": "ca01-accesskit-read-only-patches/1",
+  "reason": "Align native setter availability/return values with declared read-only and action support; no writable application API added.",
+  "edits": [
+    {
+      "path": "src/node.rs",
+      "anchor": "            let (action, data) = f();\n",
+      "addition": "            // CA01: unsupported/read-only writes must fail before the async callback.\n            if action == Action::SetValue\n                && (node.is_read_only() || !node.supports_action(action, &filter))\n            {\n                return Err(invalid_operation());\n            }\n",
+      "after": true,
+      "count": 1
+    },
+    {
+      "path": "src/text.rs",
+      "anchor": "        let request = f(range, &tree);\n",
+      "addition": "        // CA01: reading a text range does not authorize selection mutation.\n        let selection_supported = range.node().supports_action(\n            Action::SetTextSelection, &crate::filters::filter,\n        );\n",
+      "after": false,
+      "count": 1
+    },
+    {
+      "path": "src/text.rs",
+      "anchor": "        let request = f(range, &tree);\n",
+      "addition": "        if request.action == Action::SetTextSelection && !selection_supported {\n            return Err(invalid_operation());\n        }\n",
+      "after": true,
+      "count": 1
+    },
+    {
+      "path": "src/tests/mod.rs",
+      "addition": "\nmod text_contract;\n",
+      "count": 1,
+      "after": true,
+      "anchor": "EOF"
+    }
+  ],
+  "newFiles": {
+    "src/tests/text_contract.rs": "f5bad1ff8e5b41bf7a52cdc3976840638ddd660dcad5fe5cd6c9be01a390c8d5"
+  }
+}

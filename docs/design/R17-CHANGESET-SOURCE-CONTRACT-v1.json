@@ -1,0 +1,19 @@
+{
+  "identity": "r17-changeset-source-admission/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_PRODUCT_EDITS",
+  "authority": "docs/testing/R17-CONSTRUCTION-WORK-ORDER-PROPOSAL.json",
+  "parentContract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "scope": "Independent P88-01 ordinary ChangeSet source admission, isolated candidate bytes and final asynchronous parent source revalidation. No complete memory, window, performance or formal round qualification.",
+  "limits": { "projectSourceBytes": 33554432, "projectSourceFiles": 4096 },
+  "additionalTraversalBounds": { "directoriesIncludingRoot": 8192, "maximumDirectoryDepthRootZero": 128 },
+  "measurement": "Count all selected regular source files, including empty and binary files, using existing directory exclusions .git, .aigame, node_modules, dist, out. Files whose names equal those directory exclusions are still files. Directory links, file links and special files are unavailable in new ordinary snapshots. Do not follow them into external content.",
+  "snapshot": "Enumerate with bounded directory handles, closing handles on all paths. Admit metadata before allocating file buffers or copying. Read actual descriptor bytes in at most 64 KiB chunks, with the aggregate 32 MiB ceiling checked during each read; size hints alone cannot establish admission. Verify regular descriptor identity and reject detected replacement/growth. Copy the exact captured bytes into ordinary files, retaining no link to original storage. Reuse those same before bytes for diff materialization rather than reading another unbound before image.",
+  "fingerprint": "Preserve the existing depth-first path/hash tuple and JSON SHA-256 protocol. Windows retains native directory order; other hosts use libuv scandir's byte-name order. Actual current-host equality with existing synchronous and asynchronous fingerprints is required, including Unicode paths. New ordinary proposals bind baseFingerprint to the captured before bytes. Final parent revalidation reads real current source asynchronously with the same source bounds and cancellation; no mtime-only cache.",
+  "referenceSources": [ "https://raw.githubusercontent.com/libuv/libuv/v1.51.0/src/win/fs.c", "https://raw.githubusercontent.com/libuv/libuv/v1.51.0/src/unix/fs.c" ],
+  "candidate": "Apply the existing semantic commands, validation and private scratch isolation. Reject candidate source beyond either ceiling before returning a review. A rejected candidate changes no original source and leaves no persisted review or approval. Keep existing source revision, approval, journal, audit and rollback checks.",
+  "failures": { "bytes": "CHANGESET_SOURCE_BYTE_BUDGET_EXCEEDED", "files": "CHANGESET_SOURCE_FILE_BUDGET_EXCEEDED", "traversal": "CHANGESET_SOURCE_TRAVERSAL_BUDGET_EXCEEDED", "kind": "CHANGESET_SOURCE_KIND_UNSUPPORTED", "changed": "CHANGESET_SOURCE_CHANGED" },
+  "legacyRecovery": "Existing single addressed change.rollback restores the exact owned byte set of prior applied transactions. Do not impose new ordinary source limits on that legacy inverse or replace its original full-source fingerprint/recovery checks. This exception is not source budget qualification or solver/external-I/O rollback.",
+  "baseline": "Frozen source/5 neutral 2D fixture in separately owned copies. Actual direct/shared entries must reject initial 32 MiB+1, initial 4097 files, a candidate growing from exactly 32 MiB by one byte, a candidate growing from exactly 4096 by one file, and a selected directory deeper than 128. Freeze exact source/binary snapshots and retain actual current failures before edits. Preserve each case identity and assertion after implementation.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

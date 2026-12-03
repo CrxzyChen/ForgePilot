@@ -1,0 +1,14 @@
+{
+  "version": "r15-locomotion-component-codec/1",
+  "parent": "r15-locomotion-controller/1",
+  "task": "P82-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Engine-internal strict scalar codec prerequisite for the existing resident component field types. No runtime capability installation, selected project admission or SDK registration is granted by this codec.",
+  "mapping": "An admitted map of every declared semantic parameter ID to a unique ASCII field alias [a-z][a-zA-Z0-9_]{0,47}, max8. Parameter components later use the bare alias; engine-owned controller state stores last values as p_<alias>. Aliases are semantic authoring names, never array indices or runtime handles.",
+  "metadata": ["version", "definitionHash", "instanceId", "tick", "stateId", "transitionId", "transitionFrom", "transitionTo", "transitionStartTick", "transitionDurationTicks"],
+  "state": "Strict flat object containing exactly metadata plus p_<alias> fields. Strings and finite scalar numbers only, matching the existing registry. Tick and transition times are exact unsigned integers <=9007199254740991; source/controller validation remains mandatory.",
+  "noTransition": "transitionId,transitionFrom,transitionTo are empty strings; transitionStartTick and transitionDurationTicks are0. Reject any noncanonical mixed sentinel. A live transition names all references/times and must pass the immutable ControllerProgram validation.",
+  "transaction": "Encoding and decoding return detached values and validate the full state before use; no world mutation, guest registration, filesystem, GPU or solver work. Runtime later owns component write authority, commit and complete save integration.",
+  "cost": "O(parameterCount) bounded8; no generic JSON text serialization, dynamic source reparsing, palette or full-world scan in the hot codec.",
+  "qualification": "Unignored tests must cover 32actor round trips, active15Tickfade and deferred parameter updates, missing/unknown fields, noncanonical no-transition sentinels, conflicting/incomplete aliases, malformed state and changed resource revision. Codec proof is not controller/pose/root-motion or two-host qualification."
+}

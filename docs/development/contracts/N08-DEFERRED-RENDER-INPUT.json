@@ -1,0 +1,21 @@
+{
+  "identity": "n08-deferred-render-input/1",
+  "status": "FROZEN_BEFORE_INPUT_TRIALS_AND_REPEAT",
+  "createdAt": "2026-10-20T15:22:39.933259+00:00",
+  "basis": "N08-DEFERRED-HOST-RENDER.json",
+  "scope": "Unchanged full120 input pixel/lifecycle collector on baseline and candidate ordinary mixed bundles. Candidate additional full4200 window checks recurrence of overload; first candidate PASS does not establish repeatability.",
+  "control": "artifacts/engine-product/N08/studio-engine-profile-prepared-tIrgTV/prepared-baseline-snapshot.json",
+  "candidate": "artifacts/engine-product/N08/studio-engine-profile-prepared-gRN920/prepared.json",
+  "budget": {
+    "inputP95Ms": 100,
+    "maxCandidateRegressionMs": 5
+  },
+  "rules": [
+    "Preserve all120 samples and failures; no trimming or favorable reruns",
+    "Input measurement is existing publication-gated PNG upper bound, not physical device/display latency",
+    "A failing control budget remains failure; candidate within5ms guard is only non-regression, not input qualification",
+    "Require candidate repeat full4200 with original12negativecontrols and13normalretirements; if overload recurs do not claim stable60Hz",
+    "Keep original no-flicker settings; visual acceptance requires actual observation"
+  ],
+  "qualification": "NOT_RUN"
+}

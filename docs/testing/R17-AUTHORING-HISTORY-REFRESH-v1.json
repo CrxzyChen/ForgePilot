@@ -1,0 +1,35 @@
+{
+  "identity": "r17-authoring-history-refresh/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "historyResult": "artifacts/engine-functional/r17-workbench-long-session-phases/diagnostic-vs4N6T/1-mixed-common/result.json",
+  "historyResultSha256": "dad46aacc173b2a0790a789f8ae73656fd5612e5b9b9276fc86da7b9977e444c",
+  "historySizes": [
+    0,
+    864
+  ],
+  "cycles": [
+    0
+  ],
+  "forwardPerCell": 8,
+  "undoPerCell": 8,
+  "actionsPerCell": 56,
+  "contentSize": [
+    1440,
+    920
+  ],
+  "limits": {
+    "singleReplyBytes": 134217728,
+    "compressedRepliesBytes": 8589934592,
+    "actionSeconds": 90,
+    "cellSeconds": 600,
+    "metadataJournalBytes": 268435456,
+    "phaseJournalBytes": 67108864
+  },
+  "schedule": "Before implementation, collect one fresh private bundled mixed cell for each history size, eight original operations with complete review, confirmation, human approval, apply and reverse Edit-menu undo. The 864-record arm copies the entire retained project into fresh project/reference directories; no existing project or evidence is mutated. After a demonstrated fix, repeat the same two cells once against the changed private bundle. Preserve failures; no success-seeking reruns.",
+  "observation": "Retain original renderer timing/geometry checks, source/reference comparison and persisted approval receipts. Record same-instance command/task phases plus bounded ordinary IPC start/end metadata. Capture actual renderer CPU samples at 1ms only around metadata and file actions. Sampling and tracing perturb execution; no observer-overhead or performance qualification claim, no forced GC or history deletion.",
+  "acceptance": "Require eight forward/eight undo/56 actions per cell, all complete approval receipts, final source restoration, retained historical files unchanged except normal new audit/history entries, normal app exit, zero missing caller/task/worker records, unchanged inputs and exact baseline/candidate actor/profile bindings. Any optimization must preserve externally edited record visibility, current selected identities, complete review and approval gates; add targeted regression cases for changed invalidation behavior.",
+  "implementationAdmission": "Use CPU stacks and actual channel costs to select a specific redundant-work fix. Do not infer IPC costs by subtracting clocks. Do not tune timeouts, quotas, list truncation or correctness gates to pass.",
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

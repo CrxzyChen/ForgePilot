@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,mkdtempSync,readdirSync,writeFileSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {build} from 'vite';
+import react from '@vitejs/plugin-react';
+import {mikktspaceBundlePlugin} from '../mikktspace-bundle-plugin.mjs';
+import {hashFile} from './evidence.ts';
+const base=resolve('artifacts/engine-functional/r17-player-diagnostic-gui');mkdirSync(base,{recursive:true});const out=mkdtempSync(join(base,'built-'));
+const files=dir=>readdirSync(dir,{recursive:true,withFileTypes:true}).filter(e=>e.isFile()).map(e=>join(e.parentPath,e.name));
+const inputs=[process.argv[1],'package-lock.json','scripts/build-electron.mjs','scripts/mikktspace-bundle-plugin.mjs',...files('studio').filter(p=>/\.(ts|tsx|css|json)$/u.test(p))];
+const hashes=Object.fromEntries(inputs.map(p=>[p,hashFile(p)]));
+await build({configFile:false,root:resolve('studio/electron/renderer'),base:'./',plugins:[mikktspaceBundlePlugin(),react()],worker:{plugins:()=>[mikktspaceBundlePlugin()]},logLevel:'error',build:{outDir:join(out,'renderer'),emptyOutDir:true,target:'chrome142',sourcemap:true}});
+await build({configFile:false,plugins:[mikktspaceBundlePlugin()],logLevel:'error',build:{outDir:join(out,'main'),emptyOutDir:true,target:'node22',sourcemap:true,lib:{entry:resolve('studio/electron/main.ts'),formats:['es'],fileName:()=> 'main.js'},rolldownOptions:{external:id=>id==='electron'||id==='typescript'||id.startsWith('node:')}}});
+for(const[p,h]of Object.entries(hashes))assert.equal(hashFile(p),h,p);
+const record={status:'PASS_BUILD_ONLY',scope:'Actual full Workbench renderer and main entry built under artifacts; not full Workbench journey or installed application.',hashes,artifacts:Object.fromEntries(files(out).map(p=>[p,hashFile(p)])),installed:false,qualification:'NOT_RUN',formalAdmission:false};writeFileSync(join(out,'result.json'),JSON.stringify(record,null,2)+'\n');console.log(JSON.stringify({path:join(out,'result.json'),status:record.status}));

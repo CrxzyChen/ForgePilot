@@ -1,0 +1,26 @@
+{
+  "identity": "r17-contract-current-admission/1",
+  "scope": "P87-01_CURRENT_CONTRACT_AND_TEMPLATE_CHECKS_ONLY",
+  "originalContract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "originalActor": "scripts/engine/check-r17-authoring-contract-v2.ts",
+  "preservedFailure": "artifacts/engine-functional/R17/P87-01/run-WvSyjd/result.json",
+  "cases": ["P87-01-C1", "P87-01-C2", "P87-01-C3", "P87-01-C4"],
+  "allowedContractDifferences": ["identity", "status", "sourceHashes", "readmission"],
+  "currentIdentity": "r17-authoring-contract-current/1",
+  "currentStatus": "FROZEN_CURRENT_SOURCE_BEFORE_ORIGINAL_CONTRACT_ACTOR",
+  "method": [
+    "Keep the original contract, runner, failures, cases, budgets and all assertions unchanged on disk.",
+    "Create an explicitly versioned current contract snapshot. Only identity, status, sourceHashes and provenance may differ; compare every other field exactly to the original.",
+    "Bind every original source path, current actor import graph, current template file, package lock and admission tool before execution.",
+    "A process-local Node load hook redirects only the actor's single contractPath literal to that snapshot. No assertion, business module or evidence writer is transformed.",
+    "Run all four original cases and check their actual results, raw project observations, failures, skips and before/after bindings.",
+    "C4 now checks the explicitly new source epoch. The old C4 source-hash failure remains a failure for its original epoch, not a waived or rewritten PASS."
+  ],
+  "limits": [
+    "Contract and template admission do not establish functional feature execution, native runtime, GPU/device, capacity or performance qualification.",
+    "R16 formal dependency remains. No original formal case or roadmap status is promoted by this supplemental execution.",
+    "The original frozen budget fields remain historical contract data; current performance and capacity qualification must apply engine-acceptance-policy/2 separately."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

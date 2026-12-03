@@ -1,0 +1,87 @@
+# Supplemental current-only audio inventory recovery; original baseline actor stays unchanged.
+import hashlib,json,queue,subprocess,tempfile,threading,time,traceback
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2];base=ROOT/'artifacts/engine-functional/r17-player-control';base.mkdir(exist_ok=True);out=Path(tempfile.mkdtemp(prefix='audio-recovery-',dir=base));binary=ROOT/'target/debug/ai-game-player.exe'
+source=ROOT/'artifacts/engine-functional/R17/player-live-decode/run-rD8kYN/result.json';prior=json.loads(source.read_text());raw=next(p for p in prior['artifactHashes'] if p.endswith('observations.json'));fixtures=json.loads(Path(raw).read_text())
+def sha(p):
+ with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+inputs=[Path(__file__),ROOT/'docs/design/R17-PLAYER-CONTROL-v1.json',source,Path(raw),ROOT/'Cargo.toml',ROOT/'Cargo.lock',ROOT/'crates/player/Cargo.toml',binary,*sorted((ROOT/'crates').rglob('*.rs'))]
+for fixture in fixtures:
+ for p in Path(fixture['root']).rglob('*'):
+  if p.is_file():
+   assert sha(p)==prior['hashes'][str(p)],p
+   inputs.append(p)
+snapshots={};hashes={};snap=out/'inputs';snap.mkdir()
+for i,p in enumerate(dict.fromkeys(inputs)):
+ copied=snap/f'{i:04}';copied.write_bytes(p.read_bytes());hashes[str(p)]=sha(p);snapshots[str(p)]=str(copied.relative_to(out))
+rows=[]
+for fixture in fixtures:
+ folder=out/fixture['id'];folder.mkdir();args=[str(binary),'--package',fixture['package'],'--native-window-input-trace','--profile-frames','180','--observe-player-resource-decode','native-player-live-decode/1','--player-control-stdio','native-player-control/1']
+ row=dict(id=fixture['id'],args=args,root=fixture['root'],status='FAIL',requests=[]);rows.append(row)
+ child=subprocess.Popen(args,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE);messages=queue.Queue();reader_errors=[];captured=[];ticks=threading.Event()
+ def drain(stream,path,stdout):
+  try:
+   count=0
+   with path.open('wb') as log:
+    while line:=stream.readline(8*1024*1024+1):
+     count+=len(line);assert len(line)<=8*1024*1024 and count<=32*1024*1024
+     log.write(line);log.flush()
+     try:value=json.loads(line)
+     except (json.JSONDecodeError,UnicodeDecodeError):continue
+     if stdout:
+      captured.append(value)
+      if value.get('protocol')=='native-player-control/1':messages.put(value)
+     elif value.get('stage')=='present-submitted' and value.get('tick',0)>=10:ticks.set()
+  except Exception as error:reader_errors.append(str(error))
+ threads=[threading.Thread(target=drain,args=(child.stdout,folder/'stdout.jsonl',True)),threading.Thread(target=drain,args=(child.stderr,folder/'stderr.jsonl',False))]
+ for thread in threads:thread.start()
+ def receive():
+  try:return messages.get(timeout=8)
+  except queue.Empty:raise AssertionError('No versioned diagnostic response while/after window execution')
+ def call(value):
+  before=child.poll();assert before is None,'Window ended before read'
+  wire=value if isinstance(value,bytes) else json.dumps(value,separators=(',',':')).encode()+b'\n';child.stdin.write(wire);child.stdin.flush();reply=receive();row['requests'].append(dict(input=wire.decode(),reply=reply,aliveBefore=before is None,aliveAfter=child.poll() is None));return reply
+ try:
+  attached=receive();row['attached']=attached;assert attached['status']=='ATTACHED' and 'audio' in attached['data'];owner=attached['owner'];assert owner.startswith('session:')
+  request=dict(protocol='native-player-control/1',requestId='read:first',owner=owner,operation={'op':'read-resource-decode'})
+  first=call(request);assert first['status']=='OBSERVED' and 'succeeded' not in first and first['owner']==owner
+  stale=call({**request,'requestId':'read:stale','owner':'session:obsolete'});assert stale['status']=='REJECTED' and stale['error']['code']=='PLAYER_CONTROL_OWNER_STALE' and stale['data'] is None
+  malformed=call(b'{\n');assert malformed['status']=='REJECTED' and malformed['error']['code']=='PLAYER_CONTROL_REQUEST_INVALID'
+  assert ticks.wait(8),'No actual window presentations before second read'
+  later=call({**request,'requestId':'read:later'});assert later['status']=='OBSERVED' and later['owner']==owner
+  assert later['qualification']=='NOT_EVALUATED'
+  assert later['data']['format']=='native-player-resource-decode-cost/1' and later['data']['records']
+  assert len(json.dumps(later,separators=(',',':')).encode())<=540672
+  assert all(r['aliveBefore'] and r['aliveAfter'] for r in row['requests'])
+  audio=attached['data']['audio']
+  if audio is not None:
+   audio_request=dict(protocol='native-audio-device/1',requestId='audio:inventory',hostSession=audio['hostSession'],inventoryRevision=audio['inventoryRevision'],operation={'op':'inventory'})
+   audio_reply=call({**request,'requestId':'control:audio','operation':{'op':'audio-device','request':audio_request}})
+   assert audio_reply['status']=='AUDIO' and audio_reply['data']['protocol']=='native-audio-device/1'
+   row['audioInventory']=audio_reply['data']
+   current_audio=audio_reply['data']
+   if current_audio['error'] is not None:
+    assert current_audio['error']['code']=='NATIVE_AUDIO_INVENTORY_STALE'
+    retry={**audio_request,'requestId':'audio:inventory:refresh','inventoryRevision':current_audio['inventoryRevision']}
+    refreshed=call({**request,'requestId':'control:audio:refresh','operation':{'op':'audio-device','request':retry}})
+    assert refreshed['status']=='AUDIO' and refreshed['data']['hostSession']==audio['hostSession']
+    current_audio=refreshed['data']
+   assert current_audio['error'] is None and current_audio['requestId'].startswith('audio:inventory')
+   assert current_audio['devices'] and all(d['id'].startswith('audio-device:') for d in current_audio['devices'])
+   row['audioInventoryRecovered']=current_audio
+  closing=call({**request,'requestId':'control:close','operation':{'op':'request-close'}})
+  assert closing['status']=='CLOSED' and closing['data']['teardownComplete'] is True and closing['data']['workerReleased'] and closing['data']['audioReleased'] and closing['data']['rendererReleased'] and closing['data']['windowReleased']
+  child.stdin.close();assert child.wait(timeout=30)==0
+  for thread in threads:thread.join(timeout=5);assert not thread.is_alive()
+  assert not reader_errors,reader_errors
+  terminal=next(v for v in captured if v.get('version')=='native-player-live-decode/1')
+  assert terminal['owner']==owner and terminal['succeeded'] and terminal['complete'] and terminal['outstandingContexts']==0
+  row.update(status='PASS',terminal=terminal,close=closing,renderedBeforeClose=True)
+ except Exception:row['error']=traceback.format_exc()
+ finally:
+  if child.poll() is None:child.kill();child.wait()
+  for thread in threads:thread.join(timeout=5)
+  row['exitCode']=child.returncode;row['readerErrors']=reader_errors
+  (out/'observations.json').write_text(json.dumps(rows,indent=2)+'\n')
+for p,h in hashes.items():assert sha(p)==h,p
+result=dict(identity='r17-player-control-audio-recovery/1',status='PASS' if all(r['status']=='PASS' for r in rows) else 'FAIL',cases=rows,hashes=hashes,sourceSnapshots=snapshots,artifacts={str(p):sha(p) for p in out.rglob('*') if p.is_file() and snap not in p.parents},qualification='NOT_RUN',formalAdmission=False);path=out/'result.json';path.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(dict(path=str(path),status=result['status'],passed=sum(r['status']=='PASS' for r in rows),total=len(rows))));raise SystemExit(result['status']!='PASS')

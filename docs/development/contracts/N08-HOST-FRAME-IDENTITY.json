@@ -1,0 +1,12 @@
+{
+  "identity": "host-frame-identity-review/1",
+  "status": "FROZEN_BEFORE_REVIEW",
+  "task": "N08-02",
+  "failure": "artifacts/engine-functional/N08/host-player-window-baseline/run-NPuLXV/result.json",
+  "rawDirectory": "artifacts/engine-product/N08/host-player-window-baseline/run-RSWMjS",
+  "finding": "All three original checks fail at the legacy gpu.sample.frame assertion. Current player-gpu-frame-profile/2 has observation identities, not a frame field. Raw captures contain 1320 CPU and GPU records each, with complete stable observation metadata. Inspect and validate, rather than assuming positional association.",
+  "review": "No Player rerun and no raw mutation. Require current CPU/GPU versions, complete statuses, zero omissions/scope errors, unique CPU and GPU IDs, full observation equality including source/project/tick/commit frontier/device generation/scope epoch, presented samples, valid ordered raw timestamps and matching GPU milliseconds. Only then add each CPU record's presentation number to the corresponding GPU record in an in-memory compatibility view. Preserve original record order and every original post-capture assertion/budget/window.",
+  "unavailable": "Original raw files omit launch Date.now. Do not reconstruct cold-ready duration from a different clock; report it NOT_AVAILABLE. Original post-capture code only reports this field and does not gate on it. The independent after-exit PID/birth observation is made during review and is explicitly later than the collection.",
+  "negatives": "Reject duplicate/missing identities, unknown versions, device/tick/scope/commit-frontier mismatches, missing presentation, invalid timestamps and fabricated milliseconds. Retain all original failed cases and any newly reached failures.",
+  "qualification": "CURRENT_CALLBACK_GPU_PROCESS_BASELINE_ONLY"
+}

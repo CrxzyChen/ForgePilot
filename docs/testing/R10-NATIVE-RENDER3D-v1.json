@@ -1,0 +1,18 @@
+{
+  "acceptanceId": "P61-04",
+  "fixtureRevision": "native-render3d/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Explicit /7 primitive cube, material tint/roughness and affine Camera3D consumed by native Studio session and independent Player; resources/full render scope still pending",
+  "expectations": [
+    "Three-level hierarchy with rotation, nonuniform scale and reflection retains full native world matrices; camera world matrix is invertible; parent mutations invalidate descendants only",
+    "Plain no-op Tick reuses render payload and converts zero objects; material mutation converts only its object; component/object visibility changes and failed render recovery are deterministic",
+    "Studio and three independent Player processes produce exactly equal checkpoint state and render payload from equal inputs",
+    "Normal development build runs without Node on PATH and produces real GPU window pixels; real Electron WebGL shows the same snapshot geometry",
+    "Mesh resources, material resources, textures and non-cube primitive requests reject explicitly until their adapters are implemented; invalid camera planes/FOV and roughness reject without masquerading as supported",
+    "Default preset stays /3 and older manifests reject new 3D builtins; /7 remains opt-in, final performance/release qualification NOT_RUN"
+  ],
+  "comparison": "Exact native matrices, payloads and state; image checks require visible foreground, no GL errors and correct drawable counts, not full cross-backend material qualification",
+  "commands": ["cargo build -p ai-game-player --offline", "node scripts/check-r10-native-render3d.ts"],
+  "qualification": "NOT_RUN",
+  "report": "artifacts/r10-native-render3d-v1/run-*/result.json"
+}

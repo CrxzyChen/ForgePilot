@@ -1,0 +1,13 @@
+{
+  "version":"r10-native-ui-electron-state/1",
+  "scope":"Isolated real Electron with production preload, NativeGameUi, live MCP owner and UI process",
+  "assertions":[
+    "Authored native catalog/4 initially renders authoritative component text",
+    "Two committed script ticks update visible DOM through the normal publication path",
+    "Existing UI node elements retain identity across updates",
+    "Eight idle ticks preserve text and reopening mounts the latest committed state",
+    "No workspace snapshot or renderer errors; prior UI/input cases still pass"
+  ],
+  "qualification":"NOT_RUN",
+  "notCovered":["full Workbench build","Player state rendering","physical OS input latency","performance qualification"]
+}

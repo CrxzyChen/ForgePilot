@@ -1,0 +1,12 @@
+{
+  "identity": "r16-scene-summary/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "source": "artifacts/engine-functional/r16-scene-summary/original-scene-authoring-service.ts",
+  "sha256": "3f4b0e36392df2020e7ddf72ae134ad2832ec1007d6dd9adc3dc649b26523303",
+  "reason": "Prior exact-build allocation profile main readFileSync stacks include scene list reads (35448684 cumulative sampled bytes across five stacks); this motivates a new measured baseline, not a current RSS causality claim.",
+  "target": "After warmup, 200 listScenes calls on one unchanged 200-object scene perform zero full scene JSON parses while reading and hashing the complete file on every access. Original summaries and fresh readScene/proposal semantics remain exact.",
+  "ownership": "Per SceneAuthoringService, at most128 scene summaries; each stored entry has at most4096 UTF16 code units across path/id/name/space. Store only primitive string summaries and SHA256, never source bytes/text/scene graph. FIFO capacity, content hash replacement, deletion pruning, errors evict, project instance isolation. Oversized or non-string metadata uses uncached original parsing semantics.",
+  "freshness": "Every listed scene path is resolved and complete bytes are read and SHA256 checked each time. Same-size and restored-mtime edits, invalid JSON/schema, deletion, addition, rename, startup manifest changes, path errors and repair must be observed. No stat-only cache or watcher trust.",
+  "verification": "Frozen original bundled with identical dependencies is oracle. Count actual JSON.parse scene source calls and fs reads. Compare all list outputs/error behavior and independent readScene trees. Check bounded overflow and large/non-string summaries. Re-run original scene-read-ownership tests, TS/lint, complete actual Workbench6cycles then original30cycles only if6passes.",
+  "limits": "No manifest/schema acceptance changes. Summary reuse is neither RSS nor full R16 qualification. Keep120.984375MiB current long failure and formal32/48; qualificationNOT_RUN."
+}

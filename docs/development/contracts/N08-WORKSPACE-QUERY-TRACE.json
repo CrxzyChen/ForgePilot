@@ -1,0 +1,8 @@
+{
+  "identity": "n08-workspace-query-trace/1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC",
+  "baseline": "artifacts/engine-product/N08/studio-engine-profile-prepared-fqan6j/capture-yi4eYa/result.json",
+  "hypothesis": "Failed full-load captures often pause near4seconds after resume; one longer capture has large native completion gaps roughly10seconds apart. Ordinary DocumentSynchronization refreshes workspace snapshots every10seconds. Prior CPU sampling includes synchronous registry snapshot, Git/JSON diagnostics and a51.566ms program sample. Temporal causality is unproven.",
+  "method": "Only isolated current full-build instrumentation. Record main-process monotonic start/end and tick for registry.snapshot synchronous projection and querySnapshot detached copy; record overload callback start/debt/tick. Store at most256 scalar rows plus dropped count, no runtime payloads or per-tick callbacks. Flush the array only when the existing native commit collection retires, alongside unchanged ledger. Same main performance.timeOrigin binds timestamps. Keep ordinary background refresh enabled and unchanged. Reuse original4200 capture/deadline and fail on pause.",
+  "scope": "Diagnostic correlation only. No auto-resume, scheduler threshold change, disabled polling or replacement for ordinary performance qualification. The production source remains unchanged by instrumentation. Preserve all preceding failures and source hashes."
+}

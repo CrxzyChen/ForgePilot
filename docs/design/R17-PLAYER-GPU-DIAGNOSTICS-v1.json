@@ -1,0 +1,14 @@
+{
+  "identity":"r17-player-gpu-diagnostics/1",
+  "status":"FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "originalCase":"P88-02-C1",
+  "selection":"Explicit native-player-control/3 retains control/2 operations and adds read-renderer-gpu. Control/1 and /2 do not enable this observation. Version3 is incompatible with --profile-frames, whose existing whole-window query ownership remains unchanged.",
+  "scope":"One actual main render pass on the next drawable ordinary Player frame. Request TIMESTAMP_QUERY only for selected diagnostics or the existing profile path. Unsupported adapter returns explicit error, never zero success. No public GPU handle, gameplay write or authoritative clock.",
+  "ownership":"Reuse the one-pending-request, 2 second deadline and cancellation port. Allocate only on request, one query pair and two 16-byte buffers. Encode resolve/copy with the measured normal frame, map asynchronously after submission. Existing non-waiting device poll dispatches callbacks; window checks try_recv only, never waits for GPU or pipe. No default queries/history. Cancellation drops/unmaps pending observation; late callback cannot mutate a new request. Device loss or unpresented/deferred frame fails the pending sample, never transfers it across device generations.",
+  "data":"native-player-gpu-observation/1, observed Tick/frame, source snapshot Tick/session/generation, device generation/backend, presentSubmitted, timestampPeriodNs, rawStart/rawEnd as decimal strings, mainRenderPassMs. Difference calculated in integer ticks before floating conversion; reverse timestamps/invalid period fail. Exact main-pass scope excludes resource uploads, compute/shadow passes, queue wait, presentation/compositor and physical scanout. Complete resource accounting, per-resource GPU attribution and performance qualification remain separate.",
+  "bounds":{"pendingRequests":1,"requestDeadlineMs":2000,"queryPairs":1,"resolveBytes":16,"readbackBytes":16,"maxReturnedDataBytes":16384,"wireFrameBytes":540672},
+  "acceptance":["Same two immutable neutral projects reject control/3 before implementation; retain old executable and source snapshots.","Two actual presented-frame on-demand timestamp samples per project, finite nonnegative measured duration with raw integer consistency, source/owner/frame/device identity, no fake unsupported success, normal release witness plus exit0.","Unit failure/cancellation/version/owner/schema checks and real GPU mapping lifecycle coverage; preserve original control/2 resource samples and control/1 semantics, original timestamp-profile tests and actual TS/Cargo dependency guard."],
+  "ordinaryHostDelivery":"NOT_IMPLEMENTED_IN_NATIVE_PHASE",
+  "qualification":"NOT_RUN",
+  "formalAdmission":false
+}

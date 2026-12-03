@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import { ProjectManager } from '../studio/project/project-manager.ts';
-import { ProjectError } from '../studio/project/project-types.ts';
+import { ProjectError } from '../studio/contracts/project.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
 
 const repository = resolve(process.cwd());
@@ -157,7 +157,7 @@ try {
   registry.execute('history.redo');
   assert.equal(registry.snapshot().assets.length, 1);
 
-  const runtime = registry.execute('runtime.start', { seed: 12345 });
+  const runtime = await registry.executeAsync('runtime.start', { seed: 12345 });
   assert.equal((runtime.data as { ok?: boolean }).ok, true);
   assert.equal(
     (
@@ -167,10 +167,10 @@ try {
     ).result?.snapshot?.stateHash?.length,
     64,
   );
-  assert.equal(runtime.snapshot.runtime.seed, 12345);
-  assert((runtime.snapshot.runtime.durationMs ?? 0) > 0);
+  assert.equal(runtime.runtime!.seed, 12345);
+  assert((runtime.runtime!.durationMs ?? 0) > 0);
   assert.equal(
-    (registry.execute('test.run').data as { ok?: boolean }).ok,
+    ((await registry.executeAsync('test.run')).data as { ok?: boolean }).ok,
     true,
   );
   assert(
@@ -181,11 +181,11 @@ try {
     ).events.length > 0,
   );
   registry.execute('runtime.stop');
-  const step = registry.execute('runtime.step_tick');
-  assert.equal(step.snapshot.runtime.status, 'paused');
-  assert.equal(step.snapshot.runtime.tick, 2);
+  const step = await registry.executeAsync('runtime.step_tick');
+  assert.equal(step.runtime!.status, 'paused');
+  assert.equal(step.runtime!.tick, 2);
   assert.equal(
-    registry.execute('runtime.pause').snapshot.runtime.status,
+    registry.execute('runtime.pause').runtime!.status,
     'paused',
   );
 

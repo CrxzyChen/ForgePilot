@@ -1,0 +1,8 @@
+import { installedCrateSource } from './installed-crate-source.ts';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runEngineGate,hashFile} from './evidence.ts';
+const failed='artifacts/engine-functional/R15/controller-player-input-pixel/run-a63q40/result.json',result=JSON.parse(readFileSync(failed,'utf8'));
+const stderr=Object.keys(result.artifactHashes).find(p=>p.endsWith('stderr.txt'))!;assert.equal(hashFile(stderr),result.artifactHashes[stderr]);
+const types = installedCrateSource('wgpu-types-30.0.1', 'src/lib.rs');
+await runEngineGate('R15','r15-render-animation/1','player-gpu-profile-capacity-before','BASELINE',[{id:'actual-accepted2400-frame-player-window-rejected4800-query-single-allocation',run(){assert.equal(result.status,'FAIL');const source=readFileSync('crates/player/src/window_gpu_profile.rs','utf8'),error=readFileSync(stderr,'utf8'),constants=readFileSync(types,'utf8');assert(source.includes('count: limit * 2'));assert(source.includes('1..=3600'));assert(error.includes('4800 is too many queries'));assert(error.includes('more than 4096 queries'));assert(constants.includes('QUERY_SET_MAX_QUERIES: u32 = 4096'));assert(constants.includes('QUERY_RESOLVE_BUFFER_ALIGNMENT: BufferAddress = 256'));return{realFailure:true,requestedFrames:2400,allocatedQueries:4800,installedMaximum:4096,acceptedMaximumFrames:3600,resolveAlignmentBytes:256};}}],['scripts/engine/baseline-r15-player-gpu-profile-capacity.ts','crates/player/src/window_gpu_profile.rs',types,'docs/design/R15-PLAYER-GPU-PROFILE-CAPACITY-CONTRACT.json',failed,stderr,'target/release/ai-game-player.exe']);

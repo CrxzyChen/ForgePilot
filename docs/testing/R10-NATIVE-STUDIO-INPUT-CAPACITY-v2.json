@@ -1,0 +1,18 @@
+{
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "policyVersion": "native-studio-input-queue/2",
+  "previousBehavior": "Unversioned Studio queue admitted 1024 outstanding inputs across 64 future Ticks, with 256 per Tick",
+  "budgetAuthority": "R10-REFERENCE-PROFILE-v1.json budgets.slowSimulation.queueCapacity = 256",
+  "expectations": [
+    "At most 256 accepted outstanding inputs total, including frames dispatched but not yet acknowledged as committed, independent of target Tick distribution",
+    "Preserve 256 per-Tick and 64 unsent-Tick horizon limits; never overwrite or coalesce already accepted events",
+    "The 257th input is rejected with NATIVE_INPUT_QUEUE_LIMIT and structured policy/version/capacity/current-count/target details; no partial enqueue or accepted sequence consumption",
+    "A committed prefix releases only its own capacity; new input can occupy those slots while later Tick inputs remain ordered",
+    "Publish the versioned policy in shared runtime summaries, including MCP; returned metadata cannot mutate the policy",
+    "Verify the global bound during a controlled delayed real native reply; preserve stop accounting, physical-input synchronization and existing Studio controls",
+    "This verifies admission and accounting, not Windows OS input, release timing or full P59-03 qualification"
+  ],
+  "command": "node scripts/check-r10-native-studio-input-capacity.ts",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,19 @@
+{
+  "identity": "r17-component-expected-data/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE",
+  "parent": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "command": "scene.component.update",
+  "problem": "A dirty Inspector can submit an old field value before learning about an external source edit. UI-only prop comparison does not prevent overwriting the newer component.",
+  "contract": {
+    "expectedData": "Optional complete original component data object. When supplied, compare structurally with authoritative component data before applying the patch; object property order is immaterial, missing/null, nested values and array order remain distinct.",
+    "mismatch": "COMPONENT_DATA_CONFLICT; no source write or successful workspace history transaction. No automatic overwrite or retry.",
+    "invalid": "AUTHORING_ARGUMENT_INVALID for null, array or other non-object expectation; never silently ignore a present invalid guard.",
+    "omitted": "Existing explicitly unconditional semantic commands remain unchanged. Inspector always supplies its displayed component data. AI/MCP may supply the same guard and still use proposal, review, authorization and transaction handling.",
+    "recovery": "Inspector retains the draft on failure and reloads the source scene so a changed field becomes visibly stale; the user cancels the old draft before editing the latest source. No automatic resubmission.",
+    "cost": "Comparison is linear in the supplied/loaded component data; it is a control-plane operation within existing authoring payload limits, never per runtime tick.",
+    "ownership": "Semantic scene/object/component identity and existing transaction before-byte checks remain authoritative. This does not establish filesystem locking against arbitrary external writers or solver rollback."
+  },
+  "validation": "Preserve baseline direct stale and malformed submissions, actual MCP descriptor and stale proposal results. Exercise matching/reordered/nested/missing expectations, omission compatibility, source/history non-write on failure, shared proposal behavior and complete Workbench external edit before Enter. Reuse prior ordinary Inspector interaction coverage with current-source applicability explicit.",
+  "formalAdmission": false,
+  "qualification": "NOT_RUN"
+}

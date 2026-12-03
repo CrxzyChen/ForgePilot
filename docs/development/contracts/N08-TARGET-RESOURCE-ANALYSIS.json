@@ -1,0 +1,20 @@
+{
+  "identity": "n08-target-resource-analysis/1",
+  "createdAt": "2026-10-20T03:00:06.176572+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\analyze-target-resource-parts.py",
+      "sha256": "c2ce086c4b621506a0c41b61bd7c47fb404798c9c7ab9c9eb1166481dc05e2f3"
+    }
+  ],
+  "scope": "All20 targets joined by actual presentation instance ID and Tick; eleven resource parts must conserve resources_camera within nonnegative0.3ms boundary overhead allowance (timer quantization plus mark/cost boundaries); all original negative controls retained plus3instance/conservation corruptions. No cherry-pick, no retry on performance failure.",
+  "qualification": "NOT_RUN",
+  "correction": {
+    "previous": "D:\\game-creator\\artifacts\\engine-product\\N08\\target-resource-analysis-contract-before-retained.json",
+    "previousSha256": "f56a9c37a2db6df828580f377ec7ff3f6701dad9801968f9c089e9b4d30c0eca",
+    "previousSource": "D:\\game-creator\\artifacts\\engine-product\\N08\\target-resource-analyzer-before-retained.py",
+    "previousSourceSha256": "8b61f004bbfae8aeebdd940deaf5ae45db309713c6f0a38d67e887322a0d52be",
+    "failure": "D:\\game-creator\\artifacts\\engine-product\\N08\\target-resource-analysis-retained-failure.log",
+    "reason": "Observed eight completed-picture reuse records with instanceId0, retained_picture1 and zero costs. These run outside new preparation tasks. Retain/exclude them explicitly; every nonretained cost must have positive unique instance ID and all20 target joins still mandatory. No capture/clock/tolerance change."
+  }
+}

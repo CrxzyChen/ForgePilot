@@ -1,0 +1,16 @@
+{
+  "version": "r10-native-navigation-project/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "scope": "Ordinary /7 and /8 project source selection, source dependency identity, typed SDK/discovery and real native project-session consumption",
+  "selection": {"version": "native-scene-navigation/1", "source": "navigation/main.json"},
+  "source": "native-navigation/1 indexed source geometry and semantic agent/body bindings; requires selected 3D scene physics",
+  "checks": [
+    "Normal template project selects scene physics and navigation, compiles TS using declared SDK and runs destination/cancel/status through the actual native process",
+    "Repeated fresh project sessions produce matching state and reach within .15 of the target within 1200 fixed Ticks",
+    "Discovery advertises operations only when navigation capability is selected on compatible manifest and physics dimension",
+    "Source geometry/config/agent changes affect project identity and invalidate reusable definition; source file is included in dependency closure",
+    "Unknown schema fields, bad indices, invalid geometry/settings, duplicate IDs/bodies, non-kinematic or offset/undersized character bindings, missing source and escaping paths reject",
+    "Earlier manifests and 2D solver selections cannot silently enable 3D navigation; unselected projects keep existing behavior"
+  ],
+  "qualification": "NOT_RUN; dynamic-obstacle SDK, full physical disk saves, visual Studio/Player/AI journeys and performance remain required"
+}

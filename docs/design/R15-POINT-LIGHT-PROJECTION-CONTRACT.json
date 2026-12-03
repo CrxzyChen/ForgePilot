@@ -1,0 +1,101 @@
+{
+  "identity": "r15-point-light-projection-contract/1",
+  "parent": "docs/design/R15-LIGHTING-PIPELINE-CONTRACT.json",
+  "frozen": true,
+  "remainingDecisions": [],
+  "date": "2026-10-01",
+  "before": [
+    {
+      "path": "studio/contracts/runtime-session-protocol.ts",
+      "sha256": "a5e0db63c08e6ad0ea01d4283e231e2331b399a9514c415c200446b85cb4b6b5",
+      "snapshot": "artifacts/engine-functional/r15-point-projection-before.ts"
+    },
+    {
+      "path": "schemas/runtime-projection.schema.json",
+      "sha256": "e7f02101ab45d0d48dd2c02a35ba23f333e27ccd019cffd2792d362477561d40",
+      "snapshot": "artifacts/engine-functional/r15-point-projection-before.json"
+    }
+  ],
+  "selection": {
+    "manifest": "game-project/9",
+    "render": "native-scene-render/1",
+    "status": "NOT_IMPLEMENTED_UNAVAILABLE"
+  },
+  "scope": "Explicit bounded point-light wire values only. Both private renderer cores are actual-GPU tested; source/compiler/SDK delivery and complete P82 qualification remain unavailable. No capability registration.",
+  "ownership": "Committed detached semantic world positions; private GPU arrays and cache indices never enter wire or SDK.",
+  "pointSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "objectId",
+      "kind",
+      "position",
+      "radius",
+      "color",
+      "intensity",
+      "ambientIntensity"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/$defs/SemanticId"
+      },
+      "objectId": {
+        "$ref": "#/$defs/SemanticId"
+      },
+      "kind": {
+        "const": "point"
+      },
+      "position": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/Vector3"
+          },
+          {
+            "minItems": 3,
+            "maxItems": 3
+          }
+        ]
+      },
+      "radius": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 100
+      },
+      "color": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/Color"
+          },
+          {
+            "minItems": 4,
+            "maxItems": 4,
+            "prefixItems": [
+              true,
+              true,
+              true,
+              {
+                "const": 1
+              }
+            ],
+            "items": false
+          }
+        ]
+      },
+      "intensity": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 16
+      },
+      "ambientIntensity": {
+        "const": 0
+      }
+    }
+  },
+  "pointType": "Readonly<{\n  id: RuntimeSemanticId;\n  objectId: RuntimeSemanticId;\n  kind: 'point';\n  position: Vector3;\n  radius: number;\n  color: LinearColor;\n  intensity: number;\n  ambientIntensity: 0;\n  direction?: never;\n  shadow?: never;\n}>",
+  "directionalPreservation": "Copy the exact previous Light schema and RuntimeLightProjection type body under directional names. The combined Light wrapper is precisely the two named branches. Every other schema and typed declaration/function remains identical.",
+  "gpuAdmission": "Schema validity does not establish GPU safety: both consumers additionally reject non-normal f32 radius, nonfinite/overflow positions, unknown fields, duplicate semantic identities, more than4 points or1 directional.",
+  "compatibility": "This adds an explicitly selected content capability under the sole Game SDK. No historical SDK or project fallback, no changes to legacy directional values, ordering or message sequence semantics.",
+  "qualification": "NOT_RUN",
+  "ownerAccepted": false
+}

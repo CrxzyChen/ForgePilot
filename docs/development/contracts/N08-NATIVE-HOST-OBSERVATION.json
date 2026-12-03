@@ -1,0 +1,27 @@
+{
+  "identity": "native-game-host-observation/1",
+  "status": "FROZEN_NOT_RUN",
+  "task": "N08-07-A3",
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\native-host-observation-baseline-o778wftr\\baseline.json",
+  "scope": [
+    "Ordinary Studio toolbar continues to compile/start its native-game-host/1 child with the same owner,input,scheduler,render and control paths. Observation is explicit and defaultoff. No new Game SDK capability.",
+    "Add exactly one sanctioned native-host-only --native-host-observation argument containing a deny-unknown-fields versioned JSON configuration: frames1..4200,absolute report path. Reject duplicate,missing,oversized,unknownversion,unknownfields,relativepath,existingreport and use without nativehost. Existing smoke/profile/native-window/control diagnostic combinations remain rejected.",
+    "Reuse existing complete CPU frame accounting,GPU timestamp measurement and commit ledger. Sampling does not alter fixedTick timing,validation,input,clock exemptions or renderer configuration. The explicit bounded measurement ends through ordinary window teardown after N actual presentations, matching the current Player profile method; no synthetic steps, forced kill, reduced scene or modified shader.",
+    "Record bounded successful-presentation monotonic timestamps/ticks with an origin UTC bracket. Frame CPU,GPU main-render scope,commit clock and presentation cadence reported separately; GPUunsupported/incomplete and discarded/omitted/truncated samples remain failures or unavailable,not zero.",
+    "Reserve an explicit new diagnostic report file with create_new at startup. Write the final structured window report after retirement rather than emitting a second protocol on stdout. Diagnostic I/O occurs outside measured frame callbacks; failure remains a failed process result,not fabricated acceptance.",
+    "Studio dev observation is opt-in via strictly parsed AIGAME_NATIVE_PREVIEW_OBSERVATION configuration and private service options. Ordinary UI action remains unchanged. Per-owner report file in the supplied existing absolute directory; no guest-controlled path, unbounded stream, installation or publication.",
+    "Run argument/failure tests plus old negative selectors, actual normal and observed host protocol, Studio toolbar observed4200frames and normal defaults. Compare source/binary/fixture/hardware; input and lifecycle evidence must cover changed production source. Retain existing failure baselines and newfailures."
+  ],
+  "budgets": {
+    "framesMax": 4200,
+    "configurationBytesMax": 4096,
+    "reportBytesMax": 33554432,
+    "fullCpuFrameP95Ms": 16.7,
+    "inputP95Ms": 100
+  },
+  "notClaimed": [
+    "No physical input-to-photon/GPU scanout claim.",
+    "Short measured4200frame window does not completeN08-02/03 or60minute qualification.",
+    "Optional observation storage does not establish full process memory qualification."
+  ]
+}

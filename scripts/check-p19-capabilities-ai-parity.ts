@@ -12,8 +12,8 @@ import { join, resolve } from 'node:path';
 
 import { capabilitiesFor } from '../studio/capabilities/capability-registry.ts';
 import { ProjectManager } from '../studio/project/project-manager.ts';
-import type { SceneDocument } from '../studio/workspace/scene-authoring-service.ts';
-import { StudioChangeSetService } from '../studio/workspace/studio-change-set-service.ts';
+import type { SceneDocument } from '../studio/contracts/scene-documents.ts';
+import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts';
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
 
 const repository = resolve(process.cwd());
@@ -50,6 +50,7 @@ function createProject(
     directoryName,
     name: directoryName,
     preset,
+    runtimeSdk: 'game-sdk',
     initializeGit: false,
   });
   const registry = new StudioCommandRegistry({
@@ -65,7 +66,7 @@ function humanAuthor(registry: StudioCommandRegistry, operations: Operation[]) {
     registry.execute(operation.command, operation.input);
 }
 
-function aiAuthor(
+async function aiAuthor(
   projectRoot: string,
   registry: StudioCommandRegistry,
   operations: Operation[],
@@ -75,7 +76,7 @@ function aiAuthor(
     kernelCliPath,
     registry,
   });
-  const proposal = service.propose({
+  const proposal = await service.propose({
     summary: 'P19 semantic authoring parity',
     operations,
   });
@@ -202,7 +203,11 @@ try {
     input: { ...operation.input, scene: ai2d.scene },
   }));
   humanAuthor(human2d.registry, operations2d);
-  const ai2dChange = aiAuthor(ai2d.project.root, ai2d.registry, aiOperations2d);
+  const ai2dChange = await aiAuthor(
+    ai2d.project.root,
+    ai2d.registry,
+    aiOperations2d,
+  );
   const human2dScene = human2d.registry.execute('scene.inspect', {
     path: human2d.scene,
   }).data as SceneDocument;
@@ -260,7 +265,7 @@ try {
     input: { ...operation.input, scene: ai3d.scene },
   }));
   humanAuthor(human3d.registry, operations3d);
-  aiAuthor(ai3d.project.root, ai3d.registry, aiOperations3d);
+  await aiAuthor(ai3d.project.root, ai3d.registry, aiOperations3d);
   assert.deepEqual(
     normalize(
       ai3d.registry.execute('scene.inspect', { path: ai3d.scene })
@@ -286,7 +291,7 @@ try {
     'project.aigame.json',
   ).source;
   const uiSceneBefore = uiProject.registry.readText(uiProject.scene).source;
-  const uiChange = aiAuthor(uiProject.project.root, uiProject.registry, [
+  const uiChange = await aiAuthor(uiProject.project.root, uiProject.registry, [
     { command: 'capability.set', input: { id: 'ui', enabled: true } },
     {
       command: 'scene.object.create',
@@ -460,11 +465,25 @@ try {
     'copilot-history-more',
     'loadOlderHistory',
     'copilot-goal',
-    'setReasoningEffort',
+    '<CopilotModelControls',
     'decideApproval',
     'applySceneGizmo',
   ])
     assert(workbench.includes(marker), marker);
+  const modelControls = readFileSync(
+    join(
+      repository,
+      'studio',
+      'electron',
+      'renderer',
+      'CopilotModelControls.tsx',
+    ),
+    'utf8',
+  );
+  assert(
+    modelControls.includes('window.aiGameStudio.codex.setReasoningEffort'),
+  );
+  assert(modelControls.includes('window.aiGameStudio.codex.refreshModels'));
   const transcriptComponent = readFileSync(
     join(repository, 'studio', 'electron', 'renderer', 'CopilotTranscript.tsx'),
     'utf8',

@@ -1,0 +1,23 @@
+{
+  "identity": "studio-synchronized-shell-presentation/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\shell-composition-before-njr3zvwk\\webgl3d-renderer.ts",
+      "sha256": "d9abcb839f6361f952f4fb27cf896349da9d1063267d2e365ea2f54e480064fa"
+    }
+  ],
+  "ownerEvidence": "Same Studio window repeatedly flickers while game runs; startup-only fix does not address report.",
+  "hypothesis": "New asynchronous WebGL desynchronized:true can bypass whole-page composition. Revert this unqualified presentation optimization before pursuing latency, preserving GPU acceleration and whole-frame ownership.",
+  "change": "Request desynchronized:false for ordinary asynchronous WebGL; preserveDrawingBuffer remains true. No global GPU/driver/OS changes.",
+  "reference": "https://developer.chrome.com/blog/desynchronized",
+  "acceptance": [
+    "Actual context desynchronized is false",
+    "Existing Game/Scene PNG, pointer and device/retirement regression",
+    "Ordinary whole-shell lifecycle, zero-overload continuous samples",
+    "Desktop observations accepted only with ownership, occlusion and composed-pixel calibration; failures remain explicit"
+  ],
+  "ownerSymptomAcceptance": "NOT_RUN",
+  "inputLatency": "NOT_RUN"
+}

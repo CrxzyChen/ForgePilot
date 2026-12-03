@@ -1,0 +1,12 @@
+{
+  "identity": "native-async-save-input-overlap/1",
+  "status": "FROZEN_NOT_RUN",
+  "scope": "Additional ordinary native-game-host input measurement while saving every 30 Ticks, using the same neutral mixed scene/resources and existing pixel marker. Base input fixture remains a separate unchanged assertion set.",
+  "method": [
+    "At least720 actual source Ticks before120 alternating posted-key/composed-pixel samples; same1280x720 DPI1 and owned-window checks.",
+    "Persist via installed native-persistence-mailbox/2; consume every result, reject failed saves, retain at most one gameplay request. No engine-specific fast path.",
+    "Read bounded host state after samples; require no failure/overload, at least20 completed IO jobs, and acceptedInputsDuringIo>0. This counter includes completion admission while the accepted save remains pending; it does not time disk syscalls.",
+    "Use native-game-host/1 READY/STATE/CLOSED with exact owner and actual worker/audio/renderer/window retirement. This protocol returns no private controller construction report, so the ordinary non-host pixel fixture separately retains its original32 actors/128 outputs/zero retained outputs assertions.",
+    "Three sequential repetitions,120 samples each, inputP95<=100ms. No physical keyboard/photon or sustained60Hz claim."
+  ]
+}

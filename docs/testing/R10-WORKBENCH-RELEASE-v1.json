@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-03",
+  "status": "FROZEN_EXPECTATIONS",
+  "fixture": "Isolated current Studio build, 512-drawable neutral native movement project, independent userData",
+  "repetitions": 3,
+  "expectations": [
+    "Real preload/runtimeInput IPC accepts held move and 256 queued events; full-queue release returns actual structured rejection",
+    "Production runtime publication carries nativeReleaseControl pending=1 to renderer without resending unchanged 512-drawable payload",
+    "Drain, release and following Tick produce actor x positions [2,2,2]; Workbench status bar updates through its existing subscription, not command-result injection",
+    "Release control counters return pending=0/deferred=queued=1; input accepted=applied=258, queuePeak=256 and rejected=1",
+    "Restart changes identity; stale input rejects, stopped Workbench reaches Tick 0; source, fixture and isolated binary hashes remain unchanged"
+  ],
+  "command": "python -X utf8 scripts/check-r10-workbench-release.py",
+  "scope": "Production main/preload/publication/Workbench subscription and native control path, with renderer API injection. Not canvas keyboard callback, OS input, error-panel interaction, release performance or complete P59-03 qualification",
+  "qualification": "NOT_RUN"
+}

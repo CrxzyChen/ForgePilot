@@ -1,0 +1,8 @@
+{
+  "identity": "r15-studio-early-submission-cold/1",
+  "parent": "r15-studio-controller-early-submission/1",
+  "frozen": true,
+  "remainingDecisions": [],
+  "observed": "vUCtCF/KkrCDw/vxwKzc preserve actual early-submission regressions: original async cold frame submitted256 deformations but validated128, original pendingWithoutFailure/inputDispatch assertions failed. Resource-ready guards and clearing old error state did not eliminate the first unqualified cold candidate; those failures are retained.",
+  "clarification": "Early task admission requires an existing actually presented canvas Tick and all requested model/animation resources ready. Cold startup and invalidated/unavailable canvases use the unchanged ordinary RAF path until their first complete actual frame. Early submission optimizes subsequent candidate starts, not the cold-ready budget. Do not use subscription/current source Tick or a fabricated readiness label to admit preparation. Keep original first-frame/deformation/no-hidden-cancellation assertions unchanged."
+}

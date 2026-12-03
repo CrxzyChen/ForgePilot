@@ -1,0 +1,13 @@
+{
+  "identity": "r16-empty-glyph-contexts-lifecycle/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "correctness": "artifacts/engine-functional/R16/empty-glyph-contexts-experiment/run-3sXqvV/result.json",
+  "baseline": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-6rh2M7/result.json",
+  "driver": "scripts/engine/check-r16-empty-glyph-contexts-lifecycle.ts",
+  "driverSha256": "64abb72a9ccd90dfc21ff902683fe5a7b2e358ba6b9c6ef66b83914a1e85c8b1",
+  "build": "D:/game-creator/artifacts/engine-functional/r16-empty-glyph-contexts/build-isolated.mjs",
+  "buildSha256": "5b9e2b71079f77543bfd5a555eeded0455672e9276b92089b4caa82418ba9ea1",
+  "scope": "Candidate-only complete isolated Workbench. Original 30cycles/3600distinct captures/960audio pairs/61process boundaries and original first-warm32MiB/allclose2000ms budgets unchanged. Entire process tree, no GC/caps/exclusions. Source override is only empty glyph context candidate; no product edits.",
+  "adoption": "Do not adopt if original32MiB gate fails. If it passes, require remaining independent repetitions and current applicability before adoption; one historical-versus-new RSS difference is not causal evidence. Failure is not proof of zero isolated benefit.",
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,13 @@
+{
+  "acceptanceId": "P60-03",
+  "revision": "native-restore-close/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "command": "node scripts/check-r10-native-restore-close.ts",
+  "expectations": [
+    "Three repetitions with and without observation using a real native-render-2d project and debug native process.",
+    "Capture Tick 0, advance to Tick 1, begin restoring Tick 0, hold the successful native restore reply, initiate close, then release the reply.",
+    "The restore promise must reject NATIVE_LIFECYCLE_CLOSED, not resolve successfully. Local Tick remains 1; observation clears and process exits after close.",
+    "Preserve normal restore, disk persistence and scene-close regressions. No claim of complete physical restore race coverage, OS latency or performance qualification."
+  ],
+  "qualification": "NOT_RUN"
+}

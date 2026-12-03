@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+const source=resolve('scripts/engine-product/capture-host-input-trace-checked.mjs');
+let code=readFileSync(source,'utf8');
+const before="...Array(6).fill('native-session-host.ts'),...Array(6).fill('runtime-control-service.ts')";
+const names=[...Array(6).fill('native-project-session.ts'),...Array(6).fill('native-runtime-client.ts'),...Array(12).fill('native-session-host.ts'),...Array(6).fill('runtime-control-service.ts'),'runtime-session-worker.ts'];
+assert.equal(code.split(before).length,2);code=code.replace(before,names.map(n=>"'"+n+"'").join(','));
+code=code.replace('assert.equal(method.edits.length,15);','assert.equal(method.edits.length,34);');
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/worker-input-capture-adapter-')),generated=join(out,'capture.mjs');
+writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({source,sha256:hashFile(source),generated,generatedSha256:hashFile(generated),names,editCount:34},null,2));
+await import(pathToFileURL(generated).href);

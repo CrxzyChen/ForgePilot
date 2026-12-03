@@ -1,0 +1,16 @@
+{
+  "identity": "r15-studio-final-performance-diagnostic/1",
+  "parent": "P83-02",
+  "frozen": true,
+  "baseline": {
+    "acceptance": "artifacts/engine-functional/R15/P83-02/run-825ZFX/result.json",
+    "input": "artifacts/engine-functional/R15/controller-studio-input-pixel/run-sz2BDT/result.json",
+    "cycles": "artifacts/engine-functional/R15/studio-same-host-cycles/run-WTFlor/result.json",
+    "inputP95Ms": [103.07370000000083, 100.04000000000087, 98.23059999999896],
+    "failedCycleGrowthMiB": [52.7890625, 32.2421875]
+  },
+  "audit": "Current full parent fails two input100ms values and two same-host32MiB values. Original measurement gates report successful execution but do not qualify these failed numbers. Keep the latest failure, all prior attempts, exact scale and budgets; do not rerun until a convenient PASS replaces it.",
+  "inputDiagnostic": "Use the original full-parent input fixture and its existing passive diagnostic wrappers. Extend only diagnostic stage capture from ticks120..719 to720..1439 in generated artifact copies, so real input transitions align with actual original Worker/native request, encode/decode, IPC and renderer publication clocks. Calls preserve receivers, arguments, return values, errors and default policies. Counts are bounded and omitted/truncated rows explicit. These observed runs do not supply default input qualification or exclusive CPU attribution.",
+  "memoryDiagnostic": "First use original failed raw PID/birth process counters to locate growth by owner. Current worst cycle is mainly browser44.613MiB plus tab8.387MiB, not a retained native process or an inferred GPU leak. Observe actual heap/active owned Worker residency in a fixture-owned diagnostic window at the original post-close milestones without forced GC, longer idle, reload, private-cache clearing or fabricated release. Further edits require their actual measured cause.",
+  "acceptance": "Fix only proven framework costs/ownership, preserve failures and source scope, then rerun the original default full-parent input and cycle cases numerically. Aggregate acceptance must collect every frozen numeric failure instead of stopping at the first; no original budget or discrete identity/count assertion is weakened. Current functional proofs remain applicable while production is unchanged."
+}

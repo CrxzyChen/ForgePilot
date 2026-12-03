@@ -1,0 +1,71 @@
+{
+  "identity": "n08-native-roundtrip-trace/1",
+  "createdAt": "2026-10-20T01:48:54.083773+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\native-roundtrip-trace-transform.mjs",
+      "sha256": "08b47691454d3b7486489e82d40f734d52deab24bfed563c540aa41c64f8d59c"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\prepare-native-roundtrip-trace.mjs",
+      "sha256": "0fd24f78d0623f2936afaae873538e769118d8e697c286b03ef9a6d5a5f8e774"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\capture-native-roundtrip-trace.mjs",
+      "sha256": "7548adf0787d509f57ccb04243ac20980d4d8708769e83302cddb684956cce3a"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\worker-input-trace-transform.mjs",
+      "sha256": "8460f28026cb7b184f4648357af84e8639999083c3ac73afe14601f1234202c4"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\host-input-trace-transform.mjs",
+      "sha256": "75ae576358967090755e3cb1c38684b5b809509022a17d5c54b5fb584c937ef3"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\diagnostic-host-input-trace.ts",
+      "sha256": "63d8fe7fea209fc5bd6d009351976d473ae5c6525a3d1b05cbb6b92d8053615e"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\runtime-host\\native-session-host.ts",
+      "sha256": "6e0741d37077ba3e42f78102851b21e7e0caae728abd0af22ab067639b854d1a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\runtime-host\\native-project-session.ts",
+      "sha256": "50df7389a749d66fb9b65bcece5bc7a7664cf6187883a6ccf4b007e11043e5b5"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\runtime-host\\adapters\\native-runtime-client.ts",
+      "sha256": "0a50eb2873bbf3e6d40f42c7335642d3d07eb2f3e4f6074aad52f07f01686a83"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\runtime-host\\spawn-native-worker-pipes.ts",
+      "sha256": "e2cca9fd3fdf7f9d33bdd8c0725ee138b403aa98cf2873e43852891dbac4e92a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\workspace\\runtime-session-worker.ts",
+      "sha256": "7245804c1706e561412e91a83df45ed504cc0cad32104a84b65c2f12008732da"
+    },
+    {
+      "path": "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\game-runtime.rs",
+      "sha256": "5a3f6b083e231811188f2c196f9150723cb874532b1e74cd98747a453c0a7ccc"
+    }
+  ],
+  "nativeLimit": 64,
+  "nativeTraceAfterTick": 600,
+  "nativeStderrLimit": 65536,
+  "workerGcCapacity": 4096,
+  "workerStageCapacity": 128,
+  "hostEventCapacity": 16384,
+  "scope": "Full original120 inputs/PNGs and13-process retirement;64 native compound/frame pairs, exact matched input subset reported. Same workload/budget unchanged.",
+  "clocks": "Only owning-clock durations; never absolute cross-clock subtraction. Native measured durations reported separately from worker dispatch/firstchunk/lastchunk intervals.",
+  "minimumMatchedInputs": 1,
+  "invariants": [
+    "RAF-only",
+    "preserveDrawingBuffer=true",
+    "desynchronized=false",
+    "NativeUI2",
+    "all admission and validation"
+  ],
+  "qualification": "NOT_RUN"
+}

@@ -1,0 +1,7 @@
+{
+  "identity": "r15-studio-worker-idle-current-fixture/1",
+  "parent": "r15-studio-execution-worker-release/1",
+  "task": "P83-02",
+  "frozen": true,
+  "construction": "Execute a generated copy of original scripts/check-r10-native-worker-idle.ts with absolute import URLs, the current-fixture adapter replacing only its fixture import, and current target/debug/game-runtime.exe replacing only its executable path. Keep original source and all assertion expressions byte-for-byte intact. Fresh adapter preserves original512 state objects/256 active objects, script read/write body, all semantic IDs and seed. It changes only manifest9/native render1 admission, adds a non-writable camera required by this contract and wraps original system in sole installed SDK defineSystem. No historical runtime fallback. Original30s active lease/idle expiry/checkpoint/query/pool shutdown assertions and original worker pool script remain intact. Generated routing and admission are recorded separately from original assertions and memory qualification."
+}

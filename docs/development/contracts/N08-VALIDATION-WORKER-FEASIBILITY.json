@@ -1,0 +1,14 @@
+{
+  "identity": "n08-validation-worker-feasibility/1",
+  "status": "FROZEN_BEFORE_EXPERIMENT",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-numeric-kernel.ts",
+      "sha256": "76c55e2d9c190e029e80213279a1835ab06191da511e5e3eee667c2658943ff7"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/input-capture-page-prepared-XzFSRC/capture-VANbrR/result.json",
+  "scope": "Isolated actual Electron Worker, existing unchangedfullnumeric kernel, neutral3MiB/128segments/49152vertices like ordinary output sizes. Compare40alternating direct andone-worker transfer/compute/return pairs afterwarmup. Measurequeued same-renderer MessageChannel task latency separately as a main-thread blocking proxy, not actualinput orqualification.",
+  "ownership": "One outstanding3MiB ArrayBuffer transferred toworker thenreturned; verifydetach andsame-bytevalues, no extra retained copy. One boundedworker andport retired explicitly. RequestID matching andtimeout guard. Worker returns exactbounds andoriginalerror text, includingnegativecases; no GPUhandle,protocol/SDKchange orproductionworker.",
+  "limits": "Only feasibility. Production needsmulti-chunk state,fullbudgetaccounting,cancel/stale/device/generation/failed-session/teardown andordinaryinput evidence. Do notinfer transferfree, physicalmemory cap, inputimprovement orreadbackoffload fromthismicrotest. Numericworkerinterval usesitsownclock; comparehostRTT withoutsubtractingworkerclock orGPUtime."
+}

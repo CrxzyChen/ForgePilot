@@ -1,0 +1,11 @@
+{
+  "identity": "r16-runtime-resource-paths/1",
+  "status": "FROZEN_BEFORE_BASELINE",
+  "source": "artifacts/engine-functional/r16-runtime-resource-paths/original-effects.tsx",
+  "sha256": "6f69d4a0af117d047ce98cd983372d1518054a64f9451f08757e33860e9511e8",
+  "reason": "Current exact-build sampling attributes1901172cumulative bytes to projectedAssetPaths construction and1376604to its effect. Entire renderSnapshot is currently a memo dependency, rebuilding resource-path arrays on unchanged-resource Tick publications.",
+  "target": "600new Tick snapshots with one identical proven immutable resources array must not enumerate resources again after warmup. Resource-array changes and legacy audio-event changes must refresh paths; mutable arrays/nested mutable resources preserve original snapshot-driven refresh semantics.",
+  "ownership": "Reuse existing frozenData proof (private WeakSet, no hidden graph) only for the resource list from admitted renderer snapshots. Use resources identity and audioEvents for memo dependencies; retain entire snapshot dependency for data not proven recursively immutable. No global path cache, resource validation change, request-port change, or callback lifecycle rewrite.",
+  "verification": "Actual original/candidate effects in production React Electron, exact source substitution for baseline; native audio hook and legacy playback are injected observation-only ports for this narrow test. Count actual resources-array iterator calls synchronously. Test new resources, nested/array mutable changes, audio clip paths, model exclusion, path deduplication and async preview completion. Original complete Studio6cycle then30cycle gate if6passes; preserve all failures and32MiB budget.",
+  "limits": "No boundary validation bypass. This is resource-selection work evidence, not actual audio/device or RSS qualification. Preserve123.28125MiB original long failure, formal32/48 and qualificationNOT_RUN."
+}

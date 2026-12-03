@@ -1,0 +1,19 @@
+{
+  "identity": "r16-sprite-resource-budget/1",
+  "status": "FROZEN_BEFORE_FAILURE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases": ["P85-02-C4", "P86-01-C4", "P86-02-C2"],
+  "scope": "Complete the existing ordinary native Player renderer-owned payload budget and retirement for sprite instance/affine buffers. This is a resource-capacity repair, not full memory or GPU-time qualification.",
+  "authority": "ADR0027 FP05/FP07; the fixed resource budget is unchanged. Sprite buffers are derived renderer state, never public handles or authoritative game state.",
+  "implementation": "Account the actual fixed-size GpuSprite plus affine buffer payload per resident sprite slot. Validate full candidate demand before sprite buffer mutation. Include sprite residency when admitting static textures, meshes, material groups, mesh and primitive instances. Release obsolete slots before new resource admission and release all slots immediately on presentation retirement, without requiring a later rendered frame. Preserve unchanged-buffer reuse and changed-field uploads.",
+  "protocol": "native-player-renderer-resources/1 retains its original aggregate groups and explicit sprite-instance-buffers exclusion. Project the legacy owned total by subtracting the now-accounted sprite payload; do not silently add fields or claim v1 exposes complete resource/VRAM coverage. A future explicit protocol version may expose that category. Internal budget and release witnesses use the corrected owned total.",
+  "baseline": "Freeze four real offscreen GPU cases against the original product sources: exact owned byte accounting, insufficient/exact budget and recovery, explicit presentation retirement, and scene-boundary retirement before another frame. Preserve failing results and source snapshots before product edits.",
+  "acceptance": [
+    "Same four original new case identities pass on an actual GPU; exact payload boundary rejects one byte less and admits equality, no sprite uploads or allocations on rejected growth.",
+    "Warm unchanged draws do no sprite uploads; changed output and source reuse retain original existing sprite assertions.",
+    "Explicit release and scene replacement retire obsolete buffers without another render; repeated release is idempotent and rebuild works.",
+    "Legacy resources/1 wire accounting remains unchanged with sprite exclusion visible; ordinary native diagnostic window journeys close and release normally.",
+    "Run original sprite and relevant resource/regression tests explicitly, current Player build and real TS/Cargo dependency guard. Keep all failures and skips addressable."
+  ],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

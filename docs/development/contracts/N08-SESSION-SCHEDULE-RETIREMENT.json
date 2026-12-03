@@ -1,0 +1,32 @@
+{
+  "identity": "n08-session-schedule-retirement/1",
+  "createdAt": "2026-10-20T17:07:32.826443+00:00",
+  "status": "FROZEN_BEFORE_FIX",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-session-schedule.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\session-schedule-retirement-before-6v0mf9tp\\studio\\runtime-host\\native-session-schedule.ts",
+      "sha256": "e34e8b156c0db4f30ebcd2a133b365418dece33533af221dd21cb89e40aa0813"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\session-schedule-retirement-before-6v0mf9tp\\studio\\workspace\\runtime-control-service.ts",
+      "sha256": "d34188da7dd83fa91f864b027b2c420516c890ee6dd6e46309d9556803674471"
+    },
+    {
+      "source": "D:\\game-creator\\scripts\\engine-product\\check-session-schedule-render-lifecycle.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\session-schedule-retirement-before-6v0mf9tp\\scripts\\engine-product\\check-session-schedule-render-lifecycle.mjs",
+      "sha256": "ec71d30f0f1a3271862e5bc98e8cd899fe334101d19c0ec52d8d1b5cbfb61439"
+    },
+    {
+      "source": "D:\\game-creator\\scripts\\engine-product\\check-session-schedule-owner.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\session-schedule-retirement-before-6v0mf9tp\\scripts\\engine-product\\check-session-schedule-owner.mjs",
+      "sha256": "db63e7948a40348f9fb522c3b04fc786fe724e47962c42364b94f5e45a2c2348"
+    }
+  ],
+  "failure": "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-fjA77a\\capture-mY95Dk\\result.json",
+  "failureSha256": "d798d22d9489be7e3ff38d9a88a2e9b1f26ec4acc0b22abdbc85f162f930b104",
+  "cause": "stop queued a redundant native pause; parallel session.close saw pending request and force-retired, losing ledger. Ordinary4200draw capture failed with null commit ledger.",
+  "scope": "Stop new admission synchronously, join clock controls and one admitted advance before retiring captured session owners. Repeated pause is idempotent. Add real closed/full ledger assertions to lifecycle gate. No budgets or validation relaxed; original failed capture retained.",
+  "qualification": "NOT_RUN"
+}

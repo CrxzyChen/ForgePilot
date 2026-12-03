@@ -1,0 +1,26 @@
+import {mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import { NativeUiPublicationQueue } from '../studio/presentation/native-ui-publication.ts';
+import type { NativeUiStatePublication } from '../studio/contracts/native-ui-protocol.ts';
+const sent: NativeUiStatePublication[]=[];
+const queue=new NativeUiPublicationQueue(value=>sent.push(value));
+const update=(token:string,sequence:number,id='label:a'):NativeUiStatePublication=>({version:'native-ui-publication/1',token,sequence,updates:[{sequence,node:{id,text:String(sequence)}}],focus:null});
+queue.push(update('view:a',1));assert.equal(sent.length,0);
+queue.watch('view:a');queue.push(update('view:a',2));
+for(let i=3;i<=20000;i++)queue.push(update('view:a',i,i%2?'label:a':'label:b'));
+assert.equal(sent.length,1);assert.deepEqual(queue.work,{inFlight:1,pendingNodes:2});
+queue.ack('view:b',2);queue.ack('view:a',1);assert.equal(sent.length,1);
+queue.ack('view:a',2);assert.equal(sent.length,2);
+assert.deepEqual(sent[1]?.updates.map(u=>u.sequence),[19999,20000]);
+queue.ack('view:a',2);assert.equal(queue.work.inFlight,1);
+queue.watch('view:b');queue.unwatch('view:a');queue.push(update('view:a',20001));queue.push(update('view:b',1));
+assert.equal(sent.length,3);assert.equal(sent[2]?.token,'view:b');
+queue.unwatch('view:b');assert.deepEqual(queue.work,{inFlight:0,pendingNodes:0});
+console.log('PASS publication: bounded 20000 updates, per-node sequence, ACK identity, replacement, unsubscribe');
+
+const base=resolve('artifacts/r10-ui-publication-v1');mkdirSync(base,{recursive:true});const out=mkdtempSync(join(base,'run-'));
+const sources=['scripts/check-r10-ui-publication.ts','studio/presentation/native-ui-publication.ts','docs/testing/R10-UI-PUBLICATION-v1.json'];
+writeFileSync(join(out,'result.json'),JSON.stringify({status:'PASS',submitted:20000,maximumInFlight:1,coalescedPendingNodes:2,qualification:'NOT_RUN',sources:Object.fromEntries(sources.map(p=>[p,createHash('sha256').update(readFileSync(p)).digest('hex')]))},null,2));
+console.log(JSON.stringify({out}));

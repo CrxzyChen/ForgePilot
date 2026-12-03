@@ -4,10 +4,12 @@ import { useId, useState, type ReactNode } from 'react';
 export function CopilotProgressCard({
   summary,
   actions,
+  feedback,
   children,
 }: {
   summary: ReactNode;
   actions: ReactNode;
+  feedback?: ReactNode;
   children: ReactNode;
 }) {
   const [expanded, setExpanded] = useState(false);
@@ -31,6 +33,7 @@ export function CopilotProgressCard({
         </button>
         <div className="copilot-progress-actions">{actions}</div>
       </header>
+      {feedback && <div className="copilot-progress-feedback">{feedback}</div>}
       <div id={detailsId} hidden={!expanded}>
         {children}
       </div>

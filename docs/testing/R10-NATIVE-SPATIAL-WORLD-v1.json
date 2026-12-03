@@ -1,0 +1,21 @@
+{
+  "acceptanceId": "P60-01",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Explicit engine constructor for committed 2D shape bounds; no public script API or default manifest activation yet",
+  "semantics": [
+    "Centered enabled render:shape2d rectangles use the full inherited affine transform, including reflection and shear; multiple shapes merge per semantic object ID",
+    "Object effective enabled/visible flags drive filtering; disabled shape components are excluded; render layer is not a spatial mask and all current shapes use mask 1",
+    "Bounds are finite and within the spatial core limit; invalid bounds fail before source journals or derived transforms publish",
+    "Queries reject active transactions; committed read-after-write and rollback behavior is explicit",
+    "No-op ticks do not update or refit; only affected world transforms, shape components and object metadata cause spatial work",
+    "Removal precedes insertion on publish so replacement at capacity is valid; close drops the index; explicit reconstruction derives from source again"
+  ],
+  "fixtures": [
+    "Three-level hierarchy plus independent static shape: parent motion updates exactly three spatial entries; unchanged tick does zero work",
+    "Compare affine bounds against independent transformed-corner oracle, then committed hierarchy update against full source rebuild",
+    "Object visibility, shape size, component enable and subtree deletion update query membership",
+    "Out-of-range parent transform fails commit without changing spatial counters; rollback restores source and derived transforms"
+  ],
+  "command": "cargo test -p ai-game-script-host --lib spatial --offline"
+}

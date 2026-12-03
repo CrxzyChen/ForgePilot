@@ -1,0 +1,17 @@
+{
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "protocol": "native-session/6",
+  "componentFormat": "component-records/1",
+  "record": ["object semantic ID", "component semantic ID", "component type or null", "enabled or null", "complete value or null"],
+  "expectations": [
+    "Every changed component carries all original ID/type/activation/value information once; expansion matches the internal Rust delta exactly",
+    "Deletion is [object, component, null, null, null]; live values require type and boolean activation; duplicate IDs and malformed/mixed layouts reject atomically",
+    "Empty deltas, object membership, object metadata, affine matrices, transform counters and all execution state fields are preserved",
+    "Unicode, negative zero, disabled components, structural changes and failed-tick tails retain their meaning",
+    "Old native-session/5 envelopes reject explicitly; project manifests, game SDK, checkpoint contents and Rust Player's internal WorldDelta remain unchanged",
+    "Retry identity/ordering, checkpoint/restore, full host replies, summary replies and render projections remain consistent",
+    "The ordinary host consumes compact rows directly without reconstructing the three parallel component lists; all bounds and intermediate values remain checked"
+  ],
+  "scope": "Versioned lossless process receipt layout, not summary-only delivery. Original lifecycle fixture scale, complete data, durations and memory budgets remain unchanged. Qualification requires new measurements."
+}

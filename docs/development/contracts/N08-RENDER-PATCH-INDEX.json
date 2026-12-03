@@ -1,0 +1,12 @@
+{
+  "identity": "n08-render-patch-index/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "source": "D:\\game-creator\\studio\\presentation\\native-render-bridge.ts",
+  "sourceSha256": "712988f1da5b69a7992103d3822f89ec5a759641a6767162ec9cff988ab0f649",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\render-patch-index-candidate-lztfh8cu\\original.ts",
+  "basis": "artifacts/engine-product/N08/input-capture-page-prepared-yAPy2t/capture-YEvIpH/input-render-apply-stages-analysis.json",
+  "scope": "Private transferred NativeRenderDecoder only: WeakMap keyed by privately frozen baseline arrays, values semanticID->allpositions. Stable-membership patch copies baseline then replaces changed positions; reuse index across new immutable arrays. Generic apply/decoder and injected owners unchanged. Preserve duplicateIDs/lastchangedwins/unknownchangedownership,order/removal/failure semantics. No public handles.",
+  "retention": "Complete decoder local median gain>=10%, noP95regression on 1024static+128changed neutral workload; exact values/references/duplicates/removal/failure/clear and ordinary original controls. Only then ordinary120input candidate/control with <=100msP95 and no regression>5ms; no altered assertions, no install/publication.",
+  "limits": "Local gate only; GC/OSpreemption remains in measured elapsed time. A measured apply bottleneck does not prove index traversal is its sole cause."
+}

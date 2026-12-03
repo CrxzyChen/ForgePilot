@@ -1,0 +1,24 @@
+{
+  "identity": "r16-audio-retention-diagnostic/2",
+  "task": "P85-01-C4",
+  "reason": "Private copy elimination did not lower RSS. Separate uncollected JS allocations, heap capacity, ArrayBuffer storage and WebAudio object lifetime in the small actual playback reproducer.",
+  "scope": "Diagnostic only. Four consecutive thirty-cycle blocks, same unchanged product and fixture per cycle; not a replacement or extension of frozen qualification.",
+  "cycles": 120,
+  "measurements": [
+    "All closed-cycle process observations",
+    "Runtime.getHeapUsage at every closed boundary",
+    "WebAudio context/node creation, state and destruction events"
+  ],
+  "restrictions": [
+    "No forced GC or heap snapshots",
+    "No GC flags, heap caps, working-set trimming or changed product",
+    "No proof of a live leak from an uncollected object count alone",
+    "No adoption or full Workbench retry based only on diagnostic RSS"
+  ],
+  "qualification": "NOT_RUN",
+  "excludedMethod": {
+    "method": "HeapProfiler sampling profiles",
+    "reason": "Installed V8 inspector enables kSamplingForceGC; profile retrieval is not passive. Initial diagnostic invalidated.",
+    "record": "artifacts/engine-functional/r16-audio-retention-diagnostic/review/invalidated-profile-run.json"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "identity": "n08-runtime-owner-retirement/1",
+  "status": "FROZEN_BEFORE_FIX",
+  "createdAt": "2026-10-20T17:48:11.342955+00:00",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-owner-worker.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\runtime-owner-retirement-before-qgcft9za\\studio\\workspace\\runtime-owner-worker.ts",
+      "sha256": "d8b80ce88e8d4c1da081b85a3c9c5cae410ba8aa2d8f2b51d26803f3aadc9b2e"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-owner-host.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\runtime-owner-retirement-before-qgcft9za\\studio\\workspace\\runtime-owner-host.ts",
+      "sha256": "797ef9285e209e7e7fa7dd981fb74329291fbad56e67e5797a0e59af1292a534"
+    },
+    {
+      "source": "D:\\game-creator\\scripts\\engine-product\\check-runtime-owner-worker.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\runtime-owner-retirement-before-qgcft9za\\scripts\\engine-product\\check-runtime-owner-worker.mjs",
+      "sha256": "dcac83c0116081c38e5cec57aa35dadc99d19e7aac76335b7140d9a4352e4dcd"
+    }
+  ],
+  "evidence": {
+    "D:\\game-creator\\artifacts\\engine-functional\\N08\\runtime-owner-lifecycle\\run-p5K2oM\\result.json": "eda34844b7e0bf5c121d00c94882a1abc771cd593dd10a47c19ba6a438966783"
+  },
+  "failure": "Publication saturation triggered retirement synchronously inside publication delivery; final stop publication hit COMMITTED_PUBLICATION_REENTRANT. Preserve complete actual failure; defer retirement outside current callback, keep saturation limit and all assertions.",
+  "qualification": "NOT_RUN"
+}

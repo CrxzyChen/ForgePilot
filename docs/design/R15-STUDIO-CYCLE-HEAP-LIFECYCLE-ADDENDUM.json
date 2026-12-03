@@ -1,0 +1,7 @@
+{
+  "identity": "r15-studio-cycle-heap-lifecycle-addendum/1",
+  "parent": "r15-studio-cycle-heap-observation/1",
+  "frozen": true,
+  "failure": "REPpLb completed all four full sessions and same-host release records but the checker incorrectly expected7..8 fully disposed worker samples. Only two sessions sent a disposed receipt. Existing NativeSessionHost.close legitimately terminates a Worker when an operation is still pending instead of offering it to the idle cache. Terminated isolates cannot report post-disposal heap. The failed checker receipt remains immutable; no RSS or source/workload criterion changes.",
+  "clarification": "Passively sample each lease exactly once at its first committed Tick>=720 before possible termination, plus immediate/500ms samples for every actual fully disposed receipt. Preserve four complete session/host release/native absence/GPU0 identities. Use (threadId,leaseNumber) rather than a process-wide receipt counter because terminated Worker isolates restart local counters. Bound at12 numeric records:4full-journey plus at most4disposed/4delayed. Missing post-disposal samples remain unmeasured terminated-path data, never zero heap or successful idle-cache release. Do not force all close paths to dispose, delay stop or alter queues to fit diagnostics. Default qualification fixtures and two original RSS failures unchanged."
+}

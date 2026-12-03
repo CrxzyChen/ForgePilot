@@ -1,0 +1,8 @@
+{
+  "identity": "r16-studio-worker-timer/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "qualification": "NOT_RUN",
+  "baseline": "Ordinary Workbench timer diagnostic run-AodGkd:600Ticks/1101callbacks; public advance durationP95 approximately2.52ms while825 observed main timers requested mean13.88ms and delivered mean27.36ms including startup. This supports investigating host timer delivery, not yet an OS cause or product fix.",
+  "experiment": "Same current ordinary Workbench and32voice/public fixture; preserve main timers unmodified except existing bounded observation. After120warmTicks, start one independent Node Worker performing600sequential17ms timers. Record each worker scheduled/fire time and monotonic main receive time, plus main measured interval bounds. Await completion and terminate Worker before ending. No authoritative scheduling change: existing game remains on original main timers. Compare worker timer and main message delivery with main timer delivery during exact main monotonic measurement bracket.",
+  "limits": "Concurrent diagnostic Worker adds bounded process cost and message traffic. Worker timer evidence alone does not establish product Tick pacing, input latency or memory qualification. No GPU trace, OS timer-resolution change, forcedGC, installation, publication or active-client replacement. Original timer and frame evidence retained unchanged."
+}

@@ -1,0 +1,18 @@
+{
+  "acceptanceId": "P59-04",
+  "revision": "capability-acceptance-execution/2",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "command": "node scripts/check-r10-capability-acceptance-execution.ts",
+  "supersedes": "R10-CAPABILITY-ACCEPTANCE-EXECUTION-v1.json",
+  "requirements": [
+    "Preserve v1 declaration admission, backend matching, test deduplication, observed execution identity and final report/input/executable revalidation.",
+    "Before starting any child, resolve and hash every recipe's explicit input and executable. A missing, invalid, escaped or oversized input prevents the entire group from starting.",
+    "Expose the group-start input and executable identities in the versioned receipt; explicit coverage remains distinct from transitive dependency or installation attestation.",
+    "Before each child, verify its selected input and executable identities against the group-start snapshot. Earlier children may not silently redefine later children's input revisions.",
+    "After execution, compare each observed child input and executable hash against the group-start snapshot, then preserve v1 final revalidation.",
+    "A first test changing a file used only by the second test must fail the group and must not start the second child.",
+    "A missing second-test input must return NOT_RUN without running the first test; passing, shared-test deduplication and real SDK discovery producer cases must remain valid.",
+    "No result implies capability performance qualification; qualification remains NOT_EVALUATED."
+  ]
+}

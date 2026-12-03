@@ -1,0 +1,12 @@
+{
+  "identity": "n08-palette-storage-paired/1",
+  "scope": "Actual GPU diagnostic, not ordinary entry or frame qualification",
+  "before": "artifacts/engine-product/N08/palette-storage-before-5_biuiq8/result.json",
+  "fixture": "artifacts/engine-functional/R15/controller-model-gpu/run-7olgUg/result.json",
+  "comparison": "Current SelectedSkinOutputPool versus identical pool with only WebGlSkinner import replaced by frozen pre-storage implementation. Resolve other imports to current production modules.",
+  "work": {"actors":32,"parts":4,"verticesPerPart":384,"bones":16,"outputBytes":3145728,"warmupPairs":10,"measuredPairs":30},
+  "method": "Alternate original/current order each pair; identical changing palettes and morph inputs; retain previous leases until next candidate fully validates. Query starts before beginAsyncBatch and ends immediately before the existing first fenceSync, so the existing fence flush includes the query end. No extra flush or GPU wait. Poll existing candidate using animation frames, then wait for query availability. Full original numeric validation remains enabled. Compare every GPU output bit and bounds after both candidates, outside query intervals.",
+  "measurementFailureBaseline": "First diagnostic ended queries after the candidate fence flush and observed approximately one-second intervals in the hidden window. Retain those raw results as invalid for speedup inference; first run also overlapped a lint invocation. Correct end placement to match the ordinary observer before repeating without other checks.",
+  "unavailable": "Unsupported extension fails this diagnostic explicitly. Disjoint or timed-out queries remain explicit invalid/pending rows, never assigned elapsed values; no speedup conclusion without all thirty valid pairs. Delete every created query and all owned GPU resources.",
+  "limits": ["GPU timer intervals can include command submission gaps and driver scheduling, not pure shader duration.","Hidden isolated fixture excludes scene drawing, ordinary UI, physical input and OS presents.","Reduced texture storage definitions do not by themselves establish GPU or whole-frame speedup."]
+}

@@ -1,0 +1,10 @@
+{
+  "identity": "r15-stable-delta-apply/1",
+  "round": "R15",
+  "task": "P83-02",
+  "frozen": true,
+  "basis": "Ryrjln closing3/4 fails original same-host Studio post-close growth36.484375/33.09765625MiB vs32; all other frozen budgets pass. wxrWkR passive heaps show nonmonotonic live heap and main reserved heap growth, not established leak. NativeRenderBridge.apply currently allocates a full before-entry Map, full ID array and full output array for every small stable-membership delta in both main and renderer. Reduce that repeated allocation without changing any public packet or ownership.",
+  "scope": "Only private NativeRenderBridge.apply stable-order branch with absent order. Build index for current changed entries, then one output array over immutable original order. Preserve last duplicate wins, ignored unknown IDs, freezing all changed entries, unchanged no-change reuse and complete original explicit-order membership/removal/reorder/error behavior. No persistent index, mutable live buffer exposure, serializer bypass, capability, cadence or source field changes.",
+  "baseline": "Freeze bundled original complete bridge before production edit; original current failure receipt and passive heaps retained. Compare complete payloads, identity sharing, freezing, previous frame atomicity and errors against original oracle for actual720Tick neutral672drawable native session plus negative and order transitions.",
+  "acceptance": "Construction alone is not RSS qualification. Original tests and architecture/type checks must finish before isolated original three-repetition same-host cycle measurement. Refresh current original31/firstfive/11 parent and P83 closure where hashes are affected. Never alter workload/budget/fixed idle, force GC, clear private caches, convenience rerun or select passing diagnostics. No R15 completion until four current frozen cases pass. R18 device/long-duration qualification separate."
+}

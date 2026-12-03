@@ -1,0 +1,17 @@
+{
+  "identity": "n08-instance-finite-loop/1",
+  "status": "FROZEN_BEFORE_TRIAL",
+  "source": "D:\\game-creator\\studio\\electron\\renderer\\studio-primitive-instance-pool.ts",
+  "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\instance-finite-loop-before-6d5siuk9\\studio-primitive-instance-pool.ts",
+  "sourceSha256": "df55341c22a5af8c63627f9b90ffa5503fa594ee4069cf8831c9bd196f3c5a20",
+  "basis": "artifacts/engine-product/N08/input-capture-page-prepared-8MkMjF/capture-pWhM3S/renderer-allocation-analysis.json",
+  "hypothesis": "Float32Array.some nonfinite admission in the actual instance pool contributes sampled allocation traffic. Test equivalent indexed scan on ordinary unmodified Float32Array only; retain original some dispatch for nonstandard prototype/own method.",
+  "method": "Before product edit, bundle frozen original and generated candidate into one real Electron WebGL fixture. Alternate complete stable pool.prepare timings without sampler; separately collect cumulative allocations. Keep all shape/id/budget/lifecycle checks. Reject unless allocation falls at least30percent and median complete-call time at least10percent. Passing this probe only permits production candidate; ordinary120input regression and realGPU behavior still required.",
+  "invariants": [
+    "No admission removed",
+    "No pooling/cache ownership/budget change",
+    "No publication/scheduling/clear change",
+    "No production changes until local proof passes"
+  ],
+  "qualification": "NOT_RUN"
+}

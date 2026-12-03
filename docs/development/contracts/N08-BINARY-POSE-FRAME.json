@@ -1,0 +1,75 @@
+{
+  "identity": "n08-binary-pose-frame/1",
+  "frozenAt": "2026-10-20T16:20:31.842046+00:00",
+  "baseline": "D:\\game-creator\\artifacts\\engine-product\\N08\\binary-pose-before-kfs_n8um",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\native_session\\animation_pose_wire.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\binary-pose-before-kfs_n8um\\crates\\engine-runtime\\src\\native_session\\animation_pose_wire.rs",
+      "sha256": "035b24059e69b7a577c3703efdc54a0b94d4f17fec609f5ca3ba9c9eb0dde6df"
+    },
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\native_session\\animation_pose_layout_wire.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\binary-pose-before-kfs_n8um\\crates\\engine-runtime\\src\\native_session\\animation_pose_layout_wire.rs",
+      "sha256": "9da1ed8ff808ba265df92ab2e79ecb3012af671af83979258816c2fb3bff408f"
+    },
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\native_session.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\binary-pose-before-kfs_n8um\\crates\\engine-runtime\\src\\native_session.rs",
+      "sha256": "c8b39fe811390944732a750eb3e45c496ea8ef5977903bafba6ebd5bb64580d7"
+    },
+    {
+      "source": "D:\\game-creator\\crates\\engine-runtime\\src\\bin\\game-runtime.rs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\binary-pose-before-kfs_n8um\\crates\\engine-runtime\\src\\bin\\game-runtime.rs",
+      "sha256": "5a3f6b083e231811188f2c196f9150723cb874532b1e74cd98747a453c0a7ccc"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\adapters\\native-runtime-client.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\binary-pose-before-kfs_n8um\\studio\\runtime-host\\adapters\\native-runtime-client.ts",
+      "sha256": "0a50eb2873bbf3e6d40f42c7335642d3d07eb2f3e4f6074aad52f07f01686a83"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\adapters\\native-animation-pose-transport.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\binary-pose-before-kfs_n8um\\studio\\runtime-host\\adapters\\native-animation-pose-transport.ts",
+      "sha256": "4f868b2a23179c7a865e6569b7eeed426ffe349c85b73ba5234b1f08e891f8ed"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\adapters\\native-pose-layout-transport.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\binary-pose-before-kfs_n8um\\studio\\runtime-host\\adapters\\native-pose-layout-transport.ts",
+      "sha256": "b1255558ce4f8347f91b0ae536018a4a6f40fe5a9dfebaaba60dfd3d875ff844"
+    },
+    {
+      "source": "D:\\game-creator\\studio\\runtime-host\\native-project-session.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\binary-pose-before-kfs_n8um\\studio\\runtime-host\\native-project-session.ts",
+      "sha256": "50df7389a749d66fb9b65bcece5bc7a7664cf6187883a6ccf4b007e11043e5b5"
+    }
+  ],
+  "baselineRuntime": "D:\\game-creator\\artifacts\\engine-product\\N08\\live-controller-build-dg1d5vq5\\game-runtime.exe",
+  "baselineRuntimeSha256": "f22f3e7ccd452585211715a19ee7c07b5e7f833698941902e8d66b1b69213a4a",
+  "previous": "D:\\game-creator\\artifacts\\engine-product\\N08\\live-controller-final-verification.json",
+  "previousSha256": "e21308ceea46845207e54d22fa7e1d9b0fb81957bb02f6385580c29013e6e429",
+  "scope": "Private native-session/6 advance_controller reply only. Game SDK, authoritative state, scheduler and renderer configuration unchanged.",
+  "wire": {
+    "delivery": "native-animation-pose-binary-f64/1",
+    "prefix": "NBF1 + u32LE JSON byte length + u32LE body byte length",
+    "header": "Existing structured success/error envelope; same layout metadata, rawBytes, binary pose version; no values field on JSON wire.",
+    "body": "Complete little-endian finite f64 lanes in existing order, exact bits including signed zero. No compression, Base64, quantization or cross-tick cache.",
+    "limits": {
+      "totalBytes": 268435456,
+      "bodyBytes": 963072,
+      "layoutBytes": 2097152,
+      "actors": 32
+    },
+    "framing": "Explicit trusted request option. Exactly one active reply. Fragmentation allowed; surplus bytes, unexpected modes, inconsistent lengths, timeout, truncation/exit close the client. No retry or legacy fallback. Early unparsable-request JSON errors also fail closed."
+  },
+  "ownership": "Parser stores bounded byte chunks; decoder makes a fresh exact-range numeric buffer before existing complete numeric/resource/identity admission. Caller mutation cannot change owned pose.",
+  "failure": "Encode all JSON and pose bytes before writing. Presentation encoding errors retain the actual committed advance and existing presentation_failure. Partial output errors/timeout retain unknown-outcome handling; never claim rollback. Existing commit ledger and failure retirement remain.",
+  "validation": [
+    "Rust exact f64/header parity at 1/32 actors and 128 nodes; encoding failures and framing/write errors.",
+    "Host all split positions, malformed/oversize/trailing/partial/timeout/dispose/queued failure; full layout/numeric admission and negative controls.",
+    "1200 Tick paired ordinary full state/render/UI/audio/physics against frozen baseline; one request per combined Tick; every failure retained.",
+    "One full ordinary 4200 draw window, lifecycle negatives and 120 input pixels at unchanged scale and budgets."
+  ],
+  "retention": "Require structural conversion removal, paired mean receipt regression <=5%, full ordinary window and input P95 <=100ms. Reject performance candidate if any retention gate fails; preserve failure evidence and original overload baseline.",
+  "qualification": "NOT_RUN"
+}

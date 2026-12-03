@@ -1,0 +1,41 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": 2,
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Diagnostic measurement through native disk-project/session/client/process chain, not reference qualification",
+  "fixture": {
+    "objects": 512,
+    "activeObjects": 256,
+    "componentReadsPerActiveObjectPerTick": 8,
+    "componentWritesPerActiveObjectPerTick": 1,
+    "data": {
+      "value": "object index",
+      "updates": 0,
+      "sample": {
+        "x": 1,
+        "y": 2,
+        "z": 3
+      },
+      "label": "neutral",
+      "enabled": true
+    }
+  },
+  "sampling": {
+    "repetitions": 3,
+    "warmupSeconds": 10,
+    "sampleSeconds": 60,
+    "batchTicks": 1,
+    "percentile": "nearest rank"
+  },
+  "expectations": [
+    "All 256 active objects have updates equal to committed Tick; 256 inactive objects remain zero",
+    "Only 256 component changes are returned on each ordinary Tick",
+    "Keep every RTT sample, cold-open time, process identity and source/executable hashes",
+    "RTT includes IPC/Node/component projection and is not CPU/GPU/frame time; reference hardware and work counters remain separate requirements."
+  ],
+  "command": "node scripts/measure-r10-native-runtime-v2.ts",
+  "report": "artifacts/r10-native-measurement-v2/run-*/result.json",
+  "qualification": "NOT_RUN",
+  "previousRevision": "R10-NATIVE-MEASUREMENT-v1.json",
+  "change": "Explicit native-project/5 object world; observer enabled; independent result directory; 10-second warmup and 60-second samples. Retains diagnostic-only qualification boundary."
+}

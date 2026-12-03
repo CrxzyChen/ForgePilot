@@ -1,0 +1,40 @@
+{
+  "identity": "n08-input-candidate-gap/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78",
+    "D:\\game-creator\\studio\\electron\\renderer\\controller-gpu-candidate.ts": "c6c0253517ec0351525890ff594bf0adcc5b153cda6752cf571d314fd6efa7fb",
+    "D:\\game-creator\\scripts\\engine-product\\prepare-input-publication-milestones.mjs": "bd44c1c1e5cd208d18b53b4e965ebe126618b086fe84074e0295c232e5f94079",
+    "D:\\game-creator\\scripts\\engine-product\\input-publication-milestones.mjs": "861762fa25c45f0e84b1439246c0362110b8fcaba92f80622b8a40f84e58a75b"
+  },
+  "scope": "Current minimal6renderer milestones plus selected-viewport-only scheduler and existing main draw fence observations. No hostRPC/nativeprofiler/CPUprofiler. Original120pixels600warmup13retirements and100msP95budget unchanged. No newGLqueries, timer/RAF changes, or publication outsideRAF.",
+  "events": {
+    "1": "RAFqueued",
+    "2": "RAFentered",
+    "3": "RAFreturned",
+    "4": "RAFcanceled",
+    "5": "taskqueued(delay)",
+    "6": "taskentered",
+    "7": "taskreturned",
+    "8": "taskcanceled",
+    "9": "mainfencesubmitted(tick)",
+    "10": "mainfencepollentered",
+    "11": "mainfencepollreturned(1pending2ready)",
+    "12": "mainfenceadopted-leftcensored(tick)",
+    "13": "mainfencecanceled",
+    "20": "preparationfailed",
+    "21": "content-not-ready",
+    "22": "controller/resource-not-ready",
+    "23": "canPreparefalse",
+    "24": "preparationallowanceexhausted",
+    "40": "warm-owner/controller-unavailable",
+    "41": "warm-picture/device/geometry-unavailable",
+    "42": "unchanged-picture",
+    "43": "scope-or-resource-mismatch"
+  },
+  "bounds": "32768scalarrows. Inactive observer does not read clock; select one canvas/owner. No retained canvas afterend; weak fence keys. IDs separateforcallbacks/fences. Canceled/partial/boundary events explicitly retained. Knownpending time endsatlastpending observation; readyeligibility betweenlastpending andfirstready remainsinterval-censored.",
+  "decision": "Attribute emptycandidateintervals using exactcandidateidentity andpriorfence/timer events. Never equate entirewallgapwithGPUdriver,GC orbrowserCPU. Onlytrialproductionchangesafterdominantconditionisobserved; preserve no-flicker path."
+}

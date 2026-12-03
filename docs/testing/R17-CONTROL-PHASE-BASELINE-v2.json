@@ -1,0 +1,22 @@
+{
+  "identity": "r17-control-phase-baseline/2",
+  "status": "FROZEN_BEFORE_ACTOR",
+  "policy": "docs/design/ENGINE-ACCEPTANCE-POLICY-v2.json",
+  "originalCases": ["P87-02-C3", "P88-01-C1", "P88-01-C3", "P88-01-C4", "P89-02-C2"],
+  "scope": "Current MCP source and ordinary bundled control entry regression baselines, recorded separately. This adapter does not replace original source/bundled actor results, qualify the human desktop path, or qualify tail latency or memory.",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "presets": ["2d", "3d", "mixed"],
+  "seed": 1701,
+  "warmOperations": 8,
+  "measuredOperationsPerPreset": 24,
+  "journeyCycles": 3,
+  "operationMix": "The unchanged eight r17Operations source/5 slots, once in warm cycle0 and once in each measured cycle0/1/2. Warm uses the SAME server and project, then exact approved inverse restoration before measured cycles. Measured cycles accumulate in original order; inverse operations execute in reverse order after all24 changes. No extra warmup, selective samples or forced GC.",
+  "sequence": "Query exact selected scene text, propose original operation, read the complete proposal through ordinary change.read (and every page plus completion receipt if paged), apply under native permission, verify actual source against an independently executed human source control and exact proposal file bytes. At each phase end retain outcome and timing. Restore each applied change using change.propose_rollback, complete review and native-permission apply, checking every owned file and final whole source fingerprint. No GUI approval bypass is added; this is the ordinary MCP permission path.",
+  "measurement": "Timer begins immediately before client.call and ends after the complete parsed wire reply, with actual process/module/worker start included. Client persistence/parse overhead remains included and is declared. Combined forward operation includes proposal, complete review and apply; query separate. Restoration combines inverse proposal, complete review and apply. Per-request wire bytes and timestamps retained. Cold first request includes MCP launch-to-first-result separately. Client phase intervals partition public work only; queue/module/source/execution internal subdivisions remain NOT_RUN unless separately observed. LLM time not simulated.",
+  "targets": {"warmSemanticOperationP95Ms": 1000, "coldProposalDeadlineMs": 60000, "cancelToQuiescenceMs": 2000},
+  "statistics": "Nearest-rank P50/P95/max/exceedance per preset, entry, MCP path, warm/measured and operation class. No pooling classes or presets. Individual request phase timings diagnostic; forward total and restore total compare original1000ms as regression targets. Any failures remain visible. Twenty-four samples do not qualify tail latency; policy qualification requires8warm+100samples per applicable class and3independent runs.",
+  "observerBounds": {"perRequestWatchdogMs": 30000, "wireBudgetPerClientBytes": 33554432},
+  "limitations": ["30s existing test client watchdog is an observer limit, not replacement of60s product cold proposal deadline; a timeout is incomplete/failed evidence.", "Parent observer CPU/RSS is diagnostic only, not MCP/control/worker memory. Full process-tree coherent sampling and retention calibration remain required.", "Human desktop, internal phase partition, query operation diversity, build/replay classes and all100x3qualification cells remain NOT_RUN."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

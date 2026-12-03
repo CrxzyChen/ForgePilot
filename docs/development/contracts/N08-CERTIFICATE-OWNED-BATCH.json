@@ -1,0 +1,21 @@
+{
+  "identity": "n08-certificate-owned-batch/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "qualification": "NOT_RUN",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-owned-batch-before-hu3yizym\\skin-output-certificate.ts",
+      "sha256": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-animation-skinner.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\certificate-owned-batch-before-hu3yizym\\webgl-animation-skinner.ts",
+      "sha256": "9c73b9fbedc938ef5f13a236fdcc53f09ccc733e5ddfbf0474282ec88083a593"
+    }
+  ],
+  "basis": "artifacts/engine-product/N08/input-capture-page-prepared-213LUL/capture-cxfYKM/gl-query-scopes-analysis.json",
+  "change": "Isolated trial only: one private synchronous certificate method directly invokes the existing owned skinning batch with internally created counter callbacks, then enqueues the unchanged certificate without repeating the TRANSFORM_FEEDBACK_ACTIVE query. The original skinning query remains; complete finally restoration establishes inactivity before certificate commands. No caller callback or async boundary is allowed between stages. Explicit kernel/context admission; generic enqueue retains its original foreign-active query. No global state cache, token, query removal in generic methods, shader/output check/presentation change.",
+  "retention": "First require real GL original/candidate output, complete foreign-state restoration, foreign-active rejection, wrong-context rejection, enqueue failure cleanup, unchanged generic checks, no resources after close. 8 warmup and 31 alternating pairs measure whole skinning+certificate+existing zero-timeout fence+certificate read. Local eligibility requires at least10percent median whole-transaction improvement and no correctness failure. A local rejection is not retried for green. Only an eligible trial may be integrated with production accounting and complete lifecycle tests, ordinary120input control/two candidates: both <=100ms and at least5ms better than control. No ordinary integration is claimed by the isolated trial.",
+  "productionChanged": false
+}

@@ -1,0 +1,20 @@
+{
+  "identity": "n08-transfer-graph-iteration/1",
+  "task": "N08-02",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "studio/workspace/native-runtime-publication.ts",
+      "snapshot": "D:/game-creator/artifacts/engine-product/N08/transfer-iteration-before-vrf_ixvi/studio/workspace/native-runtime-publication.ts",
+      "sha256": "9c3964a642e317cbd02da6a8f6f106afc8fa6dc3b4f06daf5f909c28357ba37d"
+    }
+  ],
+  "evidence": "artifacts/engine-product/N08/input-capture-page-prepared-63g7p7/capture-UEDCLR/renderer-cpu-analysis.json",
+  "change": "Evaluate direct own-enumerable property traversal for private MessagePort structured-cloned DTO ownership instead of allocating Object.values arrays at every graph node. Preserve prototype restrictions, privateowned/validatedcontroller shortcircuit, deepfreezing, cycles, ownenumerable stringkey order, sparsearrays, namedarrayproperties and existing genericbridgecopy. No numericadmission or graphfield is removed.",
+  "verification": [
+    "Frozenbefore/current ownership parity on currentrealordinaryrenderpayload and450delta-shapedgraphupdates; counttemporaryObject.values arrays and measuredadmissiontime separately",
+    "Cycle/unsupportedprototype/sharedsubgraph/sparsearray/namedproperty/inheritedproperty controls; original publication/transportregressions",
+    "Ordinary window input/fullrenderer measurement before adopting performance claim"
+  ],
+  "qualification": "NOT_RUN; work-count/microbench improvement is not input orframequalification."
+}

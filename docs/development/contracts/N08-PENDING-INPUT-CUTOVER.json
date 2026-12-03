@@ -1,0 +1,43 @@
+{
+  "identity": "n08-pending-input-cutover/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-20T01:00:43.997374+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-cutover-before-2rxvbxks\\webgl3d-renderer.ts",
+      "sha256": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-cutover-before-2rxvbxks\\EngineViewport.tsx",
+      "sha256": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-frame-source.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-cutover-before-2rxvbxks\\viewport-frame-source.ts",
+      "sha256": "e67247415797cddc9b32b7401bccf6cb7d975b3b4c834486fc611ed5cd2eacee"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\Workbench.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\pending-input-cutover-before-2rxvbxks\\Workbench.tsx",
+      "sha256": "51799a9f35c6fa922c79dc33a23d17201b79922517a380f81a2bdad08625311a"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/publication-native-progress-8ej441w7/result.json",
+  "priorRejected": "docs/development/contracts/N08-DRAW-READY-CUTOVER.json",
+  "hypothesis": "Newer committed input may retire an unpublished GPU-pending candidate through existing generator cancellation, before waiting for old output validation. Prior rejected ready-only cutover paid old preparation/validation. Limit one replacement until a complete picture publishes; newest snapshot remains whole, same owner/scope/resources and strictly newer Tick+sequence. No publichandles,no authoritativeTick/input drops.",
+  "invariants": [
+    "One replacement per candidate chain; sustained inputs cannot repeatedly cancel new work",
+    "Retire old generator and its owned pending GPU outputs before starting replacement; no CPU reads of unready outputs; cancellation failure fails closed",
+    "Retain original validation on every published output, main completion backpressure, NativeUI2,preserveDrawingBuffer:true,desynchronized:false,RAF-only publication,two0/4ms prep tasks",
+    "First implement isolated candidate and actualGPU cancellation experiment. No production sourcechange until feasibility/lifecycle passes",
+    "Ordinary retention requires all120actualPNGs, original100msP95, candidate/control/repeat with both candidate P95 at least5ms lower than control; failed hypothesis remains rejected"
+  ],
+  "checks": [
+    "Unit exactownership,newerinput,foreignscope/resources,once-only100updates,cancelfailure",
+    "RealGPU heldpending121\u2192135 wholePNG equality,zero unreadyreadback/blockingwaits,all fences/resources retired,device/resize parity",
+    "OriginalFrameSource revisionnotification behavior and targetedlint/types before ordinarypromotion"
+  ],
+  "qualification": "NOT_RUN"
+}

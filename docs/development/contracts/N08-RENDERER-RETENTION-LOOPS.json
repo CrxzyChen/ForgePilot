@@ -1,0 +1,13 @@
+{
+  "identity": "n08-renderer-retention-loops/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "before": "artifacts/engine-product/N08/renderer-retention-before-qph2c1on/result.json",
+  "change": "Replace temporary filter/flatMap/map arrays in per-draw OBJ, texture and animation retention collection with direct insertion into the existing Sets. Keep the three collection/release stages in their original order, including LOD validation before OBJ release. No inter-frame cache or public contract change.",
+  "ownership": "All sets remain local to one draw transaction and are discarded with it. No persistent DTO, resource or device ownership is introduced; existing deletion, model/animation retention, context loss and pending transaction cancellation remain authoritative.",
+  "invariants": [
+    "Exact ordered resource keys and full LOD validation, visible/space/transform predicates and UV/blob/linear texture distinctions.",
+    "Same malformed-reference failures, original release-stage order and zero mutation of input snapshots.",
+    "No tick/cadence/budget/quality changes; ordinary Studio mixed entry with original geometry and lifecycle checks."
+  ],
+  "verification": "Differential execution of frozen original expressions over captured ordinary frames and neutral visibility/LOD/hash/texture mutations, temporary array work counts, type/lint/architecture checks, real ordinary window and visual inspection. Counts are not timing or GPU/OS/input qualification."
+}

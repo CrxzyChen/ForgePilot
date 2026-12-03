@@ -1,0 +1,10 @@
+{
+ "identity":"r15-studio-immutable-traversal/1",
+ "parent":"r15-render-animation/1",
+ "task":"P83-02",
+ "frozen":true,
+ "remainingDecisions":[],
+ "baseline":"JMJNKw ordinary inputP95106.796/107.871/101.770ms fails, full CPU and cold pass. EBiawI current-before-producer diagnostic publication.encode mean1.296ms. ImmutableRenderTransport currently creates both Object.entries key/value tuples and a second children.map tuple array for every recursively traversed DTO; this second bookkeeping allocation is unnecessary.",
+ "implementation":"Keep the original same ordered Object.entries capture, prototype/cycle checks, per-child recursive copy and identity comparisons, caller detachment, sparse-array lengths/keys and failure handling. Replace only the second mapped tuple allocation with in-place replacement of the locally allocated entries tuples. Preserve original same predicate and recursive immutable proof; no root/child validation or detachment is skipped, no unowned/frozen caller is trusted, no getter/callback order or source object is changed. Public mutable-copy mode and all codec/SDK/render/cadence/audio behavior remain unchanged.",
+ "acceptance":"Compile frozen original transport source as oracle and compare mutable/shallow-frozen/deep-owned inputs, nested arrays with holes, null prototypes, getters with captured read order, frozen getter children, cyclic/nonplain rejection and prior-output/source isolation. Retain ordinary96Tick original complete values/local copy/refresh/stop checks and all original768 delta/ownership negatives. Real guard/typecheck. Isolated three ordinary input/frame/cold tests keep original workloads, parent budgets and failures. Algorithm allocation reduction does not by itself establish performance qualification."
+}

@@ -1,0 +1,15 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "scope": "Lifecycle harness repair: exact comparison of parsed native JSON checkpoints with no per-object key arrays; no production behavior change",
+  "evidenceBasis": "artifacts/r10-native-immutable-charge-v1/allocation/full-chain-w0NI0h/parent-attribution.json",
+  "assertions": [
+    "For parsed JSON trees, comparator agrees with Node strict deep equality, independent of object key insertion order and preserving array order and negative zero",
+    "Missing and extra fields, every scalar difference and nested structural differences are detected; no hashing or field selection replaces full equality",
+    "Passing equality performs no Object.keys/entries/values or Reflect.ownKeys calls and allocates no per-node collection",
+    "The lifecycle runner still compares complete checkpoint data after restore and retains every other state, query, close and memory assertion",
+    "The existing 512/256 scale, 100x3 cycles, time windows and budgets remain unchanged; historical failures are retained and a new run binds the changed runner/helper hashes"
+  ],
+  "command": "node scripts/check-r10-native-checkpoint-comparison.ts",
+  "qualification": "NOT_RUN"
+}

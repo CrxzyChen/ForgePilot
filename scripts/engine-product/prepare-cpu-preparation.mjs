@@ -1,0 +1,22 @@
+/** Same isolated ordinary app/observers in A and B; B alone warms CPU work. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {hashFile} from '../engine/evidence.ts';
+import {cpuPreparationPatches} from './cpu-preparation-patches.mjs';
+const arm=process.argv[6];assert(['A','B'].includes(arm));
+const source=resolve('scripts/engine-product/prepare-studio-engine-profile.mjs'),contract=resolve('docs/development/contracts/N08-CPU-PREPARATION-AHEAD.json');
+let code=readFileSync(source,'utf8');
+const before='(window as unknown as {__n08Tick:number}).__n08Tick=next.tick;';
+const after=(before+`(globalThis as any).__n08InputObserverVersion='n08-input-publication-gate/1';(globalThis as any).__n08CurrentSession=next.sessionId;(globalThis as any).__n08CurrentGeneration=next.generation;if(inputCommitted){(globalThis as any).__n08InputCommit={sessionId:next.sessionId,generation:next.generation,auditId:next.nativeInput?.id,sequence:next.nativeInput?.applied,tick:next.tick};}else{const prior=(globalThis as any).__n08InputCommit;if(prior&&(prior.sessionId!==next.sessionId||prior.generation!==next.generation||prior.auditId!==next.nativeInput?.id))(globalThis as any).__n08InputCommit=undefined;}`).replaceAll("'",'"');
+assert.equal(code.split(before).length,2);code=code.replace(before,after);
+const patches=cpuPreparationPatches(arm==='B');
+const hook=`if(resolve(file)===resolve('studio/electron/renderer/webgl3d-renderer.ts')){code=code.replaceAll('\\r\\n','\\n');for(const[before,after]of ${JSON.stringify(patches)}){assert.equal(code.split(before).length,2,before);code=code.replace(before,()=>after);edits.push({path:resolve(file),before,after});}return code;}\n`;
+const bound=[import.meta.filename,resolve('scripts/engine-product/cpu-preparation-patches.mjs'),contract];
+const extra=`replace('  if (resolve(file) === main) {',${JSON.stringify(hook+'  if (resolve(file) === main) {')});\nreplace('const edits = [];',${JSON.stringify('const edits = [];'+bound.map(p=>`bindings[${JSON.stringify(p)}]=hashFile(${JSON.stringify(p)});`).join(''))});\n`;
+const anchor='code = code.replace(/';assert.equal(code.split(anchor).length,2);code=code.replace(anchor,()=>extra+anchor);
+code=code.replace(/(^import[^\r\n]*?from )(['"])(\.{1,2}\/[^'"]+)\2/gm,(_m,p,_q,f)=>p+JSON.stringify(pathToFileURL(resolve(dirname(source),f)).href));
+const out=mkdtempSync(resolve('artifacts/engine-product/N08/cpu-preparation-build-')),generated=join(out,'prepare.mjs');
+writeFileSync(generated,code);writeFileSync(join(out,'derivation.json'),JSON.stringify({arm,source,sourceSha256:hashFile(source),contract,patches,before,after,generated,generatedSha256:hashFile(generated)},null,2));
+await import(pathToFileURL(generated).href);

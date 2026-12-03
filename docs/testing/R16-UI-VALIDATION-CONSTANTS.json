@@ -1,0 +1,12 @@
+{
+  "identity": "r16-ui-validation-constants/1",
+  "status": "FROZEN_BEFORE_CANDIDATE",
+  "source": "studio/resource-validation/native-ui-publication-v2.ts",
+  "snapshot": "artifacts/engine-functional/r16-ui-validation-constants/original.ts",
+  "sha256": "0da92197881c09f0c16240ec3c94192db01e7fc560ff5fc22a3009090f48a875",
+  "hypothesis": "Current exact UI admission constructs fixed field-list arrays and stateless RegExp objects on each call. Test module-local immutable reuse only; all property descriptors,prototypes,values,UTF8,capacity,ownership anderrors mustremain unchanged. No cache ofcaller data or validation decisions.",
+  "method": "AST-specialize only record-call field-list array literals and nonglobal/nonsticky RegExp literals. Save exact reversible edits and both bundles. Six independent Node processes AB/BA/AB,600prebuilt one-leaf publications repeated30times,4096byte sampling includes collectedobjects;same order/completeoutputs. Exactall600output comparison and existing original UIvalidation4cases before/after if adopted.",
+  "materiality": "Adopt only if median tree-estimated cumulative allocation decreases at least10percent with unchanged semantics. Otherwise reject candidate withoutproductchange orlongRSSrun. Instrumented elapsedtime andunknownsample nodes reported separately.",
+  "limits": "Allocation estimate is not retainedRSS,mainprocesscausality,Electronqualification orP85acceptance. CurrenttWOtjZ83.390625MiB RSSFAIL remains.",
+  "qualification": "NOT_RUN"
+}

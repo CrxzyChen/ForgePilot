@@ -1,0 +1,21 @@
+{
+  "acceptanceId": "P59-03",
+  "version": "native-window-hold-close/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "fixture": "Existing window-input fixture: 512 objects, 256 active, initially paused, debug Player, one cancellable 500ms hold before Tick 120",
+  "sequence": [
+    "Select and inspect the isolated test window",
+    "Predetermined keyboard sequence: F6 resumes, wait at most 30 seconds for hold-started, press/release D, then Alt+F4 requests close directly without F8",
+    "Wait for the original runner to terminate and inspect raw trace and close receipt"
+  ],
+  "assertions": [
+    "Both D input decisions and CloseRequested are received inside the hold interval",
+    "No F8 event exists; window close triggers in-flight cancellation",
+    "All native-window-hold-input/1 conservation and Tick assertions hold",
+    "Hold stops on cancellation, final committed Tick is 119, accepted inputs remain explicitly pending",
+    "Final stdout close receipt includes renderer/window teardown, is successful, inFlight=true, and completedMs is finite, nonnegative and <=1000ms",
+    "Normal exit code is zero, all source and case hashes match, no trace truncation"
+  ],
+  "scope": "OS close integration and diagnostic request-to-owned-teardown bound on this debug run. Not OS injection-to-close timing, the frozen +40ms schedule, normal input-to-visible latency, or Release performance qualification."
+}

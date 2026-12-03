@@ -1,0 +1,18 @@
+{
+  "identity": "r17-native-input-log-construction-contract/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "authority": "docs/testing/R17-CONSTRUCTION-WORK-ORDER-PROPOSAL.json",
+  "parentContract": "docs/design/R17-AUTHORING-CONTRACT-v1.json",
+  "baseline": "artifacts/engine-functional/R17/P88-02-port-baseline/run-cLD2rD/result.json",
+  "version": "native-input-log/1",
+  "ports": ["runtime.start(recordInputs=true)", "runtime.export_input_log", "runtime.run_replay(inputLogId)"],
+  "mcpPorts": ["runtime.run", "runtime.export_input_log", "replay.run"],
+  "selection": "Explicit recording consumer, default disabled. Selected persistence rejects recording before replacing an existing preview. Only complete committed semantic inputs and empty Tick count in one native world are recorded; no world history.",
+  "limits": { "ticks": 3600, "inputs": 4096, "bytes": 4194304 },
+  "lifecycle": "Committed-prefix capture only, exact session/generation/Tick export guards, paused/quiescent export, failed/unconfirmed sessions reject. Stop releases recording; scene replacement invalidates it. Overflow releases buffered input and makes export unavailable while authoritative simulation continues.",
+  "sourceBinding": "Conservative authored source revision captured at explicit start and checked at export and replay, exact stored bytes addressed by SHA256. Local evidence excluded by the existing revision owner. Export/replay never writes game source.",
+  "hashClaim": "Input recipe has no solver checkpoint hash or complete final-state assertion. Replay output comparison remains NOT_RUN until explicit expected committed-Tick hashes exist. Independent Player live replay remains unavailable.",
+  "verticalSlice": { "cases": ["P88-02-C1/native-record-export-replay", "P88-02-C2/log-tamper-overflow-failure", "P88-02-C3/stop-restart-stale-source", "P88-02-C4/disabled-no-history"], "presets": ["2d", "3d", "mixed"], "seed": 1701, "ticks": 24, "inputs": 23, "note": "Tick zero startup is empty; subsequent ticks receive value=tick%5 through the ordinary live queue." },
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

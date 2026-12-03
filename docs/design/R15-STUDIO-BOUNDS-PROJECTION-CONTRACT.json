@@ -1,0 +1,18 @@
+{
+  "identity": "r15-studio-bounds-projection/1",
+  "parent": "r15-render-animation/1",
+  "task": "P82-01",
+  "frozen": true,
+  "remainingDecisions": [],
+  "implementationStatusAtFreeze": "NOT_IMPLEMENTED",
+  "before": "artifacts/engine-functional/R15/studio-frame-after/run-8BsTJw/result.json",
+  "scope": "Private selected1.9 context-owned editor/pointer projected bounds reuse. Both Scene semantic picking and Game input behavior remain; never omit picking work by game or clip identity. Original corner generation, depth clipping, edges and sorting remain the reference computation on every miss.",
+  "key": "Stable drawable and object semantic IDs plus current validated16-component Float32 model matrix,16-component projection, current width/height, all six effective AABB values and includeEdges. Object.is comparison before every hit, no approximate coordinates. Original current model validation and resource/GPU checks precede lookup; any changed inputs miss. F64 inputs must still validate even if their Float32 representation matches.",
+  "ownership": "Context/session/generation/scene-owned private derived copies. No Game IR mutation, live world state or GPU handles in public protocol. Return detached bounds/edge copies, retain no callback/resource/source references. 4096 rows/4MiB combined numeric/string/result/metadata estimate; pressure invokes original without retention. Prune unqueried rows on successful frame; generation, disabled path and dispose clear history. Window/camera/bounds changes compare actual values.",
+  "cases": [
+    "Actual original projectBounds reference for640 drawable matrices, clipping and edges; stable warm reuse, changed transform/projection/viewport/bounds/identity/signedzero/edges, isolated copies and null results",
+    "Original invalid current model validation before warm hits; pressure, disabled, departed objects, generation/device/dispose; no fabricated success",
+    "Ordinary selected two-host images, original Scene sprite/3D picking and cadence; unchanged uninstrumented120warm600x3 and16.7ms"
+  ],
+  "acceptance": "Partial projection preparation only; P82 still requires all frozen rendering cases and budgets"
+}

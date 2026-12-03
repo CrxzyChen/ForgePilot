@@ -1,0 +1,19 @@
+{
+  "identity": "r18-ik-matrix-workspace/1",
+  "originalCases": ["P91-01-C3", "P91-02-C1", "P92-01-C4"],
+  "scope": "PRIVATE_NATIVE_IK_WORK_AND_SEMANTICS_NOT_FRAME_QUALIFICATION",
+  "evidence": "artifacts/engine-functional/r18-native-pose-stages/measure-g8oqdt7y/review.json",
+  "problem": "The admitted IK solver rebuilds every local TRS matrix and every world-matrix map three times although only root and joint rotations change within a solve.",
+  "change": "Use a call-owned dense matrix workspace derived from the immutable admitted hierarchy. Validate all initial dynamic poses in original traversal order, then rebuild the changed local matrix and affected descendant world matrices in that same order. Drop workspace on success or error; no actor, tick or session cache.",
+  "work": {"fixtureBones": 16, "originalLocalMatrixEvaluations": 48, "requiredLocalMatrixEvaluations": 18, "persistentCacheBytes": 0},
+  "verification": [
+    "Freeze a failing workload assertion against the original admitted solver before editing product behavior.",
+    "Preserve the general solver as reference. Compare all returned pose bits, including unrelated sampled keys, partial poses, unordered hierarchies, non-root chains, targets, poles, weights and signed zero.",
+    "Preserve exact errors for invalid chain, dynamic TRS, scale, targets, weights, bend bounds and late derived matrix overflow, including validation after the second rotation.",
+    "Run original animation and native runtime pose/deformation tests; verify rejected/failed sessions and deterministic restore behavior.",
+    "Record bounded Release solver timing with alternating reference/candidate order as diagnostic only; do not infer full native-stage or frame improvement."
+  ],
+  "limits": ["No gate reduction, Tick skipping, protocol change or persistent cache.", "No unchanged long-duration rerun or active-client replacement."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

@@ -1,0 +1,17 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-presentation-consumer/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "command": "node scripts/check-r10-native-presentation-consumer.ts",
+  "expectations": [
+    "Explicit presentation consumer retains only selected component values but validates every initial/checkpoint row, duplicate key and total charge before pruning",
+    "Selected Tick deltas reject unexpected custom records, wrong selection markers and malformed selected data without publishing partial state",
+    "Local synchronous component observation in selected mode rejects nonempty requests; bounded queued native observation returns complete committed custom state",
+    "Direct and Worker presentation payloads equal complete-mode payloads through input, restore and failed Ticks; object metadata and matrices remain observed",
+    "Default Studio preview selects presentation-components/1 and read_trace queries native state; save/load, input reconciliation and failure diagnostics continue to work",
+    "Full-mode explicit callers retain existing behavior; selection is included in Worker reuse identity",
+    "Real Electron preview still displays movement and focus release; explicit persistence flow restores the same visible state"
+  ],
+  "qualification": "NOT_RUN",
+  "scope": "Default Studio consumer integration and targeted correctness; lifecycle memory budget requires separate frozen measurement"
+}

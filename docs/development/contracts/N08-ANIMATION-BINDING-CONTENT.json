@@ -1,0 +1,28 @@
+{
+  "identity": "n08-animation-binding-content/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "createdAt": "2026-10-20T12:21:13.719248+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\studio-animation-control-cache.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\binding-content-before-zto6wr1j\\studio-animation-control-cache.ts",
+      "sha256": "5c3e0714bad2092b747b7288149e642880e483c056d1d54d7a47862f4a353d43"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\presentation\\selected-animation-actors.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\binding-content-before-zto6wr1j\\selected-animation-actors.ts",
+      "sha256": "c68bb10d9c19eb4ae1d9b79e6d680cce23ea8ae25ad5aa4aff7e27063a1a1cae"
+    }
+  ],
+  "census": "D:\\game-creator\\artifacts\\engine-product\\N08\\animation-binding-census-K81sq6\\census.json",
+  "censusSha256": "ddc63dca86a3f54fc0a441ebec2b9f08465db5697232d8b1dc19dfaac87c0c9b",
+  "currentPrepared": "D:\\game-creator\\artifacts\\engine-product\\N08\\studio-engine-profile-prepared-0ewUVG\\prepared.json",
+  "basis": "137 currentNative private publications:2180identity misses,1924whole-binding equal,128changed state,128new. Distinct from rejected actor revision-cache/scalar-serializer candidates; do not retry those.",
+  "change": "Only context-owned StudioAnimationControlCache. On private identity miss, bounded semantic actor/skin index looks up previously fully admitted raw binding. Exact own-key shape and Object.is scalar equality including state/speed permit relocating its existing frozen parsed row to new immutable input. Changed/invalid/generic input uses original parser. No final actor revision, distance,Tick or GPU/scheduler change.",
+  "bounds": "Semantic index retains only existing charged rows; at most4096rows and shared original4MiB including conservative index/key charge. Evict index when its row retires; clear with owner. Never retain old input after relocation or keep aliases across allTick history.",
+  "local": "Current137Native outputs full differential. Existing production original checks retained; add changed/schema/extra/missing/NaN/Infinity/signedzero/custom/generic/provenance/failure/absence/generation/4096/4MiB checks. Require all1924eligible duplicate parses avoided and all128changed+128new still parsed. Complete actor preparation in actualElectron with captured identity graph,21alternating pairs>=10percent median CPU reduction before ordinary trial. Allocation measured separately, not live heap or exactGC cause.",
+  "ordinary": "If local checks pass: isolated full ordinary entry, actual GameScene lifecycle and targetedtypes; frozen control/candidate/candidate/control120inputs. Both candidateP95<=100ms and <= mean of bracketing controls+5ms, originalpixel/ledger checks and normal13process retirement. Preserve all samples/failures; no favorable retries. Production adoption only after these conditions, not full N08qualification.",
+  "invariants": "preserveDrawingBuffer=true,desynchronized=false,RAF-only,mainfence,0/4ms max2tasks,fullvalidation/load,originalerrorchecks and fixedTick.",
+  "qualification": "NOT_RUN",
+  "productionChanged": false
+}

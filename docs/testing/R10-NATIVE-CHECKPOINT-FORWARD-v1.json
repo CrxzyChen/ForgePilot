@@ -1,0 +1,22 @@
+{
+  "acceptanceId": "P59-02",
+  "fixtureRevision": "native-checkpoint-forward/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "expectations": [
+    "Only internal frame-only checkpoint forwarding avoids intermediate object construction",
+    "All JSON syntax including ignored fields is validated before accepting success",
+    "Escaped and duplicate root keys match JSON.parse; deep inputs fall back without changing acceptance",
+    "Ordinary request and checkpoint return independent objects unchanged",
+    "Native semantic errors, malformed frames, bytes, timeout, queue and disposal retain behavior",
+    "Main thread parses the immutable frame once and owns the resulting checkpoint",
+    "Real 512/256 host advance/restore/observation and isolated bundle work unchanged"
+  ],
+  "commands": [
+    "node scripts/check-r10-native-checkpoint-forward.mjs",
+    "node scripts/check-r10-native-reply-frame.ts",
+    "node scripts/check-r10-native-host-bundle.mjs"
+  ],
+  "prototypeEvidence": "artifacts/r10-native-checkpoint-scan-v1/result.json",
+  "report": "artifacts/r10-native-checkpoint-forward-v1/run-*/result.json"
+}

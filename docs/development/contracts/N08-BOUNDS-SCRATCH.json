@@ -1,0 +1,40 @@
+{
+  "identity": "n08-bounds-scratch/1",
+  "status": "FROZEN_BEFORE_TRIAL",
+  "createdAt": "2026-10-20T09:33:01.962860+00:00",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\animation\\native-controller-bounds.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\bounds-scratch-before-5pc_ykod\\native-controller-bounds.ts",
+      "sha256": "c7ba1b0b8b5bc34e2b5fc73427006fd1b21e1f6cd1080807c1f0ccf016cc1159"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\controller-frame-bounds-cache.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\bounds-scratch-before-5pc_ykod\\controller-frame-bounds-cache.ts",
+      "sha256": "99e57e240ea36a8599cc2d312ad38acef9737d792bfe3e1a299e23f57449e25b"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\animation\\native-controller-palette.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\bounds-scratch-before-5pc_ykod\\native-controller-palette.ts",
+      "sha256": "f4c4529bb8c49fbb7e62c7613e99600539ec618d83174dd738f62cba684667d4"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-bounds-scratch.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\bounds-scratch-failure-zgrsax65\\check-bounds-scratch-corrected.mjs",
+      "sha256": "295c1a0a2baf5858510acd41f7ad31ca0ded2fefe86e5199496f043d3fa9470a"
+    },
+    {
+      "path": "D:\\game-creator\\scripts\\engine-product\\check-bounds-joint-reuse-flat.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\bounds-scratch-before-5pc_ykod\\check-bounds-joint-reuse-flat.mjs",
+      "sha256": "4f72fd5929a779703412b8fbd8459dda90c70954ed8f5568e67021d05a7ee259"
+    }
+  ],
+  "basis": "Fresh51 preparation cohort bounds mean0.513725ms; current jointBatch allocates256f64 scratch per call despite already owning a bounded frame batch. This measures a new allocation mechanism, not rejected endpoint arithmetic or projected matrix caches.",
+  "change": "Only isolated candidate: retain one2048byte scratch per batch. Validate all256lanes on every call, preserve math/error/order/output isolation and invalidate rows on failure. Reentrant calls use fresh scratch; ordinary transformed remains unchanged.",
+  "cost": "Existing8192byte per-batch charge covers3200contributions+16valid+2048scratch+metadata; no capacity increase, no cross-frame retention, no production install.",
+  "decision": "Existing complete palette plus128bounds workload,96warmframes and21alternatingrounds for recorded and all-changing poses. Eligible only if recorded median >=10percent lower and all-changing regression <=5percent, with all correctness controls. Otherwise reject without ordinary trial. No favorable timing reruns.",
+  "invariants": "FixedTick/fullinput/f64math/fullchecks/mainbarrier/RAF-only/preserveDrawingBuffer=true/desynchronized=false/0and4msmax2tasks unchanged.",
+  "qualification": "NOT_RUN",
+  "verificationCorrection": "Reentry fixture copies untouched saved identity bytes; original mutated fixture failure retained before timing. No candidate implementation or threshold change.",
+  "failure": "artifacts/engine-product/N08/bounds-scratch-failure-zgrsax65/failure.json"
+}

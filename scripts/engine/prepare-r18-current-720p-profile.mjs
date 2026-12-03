@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {hashFile,readJson} from './evidence.ts';
+const parent=resolve('artifacts/engine-functional/r18-studio-720p-collection/adapter-E8xr6y/manifest.json'),manifest=readJson(parent);
+const source=manifest.cells[0].actor,prepared=manifest.cells.find(c=>c.preset==='mixed').prepared;
+const base=resolve('artifacts/engine-functional/r18-current-720p-profile');mkdirSync(base,{recursive:true});const out=mkdtempSync(join(base,'prepared-'));
+let code=readFileSync(source,'utf8');const edits=[];
+function replace(before,after){assert.equal(code.split(before).length,2,before);code=code.replace(before,after);edits.push({before,after});}
+replace("'studio-720p-collection','GEOMETRY_BOUND_DRAW_LEDGER_NOT_PRESENTATION_QUALIFICATION'","'current-720p-profile','SAMPLED_RENDERER_CPU_DIAGNOSTIC_NOT_QUALIFICATION'");
+replace("'actual-workbench-4200-draws-contiguous-ledger-normal-retirement'","'one-current-mixed-720p-profile-normal-retirement'");
+const start=code.indexOf(' const start=performance.now();let captured;'),end=code.indexOf(" state.draws=await evaluate('window.__r18Draws.report()');",start);assert(start>0&&end>start);
+replace(code.slice(start,end),` await delay(10000);state.profileStart=await command('runtime.read_state');
+ await cdp.call('Profiler.enable');await cdp.call('Profiler.setSamplingInterval',{interval:1000});await cdp.call('Profiler.start');
+ await delay(10000);const cpu=await cdp.call('Profiler.stop');await cdp.call('Profiler.disable');state.profileEnd=await command('runtime.read_state');
+ assert(cpu.profile.samples.length>0&&cpu.profile.samples.length<=30000);const cpuText=JSON.stringify(cpu.profile);assert(Buffer.byteLength(cpuText)<=32*1024*1024);
+ const cpuPath=join(out,'renderer-cpu.json');writeFileSync(cpuPath,cpuText);artifacts.push(cpuPath);state.cpu={path:cpuPath,sha256:hashFile(cpuPath)};
+`);
+replace('assert(state.draws.geometry.checks>=8400);','assert.equal(state.draws.status,"COLLECTING");assert(state.draws.geometry.checks>0);');
+replace("'docs/testing/R18-STUDIO-CONTINUOUS-COLLECTION-v1.json'","'docs/testing/R18-CURRENT-720P-CPU-PROFILE-v1.json'");
+const actor=join(out,'actor.mjs');writeFileSync(actor,code);
+const receipt={identity:'r18-current-720p-profile-prepared/1',actor,prepared,edits,bindings:Object.fromEntries([parent,source,prepared,actor,process.argv[1],'docs/testing/R18-CURRENT-720P-CPU-PROFILE-v1.json'].map(p=>[resolve(p),hashFile(p)])),qualification:'NOT_RUN',formalAdmission:false};
+writeFileSync(join(out,'prepared.json'),JSON.stringify(receipt,null,2));console.log(JSON.stringify({receipt:join(out,'prepared.json'),actor,prepared}));

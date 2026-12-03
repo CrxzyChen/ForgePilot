@@ -1,0 +1,31 @@
+{
+  "identity": "n08-input-publication-milestones/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "qualification": "NOT_RUN",
+  "sourceHashes": {
+    "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx": "092e7cd9b10d47dedf93be46d02f5465a95b512ca57dd40ed807507c220f93f0",
+    "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts": "427c36f43594b4bf81aa87eb266a36e9ddacdfb1c7211b8c994121f5bb3b6534",
+    "D:\\game-creator\\studio\\electron\\renderer\\workbench-runtime-store.ts": "c4b9ff5f31de6afb83b1e149bfb5f8eec84a1119c50fd1107cc14b55fc360be6",
+    "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts": "4a6ad40159292d02a956dd7896d0dd79dce876d9082328d0db83eb0b4d2eeb78",
+    "D:\\game-creator\\studio\\electron\\renderer\\skin-output-certificate.ts": "0d448b5df5637471eb385408fa0385826c3f20be056b26a18115e1471161bab4",
+    "D:\\game-creator\\studio\\electron\\renderer\\selected-skin-output-pool.ts": "fd0abeac94563887cf22716d2b221170638bab039702d32c5d66d14db481e5d3"
+  },
+  "method": "Isolated ordinarybuild only:bounded8192scalarrows on one selectedGamecanvas, six milestones:appliedinput/store,committedGameframe,candidatebegin,drawready,transactioncomplete,canvasrenderTickpublication. Candidate IDs private toobserver; no resource/GLhandles retained inreport. No GPUqueries,fencepollhooks,CPUprofiler,per-calltiming or schedulingchanges. Original120inputs/600warm/realPNGledgeraudio13exit assertions andoptionaldiagnostics-off remain.",
+  "analysis": "Join everyinputSequence toexactappliedstore event;rendererclock splits input-to-store,store-to-frame,frame-to-candidate,candidate-to-ready,ready-to-transaction-complete,complete-to-renderTick publication. Matchcandidateid andexacttick/sequence; enumerateoldcandidatework andpartialboundaryrecords. ForcomposedPNGattempts useeachcommandroundtrip tobound collector-minus-renderer clockoffset with0.2msclockquantization margin; classifydefinitelybefore/afterJSpublication orambiguous. No pointcross-clocksubtraction andno claimJSpublicationequalsGPU/compositorcompletion.",
+  "invariants": [
+    "RAF-only",
+    "0/4msmax2",
+    "preserveDrawingBuffer:true",
+    "desynchronized:false",
+    "original100msbudgetincludingallobserveroverhead"
+  ],
+  "controls": [
+    "inactive-no-clock",
+    "selected-canvas-isolation",
+    "id-lifetime",
+    "event-order-clock",
+    "capacity-overflow",
+    "reset-retirement",
+    "analysiswrongsequence/missingready/wrongcandidate/nonmonotonic/overflow/falseclockinterval rejected"
+  ]
+}

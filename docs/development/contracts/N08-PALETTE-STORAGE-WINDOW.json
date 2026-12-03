@@ -1,0 +1,7 @@
+{
+  "identity": "n08-palette-storage-window/1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "method": "Full current ordinary build with the existing bounded GPU/fence observer and three extra diagnostic scalar counters inserted immediately before actual palette storage, batch subimage and direct subimage commands. Count calls and payload bytes only, never hold GPU handles, palettes or history. Max1e9calls and safe-integer byte totals; counters reject overflow. Product source has no diagnostic hook.",
+  "window": "Same neutral mixed fixture and actual toolbar/menu controls. After at least600warm ticks, pause and drain; record counter baseline. Resume for15seconds with original trace. Pause and record end counters. Assert warm storage-call delta0, positive batch-update delta and zero captured native overload. Existing GPU batch dimensions, full readback/numeric checks, audio, geometry, ledger, screenshot, source and13process retirement checks retained. Counter interval extends between two paused observations and is not identical to the bounded GPU trace.",
+  "scope": "This establishes actual ordinary reuse of fixed palette storage and data uploads. Timing remains a single instrumented diagnostic; not memory, full-frame, OS/compositor or physical-input qualification. Cold allocation for every kernel remains explicitly charged. Preserve all previous failures and pending queries."
+}

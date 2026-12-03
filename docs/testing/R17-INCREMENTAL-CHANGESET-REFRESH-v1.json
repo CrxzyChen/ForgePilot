@@ -1,0 +1,27 @@
+{
+  "identity": "r17-incremental-changeset-refresh/1",
+  "status": "FROZEN_BEFORE_BASELINE_AND_IMPLEMENTATION",
+  "originalCases": ["P87-02-C3", "P88-01-C3", "P89-01-C4", "P89-02-C2"],
+  "trigger": "artifacts/engine-functional/r17-workbench-long-session-repaired/audit-ucxoQU/findings.json",
+  "baselineBuild": "artifacts/engine-functional/r17-workbench-long-session-phases/prepared-BoFaoa/prepared.json",
+  "existingJourney": "docs/testing/R17-AUTHORING-HISTORY-REFRESH-v1.json",
+  "fixture": "artifacts/engine-functional/r17-authoring-fixture-v5/prepared-rWVgmF/fixture.json",
+  "scope": "Replace whole-history refreshes caused by addressed proposal-file notifications with bounded, project-bound record reads through the ordinary desktop API. Keep complete history and the existing strong full-list API. This is a derived presentation view, never approval authority or persistent source.",
+  "notification": {"format": "changeset-refresh/1", "projectBinding": "Exact active project root", "maximumIds": 64, "coalesceMs": 80, "overflow": "Collapse to one explicit full refresh, never drop records", "unknown": "Missing filename or an unaddressable change inside the proposal directory invalidates the complete view"},
+  "read": "Validate bounded unique semantic IDs and the active project binding before disk work. Read fresh durable bytes under the existing transaction-recovery/receipt scope, with no mtime/content cache. Return the addressed public records or explicit absence for deleted records. Propagate corruption, invalid receipts and other failures; do not turn errors into deletion or empty success.",
+  "queue": "One refresh in flight per mounted project view. Coalesce duplicate pending IDs. A full invalidation supersedes pending IDs; invalidations arriving during an in-flight read require a subsequent read. Reject old-project notifications; dispose prevents late results/errors from reaching a new project. Replace or merge by stable ID in the original createdAt-descending order. Preserve unrelated complete records.",
+  "normalApply": "After successful ordinary approval/apply, request refresh of the actual returned proposal ID through the same queue; keep approval, apply, rejection, audit, source validation and watcher notifications intact. Explicit full refresh and project/activity initialization still read the complete list.",
+  "failureBaseline": "Before production changes preserve current-source real GUI eight-operation history864 journey with all original56actions/eightundos and channel evidence, plus missing-capability failures for the new protocol/queue/service tests. Existing long-session evidence is reused as the original measured failure, not rerun.",
+  "requiredChecks": [
+    "Bounded notification batching, duplicate IDs, overflow-to-full, missing/unknown filenames, ordinary unrelated-path exclusion and disposal",
+    "Fresh selected record reads including same-size/same-mtime external edits, deletion, restoration, invalid/corrupt records, receipt recovery, caller mutation isolation and invalid selection/project rejection",
+    "Refresh queue overlapping full/delta reads, repeated invalidation during work, full supersession, deletion, stable order, error recovery, project switch and disposed late results",
+    "Real complete-review journey at history0and864: original8proposals/approvals/applies,8reverseundos,56actions, source restoration, retained history/receipts unchanged, normal close, no forced GC or history trimming",
+    "Real external proposal edit/deletion/restoration reflected through ordinary watcher and desktop API; no synthetic notification substituted for the host watcher",
+    "During the stabilized ordinary eight-operation journey, no full-list request triggered by the eight addressed proposals or applies; selected reads contain bounded actual IDs. Initialization and explicit full-refresh work are counted separately.",
+    "All existing approval and source/receipt assertions retained; original historical actors/verifiers remain immutable. New phase checking preserves all proposal/undo phase assertions while replacing the old incidental minimum-full-list assertion with explicit incremental-work checks."
+  ],
+  "limits": ["No new timing allowance. Same original1000msreference and original action timeouts.", "The64IDbound caps a notification/read batch, not history size; overflow falls back to complete reading.", "The historical5.9second approval remains unexplained unless directly evidenced; a short successful run cannot erase it.", "This work does not qualify full three-preset/three-repetition performance, memory, physical input or R16 dependencies."],
+  "qualification": "NOT_RUN",
+  "formalAdmission": false
+}

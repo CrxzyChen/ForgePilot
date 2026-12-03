@@ -1,0 +1,32 @@
+{
+  "identity": "n08-owned-ik-handoff/1",
+  "createdAt": "2026-10-20T14:10:30.780986+00:00",
+  "scope": "New intra-call ownership experiment, no retarget cache or cross-Tick reuse. Preserve all dynamic validation, errors, bone order/defaults/unrelated keys/exactfloatbits and original IK math.",
+  "sourceHashes": {
+    "D:\\game-creator\\crates\\animation\\src\\animation_ik.rs": "3de36608a9778085a9fdbc1ccba90a0b79c88cb72c565ff055f69f79fcbc62b2",
+    "D:\\game-creator\\crates\\animation\\src\\controller_constraints.rs": "483efc38001c7fdf4c0e00214c30582fe5d5ea0aed52b2e8cf00f33126b1c182",
+    "D:\\game-creator\\crates\\animation\\src\\animation_ik\\workspace_tests.rs": "ed52b90f04db6b56dd6ea165b57f978130dc672e8ce1ce4743d13eb37a682563",
+    "D:\\game-creator\\crates\\animation\\src\\controller_pose.rs": "3ca2928cfabde4bffebe9107d6c4840b94c9f8b6f1f2a9637c3b15a11cfc442b",
+    "D:\\game-creator\\crates\\engine-runtime\\src\\native_session\\advance_controller.rs": "784c2e4409b1ce110050a709cf73bb335a91ea2bfb8fccc03950462900940fc5",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\worker-native-final-verification.json": "243b91198b4f46dc3c561c8f1288bb3daf610ed3d21ed288612c38b81d7409d4"
+  },
+  "baseline": "Original solver clones bone poses, clones full original map for two rotations, and clones sampled map before extending output. Freeze original solver as independent test oracle.",
+  "candidate": "Internal owned handoff from freshly retargeted map; move bone poses, retain two rotation arrays only, extend original owned map. Public borrowed API keeps owned-copy isolation. No persistent state.",
+  "criteria": {
+    "micro": "120x32 paired retarget+IK with alternating order; every pose bit/error matches frozen solver; >=10% aggregate retarget+IK reduction and positive in both order groups before runtime trial. Source validation and final nonbone merge excluded equally from this timing; full runtime measurement remains required.",
+    "runtime": "All original animation tests and native animation/controller/session tests;1200complete-state paired actualcurrentbinary parity; then ordinary full4200callback600warm3600frame window. Cannot call stable60 unless fullgate and rate/cadence budgets pass. Ordinary input P95 guard no >5ms regression against control. Failed windows retained, no retry-to-green.",
+    "adoption": "Only after targeted correctness and ordinary full-load evidence; otherwise isolated candidate remains unadopted."
+  },
+  "preserve": [
+    "fixed60Hz",
+    "full1198mixed",
+    "alladmission",
+    "100msdebt",
+    "preserveDrawingBuffer=true",
+    "desynchronized=false",
+    "RAF-only",
+    "main-frame-fence"
+  ],
+  "qualification": "NOT_RUN",
+  "productionChanged": false
+}

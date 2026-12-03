@@ -1,0 +1,36 @@
+{
+  "identity": "n08-callback-queue-timing/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\callback-queue-before-nuge643o\\webgl3d-renderer.ts",
+      "sha256": "3503fbb638b449b694c9c97a60ae1a4b484fbaa168bf4973bad4abc977e9da4c"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\callback-queue-before-nuge643o\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\EngineViewport.tsx",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\callback-queue-before-nuge643o\\EngineViewport.tsx",
+      "sha256": "6069c0786511489788cc120326c539669b0ae3288ea53ae4b6a2320bd99c0bc7"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/whole-frame-gpu-progress-ktb5kiws/result.json",
+  "scope": "Wrap the existing viewport Clock in diagnostic build only. Forward original handles, callback arguments, errors, cancellation and0/4ms delays unchanged. Record queued/start/end/cancel with renderer performance clock. No callback or polling added. Separate bounded4096job table, overflow fails; at most original live handles, start/end boundary jobs explicit.",
+  "correlation": "Join each callback execution to existing scalar draw/prepare outer events, published input/frame events, and fence polls on same renderer clock. A queued RAF delay is not missed-vsync or OS delay proof; timer wait includes requested delay and event loop. Content arrival can occur after task enqueue. Do not call all first-poll elapsed time blocking.",
+  "invariants": [
+    "Production files unchanged; normal composition,READ,fullvalidation,2prechecks remain.",
+    "Original120inputpixel/ledger/audio/13process retirement and budgets unchanged.",
+    "No full-frame GPU query added this run; reuse original animation query only."
+  ],
+  "checks": [
+    "Observer forwarding/error/cancellation/boundary/capacity controls",
+    "All120originalchecks",
+    "Finite monotonic timestamps; every interior execution matches one scalar callback; distinguish queued/pending/canceled",
+    "No unmeasured boundary relabeled as completed"
+  ],
+  "qualification": "NOT_RUN"
+}

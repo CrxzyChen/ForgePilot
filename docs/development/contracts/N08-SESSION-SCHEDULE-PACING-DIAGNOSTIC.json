@@ -1,0 +1,25 @@
+{
+  "identity": "n08-session-schedule-pacing-diagnostic/1",
+  "createdAt": "2026-10-20T17:19:23.238400+00:00",
+  "status": "FROZEN_BEFORE_FIX",
+  "snapshots": [
+    {
+      "source": "D:\\game-creator\\studio\\workspace\\runtime-control-service.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\session-schedule-pacing-before-0lb51hnx\\studio\\workspace\\runtime-control-service.ts",
+      "sha256": "cbb85bc420fd20c06b43f6eb9003acd4880c13b2966145f350665ceb0dd3a6fa"
+    },
+    {
+      "source": "D:\\game-creator\\scripts\\engine-product\\check-session-schedule-render-lifecycle.mjs",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\session-schedule-pacing-before-0lb51hnx\\scripts\\engine-product\\check-session-schedule-render-lifecycle.mjs",
+      "sha256": "faff573db81ad80f91ec7d34ad28fc79a8a537ac6d4df6a8f751ab077ff2f3b7"
+    }
+  ],
+  "evidence": {
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\input-capture-page-prepared-ryJD2s\\capture-u8F4Oa\\result.json": "b320676e8ce06b14e4fd5351740e2cad43dfdb555f0334d479d12c6426314607",
+    "D:\\game-creator\\artifacts\\engine-product\\N08\\session-schedule-diagnostics-1QHFGt\\result.json": "10dd99d927a49021be4e6c697a5429a9478f02d0ab46eea1bec1550b1d78b7d5"
+  },
+  "scope": "Explicitly paced single-Tick requests include deliberate native waiting; their whole await duration cannot be used as a work-overrun diagnostic. Keep durationMs total unchanged and keep manual/unpaced soft roundtrip diagnostic. Scheduled debt/overload and all actual failure paths remain governed by unchanged shared HostSchedule, including100ms debt protection/manual repayment; measured simulation/full-frame/input budgets are not relaxed.",
+  "failureBaseline": "Complete120 input capture collected successfully but P95=123.9984ms FAIL100ms, max159.5924ms. Actual180Tick service diagnostic probe recorded116 diagnosticCount flips/79warning rows. Workbench panel subscribes to diagnosticCount, so this creates repeated editor invalidation.",
+  "validation": "Repeat actual service probe plus real overload/input-retention/manual-recovery test, full ordinary window and unchanged120input/pixel observation. Keep the failed performance capture, not only its functional PASS label. No renderer or no-flicker settings changed.",
+  "qualification": "NOT_RUN"
+}

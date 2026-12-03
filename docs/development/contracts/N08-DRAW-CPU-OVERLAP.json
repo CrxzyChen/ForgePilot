@@ -1,0 +1,19 @@
+{
+  "identity": "n08-draw-cpu-preparation-overlap/1",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\draw-cpu-overlap-before-utux4h69\\webgl3d-renderer.ts",
+      "sha256": "5aab5e2815816512abe208bbf7cde1422920a97986b2c24d9273e6978ea9e3cb"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/input-capture-page-prepared-51LVe4/capture-2ZLPl4/input-latency-analysis.json",
+  "behavior": "Move previous-main-draw fence wait from candidate admission to after CPU camera/request/budget preparation and before controller GPU transaction or any main/shadow draw. Existing resource retirement/state-binding can occur during admission; do not claim zero GL commands. Retain one whole detached pending snapshot and one main completion fence, normal composition and original two tasks/RAF. Pause CPU observer across yielded GPU wait; preserve failure/disposal and idle completion policies.",
+  "checks": [
+    "Actual forced GPU wait keeps prior complete composed image and zero premature output reads/blocking waits",
+    "Default shader/pose results,device/resize/teardown and5200msidle recovery",
+    "Ordinary120 inputs unchanged100msbudget, source-bound measurement"
+  ],
+  "qualification": "NOT_RUN"
+}

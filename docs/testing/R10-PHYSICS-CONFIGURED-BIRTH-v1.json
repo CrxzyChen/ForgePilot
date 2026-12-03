@@ -1,0 +1,19 @@
+{
+  "acceptanceId": "P61-01",
+  "revision": "native-physics-configured-insert/1",
+  "status": "FROZEN_EXPECTATIONS",
+  "qualification": "NOT_RUN",
+  "scope": "Core complete-body insertion and ordinary compiled source path. Foundation for runtime physical Prefabs; no claim that guest physical birth or physical saves are available.",
+  "contract": {
+    "admission": "One InsertConfigured command contains semantic body ID, shape, pose, velocity and optional dynamics/collider settings. Complete batch preflight before mutation; same bounds, motion constraints, capacity and 256-command limit as existing operations.",
+    "cost": "Configure builders before backend insertion; one BVH insertion leaf, zero post-insertion pose leaf updates or explicit collider/mass/dynamics reconfiguration per body. Initial backend mass construction is still necessary and is not claimed as zero work. No world copy/checkpoint during admission or apply.",
+    "authority": "Internal typed core API. Native compiled program retains version selection and source-component ownership/pose validation. Public guest Prefab creation needs its own source catalog, reservations and transactions.",
+    "correctness": "Compare complete births with existing ordered operations for initial pose/velocity, pre-step queries, impulses, fixed-Tick trajectories/events, checkpoint continuation and remove/reinsert lifecycle in both dimensions. Use nontrivial orientation, offsets and explicit mass. Preserve exact replay between fresh instances of the new path; compare legacy path with 1e-5 pose/velocity tolerance."
+  },
+  "assertions": [
+    "Invalid suffix in a mixed command batch leaves live state, work counters and query state unchanged.",
+    "Fixed nonzero velocity, dynamics/mass on unsupported motion, nonfinite/out-of-range values, invalid dimension orientation, duplicate identity and capacity overflow reject before mutation.",
+    "A batch of 256 configured births succeeds within capacity; 257 rejects. Same-batch impulse uses authored mass immediately.",
+    "Ordinary project/Player source preparation uses complete insertion; current nontrivial query, velocity/impulse, capsule/character and destruction scenarios retain their expected behavior."
+  ]
+}

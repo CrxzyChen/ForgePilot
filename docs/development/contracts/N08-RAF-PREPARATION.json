@@ -1,0 +1,36 @@
+{
+  "identity": "n08-raf-preparation/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "sources": [
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl3d-renderer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\raf-preparation-before-j977d2mn\\webgl3d-renderer.ts",
+      "sha256": "4213fb4a2c07c9dd6000e2439404905f3eabed99fbd0368a154456fc430e65b7"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\model-shadow-pass.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\raf-preparation-before-j977d2mn\\model-shadow-pass.ts",
+      "sha256": "690c09d74aed182c5ab9dd46b74eed7e3e2d5cacc55ca26ae8b0b780f658ea5f"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\viewport-presentation-scheduler.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\raf-preparation-before-j977d2mn\\viewport-presentation-scheduler.ts",
+      "sha256": "51fa9575c7a2fe703731f80d066056b0b55f2545663ede3a7cb6c611d40f788a"
+    },
+    {
+      "path": "D:\\game-creator\\studio\\electron\\renderer\\webgl-cpu-phase-observer.ts",
+      "snapshot": "D:\\game-creator\\artifacts\\engine-product\\N08\\raf-preparation-before-j977d2mn\\webgl-cpu-phase-observer.ts",
+      "sha256": "039251181dbb059b6e91ec4bb1de420a36be082558a427df06e8274ba2c0dded"
+    }
+  ],
+  "baseline": "artifacts/engine-product/N08/private-child-progress-q6runtm8/result.json",
+  "observation": "Reuse existing opt-in CPU phase observer and ordinary120input collector. Ring retains terminal128 completed frames. Existing resources_camera/shadow_prepare_submit/visibility_prepare/lights/main_draw/overlay_composite boundaries; shadow_driver_submission is nested. Compute residual perframe before aggregating, never subtract quantiles or add nested subcosts. These are activeCPU/drivercall wall intervals, not GPUelapsed,first20input causality orfullframequalification.",
+  "hypothesis": "Current draw-ready yield precedes shadow caster construction and main visibility/order preparation. Determine their active cost before deciding whether side-effect-free preparation can complete before RAF. Do not move visible/default framebuffer writes, compositor publication or authoritative state across that boundary.",
+  "invariants": [
+    "Original snapshot/resource/owner identity and cancellation must hold across any yield.",
+    "Preserve normalcomposition,retainedcompletepicture,READusage,fullnumeric/GLchecks,GPUfences,timeouts and2prechecks.",
+    "No change to100msinput/16.7msframe budgets,profile,quality or nativeorderedTick.",
+    "Do not retry rejected candidate replacement,previous-main-fence overlap or primitive-pool cache trials."
+  ],
+  "qualification": "NOT_RUN; current phase diagnosis only until an explicit implementation and corresponding lifecycle evidence exist."
+}

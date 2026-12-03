@@ -1,0 +1,8 @@
+{
+  "identity": "r15-explicit-player-debug-pose-restoration/1",
+  "parent": "r15-player-typed-pose-handoff/1",
+  "frozen": true,
+  "baseline": "Original unchanged controller-attachment-journey run7447Cm fails at nativeDebugRender.payload.controller.observation.actors.find: the optimized normal private display header omits actors, but --native-debug-controls still promises the original complete diagnostic observation. Original typed frame/header tests correctly preserve omitted actors on the ordinary path.",
+  "restoration": "For the already explicit --native-debug-controls mode only, select the existing NativePlayerWorker::open_with_controller_observation constructor. Use the unchanged efficient open_with_controller constructor for every ordinary Player/trace/profile/input path. No new SDK/CLI/protocol, no normal-path full pose materialization, no invented actors or matrices. Existing full-observation constructor emits actual committed authority and is already used by lifecycle diagnostics. Preserve original attachment journey actor/socket/follower numeric assertions and all original typed/private-header assertions. Rebuild actual default Player and rebind affected current receipts before acceptance.",
+  "acceptance": "Original600Tick/full480 restore/32joint15followers/two-host exact follower matrix comparison must PASS with the restored complete explicit debug observation. Default snapshot/typed-frame ownership and performance qualification remain separately required."
+}

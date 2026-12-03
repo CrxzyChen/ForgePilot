@@ -1,0 +1,11 @@
+{
+  "identity": "r16-gpu-resource-trace/1",
+  "task": "P85-01-C4",
+  "source": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-wBBkEx/result.json",
+  "capability": "artifacts/engine-functional/r16-gpu-trace-capability/run-xsEYjE/capability.json",
+  "purpose": "Determine which actual GPU/Skia/surface lifecycle events are available during one original current-build120-frame32voice scene lifetime before committing to a longer resource-ownership trace. Category availability alone is insufficient.",
+  "categories": ["gpu.angle.texture_metrics", "disabled-by-default-skia.gpu.cache", "disabled-by-default-viz.surface_lifetime", "disabled-by-default-gpu.service"],
+  "method": "Use original Electron executeJavaScript observer and exact original per-cycle assertions, shorten only to one lifetime. Start tracing before scene open, stop after original close observations. Stream JSON to disk with128MiB cap and reject dataLossOccurred. Inventory actual event names,processes,args and lifecycle pairs before drawing ownership conclusions.",
+  "limits": "Diagnostic only; one lifecycle is not30cycle/RSS acceptance. Tracing affects timing and allocations. No heap dumps, sampling, GC, pressure, driver/backend/OS changes, install or publication. Do not infer absence of leaks from missing trace events or conflate resource accounting with Windows heap/RSS. Formal qualification NOT_RUN.",
+  "qualification": "NOT_RUN"
+}

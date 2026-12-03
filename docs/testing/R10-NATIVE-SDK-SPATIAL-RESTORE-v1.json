@@ -1,0 +1,16 @@
+{
+  "acceptanceId": "P59-02",
+  "status": "FROZEN_EXPECTATIONS",
+  "command": "node scripts/check-r10-native-sdk-spatial-restore.mjs",
+  "matrix": {"builds": ["debug", "release"], "worlds": ["ordinary", "physics2d", "physics3d"], "repetitions": 3},
+  "expectations": [
+    "Ordinary Studio-owner project path selects both observers and executes two spatial queries per reached Tick, one valid and one rejected",
+    "After two starting Ticks counter is 4; a save Tick and ordinary continuation produce 6 then 8 without changing session identity",
+    "SDK automatic load restores saved Tick 3 into a new session; old-world diagnostic becomes NOT_SAMPLED; first new-world Tick reports 2",
+    "SDK automatic scene replacement starts Tick 0 in a new session; diagnostic remains NOT_SAMPLED until the next Tick reports 2",
+    "A failed Tick adds two entries to 4 without advancing Tick or losing the previous sample identity; stop returns NO_SESSION",
+    "Physical cases select real 2D/3D scene physics and complete solver save dataVersion 3; ordinary automatic scene-aware mailbox/2 case uses dataVersion 2. Saved bytes remain unchanged across load",
+    "All 18 cases record real diagnostics, world identities, persistence receipts, save hashes and current source/executable/fixture hashes; no performance or installed delivery qualification"
+  ],
+  "qualification": "NOT_RUN"
+}

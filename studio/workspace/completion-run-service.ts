@@ -9,7 +9,9 @@ import {
 } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-import { ProjectError } from '../project/project-types.ts';
+import { ProjectError } from '../contracts/project.ts';
+import { matchCompletionPlanSteps } from './completion-plan-identity.ts';
+import { withWorkspaceWriteLock } from './workspace-write-lock.ts';
 
 export type CompletionRunStatus =
   | 'planned'
@@ -38,6 +40,7 @@ export type CompletionWaitReason =
   | 'runtime'
   | 'test'
   | 'build'
+  | 'observation'
   | 'clarification';
 
 export type CompletionExternalLinkKind =
@@ -53,9 +56,19 @@ export type CompletionExternalLinkKind =
 
 export type CompletionRunAuthority = {
   capturedAt: string;
-  providerApprovalMode: 'per-call' | 'known-budget' | 'pre-authorized';
+  providerApprovalMode:
+    | 'per-call'
+    | 'known-budget'
+    | 'pre-authorized'
+    | 'codex-native';
   candidateSelectionMode: 'human-required' | 'configured-policy';
-  changeSetApprovalMode: 'human-required';
+  changeSetApprovalMode:
+    | 'human-required'
+    | 'goal-policy'
+    | 'project-policy'
+    | 'codex-native';
+  changeSetGrantId?: string;
+  changeSetGrantExpiresAt?: number;
   budgetCurrency: string;
   budgetLimit: number;
   policyHash: string;
@@ -115,6 +128,8 @@ export type CompletionRun = {
   budget: CompletionRunBudget;
   planSteps: CompletionRunPlanStep[];
   links: Record<CompletionExternalLinkKind, string[]>;
+  /** Captured at submission; null explicitly means no owning Plan step. */
+  externalStepIds?: Record<string, string | null>;
   checkpoint: {
     sequence: number;
     stateHash: string;
@@ -141,6 +156,17 @@ export type CompletionRunAssetJob = {
 };
 
 export type CompletionRunExternalState = {
+  observationJobs?: Array<{
+    id: string;
+    status: string;
+    completion: { completionRunId: string; planStepId: string | null };
+  }>;
+  observations?: Array<{ id: string; status: string }>;
+  modelJobs?: Array<{
+    id: string;
+    status: string;
+    completion?: { completionRunId: string; planStepId: string | null } | null;
+  }>;
   assetJobs?: CompletionRunAssetJob[];
   changeSets?: Array<{ id: string; status: string }>;
   runtimeSessions?: Array<{ id: string; status: string }>;
@@ -287,7 +313,9 @@ export class CompletionRunService {
     this.#reload();
     const latest = this.#store.runs
       .filter((run) => run.threadId === threadId)
-      .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))[0];
+      // A late result may update an older run's audit time. Goal identity is
+      // ordered by creation, so that result cannot rebind this thread.
+      .sort((left, right) => right.createdAt.localeCompare(left.createdAt))[0];
     return latest ? structuredClone(latest) : null;
   }
 
@@ -308,7 +336,6 @@ export class CompletionRunService {
     }>;
     authority: Omit<CompletionRunAuthority, 'capturedAt' | 'policyHash'>;
   }): CompletionRun {
-    this.#reload();
     if (!input.threadId || !input.objective.trim()) {
       throw new ProjectError(
         'COMPLETION_RUN_GOAL_INVALID',
@@ -326,10 +353,9 @@ export class CompletionRunService {
     const authority: CompletionRunAuthority = {
       ...policyMaterial,
       capturedAt: now,
-      changeSetApprovalMode: 'human-required',
+      changeSetApprovalMode: input.authority.changeSetApprovalMode,
       policyHash: hash(JSON.stringify(canonical(policyMaterial))),
     };
-    let run = this.#store.runs.find((candidate) => candidate.runId === runId);
     // Token usage changes updatedAt on every stream update. Persist only the
     // source goal's semantic state, separately from derived external waits.
     const sourceSignature = hash(
@@ -342,118 +368,139 @@ export class CompletionRunService {
         }),
       ),
     );
-    if (run && this.#store.goalSnapshots?.[runId] === sourceSignature) {
-      return structuredClone(run);
-    }
-    if (!run) {
-      run = {
-        schemaVersion: '1.0.0',
-        runId,
-        goalId: `goal:${goalKey}`,
-        projectId: this.#projectId,
-        threadId: input.threadId,
-        objective: input.objective.trim(),
-        status: runStatus(input.status),
-        createdAt,
-        updatedAt: now,
-        activePlanStepId: null,
-        authority,
-        budget: {
-          currency: authority.budgetCurrency,
-          limit: authority.budgetLimit,
-          estimated: 0,
-          actual: 0,
-          committed: 0,
-          unknownCostJobs: 0,
-          uniquePaidOperations: 0,
-          withinLimit: true,
-        },
-        planSteps: [],
-        links: links(),
-        checkpoint: {
-          sequence: 0,
-          stateHash: '0'.repeat(64),
-          recordedAt: now,
-        },
-        terminalReason: null,
-        presentationRemoved: false,
-      };
-      this.#store.runs.push(run);
-      this.#audit('completion-run.created', run, {});
-    }
-    run.objective = input.objective.trim();
-    run.status = runStatus(input.status);
-    run.updatedAt = now;
-    if (run.authority.policyHash !== authority.policyHash)
-      run.authority = authority;
-    run.presentationRemoved = false;
-    const previousPlanSteps = run.planSteps;
-    const nextPlanSteps: CompletionRunPlanStep[] = [];
-    for (const [index, step] of input.plan.entries()) {
-      const previous = previousPlanSteps[index];
-      const status = planStatus(step.status);
-      const startedAt =
-        status !== 'pending'
-          ? (previous?.startedAt ?? now)
-          : previous?.startedAt;
-      const next: CompletionRunPlanStep = {
-        id:
-          previous?.id ??
-          `plan-step:${hash(`${runId}:${index}:${step.step}`).slice(0, 24)}`,
-        title: step.step.trim().slice(0, 240),
-        status,
-        attempt:
-          previous &&
-          ['failed', 'cancelled'].includes(previous.status) &&
-          status === 'running'
-            ? previous.attempt + 1
-            : Math.max(previous?.attempt ?? 0, status === 'running' ? 1 : 0),
-        dependsOn: index > 0 ? [nextPlanSteps[index - 1]!.id] : [],
-        ...(startedAt ? { startedAt } : {}),
-        ...(status === 'succeeded'
-          ? { finishedAt: previous?.finishedAt ?? now }
-          : {}),
-        ...(previous?.evidenceIds?.length
-          ? { evidenceIds: previous.evidenceIds }
-          : {}),
-      };
-      nextPlanSteps.push(next);
-    }
-    run.planSteps = nextPlanSteps;
-    run.activePlanStepId =
-      run.planSteps.find((step) => step.status === 'running')?.id ??
-      run.planSteps.find((step) => step.status === 'pending')?.id ??
-      null;
-    if (input.status === 'blocked' && run.activePlanStepId) {
-      const active = run.planSteps.find(
-        (step) => step.id === run!.activePlanStepId,
-      );
-      if (active) {
-        active.status = 'waiting';
-        active.waitReason = 'clarification';
+    // Atomic store replacement makes an unchanged source refresh a normal
+    // read, like read()/latestForThread(). Do not compete with authoring for
+    // the project mutex on every streamed usage update. Reload again under
+    // the lock before any mutation to preserve other processes' evidence.
+    this.#reload();
+    const unchanged = this.#store.runs.find(
+      (candidate) => candidate.runId === runId,
+    );
+    if (unchanged && this.#store.goalSnapshots?.[runId] === sourceSignature)
+      return structuredClone(unchanged);
+    return withWorkspaceWriteLock(this.#root, () => {
+      this.#reload();
+      let run = this.#store.runs.find((candidate) => candidate.runId === runId);
+      if (run && this.#store.goalSnapshots?.[runId] === sourceSignature) {
+        return structuredClone(run);
       }
-    }
-    if (input.status === 'budgetLimited') {
-      run.terminalReason = {
-        code: 'COMPLETION_RUN_BUDGET_LIMITED',
-        category: 'authority',
-        message: 'Codex Goal 已因预算限制暂停。',
-        retryable: true,
-      };
-    }
-    this.#store.goalSnapshots ??= {};
-    this.#store.goalSnapshots[runId] = sourceSignature;
-    this.#checkpoint(run);
-    this.#audit('completion-run.goal-synchronized', run, {
-      sourceStatus: input.status,
-      planSteps: run.planSteps.length,
+      if (!run) {
+        run = {
+          schemaVersion: '1.0.0',
+          runId,
+          goalId: `goal:${goalKey}`,
+          projectId: this.#projectId,
+          threadId: input.threadId,
+          objective: input.objective.trim(),
+          status: runStatus(input.status),
+          createdAt,
+          updatedAt: now,
+          activePlanStepId: null,
+          authority,
+          budget: {
+            currency: authority.budgetCurrency,
+            limit: authority.budgetLimit,
+            estimated: 0,
+            actual: 0,
+            committed: 0,
+            unknownCostJobs: 0,
+            uniquePaidOperations: 0,
+            withinLimit: true,
+          },
+          planSteps: [],
+          links: links(),
+          checkpoint: {
+            sequence: 0,
+            stateHash: '0'.repeat(64),
+            recordedAt: now,
+          },
+          terminalReason: null,
+          presentationRemoved: false,
+        };
+        this.#store.runs.push(run);
+        this.#audit('completion-run.created', run, {});
+      }
+      run.objective = input.objective.trim();
+      if (run.status !== 'stopping') run.status = runStatus(input.status);
+      run.updatedAt = now;
+      if (run.authority.policyHash !== authority.policyHash)
+        run.authority = authority;
+      run.presentationRemoved = false;
+      const previousPlanSteps = run.planSteps;
+      const titles = input.plan.map((step) => step.step.trim().slice(0, 240));
+      const matchedSteps = matchCompletionPlanSteps(previousPlanSteps, titles);
+      const nextPlanSteps: CompletionRunPlanStep[] = [];
+      for (const [index, step] of input.plan.entries()) {
+        const previous = matchedSteps[index];
+        const status = planStatus(step.status);
+        const startedAt =
+          status !== 'pending'
+            ? (previous?.startedAt ?? now)
+            : previous?.startedAt;
+        const next: CompletionRunPlanStep = {
+          id:
+            previous?.id ??
+            `plan-step:${hash(`${runId}:${run.checkpoint.sequence}:${index}:${titles[index]}`).slice(0, 24)}`,
+          title: titles[index]!,
+          status,
+          attempt:
+            previous &&
+            ['failed', 'cancelled'].includes(previous.status) &&
+            status === 'running'
+              ? previous.attempt + 1
+              : Math.max(previous?.attempt ?? 0, status === 'running' ? 1 : 0),
+          dependsOn: index > 0 ? [nextPlanSteps[index - 1]!.id] : [],
+          ...(startedAt ? { startedAt } : {}),
+          ...(status === 'succeeded'
+            ? { finishedAt: previous?.finishedAt ?? now }
+            : {}),
+          ...(previous?.evidenceIds?.length
+            ? { evidenceIds: previous.evidenceIds }
+            : {}),
+        };
+        nextPlanSteps.push(next);
+      }
+      run.planSteps = nextPlanSteps;
+      run.activePlanStepId =
+        run.planSteps.find((step) => step.status === 'running')?.id ??
+        run.planSteps.find((step) => step.status === 'pending')?.id ??
+        null;
+      if (input.status === 'blocked' && run.activePlanStepId) {
+        const active = run.planSteps.find(
+          (step) => step.id === run!.activePlanStepId,
+        );
+        if (active) {
+          active.status = 'waiting';
+          active.waitReason = 'clarification';
+        }
+      }
+      if (input.status === 'budgetLimited') {
+        run.terminalReason = {
+          code: 'COMPLETION_RUN_BUDGET_LIMITED',
+          category: 'authority',
+          message: 'Codex Goal 已因预算限制暂停。',
+          retryable: true,
+        };
+      }
+      this.#store.goalSnapshots ??= {};
+      this.#store.goalSnapshots[runId] = sourceSignature;
+      this.#checkpoint(run);
+      this.#audit('completion-run.goal-synchronized', run, {
+        sourceStatus: input.status,
+        planSteps: run.planSteps.length,
+      });
+      this.#save();
+      return structuredClone(run);
     });
-    this.#save();
-    return structuredClone(run);
   }
 
   context(): { completionRunId: string; planStepId: string | null } | null {
     const run = this.current();
+    if (run?.status === 'stopping')
+      throw new ProjectError(
+        'COMPLETION_RUN_STOPPING',
+        'Goal 正在停止，不能开始新的任务。',
+      );
     return run
       ? { completionRunId: run.runId, planStepId: run.activePlanStepId }
       : null;
@@ -474,187 +521,326 @@ export class CompletionRunService {
     runId: string,
     kind: CompletionExternalLinkKind,
     id: string,
+    planStepId?: string | null,
   ): CompletionRun {
-    if (!stableIdPattern.test(id)) {
-      throw new ProjectError(
-        'COMPLETION_RUN_LINK_INVALID',
-        `外部关联缺少稳定语义 ID：${id}`,
-      );
-    }
-    this.#reload();
-    const run = this.#run(runId);
-    if (run.links[kind].includes(id)) return structuredClone(run);
-    run.links[kind].push(id);
-    run.updatedAt = new Date().toISOString();
-    this.#checkpoint(run, id);
-    this.#audit('completion-run.linked', run, { kind, externalId: id });
-    this.#save();
-    return structuredClone(run);
+    return withWorkspaceWriteLock(this.#root, () => {
+      if (!stableIdPattern.test(id)) {
+        throw new ProjectError(
+          'COMPLETION_RUN_LINK_INVALID',
+          `外部关联缺少稳定语义 ID：${id}`,
+        );
+      }
+      this.#reload();
+      const run = this.#run(runId);
+      const key = `${kind}/${id}`;
+      const hasOwner = Object.hasOwn(run.externalStepIds ?? {}, key);
+      if (planStepId !== undefined) {
+        // A session is a reusable runtime container, not a one-step job. Keep
+        // its original owner while recording later steps' references to it.
+        if (
+          kind === 'runtimeSessions' &&
+          hasOwner &&
+          run.externalStepIds![key] !== planStepId
+        ) {
+          const step = run.planSteps.find(
+            (candidate) => candidate.id === planStepId,
+          );
+          if (planStepId !== null && !step)
+            throw new ProjectError(
+              'COMPLETION_STEP_NOT_FOUND',
+              '引用运行会话的 Plan 步骤不存在。',
+            );
+          if (step && !step.evidenceIds?.includes(id)) {
+            step.evidenceIds = [...(step.evidenceIds ?? []), id];
+            run.updatedAt = new Date().toISOString();
+            this.#checkpoint(run, id);
+            this.#audit('completion-run.runtime-referenced', run, {
+              externalId: id,
+              planStepId,
+              ownerStepId: run.externalStepIds![key],
+            });
+            this.#save();
+          }
+          return structuredClone(run);
+        }
+        if (hasOwner && run.externalStepIds![key] !== planStepId)
+          throw new ProjectError(
+            'COMPLETION_STEP_CONFLICT',
+            '外部任务不能重新归属另一个 Plan 步骤。',
+          );
+        if (
+          !hasOwner &&
+          planStepId !== null &&
+          !run.planSteps.some((step) => step.id === planStepId)
+        )
+          throw new ProjectError(
+            'COMPLETION_STEP_NOT_FOUND',
+            '原 Plan 步骤已不存在，未重新归属当前步骤。',
+          );
+      }
+      if (
+        run.links[kind].includes(id) &&
+        (planStepId === undefined || hasOwner)
+      )
+        return structuredClone(run);
+      if (planStepId !== undefined) {
+        run.externalStepIds ??= {};
+        run.externalStepIds[key] = planStepId;
+      }
+      if (!run.links[kind].includes(id)) run.links[kind].push(id);
+      run.updatedAt = new Date().toISOString();
+      this.#checkpoint(run, id);
+      this.#audit('completion-run.linked', run, {
+        kind,
+        externalId: id,
+        ...(planStepId === undefined ? {} : { planStepId }),
+      });
+      this.#save();
+      return structuredClone(run);
+    });
   }
 
   reconcile(
     runId: string,
     external: CompletionRunExternalState,
   ): CompletionRun {
-    this.#reload();
-    const run = this.#run(runId);
-    const before = JSON.stringify(canonical(run));
-    const jobs = (external.assetJobs ?? []).filter(
-      (job) =>
-        job.completionRunId === runId || run.links.assetJobs.includes(job.id),
-    );
-    const operationOwners = new Map<string, string>();
-    for (const job of jobs) {
-      const owner = operationOwners.get(job.idempotencyKey);
-      if (owner && owner !== job.id) {
-        throw new ProjectError(
-          'COMPLETION_RUN_DUPLICATE_SIDE_EFFECT',
-          `同一供应商幂等键关联到多个 Job：${job.idempotencyKey}`,
-        );
-      }
-      operationOwners.set(job.idempotencyKey, job.id);
-      if (!run.links.assetJobs.includes(job.id))
-        run.links.assetJobs.push(job.id);
-      if (job.toolCallId && !run.links.toolCalls.includes(job.toolCallId)) {
-        run.links.toolCalls.push(job.toolCallId);
-      }
-      if (
-        job.reviewDecisionId &&
-        !run.links.reviewDecisions.includes(job.reviewDecisionId)
-      ) {
-        run.links.reviewDecisions.push(job.reviewDecisionId);
-      }
-      if (
-        job.importChangeSetId &&
-        !run.links.changeSets.includes(job.importChangeSetId)
-      ) {
-        run.links.changeSets.push(job.importChangeSetId);
-      }
-    }
-    const estimated = jobs.reduce(
-      (total, job) => total + Math.max(0, job.estimatedCostCny || 0),
-      0,
-    );
-    const actual = jobs.reduce(
-      (total, job) => total + Math.max(0, job.actualCostCny ?? 0),
-      0,
-    );
-    const committed = jobs.reduce((total, job) => {
-      if (job.actualCostCny !== null)
-        return total + Math.max(0, job.actualCostCny);
-      return job.approval
-        ? total + Math.max(0, job.estimatedCostCny || 0)
-        : total;
-    }, 0);
-    run.budget = {
-      currency: run.authority.budgetCurrency,
-      limit: run.authority.budgetLimit,
-      estimated: Number(estimated.toFixed(4)),
-      actual: Number(actual.toFixed(4)),
-      committed: Number(committed.toFixed(4)),
-      unknownCostJobs: jobs.filter((job) => !job.costEstimateConfigured).length,
-      uniquePaidOperations: operationOwners.size,
-      withinLimit:
-        run.authority.budgetLimit === 0 ||
-        committed <= run.authority.budgetLimit,
-    };
-
-    const changeSets = (external.changeSets ?? []).filter((changeSet) =>
-      run.links.changeSets.includes(changeSet.id),
-    );
-    const waiting = this.#waitingState(jobs, changeSets, external);
-    if (!terminalStatuses.has(run.status)) {
-      if (!run.budget.withinLimit) {
-        run.status = 'paused';
-        run.terminalReason = {
-          code: 'COMPLETION_RUN_BUDGET_EXCEEDED',
-          category: 'authority',
-          message: `已承诺成本 ${run.budget.committed} ${run.budget.currency} 超过运行预算 ${run.budget.limit}。`,
-          retryable: true,
-        };
-      } else if (waiting) {
-        run.status = 'waiting';
-        const active = run.planSteps.find(
-          (step) => step.id === run.activePlanStepId,
-        );
-        if (active) {
-          active.status = 'waiting';
-          active.waitReason = waiting.reason;
-          active.evidenceIds = Array.from(
-            new Set([...(active.evidenceIds ?? []), waiting.id]),
+    return withWorkspaceWriteLock(this.#root, () => {
+      this.#reload();
+      const run = this.#run(runId);
+      const before = JSON.stringify(canonical(run));
+      const modelJobs = (external.modelJobs ?? []).filter(
+        (job) => job.completion?.completionRunId === runId,
+      );
+      const observationJobs = (external.observationJobs ?? []).filter(
+        (job) => job.completion.completionRunId === runId,
+      );
+      for (const [kind, ownedJobs] of [
+        ['builds', modelJobs],
+        ['observations', observationJobs],
+      ] as const)
+        for (const job of ownedJobs) {
+          const key = `${kind}/${job.id}`;
+          const owner = job.completion!.planStepId;
+          if (
+            Object.hasOwn(run.externalStepIds ?? {}, key) &&
+            run.externalStepIds![key] !== owner
+          )
+            throw new ProjectError(
+              'COMPLETION_STEP_CONFLICT',
+              '模型任务与已有步骤归属不一致。',
+            );
+          run.externalStepIds ??= {};
+          run.externalStepIds[key] = owner;
+          if (!run.links[kind].includes(job.id)) run.links[kind].push(job.id);
+        }
+      const jobs = (external.assetJobs ?? []).filter(
+        (job) =>
+          job.completionRunId === runId || run.links.assetJobs.includes(job.id),
+      );
+      const operationOwners = new Map<string, string>();
+      for (const job of jobs) {
+        const owner = operationOwners.get(job.idempotencyKey);
+        if (owner && owner !== job.id) {
+          throw new ProjectError(
+            'COMPLETION_RUN_DUPLICATE_SIDE_EFFECT',
+            `同一供应商幂等键关联到多个 Job：${job.idempotencyKey}`,
           );
         }
-      } else if (run.status === 'waiting') {
-        run.status = 'running';
-        const active = run.planSteps.find(
-          (step) => step.id === run.activePlanStepId,
-        );
-        if (active?.status === 'waiting') {
-          active.status = 'running';
-          delete active.waitReason;
+        operationOwners.set(job.idempotencyKey, job.id);
+        if (!run.links.assetJobs.includes(job.id))
+          run.links.assetJobs.push(job.id);
+        if (job.toolCallId && !run.links.toolCalls.includes(job.toolCallId)) {
+          run.links.toolCalls.push(job.toolCallId);
+        }
+        if (
+          job.reviewDecisionId &&
+          !run.links.reviewDecisions.includes(job.reviewDecisionId)
+        ) {
+          run.links.reviewDecisions.push(job.reviewDecisionId);
+        }
+        if (
+          job.importChangeSetId &&
+          !run.links.changeSets.includes(job.importChangeSetId)
+        ) {
+          run.links.changeSets.push(job.importChangeSetId);
         }
       }
-    }
-    const lastId = waiting?.id ?? jobs.at(-1)?.id;
-    if (
-      JSON.stringify(canonical(run)) === before &&
-      (!lastId || lastId === run.checkpoint.lastReconciledExternalId)
-    ) {
+      const estimated = jobs.reduce(
+        (total, job) => total + Math.max(0, job.estimatedCostCny || 0),
+        0,
+      );
+      const actual = jobs.reduce(
+        (total, job) => total + Math.max(0, job.actualCostCny ?? 0),
+        0,
+      );
+      const committed = jobs.reduce((total, job) => {
+        if (job.actualCostCny !== null)
+          return total + Math.max(0, job.actualCostCny);
+        return job.approval
+          ? total + Math.max(0, job.estimatedCostCny || 0)
+          : total;
+      }, 0);
+      run.budget = {
+        currency: run.authority.budgetCurrency,
+        limit: run.authority.budgetLimit,
+        estimated: Number(estimated.toFixed(4)),
+        actual: Number(actual.toFixed(4)),
+        committed: Number(committed.toFixed(4)),
+        unknownCostJobs: jobs.filter((job) => !job.costEstimateConfigured)
+          .length,
+        uniquePaidOperations: operationOwners.size,
+        withinLimit:
+          run.authority.budgetLimit === 0 ||
+          committed <= run.authority.budgetLimit,
+      };
+
+      const changeSets = (external.changeSets ?? []).filter((changeSet) =>
+        run.links.changeSets.includes(changeSet.id),
+      );
+      // A project may contain several Goals. Only explicitly linked work can
+      // affect this run's waiting state or become evidence for its active step.
+      const waiting = this.#waitingState(jobs, changeSets, {
+        observations: observationJobs,
+        runtimeSessions: external.runtimeSessions?.filter((item) =>
+          run.links.runtimeSessions.includes(item.id),
+        ),
+        tests: external.tests?.filter((item) =>
+          run.links.tests.includes(item.id),
+        ),
+        builds: [...(external.builds ?? []), ...modelJobs].filter((item) =>
+          run.links.builds.includes(item.id),
+        ),
+      });
+      if (!terminalStatuses.has(run.status) && run.status !== 'stopping') {
+        if (!run.budget.withinLimit) {
+          run.status = 'paused';
+          run.terminalReason = {
+            code: 'COMPLETION_RUN_BUDGET_EXCEEDED',
+            category: 'authority',
+            message: `已承诺成本 ${run.budget.committed} ${run.budget.currency} 超过运行预算 ${run.budget.limit}。`,
+            retryable: true,
+          };
+        } else if (waiting) {
+          run.status = 'waiting';
+          const kind =
+            waiting.reason === 'observation'
+              ? 'observations'
+              : waiting.reason === 'build'
+                ? 'builds'
+                : waiting.reason === 'test'
+                  ? 'tests'
+                  : waiting.reason === 'runtime'
+                    ? 'runtimeSessions'
+                    : waiting.reason === 'changeset-approval'
+                      ? 'changeSets'
+                      : 'assetJobs';
+          const key = `${kind}/${waiting.id}`;
+          const owner = Object.hasOwn(run.externalStepIds ?? {}, key)
+            ? run.externalStepIds![key]
+            : run.activePlanStepId;
+          const active = run.planSteps.find((step) => step.id === owner);
+          if (active) {
+            if (active.id === run.activePlanStepId) {
+              active.status = 'waiting';
+              active.waitReason = waiting.reason;
+            }
+            active.evidenceIds = Array.from(
+              new Set([...(active.evidenceIds ?? []), waiting.id]),
+            );
+          }
+        } else if (run.status === 'waiting') {
+          run.status = 'running';
+          const active = run.planSteps.find(
+            (step) => step.id === run.activePlanStepId,
+          );
+          if (active?.status === 'waiting') {
+            active.status = 'running';
+            delete active.waitReason;
+          }
+        }
+      }
+      const lastId = waiting?.id ?? jobs.at(-1)?.id;
+      if (
+        JSON.stringify(canonical(run)) === before &&
+        (!lastId || lastId === run.checkpoint.lastReconciledExternalId)
+      ) {
+        return structuredClone(run);
+      }
+      run.updatedAt = new Date().toISOString();
+      this.#checkpoint(run, lastId);
+      this.#audit('completion-run.reconciled', run, {
+        modelJobs: modelJobs.length,
+        observationJobs: observationJobs.length,
+        assetJobs: jobs.length,
+        uniquePaidOperations: operationOwners.size,
+        waiting: waiting?.reason ?? null,
+      });
+      this.#save();
       return structuredClone(run);
-    }
-    run.updatedAt = new Date().toISOString();
-    this.#checkpoint(run, lastId);
-    this.#audit('completion-run.reconciled', run, {
-      assetJobs: jobs.length,
-      uniquePaidOperations: operationOwners.size,
-      waiting: waiting?.reason ?? null,
     });
-    this.#save();
-    return structuredClone(run);
+  }
+
+  beginStopping(runId: string): CompletionRun {
+    return withWorkspaceWriteLock(this.#root, () => {
+      this.#reload();
+      const run = this.#run(runId);
+      if (terminalStatuses.has(run.status) || run.status === 'stopping')
+        return structuredClone(run);
+      run.status = 'stopping';
+      run.updatedAt = new Date().toISOString();
+      this.#checkpoint(run);
+      this.#audit('completion-run.stopping', run, {});
+      this.#save();
+      return structuredClone(run);
+    });
   }
 
   stop(runId: string): CompletionRun {
-    this.#reload();
-    const run = this.#run(runId);
-    if (!terminalStatuses.has(run.status)) {
-      run.status = 'stopped';
-      for (const step of run.planSteps) {
-        if (step.status === 'running' || step.status === 'waiting') {
-          step.status = 'cancelled';
-          step.finishedAt = new Date().toISOString();
+    return withWorkspaceWriteLock(this.#root, () => {
+      this.#reload();
+      const run = this.#run(runId);
+      if (!terminalStatuses.has(run.status)) {
+        run.status = 'stopped';
+        for (const step of run.planSteps) {
+          if (step.status === 'running' || step.status === 'waiting') {
+            step.status = 'cancelled';
+            step.finishedAt = new Date().toISOString();
+          }
         }
+        run.activePlanStepId = null;
+        run.updatedAt = new Date().toISOString();
+        run.terminalReason = {
+          code: 'COMPLETION_RUN_STOPPED_BY_HUMAN',
+          category: 'authority',
+          message:
+            '人类停止了 Goal；外部作业、成本、审计和已应用项目修改均保留。',
+          retryable: false,
+        };
+        this.#checkpoint(run);
+        this.#audit('completion-run.stopped', run, {});
+        this.#save();
       }
-      run.activePlanStepId = null;
-      run.updatedAt = new Date().toISOString();
-      run.terminalReason = {
-        code: 'COMPLETION_RUN_STOPPED_BY_HUMAN',
-        category: 'authority',
-        message:
-          '人类停止了 Goal；外部作业、成本、审计和已应用项目修改均保留。',
-        retryable: false,
-      };
-      this.#checkpoint(run);
-      this.#audit('completion-run.stopped', run, {});
-      this.#save();
-    }
-    return structuredClone(run);
+      return structuredClone(run);
+    });
   }
 
   removePresentation(runId: string): CompletionRun {
-    this.#reload();
-    const run = this.#run(runId);
-    if (!terminalStatuses.has(run.status)) {
-      throw new ProjectError(
-        'COMPLETION_RUN_NOT_TERMINAL',
-        '只能从界面移除已停止、成功或失败的 Goal。',
-      );
-    }
-    run.presentationRemoved = true;
-    run.updatedAt = new Date().toISOString();
-    this.#checkpoint(run);
-    this.#audit('completion-run.presentation-removed', run, {});
-    this.#save();
-    return structuredClone(run);
+    return withWorkspaceWriteLock(this.#root, () => {
+      this.#reload();
+      const run = this.#run(runId);
+      if (!terminalStatuses.has(run.status)) {
+        throw new ProjectError(
+          'COMPLETION_RUN_NOT_TERMINAL',
+          '只能从界面移除已停止、成功或失败的 Goal。',
+        );
+      }
+      run.presentationRemoved = true;
+      run.updatedAt = new Date().toISOString();
+      this.#checkpoint(run);
+      this.#audit('completion-run.presentation-removed', run, {});
+      this.#save();
+      return structuredClone(run);
+    });
   }
 
   #waitingState(
@@ -683,9 +869,15 @@ export class CompletionRunService {
     );
     if (test) return { reason: 'test', id: test.id };
     const build = external.builds?.find((item) =>
-      ['queued', 'running', 'failed'].includes(item.status),
+      ['queued', 'running', 'failed', 'cancelled', 'interrupted'].includes(
+        item.status,
+      ),
     );
     if (build) return { reason: 'build', id: build.id };
+    const observation = external.observations?.find((item) =>
+      ['running', 'failed', 'cancelled', 'interrupted'].includes(item.status),
+    );
+    if (observation) return { reason: 'observation', id: observation.id };
     return null;
   }
 

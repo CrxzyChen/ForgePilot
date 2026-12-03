@@ -1,0 +1,35 @@
+{
+  "identity": "r16-gpu-info-retry/1",
+  "status": "FROZEN_BEFORE_RETRY_DIAGNOSTIC",
+  "sourceGate": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-MQFY4w/result.json",
+  "sourceManifest": "D:\\game-creator\\artifacts\\engine-functional\\r16-delayed-gpu-info\\sources-watmys0_\\manifest.json",
+  "historicalProcess": {
+    "pid": 30224,
+    "birth": "134358973135699919",
+    "rootBirth": "134358971929310358",
+    "offsetSeconds": 120.6389561,
+    "role": "UNCONFIRMED_NO_COMMAND_LINE"
+  },
+  "hypothesis": "Disable only optional Windows Chromium DirectX/DirectML telemetry info collection. Preserve ordinary GPU rendering and adapter admission; no product consumers of complete GPUInfo were found.",
+  "procedure": "Reuse ownedProcessObserverSource unchanged with only injected root process.pid and output callback: three attempts at most,20ms retry delay,all raw attempts retained. One initial observation plus scheduled112–136s window and140s normal shutdown. Every scheduled observation must complete within the existing bound; exhaustion FAIL. Inspect all attempts including partial failures for positively identified info helper: any sighting FAIL even if a later retry has none. Complete final samples must retain ordinary GPU,feature map and actualGPU work unchanged. Failed attempts remain unknown time intervals,not continuity or absence proof. Original single-attempt gates stay FAIL; no RSS workload/budget change.",
+  "qualification": "NOT_RUN",
+  "productChange": false,
+  "baselineGate": "artifacts/engine-functional/R16/delayed-gpu-info/run-Q7yluf/result.json",
+  "baselineMain": "D:\\game-creator\\artifacts\\engine-functional\\r16-gpu-info-policy\\baseline-auoeiqqp\\main.ts",
+  "baselineMainSha256": "646bc32e2a7dfe0cce8931cd8bb22bf58c63037c29e6aae2587d6c17bb3e79fb",
+  "limitations": [
+    "Chromium-version-sensitive switch; revalidate on upgrades.",
+    "Complete getGPUInfo DirectX/DirectML/device-performance metadata may be unavailable; no current product dependency.",
+    "Does not fix residual Browser/GPU/renderer growth or prove memory qualification."
+  ],
+  "priorAudit": "artifacts/engine-functional/r16-gpu-info-policy/evidence-y1ftszw8/result.json",
+  "priorFailures": [
+    "artifacts/engine-functional/R16/gpu-info-policy/run-L63dp8/result.json",
+    "artifacts/engine-functional/R16/gpu-info-policy/run-W44GG6/result.json"
+  ],
+  "acceptance": [
+    "Five controlled callback-replay checks of unchanged shared observer: one read on success,actual failed sample retained before success,three-attempt exhaustion,root birth mismatch rejected,info helper in earlier partial attempt retained.",
+    "Live gate requires all scheduled bounded observations to complete,all positive helper sightings absent across every attempt,and ordinary GPU/API work preserved.",
+    "Any product adoption still needs current build original30cycleworkload; full memory verdict remains original."
+  ]
+}

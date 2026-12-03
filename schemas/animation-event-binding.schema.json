@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forgepilot.dev/schemas/animation-event-binding.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "eventPath", "sourceHash", "eventHash"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "eventPath": {
+      "type": "string",
+      "pattern": "^animations/events/[a-z0-9][a-z0-9_-]*\\.events\\.json$",
+      "maxLength": 240
+    },
+    "sourceHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "eventHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

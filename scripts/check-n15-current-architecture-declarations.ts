@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFileSync,mkdirSync,mkdtempSync,writeFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {validateDeclarations,validateDependency,validateDomainGraph} from './r10/architecture-boundaries.ts';
+const authority='docs/design/R10-ARCHITECTURE-BOUNDARIES.json',adr='docs/architecture/0029-engine-architecture-layout.md';
+const spec=JSON.parse(readFileSync(authority,'utf8')),layout=readFileSync(adr,'utf8');
+assert.equal(spec.scope,'IMPLEMENTED_SOURCE_BOUNDARIES');assert.equal(spec.actualSourceEnforcement,'P68-01_ENFORCED');
+// Current ADR table and machine authority must agree; the historical R10 plan is immutable evidence.
+const table=[...layout.matchAll(/^\| ([a-z][a-z0-9-]*) \|[^\n]*\| ([^|]+) \|$/gm)].map(m=>({id:m[1],mayDependOn:/^(无|无其他产品域)/.test(m[2].trim())?[]:m[2].split(',').map(v=>v.trim())}));
+const normalized=(domains:Array<{id:string;mayDependOn:string[]}>)=>domains.map(d=>({id:d.id,mayDependOn:[...d.mayDependOn].sort()})).sort((a,b)=>a.id.localeCompare(b.id));
+assert.deepEqual(normalized(spec.domains),normalized(table));
+validateDomainGraph(spec.domains);validateDeclarations(spec.sharedSymbols,spec.internalPorts,spec.domains);
+validateDependency('guest','world',spec.domains);
+assert.throws(()=>validateDependency('world','guest',spec.domains),/Forbidden dependency/u);
+assert.throws(()=>validateDependency('compiler','control',spec.domains),/Forbidden dependency/u);
+const ports=structuredClone(spec.internalPorts);const unavailable=ports.find((p:{availability:string})=>p.availability==='NOT_IMPLEMENTED');assert(unavailable);unavailable.publicAvailable=true;
+assert.throws(()=>validateDeclarations(spec.sharedSymbols,ports,spec.domains),/cannot claim public capability/u);
+const base=resolve('artifacts/engine-product/N15/01-authoring-capacity');mkdirSync(base,{recursive:true});const out=mkdtempSync(join(base,'declarations-'));
+const files=[authority,adr,'scripts/check-n15-current-architecture-declarations.ts','scripts/r10/architecture-boundaries.ts'];
+const result={status:'PASS_CURRENT_DECLARATIONS_ORIGINAL_NEGATIVES_RETAINED',cases:['current-ADR-machine-domain-equality','acyclic-graph-and-shared-declarations','world-guest-forbidden','compiler-control-forbidden','unimplemented-cannot-claim-public'],hashes:Object.fromEntries(files.map(p=>[p,createHash('sha256').update(readFileSync(p)).digest('hex')])),legacy:'Original P64-02 still compares historical R10 plan; retain its FAIL, do not update its assertion or call this its PASS.',actualDependencyEnforcement:'Separate P68-01 actual source guard must pass current source.'};writeFileSync(join(out,'result.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({out,...result}));

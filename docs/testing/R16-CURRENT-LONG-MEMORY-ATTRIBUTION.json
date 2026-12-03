@@ -1,0 +1,19 @@
+{
+  "identity": "r16-current-long-memory-attribution/1",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "qualification": "NOT_RUN",
+  "parent": "docs/testing/R16-UI-AUDIO-CYCLE-MEASUREMENT.json",
+  "baseline": "artifacts/engine-functional/R16/ui-audio-workbench-lifecycle-repetition-1/run-2SQOPR/result.json",
+  "reason": "Current scene-read ownership and viewport resource selection are implemented, but original 30-cycle RSS fails at 139.1015625 MiB. Coarse renderer performance.memory is unchanged across all 30 samples while actual renderer RSS changes. Main heap capacity rises and then falls late in the run. Historical native traces predate these source revisions.",
+  "question": "At the current revision, which named allocator capacities, used bytes and ownership counters change between warm, first-over-budget region, late peak region and terminal close? Is the main-process late reduction reflected in V8 spaces, and does renderer growth accompany DOM/backing/native active resources or free capacity? These observations do not by themselves establish reachability or a unique RSS cause.",
+  "protocol": {
+    "cycles": 30,
+    "detailedDumpAfterCycles": [1, 7, 18, 26, 30],
+    "selection": "Fixed before measurement from the untraced baseline's first over-budget cycle 7, intermediate high region 18 and peak 26. Do not move sample points based on observed success or failure.",
+    "perCycle": "After the original closed RSS sample, observe renderer Runtime.getHeapUsage, Memory.getDOMCounters and main node:v8 getHeapSpaceStatistics/getHeapStatistics. Keep every original frame, Tick, DPI, audio, input, ownership and source assertion unchanged.",
+    "detailed": "Chromium memory-infra detailed dumps with deterministic:false. Record exact dump IDs, time association, PID/birth, extra owned-process-tree boundaries, geometry and allocator shared edges. Five additional tree observations give 66 total including the original 61.",
+    "sources": "Reuse exact hash-verified baseline Studio bundles and copied fixture. No rebuild or product changes. Bind baseline, driver, contract, all source and artifact hashes. Preserve original diagnostic driver and historical outputs."
+  },
+  "constraints": "No forced GC, heap snapshot, cache clearing, V8/compositor flags, changed window sizes, baseline inflation or exclusions. Trace and additional observations perturb execution, so traced RSS never replaces baseline failure or qualifies the original gate. Allocator trees and GPU shared aliases overlap and must not be summed as physical RAM. Used heap includes garbage awaiting collection.",
+  "decision": "Report per-stage sizes and deltas plus retained ownership counts with explicit unknowns. Any product change needs a separate concrete failing work/ownership baseline and acceptance checks. Do not repeat unchanged long qualification or adopt capacity limits based on one diagnostic. Formal 32/48 and R16 2/6 stay unchanged."
+}
