@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { dirname } from 'node:path';
 import { ProjectError } from '../contracts/project.ts';
 
-export type TexturePreparation = { version: 'native-texture-delivery/1' | 'native-texture-delivery/2'; algorithm: string; models: number; bytes: number; preparationMs: number };
+export type TexturePreparation = { version: 'native-texture-delivery/1' | 'native-texture-delivery/2' | 'native-texture-delivery/3'; algorithm: string; models: number; bytes: number; preparationMs: number };
 
 /** The staging owner keeps this child until exit, including cancellation. */
 export function prepareNativeTextures(executable: string, packagePath: string, signal?: AbortSignal): Promise<TexturePreparation> {
@@ -32,9 +32,9 @@ export function prepareNativeTextures(executable: string, packagePath: string, s
       }
       try {
         const value = JSON.parse(stdout) as TexturePreparation;
-        if ((value.version !== 'native-texture-delivery/1' && value.version !== 'native-texture-delivery/2') || value.algorithm !== 'rgba8-image0.25.8-mip-f32/1' ||
+        if ((value.version !== 'native-texture-delivery/1' && value.version !== 'native-texture-delivery/2' && value.version !== 'native-texture-delivery/3') || value.algorithm !== 'rgba8-image0.25.8-mip-f32/1' ||
             !Number.isInteger(value.models) || value.models < 0 || value.models > 1024 ||
-            !Number.isInteger(value.bytes) || value.bytes < 0 || value.bytes > 768 * 1024 * 1024 ||
+            !Number.isInteger(value.bytes) || value.bytes < 0 || value.bytes > (value.version === 'native-texture-delivery/3' ? 2048 : 768) * 1024 * 1024 ||
             !Number.isFinite(value.preparationMs) || value.preparationMs < 0) throw Error('Invalid preparation receipt');
         resolve(value);
       } catch { reject(new ProjectError('TEXTURE_PREPARATION_RECEIPT', 'Invalid resource preparation receipt.')); }

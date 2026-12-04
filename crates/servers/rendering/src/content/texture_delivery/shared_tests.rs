@@ -75,7 +75,7 @@ fn select(root: &Path, value: &Value) -> Selection {
 }
 
 fn index(root: &Path, value: &Value) -> Result<shared::Index> {
-    shared::Index::open(root.to_owned(), &serde_json::to_vec(value).unwrap())
+    shared::Index::open(root.to_owned(), &serde_json::to_vec(value).unwrap(), shared::VERSION2)
 }
 
 fn readdress_blob(root: &Path, manifest: &Value, old: &str, bytes: &[u8]) -> Value {
@@ -504,7 +504,7 @@ fn shared_index_rejects_unreferenced_duplicate_and_versioned_descriptors() {
     let unique = format!("\"{key}\":{entry}");
     let duplicate = serialized.replacen(&unique, &format!("{unique},{unique}"), 1);
     assert_ne!(duplicate, serialized);
-    assert!(shared::Index::open(root.clone(), duplicate.as_bytes()).is_err());
+    assert!(shared::Index::open(root.clone(), duplicate.as_bytes(), shared::VERSION2).is_err());
     let (blob, descriptor) = manifest["blobs"]
         .as_object()
         .unwrap()
@@ -514,7 +514,7 @@ fn shared_index_rejects_unreferenced_duplicate_and_versioned_descriptors() {
     let unique = format!("\"{blob}\":{}", serde_json::to_string(descriptor).unwrap());
     let duplicate = serialized.replacen(&unique, &format!("{unique},{unique}"), 1);
     assert_ne!(duplicate, serialized);
-    assert!(shared::Index::open(root.clone(), duplicate.as_bytes()).is_err());
+    assert!(shared::Index::open(root.clone(), duplicate.as_bytes(), shared::VERSION2).is_err());
     let mut wrong_pin = select(&root, &manifest);
     wrong_pin.index_sha256 = "0".repeat(64);
     assert_eq!(
@@ -523,4 +523,35 @@ fn shared_index_rejects_unreferenced_duplicate_and_versioned_descriptors() {
     );
     wrong_pin.version = "native-texture-delivery/99".into();
     assert!(open(&root, Some(&wrong_pin)).is_err());
+}
+
+#[test]
+fn larger_catalog_versions_preserve_the_legacy_disk_boundary() {
+    let root = root();
+    let limit = 2u64 * 1024 * 1024 * 1024;
+    assert_eq!(shared::delivery_version(TOTAL_LIMIT), shared::VERSION2);
+    assert_eq!(shared::delivery_version(TOTAL_LIMIT + 1), shared::VERSION3);
+    let mut manifest = json!({"version":shared::VERSION3,"algorithm":ALGORITHM,
+        "models":{},"blobs":{}});
+    for n in 0..32 {
+        let key = format!("{:064x}", n + 1024);
+        manifest["blobs"][&key] = json!({"kind":"base","bytes":limit / 32});
+        manifest["models"][format!("{n:064x}")] = json!({"images":[key],"chains":[],
+            "identities":{"algorithm":IDENTITY_ALGORITHM,"textures":[]}});
+    }
+    let bytes = serde_json::to_vec(&manifest).unwrap();
+    assert!(shared::Index::open(root.clone(), &bytes, shared::VERSION3).is_ok());
+    assert!(shared::Index::open(root.clone(), &bytes, shared::VERSION2).is_err());
+    manifest["blobs"][format!("{:064x}", 1024)]["bytes"] = json!(limit / 32 + 1);
+    assert_eq!(
+        shared::Index::open(
+            root.clone(),
+            &serde_json::to_vec(&manifest).unwrap(),
+            shared::VERSION3
+        )
+        .err()
+        .unwrap(),
+        "TEXTURE_DELIVERY_SIZE_LIMIT"
+    );
+    fs::remove_dir_all(root).unwrap();
 }

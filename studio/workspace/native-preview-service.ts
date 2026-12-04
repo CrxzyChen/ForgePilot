@@ -1,3 +1,4 @@
+import { validPreviewStaging } from './player-staging-budget.ts';
 import { validateSourceHandoff, type SourceHandoff } from '../contracts/source-handoff.ts';
 import { verifySourceHandoff } from './source-handoff.ts';
 import type { MediaRequest, MediaState } from '../contracts/media-control.ts';
@@ -32,6 +33,8 @@ type Prepared = {
   projectRevision: string;
   copiedFiles: number;
   copiedBytes: number;
+  supplementalBytes: number;
+  catalogSourceBytes?: number;
 };
 type Session = {
   status: NativePreviewStatus;
@@ -345,9 +348,7 @@ export class NativePreviewService {
           !Number.isSafeInteger(v.copiedFiles) ||
           v.copiedFiles < 0 ||
           v.copiedFiles > 4096 ||
-          !Number.isSafeInteger(v.copiedBytes) ||
-          v.copiedBytes < 0 ||
-          v.copiedBytes > 512 * 1024 * 1024
+          !validPreviewStaging(v.copiedBytes, v.supplementalBytes, v.catalogSourceBytes)
         )
           problem = failure('NATIVE_PREVIEW_PREPARE_PROTOCOL');
         else result = v;

@@ -40,9 +40,4 @@ export function createNativePlayerPackagePreparer(
     );
 }
 
-/** Preview may stage a larger admitted resource catalog. Diagnostic sessions
- * and supplemental files (font and animation closure) keep their prior bound. */
-export function fitsPlayerStaging(bytes: number, supplementalBytes: number, catalogSourceBytes?: number) {
-  const ordinaryLimit = 512 * 1024 * 1024;
-  return supplementalBytes <= ordinaryLimit && bytes <= Math.max(ordinaryLimit, catalogSourceBytes ?? 0);
-}
+export { fitsPlayerStaging } from './player-staging-budget.ts';

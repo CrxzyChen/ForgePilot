@@ -63,7 +63,8 @@ try {
   if (Buffer.byteLength(payload) > 64 * 1024 * 1024) throw new ProjectError('PLAYER_DIAGNOSTIC_PACKAGE_LIMIT', 'Diagnostic package exceeds budget.');
   if (runtimeProjectRevision(root) !== revision) throw new ProjectError('PLAYER_DIAGNOSTIC_PROJECT_STALE', 'Project changed during preparation.');
   writeFileSync(join(scratch, 'player.json'), payload, { flag: 'wx' });
-  port.postMessage({ projectRevision: revision, copiedFiles: files.size, copiedBytes: bytes });
+  port.postMessage({ projectRevision: revision, copiedFiles: files.size, copiedBytes: bytes,
+    ...(purpose === 'preview' ? { supplementalBytes, catalogSourceBytes: catalogLimit } : {}) });
 } catch (error) {
   port.postMessage({ error: { code: error instanceof ProjectError ? error.code : 'PLAYER_DIAGNOSTIC_PREPARE', message: error instanceof Error ? error.message.slice(0, 1024) : 'Diagnostic preparation failed.', ...(workerData.purpose==='preview'?{diagnostics:previewCompileDiagnostics(error),projectRevision}: {}) } });
 } finally { port.close(); }

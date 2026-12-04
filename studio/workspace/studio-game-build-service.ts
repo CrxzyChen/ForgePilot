@@ -17,6 +17,8 @@ import { animationDeliveryClosure } from '../animation/animation-delivery-closur
 import { spawnSync } from 'node:child_process';
 import {
   closeSync,
+  fstatSync,
+  readSync,
   chmodSync,
   constants,
   copyFileSync,
@@ -48,6 +50,7 @@ export type GameBuildProfile = 'development' | 'release';
 export type GameBuildReport = {
   ok: true;
   kind: 'ai-game-kernel/game-build';
+  inventoryVersion?: 'build-file-inventory/2';
   /** Execution identity; content equivalence is represented by reproducibleCoreHash. */
   buildId: string;
   profile: GameBuildProfile;
@@ -97,26 +100,35 @@ function assertBuildReportReturnBudget(
   operation: 'build.windows' | 'build.native' | 'build.read_report',
   profile: GameBuildProfile,
 ): void {
-  const details = {
-    operation,
-    profile,
-    maxReturnedBytes: BUILD_REPORT_BUDGET_BYTES,
-    ...(operation !== 'build.read_report'
-      ? { buildId: report.buildId, outputDirectory: report.outputDirectory }
-      : {}),
-  };
-  assertJsonReturnBudget(report, BUILD_REPORT_BUDGET_BYTES, {
-    exceeded: () => new ProjectError(
-      'BUILD_REPORT_BUDGET_EXCEEDED',
-      '完整构建报告超过 256 KiB，未返回成功报告；请缩小构建范围或开发包诊断文件清单。',
-      details,
-    ),
-    invalid: () => new ProjectError(
-      'BUILD_REPORT_INVALID',
-      '构建报告必须是无循环的普通 JSON 数据。',
-      details,
-    ),
-  });
+  const expanded = report.inventoryVersion === 'build-file-inventory/2';
+  function check(value: unknown, maxReturnedBytes: number) {
+    const details = {
+      operation, profile, maxReturnedBytes,
+      ...(operation !== 'build.read_report'
+        ? { buildId: report.buildId, outputDirectory: report.outputDirectory }
+        : {}),
+    };
+    assertJsonReturnBudget(value, maxReturnedBytes, {
+      exceeded: () => new ProjectError(
+        'BUILD_REPORT_BUDGET_EXCEEDED',
+        `完整构建报告超过 ${maxReturnedBytes / 1024} KiB，未返回成功报告；请缩小构建范围或开发包诊断文件清单。`,
+        details,
+      ),
+      invalid: () => new ProjectError(
+        'BUILD_REPORT_INVALID', '构建报告必须是无循环的普通 JSON 数据。', details,
+      ),
+    });
+  }
+  check(report, expanded ? 1024 * 1024 : BUILD_REPORT_BUDGET_BYTES);
+  if (expanded) {
+    // Only the file digest inventory can consume the extra space.
+    check({ ...report, files: {} }, BUILD_REPORT_BUDGET_BYTES);
+    if (!report.files || Array.isArray(report.files) || typeof report.files !== 'object' ||
+        Object.keys(report.files).length + 1 !== report.fileCount ||
+        !Object.values(report.files).every(hash => typeof hash === 'string' && /^[0-9a-f]{64}$/u.test(hash))) {
+      throw new ProjectError('BUILD_REPORT_INVALID', '构建文件清单与文件数或 SHA-256 不一致。');
+    }
+  }
 }
 
 export type StudioGameBuildServiceOptions = {
@@ -153,7 +165,16 @@ function admitDiagnosticCopy(path: string): boolean {
 }
 
 function sha256(path: string): string {
-  return createHash('sha256').update(readFileSync(path)).digest('hex');
+  const fd = openSync(path, 'r');
+  try {
+    const digest = createHash('sha256');
+    if (fstatSync(fd).size <= 1024 * 1024) return digest.update(readFileSync(fd)).digest('hex');
+    const chunk = Buffer.allocUnsafe(1024 * 1024);
+    for (let size; (size = readSync(fd, chunk)) > 0;) digest.update(chunk.subarray(0, size));
+    return digest.digest('hex');
+  } finally {
+    closeSync(fd);
+  }
 }
 
 function filesBelow(directory: string): string[] {
@@ -500,6 +521,7 @@ export class StudioGameBuildService {
         return registered;
       });
 
+      let largeTextureCatalog = false;
       if (textureDelivery === embeddedModelImages) {
         // Decode the staged, hash-checked assets with the Player before shipping
         // their original bytes. Runtime uses the same decoder and mip filter.
@@ -519,7 +541,8 @@ export class StudioGameBuildService {
           inspected.add(hash);
         }
       } else {
-        await prepareNativeTextures(this.#runtimeExecutablePath, join(bundle, 'game', 'player-package.json'));
+        const textures = await prepareNativeTextures(this.#runtimeExecutablePath, join(bundle, 'game', 'player-package.json'));
+        largeTextureCatalog = textures.version === 'native-texture-delivery/3';
       }
       const compiled = playerPackage.runtime as {native?:{save_evolution?:unknown}} | undefined;
       if (compiled?.native?.save_evolution!==undefined) {
@@ -552,6 +575,7 @@ export class StudioGameBuildService {
       const report: GameBuildReport = {
         ok: true,
         kind: 'ai-game-kernel/game-build',
+        ...(largeTextureCatalog ? { inventoryVersion: 'build-file-inventory/2' as const } : {}),
         buildId: `build:${randomBytes(12).toString('hex')}`,
         profile,
         projectId: manifest.id,
@@ -607,7 +631,7 @@ export class StudioGameBuildService {
         'utf8',
       ));
       costPhase('build-archive', () => {
-        this.#zip(bundle, report.zipPath, executableName, () => { archiveStarted = true; });
+        this.#zip(bundle, report.zipPath, executableName, largeTextureCatalog, () => { archiveStarted = true; });
       });
       report.zipSha256 = costPhase('build-archive-hash', () => sha256(report.zipPath));
       const reportRoot = join(this.#root, '.aigame', 'local', 'builds');
@@ -792,7 +816,7 @@ export class StudioGameBuildService {
     }
   }
 
-  #zip(bundle: string, zipPath: string, executable: string, started: () => void): void {
+  #zip(bundle: string, zipPath: string, executable: string, largeCatalog: boolean, started: () => void): void {
     this.#assertOutput(zipPath);
     if (lstatSync(zipPath, {throwIfNoEntry: false}))
       throw new ProjectError('BUILD_OUTPUT_BUSY', '本次构建的归档路径已被占用。');
@@ -812,7 +836,9 @@ export class StudioGameBuildService {
         '-NoProfile',
         '-NonInteractive',
         '-Command',
-        'Compress-Archive -LiteralPath $env:AIGAME_BUILD_SOURCE -DestinationPath $env:AIGAME_BUILD_ZIP -CompressionLevel Optimal',
+        largeCatalog
+          ? "$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::CreateFromDirectory($env:AIGAME_BUILD_SOURCE, $env:AIGAME_BUILD_ZIP, [IO.Compression.CompressionLevel]::Fastest, $true)"
+          : 'Compress-Archive -LiteralPath $env:AIGAME_BUILD_SOURCE -DestinationPath $env:AIGAME_BUILD_ZIP -CompressionLevel Optimal',
       ],
       {
         cwd: dirname(bundle),
@@ -823,7 +849,7 @@ export class StudioGameBuildService {
         },
         encoding: 'utf8',
         windowsHide: true,
-        timeout: 120_000,
+        timeout: largeCatalog ? 300_000 : 120_000,
       },
     );
     if (result.status !== 0) {

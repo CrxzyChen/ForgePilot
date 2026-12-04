@@ -4,6 +4,18 @@ use super::*;
 use std::collections::BTreeSet;
 
 pub(super) const VERSION2: &str = "native-texture-delivery/2";
+pub(super) const VERSION3: &str = "native-texture-delivery/3";
+// Only persisted, content-addressed bytes count against this catalog budget.
+const LARGE_CATALOG_LIMIT: u64 = 2 * 1024 * 1024 * 1024;
+
+pub(super) fn delivery_version(bytes: u64) -> &'static str {
+    if bytes <= TOTAL_LIMIT {
+        VERSION2
+    } else {
+        VERSION3
+    }
+}
+
 const BASE_MAGIC: &[u8; 8] = b"AIGBAS02";
 const MIP_MAGIC: &[u8; 8] = b"AIGMIP02";
 const BASE_HEADER: u64 = 16;
@@ -184,8 +196,12 @@ fn maximum_mip_bytes() -> u64 {
     total
 }
 fn validate(manifest: &Manifest) -> Result<u64> {
-    if manifest.version != VERSION2
-        || manifest.algorithm != ALGORITHM
+    let disk_limit = match manifest.version.as_str() {
+        VERSION2 => TOTAL_LIMIT,
+        VERSION3 => LARGE_CATALOG_LIMIT,
+        _ => return fail("VERSION_OR_LIMIT"),
+    };
+    if manifest.algorithm != ALGORITHM
         || manifest.models.len() > 1024
         || manifest.blobs.len() > MAX_BLOBS
     {
@@ -203,7 +219,7 @@ fn validate(manifest: &Manifest) -> Result<u64> {
         total = total
             .checked_add(blob.bytes)
             .ok_or("TEXTURE_DELIVERY_SIZE_LIMIT")?;
-        if total > TOTAL_LIMIT {
+        if total > disk_limit {
             return fail("SIZE_LIMIT");
         }
     }
@@ -280,12 +296,15 @@ pub(super) struct Index {
     manifest: Manifest,
 }
 impl Index {
-    pub(super) fn open(root: PathBuf, index_bytes: &[u8]) -> Result<Self> {
+    pub(super) fn open(root: PathBuf, index_bytes: &[u8], selected_version: &str) -> Result<Self> {
         if index_bytes.len() as u64 > INDEX_LIMIT {
             return fail("SIZE_LIMIT");
         }
         let manifest: Manifest = serde_json::from_slice(index_bytes)
             .map_err(|e| format!("TEXTURE_DELIVERY_INDEX: {e}"))?;
+        if manifest.version != selected_version {
+            return fail("SELECTION");
+        }
         validate(&manifest)?;
         Ok(Self {
             root: root.canonicalize().map_err(io)?,
@@ -500,7 +519,7 @@ impl Store {
             .total
             .checked_add(blob.bytes)
             .ok_or("TEXTURE_DELIVERY_SIZE_LIMIT")?;
-        if total > TOTAL_LIMIT {
+        if total > LARGE_CATALOG_LIMIT {
             return fail("SIZE_LIMIT");
         }
         let index_bytes = self.index_addition(&key, &blob, !self.manifest.blobs.is_empty())?;
@@ -609,10 +628,11 @@ impl Store {
         self.index_bytes = index_bytes;
         Ok(())
     }
-    pub(super) fn finish(self) -> Result<(Vec<u8>, usize, u64)> {
+    pub(super) fn finish(mut self) -> Result<(Vec<u8>, usize, u64)> {
         if self.failed {
             return fail("PREPARATION_FAILED");
         }
+        self.manifest.version = delivery_version(self.total).into();
         let total = validate(&self.manifest)?;
         let bytes = serde_json::to_vec(&self.manifest)
             .map_err(|e| format!("TEXTURE_DELIVERY_INDEX: {e}"))?;
