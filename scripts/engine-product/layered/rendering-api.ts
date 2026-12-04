@@ -61,7 +61,7 @@ export function validateInspectionGuards(policy: any, read: (path: string) => st
 }
 export function validateRenderingApi(policy: any, read = (p: string) => readFileSync(p, 'utf8')) {
   assert.deepEqual(Object.keys(policy.surfaces).sort(), surfacePaths(), 'Unreviewed Rendering surface source');
-  for (const path of Object.keys(policy.reviewedDeclarationExtensions ?? {})) {
+  for (const path of [...Object.keys(policy.reviewedDeclarationExtensions ?? {}), ...Object.keys(policy.reviewedSurfaceChanges ?? {})]) {
     assert(Object.hasOwn(policy.surfaces, path), 'Unknown Rendering extension source: ' + path);
   }
   for (const [path, baseline] of Object.entries<string[]>(policy.surfaces)) {
@@ -70,6 +70,17 @@ export function validateRenderingApi(policy: any, read = (p: string) => readFile
     if (extension) {
       assert.equal(baseline.filter(line => line === extension.before).length, 1, 'Unknown prior declaration: ' + path);
       expected = baseline.map(line => line === extension.before ? extension.after : line).sort();
+    }
+    const changes = policy.reviewedSurfaceChanges?.[path];
+    if (changes) {
+      expected = [...expected];
+      for (const prior of changes.removed) {
+        const index = expected.indexOf(prior);
+        assert(index >= 0, 'Unknown prior Rendering declaration: ' + path);
+        expected.splice(index, 1);
+      }
+      expected.push(...changes.added);
+      expected.sort();
     }
     assert.deepEqual(declarations(read(path)), expected, 'Unreviewed Rendering public surface: ' + path);
   }

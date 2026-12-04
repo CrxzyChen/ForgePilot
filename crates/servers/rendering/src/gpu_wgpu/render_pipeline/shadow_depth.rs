@@ -623,3 +623,26 @@ impl ShadowDepth {
         )
     }
 }
+
+#[cfg(feature = "inspection")]
+/// Unprepared rigid geometry for the upload observation fixture. The mobile
+/// skin binding stays inside the rendering backend.
+pub fn unprepared_rigid_caster<'a>(
+    vertices: wgpu::BufferSlice<'a>,
+    count: u32,
+    material: &'a wgpu::BindGroup,
+    instance: crate::gpu_wgpu::drawing::GpuMesh3D,
+    double_sided: bool,
+) -> Caster<'a> {
+    Caster {
+        first: 0,
+        indices: None,
+        skin: None,
+        prepared_instance: None,
+        vertices,
+        count,
+        material,
+        instance,
+        double_sided,
+    }
+}

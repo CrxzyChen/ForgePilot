@@ -1,6 +1,7 @@
 {
   "version": "r10-ownership-policy/1",
   "identity": "r10-architecture/1",
+  "optionalSourceRoots": [".openai"],
   "sourceRoots": [
     "studio",
     "crates",
@@ -20,7 +21,6 @@
     ".cargo",
     ".agents",
     "public",
-    ".openai",
     "sdk",
     "crates/engine-presentation/"
   ],
@@ -664,6 +664,13 @@
         "crates/platform/drivers/wait/"
       ],
       "rationale": "内部 OS 期限等待后端；不拥有运行时或帧调度。"
+    },
+    {
+      "prefix": "studio/asset-library/search-index.ts",
+      "domain": "control",
+      "disposition": "retain",
+      "targets": ["studio/asset-library/search-index.ts"],
+      "rationale": "Studio owns the searchable asset-library index and its rebuild lifecycle."
     },
     {
       "prefix": "studio/asset-library/animation-install.ts",

@@ -3,27 +3,7 @@ pub use crate::controller_gpu_diagnostics::tests::actual_resident_observation_pr
 pub use crate::controller_upload_events::tests::controller_upload_actual_gpu_cold_hot_held_selected_failure_device_and_output_parity;
 pub use crate::gpu_wgpu::render_pipeline::environment_visibility::tests::environment_visibility_versions_bounds_and_projection;
 
-/// Unprepared rigid geometry for the upload observation fixture. The mobile
-/// skin binding stays inside the rendering backend.
-pub fn unprepared_rigid_caster<'a>(
-    vertices: wgpu::BufferSlice<'a>,
-    count: u32,
-    material: &'a wgpu::BindGroup,
-    instance: crate::gpu_wgpu::drawing::GpuMesh3D,
-    double_sided: bool,
-) -> crate::gpu_wgpu::render_pipeline::shadow_depth::Caster<'a> {
-    crate::gpu_wgpu::render_pipeline::shadow_depth::Caster {
-        first: 0,
-        indices: None,
-        skin: None,
-        prepared_instance: None,
-        vertices,
-        count,
-        material,
-        instance,
-        double_sided,
-    }
-}
+pub use crate::gpu_wgpu::render_pipeline::shadow_depth::unprepared_rigid_caster;
 pub mod backend {
     pub use crate::gpu_wgpu::{
         drawing, hdr_capture, mesh_resources, offscreen_query, offscreen_scene,
