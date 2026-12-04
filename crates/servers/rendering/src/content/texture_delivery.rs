@@ -156,7 +156,7 @@ pub fn open(root: &Path, selection: Option<&Selection>) -> Result<Context> {
     let Some(selection) = selection else {
         return Ok(None);
     };
-    if !matches!(selection.version.as_str(), VERSION | shared::VERSION2)
+    if !matches!(selection.version.as_str(), VERSION | shared::VERSION2 | shared::VERSION3)
         || !digest(&selection.index_sha256)
     {
         return fail("SELECTION");
@@ -166,9 +166,11 @@ pub fn open(root: &Path, selection: Option<&Selection>) -> Result<Context> {
     if hash(&bytes) != selection.index_sha256 {
         return fail("INDEX_HASH");
     }
-    if selection.version == shared::VERSION2 {
+    if selection.version != VERSION {
         return Ok(Some(Arc::new(Index(Format::Shared(shared::Index::open(
-            root, &bytes,
+            root,
+            &bytes,
+            &selection.version,
         )?)))));
     }
     let manifest: Manifest =
@@ -517,12 +519,13 @@ pub fn prepare(
         store.insert(&key, &model)?;
     }
     let (index, count, total) = store.finish()?;
+    let version = shared::delivery_version(total);
     if index.len() as u64 > INDEX_LIMIT {
         return fail("SIZE_LIMIT");
     }
     NativeFiles::write_artifact(&temp.join("index.json"), &index).map_err(io)?;
     let selection = Selection {
-        version: shared::VERSION2.into(),
+        version: version.into(),
         index_sha256: hash(&index),
     };
     payload["texturePreparation"] = serde_json::to_value(selection).map_err(|e| e.to_string())?;
@@ -538,7 +541,7 @@ pub fn prepare(
     // keeps cancelled/failed output unavailable to the ordinary runtime.
     NativeFiles::write_artifact(package, &new_package).map_err(io)?;
     Ok(
-        serde_json::json!({"version":shared::VERSION2,"algorithm":ALGORITHM,"models":count,"bytes":total,"preparationMs":started.elapsed().as_secs_f64()*1000.0}),
+        serde_json::json!({"version":version,"algorithm":ALGORITHM,"models":count,"bytes":total,"preparationMs":started.elapsed().as_secs_f64()*1000.0}),
     )
 }
 
