@@ -6,23 +6,28 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { NativeGameHostClient } from '../studio/runtime-host/adapters/native-game-host-client.ts';
 import { runtimeProjectRevision } from '../studio/runtime-host/runtime-input-log.ts';
 import { StudioGameBuildService } from '../studio/workspace/studio-game-build-service.ts';
-import { evidence, inputTape, plans, seed, sha, verifyJourney, watchSlots, write } from './region-resident-journey.mjs';
+import { evidence, inputTape, plans, portableEvidence, sha, verifyJourney, watchSlots, write } from './region-resident-journey.mjs';
 
 const [operation, arg] = process.argv.slice(2);
-const run = operation === 'prepare' ? fs.mkdtempSync(join(evidence, 'run-')) : resolve(arg);
-assert.equal(dirname(run), evidence);
+assert(['prepare', 'prepare-historical', 'author', 'verify'].includes(operation), 'Expected prepare, prepare-historical, author <run>, or verify <run>');
+const prepare = operation === 'prepare' || operation === 'prepare-historical';
+const parent = operation === 'prepare-historical' ? evidence : portableEvidence;
+if (prepare) fs.mkdirSync(parent,{recursive:true});
+const run = prepare ? fs.mkdtempSync(join(parent,'run-')) : resolve(arg);
+assert([portableEvidence,evidence].includes(dirname(run)));
+const portable = dirname(run) === portableEvidence;
 assert(basename(run).startsWith('run-'));
 const root = join(run, 'project');
 const binary = resolve('target/debug/ai-game-player.exe');
 const electron = resolve('node_modules/electron/dist/electron.exe');
-const bundleRoot = fs.readFileSync(join(evidence, 'electron-path.txt'), 'utf8').replace(/^\uFEFF/, '').trim();
+const bundleRoot = portable ? resolve('dist/electron') : fs.readFileSync(join(evidence, 'electron-path.txt'), 'utf8').replace(/^\uFEFF/, '').trim();
 const main = join(bundleRoot, 'main/main.js');
 const logger = path => fs.openSync(path, 'w');
 
 async function workbench(phase, out, revision) {
   const env = { ...process.env, AIGAME_STUDIO_ROOT:resolve('.'), AIGAME_STUDIO_UI2_GATE_PROJECT:root,
     AIGAME_STUDIO_USER_DATA:join(run,'profile'), AIGAME_COMPUTE_SERVICE_DIRECTORY:join(run,'service'),
-    REGION_MAIN:main, REGION_OUT:out, REGION_PHASE:phase, REGION_REVISION:revision ?? '' };
+    REGION_PORTABLE:String(portable), REGION_MAIN:main, REGION_OUT:out, REGION_PHASE:phase, REGION_REVISION:revision ?? '' };
   delete env.ELECTRON_RUN_AS_NODE;
   if (phase !== 'author') {
     env.AIGAME_NATIVE_INPUT_REPLAY = JSON.stringify(inputTape(phase));
@@ -115,30 +120,44 @@ async function verifyHost(host, pkg, batch) {
     assert.equal(raw.inputReplay.receipts.length,plans[phase].events.length*2);
     assert(raw.inputReplay.receipts.every(r => r.accepted));
     assert.equal(raw.inputAudit.accepted,raw.inputAudit.applied); assert.equal(raw.inputAudit.rejected,0);
-    if (host === 'studio') assert.equal(instance.result.native.sha256,pkg.executable);
+    if (host === 'studio') {
+      assert.equal(instance.result.native.sha256,pkg.executable);
+      if (portable) assert.equal(fs.realpathSync.native(instance.result.native.executable), fs.realpathSync.native(binary));
+    }
     results[phase] = { owner:instance,pid:host === 'studio' ? instance.result.native.pid : instance.pid,
       frames:raw.framesPresented, evidence:path, reportSha256:sha(path),campaignSha256:sha(campaign) };
     write(join(out,'phase-result.json'),results[phase]);
   }
   assert.notEqual(results.first.pid,results.resume.pid,'distinct OS sessions');
-  return { ...results, states:verifyJourney(dir) };
+  return { ...results, states:verifyJourney(dir,JSON.parse(fs.readFileSync(join(run,'source.json'))).actors) };
 }
 
 async function dispatch() {
-  if (operation === 'prepare') {
-    const baseline = JSON.parse(fs.readFileSync(join(evidence,'baseline.json')));
-    for (const [path,id] of Object.entries(baseline.identities).filter(([path]) => path.startsWith('artifacts/'))) {
-      assert.equal(sha(path),id,'original evidence changed '+path);
+  if (prepare) {
+    let seed, actors, oldFailure;
+    if (portable) {
+      const {createRegionSeed,portableActors} = await import('./region-resident-fixture.mjs');
+      seed = createRegionSeed(run);
+      actors = portableActors;
+    } else {
+      const baseline = JSON.parse(fs.readFileSync(join(evidence,'baseline.json')));
+      for (const [path,id] of Object.entries(baseline.identities).filter(([path]) => path.startsWith('artifacts/'))) {
+        assert.equal(sha(path),id,'original evidence changed '+path);
+      }
+      seed = resolve(baseline.source);
+      oldFailure = baseline.failedScenario;
     }
     fs.cpSync(seed,root,{recursive:true,filter:path => !['out','.aigame','.git','node_modules'].includes(basename(path))});
     fs.mkdirSync(join(run,'author'));
-    write(join(run,'source.json'),{seed,root,originalRevision:runtimeProjectRevision(root),oldFailure:baseline.failedScenario});
+    write(join(run,'source.json'),{seed,root,originalRevision:runtimeProjectRevision(root),oldFailure,actors,portable});
   } else if (operation === 'author') {
     assert(!fs.existsSync(join(run,'author','applied.json')));
     await workbench('author',join(run,'author'));
   } else if (operation === 'verify') {
     const batch = fs.mkdtempSync(join(run,'delivery-'));
     const result = { batch, project:root, platform:process.platform, node:process.version,
+      sources:{checkout:fs.realpathSync.native('.'),player:fs.realpathSync.native(binary),electron:fs.realpathSync.native(electron),
+        seed:JSON.parse(fs.readFileSync(join(run,'source.json'))).seed, portable},
       executable:sha(binary), main:sha(main), mainPath:main, electron:sha(electron), hosts:{} };
     try {
       result.package=process.argv[4] ? reusePackage(process.argv[4]) : await build();

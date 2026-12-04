@@ -15,6 +15,7 @@ export type InventoryPolicy = {
   version: string;
   identity: string;
   sourceRoots: string[];
+  optionalSourceRoots?: string[];
   rootFiles: string[];
   excludedPrefixes: Array<{ prefix: string; reason: string }>;
   excludedDirectoryNames: string[];
@@ -53,10 +54,11 @@ export function walk(
 export function collectSourceFiles(policy: InventoryPolicy) {
   for (const path of [...policy.sourceRoots, ...policy.rootFiles])
     assert(existsSync(path), `Missing source scope: ${path}`);
+  const optionalRoots = (policy.optionalSourceRoots ?? []).filter(root => existsSync(root));
   return [
     ...new Set([
       ...policy.rootFiles,
-      ...policy.sourceRoots.flatMap((root) =>
+      ...[...policy.sourceRoots, ...optionalRoots].flatMap((root) =>
         walk(root, policy.excludedDirectoryNames),
       ),
     ]),

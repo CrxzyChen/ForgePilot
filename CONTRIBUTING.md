@@ -17,7 +17,7 @@ npm run studio:desktop
 
 ## PR 验证
 
-`npm run check:collaboration` 运行源码完整性、计划一致性、lint、TypeScript 及第三方许可检查。Windows CI 另运行模型和构建准备测试、编译 Electron 编辑器并检查原生时钟宿主。提交影响 Runtime、Player 或 SDK 的改动时，请附上相应原生及普通入口的验证结果。
+`npm run check:collaboration` 运行源码完整性、动画根运动生成文件一致性、计划一致性、lint、TypeScript 及第三方许可检查。修改动画采样或共享矩阵代码后，用 `node scripts/build-animation-root-host.mjs` 重新生成宿主文件，并将有差异的生成文件随源码提交。Windows CI 另运行模型和构建准备测试、编译 Electron 编辑器并检查原生时钟宿主。提交影响 Runtime、Player 或 SDK 的改动时，请附上相应原生及普通入口的验证结果。
 
 公开检出可运行 `npm run check:engine:planning:source` 核对计划、断言和[历史证据索引](docs/history/plan-evidence-index.json)。索引登记原件的相对路径、大小和 SHA-256。持有匹配修订的完整归档时，可在其原相对位置恢复文件，再运行 `npm run check:engine:planning`。源码检查和原始验收各有独立报告。
 
@@ -32,6 +32,24 @@ npm run --silent check:r10:architecture:rust-regression -- --compare before.json
 两份报告的 PASS 标记都必须与其中记录的 Cargo 退出状态、测试过滤数、原始基线覆盖和输入文件变化相符。若后一次 Cargo 运行在首个用例前失败，比较结果会列出基线中所有缺失的用例。
 
 部分历史说明的公开副本省略了个人账号和主机路径。复核历史文件摘要时使用对应修订的原件。修改既有夹具时请保留断言及原始字节要求。
+
+## N18 跨区与读档回归（Windows）
+
+在仓库根目录使用 PowerShell。准备锁定的 npm 依赖、Electron 桌面运行时、Rust 工具链，以及可导入 `psutil` 的 Python。验收需要可启动桌面窗口的 Windows 会话。
+
+```powershell
+npm run check:engine:layers
+npm run build:kernel
+npm run build:electron
+$run = node scripts/check-region-resident-delivery.mjs prepare
+node scripts/check-region-resident-delivery.mjs author $run
+node scripts/check-region-resident-ticks.mjs $run
+node scripts/check-region-resident-delivery.mjs verify $run
+```
+
+`prepare` 用仓库自带的空白 3D 模板和立方体生成测试游戏。`author` 在真实 Studio 中审核并保存区域居民配置。打开本次运行的 `project` 目录即可手动体验。按 B 前往东区，到达后再按 B 招募东区居民，按 S 存档。重新启动后按 L 读档，按 B 返回西区。
+
+`ticks-*/result.json` 记录相邻 Tick 的休眠和唤醒，以及旧活动区合同的容量拒绝。`delivery-*/result.json` 记录 Studio 和解包 Player 各七个存档检查点、进程身份、帧数及包摘要。Player 验证期间会临时移开本次生成的项目源码。旧二进制存档兼容性另用 `prepare-historical` 和原始归档复核。
 
 ## 提交范围
 

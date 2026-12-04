@@ -3,10 +3,12 @@ import fs from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { NativeSessionHost } from '../studio/workspace/session-host-service.ts';
 import { regionState } from './region-companion-source.mjs';
-import { evidence, seed, sha, verifyJourney, write } from './region-resident-journey.mjs';
+import { evidence, portableEvidence, sha, verifyJourney, write } from './region-resident-journey.mjs';
 
 const run = resolve(process.argv[2]), binary = resolve('target/debug/game-runtime.exe');
-assert.equal(dirname(run),evidence);
+assert([portableEvidence,evidence].includes(dirname(run)));
+const {seed,actors} = JSON.parse(fs.readFileSync(join(run,'source.json')));
+const state = path => regionState(path,actors);
 const out = fs.mkdtempSync(join(run,'ticks-'));
 const result = { out, runtime:sha(binary), baseline:seed };
 let host;
@@ -31,7 +33,7 @@ try {
   host = await open(seed,legacyDir);
   await advance(35); await advance(24,true);
   await save('east');
-  const eastFile = join(legacyDir,'east.json'), eastHash = sha(eastFile), oldEast = regionState(eastFile);
+  const eastFile = join(legacyDir,'east.json'), eastHash = sha(eastFile), oldEast = state(eastFile);
   assert.equal(oldEast.focusX,20000); assert.equal(oldEast.roles.length,256); assert.equal(oldEast.births,128);
   result.originalFailure = (await step(true)).failure;
   assert.equal(result.originalFailure?.code,'SDK_OBJECT_LIFETIME_INVALID');
@@ -39,20 +41,22 @@ try {
   result.originalReload = await host.loadPersistent('east'); assert.equal(result.originalReload.status,'loaded');
   await advance(1); result.originalRetry = (await step(true)).failure; assert.deepEqual(result.originalRetry,result.originalFailure);
   assert.equal(sha(eastFile),eastHash); await retire();
-  const historic = join(dirname(seed),'saves','east.json'), historicHash = sha(historic);
-  const oldSlots = join(out,'old-binary-save'); fs.mkdirSync(oldSlots);
-  const copy = join(oldSlots,'east.json'); fs.copyFileSync(historic,copy);
-  host = await open(seed,oldSlots);
-  const historicLoad = await host.loadPersistent('east');
-  assert.equal(historicLoad.status,'loaded',JSON.stringify(historicLoad));
-  await save('loaded-proof');
-  assert.deepEqual(regionState(join(oldSlots,'loaded-proof.json')), regionState(historic));
-  await advance(1);
-  const historicRetry = (await step(true)).failure; assert.deepEqual(historicRetry,result.originalFailure);
-  assert.equal(sha(historic),historicHash); assert.equal(sha(copy),historicHash);
-  result.oldBinarySave = {historic,sourceSha256:historicHash,load:historicLoad,retry:historicRetry,
-    exactRoles:regionState(historic).roles.length,untouched:true};
-  await retire();
+  if (dirname(run) === evidence) {
+    const historic = join(dirname(seed),'saves','east.json'), historicHash = sha(historic);
+    const oldSlots = join(out,'old-binary-save'); fs.mkdirSync(oldSlots);
+    const copy = join(oldSlots,'east.json'); fs.copyFileSync(historic,copy);
+    host = await open(seed,oldSlots);
+    const historicLoad = await host.loadPersistent('east');
+    assert.equal(historicLoad.status,'loaded',JSON.stringify(historicLoad));
+    await save('loaded-proof');
+    assert.deepEqual(regionState(join(oldSlots,'loaded-proof.json')), regionState(historic));
+    await advance(1);
+    const historicRetry = (await step(true)).failure; assert.deepEqual(historicRetry,result.originalFailure);
+    assert.equal(sha(historic),historicHash); assert.equal(sha(copy),historicHash);
+    result.oldBinarySave = {historic,sourceSha256:historicHash,load:historicLoad,retry:historicRetry,
+      exactRoles:regionState(historic).roles.length,untouched:true};
+    await retire();
+  } else result.oldBinarySave = {status:'NOT_RUN',reason:'Historical binary and campaign are archive-only'};
 
   const project = join(run,'project'), saves = join(out,'slots');
   const first = join(out,'first'), resume = join(out,'resume');
@@ -74,8 +78,8 @@ try {
   await advance(1); await capture(resume,'first-awake');
   await advance(4); await capture(resume,'west-return'); await advance(64); await capture(resume,'west-wait');
   assert.equal(savedHash,sha(savePath));
-  result.journey = verifyJourney(out);
-  const adjacent = (dir,a,b) => [a,b].map(slot => regionState(join(dir,slot+'.json')));
+  result.journey = verifyJourney(out,actors);
+  const adjacent = (dir,a,b) => [a,b].map(slot => state(join(dir,slot+'.json')));
   const [west,last] = adjacent(first,'last-resident','first-dormant');
   const [arrived,awake] = adjacent(resume,'last-dormant','first-awake');
   assert.equal(west.roles.length,256); assert.equal(last.roles.length,2); assert.equal(last.tick,west.tick+1);

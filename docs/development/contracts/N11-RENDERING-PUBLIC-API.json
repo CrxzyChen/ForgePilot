@@ -2331,5 +2331,88 @@
       "before": "pub tier: Tier, pub fallback: Fallback, pub effects: Effects, pub post_processing: Option<PostProcessing>, pub mobile_skins: bool }",
       "after": "pub tier: Tier, pub fallback: Fallback, pub effects: Effects, pub post_processing: Option<PostProcessing>, pub mobile_skins: bool, pub mobile_environment: bool }"
     }
+  },
+  "reviewedSurfaceChanges": {
+    "crates/servers/rendering/src/content/static_glb.rs": {
+      "removed": [],
+      "added": [
+        "pub blade_height: f32,",
+        "pub blade_wind: Option<BladeWind>,",
+        "pub bounds: [[f32; 3]; 2],",
+        "pub corner_count: usize,",
+        "pub distance_band: Option<DistanceBand>,",
+        "pub enter: [f32; 2],",
+        "pub enum BladeWind {",
+        "pub exit: [f32; 2],",
+        "pub fn gpu(self) -> [f32;",
+        "pub fn gpu_factor(self) -> f32 {",
+        "pub indices: std::sync::Arc<[u32]>,",
+        "pub ray_surface: Option<std::sync::Arc<[[u8; 8]]>>,",
+        "pub struct DistanceBand {",
+        "pub surface: bool,"
+      ]
+    },
+    "crates/servers/rendering/src/diagnostics/snapshot.rs": {
+      "removed": [],
+      "added": [
+        "pub fn render_project_snapshot(snapshot:&Value, asset_root:&Path, output:&Path, width:u32, height:u32, quality:crate::quality::Tier, features:Option<crate::features::Request>, policy:Option<&crate::resource_budget::Policy>, shadow_focus:Option<crate::shadow::CameraFocus>) -> Result<Option<Value>,String> {"
+      ]
+    },
+    "crates/servers/rendering/src/draw_source.rs": {
+      "removed": [
+        "pub const VERSION_ENTRIES: usize = 2048;"
+      ],
+      "added": [
+        "pub const VERSION_ENTRIES: usize = 4096;"
+      ]
+    },
+    "crates/servers/rendering/src/features.rs": {
+      "removed": [
+        "pub reflections: bool, pub bloom: bool,",
+        "pub tier: Tier, pub fallback: Fallback, pub effects: Effects, pub post_processing: Option<PostProcessing>, pub mobile_skins: bool, pub mobile_environment: bool }"
+      ],
+      "added": [
+        "pub reflections: bool, pub bloom: bool, pub ray_queries_active: bool,",
+        "pub tier: Tier, pub fallback: Fallback, pub effects: Effects, pub post_processing: Option<PostProcessing>, pub mobile_skins: bool, pub mobile_static_lod: bool, pub mobile_climate: bool, pub mobile_static_shadows: bool, pub animated_shadows: bool, pub ray_queries: bool, pub mobile_environment: bool }"
+      ]
+    },
+    "crates/servers/rendering/src/material/water.rs": {
+      "removed": [],
+      "added": [
+        "pub vertex_wave_exposure: Option<bool>,"
+      ]
+    },
+    "crates/servers/rendering/src/native_mesh_parse_cache.rs": {
+      "removed": [
+        "pub const MAX_BYTES: usize = 2 * 1024 * 1024;",
+        "pub const MAX_ENTRIES: usize = 2048;"
+      ],
+      "added": [
+        "pub const MAX_BYTES: usize = 4 * 1024 * 1024;",
+        "pub const MAX_ENTRIES: usize = crate::draw_source::VERSION_ENTRIES;"
+      ]
+    },
+    "crates/servers/rendering/src/resource_budget.rs": {
+      "removed": [],
+      "added": [
+        "pub animation_source_entries: Option<usize>,"
+      ]
+    },
+    "crates/servers/rendering/src/shadow.rs": {
+      "removed": [
+        "pub struct CameraFocus {"
+      ],
+      "added": [
+        "pub enum CameraFocus {",
+        "pub fade: f64,",
+        "pub radius: f64,"
+      ]
+    },
+    "crates/servers/rendering/src/visual/draw.rs": {
+      "removed": [],
+      "added": [
+        "pub lod_coverage: i8,"
+      ]
+    }
   }
 }

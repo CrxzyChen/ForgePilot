@@ -108,7 +108,8 @@ export function validateServerSource(path: string, source: string, root: string)
   if(rendering && normalized.includes('/content/')) capabilities=capabilities
     .replace(/\bai_game_platform_api::files::Files\b/gu,'')
     .replace(/\bai_game_platform_drivers::files::(?:NativeFiles|NativePackageFiles|NativeRead|NativeWrite)\b/gu,'');
-  if(rendering && normalized.endsWith('/render_timeline.rs')) capabilities=capabilities
+  if(rendering && normalized==='crates/servers/rendering/src/render_timeline.rs') capabilities=capabilities
+    .replace(/\bpub\(crate\) use ai_game_platform_wait::device_section;/gu,'')
     .replace(/\bai_game_platform_wait::(?:current_thread_cycles|current_thread_cpu_time_ns|scheduling_clock)\b/gu,'');
   if(audio || storage || resources) capabilities=capabilities.replace(/\bai_game_platform_api\s*::/gu,'');
   if(root.replaceAll('\\','/')==='crates/servers/media') capabilities=capabilities.replace(/\bai_game_platform_api\s*::\s*camera\b/gu,'');
@@ -297,6 +298,13 @@ export function negativeControls() {
       ['platform-api','audio'],['platform-drivers','rendering'],['navigation','physics'],
       ['text','ui'],['text','rendering'],['text','platform-api'],['ui','text']])
     rejects(from+'->'+to,()=>validateDependency(from,to,policy.domains),/Forbidden dependency/u);
+  validateCargo(packages); // A mutation must fail on its own edge.
+  for (const mutation of [{target:null}, {features:['api-level-24']}, {uses_default_features:true}]) {
+    const changed = structuredClone(packages);
+    const driver = changed.find(pkg => pkg.name === 'ai-game-platform-wait')!;
+    Object.assign(driver.dependencies.find(dep => dep.name === 'ndk')!, mutation);
+    rejects('android-ndk-' + Object.keys(mutation)[0], () => validateCargo(changed), /platform-wait Android NDK configuration/u);
+  }
   const injected=structuredClone(packages);
   injected.push({...injected[0],name:'unreviewed-server'});
   rejects('unknown-package',()=>validateRegisteredCargo(injected,policy),/Undeclared/u);
@@ -351,7 +359,7 @@ export function negativeControls() {
   for(const [name,path] of [['ai-game-runtime','crates/engine-runtime'],['ai-game-platform-drivers','crates/platform/drivers']]) {
     const changed=structuredClone(packages),storage=changed.find(p=>p.name==='ai-game-storage')!;
     storage.dependencies.push({name,kind:null,path:resolve(path!)});
-    rejects('storage-production-'+name,()=>validateCargo(changed),/Forbidden dependency/u);
+    rejects('storage-production-'+name,()=>validateCargo(changed),new RegExp('Forbidden dependency: storage -> '+name!.slice('ai-game-'.length)+'$','u'));
   }
   const concrete=structuredClone(packages),audio=concrete.find(p=>p.name==='ai-game-audio')!;
   audio.dependencies.push({name:'ai-game-platform-drivers',kind:null,path:resolve('crates/platform/drivers')});

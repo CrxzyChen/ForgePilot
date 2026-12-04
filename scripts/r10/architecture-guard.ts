@@ -61,6 +61,11 @@ type CargoDependency = {
   name: string;
   kind: 'dev' | 'build' | null;
   path?: string;
+  target?: string | null;
+  req?: string;
+  features?: string[];
+  uses_default_features?: boolean;
+  optional?: boolean;
 };
 type CargoPackage = {
   name: string;
@@ -175,6 +180,12 @@ export function validateCargo(packages = cargoPackages()) {
         // Recast is an audited backend dependency, not a framework domain.
         validateDependency(from, to, domains);
         edges.push({ from, to, kind });
+      } else if (from === 'platform-wait' && dependency.name === 'ndk') {
+        // Android trace sections in the native deadline wait driver.
+        assert(kind === 'normal' && dependency.target === 'cfg(target_os = "android")' &&
+          dependency.req === '=0.9.0' && dependency.uses_default_features === false &&
+          dependency.optional === false && dependency.features?.length === 1 &&
+          dependency.features[0] === 'api-level-23', 'Unreviewed platform-wait Android NDK configuration');
       } else if (external[from]) {
         assert(
           external[from]!.includes(dependency.name),

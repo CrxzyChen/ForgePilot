@@ -1332,6 +1332,18 @@
       "manifest": "crates/platform/drivers/wait/Cargo.toml",
       "dependencies": [
         {
+          "name": "ndk",
+          "kind": "normal",
+          "path": null,
+          "requirement": "=0.9.0",
+          "target": "cfg(target_os = \"android\")",
+          "optional": false,
+          "defaultFeatures": false,
+          "features": [
+            "api-level-23"
+          ]
+        },
+        {
           "name": "windows-sys",
           "kind": "normal",
           "path": null,

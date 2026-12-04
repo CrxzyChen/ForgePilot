@@ -81,7 +81,7 @@ function committed(v) {
   }
 }
 
-export function regionState(path) {
+export function regionState(path, actors = {focus,camera}) {
   const w = committed(JSON.parse(readFileSync(path)));
   assert(w, 'ordinary save contains committed World');
   const get = (object,component) => w.components.find(([k]) => k.object === object && k.component === component)[1].value;
@@ -90,8 +90,8 @@ export function regionState(path) {
     id, generation:value.generation, origin:value.origin, parent:value.parent, ...get(id,'wave:state'),
   })).sort((a,b) => a.id.localeCompare(b.id));
   const manager = w.state.systems['wave:manager'];
-  return {tick:w.tick,roles,births:manager.births,trips:manager.trips,visited:manager.visited,focusX:get(focus,'instance:transform3d').position.x,
-    cameraX:get(camera,'instance:transform3d').position.x,
+  return {tick:w.tick,roles,births:manager.births,trips:manager.trips,visited:manager.visited,focusX:get(actors.focus,'instance:transform3d').position.x,
+    cameraX:get(actors.camera,'instance:transform3d').position.x,
     companionX:get(companion,'travel:transform').position.x,companionMesh:get(companion,'travel:mesh').mesh,
     west:w.state.systems['travel:west']??0,east:w.state.systems['travel:east']??0};
 }
