@@ -31,9 +31,18 @@ run('regeneration', [
 ]);
 const inputs = Object.keys(JSON.parse(readFileSync(metadata, 'utf8')).inputs);
 assert(inputs.length > 0);
-assert(
-  inputs.every((p) => p.startsWith('studio/animation/') && /\.[jt]s$/u.test(p)),
-);
+// The sampler also uses the shared animation error contract and matrix math.
+const sharedInputs = new Set([
+  'studio/contracts/animation-source.ts',
+  'studio/engine-math/animation-math.ts',
+]);
+for (const path of inputs) {
+  assert(
+    (path.startsWith('studio/animation/') && /\.[jt]s$/u.test(path)) ||
+      sharedInputs.has(path),
+    'Unexpected root motion host input: ' + path,
+  );
+}
 run('source-lint', [
   'node_modules/oxlint/bin/oxlint',
   'scripts/build-animation-root-host.mjs',

@@ -17,7 +17,7 @@ npm run studio:desktop
 
 ## PR 验证
 
-`npm run check:collaboration` 运行源码完整性、计划一致性、lint、TypeScript 及第三方许可检查。Windows CI 另运行模型和构建准备测试、编译 Electron 编辑器并检查原生时钟宿主。提交影响 Runtime、Player 或 SDK 的改动时，请附上相应原生及普通入口的验证结果。
+`npm run check:collaboration` 运行源码完整性、动画根运动生成文件一致性、计划一致性、lint、TypeScript 及第三方许可检查。修改动画采样或共享矩阵代码后，用 `node scripts/build-animation-root-host.mjs` 重新生成宿主文件，并将有差异的生成文件随源码提交。Windows CI 另运行模型和构建准备测试、编译 Electron 编辑器并检查原生时钟宿主。提交影响 Runtime、Player 或 SDK 的改动时，请附上相应原生及普通入口的验证结果。
 
 公开检出可运行 `npm run check:engine:planning:source` 核对计划、断言和[历史证据索引](docs/history/plan-evidence-index.json)。索引登记原件的相对路径、大小和 SHA-256。持有匹配修订的完整归档时，可在其原相对位置恢复文件，再运行 `npm run check:engine:planning`。源码检查和原始验收各有独立报告。
 
@@ -39,7 +39,7 @@ npm run --silent check:r10:architecture:rust-regression -- --compare before.json
 
 ```powershell
 npm run check:engine:layers
-cargo build --locked --bin ai-game-player --bin game-runtime --bin studio-host-clock --bin studio-compute-guard --bin kernelctl
+npm run build:kernel
 npm run build:electron
 $run = node scripts/check-region-resident-delivery.mjs prepare
 node scripts/check-region-resident-delivery.mjs author $run
