@@ -5,9 +5,8 @@ import { resolve } from 'node:path';
 import { CodexProcessManager, type CodexStudioState } from '../studio/electron/codex-process-manager.ts';
 
 const repository = resolve(process.cwd());
-const projectRoot = resolve(
-  process.argv[2] ?? resolve(repository, 'work', 'projects', 'tank-arena'),
-);
+assert(process.argv[2]?.trim(), 'Pass the path to a disposable live authoring project.');
+const projectRoot = resolve(process.argv[2]);
 const manager = new CodexProcessManager({
   applicationRoot: repository,
   runtimeExecutable: process.execPath,

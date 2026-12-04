@@ -1,0 +1,49 @@
+{
+  "version": "shared-asset-release/1",
+  "libraryId": "library:neutral-v1",
+  "assetId": "asset:neutral-pixel",
+  "revision": 1,
+  "name": "Neutral pixel",
+  "tags": [],
+  "note": "",
+  "createdAt": "2020-01-01T00:00:00Z",
+  "previousHash": null,
+  "content": {
+    "kind": "texture",
+    "resourceId": "texture:neutral-pixel",
+    "assets": [
+      {
+        "id": "texture:neutral-pixel",
+        "kind": "image",
+        "mime": "image/png",
+        "status": "ready",
+        "source": {
+          "type": "test-fixture"
+        },
+        "path": "assets/neutral.png",
+        "bytes": 70,
+        "sha256": "9d7f2b5fadbd9722da6112df08a2bbfd7796ffe592366175b68c69dc1307c417"
+      }
+    ],
+    "files": [
+      {
+        "path": "assets/neutral.png",
+        "bytes": 70,
+        "sha256": "9d7f2b5fadbd9722da6112df08a2bbfd7796ffe592366175b68c69dc1307c417"
+      }
+    ],
+    "sourceProject": {
+      "id": "fixture:source",
+      "name": "Neutral source"
+    },
+    "provenance": [],
+    "sourceGuards": [
+      {
+        "path": "assets/neutral.png",
+        "bytes": 70,
+        "sha256": "9d7f2b5fadbd9722da6112df08a2bbfd7796ffe592366175b68c69dc1307c417"
+      }
+    ],
+    "payloadBytes": 70
+  }
+}
