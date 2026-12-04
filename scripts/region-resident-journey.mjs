@@ -7,7 +7,8 @@ import { companion, farX, focus } from './region-companion-source.mjs';
 
 export const evidence = resolve('artifacts/region-residency-20261119');
 export const camera = 'game-60fcaf4fe9:character/camera';
-export const seed = resolve(JSON.parse(fs.readFileSync(join(evidence, 'baseline.json'))).source);
+export const portableEvidence = resolve('artifacts/n18-resident-fixture');
+const historicalActors = {focus, camera, mesh:'mesh:complete-character-budget'};
 const west = Array.from({ length: 127 }, (_, i) => 'wave:resident-' + (i + 1));
 const east = 'wave:resident-128';
 const residents = Object.fromEntries([...west.map(id => [id, 'zone:field-0']), [east, 'zone:field-100']]);
@@ -15,13 +16,14 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 export const sha = path => hash(fs.readFileSync(path));
 export const write = (path, value) => fs.writeFileSync(path, JSON.stringify(value, null, 2) + '\n');
 
-export function projectChanges(root) {
+export function projectChanges(root, portable = false) {
   const manifestPath = 'scripts/runtime.json', scriptPath = 'scripts/region-travel.ts';
   const manifest = JSON.parse(fs.readFileSync(join(root, manifestPath)));
   assert.equal(manifest.activity.version, 'native-activity/2');
   assert.equal(manifest.activity.cells.length, 101);
   manifest.activity.version = 'native-activity/3';
   manifest.activity.residents = residents;
+  if (portable) return { [manifestPath]: JSON.stringify(manifest, null, 2) + '\n' };
   const original = fs.readFileSync(join(root, scriptPath), 'utf8');
   const edited = original
     .replace('  for(let i=0;i<4', '  const beforeRecruitment=s.births;\n  for(let i=0;i<4')
@@ -82,7 +84,7 @@ function committed(value) {
   }
 }
 
-function snapshot(path) {
+function snapshot(path, actors) {
   const w = committed(JSON.parse(fs.readFileSync(path)));
   assert(w, 'ordinary save contains committed World');
   const behavior = w.state.behavior, facts = behavior.facts, cold = w.dormant_prefabs;
@@ -116,10 +118,12 @@ function snapshot(path) {
   assert.equal(Object.keys(behavior.initialized).length, Object.keys(active).length);
   const manager = w.state.systems['wave:manager'];
   const x = object => components.get(object)['instance:transform3d'].value.position.x;
-  const pos = x(focus);
-  assert.equal(pos, x(camera));
+  const pos = x(actors.focus);
+  assert.equal(pos, x(actors.camera));
   assert.equal(pos, active[companion].fields['travel:transform'].value.position.x);
-  assert.equal(active[companion].fields['travel:mesh'].value.mesh, 'mesh:complete-character-budget');
+  const mesh = active[companion].fields['travel:mesh'].value;
+  assert.equal(mesh.mesh, actors.mesh);
+  if (actors.primitive) assert.equal(mesh.primitive, actors.primitive);
   const all = { ...sleeping, ...active };
   const generations = new Set(Object.values(all).map(r => r.lifetime.generation));
   assert.equal(generations.size, Object.keys(all).length);
@@ -134,9 +138,9 @@ function snapshot(path) {
     liveTargets:Object.keys(facts.targets).length, initialized:Object.keys(behavior.initialized).length };
 }
 
-export function verifyJourney(root) {
-  const first = name => snapshot(join(root, 'first', name + '.json'));
-  const resume = name => snapshot(join(root, 'resume', name + '.json'));
+export function verifyJourney(root, actors = historicalActors) {
+  const first = name => snapshot(join(root, 'first', name + '.json'), actors);
+  const resume = name => snapshot(join(root, 'resume', name + '.json'), actors);
   const a = first('west-start'), b = first('east-before-recruit'), hire = first('east-campaign'), waitFar = first('east-wait');
   const loaded = resume('east-loaded'), back = resume('west-return'), later = resume('west-wait');
   const path = Array.from({ length:21 }, (_,i) => i*1000);

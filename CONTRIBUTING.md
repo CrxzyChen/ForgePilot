@@ -33,6 +33,24 @@ npm run --silent check:r10:architecture:rust-regression -- --compare before.json
 
 部分历史说明的公开副本省略了个人账号和主机路径。复核历史文件摘要时使用对应修订的原件。修改既有夹具时请保留断言及原始字节要求。
 
+## N18 跨区与读档回归（Windows）
+
+在仓库根目录使用 PowerShell。准备锁定的 npm 依赖、Electron 桌面运行时、Rust 工具链，以及可导入 `psutil` 的 Python。验收需要可启动桌面窗口的 Windows 会话。
+
+```powershell
+npm run check:engine:layers
+cargo build --locked --bin ai-game-player --bin game-runtime --bin studio-host-clock --bin studio-compute-guard --bin kernelctl
+npm run build:electron
+$run = node scripts/check-region-resident-delivery.mjs prepare
+node scripts/check-region-resident-delivery.mjs author $run
+node scripts/check-region-resident-ticks.mjs $run
+node scripts/check-region-resident-delivery.mjs verify $run
+```
+
+`prepare` 用仓库自带的空白 3D 模板和立方体生成测试游戏。`author` 在真实 Studio 中审核并保存区域居民配置。打开本次运行的 `project` 目录即可手动体验。按 B 前往东区，到达后再按 B 招募东区居民，按 S 存档。重新启动后按 L 读档，按 B 返回西区。
+
+`ticks-*/result.json` 记录相邻 Tick 的休眠和唤醒，以及旧活动区合同的容量拒绝。`delivery-*/result.json` 记录 Studio 和解包 Player 各七个存档检查点、进程身份、帧数及包摘要。Player 验证期间会临时移开本次生成的项目源码。旧二进制存档兼容性另用 `prepare-historical` 和原始归档复核。
+
 ## 提交范围
 
 ForgePilot 仓库维护 Studio、编译器、Runtime、Player、Game SDK、项目模板及其验证。具体游戏应有独立的工程目录和版本库。玩法脚本、关卡、角色与美术源件、策划、项目专用制作工具和发行包都随游戏维护。建议在引擎目录旁创建游戏工程。

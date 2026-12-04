@@ -34,7 +34,7 @@ async function work(window) {
   const project = await invoke('projects.current', []);
   assert.equal(project.root, root);
   if (phase === 'author') {
-    const sources = projectChanges(root);
+    const sources = projectChanges(root,process.env.REGION_PORTABLE === 'true');
     const proposal = await invoke('workspace.changeSets.propose', [{
       summary:'Keep west and east camp residents in their home cells',
       operations:Object.entries(sources).map(([path, content]) => ({ command:'project.file.write',input:{path,content,baseHash:sha(join(root,path))} })),
