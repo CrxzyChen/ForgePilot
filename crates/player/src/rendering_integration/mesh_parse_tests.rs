@@ -229,15 +229,24 @@ fn immutable_mesh_versions_attachment_projection_stays_fresh() {
 }
 #[test]
 fn immutable_mesh_versions_parsed_memory_limit_keeps_every_draw() {
-    let rows = (0..MAX_ENTRIES)
-        .map(|i| {
-            let mut r = row();
-            r["id"] = format!("mesh:{i}").into();
-            r["asset"]["projectPath"] = format!("assets/{}.glb", "x".repeat(700)).into();
-            r
-        })
-        .collect();
-    let part = Part::new((vec![], rows));
+    let mesh_part = |path_chars| {
+        let rows = (0..MAX_ENTRIES)
+            .map(|i| {
+                let mut r = row();
+                r["id"] = format!("mesh:{i}").into();
+                r["asset"]["projectPath"] = format!("assets/{}.glb", "x".repeat(path_chars)).into();
+                r
+            })
+            .collect();
+        Part::new((vec![], rows))
+    };
+    // The original long-path workload reaches the delivery limit before parsing.
+    assert!(matches!(
+        crate::projection_packet::Drawables::new(vec![mesh_part(700)], true),
+        Err(code) if code == "NATIVE_DELIVERY_MESSAGE_BYTES"
+    ));
+    // The same draw count with shorter paths reaches the independent parse cache limit.
+    let part = mesh_part(128);
     let mut cache = Cache::default();
     assert!(accept(&mut cache, vec![part.clone()], 1));
     assert!(cache.inspect_bytes() <= MAX_BYTES);

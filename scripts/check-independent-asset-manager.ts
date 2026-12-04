@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {
+  copyFileSync,
   existsSync,
   mkdirSync,
   readFileSync,
@@ -40,20 +41,21 @@ const pass = (id: string) => {
   console.log('PASS', id);
 };
 const exe = resolve('target/debug/ai-game-player.exe');
-const source = resolve(
-  'artifacts/shared-asset-library-20261101/neutral-final/projects/library-source',
-);
-const sourceManifest = JSON.parse(
-  readFileSync(join(source, 'assets/asset-manifest.json'), 'utf8'),
-);
-const imagePath = join(
-  source,
-  sourceManifest.assets.find((a: { kind: string }) => a.kind === 'image').path,
-);
-const modelPath = join(
-  source,
-  sourceManifest.assets.find((a: { kind: string }) => a.kind === 'mesh').path,
-);
+const fixtures = resolve('fixtures/engine/shared-assets');
+const legacyStore = new SharedAssetStore(join(fixtures, 'v1'));
+const legacyAssets = legacyStore.list();
+assert.deepEqual(legacyAssets.map((entry) => entry.assetId), ['asset:neutral-pixel']);
+const [legacy] = legacyAssets;
+const legacyRelease = legacyStore.read(
+  legacy.assetId,
+  legacy.revision,
+  legacy.releaseHash,
+).release;
+const pixel = legacyRelease.content.files[0];
+const imagePath = join(out, 'neutral.png');
+copyFileSync(join(legacyStore.root, 'blobs/sha256', pixel.sha256), imagePath);
+assert.equal(hash(readFileSync(imagePath)), pixel.sha256);
+const modelPath = join(fixtures, 'triangle.glb');
 const a = SharedAssetStore.initialize(join(out, 'library-a'));
 const b = SharedAssetStore.initialize(join(out, 'library-b'));
 const cache = join(out, 'source-cache');
@@ -236,12 +238,6 @@ const schema = JSON.parse(
 );
 const validate = new Ajv2020({ strict: true }).compile(schema);
 assert(validate(materialDraft.release), JSON.stringify(validate.errors));
-const legacy = new SharedAssetStore(resolve('work/shared-assets')).list()[0];
-const legacyRelease = new SharedAssetStore(resolve('work/shared-assets')).read(
-  legacy.assetId,
-  legacy.revision,
-  legacy.releaseHash,
-).release;
 assert.equal(legacyRelease.version, 'shared-asset-release/1');
 assert(validate(legacyRelease));
 assert.throws(
@@ -299,7 +295,7 @@ const controller = new SharedAssetController({
 });
 await controller.connect(a.root, 'connect', controller.connections().hash);
 await controller.connect(b.root, 'connect', controller.connections().hash);
-assert.equal(controller.project(), null);
+assert.equal(await controller.project(), null);
 assert.equal(
   (await controller.request(a.libraryId, 'status', {})).assets.length,
   3,

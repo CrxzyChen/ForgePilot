@@ -9,7 +9,9 @@ import { verifySourceHandoff } from '../studio/workspace/source-handoff.ts';
 import { NativePreviewService, validatePreviewArguments } from '../studio/workspace/native-preview-service.ts';
 import { StudioGameBuildService } from '../studio/workspace/studio-game-build-service.ts';
 
-const out = mkdtempSync(resolve('artifacts/engine-product/N14/01-source-handoff/unit-'));
+const evidenceRoot = resolve('artifacts/engine-product/N14/01-source-handoff');
+mkdirSync(evidenceRoot, { recursive: true });
+const out = mkdtempSync(join(evidenceRoot, 'unit-'));
 const passed: string[] = [];
 const sha = (text: string) => createHash('sha256').update(text).digest('hex');
 const path = 'scripts/test.ts';

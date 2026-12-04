@@ -7,9 +7,8 @@ import { StudioChangeSetService } from '../studio/workspace/changesets/index.ts'
 import { StudioCommandRegistry } from '../studio/workspace/studio-command-registry.ts';
 
 const repository = resolve(process.cwd());
-const projectRoot = resolve(
-  process.argv[2] ?? join(repository, 'work', 'projects', 'tank-arena'),
-);
+assert(process.argv[2]?.trim(), 'Pass the path to a disposable live authoring project.');
+const projectRoot = resolve(process.argv[2]);
 const kernelCliPath = join(repository, 'target', 'debug', 'kernelctl.exe');
 const replayRelativePath = 'replays/smoke.input.json';
 const replayPath = join(projectRoot, 'replays', 'smoke.input.json');

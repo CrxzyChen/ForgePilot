@@ -33,6 +33,25 @@ npm run --silent check:r10:architecture:rust-regression -- --compare before.json
 
 部分历史说明的公开副本省略了个人账号和主机路径。复核历史文件摘要时使用对应修订的原件。修改既有夹具时请保留断言及原始字节要求。
 
+## 日常回归与归档回放
+
+| 何时运行 | 入口与输入 |
+| --- | --- |
+| 每个 PR | `check:collaboration` 和 Windows 工作流列出的 Node 测试、Electron 构建及原生时钟检查。源码计划检查使用 Git 中的证据索引。 |
+| 本机完整回归或修改 Runtime、Player、SDK | `npm run check` 构建当前二进制，用当前模板检查安装的 SDK，再运行 Rust 库与 Player 测试。涉及边界时加跑 `check:engine:layers` 与 `check:r10:architecture:guard`。 |
+| 修改制作、保存、调试或素材库 | Windows 先运行 `npm run build:kernel`，再运行 `npm run check:engine:authoring`。该入口用当前模板生成 N12 的三个工程，检查 N14 源交接和场景保存、N15 暂停与存档演进、N16 调试写入、N17 交接和音频 schema，并用独立素材库验证导入、撤销及旧格式读取。输出放在本次验收的新目录。 |
+| 修改跨区或普通双端交付 | 运行下节的 N18 制作、Tick、Studio 与独立 Player 存档恢复流程。 |
+| 显式在线制作试验 | `npm run check:p10:live -- "<测试工程副本>"` 和 `npm run check:p11:live-authoring -- "<测试工程副本>"` 使用真实服务，可写入指定工程。复现原 Tank Arena 玩法须使用匹配的归档副本。 |
+
+下列入口用于重验指定修订，所需的冻结输入保存在归档中。
+
+- **R10、P/R、N01 至 N11**。R10 compiler、contracts、composition、workflow 等迁移回放需要迁移前源码、SDK 所有权清单、测试映射或旧 Rust 报告。P70 调度、N08 性能采样和 N11 历次验收还校验原始采样、路径或哈希。N09 的未执行资格继续以计划为准。
+- **N12、N13 与设备专项**。中立工程的生成和编译准入可单跑。复核旧 GPU、网络、设备以及依赖历史水面与模型快照的显式 GPU 用例，另需该次冻结样本和对应设备。
+- **N14 至 N18 的历史交付**。重放特定版本的角色、字体、UI、升级存档和桌面交付，需要对应工程、原始存档和绑定的 Player。N17 默认模式还比较旧验证器与前代 SDK 注册表。N18 的 `prepare-historical` 保留二进制存档兼容路径。历史复核使用匹配的源码修订和原件。
+- **规划证据**。`check:engine:planning` 是恢复原始证据后的严格核对。日常使用 `check:engine:planning:source`。归档脚本、路径及索引保留原有身份，历史数据无需放入引擎工作区。
+
+素材库的输入位于 `fixtures/engine/shared-assets/`。GLB 由一个三角形及其法线和 UV 组成。固定的 v1 素材库包含一个像素，按原版目录格式保存清单和内容哈希。这样可以用当前读取器验证旧格式，同时检查当前写入器生成的 v2 素材。
+
 ## N18 跨区与读档回归（Windows）
 
 在仓库根目录使用 PowerShell。准备锁定的 npm 依赖、Electron 桌面运行时、Rust 工具链，以及可导入 `psutil` 的 Python。验收需要可启动桌面窗口的 Windows 会话。
